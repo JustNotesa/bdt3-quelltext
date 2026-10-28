@@ -49,6 +49,7 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.css.PseudoClass;
 import javafx.event.EventHandler;
@@ -299,23 +300,19 @@ public class ConfigurationTableView extends Region {
       this.bdExpandableTable
          .contextMenuProperty()
          .bind(Bindings.when(this.editableMode.and(pasteOnlyContextMenu.emptyProperty().not())).then(pasteOnlyContextMenu).otherwise((BdContextMenu)null));
-      this.bdExpandableTable
-         .getSelectionModel()
-         .getSelectedItems()
-         .addListener(
-            c -> {
-               ObservableList<ProductionConfiguration> selectedItems = this.bdExpandableTable.getSelectionModel().getSelectedItems();
-               if (selectedItems.size() == 1) {
-                  this.areConfigsWithDifferentPathsSelected.set(false);
-               } else if (selectedItems.size() > 1) {
-                  Set<Long> releaseSetIds = selectedItems.stream()
-                     .map(ProductionConfiguration::getDetails)
-                     .map(ConfigurationData::getParentId)
-                     .collect(Collectors.toSet());
-                  this.areConfigsWithDifferentPathsSelected.set(releaseSetIds.size() > 1);
-               }
-            }
-         );
+      ListChangeListener<ProductionConfiguration> selectedItemsListener = c -> {
+         ObservableList<ProductionConfiguration> selectedItems = this.bdExpandableTable.getSelectionModel().getSelectedItems();
+         if (selectedItems.size() == 1) {
+            this.areConfigsWithDifferentPathsSelected.set(false);
+         } else if (selectedItems.size() > 1) {
+            Set<Long> releaseSetIds = selectedItems.stream()
+               .map(ProductionConfiguration::getDetails)
+               .map(ConfigurationData::getParentId)
+               .collect(Collectors.toSet());
+            this.areConfigsWithDifferentPathsSelected.set(releaseSetIds.size() > 1);
+         }
+      };
+      this.bdExpandableTable.getSelectionModel().getSelectedItems().addListener(selectedItemsListener);
    }
 
    private void assignDetailViewSupplier(ProductionConfiguration configurationTableItem) {
@@ -479,121 +476,54 @@ public class ConfigurationTableView extends Region {
    }
 
    protected void visualizeCompatibility(CellDataFeatures<ProductionConfiguration, BdIssueIconView> cellData, BdIssueIconView compatibilityIcon) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration$ContainerCompatibility; with value 5
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.IfStatement.toJava(IfStatement.java:258)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 000: aload 1
-      // 001: invokevirtual javafx/scene/control/TableColumn$CellDataFeatures.getValue ()Ljava/lang/Object;
-      // 004: checkcast com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration
-      // 007: astore 3
-      // 008: aload 3
-      // 009: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration.getDetails ()Lcom/bosch/ebike/diagnostic/bdp/ui/data/configuration/ConfigurationDetails;
-      // 00c: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ConfigurationDetails.validityProperty ()Ljavafx/beans/property/ReadOnlyObjectProperty;
-      // 00f: invokevirtual javafx/beans/property/ReadOnlyObjectProperty.get ()Ljava/lang/Object;
-      // 012: checkcast java/lang/Boolean
-      // 015: astore 4
-      // 017: aload 0
-      // 018: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.invalidTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 01b: aload 2
-      // 01c: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.uninstall (Ljavafx/scene/Node;)V
-      // 01f: aload 0
-      // 020: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.incompatibleTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 023: aload 2
-      // 024: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.uninstall (Ljavafx/scene/Node;)V
-      // 027: aload 0
-      // 028: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.warningTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 02b: aload 2
-      // 02c: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.uninstall (Ljavafx/scene/Node;)V
-      // 02f: aload 0
-      // 030: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.duplicateItemNumberTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 033: aload 2
-      // 034: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.uninstall (Ljavafx/scene/Node;)V
-      // 037: getstatic java/lang/Boolean.FALSE Ljava/lang/Boolean;
-      // 03a: aload 4
-      // 03c: invokevirtual java/lang/Boolean.equals (Ljava/lang/Object;)Z
-      // 03f: ifeq 054
-      // 042: aload 2
-      // 043: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.ERROR Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 046: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 049: aload 0
-      // 04a: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.invalidTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 04d: aload 2
-      // 04e: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 051: goto 10d
-      // 054: aload 3
-      // 055: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration.getContainerCompatibility ()Lcom/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration$ContainerCompatibility;
-      // 058: astore 5
-      // 05a: aload 5
-      // 05c: ifnull 06b
-      // 05f: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView$5.$SwitchMap$com$bosch$ebike$diagnostic$bdp$ui$data$configuration$ProductionConfiguration$ContainerCompatibility [I
-      // 062: aload 5
-      // 064: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration$ContainerCompatibility.ordinal ()I
-      // 067: iaload
-      // 068: goto 06c
-      // 06b: bipush -1
-      // 06c: tableswitch 161 -1 6 156 161 48 66 84 102 120 120
-      // 09c: aload 2
-      // 09d: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.ERROR Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 0a0: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 0a3: aload 0
-      // 0a4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.invalidTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 0a7: aload 2
-      // 0a8: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 0ab: goto 10d
-      // 0ae: aload 2
-      // 0af: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.ERROR Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 0b2: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 0b5: aload 0
-      // 0b6: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.incompatibleTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 0b9: aload 2
-      // 0ba: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 0bd: goto 10d
-      // 0c0: aload 2
-      // 0c1: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.FLASH_WARNING Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 0c4: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 0c7: aload 0
-      // 0c8: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.warningTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 0cb: aload 2
-      // 0cc: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 0cf: goto 10d
-      // 0d2: aload 2
-      // 0d3: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.WARNING Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 0d6: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 0d9: aload 0
-      // 0da: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.warningTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 0dd: aload 2
-      // 0de: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 0e1: goto 10d
-      // 0e4: aload 3
-      // 0e5: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/configuration/ProductionConfiguration.hasDuplicateItemNumberProperty ()Ljavafx/beans/property/BooleanProperty;
-      // 0e8: invokevirtual javafx/beans/property/BooleanProperty.get ()Z
-      // 0eb: ifeq 100
-      // 0ee: aload 2
-      // 0ef: getstatic com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity.WARNING Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;
-      // 0f2: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 0f5: aload 0
-      // 0f6: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/browser/ConfigurationTableView.duplicateItemNumberTooltip Lcom/bosch/ebike/diagnostic/base/ui/control/BdTooltip;
-      // 0f9: aload 2
-      // 0fa: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdTooltip.install (Ljavafx/scene/Node;)V
-      // 0fd: goto 10d
-      // 100: aload 2
-      // 101: aconst_null
-      // 102: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 105: goto 10d
-      // 108: aload 2
-      // 109: aconst_null
-      // 10a: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView.setSeverity (Lcom/bosch/ebike/diagnostic/base/ui/control/BdIssueIconView$Severity;)V
-      // 10d: return
+      // REKONSTRUIERT aus Bytecode: ConfigurationTableView.visualizeCompatibility
+      // $SwitchMap: INVALID=1, INCOMPATIBLE=2, COMPATIBLE_WITH_WARNINGS=3, COMPATIBLE_WITH_INFOS=4, COMPATIBLE=5, BIKE_NOT_CONNECTED=6
+      ProductionConfiguration productionConfiguration = cellData.getValue();
+      Boolean validity = productionConfiguration.getDetails().validityProperty().get();
+      this.invalidTooltip.uninstall(compatibilityIcon);
+      this.incompatibleTooltip.uninstall(compatibilityIcon);
+      this.warningTooltip.uninstall(compatibilityIcon);
+      this.duplicateItemNumberTooltip.uninstall(compatibilityIcon);
+      if (Boolean.FALSE.equals(validity)) {
+         compatibilityIcon.setSeverity(Severity.ERROR);
+         this.invalidTooltip.install(compatibilityIcon);
+      } else {
+         ProductionConfiguration.ContainerCompatibility containerCompatibility = productionConfiguration.getContainerCompatibility();
+         if (containerCompatibility == null) {
+            compatibilityIcon.setSeverity(null);
+         } else {
+            switch (containerCompatibility) {
+               case INVALID:
+                  compatibilityIcon.setSeverity(Severity.ERROR);
+                  this.invalidTooltip.install(compatibilityIcon);
+                  break;
+               case INCOMPATIBLE:
+                  compatibilityIcon.setSeverity(Severity.ERROR);
+                  this.incompatibleTooltip.install(compatibilityIcon);
+                  break;
+               case COMPATIBLE_WITH_WARNINGS:
+                  compatibilityIcon.setSeverity(Severity.FLASH_WARNING);
+                  this.warningTooltip.install(compatibilityIcon);
+                  break;
+               case COMPATIBLE_WITH_INFOS:
+                  compatibilityIcon.setSeverity(Severity.WARNING);
+                  this.warningTooltip.install(compatibilityIcon);
+                  break;
+               case COMPATIBLE:
+               case BIKE_NOT_CONNECTED:
+                  if (productionConfiguration.hasDuplicateItemNumberProperty().get()) {
+                     compatibilityIcon.setSeverity(Severity.WARNING);
+                     this.duplicateItemNumberTooltip.install(compatibilityIcon);
+                  } else {
+                     compatibilityIcon.setSeverity(null);
+                  }
+
+                  break;
+               default:
+                  break;
+            }
+         }
+      }
    }
 
    private void initializeLabelColumn(

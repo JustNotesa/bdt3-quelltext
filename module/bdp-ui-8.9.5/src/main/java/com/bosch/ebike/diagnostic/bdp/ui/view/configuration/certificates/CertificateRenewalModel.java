@@ -120,7 +120,8 @@ public final class CertificateRenewalModel extends BdModel {
       return $this.getJavaFx();
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$CertificateRenewalModel() {
       return LOGGER;
    }
 
@@ -198,11 +199,11 @@ public final class CertificateRenewalModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CertificateRenewalModel.startSubscriptions$1 var3 = new CertificateRenewalModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((CertificateRenewalModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
@@ -243,7 +244,7 @@ public final class CertificateRenewalModel extends BdModel {
                ResultKt.throwOnFailure($result);
                Either result = CertificateRenewalModel.access$getHsmService$p(this.this$0)
                   .getUpdateableSm()
-                  .andThen(CertificateRenewalModel.updateHsm$1::invokeSuspend$lambda$1);
+                  .andThen(sm -> CertificateRenewalModel.updateHsm$1.invokeSuspend$lambda$1(this.this$0, sm));
                CoroutineContext var10000 = CertificateRenewalModel.access$getJavaFx(this.this$0);
                Function2 var10001 = new CertificateRenewalModel.updateHsm$1.$1(result, this.$onDone, null);
                Continuation var10002 = this;
@@ -265,7 +266,7 @@ public final class CertificateRenewalModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new CertificateRenewalModel.updateHsm$1(this.this$0, this.$onDone, $completion);
+         return (Continuation<Unit>)(Object)new CertificateRenewalModel.updateHsm$1(this.this$0, this.$onDone, $completion);
       }
 
       @Nullable
@@ -273,7 +274,7 @@ public final class CertificateRenewalModel extends BdModel {
          return ((CertificateRenewalModel.updateHsm$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
-      private static final Either invokeSuspend$lambda$1(CertificateRenewalModel this$0, UpdateableSecurityModule it) {
+      private static final Either<ErrorResult, Unit> invokeSuspend$lambda$1(CertificateRenewalModel this$0, UpdateableSecurityModule it) {
          var var2 = it;
          Throwable var3 = null;
 
@@ -325,8 +326,10 @@ public final class CertificateRenewalModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  this.$result
-                     .handle(CertificateRenewalModel.updateHsm$1.$1::invokeSuspend$lambda$0, CertificateRenewalModel.updateHsm$1.$1::invokeSuspend$lambda$1);
+                  this.$result.handle(
+                     e -> CertificateRenewalModel.updateHsm$1.$1.invokeSuspend$lambda$0(this.$onDone, e),
+                     it -> CertificateRenewalModel.updateHsm$1.$1.invokeSuspend$lambda$1(this.$onDone, it)
+                  );
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -336,7 +339,7 @@ public final class CertificateRenewalModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CertificateRenewalModel.updateHsm$1.$1(this.$result, this.$onDone, $completion);
+            return (Continuation<Unit>)(Object)new CertificateRenewalModel.updateHsm$1.$1(this.$result, this.$onDone, $completion);
          }
 
          @Nullable
@@ -345,7 +348,7 @@ public final class CertificateRenewalModel extends BdModel {
          }
 
          private static final void invokeSuspend$lambda$0(Consumer $onDone, ErrorResult e) {
-            CertificateRenewalModel.access$getLOGGER$cp().error("Could not update HSM: {}", e);
+            CertificateRenewalModel.access$getLOGGER$cp$CertificateRenewalModel().error("Could not update HSM: {}", e);
             LicenseRenewState renewState = e instanceof Blacklisted
                ? LicenseRenewState.DONGLE_STOLEN
                : (e instanceof ObcError ? LicenseRenewState.CLOUD_FAILED : LicenseRenewState.HSM_ERROR);
@@ -353,7 +356,7 @@ public final class CertificateRenewalModel extends BdModel {
          }
 
          private static final void invokeSuspend$lambda$1(Consumer $onDone, Unit it) {
-            CertificateRenewalModel.access$getLOGGER$cp().info("Successfully updated HSM");
+            CertificateRenewalModel.access$getLOGGER$cp$CertificateRenewalModel().info("Successfully updated HSM");
             $onDone.accept(LicenseRenewState.SUCCESS);
          }
       }

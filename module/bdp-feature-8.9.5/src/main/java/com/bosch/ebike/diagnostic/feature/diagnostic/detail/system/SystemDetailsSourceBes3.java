@@ -1453,7 +1453,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      DiagnosticDetailId var20 = var75;
                      byte var19 = 6;
                      DiagnosticDetail[] var18 = var37;
-                     Collection var17 = var68;
+                     List var17 = var68;
                      int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$3 = 0;
                      Double var21 = Boxing.boxDouble(it.getMaximumSpeed() / 100.0);
                      var68 = var17;
@@ -1507,7 +1507,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      DiagnosticDetailId var54 = var77;
                      byte var51 = 2;
                      DiagnosticDetail[] var48 = var37;
-                     Collection var45 = var68;
+                     List var45 = var68;
                      int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$5 = 0;
                      Bes3BikeCategory var57 = Bes3BikeCategory.Companion.ofMessageBus(it);
                      var68 = var45;
@@ -1557,7 +1557,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      DiagnosticDetailId var55 = var79;
                      byte var52 = 7;
                      DiagnosticDetail[] var49 = var37;
-                     Collection var46 = var68;
+                     List var46 = var68;
                      int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$6 = 0;
                      BikeTimeFormat var58 = BikeTimeFormat.Companion.ofMessageBus(it);
                      var68 = var46;
@@ -1585,7 +1585,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      DiagnosticDetailId var56 = var80;
                      byte var53 = 9;
                      DiagnosticDetail[] var50 = var37;
-                     Collection var47 = var68;
+                     List var47 = var68;
                      int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$7 = 0;
                      BikeUnits var59 = BikeUnits.Companion.ofMessageBus(it);
                      var68 = var47;

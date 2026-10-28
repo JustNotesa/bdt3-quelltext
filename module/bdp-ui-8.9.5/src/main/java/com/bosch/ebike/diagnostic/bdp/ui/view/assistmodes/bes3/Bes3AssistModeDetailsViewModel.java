@@ -15,6 +15,7 @@ import com.bosch.ebike.diagnostic.base.ui.i18n.BdPropertiesFactory;
 import com.bosch.ebike.diagnostic.base.ui.listener.ListenerHandle;
 import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistMode;
 import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistModeAddress.DataPoints.AddingAssistModesLocked;
+import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistModeAddress.DataPoints.FilteredAvailableReleaseSets;
 import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistModeAddress.Methods.IsTransferToBikePossible;
 import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistModeAddress.Methods.SelectReleaseSet;
 import com.bosch.ebike.diagnostic.bdp.domain.service.assistmode.AssistModeAddress.Methods.TransferToBike;
@@ -108,93 +109,41 @@ public class Bes3AssistModeDetailsViewModel extends BdModuleViewModel {
    private final ObservableMap<String, AssistMode> allSelectedAssistModes = FXCollections.observableHashMap();
    private final BdButtonProperty transferToBikeButtonProperty = new BdButtonProperty();
    private final Consumer<ComponentUpdateCheck> componentUpdateCheckConsumer = update -> {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus; with value 1
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.IfStatement.toJava(IfStatement.java:238)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.methodLambdaToJava(ClassWriter.java:1017)
-      //
-      // Bytecode:
-      // 00: aload 1
-      // 01: ifnull 0b
-      // 04: aload 1
-      // 05: invokevirtual com/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheck.getStatus ()Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;
-      // 08: ifnonnull 0c
-      // 0b: return
-      // 0c: aload 1
-      // 0d: invokevirtual com/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheck.getStatus ()Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;
-      // 10: astore 2
-      // 11: new com/bosch/ebike/diagnostic/common/common/util/SubscribableProgress
-      // 14: dup
-      // 15: invokespecial com/bosch/ebike/diagnostic/common/common/util/SubscribableProgress.<init> ()V
-      // 18: astore 3
-      // 19: aload 2
-      // 1a: astore 4
-      // 1c: aload 4
-      // 1e: ifnull 2d
-      // 21: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel$2.$SwitchMap$com$bosch$ebike$diagnostic$bdp$domain$service$releaseset$ComponentUpdateCheckStatus [I
-      // 24: aload 4
-      // 26: invokevirtual com/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus.ordinal ()I
-      // 29: iaload
-      // 2a: goto 2e
-      // 2d: bipush -1
-      // 2e: tableswitch 175 -1 9 175 175 58 58 58 58 88 88 88 88 123
-      // 68: aload 0
-      // 69: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.getUIExecutor ()Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor;
-      // 6c: aload 0
-      // 6d: aload 3
-      // 6e: invokedynamic run (Lcom/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel;Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)Ljava/lang/Runnable; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.lambda$new$4 (Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)V, ()V ]
-      // 73: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor.execute (Ljava/lang/Runnable;)V 2
-      // 78: aload 0
-      // 79: getfield com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.dropDownItemUiUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-      // 7c: invokestatic java/util/List.of ()Ljava/util/List;
-      // 7f: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-      // 82: pop
-      // 83: goto dd
-      // 86: aload 3
-      // 87: bipush 1
-      // 88: invokevirtual com/bosch/ebike/diagnostic/common/common/util/SubscribableProgress.setCompleted (Z)V
-      // 8b: aload 0
-      // 8c: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.getUIExecutor ()Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor;
-      // 8f: aload 0
-      // 90: aload 3
-      // 91: invokedynamic run (Lcom/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel;Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)Ljava/lang/Runnable; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.lambda$new$5 (Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)V, ()V ]
-      // 96: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor.execute (Ljava/lang/Runnable;)V 2
-      // 9b: aload 0
-      // 9c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.dropDownItemUiUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-      // 9f: invokestatic java/util/List.of ()Ljava/util/List;
-      // a2: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-      // a5: pop
-      // a6: goto dd
-      // a9: aload 0
-      // aa: getfield com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.mixin Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiParticipantMixin;
-      // ad: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiParticipantMixin.getBus ()Lcom/bosch/ebike/diagnostic/common/bus/Bus;
-      // b0: getstatic com/bosch/ebike/diagnostic/bdp/domain/service/assistmode/AssistModeAddress$DataPoints$FilteredAvailableReleaseSets.INSTANCE Lcom/bosch/ebike/diagnostic/bdp/domain/service/assistmode/AssistModeAddress$DataPoints$FilteredAvailableReleaseSets;
-      // b3: invokevirtual com/bosch/ebike/diagnostic/common/bus/Bus.read (Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;)Ljava/lang/Object;
-      // b6: checkcast java/util/List
-      // b9: astore 4
-      // bb: aload 0
-      // bc: getfield com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.dropDownItemUiUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-      // bf: aload 4
-      // c1: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-      // c4: pop
-      // c5: aload 3
-      // c6: bipush 1
-      // c7: invokevirtual com/bosch/ebike/diagnostic/common/common/util/SubscribableProgress.setCompleted (Z)V
-      // ca: aload 0
-      // cb: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.getUIExecutor ()Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor;
-      // ce: aload 0
-      // cf: aload 3
-      // d0: invokedynamic run (Lcom/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel;Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)Ljava/lang/Runnable; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, com/bosch/ebike/diagnostic/bdp/ui/view/assistmodes/bes3/Bes3AssistModeDetailsViewModel.lambda$new$6 (Lcom/bosch/ebike/diagnostic/common/common/util/SubscribableProgress;)V, ()V ]
-      // d5: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/common/util/concurrent/UIExecutor.execute (Ljava/lang/Runnable;)V 2
-      // da: goto dd
-      // dd: return
+      // REKONSTRUIERT aus Bytecode (Lambda "lambda$new$7"):
+      // PENDING/NO_BIKE_CONNECTED/COLLECTING_BIKE_DATA/CHECKING_FOR_UPDATES -> Spinner anzeigen,
+      // Dropdown leeren; Fehler-Status -> Spinner abschliessen, Dropdown leeren;
+      // UPDATE_CHECK_FINISHED -> gefilterte Release-Sets lesen, Dropdown fuellen, Spinner abschliessen.
+      if (update == null || update.getStatus() == null) {
+         return;
+      }
+
+      ComponentUpdateCheckStatus status = update.getStatus();
+      SubscribableProgress progress = new SubscribableProgress();
+      switch (status) {
+         case PENDING:
+         case NO_BIKE_CONNECTED:
+         case COLLECTING_BIKE_DATA:
+         case CHECKING_FOR_UPDATES:
+            this.getUIExecutor().execute(() -> this.showUpdatingReleaseSetsProgress(progress));
+            this.dropDownItemUiUpdater.callOnThread(List.of());
+            break;
+         case UPDATE_CHECK_FAILED:
+         case NOT_IN_DIAGNOSIS_MODE:
+         case NOT_LOGGED_IN:
+         case INCOMPATIBLE_BIKE:
+            progress.setCompleted(true);
+            this.getUIExecutor().execute(() -> this.showUpdatingReleaseSetsProgress(progress));
+            this.dropDownItemUiUpdater.callOnThread(List.of());
+            break;
+         case UPDATE_CHECK_FINISHED:
+            List<IbdUpdateReleaseSetBes3> filteredReleaseSets = this.mixin.getBus().read(FilteredAvailableReleaseSets.INSTANCE);
+            this.dropDownItemUiUpdater.callOnThread(filteredReleaseSets);
+            progress.setCompleted(true);
+            this.getUIExecutor().execute(() -> this.showUpdatingReleaseSetsProgress(progress));
+            break;
+         default:
+            break;
+      }
    };
    private final BooleanProperty showHintNoAdditionalModiAvailable = new SimpleBooleanProperty(false);
    private final BdCalloutProperty warningCloudNotreachableProperty = new BdCalloutProperty();
@@ -539,7 +488,7 @@ public class Bes3AssistModeDetailsViewModel extends BdModuleViewModel {
    }
 
    private void performConnectionTest() {
-      this.mixin.getBus().rpcAsync(GetObcStatus.INSTANCE, Unit.INSTANCE, result -> this.getUIExecutor().execute(() -> {
+      this.mixin.getBus().rpcAsync(GetObcStatus.INSTANCE, Unit.INSTANCE, (Consumer<Either<ErrorResult, ObcStatus>>) result -> this.getUIExecutor().execute(() -> {
          this.isCloudreachable = result.isRight() && ObcStatus.UP.equals(result.getRight());
          this.warningCloudNotreachableProperty.visibleProperty().set(!this.isCloudreachable);
          this.warningCloudNotreachableProperty.managedProperty().set(!this.isCloudreachable);

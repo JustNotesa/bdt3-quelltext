@@ -63,7 +63,7 @@ public final class DiagnosticOverviewSourceBes2$special$$inlined$flatMapLatest$1
             Iterable $this$map$iv = cs;
             int $i$f$map = 0;
             Iterable $i$f$toTypedArray = $this$map$iv;
-            var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+            Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $i$f$toTypedArray) {

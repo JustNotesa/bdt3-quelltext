@@ -227,43 +227,27 @@ public class AbsStepViewModel extends ProductionStepViewModel {
    }
 
    private void updateState(ProductionStepProperty.ProductionStepState state) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty$ProductionStepState; with value 1
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 00: aload 0
-      // 01: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/abs/AbsStepViewModel.getStepProperty ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty;
-      // 04: aload 1
-      // 05: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty.setState (Lcom/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty$ProductionStepState;)V
-      // 08: aload 1
-      // 09: astore 2
-      // 0a: aload 2
-      // 0b: ifnull 19
-      // 0e: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/production/step/abs/AbsStepViewModel$1.$SwitchMap$com$bosch$ebike$diagnostic$bdp$ui$view$production$step$ProductionStepProperty$ProductionStepState [I
-      // 11: aload 2
-      // 12: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty$ProductionStepState.ordinal ()I
-      // 15: iaload
-      // 16: goto 1a
-      // 19: bipush -1
-      // 1a: tableswitch 72 -1 7 72 72 50 50 50 61 61 72 72
-      // 4c: aload 0
-      // 4d: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/abs/AbsStepViewModel.getStepProperty ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty;
-      // 50: bipush 0
-      // 51: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty.setInputInvalid (Z)V
-      // 54: goto 62
-      // 57: aload 0
-      // 58: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/abs/AbsStepViewModel.getStepProperty ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty;
-      // 5b: bipush 1
-      // 5c: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/production/step/ProductionStepProperty.setInputInvalid (Z)V
-      // 5f: goto 62
-      // 62: return
+      // REKONSTRUIERT aus Bytecode: switch über ProductionStepState - INVISIBLE/VALID/MANDATORY
+      // setzen inputInvalid=false, IDLE_MANDATORY/INVALID setzen inputInvalid=true,
+      // IDLE/FOCUSED/null ändern nichts.
+      this.getStepProperty().setState(state);
+      if (state == null) {
+         return;
+      }
+
+      switch (state) {
+         case INVISIBLE:
+         case VALID:
+         case MANDATORY:
+            this.getStepProperty().setInputInvalid(false);
+            break;
+         case IDLE_MANDATORY:
+         case INVALID:
+            this.getStepProperty().setInputInvalid(true);
+            break;
+         default:
+            break;
+      }
    }
 
    public interface Factory {

@@ -20,6 +20,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.common.control.spinner.BdSpinnerPropert
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import java.util.List;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
@@ -146,12 +147,13 @@ public class GeneralOemTileView extends BdView<GeneralOemTileViewModel> {
    }
 
    private void registerViewModelPartNumberListChanges() {
-      this.viewModel.getItemNumbers().addListener(change -> {
+      ListChangeListener<ItemNumber> listener = change -> {
          while (change.next()) {
             change.getRemoved().forEach(this::removeFromView);
             change.getAddedSubList().forEach(this::addToView);
          }
-      });
+      };
+      this.viewModel.getItemNumbers().addListener(listener);
    }
 
    private void addToView(ItemNumber viewModelItem) {
@@ -175,11 +177,12 @@ public class GeneralOemTileView extends BdView<GeneralOemTileViewModel> {
    }
 
    private void registerViewPartNumberListChanges() {
-      this.lblAddedPartNumbersForConfig.getItemList().addListener(change -> {
+      ListChangeListener<ListItem> listener = change -> {
          while (change.next()) {
             change.getRemoved().forEach(this::removeFromViewModel);
          }
-      });
+      };
+      this.lblAddedPartNumbersForConfig.getItemList().addListener(listener);
    }
 
    private void removeFromViewModel(ListItem viewItem) {

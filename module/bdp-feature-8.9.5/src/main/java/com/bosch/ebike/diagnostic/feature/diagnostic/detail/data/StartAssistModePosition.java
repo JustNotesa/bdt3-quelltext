@@ -103,7 +103,7 @@ public enum StartAssistModePosition {
       public final StartAssistModePosition fromMessageBus(@NotNull StartAssistModePositionEnum it) {
          Intrinsics.checkNotNullParameter(it, "it");
 
-         return switch (StartAssistModePosition.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case 1 -> StartAssistModePosition.NOT_CONFIGURED;
             case 2 -> StartAssistModePosition.LAST_USED;
             case 3 -> StartAssistModePosition.OFF;

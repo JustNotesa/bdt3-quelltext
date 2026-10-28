@@ -177,14 +177,14 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
 
    private final Set<Flow<?>> readComponentDependencies(Bes2Component $this$readComponentDependencies) {
       Bes2ComponentInformationService service = this.getInformationService($this$readComponentDependencies);
-      Flow[] var3 = new Flow[]{
+      Flow<?>[] var3 = new Flow<?>[]{
          service.getTypeVariant(),
          service.getConnectedState(),
          this.productNameService.productNames($this$readComponentDependencies),
          service.getSerialNumber(),
          service.getIssues()
       };
-      return SetsKt.plus(SetsKt.setOf(var3), this.componentRuntimeStatesDependencies($this$readComponentDependencies));
+      return SetsKt.<Flow<?>>plus(SetsKt.<Flow<?>>setOf(var3), this.componentRuntimeStatesDependencies($this$readComponentDependencies));
    }
 
    private final Bes2DiagnosticOverviewComponent readComponent(Bes2Component base, TYPE_VARIANT fallbackType, Bes2BasicComponentInformationService service) {
@@ -214,14 +214,13 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
    }
 
    private final boolean checkIfUpdateIsAvailableForComponent(Bes2Component component) {
-      Object var10000 = this.releaseSetService
-         .getAvailableReleaseSets()
-         .getValue()
+      Either var10000 = (Either)this.releaseSetService.getAvailableReleaseSets().getValue();
+      Object var10001 = var10000
          .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6(component, (List)$a0))
          .observeLeft(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$7((ComponentUpdateCheckStatus)$a0))
          .orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "releaseSetService.availa\u2026, it)\n    }.orElse(false)");
-      return (Boolean)var10000;
+      Intrinsics.checkNotNullExpressionValue(var10001, "releaseSetService.availa\u2026, it)\n    }.orElse(false)");
+      return (Boolean)var10001;
    }
 
    private final Set<Flow<?>> componentRuntimeStatesDependencies(Bes2Component $this$componentRuntimeStatesDependencies) {
@@ -289,7 +288,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
    @NotNull
    public Flow<DiagnosticOverviewComponent> getOverviewFlow(@NotNull DiagnosticOverviewComponentIdBes2 base) {
       Intrinsics.checkNotNullParameter(base, "base");
-      return this.toDiagnosticComponent(base.getBase());
+      return (Flow<DiagnosticOverviewComponent>)(Object)this.toDiagnosticComponent(base.getBase());
    }
 
    @NotNull
@@ -339,7 +338,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
             int $i$a$$any$DiagnosticOverviewSourceBes2$checkIfUpdateIsAvailableForComponent$1$1 = 0;
             Object var10000 = ibdUpdateReleaseSetInfo.getWithoutSamegradesExceptComponentInBootloaderMode()
                .andThen(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$3)
-               .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4(component, (Map)$a0))
+               .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4($component, (Map)$a0))
                .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Could not resolve release set info"))
                .orElse(false);
             Intrinsics.checkNotNullExpressionValue(var10000, "ibdUpdateReleaseSetInfo\n\u2026\n          .orElse(false)");

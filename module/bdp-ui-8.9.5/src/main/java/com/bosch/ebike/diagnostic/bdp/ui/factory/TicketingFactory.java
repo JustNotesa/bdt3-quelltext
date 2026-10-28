@@ -137,11 +137,7 @@ public final class TicketingFactory extends AbstractUiService {
    public TicketingFactory(
       @NotNull BdPropertiesFactory bdPropertiesFactory, @NotNull PermissionsService permissionsService, @NotNull SystemStateService systemStateService
    ) {
-      Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
-      Intrinsics.checkNotNullParameter(permissionsService, "permissionsService");
-      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
-      IService[] var4 = new IService[]{permissionsService, systemStateService};
-      super(CollectionsKt.listOf(var4));
+      super(CollectionsKt.listOf(checkConstructorParameters(bdPropertiesFactory, permissionsService, systemStateService)));
       this.permissionsService = permissionsService;
       this.systemStateService = systemStateService;
       this.mayCreateServiceCases = new SimpleBooleanProperty(false);
@@ -155,6 +151,21 @@ public final class TicketingFactory extends AbstractUiService {
       var10001 = bdPropertiesFactory.createTextProperties(TicketingFactory.DiagnosticOverviewSharedTexts.class);
       Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026wSharedTexts::class.java)");
       this.diagtextProperties = (TicketingFactory.DiagnosticOverviewSharedTexts)var10001;
+   }
+
+   /**
+    * Die null-Prüfungen der Konstruktor-Parameter stehen im Bytecode vor dem Aufruf
+    * des Super-Konstruktors, in Java muss der super()-Aufruf aber die erste Anweisung
+    * sein. Der Hilfsaufruf wird deshalb als super()-Argument ausgewertet und hält so
+    * die Reihenfolge (Prüfen, Array anlegen, listOf, super) bei.
+    */
+   private static IService[] checkConstructorParameters(
+      BdPropertiesFactory bdPropertiesFactory, PermissionsService permissionsService, SystemStateService systemStateService
+   ) {
+      Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
+      Intrinsics.checkNotNullParameter(permissionsService, "permissionsService");
+      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
+      return new IService[]{permissionsService, systemStateService};
    }
 
    @NotNull
@@ -186,7 +197,7 @@ public final class TicketingFactory extends AbstractUiService {
       this.initCreateServiceCaseButtonProperty(newServiceCase, this.isLoggedIn, this.isContextIbd);
       newServiceCase.iconProperty().set(BdIcon.DOCUMENT_ADD);
       newServiceCase.labelTextProperty().bind(this.sharedTextProperties.createNewServiceCase());
-      newServiceCase.setOnAction(TicketingFactory::initNewServiceCaseButtonPropertyForActionBar$lambda$0);
+      newServiceCase.setOnAction(event -> TicketingFactory.initNewServiceCaseButtonPropertyForActionBar$lambda$0(this, event));
       newServiceCase.idProperty().set("btnCreateServiceCase");
       newServiceCase.disableProperty().bind(this.isContextIbd.not());
       newServiceCase.visibleProperty().bind(this.mayCreateServiceCases);
@@ -198,7 +209,7 @@ public final class TicketingFactory extends AbstractUiService {
       this.initEditServiceCaseButtonProperty(editServiceCase, this.isLoggedIn);
       editServiceCase.iconProperty().set(BdIcon.DOCUMENT_EDIT);
       editServiceCase.labelTextProperty().bind(this.sharedTextProperties.editServiceCase());
-      editServiceCase.setOnAction(TicketingFactory::initEditServiceCaseButtonPropertyForActionBar$lambda$1);
+      editServiceCase.setOnAction(event -> TicketingFactory.initEditServiceCaseButtonPropertyForActionBar$lambda$1(this, event));
       editServiceCase.idProperty().set("btnEditServiceCase");
       editServiceCase.visibleProperty().bind(this.mayUpdateServiceCases.and(this.isContextSp));
       editServiceCase.managedProperty().bind(this.mayUpdateServiceCases.and(this.isContextSp));
@@ -207,7 +218,7 @@ public final class TicketingFactory extends AbstractUiService {
    private final void initCreateServiceCaseButtonProperty(
       BdButtonProperty bdButtonProperty, ObservableBooleanValue isLoggedIn, ObservableBooleanValue isContextIbd
    ) {
-      Callable var10000 = TicketingFactory::initCreateServiceCaseButtonProperty$lambda$2;
+      Callable var10000 = () -> TicketingFactory.initCreateServiceCaseButtonProperty$lambda$2(isContextIbd, this, isLoggedIn);
       Observable[] var5 = new Observable[]{isLoggedIn, isContextIbd, null};
       LanguageWrapper var10003 = this.languageWrapper;
       if (this.languageWrapper == null) {
@@ -222,7 +233,7 @@ public final class TicketingFactory extends AbstractUiService {
    }
 
    private final void initEditServiceCaseButtonProperty(BdButtonProperty bdButtonProperty, ObservableBooleanValue isLoggedIn) {
-      Callable var10000 = TicketingFactory::initEditServiceCaseButtonProperty$lambda$3;
+      Callable var10000 = () -> TicketingFactory.initEditServiceCaseButtonProperty$lambda$3(isLoggedIn, this);
       Observable[] var4 = new Observable[]{isLoggedIn, null};
       LanguageWrapper var10003 = this.languageWrapper;
       if (this.languageWrapper == null) {
@@ -388,7 +399,7 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -406,11 +417,11 @@ public final class TicketingFactory extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          TicketingFactory.doInit$1 var3 = new TicketingFactory.doInit$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((TicketingFactory.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -458,7 +469,7 @@ public final class TicketingFactory extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new TicketingFactory.doInit$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new TicketingFactory.doInit$1.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -507,7 +518,7 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -525,11 +536,11 @@ public final class TicketingFactory extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          TicketingFactory.doInit$2 var3 = new TicketingFactory.doInit$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((TicketingFactory.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -577,7 +588,7 @@ public final class TicketingFactory extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new TicketingFactory.doInit$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new TicketingFactory.doInit$2.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -626,7 +637,7 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -644,11 +655,11 @@ public final class TicketingFactory extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          TicketingFactory.doInit$3 var3 = new TicketingFactory.doInit$3(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((TicketingFactory.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -696,7 +707,7 @@ public final class TicketingFactory extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new TicketingFactory.doInit$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new TicketingFactory.doInit$3.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -745,7 +756,7 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -763,7 +774,7 @@ public final class TicketingFactory extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          TicketingFactory.doInit$4 var3 = new TicketingFactory.doInit$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -816,7 +827,7 @@ public final class TicketingFactory extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new TicketingFactory.doInit$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new TicketingFactory.doInit$4.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable

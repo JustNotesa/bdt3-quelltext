@@ -295,6 +295,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
       Either var7;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$BikeUpdateServiceBes3$startTransfer$1 = 0;
          Either var13 = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
             .andThen(($a0) -> startTransfer$lambda$9$lambda$8(this, involvedComponents, forceFlash, (Set)$a0));
@@ -522,6 +523,27 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          var4.L$0 = p1;
          var4.L$1 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz auf den Pair-Konstruktor (suspend, adaptiert)
+   static final class overallProgress$1$1$2
+      extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function3, kotlin.coroutines.jvm.internal.SuspendFunction {
+      public static final overallProgress$1$1$2 INSTANCE = new overallProgress$1$1$2();
+
+      overallProgress$1$1$2() {
+         super(3, kotlin.Pair.class, "<init>", "<init>(Ljava/lang/Object;Ljava/lang/Object;)V", 4);
+      }
+
+      public final Object invoke(BikeUpdateResult p0, double p1, Continuation $completion) {
+         return BikeUpdateServiceBes3.access$overallProgress$lambda$2$lambda$1$lambda$0(p0, p1, $completion);
+      }
+
+      // Bruecke wie im Bytecode: javac erzeugt die Object-Bruecke (invoke(Object x3)) selbst
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2) {
+         return this.invoke((BikeUpdateResult)p0, ((Number)p1).doubleValue(), (Continuation)p2);
       }
    }
 

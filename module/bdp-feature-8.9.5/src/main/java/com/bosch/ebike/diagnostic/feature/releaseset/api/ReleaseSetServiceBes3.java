@@ -246,7 +246,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          prevValue$iv = $this$update$iv.getValue();
          boolean it$bool = (Boolean)prevValue$iv;
          int $i$a$$update$ReleaseSetServiceBes3$triggerUpdateCheck$1 = 0;
-         nextValue$iv = !nextValue$iv;
+         nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
 

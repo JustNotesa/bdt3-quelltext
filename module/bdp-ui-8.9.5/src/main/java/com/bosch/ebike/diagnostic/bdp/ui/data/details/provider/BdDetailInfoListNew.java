@@ -20,6 +20,7 @@ import com.bosch.ebike.diagnostic.base.ui.style.LanguageWrapper;
 import com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BdDetailsIdSuffix;
 import com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BdDetailsSharedComponentDetailsTexts;
 import com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText;
+import com.bosch.ebike.diagnostic.bdp.ui.common.util.translation.SystemLanguage;
 import com.bosch.ebike.diagnostic.bdp.ui.data.ConfigurationDetailsI18n;
 import com.bosch.ebike.diagnostic.common.common.language.BdLanguage;
 import com.bosch.ebike.diagnostic.data.AbsWssTestStatus;
@@ -201,8 +202,11 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.UByte;
 import kotlin.UShort;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.PropertyReference1Impl;
+import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import kotlin.time.Duration;
@@ -2069,9 +2073,11 @@ public final class BdDetailInfoListNew {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-7apg3OU(byte)" erzeugt (UByte ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
-         public final String invoke$7apg3OU(byte it) {
-            byte[] var2 = new byte[]{it};
+         public final String invoke(@NotNull UByte it) {
+            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
             String var10000 = Hex.encodeHexString(var2);
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
             var10000 = var10000.toUpperCase(Locale.ROOT);
@@ -2117,9 +2123,11 @@ public final class BdDetailInfoListNew {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-7apg3OU(byte)" erzeugt (UByte ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
-         public final String invoke$7apg3OU(byte it) {
-            byte[] var2 = new byte[]{it};
+         public final String invoke(@NotNull UByte it) {
+            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
             String var10000 = Hex.encodeHexString(var2);
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
             var10000 = var10000.toUpperCase(Locale.ROOT);
@@ -2159,7 +2167,7 @@ public final class BdDetailInfoListNew {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "value", "", "invoke", "(I)Ljava/lang/Double;"}
    )
-   static final class getBatteryVoltageBcm$1 extends Lambda<Double> implements Function1<Integer, Double> {
+   static final class getBatteryVoltageBcm$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final BdDetailInfoListNew.getBatteryVoltageBcm$1 INSTANCE = new BdDetailInfoListNew.getBatteryVoltageBcm$1();
 
       getBatteryVoltageBcm$1() {
@@ -2169,6 +2177,12 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final Double invoke(int value) {
          return value / 1000.0;
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).intValue());
       }
    }
 
@@ -2201,6 +2215,24 @@ public final class BdDetailInfoListNew {
          return $this$create.setConverterBinding(
             new BdDetailInfoListNew.getBes2BikeCategory$1.$1(BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0))
          );
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz configurationDetailsI18n::translate
+      static final class $1 extends FunctionReferenceImpl implements Function1 {
+         $1(Object receiver) {
+            super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2BikeCategory;)Ljavafx/beans/binding/StringBinding;", 0);
+         }
+
+         @NotNull
+         public final StringBinding invoke(@NotNull Bes2BikeCategory p0) {
+            return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+         }
+
+         // Brücke wie im Original-Bytecode
+         @Override
+         public Object invoke(Object p0) {
+            return this.invoke((Bes2BikeCategory)p0);
+         }
       }
    }
 
@@ -2502,7 +2534,7 @@ public final class BdDetailInfoListNew {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
-   static final class getDeliveredAhOverLifetime$1 extends Lambda<Double> implements Function1<Double, Double> {
+   static final class getDeliveredAhOverLifetime$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final BdDetailInfoListNew.getDeliveredAhOverLifetime$1 INSTANCE = new BdDetailInfoListNew.getDeliveredAhOverLifetime$1();
 
       getDeliveredAhOverLifetime$1() {
@@ -2513,6 +2545,12 @@ public final class BdDetailInfoListNew {
       public final Double invoke(double it) {
          return it / 1000.0;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
    }
 
    @Metadata(
@@ -2522,7 +2560,7 @@ public final class BdDetailInfoListNew {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "value", "", "invoke", "(J)Ljava/lang/Double;"}
    )
-   static final class getDeliveredWhOverLifetime$1 extends Lambda<Double> implements Function1<Long, Double> {
+   static final class getDeliveredWhOverLifetime$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final BdDetailInfoListNew.getDeliveredWhOverLifetime$1 INSTANCE = new BdDetailInfoListNew.getDeliveredWhOverLifetime$1();
 
       getDeliveredWhOverLifetime$1() {
@@ -2532,6 +2570,12 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final Double invoke(long value) {
          return value / 1000.0;
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).longValue());
       }
    }
 
@@ -2573,7 +2617,7 @@ public final class BdDetailInfoListNew {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "value", "invoke", "(J)Ljava/lang/Long;"}
    )
-   static final class getDurationInThermalProtection$1 extends Lambda<Long> implements Function1<Long, Long> {
+   static final class getDurationInThermalProtection$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final BdDetailInfoListNew.getDurationInThermalProtection$1 INSTANCE = new BdDetailInfoListNew.getDurationInThermalProtection$1();
 
       getDurationInThermalProtection$1() {
@@ -2584,6 +2628,12 @@ public final class BdDetailInfoListNew {
       public final Long invoke(long value) {
          return value / 60;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).longValue());
+      }
    }
 
    @Metadata(
@@ -2593,7 +2643,7 @@ public final class BdDetailInfoListNew {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(I)Ljava/lang/Double;"}
    )
-   static final class getInternalBatteryVoltageBrc$1 extends Lambda<Double> implements Function1<Integer, Double> {
+   static final class getInternalBatteryVoltageBrc$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final BdDetailInfoListNew.getInternalBatteryVoltageBrc$1 INSTANCE = new BdDetailInfoListNew.getInternalBatteryVoltageBrc$1();
 
       getInternalBatteryVoltageBrc$1() {
@@ -2603,6 +2653,12 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final Double invoke(int it) {
          return it / 1000.0;
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).intValue());
       }
    }
 
@@ -2837,9 +2893,11 @@ public final class BdDetailInfoListNew {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-xj2QHRw(short)" erzeugt (UShort ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UShort + unbox-impl.
          @NotNull
-         public final String invoke$xj2QHRw(short it) {
-            String var10000 = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(it).array());
+         public final String invoke(@NotNull UShort it) {
+            String var10000 = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(KotlinBruecke.UShort_unbox$impl(it)).array());
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(ByteBuff\u2026rt(it.toShort()).array())");
             var10000 = var10000.toUpperCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
@@ -2942,10 +3000,13 @@ public final class BdDetailInfoListNew {
          super(1);
       }
 
+      // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-LRDsOJo(long)" erzeugt (Duration ist Inline-Klasse);
+      // die Brücke invoke(Object) macht im Original checkcast kotlin/time/Duration + unbox-impl.
       @NotNull
-      public final String invoke$LRDsOJo(long it) {
-         long hour = KotlinBruecke.Duration_getInWholeHours$impl(it);
-         long minute = KotlinBruecke.Duration_getInWholeMinutes$impl(it) - KotlinBruecke.Duration_getInWholeHours$impl(it) * 60;
+      public final String invoke(@NotNull Duration it) {
+         long it$raw = KotlinBruecke.Duration_unbox$impl(it);
+         long hour = KotlinBruecke.Duration_getInWholeHours$impl(it$raw);
+         long minute = KotlinBruecke.Duration_getInWholeMinutes$impl(it$raw) - KotlinBruecke.Duration_getInWholeHours$impl(it$raw) * 60;
          String var7 = "%02d:%02d";
          Object[] var8 = new Object[]{hour, minute};
          var8 = var8;
@@ -3003,6 +3064,521 @@ public final class BdDetailInfoListNew {
          StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
          Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
          return var10000;
+      }
+   }
+
+   // ------------------------------------------------------------------------------------------
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenzen (kotlin.jvm.internal.FunctionReferenceImpl)
+   // und Property-Referenzen (kotlin.jvm.internal.PropertyReference1Impl). Diese Klassen hat der
+   // Decompiler nicht in diese Datei geschrieben, die Aufrufstellen verweisen aber auf sie.
+   // ------------------------------------------------------------------------------------------
+
+   static final class getPartNumber$1 extends FunctionReferenceImpl implements Function1 {
+      getPartNumber$1(Object receiver) {
+         super(1, receiver, BdFormatter.class, "formatPartNumber", "formatPartNumber(Ljava/lang/String;)Ljava/lang/String;", 0);
+      }
+
+      @NotNull
+      public final String invoke(@NotNull String p0) {
+         return ((BdFormatter)this.receiver).formatPartNumber(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((String)p0);
+      }
+   }
+
+   static final class getAbsCalibrationType$1 extends FunctionReferenceImpl implements Function1 {
+      getAbsCalibrationType$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translateAbsCalibrationType", "translateAbsCalibrationType(Ljava/lang/String;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull String p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translateAbsCalibrationType(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((String)p0);
+      }
+   }
+
+   static final class getFrontWheelSpeedSensorAssemblyTest$1 extends FunctionReferenceImpl implements Function1 {
+      getFrontWheelSpeedSensorAssemblyTest$1(Object receiver) {
+         super(1, receiver, AbsWssTestStatus.Companion.class, "fromBes3Repr", "fromBes3Repr(Lcom/bosch/ebike/bes3/messagebus/TestResultEnumType$TestResultEnum;)Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", 0);
+      }
+
+      @NotNull
+      public final AbsWssTestStatus invoke(@NotNull TestResultEnum p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((AbsWssTestStatus.Companion)this.receiver).fromBes3Repr(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((TestResultEnum)p0);
+      }
+   }
+
+   static final class getFrontWheelSpeedSensorAssemblyTest$2 extends FunctionReferenceImpl implements Function1 {
+      getFrontWheelSpeedSensorAssemblyTest$2(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AbsWssTestStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AbsWssTestStatus)p0);
+      }
+   }
+
+   static final class getRearWheelSpeedSensorAssemblyTest$1 extends FunctionReferenceImpl implements Function1 {
+      getRearWheelSpeedSensorAssemblyTest$1(Object receiver) {
+         super(1, receiver, AbsWssTestStatus.Companion.class, "fromBes3Repr", "fromBes3Repr(Lcom/bosch/ebike/bes3/messagebus/TestResultEnumType$TestResultEnum;)Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", 0);
+      }
+
+      @NotNull
+      public final AbsWssTestStatus invoke(@NotNull TestResultEnum p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((AbsWssTestStatus.Companion)this.receiver).fromBes3Repr(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((TestResultEnum)p0);
+      }
+   }
+
+   static final class getRearWheelSpeedSensorAssemblyTest$2 extends FunctionReferenceImpl implements Function1 {
+      getRearWheelSpeedSensorAssemblyTest$2(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AbsWssTestStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AbsWssTestStatus)p0);
+      }
+   }
+
+   static final class getFrontBrakeFoundation$1 extends FunctionReferenceImpl implements Function1 {
+      getFrontBrakeFoundation$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translateAbsFrontBrakeDiscCaliper", "translateAbsFrontBrakeDiscCaliper(Ljava/lang/String;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull String p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translateAbsFrontBrakeDiscCaliper(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((String)p0);
+      }
+   }
+
+   static final class getNumberOfChargeCycles$1 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getNumberOfChargeCycles$1 INSTANCE = new BdDetailInfoListNew.getNumberOfChargeCycles$1();
+
+      getNumberOfChargeCycles$1() {
+         super(1, Double.TYPE, "toInt", "intValue()I", 0);
+      }
+
+      @NotNull
+      public final Integer invoke(double p0) {
+         return (int)p0;
+      }
+
+      // Br\u00fccke wie im Original-Bytecode (Kotlin-Funktionsreferenz mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
+   }
+
+   static final class getBatteryStatusBcm$1 extends FunctionReferenceImpl implements Function1 {
+      getBatteryStatusBcm$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/bike/data/connectmodule/InternalBatteryStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull InternalBatteryStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((InternalBatteryStatus)p0);
+      }
+   }
+
+   static final class getAlarmFeatureSettingsMotionAlarm$1 extends FunctionReferenceImpl implements Function1 {
+      getAlarmFeatureSettingsMotionAlarm$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/bike/data/connectmodule/AlarmFeatureSetting;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AlarmFeatureSetting p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AlarmFeatureSetting)p0);
+      }
+   }
+
+   static final class getAlarmFeatureSettingsSignificantMotionAlarm$1 extends FunctionReferenceImpl implements Function1 {
+      getAlarmFeatureSettingsSignificantMotionAlarm$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/bike/data/connectmodule/AlarmFeatureSetting;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AlarmFeatureSetting p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AlarmFeatureSetting)p0);
+      }
+   }
+
+   static final class getPrimarySpeedSource$1 extends FunctionReferenceImpl implements Function1 {
+      getPrimarySpeedSource$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/bes3/messagebus/SpeedSourceConfigurationEnumType$SpeedSourceConfigurationEnum;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull SpeedSourceConfigurationEnum p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((SpeedSourceConfigurationEnum)p0);
+      }
+   }
+
+   static final class getSecondarySpeedSource$2 extends FunctionReferenceImpl implements Function1 {
+      getSecondarySpeedSource$2(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/bes3/messagebus/SpeedSourceConfigurationEnumType$SpeedSourceConfigurationEnum;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull SpeedSourceConfigurationEnum p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((SpeedSourceConfigurationEnum)p0);
+      }
+   }
+
+   static final class getMultiPurposePowerPort$1 extends FunctionReferenceImpl implements Function1 {
+      getMultiPurposePowerPort$1(Object receiver) {
+         super(1, receiver, MultiPurposePortStatus.Companion.class, "of", "of(Lcom/bosch/ebike/bes3/messagebus/MultiPurposePortConfigurationEnumType$MultiPurposePortConfigurationEnum;)Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/application/configuration/MultiPurposePortStatus;", 0);
+      }
+
+      @NotNull
+      public final MultiPurposePortStatus invoke(@NotNull MultiPurposePortConfigurationEnum p0) {
+         return ((MultiPurposePortStatus.Companion)this.receiver).of(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((MultiPurposePortConfigurationEnum)p0);
+      }
+   }
+
+   static final class getMultiPurposePowerPort$2 extends FunctionReferenceImpl implements Function1 {
+      getMultiPurposePowerPort$2(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/application/configuration/MultiPurposePortStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull MultiPurposePortStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((MultiPurposePortStatus)p0);
+      }
+   }
+
+   static final class getMaximumAvailableMotorTorque$1 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getMaximumAvailableMotorTorque$1 INSTANCE = new BdDetailInfoListNew.getMaximumAvailableMotorTorque$1();
+
+      getMaximumAvailableMotorTorque$1() {
+         super(1, MaximumMotorTorque.class, "value", "value()D", 0);
+      }
+
+      @NotNull
+      public final Double invoke(@NotNull MaximumMotorTorque p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.value();
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((MaximumMotorTorque)p0);
+      }
+   }
+
+   static final class getMaximumAvailableMotorTorque$2 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getMaximumAvailableMotorTorque$2 INSTANCE = new BdDetailInfoListNew.getMaximumAvailableMotorTorque$2();
+
+      getMaximumAvailableMotorTorque$2() {
+         super(1, MathKt.class, "roundToLong", "roundToLong(D)J", 1);
+      }
+
+      @NotNull
+      public final Long invoke(double p0) {
+         return MathKt.roundToLong(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode (Kotlin-Funktionsreferenz mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
+   }
+
+   static final class getMaxAssistantSpeed$1 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getMaxAssistantSpeed$1 INSTANCE = new BdDetailInfoListNew.getMaxAssistantSpeed$1();
+
+      getMaxAssistantSpeed$1() {
+         super(1, Double.TYPE, "toInt", "intValue()I", 0);
+      }
+
+      @NotNull
+      public final Integer invoke(double p0) {
+         return (int)p0;
+      }
+
+      // Br\u00fccke wie im Original-Bytecode (Kotlin-Funktionsreferenz mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
+   }
+
+   static final class getMaxSpeed$1 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getMaxSpeed$1 INSTANCE = new BdDetailInfoListNew.getMaxSpeed$1();
+
+      getMaxSpeed$1() {
+         super(1, Double.TYPE, "toInt", "intValue()I", 0);
+      }
+
+      @NotNull
+      public final Integer invoke(double p0) {
+         return (int)p0;
+      }
+
+      // Br\u00fccke wie im Original-Bytecode (Kotlin-Funktionsreferenz mit primitivem Typ)
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
+   }
+
+   static final class getStartAssistModeConfiguration$1 extends FunctionReferenceImpl implements Function1 {
+      getStartAssistModeConfiguration$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/bes3/messagebus/StartAssistModePositionEnumType$StartAssistModePositionEnum;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull StartAssistModePositionEnum p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((StartAssistModePositionEnum)p0);
+      }
+   }
+
+   static final class getHighPowerPortConfigurableByIbd$1 extends PropertyReference1Impl {
+      public static final BdDetailInfoListNew.getHighPowerPortConfigurableByIbd$1 INSTANCE = new BdDetailInfoListNew.getHighPowerPortConfigurableByIbd$1();
+
+      getHighPowerPortConfigurableByIbd$1() {
+         super(Bes3OemPortConfiguration.class, "highPowerPortConfigurableByIbd", "getHighPowerPortConfigurableByIbd()Z", 0);
+      }
+
+      @Override
+      public Object get(Object p0) {
+         return ((Bes3OemPortConfiguration)p0).getHighPowerPortConfigurableByIbd();
+      }
+   }
+
+   static final class getLowPowerPortConfigurableByIbd$1 extends PropertyReference1Impl {
+      public static final BdDetailInfoListNew.getLowPowerPortConfigurableByIbd$1 INSTANCE = new BdDetailInfoListNew.getLowPowerPortConfigurableByIbd$1();
+
+      getLowPowerPortConfigurableByIbd$1() {
+         super(Bes3OemPortConfiguration.class, "lowPowerPortConfigurableByIbd", "getLowPowerPortConfigurableByIbd()Z", 0);
+      }
+
+      @Override
+      public Object get(Object p0) {
+         return ((Bes3OemPortConfiguration)p0).getLowPowerPortConfigurableByIbd();
+      }
+   }
+
+   static final class getMultiPurposePortConfigurableByIbd$1 extends PropertyReference1Impl {
+      public static final BdDetailInfoListNew.getMultiPurposePortConfigurableByIbd$1 INSTANCE = new BdDetailInfoListNew.getMultiPurposePortConfigurableByIbd$1();
+
+      getMultiPurposePortConfigurableByIbd$1() {
+         super(Bes3MultiPurposePortConfiguration.class, "multiPurposePortConfigurableByIbd", "getMultiPurposePortConfigurableByIbd()Z", 0);
+      }
+
+      @Override
+      public Object get(Object p0) {
+         return ((Bes3MultiPurposePortConfiguration)p0).getMultiPurposePortConfigurableByIbd();
+      }
+   }
+
+   static final class getComponentType$1 extends PropertyReference1Impl {
+      public static final BdDetailInfoListNew.getComponentType$1 INSTANCE = new BdDetailInfoListNew.getComponentType$1();
+
+      getComponentType$1() {
+         super(Bes2ComponentType.class, "name", "name()Ljava/lang/String;", 0);
+      }
+
+      @Override
+      public Object get(Object p0) {
+         return ((Bes2ComponentType)p0).name();
+      }
+   }
+
+   static final class getBes2AbsSynchronizationStatus$1 extends FunctionReferenceImpl implements Function1 {
+      getBes2AbsSynchronizationStatus$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2AbsSynchronizationStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull Bes2AbsSynchronizationStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((Bes2AbsSynchronizationStatus)p0);
+      }
+   }
+
+   static final class getAbsWssTestStatusFront$1 extends FunctionReferenceImpl implements Function1 {
+      getAbsWssTestStatusFront$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AbsWssTestStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AbsWssTestStatus)p0);
+      }
+   }
+
+   static final class getAbsWssTestStatusBack$1 extends FunctionReferenceImpl implements Function1 {
+      getAbsWssTestStatusBack$1(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull AbsWssTestStatus p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((AbsWssTestStatus)p0);
+      }
+   }
+
+   static final class getLanguage$1 extends FunctionReferenceImpl implements Function1 {
+      public static final BdDetailInfoListNew.getLanguage$1 INSTANCE = new BdDetailInfoListNew.getLanguage$1();
+
+      getLanguage$1() {
+         super(1, SystemLanguage.class, "fromLocaleString", "fromLocaleString(Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/translation/SystemLanguage;", 0);
+      }
+
+      @NotNull
+      public final SystemLanguage invoke(@NotNull String p0) {
+         return SystemLanguage.fromLocaleString(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((String)p0);
+      }
+   }
+
+   static final class getLanguage$2 extends FunctionReferenceImpl implements Function1 {
+      getLanguage$2(Object receiver) {
+         super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/translation/SystemLanguage;)Ljavafx/beans/binding/StringBinding;", 0);
+      }
+
+      @NotNull
+      public final StringBinding invoke(@NotNull SystemLanguage p0) {
+         return ((ConfigurationDetailsI18n)this.receiver).translate(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((SystemLanguage)p0);
+      }
+   }
+
+   static final class getBleMacAddress$1 extends FunctionReferenceImpl implements Function1 {
+      getBleMacAddress$1(Object receiver) {
+         super(1, receiver, BdFormatter.class, "macToString", "macToString([B)Ljava/lang/String;", 0);
+      }
+
+      @NotNull
+      public final String invoke(@NotNull byte[] p0) {
+         return ((BdFormatter)this.receiver).macToString(p0);
+      }
+
+      // Br\u00fccke wie im Original-Bytecode
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke((byte[])p0);
       }
    }
 }

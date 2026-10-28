@@ -86,7 +86,7 @@ public final class UpdatePlanMut {
          Object var16;
          Map var17;
          ComponentPlanState state;
-         BikeUpdateComponentInfo var24;
+         Object var24;
          label17: {
             Entry it$iv$iv = (Entry)element$iv$iv$iv;
             Map var13 = destination$iv$iv;
@@ -100,7 +100,7 @@ public final class UpdatePlanMut {
             state = (ComponentPlanState)var15.getValue();
             var24 = (BikeUpdateComponentInfo)it.get(c);
             if (var24 != null) {
-               TYPE_VARIANT var23 = var24.getTypeVariant();
+               TYPE_VARIANT var23 = ((BikeUpdateComponentInfo)var24).getTypeVariant();
                if (var23 != null) {
                   var24 = var23.getType();
                   break label17;

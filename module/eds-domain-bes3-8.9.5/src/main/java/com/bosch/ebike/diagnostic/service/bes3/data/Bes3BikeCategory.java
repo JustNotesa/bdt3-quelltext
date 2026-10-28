@@ -80,6 +80,30 @@ public enum Bes3BikeCategory {
       };
    }
 
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (Enum-Ebene, $EnumSwitchMapping$0 = Ordinal dieses Enums)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[Bes3BikeCategory.values().length];
+         var0[Bes3BikeCategory.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
+         var0[Bes3BikeCategory.CITY.ordinal()] = 2;
+         var0[Bes3BikeCategory.TREKKING.ordinal()] = 3;
+         var0[Bes3BikeCategory.M_T_B_TOUR.ordinal()] = 4;
+         var0[Bes3BikeCategory.M_T_B_TRAIL.ordinal()] = 5;
+         var0[Bes3BikeCategory.ROAD.ordinal()] = 6;
+         var0[Bes3BikeCategory.GRAVEL.ordinal()] = 7;
+         var0[Bes3BikeCategory.KIDS.ordinal()] = 8;
+         var0[Bes3BikeCategory.CARGO.ordinal()] = 9;
+         var0[Bes3BikeCategory.FLEET.ordinal()] = 10;
+         var0[Bes3BikeCategory.OTHERS.ordinal()] = 11;
+         var0[Bes3BikeCategory.E_CARGO_LONG_TAIL.ordinal()] = 12;
+         var0[Bes3BikeCategory.UNRECOGNIZED.ordinal()] = 13;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @Metadata(
       mv = {1, 7, 1},
       k = 1,

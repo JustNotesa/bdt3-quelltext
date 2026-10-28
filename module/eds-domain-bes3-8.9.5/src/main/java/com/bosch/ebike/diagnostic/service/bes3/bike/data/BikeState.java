@@ -4,6 +4,7 @@ import com.bosch.ebike.diagnostic.common.common.ErrorResult;
 import com.bosch.ebike.diagnostic.common.common.either.Either;
 import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +32,12 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public interface BikeState<T> extends StateFlow<T> {
+   // REKONSTRUIERT: Flow.collect und SharedFlow.collect haben in Java dieselbe Erasure, aber
+   // unterschiedliche generische Signaturen (Continuation<? super Unit> vs. Continuation<?>);
+   // Kotlin erlaubt das, Java nicht. Eigene rohe Deklaration loest den Namenskonflikt und
+   // ueberschreibt beide Methoden (Erasure-Regel JLS 8.4.2) - Verhalten unveraendert.
+   Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion);
+
    @Nullable
    Object forceUpdate(boolean var1, @NotNull Continuation<? super Either<ErrorResult, T>> var2);
 

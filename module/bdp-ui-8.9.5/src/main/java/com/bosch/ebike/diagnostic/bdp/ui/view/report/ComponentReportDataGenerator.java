@@ -4,6 +4,8 @@ import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.Diagn
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Component;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ComponentRuntimeState;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ComponentStateWrapper;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ble.BleDevice;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ble.BoschBleDevice;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.session.UserAddress.DataPoints.CurrentRole;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BikeComponentIssue;
@@ -26,6 +28,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.data.details.BdComponentDataWrapper;
 import com.bosch.ebike.diagnostic.bdp.ui.service.productname.DiagnosableProductNameProvider;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
 import com.bosch.ebike.diagnostic.common.common.data.RoleType;
+import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE;
 import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT;
 import com.google.inject.Inject;
 import java.time.Instant;
@@ -114,114 +117,61 @@ public class ComponentReportDataGenerator {
    private void fillComponentSpecificInformation(
       Diagnosable diagnosable, ComponentReportData componentReportData, TYPE_VARIANT typeVariant, boolean isDealerReport, RoleType currentRole
    ) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE; with value 12
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.SwitchExprent.toJava(SwitchExprent.java:105)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.getCastedExprent(ExprProcessor.java:1054)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent.toJava(AssignmentExprent.java:161)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.listToJava(ExprProcessor.java:925)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.BasicBlockStatement.toJava(BasicBlockStatement.java:87)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.IfStatement.toJava(IfStatement.java:238)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 000: aload 2
-      // 001: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/report/reportdata/ComponentReportData.getComponentDataMap ()Ljava/util/Map;
-      // 004: astore 6
-      // 006: aload 3
-      // 007: ifnull 102
-      // 00a: aload 3
-      // 00b: invokevirtual com/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE_VARIANT.getType ()Lcom/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE;
-      // 00e: astore 7
-      // 010: aload 7
-      // 012: ifnull 021
-      // 015: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator$1.$SwitchMap$com$bosch$ebike$diagnostic$common$common$data$TypeVariant$TYPE [I
-      // 018: aload 7
-      // 01a: invokevirtual com/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE.ordinal ()I
-      // 01d: iaload
-      // 01e: goto 022
-      // 021: bipush -1
-      // 022: tableswitch 70 -1 12 221 70 78 94 129 149 165 181 197 217 221 221 221 221
-      // 068: new java/lang/IncompatibleClassChangeError
-      // 06b: dup
-      // 06c: invokespecial java/lang/IncompatibleClassChangeError.<init> ()V
-      // 06f: athrow
-      // 070: aload 0
-      // 071: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 074: iload 4
-      // 076: aload 5
-      // 078: aload 6
-      // 07a: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBrcInformationMap (ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 07d: goto 100
-      // 080: aload 0
-      // 081: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 084: iload 4
-      // 086: aload 5
-      // 088: aload 0
-      // 089: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.bus Lcom/bosch/ebike/diagnostic/common/bus/Bus;
-      // 08c: getstatic com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$DriveUnit.INSTANCE Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$DriveUnit;
-      // 08f: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$DriveUnit.getDataPoints ()Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$DriveUnit$DriveUnitDataPoints;
-      // 092: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$DriveUnit$DriveUnitDataPoints.getProductCode ()Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/BikeDataPoint;
-      // 095: invokevirtual com/bosch/ebike/diagnostic/common/bus/Bus.read (Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;)Ljava/lang/Object;
-      // 098: checkcast java/lang/String
-      // 09b: aload 6
-      // 09d: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBduInformationMap (ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/lang/String;Ljava/util/Map;)Ljava/util/Map;
-      // 0a0: goto 100
-      // 0a3: aload 0
-      // 0a4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 0a7: aload 1
-      // 0a8: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$Battery
-      // 0ab: iload 4
-      // 0ad: aload 5
-      // 0af: aload 6
-      // 0b1: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBbpInformationMap (Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$Battery;ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 0b4: goto 100
-      // 0b7: aload 0
-      // 0b8: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 0bb: iload 4
-      // 0bd: aload 5
-      // 0bf: aload 6
-      // 0c1: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBhuInformationMap (ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 0c4: goto 100
-      // 0c7: aload 0
-      // 0c8: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 0cb: iload 4
-      // 0cd: aload 5
-      // 0cf: aload 6
-      // 0d1: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBasInformationMap (ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 0d4: goto 100
-      // 0d7: aload 0
-      // 0d8: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 0db: iload 4
-      // 0dd: aload 5
-      // 0df: aload 6
-      // 0e1: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBcmInformationMap (ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 0e4: goto 100
-      // 0e7: aload 0
-      // 0e8: getfield com/bosch/ebike/diagnostic/bdp/ui/view/report/ComponentReportDataGenerator.wrapper Lcom/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper;
-      // 0eb: aload 1
-      // 0ec: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice
-      // 0ef: iload 4
-      // 0f1: aload 5
-      // 0f3: aload 6
-      // 0f5: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/data/details/BdComponentDataWrapper.fillBleInformationMap (Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice;ZLcom/bosch/ebike/diagnostic/common/common/data/RoleType;Ljava/util/Map;)Ljava/util/Map;
-      // 0f8: goto 100
-      // 0fb: aconst_null
-      // 0fc: goto 100
-      // 0ff: aconst_null
-      // 100: astore 6
-      // 102: aload 2
-      // 103: aload 6
-      // 105: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/report/reportdata/ComponentReportData.setComponentDataMap (Ljava/util/Map;)V
-      // 108: return
+      // Rekonstruiert aus dem Bytecode (javap): je Komponententyp wird die passende Fill-Methode des
+      // Wrappers aufgerufen. Nicht unterstuetzte Typen (THIRD_PARTY_DEVICE, BES2_*) setzen die Datenkarte
+      // auf null, ein null-Typ ebenfalls. Der Default-Zweig entspricht dem Original (IncompatibleClassChangeError).
+      Map<String, String> componentDataMap = componentReportData.getComponentDataMap();
+      if (typeVariant != null) {
+         TYPE type = typeVariant.getType();
+         if (type != null) {
+            switch (type) {
+               case REMOTE_CONTROL: {
+                  componentDataMap = this.wrapper.fillBrcInformationMap(isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case DRIVE_UNIT: {
+                  componentDataMap = this.wrapper.fillBduInformationMap(
+                     isDealerReport, currentRole, this.bus.read(Components.DriveUnit.INSTANCE.getDataPoints().getProductCode()), componentDataMap
+                  );
+                  break;
+               }
+               case BATTERY: {
+                  componentDataMap = this.wrapper.fillBbpInformationMap((Components.Battery) diagnosable, isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case DISPLAY: {
+                  componentDataMap = this.wrapper.fillBhuInformationMap(isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case ANTI_LOCK_BRAKE_SYSTEM: {
+                  componentDataMap = this.wrapper.fillBasInformationMap(isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case CONNECT_MODULE: {
+                  componentDataMap = this.wrapper.fillBcmInformationMap(isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case BOSCH_BLE_DEVICE: {
+                  componentDataMap = this.wrapper.fillBleInformationMap((BleDevice) diagnosable, isDealerReport, currentRole, componentDataMap);
+                  break;
+               }
+               case THIRD_PARTY_DEVICE:
+               case BES2_DISPLAY:
+               case BES2_MOTOR:
+               case BES2_BATTERY:
+               case BES2_ANTI_LOCK_BRAKE_SYSTEM: {
+                  componentDataMap = null;
+                  break;
+               }
+               default:
+                  throw new IncompatibleClassChangeError();
+            }
+         } else {
+            componentDataMap = null;
+         }
+      }
+
+      componentReportData.setComponentDataMap(componentDataMap);
    }
 
    private RoleType getCurrentRole() {

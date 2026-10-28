@@ -235,60 +235,32 @@ public class ProductionWssTestPopupViewModel extends BdSimplePopupViewModelBase 
    }
 
    private void setWheelResultIcon(ObjectProperty<BdIcon> wheelResultIcon, ObjectProperty<Paint> wheelResultIconColor, TestResultEnum testResult) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/bes3/messagebus/TestResultEnumType$TestResultEnum; with value 5
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 00: aload 3
-      // 01: astore 4
-      // 03: aload 4
-      // 05: ifnull 14
-      // 08: getstatic com/bosch/ebike/diagnostic/bdp/ui/popup/productionwsstestpopup/ProductionWssTestPopupViewModel$1.$SwitchMap$com$bosch$ebike$bes3$messagebus$TestResultEnumType$TestResultEnum [I
-      // 0b: aload 4
-      // 0d: invokevirtual com/bosch/ebike/bes3/messagebus/TestResultEnumType$TestResultEnum.ordinal ()I
-      // 10: iaload
-      // 11: goto 15
-      // 14: bipush -1
-      // 15: tableswitch 120 -1 5 103 120 43 43 43 83 103
-      // 40: aload 0
-      // 41: getfield com/bosch/ebike/diagnostic/bdp/ui/popup/productionwsstestpopup/ProductionWssTestPopupViewModel.isFlashAllowedOnNegativ Ljavafx/beans/property/SimpleBooleanProperty;
-      // 44: invokevirtual javafx/beans/property/SimpleBooleanProperty.get ()Z
-      // 47: ifeq 54
-      // 4a: aload 1
-      // 4b: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.ALERT_WARNING_FILLED Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 4e: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 51: goto 8d
-      // 54: aload 1
-      // 55: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.ALERT_ERROR_FILLED Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 58: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 5b: aload 2
-      // 5c: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.ERROR Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 5f: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 62: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 65: goto 8d
-      // 68: aload 1
-      // 69: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.ALERT_SUCCESS_FILLED Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 6c: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 6f: aload 2
-      // 70: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.OK Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 73: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 76: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 79: goto 8d
-      // 7c: aload 1
-      // 7d: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.QUESTION_FRAME Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 80: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 83: aload 2
-      // 84: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.BLACK Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 87: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 8a: invokevirtual javafx/beans/property/ObjectProperty.set (Ljava/lang/Object;)V
-      // 8d: return
+      // REKONSTRUIERT aus Bytecode: ProductionWssTestPopupViewModel.setWheelResultIcon
+      // $SwitchMap: FAILED=1, INCOMPLETE=2, UNRECOGNIZED=3, PASSED=4, PENDING=5 (TestResultEnum-Ordinal: FAILED=0, PASSED=1, PENDING=2, INCOMPLETE=3, UNRECOGNIZED=4)
+      if (testResult == null || testResult == TestResultEnum.PENDING) {
+         wheelResultIcon.set(BdIcon.QUESTION_FRAME);
+         wheelResultIconColor.set(BdColor.BLACK.get());
+      } else {
+         switch (testResult) {
+            case FAILED:
+            case INCOMPLETE:
+            case UNRECOGNIZED:
+               if (this.isFlashAllowedOnNegativ.get()) {
+                  wheelResultIcon.set(BdIcon.ALERT_WARNING_FILLED);
+               } else {
+                  wheelResultIcon.set(BdIcon.ALERT_ERROR_FILLED);
+                  wheelResultIconColor.set(BdColor.ERROR.get());
+               }
+
+               break;
+            case PASSED:
+               wheelResultIcon.set(BdIcon.ALERT_SUCCESS_FILLED);
+               wheelResultIconColor.set(BdColor.OK.get());
+               break;
+            default:
+               break;
+         }
+      }
    }
 
    ObservableStringValue frontWheelText() {

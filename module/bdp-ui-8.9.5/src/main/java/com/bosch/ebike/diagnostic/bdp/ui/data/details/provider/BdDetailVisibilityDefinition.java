@@ -31,6 +31,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @Metadata(
    mv = {1, 7, 1},
@@ -92,7 +93,7 @@ public abstract sealed class BdDetailVisibilityDefinition
    private final Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> condition;
 
    private BdDetailVisibilityDefinition(
-      Function4<? super List<? extends DiagnosticDetail<?>>, ? super Boolean, ? super Context, ? super Settings, Boolean> condition
+      Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> condition
    ) {
       this.condition = condition;
    }
@@ -154,7 +155,7 @@ public abstract sealed class BdDetailVisibilityDefinition
          }
 
          @NotNull
-         public final Boolean invoke(@NotNull List<? extends DiagnosticDetail<?>> var1, boolean var2, @NotNull Context var3, @NotNull Settings var4) {
+         public final Boolean invoke(@NotNull List<? extends DiagnosticDetail<?>> var1, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4) {
             Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
             Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
@@ -304,7 +305,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -387,7 +388,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean isCustomerReport, @NotNull Context context, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(context, "context");
@@ -469,7 +470,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -551,7 +552,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -634,7 +635,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -643,6 +644,7 @@ public abstract sealed class BdDetailVisibilityDefinition
             Iterator var8 = var7.iterator();
 
             Object var14;
+            boolean var13;
             while (true) {
                if (!var8.hasNext()) {
                   var14 = null;
@@ -732,7 +734,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -815,7 +817,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -898,7 +900,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
@@ -907,6 +909,7 @@ public abstract sealed class BdDetailVisibilityDefinition
             Iterator var8 = var7.iterator();
 
             Object var14;
+            boolean var13;
             while (true) {
                if (!var8.hasNext()) {
                   var14 = null;
@@ -996,7 +999,7 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, boolean isCustomerReport, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context var3, @NotNull Settings var4
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");

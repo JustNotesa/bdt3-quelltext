@@ -116,13 +116,11 @@ public final class Bes3OemPortConfiguration {
    public int hashCode() {
       int result = this.productCode == null ? 0 : this.productCode.hashCode();
       int var10000 = result * 31;
-      byte var10001 = (byte)(this.lowPowerPortConfigurableByIbd ? 1 : 0);
 
-      result = var10000 + var10001;
+      result = var10000 + (this.lowPowerPortConfigurableByIbd ? 1 : 0);
       var10000 = result * 31;
-      var10001 = this.highPowerPortConfigurableByIbd ? 1 : 0;
 
-      return var10000 + var10001;
+      return var10000 + (this.highPowerPortConfigurableByIbd ? 1 : 0);
    }
 
    @Override

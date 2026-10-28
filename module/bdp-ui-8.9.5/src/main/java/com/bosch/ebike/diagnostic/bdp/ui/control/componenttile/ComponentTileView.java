@@ -361,47 +361,32 @@ public class ComponentTileView extends BdView<ComponentTileViewModel> {
       this.configureStatusIconAlignment(this.viewModel.statusIconAlignmentProperty().getValue());
    }
 
+   // REKONSTRUIERT aus Bytecode (ComponentTileView.configureStatusIconAlignment(javafx.geometry.Pos)):
+   // Kotlin-when ueber Pos mit SwitchMap: TOP_LEFT/CENTER_LEFT/BOTTOM_LEFT/BASELINE_LEFT -> links,
+   // TOP_RIGHT/CENTER_RIGHT/BOTTOM_RIGHT/BASELINE_RIGHT -> rechts, sonst (und null) nichts.
    private void configureStatusIconAlignment(Pos value) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Ljavafx/geometry/Pos; with value 1
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 00: aload 1
-      // 01: astore 2
-      // 02: aload 2
-      // 03: ifnull 11
-      // 06: getstatic com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView$1.$SwitchMap$javafx$geometry$Pos [I
-      // 09: aload 2
-      // 0a: invokevirtual javafx/geometry/Pos.ordinal ()I
-      // 0d: iaload
-      // 0e: goto 12
-      // 11: bipush -1
-      // 12: tableswitch 93 -1 8 90 93 54 54 54 54 72 72 72 72
-      // 48: aload 0
-      // 49: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statusIcons Ljavafx/scene/layout/VBox;
-      // 4c: getstatic javafx/geometry/Pos.CENTER_LEFT Ljavafx/geometry/Pos;
-      // 4f: invokevirtual javafx/scene/layout/VBox.setAlignment (Ljavafx/geometry/Pos;)V
-      // 52: aload 0
-      // 53: bipush 1
-      // 54: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.configureStatusIconAlignment (Z)V
-      // 57: goto 6f
-      // 5a: aload 0
-      // 5b: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statusIcons Ljavafx/scene/layout/VBox;
-      // 5e: getstatic javafx/geometry/Pos.CENTER_RIGHT Ljavafx/geometry/Pos;
-      // 61: invokevirtual javafx/scene/layout/VBox.setAlignment (Ljavafx/geometry/Pos;)V
-      // 64: aload 0
-      // 65: bipush 0
-      // 66: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.configureStatusIconAlignment (Z)V
-      // 69: goto 6f
-      // 6c: goto 6f
-      // 6f: return
+      if (value == null) {
+         return;
+      }
+
+      switch (value) {
+         case TOP_LEFT:
+         case CENTER_LEFT:
+         case BOTTOM_LEFT:
+         case BASELINE_LEFT:
+            this.statusIcons.setAlignment(Pos.CENTER_LEFT);
+            this.configureStatusIconAlignment(true);
+            break;
+         case TOP_RIGHT:
+         case CENTER_RIGHT:
+         case BOTTOM_RIGHT:
+         case BASELINE_RIGHT:
+            this.statusIcons.setAlignment(Pos.CENTER_RIGHT);
+            this.configureStatusIconAlignment(false);
+            break;
+         default:
+            break;
+      }
    }
 
    private void configureStatusIconAlignment(boolean left) {
@@ -519,203 +504,40 @@ public class ComponentTileView extends BdView<ComponentTileViewModel> {
       }
    }
 
+   // REKONSTRUIERT aus Bytecode (ComponentTileView.configureColorState(ComponentTestState)):
+   // Kotlin-when ueber ComponentTestState; null -> "NONE"-Darstellung (wie configureColorState(ComponentStateWrapper)),
+   // sonst je Testzustand Polygon-Fuellung, Icon und Style-Klassen von icoState/txtState.
    void configureColorState(ComponentTestState state) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState; with value 1
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 000: aload 1
-      // 001: astore 2
-      // 002: aload 2
-      // 003: ifnull 011
-      // 006: getstatic com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView$1.$SwitchMap$com$bosch$ebike$diagnostic$base$domain$framework$bus$addresses$bike$components$ComponentTestState [I
-      // 009: aload 2
-      // 00a: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState.ordinal ()I
-      // 00d: iaload
-      // 00e: goto 012
-      // 011: bipush -1
-      // 012: tableswitch 393 -1 3 304 393 34 126 215
-      // 034: aload 0
-      // 035: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statePolygon Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon;
-      // 038: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.TRANSPARENT Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 03b: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 03e: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon.setFill (Ljavafx/scene/paint/Paint;)V
-      // 041: aload 0
-      // 042: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 045: aload 0
-      // 046: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.stateToIcon Ljava/util/Map;
-      // 049: getstatic com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState.NOT_TESTED Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState;
-      // 04c: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
-      // 051: checkcast com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon
-      // 054: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 057: aload 0
-      // 058: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 05b: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 05e: bipush 2
-      // 05f: anewarray 674
-      // 062: dup
-      // 063: bipush 0
-      // 064: ldc "bd-font-size--24"
-      // 066: aastore
-      // 067: dup
-      // 068: bipush 1
-      // 069: ldc "bd-fill--gray-80"
-      // 06b: aastore
-      // 06c: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 071: pop
-      // 072: aload 0
-      // 073: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.txtState Lcom/bosch/ebike/diagnostic/base/ui/control/BdText;
-      // 076: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdText.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 079: bipush 2
-      // 07a: anewarray 674
-      // 07d: dup
-      // 07e: bipush 0
-      // 07f: ldc "bd-font-size--16"
-      // 081: aastore
-      // 082: dup
-      // 083: bipush 1
-      // 084: ldc "bd-fill--gray-80"
-      // 086: aastore
-      // 087: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 08c: pop
-      // 08d: goto 19b
-      // 090: aload 0
-      // 091: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statePolygon Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon;
-      // 094: getstatic com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.FILL_COMPLETE Ljavafx/scene/paint/Paint;
-      // 097: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon.setFill (Ljavafx/scene/paint/Paint;)V
-      // 09a: aload 0
-      // 09b: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 09e: aload 0
-      // 09f: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.stateToIcon Ljava/util/Map;
-      // 0a2: getstatic com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState.TESTS_COMPLETE Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState;
-      // 0a5: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
-      // 0aa: checkcast com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon
-      // 0ad: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 0b0: aload 0
-      // 0b1: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 0b4: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 0b7: bipush 2
-      // 0b8: anewarray 674
-      // 0bb: dup
-      // 0bc: bipush 0
-      // 0bd: ldc "bd-font-size--24"
-      // 0bf: aastore
-      // 0c0: dup
-      // 0c1: bipush 1
-      // 0c2: ldc "bd-fill--black"
-      // 0c4: aastore
-      // 0c5: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 0ca: pop
-      // 0cb: aload 0
-      // 0cc: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.txtState Lcom/bosch/ebike/diagnostic/base/ui/control/BdText;
-      // 0cf: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdText.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 0d2: bipush 2
-      // 0d3: anewarray 674
-      // 0d6: dup
-      // 0d7: bipush 0
-      // 0d8: ldc "bd-font-size--16"
-      // 0da: aastore
-      // 0db: dup
-      // 0dc: bipush 1
-      // 0dd: ldc "bd-fill--black"
-      // 0df: aastore
-      // 0e0: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 0e5: pop
-      // 0e6: goto 19b
-      // 0e9: aload 0
-      // 0ea: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statePolygon Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon;
-      // 0ed: getstatic com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.FILL_RUNNING Ljavafx/scene/paint/Paint;
-      // 0f0: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon.setFill (Ljavafx/scene/paint/Paint;)V
-      // 0f3: aload 0
-      // 0f4: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 0f7: aload 0
-      // 0f8: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.stateToIcon Ljava/util/Map;
-      // 0fb: getstatic com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState.TEST_RUNNING Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentTestState;
-      // 0fe: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
-      // 103: checkcast com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon
-      // 106: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 109: aload 0
-      // 10a: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 10d: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 110: bipush 2
-      // 111: anewarray 674
-      // 114: dup
-      // 115: bipush 0
-      // 116: ldc "bd-font-size--24"
-      // 118: aastore
-      // 119: dup
-      // 11a: bipush 1
-      // 11b: ldc "bd-fill--black"
-      // 11d: aastore
-      // 11e: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 123: pop
-      // 124: aload 0
-      // 125: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.txtState Lcom/bosch/ebike/diagnostic/base/ui/control/BdText;
-      // 128: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdText.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 12b: bipush 2
-      // 12c: anewarray 674
-      // 12f: dup
-      // 130: bipush 0
-      // 131: ldc "bd-font-size--16"
-      // 133: aastore
-      // 134: dup
-      // 135: bipush 1
-      // 136: ldc "bd-fill--black"
-      // 138: aastore
-      // 139: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 13e: pop
-      // 13f: goto 19b
-      // 142: aload 0
-      // 143: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.statePolygon Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon;
-      // 146: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.TRANSPARENT Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 149: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 14c: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/polygon/BdTilePolygon.setFill (Ljavafx/scene/paint/Paint;)V
-      // 14f: aload 0
-      // 150: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 153: aload 0
-      // 154: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.stateToIcon Ljava/util/Map;
-      // 157: getstatic com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentRuntimeState.NONE Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ComponentRuntimeState;
-      // 15a: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
-      // 15f: checkcast com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon
-      // 162: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 165: aload 0
-      // 166: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.icoState Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView;
-      // 169: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconView.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 16c: bipush 2
-      // 16d: anewarray 674
-      // 170: dup
-      // 171: bipush 0
-      // 172: ldc "bd-font-size--24"
-      // 174: aastore
-      // 175: dup
-      // 176: bipush 1
-      // 177: ldc "bd-fill--white"
-      // 179: aastore
-      // 17a: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 17f: pop
-      // 180: aload 0
-      // 181: getfield com/bosch/ebike/diagnostic/bdp/ui/control/componenttile/ComponentTileView.txtState Lcom/bosch/ebike/diagnostic/base/ui/control/BdText;
-      // 184: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/BdText.getStyleClass ()Ljavafx/collections/ObservableList;
-      // 187: bipush 2
-      // 188: anewarray 674
-      // 18b: dup
-      // 18c: bipush 0
-      // 18d: ldc "bd-font-size--16"
-      // 18f: aastore
-      // 190: dup
-      // 191: bipush 1
-      // 192: ldc "bd-fill--black"
-      // 194: aastore
-      // 195: invokeinterface javafx/collections/ObservableList.setAll ([Ljava/lang/Object;)Z 2
-      // 19a: pop
-      // 19b: return
+      if (state == null) {
+         this.statePolygon.setFill(BdColor.TRANSPARENT.get());
+         this.icoState.setIcon(this.stateToIcon.get(ComponentRuntimeState.NONE));
+         this.icoState.getStyleClass().setAll("bd-font-size--24", "bd-fill--white");
+         this.txtState.getStyleClass().setAll("bd-font-size--16", "bd-fill--black");
+         return;
+      }
+
+      switch (state) {
+         case NOT_TESTED:
+            this.statePolygon.setFill(BdColor.TRANSPARENT.get());
+            this.icoState.setIcon(this.stateToIcon.get(ComponentTestState.NOT_TESTED));
+            this.icoState.getStyleClass().setAll("bd-font-size--24", "bd-fill--gray-80");
+            this.txtState.getStyleClass().setAll("bd-font-size--16", "bd-fill--gray-80");
+            break;
+         case TESTS_COMPLETE:
+            this.statePolygon.setFill(FILL_COMPLETE);
+            this.icoState.setIcon(this.stateToIcon.get(ComponentTestState.TESTS_COMPLETE));
+            this.icoState.getStyleClass().setAll("bd-font-size--24", "bd-fill--black");
+            this.txtState.getStyleClass().setAll("bd-font-size--16", "bd-fill--black");
+            break;
+         case TEST_RUNNING:
+            this.statePolygon.setFill(FILL_RUNNING);
+            this.icoState.setIcon(this.stateToIcon.get(ComponentTestState.TEST_RUNNING));
+            this.icoState.getStyleClass().setAll("bd-font-size--24", "bd-fill--black");
+            this.txtState.getStyleClass().setAll("bd-font-size--16", "bd-fill--black");
+            break;
+         default:
+            break;
+      }
    }
 
    private void unknownState(String name) {

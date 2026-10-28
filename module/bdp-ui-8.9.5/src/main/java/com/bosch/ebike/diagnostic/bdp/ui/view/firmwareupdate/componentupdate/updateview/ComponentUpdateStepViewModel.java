@@ -452,126 +452,50 @@ public class ComponentUpdateStepViewModel implements BdViewModel {
          .subscribeToUpdateState(
             bikeGeneration,
             softwareUpdateStatus -> {
-               // $VF: Couldn't be decompiled
-               // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-               // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult$BikeUpdateFinishedReason; with value 1
-               //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-               //   at org.jetbrains.java.decompiler.main.ClassWriter.methodLambdaToJava(ClassWriter.java:1017)
-               //
-               // Bytecode:
-               // 000: aload 0
-               // 001: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.isShortenedFlashing ()Z
-               // 004: ifne 00d
-               // 007: aload 0
-               // 008: aload 2
-               // 009: aload 1
-               // 00a: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.handleLostComponents (Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress;Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/UpdatePlanMut;)V
-               // 00d: aload 0
-               // 00e: aload 2
-               // 00f: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.handleNeedForUserInteraction (Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress;)V
-               // 012: aload 0
-               // 013: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.componentUpdateStatusTilesViewModel Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/componentupdatestatus/ComponentUpdateStatusTilesViewModel;
-               // 016: aload 2
-               // 017: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/componentupdatestatus/ComponentUpdateStatusTilesViewModel.updateSoftwareUpdateStatus (Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress;)V
-               // 01a: aload 0
-               // 01b: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.progressBarProgressUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 01e: aload 2
-               // 01f: invokevirtual com/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress.getOverallProgress ()D
-               // 022: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
-               // 025: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 028: pop
-               // 029: aload 2
-               // 02a: invokevirtual com/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress.getUpdateFinished ()Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult;
-               // 02d: astore 3
-               // 02e: aload 3
-               // 02f: ifnull 039
-               // 032: aload 3
-               // 033: invokevirtual com/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult.getReason ()Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult$BikeUpdateFinishedReason;
-               // 036: goto 03a
-               // 039: aconst_null
-               // 03a: astore 4
-               // 03c: aload 4
-               // 03e: astore 5
-               // 040: aload 5
-               // 042: ifnull 051
-               // 045: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$1.$SwitchMap$com$bosch$ebike$diagnostic$feature$bikeupdate$data$BikeUpdateResult$BikeUpdateFinishedReason [I
-               // 048: aload 5
-               // 04a: invokevirtual com/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult$BikeUpdateFinishedReason.ordinal ()I
-               // 04d: iaload
-               // 04e: goto 052
-               // 051: bipush -1
-               // 052: tableswitch 201 -1 7 50 201 196 196 196 196 196 196 53
-               // 084: goto 11b
-               // 087: aload 0
-               // 088: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.calloutProperty ()Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-               // 08b: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.visibleProperty ()Ljavafx/beans/property/BooleanProperty;
-               // 08e: invokevirtual javafx/beans/property/BooleanProperty.get ()Z
-               // 091: ifeq 0ab
-               // 094: aload 0
-               // 095: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.progressBarStateUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 098: getstatic com/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State.WARNING Lcom/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State;
-               // 09b: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 09e: pop
-               // 09f: aload 0
-               // 0a0: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.statusMessageUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 0a3: aconst_null
-               // 0a4: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 0a7: pop
-               // 0a8: goto 104
-               // 0ab: aload 0
-               // 0ac: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.shortenedFlashingProperty Ljavafx/beans/property/BooleanProperty;
-               // 0af: invokevirtual javafx/beans/property/BooleanProperty.get ()Z
-               // 0b2: ifeq 0de
-               // 0b5: aload 0
-               // 0b6: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.progressBarStateUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 0b9: getstatic com/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State.SUCCESS Lcom/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State;
-               // 0bc: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 0bf: pop
-               // 0c0: aload 0
-               // 0c1: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.statusMessageUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 0c4: new kotlin/Pair
-               // 0c7: dup
-               // 0c8: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$StatusCategory.SHORTENED_SUCCESS Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$StatusCategory;
-               // 0cb: aload 0
-               // 0cc: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.textProperties Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewTexts;
-               // 0cf: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewTexts.bikeCanBeDisconnected ()Ljavafx/beans/binding/StringBinding; 1
-               // 0d4: invokespecial kotlin/Pair.<init> (Ljava/lang/Object;Ljava/lang/Object;)V
-               // 0d7: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 0da: pop
-               // 0db: goto 104
-               // 0de: aload 0
-               // 0df: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.progressBarStateUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 0e2: getstatic com/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State.SUCCESS Lcom/bosch/ebike/diagnostic/base/ui/control/progressbar/BdProgressBarBase$State;
-               // 0e5: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 0e8: pop
-               // 0e9: aload 0
-               // 0ea: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.statusMessageUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 0ed: new kotlin/Pair
-               // 0f0: dup
-               // 0f1: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$StatusCategory.SUCCESS Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$StatusCategory;
-               // 0f4: aload 0
-               // 0f5: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.textProperties Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewTexts;
-               // 0f8: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewTexts.flashSuccess ()Ljavafx/beans/binding/StringBinding; 1
-               // 0fd: invokespecial kotlin/Pair.<init> (Ljava/lang/Object;Ljava/lang/Object;)V
-               // 100: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 103: pop
-               // 104: aload 0
-               // 105: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.statusUpdater Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher;
-               // 108: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$Status.FLASH_SUCCESS Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel$Status;
-               // 10b: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/util/UiThreadDispatcher.callOnThread (Ljava/lang/Object;)Z
-               // 10e: pop
-               // 10f: aload 0
-               // 110: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.setPassiveTilesToCompleted ()V
-               // 113: goto 11b
-               // 116: aload 0
-               // 117: aload 3
-               // 118: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updateview/ComponentUpdateStepViewModel.handleError (Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateResult;)V
-               // 11b: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-               // 11e: areturn
+               // Rekonstruiert aus dem Bytecode (javap): die Reihenfolge der Aufrufe und die Zuordnung der
+               // BikeUpdateFinishedReason-Zweige entspricht dem Original.
+               if (!this.isShortenedFlashing()) {
+                  this.handleLostComponents(softwareUpdateStatus, planMut);
+               }
+
+               this.handleNeedForUserInteraction(softwareUpdateStatus);
+               this.componentUpdateStatusTilesViewModel.updateSoftwareUpdateStatus(softwareUpdateStatus);
+               this.progressBarProgressUpdater.callOnThread(softwareUpdateStatus.getOverallProgress());
+               BikeUpdateResult updateFinished = softwareUpdateStatus.getUpdateFinished();
+               BikeUpdateFinishedReason reason = updateFinished != null ? updateFinished.getReason() : null;
+               if (reason != null) {
+                  switch (reason) {
+                     case ALL_OK: {
+                        if (this.calloutProperty().visibleProperty().get()) {
+                           this.progressBarStateUpdater.callOnThread(State.WARNING);
+                           this.statusMessageUpdater.callOnThread(null);
+                        } else if (this.shortenedFlashingProperty.get()) {
+                           this.progressBarStateUpdater.callOnThread(State.SUCCESS);
+                           this.statusMessageUpdater.callOnThread(new Pair<>(ComponentUpdateStepViewModel.StatusCategory.SHORTENED_SUCCESS, this.textProperties.bikeCanBeDisconnected()));
+                        } else {
+                           this.progressBarStateUpdater.callOnThread(State.SUCCESS);
+                           this.statusMessageUpdater.callOnThread(new Pair<>(ComponentUpdateStepViewModel.StatusCategory.SUCCESS, this.textProperties.flashSuccess()));
+                        }
+
+                        this.statusUpdater.callOnThread(ComponentUpdateStepViewModel.Status.FLASH_SUCCESS);
+                        this.setPassiveTilesToCompleted();
+                        break;
+                     }
+                     case ERROR_LOW_BRC_CHARGE:
+                     case ERROR_LOW_BBP1_CHARGE:
+                     case ERROR_LOW_BBP2_CHARGE:
+                     case ERROR_COMPONENT_DISCONNECTED:
+                     case ERROR_TRANSFER_FAILED:
+                     case OTHER_ERROR: {
+                        this.handleError(updateFinished);
+                        break;
+                     }
+                     default:
+                        break;
+                  }
+               }
+
+               return Unit.INSTANCE;
             }
          );
    }

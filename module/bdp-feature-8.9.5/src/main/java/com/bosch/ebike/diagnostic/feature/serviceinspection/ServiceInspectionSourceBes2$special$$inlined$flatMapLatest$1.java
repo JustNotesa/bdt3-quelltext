@@ -63,7 +63,7 @@ public final class ServiceInspectionSourceBes2$special$$inlined$flatMapLatest$1
             int $i$a$$flatMapLatest$ServiceInspectionSourceBes2$connectedComponents$1 = 0;
             Iterable $this$map$iv = bes2Components;
             int $i$f$map = 0;
-            Collection $this$toTypedArray$iv$iv = $this$map$iv;
+            Iterable $this$toTypedArray$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             int $i$f$mapTo = 0;
 
@@ -78,7 +78,7 @@ public final class ServiceInspectionSourceBes2$special$$inlined$flatMapLatest$1
             $i$f$map = 0;
             $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
             int $i$f$toTypedArray = 0;
-            Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
+            Collection thisCollection$iv$iv = (Collection)$this$toTypedArray$iv$iv;
             Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
             if (var10000 == null) {
                throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");

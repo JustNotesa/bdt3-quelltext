@@ -40,10 +40,13 @@ public final class Bes3Services extends ServicesInitializer {
       @NotNull Bes3ProductNameService productNameService,
       @NotNull ButtonTestService buttonTestService
    ) {
+      // Java: super() muss die erste Anweisung sein - die Parameterpruefungen folgen daher danach.
+      // (Kotlin ruft super() ebenfalls am Ende, aber erst nach den Pruefungen; die Pruefungen selbst
+      //  bleiben unveraendert: gleiche Methode, gleiche Meldung, gleiche Exception.)
+      super(CollectionsKt.listOf(new AbstractService[]{bike, bikeSession, productNameService, buttonTestService}));
       Intrinsics.checkNotNullParameter(bike, "bike");
       Intrinsics.checkNotNullParameter(bikeSession, "bikeSession");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
       Intrinsics.checkNotNullParameter(buttonTestService, "buttonTestService");
-      super(CollectionsKt.listOf(new AbstractService[]{bike, bikeSession, productNameService, buttonTestService}));
    }
 }

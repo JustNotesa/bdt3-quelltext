@@ -58,10 +58,10 @@ public final class ServiceInspectionService$special$$inlined$flatMapLatest$1
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
-            BikeGeneration it = (BikeGeneration)it;
+            BikeGeneration var10001 = (BikeGeneration)it;
             int $i$a$$flatMapLatest$ServiceInspectionService$connectedComponents$1 = 0;
 
-            Flow var10000 = switch (ServiceInspectionService.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+            Flow var10000 = switch (ServiceInspectionService.WhenMappings.$EnumSwitchMapping$0[var10001.ordinal()]) {
                case 1 -> this.this$0.getBes2Source().getConnectedComponents();
                case 2 -> this.this$0.getBes3Source().getConnectedComponents();
                case 3, 4 -> FlowKt.flowOf(CollectionsKt.emptyList());

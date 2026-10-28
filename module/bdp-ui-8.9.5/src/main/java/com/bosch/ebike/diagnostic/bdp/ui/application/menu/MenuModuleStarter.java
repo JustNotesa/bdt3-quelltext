@@ -336,7 +336,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
    @Override
    protected void doInit() {
-      this.publisher.registerForUserActionEvents(MenuModuleStarter::doInit$lambda$0);
+      this.publisher.registerForUserActionEvents((UserActionEvent event) -> MenuModuleStarter.doInit$lambda$0(this, event));
       FlowKt.launchIn(FlowKt.onEach(this.generationService.getGeneration(), new MenuModuleStarter.doInit$2(this, null)), this.getScope());
       FlowKt.launchIn(FlowKt.onEach(BusFlowKt.busFlow(this.bus, IdConflict.INSTANCE), new MenuModuleStarter.doInit$3(this, null)), this.getScope());
       FlowKt.launchIn(
@@ -462,7 +462,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
    private final BooleanBinding createTileVisibilityBinding(StartTileProperty tileStateProperty) {
       Observable[] var2 = new Observable[]{tileStateProperty.tileStateProperty()};
-      BooleanBinding var10000 = Bindings.createBooleanBinding(MenuModuleStarter::createTileVisibilityBinding$lambda$1, var2);
+      BooleanBinding var10000 = Bindings.createBooleanBinding(() -> MenuModuleStarter.createTileVisibilityBinding$lambda$1(tileStateProperty), var2);
       Intrinsics.checkNotNullExpressionValue(var10000, "createBooleanBinding({ t\u2026erty.tileStateProperty())");
       return var10000;
    }
@@ -534,7 +534,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          .createSubNavigationMenuButton(MenuItem.SERVICE_INSPECTION, "btnServiceInspection", this.textProperties.bikeHistoryServiceInspection());
       BdMenuButton digitalServiceBookButton = this.factory
          .createSubNavigationMenuButton(MenuItem.SERVICE_BOOK, "btnServiceBook", this.textProperties.digitalServiceBook());
-      ListenerHandle.createReadableFor(this.isIdConflictPresent, MenuModuleStarter::createServiceMenu$lambda$2).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.isIdConflictPresent, (Boolean idIdConflict) -> MenuModuleStarter.createServiceMenu$lambda$2(digitalServiceBookButton, this, idIdConflict)).readAndSubscribe();
       BdMenuButton customerReportButton = this.factory
          .createSubNavigationMenuButton(MenuItem.REPORT_CUSTOMER, "btnClientReport", this.textProperties.bikeHistoryClientReport());
       BdMenuButton dealerReportButton = this.factory
@@ -951,11 +951,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$10 var3 = new MenuModuleStarter.doInit$10(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1003,7 +1003,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$10.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$10.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1070,11 +1070,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$11 var3 = new MenuModuleStarter.doInit$11(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$11)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1122,7 +1122,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$11.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$11.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1189,11 +1189,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$12 var3 = new MenuModuleStarter.doInit$12(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$12)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1241,7 +1241,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$12.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$12.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1297,11 +1297,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$13 var3 = new MenuModuleStarter.doInit$13(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$13)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
@@ -1363,11 +1363,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$14 var3 = new MenuModuleStarter.doInit$14(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$14)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1415,7 +1415,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$14.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$14.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1482,11 +1482,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$15 var3 = new MenuModuleStarter.doInit$15(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$15)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1534,7 +1534,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$15.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$15.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1601,11 +1601,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$16 var3 = new MenuModuleStarter.doInit$16(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$16)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1653,7 +1653,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$16.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$16.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1720,11 +1720,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$17 var3 = new MenuModuleStarter.doInit$17(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$17)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1772,7 +1772,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$17.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$17.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1839,7 +1839,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$18 var3 = new MenuModuleStarter.doInit$18(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1893,7 +1893,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$18.$1(this.this$0, this.$context, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$18.$1(this.this$0, this.$context, $completion);
          }
 
          @Nullable
@@ -1957,7 +1957,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new MenuModuleStarter.doInit$19(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$19(this.this$0, $completion);
       }
 
       @Nullable
@@ -2023,7 +2023,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$2 var3 = new MenuModuleStarter.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -2077,7 +2077,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2144,7 +2144,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$3 var3 = new MenuModuleStarter.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -2197,7 +2197,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2264,11 +2264,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$4 var3 = new MenuModuleStarter.doInit$4(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2316,7 +2316,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$4.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2383,11 +2383,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$5 var3 = new MenuModuleStarter.doInit$5(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2435,7 +2435,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$5.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2502,11 +2502,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$6 var3 = new MenuModuleStarter.doInit$6(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2554,7 +2554,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$6.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$6.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2621,11 +2621,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$7 var3 = new MenuModuleStarter.doInit$7(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2673,7 +2673,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$7.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$7.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2740,11 +2740,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$8 var3 = new MenuModuleStarter.doInit$8(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2792,7 +2792,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$8.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$8.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2859,11 +2859,11 @@ public final class MenuModuleStarter extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          MenuModuleStarter.doInit$9 var3 = new MenuModuleStarter.doInit$9(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((MenuModuleStarter.doInit$9)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2911,7 +2911,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new MenuModuleStarter.doInit$9.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new MenuModuleStarter.doInit$9.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

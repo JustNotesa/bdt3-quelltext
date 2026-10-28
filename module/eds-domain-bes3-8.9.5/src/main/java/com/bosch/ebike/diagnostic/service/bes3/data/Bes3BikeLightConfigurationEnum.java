@@ -59,6 +59,23 @@ public enum Bes3BikeLightConfigurationEnum {
       };
    }
 
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (Enum-Ebene, $EnumSwitchMapping$0 = Ordinal dieses Enums)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[Bes3BikeLightConfigurationEnum.values().length];
+         var0[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
+         var0[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
+         var0[Bes3BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
+         var0[Bes3BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
+         var0[Bes3BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
+         var0[Bes3BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @Metadata(
       mv = {1, 7, 1},
       k = 1,

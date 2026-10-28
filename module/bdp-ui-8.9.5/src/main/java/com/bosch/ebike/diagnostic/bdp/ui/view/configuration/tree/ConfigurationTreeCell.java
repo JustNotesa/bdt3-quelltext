@@ -159,170 +159,39 @@ public class ConfigurationTreeCell extends TreeCell<ConfigurationTreeItem> imple
    }
 
    private synchronized void updateMenuComposition() {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell$ItemType; with value 4
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 000: aload 0
-      // 001: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 004: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 007: invokeinterface javafx/collections/ObservableList.clear ()V 1
-      // 00c: aload 0
-      // 00d: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.itemTypeProperty Ljavafx/beans/property/ObjectProperty;
-      // 010: invokevirtual javafx/beans/property/ObjectProperty.get ()Ljava/lang/Object;
-      // 013: checkcast com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell$ItemType
-      // 016: astore 1
-      // 017: aload 1
-      // 018: astore 2
-      // 019: aload 2
-      // 01a: ifnull 028
-      // 01d: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell$1.$SwitchMap$com$bosch$ebike$diagnostic$bdp$ui$view$configuration$tree$ConfigurationTreeCell$ItemType [I
-      // 020: aload 2
-      // 021: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell$ItemType.ordinal ()I
-      // 024: iaload
-      // 025: goto 029
-      // 028: bipush -1
-      // 029: tableswitch 357 -1 4 357 357 39 59 191 357
-      // 050: aload 0
-      // 051: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 054: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 057: aload 0
-      // 058: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.deleteMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 05b: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 060: pop
-      // 061: goto 18e
-      // 064: aload 0
-      // 065: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 068: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 06b: aload 0
-      // 06c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.pasteMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 06f: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 074: pop
-      // 075: aload 0
-      // 076: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 079: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 07c: aload 0
-      // 07d: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.exportMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 080: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 085: pop
-      // 086: aload 0
-      // 087: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 08a: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 08d: aload 0
-      // 08e: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.retractFromProductionMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 091: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 096: pop
-      // 097: aload 0
-      // 098: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 09b: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 09e: aload 0
-      // 09f: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.releaseForProductionMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 0a2: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 0a7: pop
-      // 0a8: aload 0
-      // 0a9: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 0ac: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 0af: aload 0
-      // 0b0: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.propertiesMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 0b3: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 0b8: pop
-      // 0b9: aload 0
-      // 0ba: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.newFolderFeatureVisible Ljavafx/beans/property/BooleanProperty;
-      // 0bd: invokevirtual javafx/beans/property/BooleanProperty.get ()Z
-      // 0c0: ifeq 0d4
-      // 0c3: aload 0
-      // 0c4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 0c7: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 0ca: aload 0
-      // 0cb: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.newFolderItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 0ce: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 0d3: pop
-      // 0d4: aload 0
-      // 0d5: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 0d8: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 0db: aload 0
-      // 0dc: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.deleteMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 0df: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 0e4: pop
-      // 0e5: goto 18e
-      // 0e8: aload 0
-      // 0e9: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 0ec: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 0ef: aload 0
-      // 0f0: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.renameMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 0f3: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 0f8: pop
-      // 0f9: aload 0
-      // 0fa: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 0fd: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 100: aload 0
-      // 101: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.copyMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 104: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 109: pop
-      // 10a: aload 0
-      // 10b: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 10e: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 111: aload 0
-      // 112: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.cutMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 115: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 11a: pop
-      // 11b: aload 0
-      // 11c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 11f: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 122: aload 0
-      // 123: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.pasteMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 126: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 12b: pop
-      // 12c: aload 0
-      // 12d: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 130: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 133: aload 0
-      // 134: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.exportMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 137: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 13c: pop
-      // 13d: aload 0
-      // 13e: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 141: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 144: aload 0
-      // 145: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.retractFromProductionMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 148: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 14d: pop
-      // 14e: aload 0
-      // 14f: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 152: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 155: aload 0
-      // 156: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.releaseForProductionMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 159: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 15e: pop
-      // 15f: aload 0
-      // 160: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.newFolderFeatureVisible Ljavafx/beans/property/BooleanProperty;
-      // 163: invokevirtual javafx/beans/property/BooleanProperty.get ()Z
-      // 166: ifeq 17a
-      // 169: aload 0
-      // 16a: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 16d: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 170: aload 0
-      // 171: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.newFolderItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 174: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 179: pop
-      // 17a: aload 0
-      // 17b: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.menu Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu;
-      // 17e: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenu.getItems ()Ljavafx/collections/ObservableList;
-      // 181: aload 0
-      // 182: getfield com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.deleteMenuItem Lcom/bosch/ebike/diagnostic/base/ui/control/contextmenu/BdContextMenuItem;
-      // 185: invokeinterface javafx/collections/ObservableList.add (Ljava/lang/Object;)Z 2
-      // 18a: pop
-      // 18b: goto 18e
-      // 18e: aload 0
-      // 18f: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/configuration/tree/ConfigurationTreeCell.computeAndSetHasVisibleMenuItems ()V
-      // 192: return
+      // REKONSTRUIERT aus Bytecode: ConfigurationTreeCell.updateMenuComposition
+      // $SwitchMap: BRAND=1, RELEASE_SET=2, FOLDER=3, FILTER=4
+      this.menu.getItems().clear();
+      ConfigurationTreeCell.ItemType itemType = this.itemTypeProperty.get();
+      if (itemType == ConfigurationTreeCell.ItemType.BRAND) {
+         this.menu.getItems().add(this.deleteMenuItem);
+      } else if (itemType == ConfigurationTreeCell.ItemType.RELEASE_SET) {
+         this.menu.getItems().add(this.pasteMenuItem);
+         this.menu.getItems().add(this.exportMenuItem);
+         this.menu.getItems().add(this.retractFromProductionMenuItem);
+         this.menu.getItems().add(this.releaseForProductionMenuItem);
+         this.menu.getItems().add(this.propertiesMenuItem);
+         if (this.newFolderFeatureVisible.get()) {
+            this.menu.getItems().add(this.newFolderItem);
+         }
+
+         this.menu.getItems().add(this.deleteMenuItem);
+      } else if (itemType == ConfigurationTreeCell.ItemType.FOLDER) {
+         this.menu.getItems().add(this.renameMenuItem);
+         this.menu.getItems().add(this.copyMenuItem);
+         this.menu.getItems().add(this.cutMenuItem);
+         this.menu.getItems().add(this.pasteMenuItem);
+         this.menu.getItems().add(this.exportMenuItem);
+         this.menu.getItems().add(this.retractFromProductionMenuItem);
+         this.menu.getItems().add(this.releaseForProductionMenuItem);
+         if (this.newFolderFeatureVisible.get()) {
+            this.menu.getItems().add(this.newFolderItem);
+         }
+
+         this.menu.getItems().add(this.deleteMenuItem);
+      }
+
+      this.computeAndSetHasVisibleMenuItems();
    }
 
    protected EventHandler<ActionEvent> wrapIfCellIsValid(BiConsumer<ConfigurationTreeView, TreeItem<ConfigurationTreeItem>> action) {

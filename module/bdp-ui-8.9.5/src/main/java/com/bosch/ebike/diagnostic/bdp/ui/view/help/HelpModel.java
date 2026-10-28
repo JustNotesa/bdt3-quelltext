@@ -160,8 +160,19 @@ public final class HelpModel extends BdModuleModel {
       return this.mayUseServiceScreenShareProperty;
    }
 
+   /**
+    * Der Bytecode enthält hier zwei Methoden mit demselben Namen und unterschiedlichen
+    * Deskriptoren: die geerbte {@code BdModuleModel.isLoggedInProperty()} liefert
+    * {@code ReadOnlyObjectProperty<Boolean>}, die eigene {@code BooleanProperty}. Als
+    * public-Feldmethode wäre das in Java ein unzulässiges Überschreiben (anderer
+    * Rückgabetyp). Paket-private Sichtbarkeit genügt: {@code HelpModel} liegt in einem
+    * anderen Paket als {@code BdModuleModel}, daher wird die geerbte Methode nicht
+    * überschrieben, sondern nur verdeckt. Name, Parameter und Deskriptor
+    * ({@code ()Ljavafx/beans/property/BooleanProperty;}) bleiben unverändert, und alle
+    * Aufrufer liegen in diesem Paket ({@code HelpViewModel}, {@code HelpView}).
+    */
    @NotNull
-   public final BooleanProperty isLoggedInProperty() {
+   final BooleanProperty isLoggedInProperty() {
       return this.isLoggedInProperty;
    }
 
@@ -302,7 +313,7 @@ public final class HelpModel extends BdModuleModel {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -320,11 +331,11 @@ public final class HelpModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HelpModel.startSubscriptions$1 var3 = new HelpModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((HelpModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -372,7 +383,7 @@ public final class HelpModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new HelpModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new HelpModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -421,7 +432,7 @@ public final class HelpModel extends BdModuleModel {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -439,11 +450,11 @@ public final class HelpModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HelpModel.startSubscriptions$2 var3 = new HelpModel.startSubscriptions$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((HelpModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -491,7 +502,7 @@ public final class HelpModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new HelpModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new HelpModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -540,7 +551,7 @@ public final class HelpModel extends BdModuleModel {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -558,11 +569,11 @@ public final class HelpModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HelpModel.startSubscriptions$3 var3 = new HelpModel.startSubscriptions$3(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((HelpModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -610,7 +621,7 @@ public final class HelpModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new HelpModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new HelpModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -659,7 +670,7 @@ public final class HelpModel extends BdModuleModel {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -677,11 +688,11 @@ public final class HelpModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HelpModel.startSubscriptions$4 var3 = new HelpModel.startSubscriptions$4(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((HelpModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -729,7 +740,7 @@ public final class HelpModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new HelpModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new HelpModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable
@@ -778,7 +789,7 @@ public final class HelpModel extends BdModuleModel {
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+                  return (Continuation<Unit>)(Object)var3;
                }
                break;
             case 1:
@@ -796,11 +807,11 @@ public final class HelpModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HelpModel.startSubscriptions$5 var3 = new HelpModel.startSubscriptions$5(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((HelpModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -848,7 +859,7 @@ public final class HelpModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new HelpModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)(new HelpModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion));
          }
 
          @Nullable

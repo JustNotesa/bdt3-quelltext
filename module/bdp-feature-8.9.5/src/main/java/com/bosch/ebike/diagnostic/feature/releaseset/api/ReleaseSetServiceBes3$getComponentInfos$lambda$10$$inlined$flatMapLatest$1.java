@@ -65,7 +65,7 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
             Iterable $this$map$iv = componentList;
             int $i$f$map = 0;
             Iterable $this$unsafeTransform$iv$iv = $this$map$iv;
-            var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+            Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$unsafeTransform$iv$iv) {

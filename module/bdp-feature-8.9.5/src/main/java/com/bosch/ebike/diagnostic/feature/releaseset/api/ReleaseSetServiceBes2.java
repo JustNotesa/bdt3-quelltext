@@ -254,7 +254,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          prevValue$iv = $this$update$iv.getValue();
          boolean it$bool = (Boolean)prevValue$iv;
          int $i$a$$update$ReleaseSetServiceBes2$triggerUpdateCheck$1 = 0;
-         nextValue$iv = !nextValue$iv;
+         nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
 

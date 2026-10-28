@@ -488,219 +488,81 @@ public class ComponentUpdateCheckViewModel implements BdViewModel {
    }
 
    private void doUpdateStatusReport(ComponentUpdateStatusReport updateStatusReport) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: invalid constant type: Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/ComponentUpdateStatusReport; with value 1
-      //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-      //   at org.jetbrains.java.decompiler.main.ClassWriter.writeMethod(ClassWriter.java:1351)
-      //
-      // Bytecode:
-      // 000: aload 1
-      // 001: astore 2
-      // 002: aload 2
-      // 003: ifnull 011
-      // 006: getstatic com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel$1.$SwitchMap$com$bosch$ebike$diagnostic$bdp$ui$view$firmwareupdate$componentupdate$ComponentUpdateStatusReport [I
-      // 009: aload 2
-      // 00a: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/ComponentUpdateStatusReport.ordinal ()I
-      // 00d: iaload
-      // 00e: goto 012
-      // 011: bipush -1
-      // 012: tableswitch 480 -1 10 412 480 62 113 164 214 214 214 264 338 412 412
-      // 050: aload 0
-      // 051: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 054: bipush 0
-      // 055: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 058: aload 0
-      // 059: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 05c: bipush 0
-      // 05d: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 060: aload 0
-      // 061: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 064: bipush 1
-      // 065: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 068: aload 0
-      // 069: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 06c: bipush 0
-      // 06d: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 070: aload 0
-      // 071: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 074: aload 0
-      // 075: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.textProperties ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts;
-      // 078: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts.textOverviewStatusCollectingDataText ()Ljavafx/beans/binding/StringBinding; 1
-      // 07d: invokevirtual javafx/beans/property/StringProperty.bind (Ljavafx/beans/value/ObservableValue;)V
-      // 080: goto 1f2
-      // 083: aload 0
-      // 084: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 087: bipush 0
-      // 088: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 08b: aload 0
-      // 08c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 08f: bipush 0
-      // 090: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 093: aload 0
-      // 094: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 097: bipush 1
-      // 098: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 09b: aload 0
-      // 09c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 09f: bipush 0
-      // 0a0: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 0a3: aload 0
-      // 0a4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 0a7: aload 0
-      // 0a8: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.textProperties ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts;
-      // 0ab: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts.textOverviewStatusLoadingText ()Ljavafx/beans/binding/StringBinding; 1
-      // 0b0: invokevirtual javafx/beans/property/StringProperty.bind (Ljavafx/beans/value/ObservableValue;)V
-      // 0b3: goto 1f2
-      // 0b6: aload 0
-      // 0b7: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 0ba: bipush 1
-      // 0bb: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 0be: aload 0
-      // 0bf: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 0c2: bipush 0
-      // 0c3: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 0c6: aload 0
-      // 0c7: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 0ca: bipush 0
-      // 0cb: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 0ce: aload 0
-      // 0cf: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 0d2: bipush 0
-      // 0d3: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 0d6: aload 0
-      // 0d7: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 0da: invokevirtual javafx/beans/property/StringProperty.unbind ()V
-      // 0dd: aload 0
-      // 0de: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 0e1: aconst_null
-      // 0e2: invokevirtual javafx/beans/property/StringProperty.set (Ljava/lang/Object;)V
-      // 0e5: goto 1f2
-      // 0e8: aload 0
-      // 0e9: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 0ec: bipush 0
-      // 0ed: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 0f0: aload 0
-      // 0f1: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 0f4: bipush 1
-      // 0f5: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 0f8: aload 0
-      // 0f9: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 0fc: bipush 0
-      // 0fd: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 100: aload 0
-      // 101: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 104: bipush 0
-      // 105: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 108: aload 0
-      // 109: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 10c: invokevirtual javafx/beans/property/StringProperty.unbind ()V
-      // 10f: aload 0
-      // 110: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 113: aconst_null
-      // 114: invokevirtual javafx/beans/property/StringProperty.set (Ljava/lang/Object;)V
-      // 117: goto 1f2
-      // 11a: aload 0
-      // 11b: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 11e: bipush 0
-      // 11f: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 122: aload 0
-      // 123: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 126: bipush 0
-      // 127: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 12a: aload 0
-      // 12b: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 12e: bipush 0
-      // 12f: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 132: aload 0
-      // 133: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 136: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.BLUE_50 Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 139: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 13c: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setFill (Ljavafx/scene/paint/Paint;)V
-      // 13f: aload 0
-      // 140: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 143: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.TOUCH_PIT Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 146: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 149: aload 0
-      // 14a: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 14d: bipush 1
-      // 14e: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 151: aload 0
-      // 152: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 155: aload 0
-      // 156: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.textProperties ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts;
-      // 159: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts.categoryDefaultText ()Ljavafx/beans/binding/StringBinding; 1
-      // 15e: invokevirtual javafx/beans/property/StringProperty.bind (Ljavafx/beans/value/ObservableValue;)V
-      // 161: goto 1f2
-      // 164: aload 0
-      // 165: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 168: bipush 0
-      // 169: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 16c: aload 0
-      // 16d: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 170: bipush 0
-      // 171: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 174: aload 0
-      // 175: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 178: bipush 0
-      // 179: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 17c: aload 0
-      // 17d: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 180: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.OK Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 183: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 186: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setFill (Ljavafx/scene/paint/Paint;)V
-      // 189: aload 0
-      // 18a: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 18d: getstatic com/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon.ALERT_SUCCESS_FILLED Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;
-      // 190: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 193: aload 0
-      // 194: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 197: bipush 1
-      // 198: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 19b: aload 0
-      // 19c: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 19f: aload 0
-      // 1a0: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.textProperties ()Lcom/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts;
-      // 1a3: invokeinterface com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewTexts.textOverviewStatusUpToDateText ()Ljavafx/beans/binding/StringBinding; 1
-      // 1a8: invokevirtual javafx/beans/property/StringProperty.bind (Ljavafx/beans/value/ObservableValue;)V
-      // 1ab: goto 1f2
-      // 1ae: aload 0
-      // 1af: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.noReleaseSetsCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 1b2: bipush 0
-      // 1b3: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 1b6: aload 0
-      // 1b7: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.updateCheckFailedCalloutProperty Lcom/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty;
-      // 1ba: bipush 0
-      // 1bb: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/callout/BdCalloutProperty.setVisible (Z)V
-      // 1be: aload 0
-      // 1bf: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.progressSpinnerSingleIconProperty Lcom/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty;
-      // 1c2: bipush 0
-      // 1c3: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/control/progressspinner/ProgressSpinnerSingleIconProperty.setSpinning (Z)V
-      // 1c6: aload 0
-      // 1c7: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 1ca: getstatic com/bosch/ebike/diagnostic/base/ui/style/BdColor.BLACK Lcom/bosch/ebike/diagnostic/base/ui/style/BdColor;
-      // 1cd: invokevirtual com/bosch/ebike/diagnostic/base/ui/style/BdColor.get ()Ljavafx/scene/paint/Paint;
-      // 1d0: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setFill (Ljavafx/scene/paint/Paint;)V
-      // 1d3: aload 0
-      // 1d4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 1d7: aconst_null
-      // 1d8: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setIcon (Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIcon;)V
-      // 1db: aload 0
-      // 1dc: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.icoStatusProperty Lcom/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty;
-      // 1df: bipush 0
-      // 1e0: invokevirtual com/bosch/ebike/diagnostic/base/ui/control/icon/BdIconViewProperty.setVisible (Z)V
-      // 1e3: aload 0
-      // 1e4: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 1e7: invokevirtual javafx/beans/property/StringProperty.unbind ()V
-      // 1ea: aload 0
-      // 1eb: getfield com/bosch/ebike/diagnostic/bdp/ui/view/firmwareupdate/componentupdate/updatecheckview/ComponentUpdateCheckViewModel.txtStatusProperty Ljavafx/beans/property/StringProperty;
-      // 1ee: aconst_null
-      // 1ef: invokevirtual javafx/beans/property/StringProperty.set (Ljava/lang/Object;)V
-      // 1f2: return
+      // Rekonstruiert aus dem Bytecode (javap): der Null-Fall (Slot -1 der SwitchMap) landet im selben
+      // Zweig wie UPDATE_CHECK_PENDING/UPDATES_AVAILABLE, der Default-Zweig (Slot 0) bleibt ohne Wirkung.
+      ComponentUpdateStatusReport status = updateStatusReport != null ? updateStatusReport : ComponentUpdateStatusReport.UPDATE_CHECK_PENDING;
+      switch (status) {
+         case COLLECTING_BIKE_DATA: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(true);
+            this.icoStatusProperty.setVisible(false);
+            this.txtStatusProperty.bind(this.textProperties().textOverviewStatusCollectingDataText());
+            break;
+         }
+         case CHECKING_FOR_UPDATES: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(true);
+            this.icoStatusProperty.setVisible(false);
+            this.txtStatusProperty.bind(this.textProperties().textOverviewStatusLoadingText());
+            break;
+         }
+         case NO_RELEASE_SETS_AVAILABLE: {
+            this.noReleaseSetsCalloutProperty.setVisible(true);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(false);
+            this.icoStatusProperty.setVisible(false);
+            this.txtStatusProperty.unbind();
+            this.txtStatusProperty.set(null);
+            break;
+         }
+         case NOT_IN_DIAGNOSIS_MODE:
+         case NOT_LOGGED_IN:
+         case UPDATE_CHECK_FAILED: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(true);
+            this.progressSpinnerSingleIconProperty.setSpinning(false);
+            this.icoStatusProperty.setVisible(false);
+            this.txtStatusProperty.unbind();
+            this.txtStatusProperty.set(null);
+            break;
+         }
+         case NO_RELEASE_SET_SELECTED: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(false);
+            this.icoStatusProperty.setFill(BdColor.BLUE_50.get());
+            this.icoStatusProperty.setIcon(BdIcon.TOUCH_PIT);
+            this.icoStatusProperty.setVisible(true);
+            this.txtStatusProperty.bind(this.textProperties().categoryDefaultText());
+            break;
+         }
+         case NO_UPDATES_AVAILABLE: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(false);
+            this.icoStatusProperty.setFill(BdColor.OK.get());
+            this.icoStatusProperty.setIcon(BdIcon.ALERT_SUCCESS_FILLED);
+            this.icoStatusProperty.setVisible(true);
+            this.txtStatusProperty.bind(this.textProperties().textOverviewStatusUpToDateText());
+            break;
+         }
+         case UPDATE_CHECK_PENDING:
+         case UPDATES_AVAILABLE: {
+            this.noReleaseSetsCalloutProperty.setVisible(false);
+            this.updateCheckFailedCalloutProperty.setVisible(false);
+            this.progressSpinnerSingleIconProperty.setSpinning(false);
+            this.icoStatusProperty.setFill(BdColor.BLACK.get());
+            this.icoStatusProperty.setIcon(null);
+            this.icoStatusProperty.setVisible(false);
+            this.txtStatusProperty.unbind();
+            this.txtStatusProperty.set(null);
+            break;
+         }
+         default:
+            break;
+      }
    }
 
    public BdCalloutProperty getNoReleaseSetsCalloutProperty() {

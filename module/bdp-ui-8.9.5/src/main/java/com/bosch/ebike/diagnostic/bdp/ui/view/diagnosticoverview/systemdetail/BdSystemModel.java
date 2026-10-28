@@ -307,11 +307,11 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$1 var3 = new BdSystemModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Set<IbdAssistMode> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Set<? extends IbdAssistMode> p1, @Nullable Continuation<? super Unit> p2) {
          return ((BdSystemModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -360,7 +360,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$1.$1(this.this$0, this.$newAssistModes, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$1.$1(this.this$0, this.$newAssistModes, $completion);
          }
 
          @Nullable
@@ -427,7 +427,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$2 var3 = new BdSystemModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -479,7 +479,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -546,7 +546,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$3 var3 = new BdSystemModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -598,7 +598,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -665,7 +665,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$4 var3 = new BdSystemModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -717,7 +717,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -784,7 +784,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$5 var3 = new BdSystemModel.startSubscriptions$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -836,7 +836,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -903,7 +903,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$6 var3 = new BdSystemModel.startSubscriptions$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -955,7 +955,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1022,7 +1022,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$7 var3 = new BdSystemModel.startSubscriptions$7(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1069,6 +1069,7 @@ public final class BdSystemModel extends BdModel {
                   ObjectProperty var8 = var10000;
                   Iterable var3 = var2;
                   Iterator var4 = var3.iterator();
+                  DiagnosticDetail var9 = null;
 
                   while (true) {
                      if (var4.hasNext()) {
@@ -1079,7 +1080,7 @@ public final class BdSystemModel extends BdModel {
                            continue;
                         }
 
-                        var9 = var5;
+                        var9 = (DiagnosticDetail)var5;
                         break;
                      }
 
@@ -1087,7 +1088,7 @@ public final class BdSystemModel extends BdModel {
                      break;
                   }
 
-                  var8.set((RemoteControlFeaturePropertiesRelease2)((DiagnosticDetail)var9 != null ? ((DiagnosticDetail)var9).getValue() : null));
+                  var8.set((RemoteControlFeaturePropertiesRelease2)(var9 != null ? var9.getValue() : null));
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1097,7 +1098,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$7.$1(this.this$0, this.$diagnosticDetail, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$7.$1(this.this$0, this.$diagnosticDetail, $completion);
          }
 
          @Nullable
@@ -1164,7 +1165,7 @@ public final class BdSystemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BdSystemModel.startSubscriptions$8 var3 = new BdSystemModel.startSubscriptions$8(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1211,6 +1212,7 @@ public final class BdSystemModel extends BdModel {
                   BooleanProperty var8 = var10000;
                   Iterable var3 = var2;
                   Iterator var4 = var3.iterator();
+                  DiagnosticDetail var9 = null;
 
                   while (true) {
                      if (var4.hasNext()) {
@@ -1221,7 +1223,7 @@ public final class BdSystemModel extends BdModel {
                            continue;
                         }
 
-                        var9 = var5;
+                        var9 = (DiagnosticDetail)var5;
                         break;
                      }
 
@@ -1229,7 +1231,7 @@ public final class BdSystemModel extends BdModel {
                      break;
                   }
 
-                  Boolean var10001 = (Boolean)((DiagnosticDetail)var9 != null ? ((DiagnosticDetail)var9).getValue() : null);
+                  Boolean var10001 = (Boolean)(var9 != null ? var9.getValue() : null);
                   var8.set(var10001 != null ? var10001 : false);
                   return Unit.INSTANCE;
                default:
@@ -1240,7 +1242,7 @@ public final class BdSystemModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdSystemModel.startSubscriptions$8.$1(this.this$0, this.$diagnosticDetail, $completion);
+            return (Continuation<Unit>)(Object)new BdSystemModel.startSubscriptions$8.$1(this.this$0, this.$diagnosticDetail, $completion);
          }
 
          @Nullable

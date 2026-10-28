@@ -285,13 +285,13 @@ public class ProductionViewModel extends BdModuleViewModel implements ForceFlash
       );
       ListenerHandle.createReadableFor(this.model.getBikeConnectedAndReadOut(), this.certificateCalloutBehaviour::checkDongleExpirationDate).subscribe();
       ListenerHandle.createReadableFor(this.model.getRemoteInApplication(), this::synchronizeDbOnBikeConnect).subscribe();
-      ListenerHandle.createReadableFor(this.model.getBikeReadOutAndRemoteInApplication(), this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.model.getConnectedBikeComponents(), this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.focusedProductionStepProperty, this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.articleNumberStepViewModel.articleNumberInputProperty(), this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.bikeIdStepViewModel.bikeIdInputTextProperty(), this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.batteryLockStepViewModel.batteryLockInputTextProperty(), this.inputChangedDispatcher::callOnThread).subscribe();
-      ListenerHandle.createReadableFor(this.notesStepViewModel.notesInputTextProperty(), this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.model.getBikeReadOutAndRemoteInApplication(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.model.getConnectedBikeComponents(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.focusedProductionStepProperty, (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.articleNumberStepViewModel.articleNumberInputProperty(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.bikeIdStepViewModel.bikeIdInputTextProperty(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.batteryLockStepViewModel.batteryLockInputTextProperty(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
+      ListenerHandle.createReadableFor(this.notesStepViewModel.notesInputTextProperty(), (Runnable)this.inputChangedDispatcher::callOnThread).subscribe();
       this.initConfigurationListener();
    }
 
@@ -500,7 +500,7 @@ public class ProductionViewModel extends BdModuleViewModel implements ForceFlash
    void defaultStartTransfer() {
       Either<ProductionConfiguration, ConfigurationItem> configItem = this.configurationStepViewModel.selectedConfigurationProperty().get();
       Either<ErrorResult, ConfigurationData> configOrError = Either.fromEither(
-         configItem.mapLeft(ProductionConfiguration::getDetails).mapLeft(ConfigurationData::new).mapLeft(Either::right).mapRight(this::getConfigFromConfigItem)
+         configItem.mapLeft(ProductionConfiguration::getDetails).mapLeft(ConfigurationData::new).mapLeft(Either::<ErrorResult, ConfigurationData>right).mapRight(this::getConfigFromConfigItem)
       );
       Long configId = Either.fromEither(configItem.map(ProductionConfiguration::getDetails, ConfigurationItem::getId).mapLeft(DatabaseObject::getDbId));
       configOrError.handle(
@@ -538,7 +538,7 @@ public class ProductionViewModel extends BdModuleViewModel implements ForceFlash
             List<byte[]> additionalMacAddresses = this.getAddedMacAddresses(existingMacAddresses, enteredMacAddresses);
             bikeProductionData.setBleMacAddresses(additionalMacAddresses);
             bikeProductionData.setSuperfluousBleDevices(this.getSuperfluousBleDevices(existingMacAddresses, enteredMacAddresses));
-            this.getBus().rpcAsync(StartTransfer.INSTANCE, bikeProductionData, result -> result.handle(error -> {
+            this.getBus().rpcAsync(StartTransfer.INSTANCE, bikeProductionData, (Consumer<Either<ErrorResult, SubscribableProgress>>) result -> result.handle(error -> {
                this.handleErrorBeforeShowingProgress(error, configId);
                this.reset();
             }, p -> ListenerHandle.<SubscribableProgress>createReadableFor(this.model.getCurrentSubscribableProgress(), progress -> {
@@ -553,7 +553,7 @@ public class ProductionViewModel extends BdModuleViewModel implements ForceFlash
    @NotNull
    List<Pair<BleDevice, byte[]>> getExistingMacAddresses() {
       List<BleDevice> devices = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
-      return (devices != null ? devices : List.of()).stream().map(device -> {
+      return (devices != null ? devices : List.<BleDevice>of()).stream().map(device -> {
          byte[] bleAddress = this.getBus().read(device.getDataPoints().getBleAddress());
          return new Pair<>(device, bleAddress);
       }).toList();

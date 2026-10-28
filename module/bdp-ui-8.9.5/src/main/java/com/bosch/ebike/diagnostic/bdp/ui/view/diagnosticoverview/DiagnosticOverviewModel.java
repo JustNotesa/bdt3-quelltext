@@ -52,9 +52,11 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.AdaptedFunctionReference;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
 import kotlinx.coroutines.BuildersKt;
@@ -288,7 +290,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       this.odometer.setValue(null);
       this.configuredComponents.clear();
       this.getBus().write(Bike.INSTANCE.getDataPoints().getMainUseCase(), MainUseCase.DIAGNOSIS);
-      this.uiThreadDispatcher.setCallback(DiagnosticOverviewModel::startSubscriptions$lambda$0);
+      this.uiThreadDispatcher.setCallback(() -> startSubscriptions$lambda$0(this));
       Flow $this$map$iv = FlowKt.distinctUntilChanged(
          FlowKt.conflate(this.service.getConfiguredComponents()), DiagnosticOverviewModel.startSubscriptions$2.INSTANCE
       );
@@ -400,7 +402,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
    private final void checkForUpdates() {
       this.getBus()
          .rpcSync(Bike.INSTANCE.getMethods().getGetBikeComponents())
-         .handle(EitherUtils.log(AbstractService.Companion.getLOGGER()), DiagnosticOverviewModel::checkForUpdates$lambda$3);
+         .handle(EitherUtils.log(AbstractService.Companion.getLOGGER()), components -> checkForUpdates$lambda$3(this, components));
    }
 
    @Override
@@ -518,11 +520,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$10 var3 = new DiagnosticOverviewModel.startSubscriptions$10(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -570,7 +572,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$10.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$10.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -637,11 +639,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$11 var3 = new DiagnosticOverviewModel.startSubscriptions$11(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$11)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -689,7 +691,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$11.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$11.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -756,7 +758,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$12 var3 = new DiagnosticOverviewModel.startSubscriptions$12(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -808,7 +810,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$12.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$12.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -859,11 +861,29 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       }
 
       @Nullable
-      public final Object invoke(@NotNull Context p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
+      public final Object invoke(@NotNull Context p1, @Nullable Boolean p2, @Nullable Continuation<? super Boolean> p3) {
          DiagnosticOverviewModel.startSubscriptions$13 var4 = new DiagnosticOverviewModel.startSubscriptions$13(p3);
          var4.L$0 = p1;
          var4.Z$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0000\u001a\u00020\u00012\u0006\u0002\u001a\u00020\u0003H\u008a@",
+      d2 = {"<anonymous>", "", "it", ""}
+   )
+   static final class startSubscriptions$14 extends AdaptedFunctionReference implements Function2, SuspendFunction {
+      startSubscriptions$14(Object receiver) {
+         super(2, receiver, BooleanProperty.class, "set", "set(Z)V", 4);
+      }
+
+      @Nullable
+      public final Object invoke(@Nullable Object p1, @Nullable Object p2) {
+         return DiagnosticOverviewModel.access$startSubscriptions$set((BooleanProperty)this.receiver, ((Boolean)p1).booleanValue(), (Continuation)p2);
       }
    }
 
@@ -977,11 +997,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$16 var3 = new DiagnosticOverviewModel.startSubscriptions$16(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$16)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1029,7 +1049,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$16.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$16.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1098,7 +1118,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$17 var3 = new DiagnosticOverviewModel.startSubscriptions$17(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1152,7 +1172,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$17.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$17.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1219,7 +1239,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$18 var3 = new DiagnosticOverviewModel.startSubscriptions$18(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1271,7 +1291,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$18.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$18.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1340,7 +1360,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$19 var3 = new DiagnosticOverviewModel.startSubscriptions$19(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1398,7 +1418,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$19.$1(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$19.$1(this.this$0, $completion);
          }
 
          @Nullable
@@ -1495,6 +1515,10 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final int applyAsInt(DiagnosticOverviewComponent comp) {
          return ArraysKt.indexOf(DiagnosticOverviewModel.access$getOrderOfComponentTypes$p(this.this$0), comp.getType());
       }
+
+      public int applyAsInt(Object o) {
+         return this.applyAsInt((DiagnosticOverviewComponent)o);
+      }
    }
 
    @DebugMetadata(
@@ -1544,7 +1568,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$4 var3 = new DiagnosticOverviewModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1610,11 +1634,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$5 var3 = new DiagnosticOverviewModel.startSubscriptions$5(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1662,7 +1686,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1729,7 +1753,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$6 var3 = new DiagnosticOverviewModel.startSubscriptions$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1781,7 +1805,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1848,11 +1872,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$7 var3 = new DiagnosticOverviewModel.startSubscriptions$7(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1900,7 +1924,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$7.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$7.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1967,11 +1991,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$8 var3 = new DiagnosticOverviewModel.startSubscriptions$8(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2019,7 +2043,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$8.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$8.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -2086,11 +2110,11 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DiagnosticOverviewModel.startSubscriptions$9 var3 = new DiagnosticOverviewModel.startSubscriptions$9(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DiagnosticOverviewModel.startSubscriptions$9)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -2138,7 +2162,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DiagnosticOverviewModel.startSubscriptions$9.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DiagnosticOverviewModel.startSubscriptions$9.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

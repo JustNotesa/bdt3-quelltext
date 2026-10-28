@@ -171,7 +171,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
    @Override
    public void startSubscriptions() {
       super.startSubscriptions();
-      Flow deactivatedEntriesFlow = BusFlowKt.busFlow(this.bus, DeactivatedEntriesOfCurrentBike.INSTANCE);
+      Flow<DeactivatedServiceBookEntries> deactivatedEntriesFlow = BusFlowKt.busFlow(this.bus, DeactivatedEntriesOfCurrentBike.INSTANCE);
       FlowKt.launchIn(
          FlowKt.onEach(this.permissionsService.hasPermission(Permission.SERVICE_CUSTOMER_REPORT), new CustomerReportModel.startSubscriptions$1(this, null)),
          this.getScope()
@@ -295,11 +295,11 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$1 var3 = new CustomerReportModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((CustomerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -347,7 +347,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -414,11 +414,11 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$2 var3 = new CustomerReportModel.startSubscriptions$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((CustomerReportModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -466,7 +466,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -533,11 +533,11 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$3 var3 = new CustomerReportModel.startSubscriptions$3(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((CustomerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -585,7 +585,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -652,7 +652,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$4 var3 = new CustomerReportModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -704,7 +704,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$4.$1(this.this$0, this.$context, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$4.$1(this.this$0, this.$context, $completion);
          }
 
          @Nullable
@@ -771,7 +771,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$5 var3 = new CustomerReportModel.startSubscriptions$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -823,7 +823,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -897,7 +897,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull UnitSystem p3,
          @NotNull Context p4,
          @Nullable DeactivatedServiceBookEntries p5,
-         @Nullable Continuation<? super Triple<ReportData, ? extends Context, DeactivatedServiceBookEntries>> p6
+         @Nullable Continuation<? super Triple<? extends ReportData, ? extends Context, ? extends DeactivatedServiceBookEntries>> p6
       ) {
          CustomerReportModel.startSubscriptions$6 var7 = new CustomerReportModel.startSubscriptions$6(p6);
          var7.L$0 = p1;
@@ -976,11 +976,11 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          CustomerReportModel.startSubscriptions$7 var3 = new CustomerReportModel.startSubscriptions$7(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Triple<ReportData, ? extends Context, DeactivatedServiceBookEntries> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Triple<? extends ReportData, ? extends Context, ? extends DeactivatedServiceBookEntries> p1, @Nullable Continuation<? super Unit> p2) {
          return ((CustomerReportModel.startSubscriptions$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -1028,7 +1028,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CustomerReportModel.startSubscriptions$7.$1(this.this$0, this.$data, $completion);
+            return (Continuation<Unit>)(Object)new CustomerReportModel.startSubscriptions$7.$1(this.this$0, this.$data, $completion);
          }
 
          @Nullable

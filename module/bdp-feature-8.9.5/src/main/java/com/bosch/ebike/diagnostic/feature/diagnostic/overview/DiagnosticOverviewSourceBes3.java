@@ -564,7 +564,8 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       ) {
          Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
          Intrinsics.checkNotNullParameter(component, "component");
-         Object var3 = releaseSetInfo.mapRight(($a0) -> isUpdateAvailable$lambda$0(tmp0, $a0))
+         Object var3 = releaseSetInfo
+            .<Boolean>mapRight(($a0) -> isUpdateAvailable$lambda$0(new isUpdateAvailable$1(component), $a0))
             .observeLeft(($a0) -> isUpdateAvailable$lambda$1((ComponentUpdateCheckStatus)$a0))
             .orElse(false);
          Intrinsics.checkNotNullExpressionValue(var3, "component: Component): B\u2026it)\n      }.orElse(false)");
@@ -629,11 +630,12 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                   IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfo)element$iv;
                   int $i$a$$any$DiagnosticOverviewSourceBes3$Companion$isUpdateAvailable$1$1 = 0;
                   Either var10000 = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
-                  Function1 var9 = DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1.INSTANCE;
-                  Either var12 = var10000.andThen(new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(var9));
-                  var9 = DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2.INSTANCE;
-                  Object var10 = var12.<Object>andThen(new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(var9))
-                     .mapRight(DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1::invoke$lambda$1$lambda$0)
+                  Either var12 = var10000.andThen(
+                     (java.util.function.Function)($a0) -> isUpdateAvailable$1.$1$1.INSTANCE.invoke((IbdUpdateReleaseSetInfo)$a0)
+                  );
+                  Object var10 = var12
+                     .andThen((java.util.function.Function)($a0) -> isUpdateAvailable$1.$1$2.INSTANCE.invoke((IbdUpdateReleaseSetInfo)$a0))
+                     .mapRight((java.util.function.Function)($a0) -> new isUpdateAvailable$1.$1$3(this.$component).invoke((Map)$a0))
                      .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp$DiagnosticOverviewSourceBes3(), "Could not resolve release set info"))
                      .orElse(false);
                   Intrinsics.checkNotNullExpressionValue(var10, "component: Component): B\u2026           .orElse(false)");
@@ -866,7 +868,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
 
       @Nullable
       public final Object invoke(
-         @NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p1,
+         @NotNull Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>> p1,
          @NotNull Unit p2,
          @Nullable Continuation<? super List<? extends DiagnosticOverviewComponent>> p3
       ) {
@@ -1006,7 +1008,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       @Nullable
       public final Object invoke(
          @NotNull Unit p1,
-         @NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p2,
+         @NotNull Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>> p2,
          @Nullable Continuation<? super DiagnosticOverviewComponent> p3
       ) {
          DiagnosticOverviewSourceBes3.getOverviewFlow$2 var4 = new DiagnosticOverviewSourceBes3.getOverviewFlow$2(this.this$0, this.$base, p3);

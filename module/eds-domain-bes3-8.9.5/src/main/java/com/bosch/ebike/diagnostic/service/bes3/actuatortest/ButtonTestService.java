@@ -106,13 +106,14 @@ public final class ButtonTestService extends AbstractService {
       Object $result = $continuation.result;
       Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Object var23;
+      // Kotlin-Inline-Marker: werden im Bytecode in beiden Zweigen nur auf 0 gesetzt und nie gelesen.
+      int $i$f$safe = 0;
+      int $i$a$$safe$ButtonTestService$getPeripheralForButtonDevice$2 = 0;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            int $i$f$safe = 0;
 
             try {
-               int $i$a$$safe$ButtonTestService$getPeripheralForButtonDevice$2 = 0;
                Bes3BrcAdapter var26 = this.brcAdapter;
                $continuation.label = 1;
                var23 = var26.getPeripheralForButtonDevice(device, inForeground, $continuation);
@@ -137,9 +138,6 @@ public final class ButtonTestService extends AbstractService {
             }
             break;
          case 1:
-            int $i$f$safe = 0;
-            int $i$a$$safe$ButtonTestService$getPeripheralForButtonDevice$2 = 0;
-
             Either var6;
             try {
                ResultKt.throwOnFailure($result);

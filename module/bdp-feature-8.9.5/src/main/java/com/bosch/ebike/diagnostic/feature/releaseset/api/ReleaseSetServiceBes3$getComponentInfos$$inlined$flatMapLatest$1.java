@@ -67,7 +67,7 @@ public final class ReleaseSetServiceBes3$getComponentInfos$$inlined$flatMapLates
             Iterable $this$map$iv = ReleaseSetServiceBes3.UPDATABLE_COMPONENTS;
             int $i$f$map$2 = 0;
             Iterable connectedComponentsFiltered = $this$map$iv;
-            var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+            Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : connectedComponentsFiltered) {

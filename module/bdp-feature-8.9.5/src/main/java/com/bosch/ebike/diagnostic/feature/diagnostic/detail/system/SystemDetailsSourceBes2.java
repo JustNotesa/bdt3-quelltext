@@ -424,9 +424,12 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       flows$iv = flows$iv;
       int $i$f$combine = 0;
       int $i$f$unsafeFlow = 0;
-      return FlowKt.flowCombine(
+      // Kotlin-Varianz laesst sich in Java nicht ableiten (R waere List<? extends AssistModeChartData>);
+      // Cast ueber Object ist verhaltensneutral (Erasure von Flow bleibt Flow).
+      Flow<List<? extends AssistModeChartData>> var10000 = FlowKt.flowCombine(
          new SystemDetailsSourceBes2$special$$inlined$combine$1(flows$iv), this.udams, new SystemDetailsSourceBes2.assistModeChart$2(null)
       );
+      return (Flow<List<AssistModeChartData>>)(Object)var10000;
    }
 
    private final AssistModeChartData.ActualAssistModeChartData createAssistMode$K5VMiEY(UInt dist, Double en, String text) {
@@ -788,10 +791,10 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return var7.invokeSuspend(Unit.INSTANCE);
       }
 
-      // Bruecke wie im Bytecode
+      // Bruecke wie im Bytecode: javac erzeugt die Object-Bruecke (invoke(Object x6)) selbst
       @Override
-      public Object invoke(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5) {
-         return this.invoke$7BNlggI((Byte)p0, (Boolean)p1, (UInt)p2, (Duration)p3, (Duration)p4, (Continuation)p5);
+      public Object invoke(Byte p0, Boolean p1, UInt p2, Duration p3, Duration p4, Continuation<? super GeneralStatisticsData> p5) {
+         return this.invoke$7BNlggI(p0, p1, p2, p3, p4, p5);
       }
    }
 
@@ -915,16 +918,18 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return var7.invokeSuspend(Unit.INSTANCE);
       }
 
-      // Bruecke wie im Bytecode
+      // Bruecke wie im Bytecode: javac erzeugt die Object-Bruecke (invoke(Object x6)) selbst
       @Override
-      public Object invoke(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5) {
-         return this.invoke$Axtf0Vo((Bes2ComponentType)p0, (UInt)p1, (UInt)p2, (UInt)p3, (UInt)p4, (Continuation)p5);
+      public Object invoke(Bes2ComponentType p0, UInt p1, UInt p2, UInt p3, UInt p4, Continuation<? super Boolean> p5) {
+         return this.invoke$Axtf0Vo(p0, p1, p2, p3, p4, p5);
       }
    }
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class assistModeEcoFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       assistModeEcoFlow$1(Object receiver) {
          super(
@@ -941,6 +946,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$assistModeEcoFlow$createAssistMode((SystemDetailsSourceBes2)assistModeEcoFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -953,7 +959,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class assistModeTourFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       assistModeTourFlow$1(Object receiver) {
          super(
@@ -970,6 +978,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$assistModeTourFlow$createAssistMode$5((SystemDetailsSourceBes2)assistModeTourFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -982,7 +991,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class assistModeSportOrEMtbFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       assistModeSportOrEMtbFlow$1(Object receiver) {
          super(
@@ -999,6 +1010,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$assistModeSportOrEMtbFlow$createAssistMode$6((SystemDetailsSourceBes2)assistModeSportOrEMtbFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -1011,7 +1023,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class assistModeTurboFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       assistModeTurboFlow$1(Object receiver) {
          super(
@@ -1028,6 +1042,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$assistModeTurboFlow$createAssistMode$7((SystemDetailsSourceBes2)assistModeTurboFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -1040,7 +1055,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class udam1$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       udam1$1(Object receiver) {
          super(
@@ -1057,6 +1074,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$udam1$createAssistMode$8((SystemDetailsSourceBes2)udam1$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -1069,7 +1087,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class udam2$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       udam2$1(Object receiver) {
          super(
@@ -1086,6 +1106,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$udam2$createAssistMode$9((SystemDetailsSourceBes2)udam2$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -1098,7 +1119,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class udam3$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       udam3$1(Object receiver) {
          super(
@@ -1115,6 +1138,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$udam3$createAssistMode$10((SystemDetailsSourceBes2)udam3$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
@@ -1127,7 +1151,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
    static final class udam4$1 extends kotlin.jvm.internal.AdaptedFunctionReference
-      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+      // Function4 waere kotlin.Function< Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+      implements kotlin.jvm.functions.Function4,
       kotlin.coroutines.jvm.internal.SuspendFunction {
       udam4$1(Object receiver) {
          super(
@@ -1144,6 +1170,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          return SystemDetailsSourceBes2.access$udam4$createAssistMode$11((SystemDetailsSourceBes2)udam4$1.access$getReceiver$p(this), p0, p1, p2, $completion);
       }
 
+      // Bruecke wie im Bytecode
       @Override
       public Object invoke(Object p0, Object p1, Object p2, Object p3) {
          return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);

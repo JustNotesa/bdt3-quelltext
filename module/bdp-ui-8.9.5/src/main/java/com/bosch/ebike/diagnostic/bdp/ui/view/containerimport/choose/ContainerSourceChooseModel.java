@@ -149,14 +149,14 @@ public final class ContainerSourceChooseModel extends BdModel {
             ResultKt.throwOnFailure($result);
             var10000 = this.bus.rpcAsync(GetBrands.INSTANCE);
             $continuation.label = 1;
-            var10000 = (CompletionStage)FutureKt.await(var10000, $continuation);
+            var10000 = FutureKt.await((CompletionStage)var10000, $continuation);
             if (var10000 == var4) {
                return var4;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = (CompletionStage)$result;
+            var10000 = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -188,14 +188,14 @@ public final class ContainerSourceChooseModel extends BdModel {
             ResultKt.throwOnFailure($result);
             var10000 = this.bus.rpcAsync(GetReleaseSets.INSTANCE, brandId);
             $continuation.label = 1;
-            var10000 = (CompletionStage)FutureKt.await(var10000, $continuation);
+            var10000 = FutureKt.await((CompletionStage)var10000, $continuation);
             if (var10000 == var5) {
                return var5;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = (CompletionStage)$result;
+            var10000 = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -246,9 +246,9 @@ public final class ContainerSourceChooseModel extends BdModel {
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
-         nextValue$iv = (Boolean)prevValue$iv;
+         boolean it$bool = (Boolean)prevValue$iv;
          int $i$a$$update$ContainerSourceChooseModel$triggerGetBrands$1 = 0;
-         nextValue$iv = !nextValue$iv;
+         nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
 
@@ -445,6 +445,13 @@ public final class ContainerSourceChooseModel extends BdModel {
          var4.L$0 = p1;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+
+      @Override
+      public final Object invoke(
+         @NotNull FlowCollector<? super FetchState<BrandInfo>> p1, @Nullable Boolean p2, @Nullable Continuation<? super Unit> p3
+      ) {
+         return this.invoke(p1, p2.booleanValue(), p3);
+      }
    }
 
    @DebugMetadata(
@@ -499,7 +506,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ContainerSourceChooseModel.startSubscriptions$2 var3 = new ContainerSourceChooseModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -709,7 +716,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ContainerSourceChooseModel.startSubscriptions$4 var3 = new ContainerSourceChooseModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -764,11 +771,11 @@ public final class ContainerSourceChooseModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ContainerSourceChooseModel.startSubscriptions$5 var3 = new ContainerSourceChooseModel.startSubscriptions$5(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ContainerSourceChooseModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
