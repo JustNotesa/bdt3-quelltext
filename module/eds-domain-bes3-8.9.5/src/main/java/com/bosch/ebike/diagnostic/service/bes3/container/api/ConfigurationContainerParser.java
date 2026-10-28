@@ -55,7 +55,8 @@ public final class ConfigurationContainerParser extends ContainerParser {
    @NotNull
    public static final String MAGIC_STRING = "BES3CONFIG";
    @NotNull
-   private static final Lazy<Function1<MessageLite, Object>> unwrap$delegate = LazyKt.lazy(ConfigurationContainerParser.Companion$unwrap$2.INSTANCE);
+   // Bytecode: getstatic Companion$unwrap$2.INSTANCE -> checkcast Function0 -> LazyKt.lazy
+   private static final Lazy<Function1<MessageLite, Object>> unwrap$delegate = (Lazy<Function1<MessageLite, Object>>) (Lazy<?>) LazyKt.lazy(ConfigurationContainerParser.Companion$unwrap$2.INSTANCE);
 
    private ConfigurationContainerParser() {
    }
@@ -173,7 +174,7 @@ public final class ConfigurationContainerParser extends ContainerParser {
       public final <T> T getValue(@NotNull List<? extends ConfigurationContainerParser.DataPointAndValue<?>> values, @NotNull DataPoint<T> key) {
          Intrinsics.checkNotNullParameter(values, "values");
          Intrinsics.checkNotNullParameter(key, "key");
-         return values.stream()
+         return (T) values.stream()
             .filter(lp$0 -> ConfigurationContainerParser.Companion.getValue$lambda$1(key, lp$0))
             .map(lp$0 -> ConfigurationContainerParser.Companion.getValue$lambda$2((com.bosch.ebike.diagnostic.service.bes3.container.api.ConfigurationContainerParser.DataPointAndValue)lp$0))
             .findAny()
@@ -193,7 +194,16 @@ public final class ConfigurationContainerParser extends ContainerParser {
          Intrinsics.checkNotNullParameter(allDataPoints, "allDataPoints");
          Intrinsics.checkNotNullParameter(s, "s");
          ContainerParser containerParser = new ContainerParser();
-         Optional optionalContainer = containerParser.parseContainer(s, "BES3CONFIG");
+
+         Optional optionalContainer;
+         try {
+            optionalContainer = containerParser.parseContainer(s, "BES3CONFIG");
+         } catch (IOException e) {
+            // Kotlin kennt keine gepruefften Ausnahmen: im Original-Bytecode beginnt die
+            // Exception-Tabelle erst beim parseFrom, die IOException aus parseContainer
+            // fliegt daher unveraendert weiter -> sneakyThrow (gleiche Exception-Instanz).
+            throw ConfigurationContainerParser.Companion.<RuntimeException>sneakyThrow(e);
+         }
          if (optionalContainer.isEmpty()) {
             return new ConfigurationContainerFileRepresentation(null, new byte[0], new byte[0], new byte[0], null, CollectionsKt.emptyList());
          }
@@ -257,7 +267,7 @@ public final class ConfigurationContainerParser extends ContainerParser {
 
       private static final Object getValue$lambda$2(ConfigurationContainerParser.DataPointAndValue obj) {
          Intrinsics.checkNotNullParameter(obj, "obj");
-         return (T)obj.getValue();
+         return obj.getValue();
       }
 
       private static final ConfigurationContainerParser.DataPointAndValue getDataPoints$lambda$3(
@@ -267,6 +277,12 @@ public final class ConfigurationContainerParser extends ContainerParser {
          ConfigurationContainerParser.Companion var10000 = ConfigurationContainerParser.Companion;
          Intrinsics.checkNotNullExpressionValue(protoDp, "protoDp");
          return var10000.parseDataPoint($allDataPoints, protoDp);
+      }
+
+      // Kotlin kennt keine gepruefften Ausnahmen: damit eine IOException unveraendert
+      // (gleiche Instanz) aus parseContainer heraus weitergereicht werden kann.
+      private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+         throw (E)e;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -304,8 +320,8 @@ public final class ConfigurationContainerParser extends ContainerParser {
             return new ConfigurationContainerParser.Companion$unwrap$2.$1(method);
          } catch (Exception e) {
             ConfigurationContainerParser.access$getLOGGER$cp().error(e.getMessage(), e);
-            Void typeUtilsClass = (Void)null;
-            return (Function1<MessageLite, Object>)typeUtilsClass;
+            // Bytecode: aconst_null -> checkcast Function1 -> areturn (Original liefert hier null)
+            return null;
          }
       }
 

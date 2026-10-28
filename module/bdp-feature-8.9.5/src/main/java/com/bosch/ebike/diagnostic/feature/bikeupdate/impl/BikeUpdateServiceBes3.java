@@ -295,24 +295,30 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
       Either var7;
       try {
-         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$BikeUpdateServiceBes3$startTransfer$1 = 0;
          Either var13 = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
             .andThen(($a0) -> startTransfer$lambda$9$lambda$8(this, involvedComponents, forceFlash, (Set)$a0));
          Intrinsics.checkNotNullExpressionValue(var13, "allUpdateFiles.stream().\u2026ght { it.progress }\n    }");
          var7 = var13;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var12 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var7 = var12;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var7 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var12 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var7 = var12;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var7 = var10000;
+         }
       }
 
       return var7;
@@ -641,74 +647,10 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                BikeUpdateServiceBes3.access$getScope(this.this$0),
                null,
                null,
-               new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1(this.$$this$callbackFlow, it, null),
+               new BikeUpdateServiceBes3$overallProgress$1$1$progress$1$$1$$1(this.$$this$callbackFlow, it, null),
                3,
                null
             );
-         }
-
-         @DebugMetadata(
-            f = "BikeUpdateServiceBes3.kt",
-            l = 108,
-            i = {},
-            s = {},
-            n = {},
-            m = "invokeSuspend",
-            c = "com.bosch.ebike.diagnostic.feature.bikeupdate.impl.BikeUpdateServiceBes3$overallProgress$1$1$progress$1$1$1"
-         )
-         @Metadata(
-            mv = {1, 7, 1},
-            k = 3,
-            xi = 48,
-            d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
-            d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
-         )
-         static final class $1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            int label;
-            final ProducerScope<Double> $$this$callbackFlow;
-            final double $it;
-
-            $1$1(ProducerScope $$this$callbackFlow, double $it, Continuation $completion) {
-               super(2, $completion);
-               this.$$this$callbackFlow = $$this$callbackFlow;
-               this.$it = $it;
-            }
-
-            @Nullable
-            @Override
-            public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               switch (this.label) {
-                  case 0:
-                     ResultKt.throwOnFailure($result);
-                     ProducerScope var10000 = this.$$this$callbackFlow;
-                     Double var10001 = Boxing.boxDouble(this.$it);
-                     Continuation var10002 = this;
-                     this.label = 1;
-                     if (var10000.send(var10001, var10002) == var2) {
-                        return var2;
-                     }
-                     break;
-                  case 1:
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  default:
-                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-               }
-
-               return Unit.INSTANCE;
-            }
-
-            @NotNull
-            @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1(this.$$this$callbackFlow, this.$it, $completion);
-            }
-
-            @Nullable
-            public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
-            }
          }
       }
    }
@@ -822,72 +764,10 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                   BikeUpdateServiceBes3.access$getScope(this.this$0),
                   null,
                   null,
-                  new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1(this.$$this$callbackFlow, null),
+                  new BikeUpdateServiceBes3$overallProgress$1$1$state$1$$1$$1(this.$$this$callbackFlow, null),
                   3,
                   null
                );
-            }
-         }
-
-         @DebugMetadata(
-            f = "BikeUpdateServiceBes3.kt",
-            l = 96,
-            i = {},
-            s = {},
-            n = {},
-            m = "invokeSuspend",
-            c = "com.bosch.ebike.diagnostic.feature.bikeupdate.impl.BikeUpdateServiceBes3$overallProgress$1$1$state$1$1$1"
-         )
-         @Metadata(
-            mv = {1, 7, 1},
-            k = 3,
-            xi = 48,
-            d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
-            d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
-         )
-         static final class $1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            int label;
-            final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
-
-            $1$1(ProducerScope $$this$callbackFlow, Continuation $completion) {
-               super(2, $completion);
-               this.$$this$callbackFlow = $$this$callbackFlow;
-            }
-
-            @Nullable
-            @Override
-            public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               switch (this.label) {
-                  case 0:
-                     ResultKt.throwOnFailure($result);
-                     ProducerScope var10000 = this.$$this$callbackFlow;
-                     BikeUpdateResult var10001 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK, null, 2, null);
-                     Continuation var10002 = this;
-                     this.label = 1;
-                     if (var10000.send(var10001, var10002) == var2) {
-                        return var2;
-                     }
-                     break;
-                  case 1:
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  default:
-                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-               }
-
-               return Unit.INSTANCE;
-            }
-
-            @NotNull
-            @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1(this.$$this$callbackFlow, $completion);
-            }
-
-            @Nullable
-            public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -914,79 +794,10 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                   BikeUpdateServiceBes3.access$getScope(this.this$0),
                   null,
                   null,
-                  new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1(this.$$this$callbackFlow, this.this$0, it, null),
+                  new BikeUpdateServiceBes3$overallProgress$1$1$state$1$$2$$1(this.$$this$callbackFlow, this.this$0, it, null),
                   3,
                   null
                );
-            }
-         }
-
-         @DebugMetadata(
-            f = "BikeUpdateServiceBes3.kt",
-            l = 101,
-            i = {},
-            s = {},
-            n = {},
-            m = "invokeSuspend",
-            c = "com.bosch.ebike.diagnostic.feature.bikeupdate.impl.BikeUpdateServiceBes3$overallProgress$1$1$state$1$2$1"
-         )
-         @Metadata(
-            mv = {1, 7, 1},
-            k = 3,
-            xi = 48,
-            d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
-            d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
-         )
-         static final class $1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            int label;
-            final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
-            final BikeUpdateServiceBes3 this$0;
-            final ErrorResult $it;
-
-            $1(ProducerScope $$this$callbackFlow, BikeUpdateServiceBes3 $receiver, ErrorResult $it, Continuation $completion) {
-               super(2, $completion);
-               this.$$this$callbackFlow = $$this$callbackFlow;
-               this.this$0 = $receiver;
-               this.$it = $it;
-            }
-
-            @Nullable
-            @Override
-            public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               switch (this.label) {
-                  case 0:
-                     ResultKt.throwOnFailure($result);
-                     ProducerScope var10000 = this.$$this$callbackFlow;
-                     BikeUpdateServiceBes3 var10001 = this.this$0;
-                     ErrorResult var10002 = this.$it;
-                     Intrinsics.checkNotNullExpressionValue(this.$it, "it");
-                     BikeUpdateResult var3 = var10001.encodeBikeFlashError$bdp_feature(var10002);
-                     Continuation var4 = this;
-                     this.label = 1;
-                     if (var10000.send(var3, var4) == var2) {
-                        return var2;
-                     }
-                     break;
-                  case 1:
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  default:
-                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-               }
-
-               return Unit.INSTANCE;
-            }
-
-            @NotNull
-            @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1(this.$$this$callbackFlow, this.this$0, this.$it, $completion);
-            }
-
-            @Nullable
-            public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }

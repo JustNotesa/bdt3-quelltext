@@ -239,6 +239,10 @@ public abstract sealed class AssistModeChartData
       public OffAssistModeChartData(int distanceValue) {
          super(null);
          this.distanceValue = distanceValue;
+         // Original-Bytecode: das Feld energyValue wird im Konstruktor nie geschrieben
+         // (es bleibt daher immer 0). Kotlin deklariert es als "open val energyValue: Int"
+         // ohne Initialisierer. Fuer Java muss das finale Feld zwingend zugewiesen werden.
+         this.energyValue = 0;
       }
 
       @Override

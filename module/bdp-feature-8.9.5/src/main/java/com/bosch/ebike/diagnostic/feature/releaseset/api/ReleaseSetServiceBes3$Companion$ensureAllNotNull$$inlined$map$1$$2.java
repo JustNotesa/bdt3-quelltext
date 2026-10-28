@@ -1,5 +1,7 @@
 package com.bosch.ebike.diagnostic.feature.releaseset.api;
 
+import com.bosch.ebike.diagnostic.feature.releaseset.api.ReleaseSetServiceBes3.Companion.ensureAllNotNull$1$2;
+import java.util.Iterator;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -67,7 +69,8 @@ public final class ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map
 
             boolean var10000;
             label36: {
-               for (Object element$iv : $this$all$iv) {
+               for (Iterator var10002 = $this$all$iv.iterator(); var10002.hasNext(); ) {
+                  Object element$iv = var10002.next();
                   Object elem = element$iv;
                   int $i$a$$all$ReleaseSetServiceBes3$Companion$ensureAllNotNull$1$1 = 0;
                   if (elem == null) {
@@ -79,7 +82,7 @@ public final class ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map
                var10000 = true;
             }
 
-            Sequence var10001 = var10000 ? SequencesKt.map(items, ReleaseSetServiceBes3.Companion.ensureAllNotNull$1$2.INSTANCE) : (Sequence)null;
+            Sequence var10001 = var10000 ? SequencesKt.map(items, ensureAllNotNull$1$2.INSTANCE) : (Sequence)null;
             $continuation.label = 1;
             if (var9.emit(var10001, $continuation) == var5) {
                return var5;

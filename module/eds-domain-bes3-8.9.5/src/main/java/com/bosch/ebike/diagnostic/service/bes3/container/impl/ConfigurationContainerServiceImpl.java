@@ -338,18 +338,25 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             .mapRight(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainerForBackup$lambda$1$lambda$0(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026es\n      totalBytes\n    }");
          return var12;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var6 = var11;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var6 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var11 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var6 = var11;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var6 = var10000;
+         }
       }
 
       return var6;
@@ -369,18 +376,25 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          Either var12 = this.createPayload(component, config).andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026)\n        }\n      }\n    }");
          return var12;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var6 = var11;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var6 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var11 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var6 = var11;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var6 = var10000;
+         }
       }
 
       return var6;
@@ -536,13 +550,13 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       this.addDataPoint(dataPoints, c.getLanguage(), Language.newBuilder().setValue(configData.getDisplayLanguage()).build());
 
       for (Integer bleDeviceId : container.getSuperfluousBleDevices()) {
-         CallableDataPoint var10 = c.getBleCentralUnbookmark();
+         CallableDataPoint<BleCentralPeripheralIdentifier, Unit> var10 = c.getBleCentralUnbookmark();
          Intrinsics.checkNotNullExpressionValue(bleDeviceId, "bleDeviceId");
          this.addDataPoint(dataPoints, var10, this.createUnBookmark(bleDeviceId));
       }
 
       for (byte[] macBytes : container.getBleMacAddresses()) {
-         CallableDataPoint var11 = c.getBleCentralBookmark();
+         CallableDataPoint<BleCentralBookmarkParameter, com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable> var11 = c.getBleCentralBookmark();
          Intrinsics.checkNotNullExpressionValue(macBytes, "macBytes");
          this.addDataPoint(dataPoints, var11, this.createBookmark(macBytes));
       }
@@ -883,7 +897,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             .getAssistModes()
             .stream()
             .filter(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$18)
-            .flatMap(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$19(productionContainer, lp$0))
+            .flatMap(lp$0 -> (Stream<com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.AssistMode>)ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$19(productionContainer, lp$0))
             .map(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$20((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.AssistMode)lp$0))
             .collect(Collectors.toList());
          com.bosch.ebike.bes3.messagebus.ArrayOf8AssistModeIdentifier.Builder assistModesLowerBuilder = ArrayOf8AssistModeIdentifier.newBuilder();
@@ -937,10 +951,12 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          Intrinsics.checkNotNullExpressionValue(var6, "left(ErrorResult())");
       }
 
-      Either targetDuFirmware = var6;
-      var6 = targetDuFirmware.mapRight(lp$0 -> ConfigurationContainerServiceImpl.getTargetDuSwVersion$lambda$24((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0)).orElse(duVersions.getSoftwareVersion());
-      Intrinsics.checkNotNullExpressionValue(var6, "targetDuFirmware.mapRigh\u2026Versions.softwareVersion)");
-      return var6;
+      Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware> targetDuFirmware = (Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware>)var6;
+      Object var7 = targetDuFirmware
+         .mapRight(lp$0 -> ConfigurationContainerServiceImpl.getTargetDuSwVersion$lambda$24((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0))
+         .orElse(duVersions.getSoftwareVersion());
+      Intrinsics.checkNotNullExpressionValue(var7, "targetDuFirmware.mapRigh\u2026Versions.softwareVersion)");
+      return (Semver)var7;
    }
 
    private final <T> void addDataPointIfVersionCompatible(

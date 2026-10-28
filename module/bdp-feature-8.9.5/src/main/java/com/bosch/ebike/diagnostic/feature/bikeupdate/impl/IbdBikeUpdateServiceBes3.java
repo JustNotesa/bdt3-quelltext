@@ -260,18 +260,25 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
          Either var18 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var18, "right(actual())");
          var11 = var18;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var16 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var16, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var11 = var16;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var11 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var16 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var16, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var11 = var16;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var11 = var10000;
+         }
       }
 
       return var11;

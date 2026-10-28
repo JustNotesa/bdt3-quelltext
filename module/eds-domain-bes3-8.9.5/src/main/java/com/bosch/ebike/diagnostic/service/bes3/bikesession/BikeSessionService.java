@@ -154,8 +154,8 @@ public final class BikeSessionService extends AbstractService {
          Intrinsics.checkNotNull(var10003);
          UUID var10004 = this.session.getBikeId();
          Intrinsics.checkNotNull(var10004);
-         this.updateSession(new BikeSession.Closing(var10003, var10004, BikeSession.Closing.SubState.Closing$.INSTANCE));
-         this.updateSession(new BikeSession.Closed(BikeSession.Closed.SubState.Closed$.INSTANCE));
+         this.updateSession(new BikeSession.Closing(var10003, var10004, BikeSession$Closing$SubState$Closing.INSTANCE));
+         this.updateSession(new BikeSession.Closed(BikeSession$Closed$SubState$Closed.INSTANCE));
       }
    }
 
@@ -170,7 +170,7 @@ public final class BikeSessionService extends AbstractService {
                   ((BikeSession.Passive)currSession).getSessionId(),
                   ((BikeSession.Passive)currSession).getBikeId(),
                   newBikeId,
-                  BikeSession.BikeIdChanged.SubState.BikeIdChanged$.INSTANCE
+                  BikeSession$BikeIdChanged$SubState$BikeIdChanged.INSTANCE
                )
             );
             this.updateSession(

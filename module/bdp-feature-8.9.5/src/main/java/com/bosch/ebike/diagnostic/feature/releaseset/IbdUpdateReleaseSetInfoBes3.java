@@ -436,16 +436,16 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
             return true;
          }
       } else {
-         Boolean var4 = componentIdentificationData.getHardwareSoftwareVersion().getMajor();
+         Integer var4 = componentIdentificationData.getHardwareSoftwareVersion().getMajor();
          Semver var10001 = versionInfo.getHardwareSoftwareVersion();
          if (Intrinsics.areEqual(var4, var10001 != null ? var10001.getMajor() : null)) {
             if (withSamegradeOrInBootloader) {
                return true;
             }
 
-            var4 = this.targetVersionGreaterOrComponentInBootloader(componentIdentificationData, versionInfo).getRight();
-            Intrinsics.checkNotNullExpressionValue(var4, "targetVersionGreaterOrCo\u2026nData, versionInfo).right");
-            if (var4) {
+            Object var10002 = this.targetVersionGreaterOrComponentInBootloader(componentIdentificationData, versionInfo).getRight();
+            Intrinsics.checkNotNullExpressionValue(var10002, "targetVersionGreaterOrCo\u2026nData, versionInfo).right");
+            if ((Boolean)var10002) {
                return true;
             }
          }

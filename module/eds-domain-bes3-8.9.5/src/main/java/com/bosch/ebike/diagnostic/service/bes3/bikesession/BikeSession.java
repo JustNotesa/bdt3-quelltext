@@ -326,7 +326,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                "eds-domain-bes3"
          }
       )
-      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.BikeIdChanged.SubState.BikeIdChanged$ {
+      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession$BikeIdChanged$SubState$BikeIdChanged {
          private SubState() {
          }
 
@@ -334,6 +334,8 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
             this();
          }
 
+         /* Die @Metadata-Annotation des Kotlin-Objekts "object BikeIdChanged" steht jetzt in
+            BikeSession$BikeIdChanged$SubState$BikeIdChanged.java.
          @Metadata(
             mv = {1, 7, 1},
             k = 1,
@@ -346,15 +348,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                   "eds-domain-bes3"
             }
          )
-         // UMBENANNT: Original-Klassenname "BikeIdChanged" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
-         public static final class BikeIdChanged$ extends BikeSession.BikeIdChanged.SubState {
-            @NotNull
-            public static final BikeSession.BikeIdChanged.SubState.BikeIdChanged$ INSTANCE = new BikeSession.BikeIdChanged.SubState.BikeIdChanged$();
-
-            private BikeIdChanged$() {
-               super(null);
-            }
-         }
+         */
+         // Das Kotlin-Objekt "object BikeIdChanged" steht im Original als
+         // "BikeSession$BikeIdChanged$SubState$BikeIdChanged" in SubState. Java verbietet eine
+         // verschachtelte Klasse mit demselben einfachen Namen wie eine umgebende Klasse
+         // ("class BikeIdChanged is already defined in class BikeSession"); die Klasse liegt
+         // deshalb als eigene Datei BikeSession$BikeIdChanged$SubState$BikeIdChanged.java.
       }
    }
 
@@ -487,7 +486,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
       )
       public abstract static sealed class SubState
          implements BikeSession.SubState
-         permits BikeSession.Closed.SubState.Closed$,
+         permits BikeSession$Closed$SubState$Closed,
          BikeSession.Closed.SubState.InitialIdConflict,
          BikeSession.Closed.SubState.WaitingForBike {
          private SubState() {
@@ -497,27 +496,22 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
             this();
          }
 
+         /* Die @Metadata-Annotation des Kotlin-Objekts "object Closed" steht jetzt in
+            BikeSession$Closed$SubState$Closed.java.
          @Metadata(
             mv = {1, 7, 1},
             k = 1,
             xi = 48,
             d1 = "\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u00c6\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002\u00a8\u0006\u0003",
             d2 = {
-                  "Lcom/bosch/ebike/diagnostic/service/bes3/bikesession/BikeSession$Closed$SubState$Closed;",
-                  "Lcom/bosch/ebike/diagnostic/service/bes3/bikesession/BikeSession$Closed$SubState;",
-                  "()V",
-                  "eds-domain-bes3"
             }
          )
-         // UMBENANNT: Original-Klassenname "Closed" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
-         public static final class Closed$ extends BikeSession.Closed.SubState {
-            @NotNull
-            public static final BikeSession.Closed.SubState.Closed$ INSTANCE = new BikeSession.Closed.SubState.Closed$();
-
-            private Closed$() {
-               super(null);
-            }
-         }
+         */
+         // Das Kotlin-Objekt "object Closed" steht im Original als
+         // "BikeSession$Closed$SubState$Closed" in SubState. Java verbietet eine verschachtelte
+         // Klasse mit demselben einfachen Namen wie eine umgebende Klasse ("class Closed is
+         // already defined in class BikeSession"); die Klasse liegt deshalb als eigene Datei
+         // BikeSession$Closed$SubState$Closed.java.
 
          @Metadata(
             mv = {1, 7, 1},
@@ -624,7 +618,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                "eds-domain-bes3"
          }
       )
-      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.Closing.SubState.Closing$ {
+      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession$Closing$SubState$Closing {
          private SubState() {
          }
 
@@ -632,6 +626,8 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
             this();
          }
 
+         /* Die @Metadata-Annotation des Kotlin-Objekts "object Closing" steht jetzt in
+            BikeSession$Closing$SubState$Closing.java.
          @Metadata(
             mv = {1, 7, 1},
             k = 1,
@@ -644,15 +640,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                   "eds-domain-bes3"
             }
          )
-         // UMBENANNT: Original-Klassenname "Closing" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
-         public static final class Closing$ extends BikeSession.Closing.SubState {
-            @NotNull
-            public static final BikeSession.Closing.SubState.Closing$ INSTANCE = new BikeSession.Closing.SubState.Closing$();
-
-            private Closing$() {
-               super(null);
-            }
-         }
+         */
+         // Das Kotlin-Objekt "object Closing" steht im Original als
+         // "BikeSession$Closing$SubState$Closing" in SubState. Java verbietet eine verschachtelte
+         // Klasse mit demselben einfachen Namen wie eine umgebende Klasse ("class Closing is
+         // already defined in class BikeSession"); die Klasse liegt deshalb als eigene Datei
+         // BikeSession$Closing$SubState$Closing.java (Top-Level-Klasse mit Originalnamen).
       }
    }
 

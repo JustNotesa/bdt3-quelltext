@@ -151,6 +151,35 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       @NotNull Bes3BhuAdapter bhu,
       @NotNull Bes3BcmAdapter bcm
    ) {
+      super(buildDependencies(additionalDependencies, bike, brc, bdu, bbp1, bbp2, bbp3, bas, bhu, bcm));
+      this.bike = bike;
+      this.brc = brc;
+      this.bdu = bdu;
+      this.bbp1 = bbp1;
+      this.bbp2 = bbp2;
+      this.bbp3 = bbp3;
+      this.bas = bas;
+      this.bhu = bhu;
+      this.bcm = bcm;
+      Bes3ComponentAdapter[] var11 = new Bes3ComponentAdapter[]{this.brc, this.bdu, this.bbp1, this.bbp2, this.bbp3, this.bhu, this.bas, this.bcm};
+      this.allMessageBusAdapters = CollectionsKt.listOf(var11);
+   }
+
+   // REKONSTRUIERT aus Bytecode: die Prüfungen und das Zusammenstellen der Abhängigkeiten passieren
+   // im Original vor dem Aufruf des Super-Konstruktors; in Java muss super() der erste Ausdruck sein,
+   // deshalb wandert der komplette Block in diese Hilfsmethode.
+   private static List<IService> buildDependencies(
+      List<? extends IService> additionalDependencies,
+      Bes3BikeAdapter bike,
+      Bes3BrcAdapter brc,
+      Bes3BduAdapter bdu,
+      Bes3Bbp1Adapter bbp1,
+      Bes3Bbp2Adapter bbp2,
+      Bes3Bbp3Adapter bbp3,
+      Bes3BasAdapter bas,
+      Bes3BhuAdapter bhu,
+      Bes3BcmAdapter bcm
+   ) {
       Intrinsics.checkNotNullParameter(additionalDependencies, "additionalDependencies");
       Intrinsics.checkNotNullParameter(bike, "bike");
       Intrinsics.checkNotNullParameter(brc, "brc");
@@ -161,18 +190,7 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       Intrinsics.checkNotNullParameter(bas, "bas");
       Intrinsics.checkNotNullParameter(bhu, "bhu");
       Intrinsics.checkNotNullParameter(bcm, "bcm");
-      super(CollectionsKt.plus(additionalDependencies, CollectionsKt.listOf(new IService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bas, bhu, bcm})));
-      this.bike = bike;
-      this.brc = brc;
-      this.bdu = bdu;
-      this.bbp1 = bbp1;
-      this.bbp2 = bbp2;
-      this.bbp3 = bbp3;
-      this.bas = bas;
-      this.bhu = bhu;
-      this.bcm = bcm;
-      var11 = new Bes3ComponentAdapter[]{this.brc, this.bdu, this.bbp1, this.bbp2, this.bbp3, this.bhu, this.bas, this.bcm};
-      this.allMessageBusAdapters = CollectionsKt.listOf(var11);
+      return CollectionsKt.plus(additionalDependencies, CollectionsKt.listOf(new IService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bas, bhu, bcm}));
    }
 
    @Inject
@@ -270,18 +288,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Either var31 = Either.right((List)destination$iv$iv);
          Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
          var17 = var31;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var30 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var17 = var30;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var17 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var30 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var17 = var30;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var17 = var10000;
+         }
       }
 
       return var17;
@@ -327,18 +352,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Either var31 = Either.right((List)destination$iv$iv);
          Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
          var17 = var31;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var30 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var17 = var30;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var17 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var30 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var17 = var30;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var17 = var10000;
+         }
       }
 
       return var17;
@@ -384,18 +416,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Either var31 = Either.right((List)destination$iv$iv);
          Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
          var17 = var31;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var30 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var17 = var30;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var17 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var30 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var17 = var30;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var17 = var10000;
+         }
       }
 
       return var17;
@@ -441,18 +480,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Either var31 = Either.right((List)destination$iv$iv);
          Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
          var17 = var31;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var30 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var17 = var30;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var17 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var30 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var17 = var30;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var17 = var10000;
+         }
       }
 
       return var17;
@@ -480,6 +526,7 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          data.setSecondSpeedSource(SpeedSourceLegacyConverter.INSTANCE.toMessageBus(it.getSecondSpeedSource()));
       }
 
+      ConfigurationData var57 = data;
       BikeCategoryEnum var10001;
       label85: {
          var57 = data;

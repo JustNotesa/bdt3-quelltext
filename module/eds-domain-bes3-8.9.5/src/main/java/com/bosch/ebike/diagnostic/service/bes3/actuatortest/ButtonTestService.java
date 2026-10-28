@@ -117,20 +117,27 @@ public final class ButtonTestService extends AbstractService {
                Bes3BrcAdapter var26 = this.brcAdapter;
                $continuation.label = 1;
                var23 = var26.getPeripheralForButtonDevice(device, inForeground, $continuation);
-            } catch (InterruptedException e$iv) {
-               Thread.currentThread().interrupt();
-               String msg$iv = "call was interrupted";
-               AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-               Either var25 = Either.left(new Interrupted(msg$iv));
-               Intrinsics.checkNotNullExpressionValue(var25, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               Either var30 = var25;
-               return var30;
             } catch (Throwable e$iv) {
-               AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-               Either var24 = Either.left(new ExceptionThrown(e$iv));
-               Intrinsics.checkNotNullExpressionValue(var24, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-               Either var29 = var24;
-               return var29;
+               // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+               // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+               // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+               // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+               // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+               if (e$iv instanceof InterruptedException) {
+                  Thread.currentThread().interrupt();
+                  String msg$iv = "call was interrupted";
+                  AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+                  Either var25 = Either.left(new Interrupted(msg$iv));
+                  Intrinsics.checkNotNullExpressionValue(var25, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  Either var30 = var25;
+                  return var30;
+               } else {
+                  AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+                  Either var24 = Either.left(new ExceptionThrown(e$iv));
+                  Intrinsics.checkNotNullExpressionValue(var24, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                  Either var29 = var24;
+                  return var29;
+               }
             }
 
             if (var23 == var11) {
@@ -143,18 +150,25 @@ public final class ButtonTestService extends AbstractService {
                ResultKt.throwOnFailure($result);
                var23 = $result;
                break;
-            } catch (InterruptedException var16) {
-               Thread.currentThread().interrupt();
-               String msg$iv = "call was interrupted";
-               AbstractService.Companion.getLOGGER().warn(msg$iv, var16);
-               Either var22 = Either.left(new Interrupted(msg$iv));
-               Intrinsics.checkNotNullExpressionValue(var22, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               var6 = var22;
             } catch (Throwable var17) {
-               AbstractService.Companion.getLOGGER().error("call threw {}", var17.getClass().getSimpleName(), var17);
-               Either var10000 = Either.left(new ExceptionThrown(var17));
-               Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-               var6 = var10000;
+               // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+               // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+               // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+               // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+               // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+               if (var17 instanceof InterruptedException) {
+                  Thread.currentThread().interrupt();
+                  String msg$iv = "call was interrupted";
+                  AbstractService.Companion.getLOGGER().warn(msg$iv, var17);
+                  Either var22 = Either.left(new Interrupted(msg$iv));
+                  Intrinsics.checkNotNullExpressionValue(var22, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  var6 = var22;
+               } else {
+                  AbstractService.Companion.getLOGGER().error("call threw {}", var17.getClass().getSimpleName(), var17);
+                  Either var10000 = Either.left(new ExceptionThrown(var17));
+                  Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                  var6 = var10000;
+               }
             }
 
             return var6;
@@ -165,18 +179,25 @@ public final class ButtonTestService extends AbstractService {
       Either var31;
       try {
          var31 = (Either)var23;
-      } catch (InterruptedException var12) {
-         Thread.currentThread().interrupt();
-         String var21 = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(var21, var12);
-         Either var28 = Either.left(new Interrupted(var21));
-         Intrinsics.checkNotNullExpressionValue(var28, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var31 = var28;
       } catch (Throwable var13) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", var13.getClass().getSimpleName(), var13);
-         Either var27 = Either.left(new ExceptionThrown(var13));
-         Intrinsics.checkNotNullExpressionValue(var27, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var31 = var27;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (var13 instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String var21 = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(var21, var13);
+            Either var28 = Either.left(new Interrupted(var21));
+            Intrinsics.checkNotNullExpressionValue(var28, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var31 = var28;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", var13.getClass().getSimpleName(), var13);
+            Either var27 = Either.left(new ExceptionThrown(var13));
+            Intrinsics.checkNotNullExpressionValue(var27, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var31 = var27;
+         }
       }
 
       return var31;

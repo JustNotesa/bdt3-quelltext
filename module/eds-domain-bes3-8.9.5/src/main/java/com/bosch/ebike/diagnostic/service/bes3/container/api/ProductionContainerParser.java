@@ -333,11 +333,10 @@ public final class ProductionContainerParser {
          List fileNamesInZip = CollectionsKt.toList((Iterable & List)destination$iv$iv);
          Iterable var16 = filesInInfoJson;
          int $i$f$filterx = 0;
-         destination$iv$iv = var16;
          var destination$iv$ivx = new ArrayList();
          int $i$f$filterTo = 0;
 
-         for (Object element$iv$iv : destination$iv$iv) {
+         for (Object element$iv$iv : var16) {
             Path it = (Path)element$iv$iv;
             int $i$a$$filter$ProductionContainerParser$validateProductionContainerFiles$missingFilesInZip$1 = 0;
             if (!it.endsWith(".json") && !fileNamesInZip.contains(PathsKt.getName(it))) {
@@ -345,8 +344,8 @@ public final class ProductionContainerParser {
             }
          }
 
-         $this$map$iv = CollectionsKt.toList((Iterable & List)destination$iv$ivx);
-         return $this$map$iv.isEmpty();
+         List $this$map$ivx = CollectionsKt.toList((Iterable & List)destination$iv$ivx);
+         return $this$map$ivx.isEmpty();
       } else {
          return false;
       }
@@ -384,7 +383,7 @@ public final class ProductionContainerParser {
       return var2;
    }
 
-   private static final Either parseContainer$lambda$0(ProductionContainerParser this$0, List it) {
+   private static final Either parseContainer$lambda$0(ProductionContainerParser this$0, List<ConfigurationDataExportContainer> it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       return it.stream().map(this$0::validateAndMigrateConfiguration).collect(EitherUtils.listCollectDirect());
    }

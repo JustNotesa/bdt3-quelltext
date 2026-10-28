@@ -42,6 +42,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import kotlin.Metadata;
@@ -243,6 +244,11 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             .mapRight(DiagnosticOverviewSourceBes3::removeThirdPartyComponent$lambda$2);
       } catch (InterruptedException e) {
          var3 = Either.left(new Interrupted(null));
+      } catch (ExecutionException e) {
+         // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
+         // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
+         // (Exception-Tabelle enthaelt dort nur InterruptedException).
+         throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
       Either result = var3;
@@ -257,6 +263,11 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          var3 = this.bus.<Boolean, Boolean>rpcAsyncNative(wasSeen.getSet(), false).get().mapRight(DiagnosticOverviewSourceBes3::removeComponent$lambda$3);
       } catch (InterruptedException e) {
          var3 = Either.left(new Interrupted(null));
+      } catch (ExecutionException e) {
+         // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
+         // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
+         // (Exception-Tabelle enthaelt dort nur InterruptedException).
+         throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
       Either result = var3;
@@ -274,6 +285,11 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             .mapRight(DiagnosticOverviewSourceBes3::resetBatteryCount$lambda$4);
       } catch (InterruptedException e) {
          var2 = Either.left(new Interrupted(null));
+      } catch (ExecutionException e) {
+         // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
+         // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
+         // (Exception-Tabelle enthaelt dort nur InterruptedException).
+         throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
       Either result = var2;
@@ -480,6 +496,11 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       return true;
    }
 
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
    private static Logger access$getLOGGER$cp$DiagnosticOverviewSourceBes3() {
       return LOGGER;
@@ -631,10 +652,10 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                   int $i$a$$any$DiagnosticOverviewSourceBes3$Companion$isUpdateAvailable$1$1 = 0;
                   Either var10000 = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
                   Either var12 = var10000.andThen(
-                     (java.util.function.Function)($a0) -> isUpdateAvailable$1.$1$1.INSTANCE.invoke((IbdUpdateReleaseSetInfo)$a0)
+                     (java.util.function.Function)new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(isUpdateAvailable$1.$1$1.INSTANCE)
                   );
                   Object var10 = var12
-                     .andThen((java.util.function.Function)($a0) -> isUpdateAvailable$1.$1$2.INSTANCE.invoke((IbdUpdateReleaseSetInfo)$a0))
+                     .andThen((java.util.function.Function)new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(isUpdateAvailable$1.$1$2.INSTANCE))
                      .mapRight((java.util.function.Function)($a0) -> new isUpdateAvailable$1.$1$3(this.$component).invoke((Map)$a0))
                      .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp$DiagnosticOverviewSourceBes3(), "Could not resolve release set info"))
                      .orElse(false);
@@ -747,6 +768,22 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                return var10000 != null ? !var10000.isEmpty() : false;
             }
          }
+      }
+   }
+
+   // Kotlin-SAM-Adapter: kotlinc erzeugt diese Klasse, um eine Kotlin-Funktion1 als
+   // java.util.function.Function weiterzureichen. Im Original-Bytecode wird sie in den
+   // beiden andThen-Aufrufen von isUpdateAvailable$1 benutzt.
+   static final class sam$java_util_function_Function$0 implements java.util.function.Function {
+      private final Function1 function;
+
+      sam$java_util_function_Function$0(Function1 function) {
+         this.function = function;
+      }
+
+      @Override
+      public final Object apply(Object it) {
+         return this.function.invoke(it);
       }
    }
 

@@ -174,7 +174,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          Bike.INSTANCE.getDataPoints().getMainUseCase(), IsLoggedIn.INSTANCE, Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut()
       };
       Flow isUpdateCheckPossible = BusFlowKt.busFlow(
-         var10000, CollectionsKt.listOf(brcDps), new ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1(this, null)
+         var10000, (List)CollectionsKt.listOf(brcDps), new ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1(this, null)
       );
       RemoteControlDataPoints brcDpsx = RemoteControl.INSTANCE.getDataPoints();
       Flow bikeIdFlow = FlowKt.combine(
@@ -1093,9 +1093,8 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
    }
 
    // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Konstruktorreferenz ::InternalBikeInfos (suspend, adaptiert)
-   static final class doInit$obcData$2 extends AdaptedFunctionReference
-      implements Function6<Map<Component, ? extends IdentificationData>, BduApplications, String, Pair<? extends UUID, ? extends String>, BikeCategoryEnum, Continuation<? super ReleaseSetServiceBes3.InternalBikeInfos>, Object>,
-      SuspendFunction {
+   // Function6 roh: sonst kollidiert kotlin.Function<Object> (aus Function6) mit dem rohen kotlin.Function aus FunctionBase
+   static final class doInit$obcData$2 extends AdaptedFunctionReference implements Function6, SuspendFunction {
       public static final ReleaseSetServiceBes3.doInit$obcData$2 INSTANCE = new ReleaseSetServiceBes3.doInit$obcData$2();
 
       doInit$obcData$2() {
@@ -1118,6 +1117,18 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          @NotNull Continuation<? super ReleaseSetServiceBes3.InternalBikeInfos> $completion
       ) {
          return ReleaseSetServiceBes3.access$doInit$lambda$11(p0, p1, p2, p3, p4, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5) {
+         return this.invoke(
+            (Map<Component, ? extends IdentificationData>)p0,
+            (BduApplications)p1,
+            (String)p2,
+            (Pair<? extends UUID, ? extends String>)p3,
+            (BikeCategoryEnum)p4,
+            (Continuation<? super ReleaseSetServiceBes3.InternalBikeInfos>)p5
+         );
       }
    }
 }

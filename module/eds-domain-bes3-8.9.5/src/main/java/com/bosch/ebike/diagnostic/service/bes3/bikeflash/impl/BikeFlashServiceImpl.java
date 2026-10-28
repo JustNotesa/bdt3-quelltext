@@ -407,7 +407,14 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Override
    protected void doInit() {
-      this.stateMachine.init();
+      try {
+         this.stateMachine.init();
+      } catch (Exception e) {
+         // Kotlin kennt keine gepruefften Ausnahmen: die Exception aus init() fliegt im
+         // Original-Bytecode unveraendert weiter (doInit hat keine Exception-Tabelle).
+         throw BikeFlashServiceImpl.<RuntimeException>sneakyThrow(e);
+      }
+
       FlowKt.launchIn(FlowKt.onEach(this.brc.getConnectedState(), new BikeFlashServiceImpl.doInit$1(this, null)), this.getScope());
       FlowKt.launchIn(FlowKt.onEach(this.brc.getSoftwareUpdateStatus(), new BikeFlashServiceImpl.doInit$2(this, null)), this.getScope());
       this.subscribeToUploadStates();
@@ -431,18 +438,25 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             .andThen(lp$0 -> BikeFlashServiceImpl.uploadConfiguration$lambda$2$lambda$1(this, configArgs, lp$0));
          Intrinsics.checkNotNullExpressionValue(var11, "createManifest(configArg\u2026g(configArgs, manifest) }");
          return var11;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var10 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var5 = var10;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var5 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var10 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var5 = var10;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var5 = var10000;
+         }
       }
 
       return var5;
@@ -477,18 +491,25 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             .andThen(lp$0 -> BikeFlashServiceImpl.uploadAndApplyResources$lambda$6$lambda$5(this, details, directArgs, lp$0));
          Intrinsics.checkNotNullExpressionValue(var14, "createManifest(directArg\u2026      }\n        }\n      }");
          return var14;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var12 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var7 = var12;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var7 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var12 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var7 = var12;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var7 = var10000;
+         }
       }
 
       return var7;
@@ -511,18 +532,25 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          Either var12 = this.createManifest(SetsKt.emptySet()).andThen(lp$0 -> BikeFlashServiceImpl.uploadConfigurationContainers$lambda$10$lambda$9(configContainers, this, details, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createManifest(setOf()).\u2026)\n        }\n      }\n    }");
          return var12;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var6 = var11;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var6 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var11 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var6 = var11;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var6 = var10000;
+         }
       }
 
       return var6;
@@ -542,18 +570,25 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             .mapRight(lp$0 -> BikeFlashServiceImpl.createErrorProgress$lambda$12$lambda$11(this, e, lp$0));
          Intrinsics.checkNotNullExpressionValue(var11, "createProgress(IbdBikeUp\u2026ER_SYNTHETIC_ERROR)\n    }");
          var5 = var11;
-      } catch (InterruptedException e$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var10 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var5 = var10;
       } catch (Throwable e$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var5 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+            Either var10 = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var5 = var10;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var5 = var10000;
+         }
       }
 
       return var5;
@@ -574,18 +609,25 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          Either var12 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
          var7 = var12;
-      } catch (InterruptedException e$iv$iv) {
-         Thread.currentThread().interrupt();
-         String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var7 = var11;
       } catch (Throwable e$iv$iv) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var7 = var10000;
+         // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
+         // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
+         // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
+         // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
+         // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
+         if (e$iv$iv instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String msg$iv$iv = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+            Either var11 = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var7 = var11;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var7 = var10000;
+         }
       }
 
       return var7;
@@ -1006,7 +1048,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               var41 = var41.guard(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$28((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$29(slotCounter, (Boolean)lp$0)).discard();
+               // slotCounter wird im Resume-Zweig (case 1) neu belegt und ist damit nicht
+               // effectively final. Der Bytecode faengt genau den Wert des Local-Slots 4
+               // ein (iload 4) - die finale Kopie traegt denselben Wert.
+               final int slotCounterFinal = slotCounter;
+               var41 = var41.guard(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$28((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$29(slotCounterFinal, (Boolean)lp$0)).discard();
                Intrinsics.checkNotNullExpressionValue(var41, "brc\n      .storeConfigur\u2026ted!\") }\n      .discard()");
                Either $this$andThenKt$iv = var41;
                int $i$f$andThenKt = 0;
@@ -1444,9 +1490,13 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
+      // progress wird im Resume-Zweig (case 1) neu belegt und ist damit nicht effectively
+      // final. Der Bytecode faengt genau den Wert des Local-Slots 1 ein (aload_1) - die
+      // finale Kopie traegt denselben Wert.
+      final SubscribableProgress progressFinal = progress;
       ((Either)var10000)
          .handle(
-            lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$56(progress, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$57(this, progress, (com.bosch.ebike.diagnostic.service.bes3.bike.data.DownloadStatus)lp$0)
+            lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$56(progressFinal, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$57(this, progressFinal, (com.bosch.ebike.diagnostic.service.bes3.bike.data.DownloadStatus)lp$0)
          );
       return Unit.INSTANCE;
    }
@@ -1574,6 +1624,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          p.setProgress(progress);
          LOGGER.info("Bike flash progress: {}", progress);
       }
+   }
+
+   // Kotlin kennt keine gepruefften Ausnahmen: damit eine Exception unveraendert
+   // (gleiche Instanz) weitergereicht werden kann.
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    private final InstallationMethod determineInstallationMethod(TransferDetails details) {

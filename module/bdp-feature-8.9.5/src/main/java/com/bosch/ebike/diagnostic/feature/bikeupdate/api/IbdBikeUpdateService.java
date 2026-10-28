@@ -415,15 +415,17 @@ public final class IbdBikeUpdateService extends AbstractService {
                      IbdUpdateReleaseSetInfoBes2 var10001 = (IbdUpdateReleaseSetInfoBes2)updateSet;
                      $continuation.label = 1;
                      var37 = (Either)var34.reportInstallationResult(var10001, softwareUpdateStatus, overallState, $continuation);
-                  } catch (InterruptedException e$iv) {
-                     Thread.currentThread().interrupt();
-                     String msg$iv = "call was interrupted";
-                     AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-                     var37 = Either.left(new Interrupted(msg$iv));
-                     Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                     Either var43 = var37;
-                     return var43;
                   } catch (Throwable e$iv) {
+                     if (e$iv instanceof InterruptedException) {
+                        Thread.currentThread().interrupt();
+                        String msg$iv = "call was interrupted";
+                        AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
+                        var37 = Either.left(new Interrupted(msg$iv));
+                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                        Either var43 = var37;
+                        return var43;
+                     }
+
                      AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
                      var37 = Either.left(new ExceptionThrown(e$iv));
                      Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
@@ -444,18 +446,20 @@ public final class IbdBikeUpdateService extends AbstractService {
                      ResultKt.throwOnFailure($result);
                      var37 = (Either)$result;
                      break;
-                  } catch (InterruptedException var20) {
-                     Thread.currentThread().interrupt();
-                     String msg$iv = "call was interrupted";
-                     AbstractService.Companion.getLOGGER().warn(msg$iv, var20);
-                     var37 = Either.left(new Interrupted(msg$iv));
-                     Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                     var8 = var37;
                   } catch (Throwable var21) {
-                     AbstractService.Companion.getLOGGER().error("call threw {}", var21.getClass().getSimpleName(), var21);
-                     var37 = Either.left(new ExceptionThrown(var21));
-                     Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                     var8 = var37;
+                     if (var21 instanceof InterruptedException) {
+                        Thread.currentThread().interrupt();
+                        String msg$iv = "call was interrupted";
+                        AbstractService.Companion.getLOGGER().warn(msg$iv, var21);
+                        var37 = Either.left(new Interrupted(msg$iv));
+                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                        var8 = var37;
+                     } else {
+                        AbstractService.Companion.getLOGGER().error("call threw {}", var21.getClass().getSimpleName(), var21);
+                        var37 = Either.left(new ExceptionThrown(var21));
+                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                        var8 = var37;
+                     }
                   }
 
                   return var8;
@@ -466,15 +470,17 @@ public final class IbdBikeUpdateService extends AbstractService {
             try {
                var37 = var37;
                break label60;
-            } catch (InterruptedException var18) {
-               Thread.currentThread().interrupt();
-               String var27 = "call was interrupted";
-               AbstractService.Companion.getLOGGER().warn(var27, var18);
-               var37 = Either.left(new Interrupted(var27));
-               Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               Either var45 = var37;
-               return var45;
             } catch (Throwable var19) {
+               if (var19 instanceof InterruptedException) {
+                  Thread.currentThread().interrupt();
+                  String var27 = "call was interrupted";
+                  AbstractService.Companion.getLOGGER().warn(var27, var19);
+                  var37 = Either.left(new Interrupted(var27));
+                  Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  Either var45 = var37;
+                  return var45;
+               }
+
                AbstractService.Companion.getLOGGER().error("call threw {}", var19.getClass().getSimpleName(), var19);
                var37 = Either.left(new ExceptionThrown(var19));
                Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
@@ -489,15 +495,17 @@ public final class IbdBikeUpdateService extends AbstractService {
             }
 
             var37 = this.ibdBikeUpdateServiceBes3.reportInstallationResult((IbdUpdateReleaseSetInfoBes3)updateSet, overallState);
-         } catch (InterruptedException var16) {
-            Thread.currentThread().interrupt();
-            String var28 = "call was interrupted";
-            AbstractService.Companion.getLOGGER().warn(var28, var16);
-            var37 = Either.left(new Interrupted(var28));
-            Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            Either var47 = var37;
-            return var47;
          } catch (Throwable var17) {
+            if (var17 instanceof InterruptedException) {
+               Thread.currentThread().interrupt();
+               String var28 = "call was interrupted";
+               AbstractService.Companion.getLOGGER().warn(var28, var17);
+               var37 = Either.left(new Interrupted(var28));
+               Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+               Either var47 = var37;
+               return var47;
+            }
+
             AbstractService.Companion.getLOGGER().error("call threw {}", var17.getClass().getSimpleName(), var17);
             var37 = Either.left(new ExceptionThrown(var17));
             Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
@@ -509,18 +517,20 @@ public final class IbdBikeUpdateService extends AbstractService {
       Either var48;
       try {
          var48 = var37;
-      } catch (InterruptedException var14) {
-         Thread.currentThread().interrupt();
-         String var29 = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(var29, var14);
-         var37 = Either.left(new Interrupted(var29));
-         Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var48 = var37;
       } catch (Throwable var15) {
-         AbstractService.Companion.getLOGGER().error("call threw {}", var15.getClass().getSimpleName(), var15);
-         var37 = Either.left(new ExceptionThrown(var15));
-         Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var48 = var37;
+         if (var15 instanceof InterruptedException) {
+            Thread.currentThread().interrupt();
+            String var29 = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(var29, var15);
+            var37 = Either.left(new Interrupted(var29));
+            Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            var48 = var37;
+         } else {
+            AbstractService.Companion.getLOGGER().error("call threw {}", var15.getClass().getSimpleName(), var15);
+            var37 = Either.left(new ExceptionThrown(var15));
+            Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            var48 = var37;
+         }
       }
 
       return var48;
