@@ -54,27 +54,11 @@ public final class ClientError<T> extends ApiInfrastructureResponse<T> {
       this.message = message;
       this.body = body;
       this.statusCode = statusCode;
-      this.headers = headers;
+      this.headers = (Map)headers;
    }
 
    public ClientError(String var1, Object var2, int var3, Map var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = -1;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = MapsKt.emptyMap();
-      }
-
-      this(var1, var2, var3, var4);
+      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? -1 : var3), ((var5 & 8) != 0 ? MapsKt.emptyMap() : var4));
    }
 
    @Nullable

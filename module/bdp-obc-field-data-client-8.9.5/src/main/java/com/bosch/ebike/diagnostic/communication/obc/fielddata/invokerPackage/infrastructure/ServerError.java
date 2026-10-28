@@ -53,23 +53,11 @@ public final class ServerError<T> extends ApiInfrastructureResponse<T> {
       this.message = message;
       this.body = body;
       this.statusCode = statusCode;
-      this.headers = headers;
+      this.headers = (Map)headers;
    }
 
    public ServerError(String var1, Object var2, int var3, Map var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = -1;
-      }
-
-      this(var1, var2, var3, var4);
+      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? -1 : var3), var4);
    }
 
    @Nullable

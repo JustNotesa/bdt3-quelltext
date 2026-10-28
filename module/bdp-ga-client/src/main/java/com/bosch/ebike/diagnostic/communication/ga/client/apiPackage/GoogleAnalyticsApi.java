@@ -88,11 +88,7 @@ public final class GoogleAnalyticsApi extends ApiClient {
    }
 
    public GoogleAnalyticsApi(String var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = Companion.getDefaultBasePath();
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
    }
 
    public final void sendEvent(
@@ -141,15 +137,15 @@ public final class GoogleAnalyticsApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ServerError<*>"
             );
-            ServerError localVarError = (ServerError)localVarResponse;
+            ServerError localVarServerError = (ServerError)localVarResponse;
             ServerException var10000;
-            StringBuilder var10002 = new StringBuilder().append("Server error : ").append(localVarError.getStatusCode()).append(' ');
-            String var10003 = localVarError.getMessage();
+            StringBuilder var10002 = new StringBuilder().append("Server error : ").append(localVarServerError.getStatusCode()).append(' ');
+            String var10003 = localVarServerError.getMessage();
             if (var10003 == null) {
                var10003 = "";
             }
 
-            var10000 = new ServerException(var10002.append(var10003).toString(), localVarError.getStatusCode(), localVarResponse);
+            var10000 = new ServerException(var10002.append(var10003).toString(), localVarServerError.getStatusCode(), localVarResponse);
             throw var10000;
          default:
             throw new NoWhenBranchMatchedException();
@@ -174,472 +170,7 @@ public final class GoogleAnalyticsApi extends ApiClient {
       Intrinsics.checkNotNullParameter(referer, "referer");
       Intrinsics.checkNotNullParameter(body, "body");
       RequestConfig localVariableConfig = this.sendEventRequestConfig(contentType, accept, acceptEncoding, origin, referer, body, apiSecret, measurementId);
-      ApiClient this_$iv = this;
-      int $i$f$request = 0;
-      HttpUrl var10000 = HttpUrl.Companion.parse(this_$iv.getBaseUrl());
-      if (var10000 == null) {
-         throw new IllegalStateException("baseUrl is invalid.");
-      }
-
-      HttpUrl httpUrl$iv = var10000;
-      Builder var176 = httpUrl$iv.newBuilder();
-      String var10001 = localVariableConfig.getPath();
-      char[] headers$iv = new char[]{'/'};
-      Builder var36 = var176.addPathSegments(StringsKt.trimStart(var10001, headers$iv));
-      Builder $this$request_u24lambda_u2d6$iv = var36;
-      int $i$a$$apply$ApiClient$request$url$1$iv = 0;
-      Map $this$forEach$iv$iv = localVariableConfig.getQuery();
-      int $i$f$forEach = 0;
-
-      for (Entry element$iv$iv : $this$forEach$iv$iv.entrySet()) {
-         Entry query$iv = element$iv$iv;
-         int $i$a$$forEach$ApiClient$request$url$1$1$iv = 0;
-         Iterable $this$forEach$iv$ivx = (Iterable)query$iv.getValue();
-         int $i$f$forEachx = 0;
-
-         for (Object element$iv$ivx : $this$forEach$iv$ivx) {
-            String queryValue$iv = (String)element$iv$ivx;
-            int $i$a$$forEach$ApiClient$request$url$1$1$1$iv = 0;
-            $this$request_u24lambda_u2d6$iv.addQueryParameter((String)query$iv.getKey(), queryValue$iv);
-         }
-      }
-
-      HttpUrl url$iv = var36.build();
-      CharSequence var37 = localVariableConfig.getHeaders().get("Content-Type");
-      if (var37 == null || var37.length() == 0) {
-         localVariableConfig.getHeaders().put("Content-Type", "application/json");
-      }
-
-      CharSequence var38 = localVariableConfig.getHeaders().get("Accept");
-      if (var38 == null || var38.length() == 0) {
-         localVariableConfig.getHeaders().put("Accept", "application/json");
-      }
-
-      Map headers$ivx = localVariableConfig.getHeaders();
-      String var177 = (String)headers$ivx.get("Content-Type");
-      if (var177 == null) {
-         var177 = "";
-      }
-
-      if (Intrinsics.areEqual(var177, "")) {
-         throw new IllegalStateException("Missing Content-Type header. This is required.");
-      }
-
-      String var178 = (String)headers$ivx.get("Accept");
-      if (var178 == null) {
-         var178 = "";
-      }
-
-      if (Intrinsics.areEqual(var178, "")) {
-         throw new IllegalStateException("Missing Accept header. This is required.");
-      }
-
-      Object var179 = headers$ivx.get("Content-Type");
-      Intrinsics.checkNotNull(var179, "null cannot be cast to non-null type kotlin.String");
-      String var41 = KotlinBruecke.StringsKt_substringBefore$default((String)var179, ";", null, 2, null);
-      Locale var180 = Locale.getDefault();
-      Intrinsics.checkNotNullExpressionValue(var180, "getDefault()");
-      String var181 = var41.toLowerCase(var180);
-      Intrinsics.checkNotNullExpressionValue(var181, "this as java.lang.String).toLowerCase(locale)");
-      String contentType$iv = var181;
-      okhttp3.Request.Builder var182;
-      switch (ApiClient.WhenMappings.$EnumSwitchMapping$0[localVariableConfig.getMethod().ordinal()]) {
-         case 1:
-            okhttp3.Request.Builder var198 = new okhttp3.Request.Builder().url(url$iv);
-            ApiClient var50 = this_$iv;
-            Object var55 = localVariableConfig.getBody();
-            okhttp3.Request.Builder var129 = var198;
-            int $i$f$requestBody = 0;
-            RequestBody var199;
-            if (var55 instanceof File) {
-               var199 = RequestBody.Companion.create((File)var55, MediaType.Companion.parse(contentType$iv));
-            } else if (Intrinsics.areEqual(contentType$iv, "multipart/form-data")) {
-               okhttp3.MultipartBody.Builder var72 = new okhttp3.MultipartBody.Builder().setType(MultipartBody.FORM);
-               okhttp3.MultipartBody.Builder $this$requestBody_u24lambda_u2d1$iv$iv = var72;
-               int $i$a$$apply$ApiClient$requestBody$1$iv$iv = 0;
-               Intrinsics.checkNotNull(var55, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var55;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var136 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$1$1$iv$iv = 0;
-                  String key$iv$iv = (String)var136.getKey();
-                  Object value$iv$iv = var136.getValue();
-                  if (value$iv$iv instanceof File) {
-                     Headers.Companion var201 = Headers.Companion;
-                     String[] var166 = new String[]{
-                        "Content-Disposition", "form-data; name=\"" + key$iv$iv + "\"; filename=\"" + ((File)value$iv$iv).getName() + '"'
-                     };
-                     Headers partHeaders$iv$iv = var201.of(var166);
-                     MediaType fileMediaType$iv$iv = MediaType.Companion.parse(ApiClient.access$guessContentTypeFromFile(var50, (File)value$iv$iv));
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(partHeaders$iv$iv, RequestBody.Companion.create((File)value$iv$iv, fileMediaType$iv$iv));
-                  } else {
-                     Headers.Companion var202 = Headers.Companion;
-                     String[] var168 = new String[]{"Content-Disposition", "form-data; name=\"" + key$iv$iv + '"'};
-                     Headers partHeaders$iv$iv = var202.of(var168);
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(
-                        partHeaders$iv$iv, RequestBody.Companion.create(ApiClient.access$parameterToString(var50, value$iv$iv), null)
-                     );
-                  }
-               }
-
-               var199 = var72.build();
-            } else if (!Intrinsics.areEqual(contentType$iv, "application/x-www-form-urlencoded")) {
-               if (!Intrinsics.areEqual(contentType$iv, "application/json")
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api+json", false, 2, null)
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api.v2+json", false, 2, null)) {
-                  if (Intrinsics.areEqual(contentType$iv, "application/xml")) {
-                     throw new UnsupportedOperationException("xml not currently supported.");
-                  }
-
-                  throw new UnsupportedOperationException("requestBody currently only supports JSON body and File body.");
-               }
-
-               RequestBody.Companion var200 = RequestBody.Companion;
-               var10001 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.nullableTypeOf(MeasurementDTO.class)).toJson(var55);
-               Intrinsics.checkNotNullExpressionValue(var10001, "moshi.adapter<T>(kotlin.\u2026eOf<T>()).toJson(content)");
-               var199 = var200.create(var10001, MediaType.Companion.parse(contentType$iv));
-            } else {
-               okhttp3.FormBody.Builder var71 = new okhttp3.FormBody.Builder();
-               okhttp3.FormBody.Builder $this$requestBody_u24lambda_u2d3$iv$iv = var71;
-               int $i$a$$apply$ApiClient$requestBody$2$iv$iv = 0;
-               Intrinsics.checkNotNull(var55, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var55;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var135 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$2$1$iv$iv = 0;
-                  String key$iv$iv = (String)var135.getKey();
-                  Object value$iv$iv = var135.getValue();
-                  $this$requestBody_u24lambda_u2d3$iv$iv.add(key$iv$iv, ApiClient.access$parameterToString(var50, value$iv$iv));
-               }
-
-               var199 = var71.build();
-            }
-
-            var182 = var129.delete(var199);
-            break;
-         case 2:
-            var182 = new okhttp3.Request.Builder().url(url$iv);
-            break;
-         case 3:
-            var182 = new okhttp3.Request.Builder().url(url$iv).head();
-            break;
-         case 4:
-            okhttp3.Request.Builder var193 = new okhttp3.Request.Builder().url(url$iv);
-            ApiClient var49 = this_$iv;
-            Object var54 = localVariableConfig.getBody();
-            okhttp3.Request.Builder var128 = var193;
-            int $i$f$requestBody = 0;
-            RequestBody var194;
-            if (var54 instanceof File) {
-               var194 = RequestBody.Companion.create((File)var54, MediaType.Companion.parse(contentType$iv));
-            } else if (Intrinsics.areEqual(contentType$iv, "multipart/form-data")) {
-               okhttp3.MultipartBody.Builder var70 = new okhttp3.MultipartBody.Builder().setType(MultipartBody.FORM);
-               okhttp3.MultipartBody.Builder $this$requestBody_u24lambda_u2d1$iv$iv = var70;
-               int $i$a$$apply$ApiClient$requestBody$1$iv$iv = 0;
-               Intrinsics.checkNotNull(var54, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var54;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var134 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$1$1$iv$iv = 0;
-                  String key$iv$iv = (String)var134.getKey();
-                  Object value$iv$iv = var134.getValue();
-                  if (value$iv$iv instanceof File) {
-                     Headers.Companion var196 = Headers.Companion;
-                     String[] var163 = new String[]{
-                        "Content-Disposition", "form-data; name=\"" + key$iv$iv + "\"; filename=\"" + ((File)value$iv$iv).getName() + '"'
-                     };
-                     Headers partHeaders$iv$iv = var196.of(var163);
-                     MediaType fileMediaType$iv$iv = MediaType.Companion.parse(ApiClient.access$guessContentTypeFromFile(var49, (File)value$iv$iv));
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(partHeaders$iv$iv, RequestBody.Companion.create((File)value$iv$iv, fileMediaType$iv$iv));
-                  } else {
-                     Headers.Companion var197 = Headers.Companion;
-                     String[] var165 = new String[]{"Content-Disposition", "form-data; name=\"" + key$iv$iv + '"'};
-                     Headers partHeaders$iv$iv = var197.of(var165);
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(
-                        partHeaders$iv$iv, RequestBody.Companion.create(ApiClient.access$parameterToString(var49, value$iv$iv), null)
-                     );
-                  }
-               }
-
-               var194 = var70.build();
-            } else if (!Intrinsics.areEqual(contentType$iv, "application/x-www-form-urlencoded")) {
-               if (!Intrinsics.areEqual(contentType$iv, "application/json")
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api+json", false, 2, null)
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api.v2+json", false, 2, null)) {
-                  if (Intrinsics.areEqual(contentType$iv, "application/xml")) {
-                     throw new UnsupportedOperationException("xml not currently supported.");
-                  }
-
-                  throw new UnsupportedOperationException("requestBody currently only supports JSON body and File body.");
-               }
-
-               RequestBody.Companion var195 = RequestBody.Companion;
-               var10001 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.nullableTypeOf(MeasurementDTO.class)).toJson(var54);
-               Intrinsics.checkNotNullExpressionValue(var10001, "moshi.adapter<T>(kotlin.\u2026eOf<T>()).toJson(content)");
-               var194 = var195.create(var10001, MediaType.Companion.parse(contentType$iv));
-            } else {
-               okhttp3.FormBody.Builder var69 = new okhttp3.FormBody.Builder();
-               okhttp3.FormBody.Builder $this$requestBody_u24lambda_u2d3$iv$iv = var69;
-               int $i$a$$apply$ApiClient$requestBody$2$iv$iv = 0;
-               Intrinsics.checkNotNull(var54, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var54;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var133 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$2$1$iv$iv = 0;
-                  String key$iv$iv = (String)var133.getKey();
-                  Object value$iv$iv = var133.getValue();
-                  $this$requestBody_u24lambda_u2d3$iv$iv.add(key$iv$iv, ApiClient.access$parameterToString(var49, value$iv$iv));
-               }
-
-               var194 = var69.build();
-            }
-
-            var182 = var128.patch(var194);
-            break;
-         case 5:
-            okhttp3.Request.Builder var188 = new okhttp3.Request.Builder().url(url$iv);
-            ApiClient var48 = this_$iv;
-            Object var53 = localVariableConfig.getBody();
-            okhttp3.Request.Builder var127 = var188;
-            int $i$f$requestBody = 0;
-            RequestBody var189;
-            if (var53 instanceof File) {
-               var189 = RequestBody.Companion.create((File)var53, MediaType.Companion.parse(contentType$iv));
-            } else if (Intrinsics.areEqual(contentType$iv, "multipart/form-data")) {
-               okhttp3.MultipartBody.Builder var68 = new okhttp3.MultipartBody.Builder().setType(MultipartBody.FORM);
-               okhttp3.MultipartBody.Builder $this$requestBody_u24lambda_u2d1$iv$iv = var68;
-               int $i$a$$apply$ApiClient$requestBody$1$iv$iv = 0;
-               Intrinsics.checkNotNull(var53, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var53;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var132 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$1$1$iv$iv = 0;
-                  String key$iv$iv = (String)var132.getKey();
-                  Object value$iv$iv = var132.getValue();
-                  if (value$iv$iv instanceof File) {
-                     Headers.Companion var191 = Headers.Companion;
-                     String[] var160 = new String[]{
-                        "Content-Disposition", "form-data; name=\"" + key$iv$iv + "\"; filename=\"" + ((File)value$iv$iv).getName() + '"'
-                     };
-                     Headers partHeaders$iv$iv = var191.of(var160);
-                     MediaType fileMediaType$iv$iv = MediaType.Companion.parse(ApiClient.access$guessContentTypeFromFile(var48, (File)value$iv$iv));
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(partHeaders$iv$iv, RequestBody.Companion.create((File)value$iv$iv, fileMediaType$iv$iv));
-                  } else {
-                     Headers.Companion var192 = Headers.Companion;
-                     String[] var162 = new String[]{"Content-Disposition", "form-data; name=\"" + key$iv$iv + '"'};
-                     Headers partHeaders$iv$iv = var192.of(var162);
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(
-                        partHeaders$iv$iv, RequestBody.Companion.create(ApiClient.access$parameterToString(var48, value$iv$iv), null)
-                     );
-                  }
-               }
-
-               var189 = var68.build();
-            } else if (!Intrinsics.areEqual(contentType$iv, "application/x-www-form-urlencoded")) {
-               if (!Intrinsics.areEqual(contentType$iv, "application/json")
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api+json", false, 2, null)
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api.v2+json", false, 2, null)) {
-                  if (Intrinsics.areEqual(contentType$iv, "application/xml")) {
-                     throw new UnsupportedOperationException("xml not currently supported.");
-                  }
-
-                  throw new UnsupportedOperationException("requestBody currently only supports JSON body and File body.");
-               }
-
-               RequestBody.Companion var190 = RequestBody.Companion;
-               var10001 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.nullableTypeOf(MeasurementDTO.class)).toJson(var53);
-               Intrinsics.checkNotNullExpressionValue(var10001, "moshi.adapter<T>(kotlin.\u2026eOf<T>()).toJson(content)");
-               var189 = var190.create(var10001, MediaType.Companion.parse(contentType$iv));
-            } else {
-               okhttp3.FormBody.Builder var67 = new okhttp3.FormBody.Builder();
-               okhttp3.FormBody.Builder $this$requestBody_u24lambda_u2d3$iv$iv = var67;
-               int $i$a$$apply$ApiClient$requestBody$2$iv$iv = 0;
-               Intrinsics.checkNotNull(var53, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var53;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var131 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$2$1$iv$iv = 0;
-                  String key$iv$iv = (String)var131.getKey();
-                  Object value$iv$iv = var131.getValue();
-                  $this$requestBody_u24lambda_u2d3$iv$iv.add(key$iv$iv, ApiClient.access$parameterToString(var48, value$iv$iv));
-               }
-
-               var189 = var67.build();
-            }
-
-            var182 = var127.put(var189);
-            break;
-         case 6:
-            okhttp3.Request.Builder var183 = new okhttp3.Request.Builder().url(url$iv);
-            ApiClient var47 = this_$iv;
-            Object var52 = localVariableConfig.getBody();
-            okhttp3.Request.Builder var29 = var183;
-            int $i$f$requestBody = 0;
-            RequestBody var184;
-            if (var52 instanceof File) {
-               var184 = RequestBody.Companion.create((File)var52, MediaType.Companion.parse(contentType$iv));
-            } else if (Intrinsics.areEqual(contentType$iv, "multipart/form-data")) {
-               okhttp3.MultipartBody.Builder var66 = new okhttp3.MultipartBody.Builder().setType(MultipartBody.FORM);
-               okhttp3.MultipartBody.Builder $this$requestBody_u24lambda_u2d1$iv$iv = var66;
-               int $i$a$$apply$ApiClient$requestBody$1$iv$iv = 0;
-               Intrinsics.checkNotNull(var52, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var52;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var130 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$1$1$iv$iv = 0;
-                  String key$iv$iv = (String)var130.getKey();
-                  Object value$iv$iv = var130.getValue();
-                  if (value$iv$iv instanceof File) {
-                     Headers.Companion var186 = Headers.Companion;
-                     String[] fileMediaType$iv$iv = new String[]{
-                        "Content-Disposition", "form-data; name=\"" + key$iv$iv + "\"; filename=\"" + ((File)value$iv$iv).getName() + '"'
-                     };
-                     Headers partHeaders$iv$iv = var186.of(fileMediaType$iv$iv);
-                     MediaType fileMediaType$iv$ivx = MediaType.Companion.parse(ApiClient.access$guessContentTypeFromFile(var47, (File)value$iv$iv));
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(partHeaders$iv$iv, RequestBody.Companion.create((File)value$iv$iv, fileMediaType$iv$ivx));
-                  } else {
-                     Headers.Companion var187 = Headers.Companion;
-                     String[] var159 = new String[]{"Content-Disposition", "form-data; name=\"" + key$iv$iv + '"'};
-                     Headers partHeaders$iv$iv = var187.of(var159);
-                     $this$requestBody_u24lambda_u2d1$iv$iv.addPart(
-                        partHeaders$iv$iv, RequestBody.Companion.create(ApiClient.access$parameterToString(var47, value$iv$iv), null)
-                     );
-                  }
-               }
-
-               var184 = var66.build();
-            } else if (!Intrinsics.areEqual(contentType$iv, "application/x-www-form-urlencoded")) {
-               if (!Intrinsics.areEqual(contentType$iv, "application/json")
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api+json", false, 2, null)
-                  && !KotlinBruecke.StringsKt_startsWith$default(contentType$iv, "application/vnd.api.v2+json", false, 2, null)) {
-                  if (Intrinsics.areEqual(contentType$iv, "application/xml")) {
-                     throw new UnsupportedOperationException("xml not currently supported.");
-                  }
-
-                  throw new UnsupportedOperationException("requestBody currently only supports JSON body and File body.");
-               }
-
-               RequestBody.Companion var185 = RequestBody.Companion;
-               var10001 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.nullableTypeOf(MeasurementDTO.class)).toJson(var52);
-               Intrinsics.checkNotNullExpressionValue(var10001, "moshi.adapter<T>(kotlin.\u2026eOf<T>()).toJson(content)");
-               var184 = var185.create(var10001, MediaType.Companion.parse(contentType$iv));
-            } else {
-               okhttp3.FormBody.Builder var65 = new okhttp3.FormBody.Builder();
-               okhttp3.FormBody.Builder $this$requestBody_u24lambda_u2d3$iv$iv = var65;
-               int $i$a$$apply$ApiClient$requestBody$2$iv$iv = 0;
-               Intrinsics.checkNotNull(var52, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
-               Map $this$forEach$iv$iv$iv = (Map)var52;
-               int $i$f$forEachx = 0;
-
-               for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
-                  Entry var30 = element$iv$iv$iv;
-                  int $i$a$$forEach$ApiClient$requestBody$2$1$iv$iv = 0;
-                  String key$iv$iv = (String)var30.getKey();
-                  Object value$iv$iv = var30.getValue();
-                  $this$requestBody_u24lambda_u2d3$iv$iv.add(key$iv$iv, ApiClient.access$parameterToString(var47, value$iv$iv));
-               }
-
-               var184 = var65.build();
-            }
-
-            var182 = var29.post(var184);
-            break;
-         case 7:
-            var182 = new okhttp3.Request.Builder().url(url$iv).method("OPTIONS", null);
-            break;
-         default:
-            throw new NoWhenBranchMatchedException();
-      }
-
-      okhttp3.Request.Builder var43 = var182;
-      okhttp3.Request.Builder $this$request_u24lambda_u2d8$iv = var43;
-      int $i$a$$apply$ApiClient$request$request$1$iv = 0;
-      Map $this$forEach$iv$ivx = headers$ivx;
-      int $i$f$forEachx = 0;
-
-      for (Entry element$iv$iv : $this$forEach$iv$ivx.entrySet()) {
-         Entry header$iv = element$iv$iv;
-         int $i$a$$forEach$ApiClient$request$request$1$1$iv = 0;
-         $this$request_u24lambda_u2d8$iv.addHeader((String)header$iv.getKey(), (String)header$iv.getValue());
-      }
-
-      label243: {
-         Request request$iv = var43.build();
-         response$iv = ApiClient.Companion.getClient().newCall(request$iv).execute();
-         String var203 = KotlinBruecke.Response_header$default(response$iv, "Content-Type", null, 2, null);
-         if (var203 != null) {
-            String var204 = KotlinBruecke.StringsKt_substringBefore$default(var203, ";", null, 2, null);
-            if (var204 != null) {
-               String var63 = var204;
-               var180 = Locale.getDefault();
-               Intrinsics.checkNotNullExpressionValue(var180, "getDefault()");
-               var205 = var63.toLowerCase(var180);
-               Intrinsics.checkNotNullExpressionValue(var205, "this as java.lang.String).toLowerCase(locale)");
-               break label243;
-            }
-         }
-
-         var205 = null;
-      }
-
-      String accept$iv = var205;
-      ApiInfrastructureResponse var207;
-      if (response$iv.isRedirect()) {
-         var207 = new Redirection(response$iv.code(), response$iv.headers().toMultimap());
-      } else if (ResponseExtensionsKt.isInformational(response$iv)) {
-         var207 = new Informational(response$iv.message(), response$iv.code(), response$iv.headers().toMultimap());
-      } else if (response$iv.isSuccessful()) {
-         Success var208;
-         ResponseBody body$iv$iv = response$iv.body();
-         $i$f$forEachx = 0;
-         Object var10002;
-         if (body$iv$iv == null) {
-            var10002 = null;
-         } else if (Intrinsics.areEqual(Unit.class, File.class)) {
-            File f$iv$iv = Files.createTempFile("tmp.com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage", null).toFile();
-            f$iv$iv.deleteOnExit();
-            body$iv$iv.byteStream().transferTo(Files.newOutputStream(f$iv$iv.toPath()));
-            var10002 = (Unit)f$iv$iv;
-         } else {
-            String bodyContent$iv$iv = body$iv$iv.string();
-            if (bodyContent$iv$iv.length() == 0) {
-               var10002 = null;
-            } else {
-               if (!Intrinsics.areEqual(accept$iv, "application/json")
-                  && (accept$iv != null ? !KotlinBruecke.StringsKt_startsWith$default(accept$iv, "application/vnd.api+json", false, 2, null) : true)
-                  && (accept$iv != null ? !KotlinBruecke.StringsKt_startsWith$default(accept$iv, "application/vnd.api.v2+json", false, 2, null) : true)) {
-                  throw new UnsupportedOperationException("responseBody currently only supports JSON body.");
-               }
-
-               var10002 = _MoshiKotlinExtensionsKt.adapter(Serializer.getMoshi(), Reflection.nullableTypeOf(Unit.class)).fromJson(bodyContent$iv$iv);
-            }
-         }
-
-         var208 = new Success(var10002, response$iv.code(), response$iv.headers().toMultimap());
-         var207 = var208;
-      } else if (ResponseExtensionsKt.isClientError(response$iv)) {
-         ResponseBody var10003 = response$iv.body();
-         var207 = new ClientError(response$iv.message(), var10003 != null ? var10003.string() : null, response$iv.code(), response$iv.headers().toMultimap());
-      } else {
-         ResponseBody var213 = response$iv.body();
-         var207 = new ServerError(response$iv.message(), var213 != null ? var213.string() : null, response$iv.code(), response$iv.headers().toMultimap());
-      }
-
-      return var207;
+      return this.executeRequest(localVariableConfig, Reflection.nullableTypeOf(MeasurementDTO.class), Reflection.nullableTypeOf(Unit.class), Unit.class);
    }
 
    @NotNull
@@ -769,6 +300,22 @@ public final class GoogleAnalyticsApi extends ApiClient {
       public final String invoke() {
          return System.getProperties()
             .getProperty("com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.baseUrl", "https://www.google-analytics.com");
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (ResponseType)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.values().length];
+         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

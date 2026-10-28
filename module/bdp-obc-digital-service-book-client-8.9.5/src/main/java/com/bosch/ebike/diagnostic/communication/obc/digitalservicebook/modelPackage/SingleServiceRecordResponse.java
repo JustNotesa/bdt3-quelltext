@@ -41,11 +41,7 @@ public final class SingleServiceRecordResponse {
    }
 
    public SingleServiceRecordResponse(ServiceRecordResponseItem var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? null : var1));
    }
 
    @Nullable

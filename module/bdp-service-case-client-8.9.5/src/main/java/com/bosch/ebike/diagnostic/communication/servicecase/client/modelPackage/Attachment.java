@@ -171,67 +171,7 @@ public final class Attachment {
       int var16,
       DefaultConstructorMarker var17
    ) {
-      if ((var16 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var16 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var16 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var16 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var16 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var16 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var16 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var16 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var16 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var16 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var16 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var16 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var16 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var16 & 8192) != 0) {
-         var14 = null;
-      }
-
-      if ((var16 & 16384) != 0) {
-         var15 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
+      this(((var16 & 1) != 0 ? null : var1), ((var16 & 2) != 0 ? null : var2), ((var16 & 4) != 0 ? null : var3), ((var16 & 8) != 0 ? null : var4), ((var16 & 16) != 0 ? null : var5), ((var16 & 32) != 0 ? null : var6), ((var16 & 64) != 0 ? null : var7), ((var16 & 128) != 0 ? null : var8), ((var16 & 256) != 0 ? null : var9), ((var16 & 512) != 0 ? null : var10), ((var16 & 1024) != 0 ? null : var11), ((var16 & 2048) != 0 ? null : var12), ((var16 & 4096) != 0 ? null : var13), ((var16 & 8192) != 0 ? null : var14), ((var16 & 16384) != 0 ? null : var15));
    }
 
    @Nullable

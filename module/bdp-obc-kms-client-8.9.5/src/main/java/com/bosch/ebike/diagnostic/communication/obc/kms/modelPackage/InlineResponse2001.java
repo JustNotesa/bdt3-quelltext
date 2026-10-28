@@ -40,15 +40,11 @@ public final class InlineResponse2001 {
    private final List<File> propertyKeys;
 
    public InlineResponse2001(@Json(name = "keys") @Nullable List<? extends File> propertyKeys) {
-      this.propertyKeys = propertyKeys;
+      this.propertyKeys = (List)propertyKeys;
    }
 
    public InlineResponse2001(List var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? null : var1));
    }
 
    @Nullable

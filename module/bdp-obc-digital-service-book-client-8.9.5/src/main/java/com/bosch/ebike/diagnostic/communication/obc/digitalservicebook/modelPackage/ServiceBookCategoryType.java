@@ -127,6 +127,7 @@ public enum ServiceBookCategoryType {
                }
 
                Object element$iv;
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   ServiceBookCategoryType value = (ServiceBookCategoryType)element$iv;

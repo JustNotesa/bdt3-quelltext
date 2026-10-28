@@ -152,23 +152,7 @@ public final class CreateApplicationRestModel {
       int var13,
       DefaultConstructorMarker var14
    ) {
-      if ((var13 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var13 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var13 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var13 & 2048) != 0) {
-         var12 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12);
+      this(var1, var2, var3, var4, var5, var6, var7, var8, ((var13 & 256) != 0 ? null : var9), ((var13 & 512) != 0 ? null : var10), ((var13 & 1024) != 0 ? null : var11), ((var13 & 2048) != 0 ? null : var12));
    }
 
    @NotNull

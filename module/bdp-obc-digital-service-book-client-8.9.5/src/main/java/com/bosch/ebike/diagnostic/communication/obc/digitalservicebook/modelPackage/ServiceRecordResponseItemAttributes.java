@@ -89,15 +89,7 @@ public final class ServiceRecordResponseItemAttributes {
    public ServiceRecordResponseItemAttributes(
       EntryDetails var1, UUID var2, OffsetDateTime var3, ServiceRecordIbd var4, Long var5, int var6, DefaultConstructorMarker var7
    ) {
-      if ((var6 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = null;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, var3, ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
    }
 
    @NotNull

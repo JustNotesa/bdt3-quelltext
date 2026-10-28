@@ -52,11 +52,7 @@ public final class ResetTuningDetectionContainerRequest {
    }
 
    public ResetTuningDetectionContainerRequest(BikeComponent var1, UUID var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = null;
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? null : var2));
    }
 
    @NotNull

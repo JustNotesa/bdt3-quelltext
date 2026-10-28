@@ -71,15 +71,7 @@ public final class InlineObject {
    }
 
    public InlineObject(String var1, InlineObject.TypeOfCertificate var2, String var3, Boolean var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
    }
 
    @NotNull

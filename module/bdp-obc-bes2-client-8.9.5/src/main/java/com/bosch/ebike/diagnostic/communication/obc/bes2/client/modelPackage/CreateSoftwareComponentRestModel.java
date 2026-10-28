@@ -99,19 +99,7 @@ public final class CreateSoftwareComponentRestModel {
    public CreateSoftwareComponentRestModel(
       String var1, String var2, List var3, Map var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9
    ) {
-      if ((var8 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var8 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var8 & 64) != 0) {
-         var7 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7);
+      this(var1, var2, var3, var4, ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
    }
 
    @NotNull

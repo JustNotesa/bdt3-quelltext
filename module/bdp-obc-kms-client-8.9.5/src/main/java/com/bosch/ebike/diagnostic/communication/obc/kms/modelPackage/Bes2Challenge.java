@@ -75,15 +75,7 @@ public final class Bes2Challenge {
    public Bes2Challenge(
       String var1, Bes2DeviceType var2, Bes2Challenge.DiagnosisAccessLevel var3, Bes2ChallengeOemHsmProof var4, int var5, DefaultConstructorMarker var6
    ) {
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
    }
 
    @NotNull

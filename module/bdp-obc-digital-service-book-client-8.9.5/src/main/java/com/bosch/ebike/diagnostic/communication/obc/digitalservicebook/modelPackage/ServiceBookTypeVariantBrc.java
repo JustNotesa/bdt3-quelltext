@@ -112,6 +112,7 @@ public enum ServiceBookTypeVariantBrc {
                }
 
                Object element$iv;
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   ServiceBookTypeVariantBrc value = (ServiceBookTypeVariantBrc)element$iv;

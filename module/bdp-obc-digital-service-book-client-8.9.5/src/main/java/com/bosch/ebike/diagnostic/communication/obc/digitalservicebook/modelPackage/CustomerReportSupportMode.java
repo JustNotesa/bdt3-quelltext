@@ -89,35 +89,7 @@ public final class CustomerReportSupportMode {
    public CustomerReportSupportMode(
       Boolean var1, String var2, Integer var3, String var4, String var5, String var6, Boolean var7, int var8, DefaultConstructorMarker var9
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var8 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var8 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var8 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var8 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var8 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var8 & 64) != 0) {
-         var7 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7);
+      this(((var8 & 1) != 0 ? null : var1), ((var8 & 2) != 0 ? null : var2), ((var8 & 4) != 0 ? null : var3), ((var8 & 8) != 0 ? null : var4), ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
    }
 
    @Nullable

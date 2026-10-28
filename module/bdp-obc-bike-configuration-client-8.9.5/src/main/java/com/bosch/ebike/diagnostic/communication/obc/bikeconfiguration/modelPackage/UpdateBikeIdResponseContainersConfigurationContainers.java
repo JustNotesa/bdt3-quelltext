@@ -46,15 +46,7 @@ public final class UpdateBikeIdResponseContainersConfigurationContainers {
    }
 
    public UpdateBikeIdResponseContainersConfigurationContainers(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = null;
-      }
-
-      this(var1, var2);
+      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
    }
 
    @Nullable

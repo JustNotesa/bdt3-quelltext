@@ -109,6 +109,7 @@ public enum BikeType {
                }
 
                Object element$iv;
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   BikeType value = (BikeType)element$iv;

@@ -76,27 +76,7 @@ public final class AttachmentDTO {
    }
 
    public AttachmentDTO(String var1, String var2, AttachmentDTO.Origin var3, AttachmentDTO.Category var4, String var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var6 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var6 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var6 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = null;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(((var6 & 1) != 0 ? null : var1), ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
    }
 
    @Nullable

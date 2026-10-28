@@ -62,15 +62,7 @@ public final class EntryDetailsBikeIdChange {
    }
 
    public EntryDetailsBikeIdChange(UUID var1, UUID var2, ServiceBookTypeVariantBrc var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(var1, ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
    }
 
    @NotNull

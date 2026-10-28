@@ -83,11 +83,7 @@ public final class UpdateBikeIdRequestBodyData {
    public UpdateBikeIdRequestBodyData(
       EntryDetailsBikeIdChange var1, long var2, ServiceRecordIbd var4, BikeInformation var5, String var6, int var7, DefaultConstructorMarker var8
    ) {
-      if ((var7 & 16) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var2, var4, var5, var6);
+      this(var1, var2, var4, var5, ((var7 & 16) != 0 ? null : var6));
    }
 
    @NotNull

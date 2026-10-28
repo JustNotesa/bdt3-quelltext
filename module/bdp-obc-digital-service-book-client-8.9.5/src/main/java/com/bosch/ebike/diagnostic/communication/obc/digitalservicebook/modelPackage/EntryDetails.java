@@ -123,39 +123,7 @@ public final class EntryDetails {
       int var10,
       DefaultConstructorMarker var11
    ) {
-      if ((var10 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var10 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var10 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var10 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var10 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var10 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var10 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var10 & 256) != 0) {
-         var9 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      this(var1, ((var10 & 2) != 0 ? null : var2), ((var10 & 4) != 0 ? null : var3), ((var10 & 8) != 0 ? null : var4), ((var10 & 16) != 0 ? null : var5), ((var10 & 32) != 0 ? null : var6), ((var10 & 64) != 0 ? null : var7), ((var10 & 128) != 0 ? null : var8), ((var10 & 256) != 0 ? null : var9));
    }
 
    public final int getVersion() {

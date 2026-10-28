@@ -112,6 +112,7 @@ public enum InspectionResult {
                }
 
                Object element$iv;
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   InspectionResult value = (InspectionResult)element$iv;

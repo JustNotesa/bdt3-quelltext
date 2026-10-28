@@ -112,6 +112,7 @@ public enum ServiceBookOverallResult {
                }
 
                Object element$iv;
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   ServiceBookOverallResult value = (ServiceBookOverallResult)element$iv;

@@ -115,11 +115,7 @@ public final class CreateReleaseSetRestModel {
       int var9,
       DefaultConstructorMarker var10
    ) {
-      if ((var9 & 128) != 0) {
-         var8 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8);
+      this(var1, var2, var3, var4, var5, var6, var7, ((var9 & 128) != 0 ? null : var8));
    }
 
    public final int getReleaseSetIndex() {
@@ -293,7 +289,7 @@ public final class CreateReleaseSetRestModel {
    public int hashCode() {
       int result = Integer.hashCode(this.releaseSetIndex);
       int var10000 = result * 31;
-      byte var10001 = this.isActive;
+      byte var10001 = (byte)(this.isActive ? 1 : 0);
       if (this.isActive) {
          var10001 = 1;
       }

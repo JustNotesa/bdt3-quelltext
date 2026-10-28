@@ -140,55 +140,7 @@ public final class TelemetryPlatformsAuiPlatformReportsPlatformData {
       int var13,
       DefaultConstructorMarker var14
    ) {
-      if ((var13 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var13 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var13 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var13 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var13 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var13 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var13 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var13 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var13 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var13 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var13 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var13 & 2048) != 0) {
-         var12 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12);
+      this(((var13 & 1) != 0 ? null : var1), ((var13 & 2) != 0 ? null : var2), ((var13 & 4) != 0 ? null : var3), ((var13 & 8) != 0 ? null : var4), ((var13 & 16) != 0 ? null : var5), ((var13 & 32) != 0 ? null : var6), ((var13 & 64) != 0 ? null : var7), ((var13 & 128) != 0 ? null : var8), ((var13 & 256) != 0 ? null : var9), ((var13 & 512) != 0 ? null : var10), ((var13 & 1024) != 0 ? null : var11), ((var13 & 2048) != 0 ? null : var12));
    }
 
    @Nullable
