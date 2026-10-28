@@ -312,6 +312,7 @@ public class BytecodeVorbereiten {
     /** Ungültige Zeichen in Klassennamen (z.B. "Foo$lambda-3$$inlined$map$1") werden zu "$". */
     static String javaKlassenName(String intern) {
         if (intern == null || intern.startsWith("[")) return intern;
+        if (intern.endsWith("package-info") || intern.equals("module-info")) return intern; // feste Java-Namen
         StringBuilder sb = new StringBuilder();
         for (String teil : intern.split("/", -1)) {
             if (sb.length() > 0) sb.append('/');
