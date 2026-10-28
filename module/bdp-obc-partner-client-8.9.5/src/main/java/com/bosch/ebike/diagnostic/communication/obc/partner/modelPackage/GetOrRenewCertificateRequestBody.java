@@ -41,11 +41,9 @@ public final class GetOrRenewCertificateRequestBody {
    }
 
    public GetOrRenewCertificateRequestBody(GetOrRenewCertificateRequestBodyData var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(
+         (GetOrRenewCertificateRequestBodyData)((var2 & 1) != 0 ? null : var1)
+      );
    }
 
    @Nullable

@@ -23,6 +23,9 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class ResponseExtensionsKt {
+   private ResponseExtensionsKt() {
+   }
+
    public static final boolean isInformational(@NotNull okhttp3.Response $this$isInformational) {
       Intrinsics.checkNotNullParameter($this$isInformational, "<this>");
       int var1 = $this$isInformational.code();

@@ -89,11 +89,14 @@ public final class LicenseDto {
    }
 
    public LicenseDto(UUID var1, String var2, String var3, OffsetDateTime var4, OffsetDateTime var5, String var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 32) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(
+         var1,
+         var2,
+         var3,
+         var4,
+         var5,
+         (String)((var7 & 32) != 0 ? null : var6)
+      );
    }
 
    @NotNull

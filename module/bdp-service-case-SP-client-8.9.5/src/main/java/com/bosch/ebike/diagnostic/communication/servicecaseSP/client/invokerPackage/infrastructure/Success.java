@@ -46,19 +46,15 @@ public final class Success<T> extends ApiInfrastructureResponse<T> {
       Intrinsics.checkNotNullParameter(headers, "headers");
       this.data = (T)data;
       this.statusCode = statusCode;
-      this.headers = headers;
+      this.headers = (Map)headers;
    }
 
    public Success(Object var1, int var2, Map var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 2) != 0) {
-         var2 = -1;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = MapsKt.emptyMap();
-      }
-
-      this((T)var1, var2, var3);
+      this(
+         (T)var1,
+         (int)((var4 & 2) != 0 ? -1 : var2),
+         (Map)((var4 & 4) != 0 ? MapsKt.emptyMap() : var3)
+      );
    }
 
    public final T getData() {

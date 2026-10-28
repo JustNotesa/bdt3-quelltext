@@ -42,11 +42,9 @@ public final class UpdateSetsErrorResponseMeta {
    }
 
    public UpdateSetsErrorResponseMeta(UUID var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(
+         (UUID)((var2 & 1) != 0 ? null : var1)
+      );
    }
 
    @Nullable

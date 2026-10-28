@@ -109,6 +109,8 @@ public enum RemoteConfigState {
                }
 
                Object element$iv;
+
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   RemoteConfigState value = (RemoteConfigState)element$iv;

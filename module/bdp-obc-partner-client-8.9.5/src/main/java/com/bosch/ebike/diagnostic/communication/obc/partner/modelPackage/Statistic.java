@@ -65,15 +65,12 @@ public final class Statistic {
    }
 
    public Statistic(long var1, long var3, OffsetDateTime var5, OffsetDateTime var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 4) != 0) {
-         var5 = null;
-      }
-
-      if ((var7 & 8) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var3, var5, var6);
+      this(
+         var1,
+         var3,
+         (OffsetDateTime)((var7 & 4) != 0 ? null : var5),
+         (OffsetDateTime)((var7 & 8) != 0 ? null : var6)
+      );
    }
 
    public final long getContacts() {

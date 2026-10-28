@@ -287,152 +287,36 @@ public final class ExternalFile {
       int var30,
       DefaultConstructorMarker var31
    ) {
-      if ((var30 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var30 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var30 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var30 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var30 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var30 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var30 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var30 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var30 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var30 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var30 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var30 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var30 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var30 & 8192) != 0) {
-         var14 = null;
-      }
-
-      if ((var30 & 16384) != 0) {
-         var15 = null;
-      }
-
-      if ((var30 & 32768) != 0) {
-         var16 = null;
-      }
-
-      if ((var30 & 65536) != 0) {
-         var17 = null;
-      }
-
-      if ((var30 & 131072) != 0) {
-         var18 = null;
-      }
-
-      if ((var30 & 262144) != 0) {
-         var19 = null;
-      }
-
-      if ((var30 & 524288) != 0) {
-         var20 = null;
-      }
-
-      if ((var30 & 1048576) != 0) {
-         var21 = null;
-      }
-
-      if ((var30 & 2097152) != 0) {
-         var22 = null;
-      }
-
-      if ((var30 & 4194304) != 0) {
-         var23 = null;
-      }
-
-      if ((var30 & 8388608) != 0) {
-         var24 = null;
-      }
-
-      if ((var30 & 16777216) != 0) {
-         var25 = null;
-      }
-
-      if ((var30 & 33554432) != 0) {
-         var26 = null;
-      }
-
-      if ((var30 & 67108864) != 0) {
-         var27 = null;
-      }
-
-      if ((var30 & 134217728) != 0) {
-         var28 = null;
-      }
-
-      if ((var30 & 268435456) != 0) {
-         var29 = null;
-      }
-
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29
+         (String)((var30 & 1) != 0 ? null : var1),
+         (String)((var30 & 2) != 0 ? null : var2),
+         (Boolean)((var30 & 4) != 0 ? null : var3),
+         (String)((var30 & 8) != 0 ? null : var4),
+         (String)((var30 & 16) != 0 ? null : var5),
+         (String)((var30 & 32) != 0 ? null : var6),
+         (String)((var30 & 64) != 0 ? null : var7),
+         (String)((var30 & 128) != 0 ? null : var8),
+         (String)((var30 & 256) != 0 ? null : var9),
+         (String)((var30 & 512) != 0 ? null : var10),
+         (String)((var30 & 1024) != 0 ? null : var11),
+         (ExternalFile.Category)((var30 & 2048) != 0 ? null : var12),
+         (ExternalFile.Connector)((var30 & 4096) != 0 ? null : var13),
+         (String)((var30 & 8192) != 0 ? null : var14),
+         (String)((var30 & 16384) != 0 ? null : var15),
+         (String)((var30 & 32768) != 0 ? null : var16),
+         (ExternalFile.ConversionStatus)((var30 & 65536) != 0 ? null : var17),
+         (String)((var30 & 131072) != 0 ? null : var18),
+         (String)((var30 & 262144) != 0 ? null : var19),
+         (String)((var30 & 524288) != 0 ? null : var20),
+         (String)((var30 & 1048576) != 0 ? null : var21),
+         (String)((var30 & 2097152) != 0 ? null : var22),
+         (String)((var30 & 4194304) != 0 ? null : var23),
+         (ExternalFile.Origin)((var30 & 8388608) != 0 ? null : var24),
+         (String)((var30 & 16777216) != 0 ? null : var25),
+         (Double)((var30 & 33554432) != 0 ? null : var26),
+         (String)((var30 & 67108864) != 0 ? null : var27),
+         (String)((var30 & 134217728) != 0 ? null : var28),
+         (Double)((var30 & 268435456) != 0 ? null : var29)
       );
    }
 

@@ -79,19 +79,12 @@ public final class JsonApiResourceConfigurationChangeCase {
       int var5,
       DefaultConstructorMarker var6
    ) {
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(
+         var1,
+         (String)((var5 & 2) != 0 ? null : var2),
+         (ConfigurationChangeCase)((var5 & 4) != 0 ? null : var3),
+         (JsonApiResourceConfigurationChangeCaseLinks)((var5 & 8) != 0 ? null : var4)
+      );
    }
 
    @NotNull

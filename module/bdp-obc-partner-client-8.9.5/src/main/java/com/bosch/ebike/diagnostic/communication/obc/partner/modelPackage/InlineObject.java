@@ -41,11 +41,9 @@ public final class InlineObject {
    }
 
    public InlineObject(V1BdpInstallationSystemIdentifierAssociateLicenseData var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(
+         (V1BdpInstallationSystemIdentifierAssociateLicenseData)((var2 & 1) != 0 ? null : var1)
+      );
    }
 
    @Nullable

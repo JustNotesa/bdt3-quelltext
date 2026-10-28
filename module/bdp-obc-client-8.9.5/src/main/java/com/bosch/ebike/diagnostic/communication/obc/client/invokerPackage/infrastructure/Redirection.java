@@ -40,19 +40,14 @@ public final class Redirection<T> extends ApiInfrastructureResponse<T> {
       super(ResponseType.Redirection);
       Intrinsics.checkNotNullParameter(headers, "headers");
       this.statusCode = statusCode;
-      this.headers = headers;
+      this.headers = (Map)headers;
    }
 
    public Redirection(int var1, Map var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = -1;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = MapsKt.emptyMap();
-      }
-
-      this(var1, var2);
+      this(
+         (int)((var3 & 1) != 0 ? -1 : var1),
+         (Map)((var3 & 2) != 0 ? MapsKt.emptyMap() : var2)
+      );
    }
 
    @Override

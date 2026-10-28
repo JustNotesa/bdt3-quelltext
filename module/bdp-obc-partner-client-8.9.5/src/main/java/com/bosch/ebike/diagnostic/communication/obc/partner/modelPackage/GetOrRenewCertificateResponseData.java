@@ -58,19 +58,11 @@ public final class GetOrRenewCertificateResponseData {
    }
 
    public GetOrRenewCertificateResponseData(String var1, String var2, GetOrRenewCertificateResponseDataAttributes var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var4 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(
+         (String)((var4 & 1) != 0 ? null : var1),
+         (String)((var4 & 2) != 0 ? null : var2),
+         (GetOrRenewCertificateResponseDataAttributes)((var4 & 4) != 0 ? null : var3)
+      );
    }
 
    @Nullable

@@ -115,6 +115,8 @@ public enum Bes2DeviceType {
                }
 
                Object element$iv;
+
+               boolean var12;
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   Bes2DeviceType value = (Bes2DeviceType)element$iv;

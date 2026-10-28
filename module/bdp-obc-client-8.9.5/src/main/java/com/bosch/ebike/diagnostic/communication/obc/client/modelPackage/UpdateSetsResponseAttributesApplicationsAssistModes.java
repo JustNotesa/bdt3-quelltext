@@ -151,59 +151,21 @@ public final class UpdateSetsResponseAttributesApplicationsAssistModes {
       int var14,
       DefaultConstructorMarker var15
    ) {
-      if ((var14 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var14 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var14 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var14 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var14 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var14 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var14 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var14 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var14 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var14 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var14 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var14 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var14 & 4096) != 0) {
-         var13 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13);
+      this(
+         (String)((var14 & 1) != 0 ? null : var1),
+         (String)((var14 & 2) != 0 ? null : var2),
+         (Integer)((var14 & 4) != 0 ? null : var3),
+         (UpdateSetsResponseAttributesApplicationsAssistModes.Pki)((var14 & 8) != 0 ? null : var4),
+         (Long)((var14 & 16) != 0 ? null : var5),
+         (Integer)((var14 & 32) != 0 ? null : var6),
+         (Integer)((var14 & 64) != 0 ? null : var7),
+         (String)((var14 & 128) != 0 ? null : var8),
+         (String)((var14 & 256) != 0 ? null : var9),
+         (String)((var14 & 512) != 0 ? null : var10),
+         (String)((var14 & 1024) != 0 ? null : var11),
+         (String)((var14 & 2048) != 0 ? null : var12),
+         (String)((var14 & 4096) != 0 ? null : var13)
+      );
    }
 
    @Nullable

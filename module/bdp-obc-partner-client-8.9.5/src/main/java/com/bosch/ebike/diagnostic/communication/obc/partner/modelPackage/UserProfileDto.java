@@ -68,19 +68,12 @@ public final class UserProfileDto {
    }
 
    public UserProfileDto(boolean var1, IbdDto var2, OemAccountDto var3, SpDto var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(
+         var1,
+         (IbdDto)((var5 & 2) != 0 ? null : var2),
+         (OemAccountDto)((var5 & 4) != 0 ? null : var3),
+         (SpDto)((var5 & 8) != 0 ? null : var4)
+      );
    }
 
    public final boolean getEmpty() {
@@ -159,10 +152,7 @@ public final class UserProfileDto {
 
    @Override
    public int hashCode() {
-      byte var10000 = this.empty;
-      if (this.empty) {
-         var10000 = 1;
-      }
+      int var10000 = this.empty ? 1 : 0;
 
       int result = var10000;
       result = result * 31 + (this.ibd == null ? 0 : this.ibd.hashCode());

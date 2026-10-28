@@ -52,15 +52,10 @@ public final class CasesPatchRequestBodyData {
    }
 
    public CasesPatchRequestBodyData(CasesPatchRequestBodyData.Type var1, CasesPatchRequestBodyDataAttributes var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = null;
-      }
-
-      this(var1, var2);
+      this(
+         (CasesPatchRequestBodyData.Type)((var3 & 1) != 0 ? null : var1),
+         (CasesPatchRequestBodyDataAttributes)((var3 & 2) != 0 ? null : var2)
+      );
    }
 
    @Nullable

@@ -80,31 +80,18 @@ public final class JsonApiError {
       this.title = title;
       this.detail = detail;
       this.source = source;
-      this.meta = meta;
+      this.meta = (Map)meta;
    }
 
    public JsonApiError(String var1, String var2, String var3, String var4, Source var5, Map var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var7 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var7 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var7 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var7 & 32) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(
+         var1,
+         (String)((var7 & 2) != 0 ? null : var2),
+         (String)((var7 & 4) != 0 ? null : var3),
+         (String)((var7 & 8) != 0 ? null : var4),
+         (Source)((var7 & 16) != 0 ? null : var5),
+         (Map)((var7 & 32) != 0 ? null : var6)
+      );
    }
 
    @NotNull

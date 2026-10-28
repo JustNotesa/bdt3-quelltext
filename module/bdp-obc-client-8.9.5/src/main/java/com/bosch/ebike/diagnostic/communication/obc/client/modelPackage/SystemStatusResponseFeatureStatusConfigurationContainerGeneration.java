@@ -80,23 +80,12 @@ public final class SystemStatusResponseFeatureStatusConfigurationContainerGenera
       int var5,
       DefaultConstructorMarker var6
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset)((var5 & 1) != 0 ? null : var1),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime)((var5 & 2) != 0 ? null : var2),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId)((var5 & 4) != 0 ? null : var3),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation)((var5 & 8) != 0 ? null : var4)
+      );
    }
 
    @Nullable

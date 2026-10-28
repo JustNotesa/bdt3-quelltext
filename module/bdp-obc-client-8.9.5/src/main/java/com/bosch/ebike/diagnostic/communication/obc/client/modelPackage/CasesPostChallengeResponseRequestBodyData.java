@@ -55,15 +55,10 @@ public final class CasesPostChallengeResponseRequestBodyData {
    public CasesPostChallengeResponseRequestBodyData(
       CasesPostChallengeResponseRequestBodyData.Type var1, CasesPostChallengeResponseRequestBodyDataAttributes var2, int var3, DefaultConstructorMarker var4
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = null;
-      }
-
-      this(var1, var2);
+      this(
+         (CasesPostChallengeResponseRequestBodyData.Type)((var3 & 1) != 0 ? null : var1),
+         (CasesPostChallengeResponseRequestBodyDataAttributes)((var3 & 2) != 0 ? null : var2)
+      );
    }
 
    @Nullable

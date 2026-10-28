@@ -169,15 +169,21 @@ public final class UpdateSetsResponseAttributes {
       int var14,
       DefaultConstructorMarker var15
    ) {
-      if ((var14 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var14 & 4096) != 0) {
-         var13 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13);
+      this(
+         var1,
+         var2,
+         var3,
+         var4,
+         var5,
+         var6,
+         var7,
+         var8,
+         var9,
+         var10,
+         var11,
+         (Boolean)((var14 & 2048) != 0 ? null : var12),
+         (UpdateSetsResponseAttributesApplications)((var14 & 4096) != 0 ? null : var13)
+      );
    }
 
    @NotNull

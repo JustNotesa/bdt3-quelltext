@@ -95,11 +95,13 @@ public final class UpdateSetIbdRequestApplications {
       int var6,
       DefaultConstructorMarker var7
    ) {
-      if ((var6 & 16) != 0) {
-         var5 = null;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(
+         var1,
+         var2,
+         var3,
+         var4,
+         (Boolean)((var6 & 16) != 0 ? null : var5)
+      );
    }
 
    @NotNull

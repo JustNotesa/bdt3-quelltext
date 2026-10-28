@@ -452,252 +452,56 @@ public final class Product2 {
       int var51,
       DefaultConstructorMarker var52
    ) {
-      if ((var50 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var50 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var50 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var50 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var50 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var50 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var50 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var50 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var50 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var50 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var50 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var50 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var50 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var50 & 8192) != 0) {
-         var14 = null;
-      }
-
-      if ((var50 & 16384) != 0) {
-         var15 = null;
-      }
-
-      if ((var50 & 32768) != 0) {
-         var16 = null;
-      }
-
-      if ((var50 & 65536) != 0) {
-         var17 = null;
-      }
-
-      if ((var50 & 131072) != 0) {
-         var18 = null;
-      }
-
-      if ((var50 & 262144) != 0) {
-         var19 = null;
-      }
-
-      if ((var50 & 524288) != 0) {
-         var20 = null;
-      }
-
-      if ((var50 & 1048576) != 0) {
-         var21 = null;
-      }
-
-      if ((var50 & 2097152) != 0) {
-         var22 = null;
-      }
-
-      if ((var50 & 4194304) != 0) {
-         var23 = null;
-      }
-
-      if ((var50 & 8388608) != 0) {
-         var24 = null;
-      }
-
-      if ((var50 & 16777216) != 0) {
-         var25 = null;
-      }
-
-      if ((var50 & 33554432) != 0) {
-         var26 = null;
-      }
-
-      if ((var50 & 67108864) != 0) {
-         var27 = null;
-      }
-
-      if ((var50 & 134217728) != 0) {
-         var28 = null;
-      }
-
-      if ((var50 & 268435456) != 0) {
-         var29 = null;
-      }
-
-      if ((var50 & 536870912) != 0) {
-         var30 = null;
-      }
-
-      if ((var50 & 1073741824) != 0) {
-         var31 = null;
-      }
-
-      if ((var50 & -2147483648) != 0) {
-         var32 = null;
-      }
-
-      if ((var51 & 1) != 0) {
-         var33 = null;
-      }
-
-      if ((var51 & 2) != 0) {
-         var34 = null;
-      }
-
-      if ((var51 & 4) != 0) {
-         var35 = null;
-      }
-
-      if ((var51 & 8) != 0) {
-         var36 = null;
-      }
-
-      if ((var51 & 16) != 0) {
-         var37 = null;
-      }
-
-      if ((var51 & 32) != 0) {
-         var38 = null;
-      }
-
-      if ((var51 & 64) != 0) {
-         var39 = null;
-      }
-
-      if ((var51 & 128) != 0) {
-         var40 = null;
-      }
-
-      if ((var51 & 256) != 0) {
-         var41 = null;
-      }
-
-      if ((var51 & 512) != 0) {
-         var42 = null;
-      }
-
-      if ((var51 & 1024) != 0) {
-         var43 = null;
-      }
-
-      if ((var51 & 2048) != 0) {
-         var44 = null;
-      }
-
-      if ((var51 & 4096) != 0) {
-         var45 = null;
-      }
-
-      if ((var51 & 8192) != 0) {
-         var46 = null;
-      }
-
-      if ((var51 & 16384) != 0) {
-         var47 = null;
-      }
-
-      if ((var51 & 32768) != 0) {
-         var48 = null;
-      }
-
-      if ((var51 & 65536) != 0) {
-         var49 = null;
-      }
-
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49
+         (String)((var50 & 1) != 0 ? null : var1),
+         (String)((var50 & 2) != 0 ? null : var2),
+         (String)((var50 & 4) != 0 ? null : var3),
+         (String)((var50 & 8) != 0 ? null : var4),
+         (Boolean)((var50 & 16) != 0 ? null : var5),
+         (String)((var50 & 32) != 0 ? null : var6),
+         (String)((var50 & 64) != 0 ? null : var7),
+         (String)((var50 & 128) != 0 ? null : var8),
+         (String)((var50 & 256) != 0 ? null : var9),
+         (String)((var50 & 512) != 0 ? null : var10),
+         (Product2.Family)((var50 & 1024) != 0 ? null : var11),
+         (String)((var50 & 2048) != 0 ? null : var12),
+         (String)((var50 & 4096) != 0 ? null : var13),
+         (String)((var50 & 8192) != 0 ? null : var14),
+         (String)((var50 & 16384) != 0 ? null : var15),
+         (Product2.QuantityUnitOfMeasure)((var50 & 32768) != 0 ? null : var16),
+         (Boolean)((var50 & 65536) != 0 ? null : var17),
+         (Boolean)((var50 & 131072) != 0 ? null : var18),
+         (String)((var50 & 262144) != 0 ? null : var19),
+         (String)((var50 & 524288) != 0 ? null : var20),
+         (String)((var50 & 1048576) != 0 ? null : var21),
+         (Product2.BikeType)((var50 & 2097152) != 0 ? null : var22),
+         (String)((var50 & 4194304) != 0 ? null : var23),
+         (Boolean)((var50 & 8388608) != 0 ? null : var24),
+         (String)((var50 & 16777216) != 0 ? null : var25),
+         (String)((var50 & 33554432) != 0 ? null : var26),
+         (String)((var50 & 67108864) != 0 ? null : var27),
+         (String)((var50 & 134217728) != 0 ? null : var28),
+         (String)((var50 & 268435456) != 0 ? null : var29),
+         (String)((var50 & 536870912) != 0 ? null : var30),
+         (String)((var50 & 1073741824) != 0 ? null : var31),
+         (String)((var50 & -2147483648) != 0 ? null : var32),
+         (String)((var51 & 1) != 0 ? null : var33),
+         (String)((var51 & 2) != 0 ? null : var34),
+         (String)((var51 & 4) != 0 ? null : var35),
+         (String)((var51 & 8) != 0 ? null : var36),
+         (String)((var51 & 16) != 0 ? null : var37),
+         (Product2.ProductType)((var51 & 32) != 0 ? null : var38),
+         (String)((var51 & 64) != 0 ? null : var39),
+         (String)((var51 & 128) != 0 ? null : var40),
+         (Product2.ReplacementType)((var51 & 256) != 0 ? null : var41),
+         (Product2.SerialNumberComputationMethod)((var51 & 512) != 0 ? null : var42),
+         (Product2.Status)((var51 & 1024) != 0 ? null : var43),
+         (Product2.TransportationRequirements)((var51 & 2048) != 0 ? null : var44),
+         (Boolean)((var51 & 4096) != 0 ? null : var45),
+         (Boolean)((var51 & 8192) != 0 ? null : var46),
+         (String)((var51 & 16384) != 0 ? null : var47),
+         (String)((var51 & 32768) != 0 ? null : var48),
+         (String)((var51 & 65536) != 0 ? null : var49)
       );
    }
 

@@ -43,20 +43,15 @@ public final class JsonApiRelationship {
    private final Map<String, String> links;
 
    public JsonApiRelationship(@Json(name = "meta") @Nullable Map<String, ? extends Object> meta, @Json(name = "links") @Nullable Map<String, String> links) {
-      this.meta = meta;
+      this.meta = (Map)meta;
       this.links = links;
    }
 
    public JsonApiRelationship(Map var1, Map var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = null;
-      }
-
-      this(var1, var2);
+      this(
+         (Map)((var3 & 1) != 0 ? null : var1),
+         (Map)((var3 & 2) != 0 ? null : var2)
+      );
    }
 
    @Nullable

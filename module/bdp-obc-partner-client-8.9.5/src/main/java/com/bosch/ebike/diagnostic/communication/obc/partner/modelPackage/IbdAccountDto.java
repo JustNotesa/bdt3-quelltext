@@ -172,39 +172,23 @@ public final class IbdAccountDto {
       int var16,
       DefaultConstructorMarker var17
    ) {
-      if ((var16 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var16 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var16 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var16 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var16 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var16 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var16 & 8192) != 0) {
-         var14 = null;
-      }
-
-      if ((var16 & 16384) != 0) {
-         var15 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
+      this(
+         var1,
+         var2,
+         var3,
+         var4,
+         var5,
+         var6,
+         var7,
+         (String)((var16 & 128) != 0 ? null : var8),
+         (String)((var16 & 256) != 0 ? null : var9),
+         (String)((var16 & 512) != 0 ? null : var10),
+         (String)((var16 & 1024) != 0 ? null : var11),
+         (String)((var16 & 2048) != 0 ? null : var12),
+         (String)((var16 & 4096) != 0 ? null : var13),
+         (String)((var16 & 8192) != 0 ? null : var14),
+         (String)((var16 & 16384) != 0 ? null : var15)
+      );
    }
 
    @NotNull

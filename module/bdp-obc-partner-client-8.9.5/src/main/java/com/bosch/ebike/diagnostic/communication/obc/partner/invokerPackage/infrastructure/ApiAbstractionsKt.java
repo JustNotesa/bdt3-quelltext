@@ -44,6 +44,9 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class ApiAbstractionsKt {
+   private ApiAbstractionsKt() {
+   }
+
    @NotNull
    private static final Function1<Object, String> defaultMultiValueConverter = ApiAbstractionsKt.defaultMultiValueConverter$1.INSTANCE;
 
@@ -101,7 +104,7 @@ public final class ApiAbstractionsKt {
          int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            destination$iv$iv.add(map.invoke(item$iv$iv));
+            destination$iv$iv.add(((Function1)map).invoke(item$iv$iv));
          }
 
          var10000 = (List)destination$iv$iv;

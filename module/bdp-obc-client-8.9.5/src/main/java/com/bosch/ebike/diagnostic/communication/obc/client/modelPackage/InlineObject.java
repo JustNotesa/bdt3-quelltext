@@ -38,15 +38,13 @@ public final class InlineObject {
    private final List<Object> producedBikes;
 
    public InlineObject(@Json(name = "producedBikes") @Nullable List<? extends Object> producedBikes) {
-      this.producedBikes = producedBikes;
+      this.producedBikes = (List)producedBikes;
    }
 
    public InlineObject(List var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(
+         (List)((var2 & 1) != 0 ? null : var1)
+      );
    }
 
    @Nullable

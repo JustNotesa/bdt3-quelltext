@@ -130,35 +130,18 @@ public final class CasesGetResponseBodyDataAttributes {
       int var11,
       DefaultConstructorMarker var12
    ) {
-      if ((var11 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var11 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var11 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var11 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var11 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var11 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var11 & 512) != 0) {
-         var10 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
+      this(
+         var1,
+         var2,
+         var3,
+         (OffsetDateTime)((var11 & 8) != 0 ? null : var4),
+         (String)((var11 & 16) != 0 ? null : var5),
+         (String)((var11 & 32) != 0 ? null : var6),
+         (String)((var11 & 64) != 0 ? null : var7),
+         (RemoteConfigState)((var11 & 128) != 0 ? null : var8),
+         (String)((var11 & 256) != 0 ? null : var9),
+         (CasesGetResponseBodyDataAttributes.BikeGeneration)((var11 & 512) != 0 ? null : var10)
+      );
    }
 
    @NotNull

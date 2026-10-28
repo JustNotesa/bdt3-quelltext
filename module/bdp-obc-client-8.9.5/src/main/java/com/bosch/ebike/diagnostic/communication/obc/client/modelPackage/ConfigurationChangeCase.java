@@ -61,15 +61,11 @@ public final class ConfigurationChangeCase {
    }
 
    public ConfigurationChangeCase(String var1, OffsetDateTime var2, OffsetDateTime var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(
+         var1,
+         (OffsetDateTime)((var4 & 2) != 0 ? null : var2),
+         (OffsetDateTime)((var4 & 4) != 0 ? null : var3)
+      );
    }
 
    @NotNull

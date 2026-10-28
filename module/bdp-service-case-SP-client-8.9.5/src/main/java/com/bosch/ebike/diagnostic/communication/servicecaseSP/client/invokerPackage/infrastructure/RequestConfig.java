@@ -82,19 +82,13 @@ public final class RequestConfig<T> {
    }
 
    public RequestConfig(RequestMethod var1, String var2, Map var3, Map var4, Object var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 4) != 0) {
-         var3 = new LinkedHashMap();
-      }
-
-      if ((var6 & 8) != 0) {
-         var4 = new LinkedHashMap();
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = null;
-      }
-
-      this(var1, var2, var3, var4, (T)var5);
+      this(
+         var1,
+         var2,
+         (Map)((var6 & 4) != 0 ? new LinkedHashMap() : var3),
+         (Map)((var6 & 8) != 0 ? new LinkedHashMap() : var4),
+         (T)((var6 & 16) != 0 ? null : var5)
+      );
    }
 
    @NotNull

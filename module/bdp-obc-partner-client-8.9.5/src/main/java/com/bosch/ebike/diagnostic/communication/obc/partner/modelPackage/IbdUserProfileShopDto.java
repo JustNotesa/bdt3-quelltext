@@ -93,39 +93,16 @@ public final class IbdUserProfileShopDto {
    public IbdUserProfileShopDto(
       String var1, String var2, String var3, String var4, String var5, String var6, String var7, String var8, int var9, DefaultConstructorMarker var10
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var9 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var9 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var9 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var9 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var9 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var9 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var9 & 128) != 0) {
-         var8 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8);
+      this(
+         (String)((var9 & 1) != 0 ? null : var1),
+         (String)((var9 & 2) != 0 ? null : var2),
+         (String)((var9 & 4) != 0 ? null : var3),
+         (String)((var9 & 8) != 0 ? null : var4),
+         (String)((var9 & 16) != 0 ? null : var5),
+         (String)((var9 & 32) != 0 ? null : var6),
+         (String)((var9 & 64) != 0 ? null : var7),
+         (String)((var9 & 128) != 0 ? null : var8)
+      );
    }
 
    @Nullable

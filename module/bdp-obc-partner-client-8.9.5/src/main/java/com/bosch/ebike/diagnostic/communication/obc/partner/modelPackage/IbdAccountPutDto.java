@@ -156,43 +156,22 @@ public final class IbdAccountPutDto {
       int var15,
       DefaultConstructorMarker var16
    ) {
-      if ((var15 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var15 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var15 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var15 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var15 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var15 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var15 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var15 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var15 & 8192) != 0) {
-         var14 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14);
+      this(
+         var1,
+         var2,
+         var3,
+         var4,
+         var5,
+         (String)((var15 & 32) != 0 ? null : var6),
+         (String)((var15 & 64) != 0 ? null : var7),
+         (String)((var15 & 128) != 0 ? null : var8),
+         (String)((var15 & 256) != 0 ? null : var9),
+         (String)((var15 & 512) != 0 ? null : var10),
+         (String)((var15 & 1024) != 0 ? null : var11),
+         (String)((var15 & 2048) != 0 ? null : var12),
+         (String)((var15 & 4096) != 0 ? null : var13),
+         (String)((var15 & 8192) != 0 ? null : var14)
+      );
    }
 
    @NotNull

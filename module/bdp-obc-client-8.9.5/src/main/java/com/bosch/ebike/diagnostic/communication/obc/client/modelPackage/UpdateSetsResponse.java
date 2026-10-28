@@ -43,11 +43,9 @@ public final class UpdateSetsResponse {
    }
 
    public UpdateSetsResponse(List var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = null;
-      }
-
-      this(var1);
+      this(
+         (List)((var2 & 1) != 0 ? null : var1)
+      );
    }
 
    @Nullable

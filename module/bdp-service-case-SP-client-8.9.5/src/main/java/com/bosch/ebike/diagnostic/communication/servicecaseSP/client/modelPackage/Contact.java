@@ -861,487 +861,103 @@ public final class Contact {
       int var99,
       DefaultConstructorMarker var100
    ) {
-      if ((var97 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var97 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var97 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var97 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var97 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var97 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var97 & 64) != 0) {
-         var7 = null;
-      }
-
-      if ((var97 & 128) != 0) {
-         var8 = null;
-      }
-
-      if ((var97 & 256) != 0) {
-         var9 = null;
-      }
-
-      if ((var97 & 512) != 0) {
-         var10 = null;
-      }
-
-      if ((var97 & 1024) != 0) {
-         var11 = null;
-      }
-
-      if ((var97 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var97 & 4096) != 0) {
-         var13 = null;
-      }
-
-      if ((var97 & 8192) != 0) {
-         var14 = null;
-      }
-
-      if ((var97 & 16384) != 0) {
-         var15 = null;
-      }
-
-      if ((var97 & 32768) != 0) {
-         var16 = null;
-      }
-
-      if ((var97 & 65536) != 0) {
-         var17 = null;
-      }
-
-      if ((var97 & 131072) != 0) {
-         var18 = null;
-      }
-
-      if ((var97 & 262144) != 0) {
-         var19 = null;
-      }
-
-      if ((var97 & 524288) != 0) {
-         var20 = null;
-      }
-
-      if ((var97 & 1048576) != 0) {
-         var21 = null;
-      }
-
-      if ((var97 & 2097152) != 0) {
-         var22 = null;
-      }
-
-      if ((var97 & 4194304) != 0) {
-         var23 = null;
-      }
-
-      if ((var97 & 8388608) != 0) {
-         var24 = null;
-      }
-
-      if ((var97 & 16777216) != 0) {
-         var25 = null;
-      }
-
-      if ((var97 & 33554432) != 0) {
-         var26 = null;
-      }
-
-      if ((var97 & 67108864) != 0) {
-         var27 = null;
-      }
-
-      if ((var97 & 134217728) != 0) {
-         var28 = null;
-      }
-
-      if ((var97 & 268435456) != 0) {
-         var29 = null;
-      }
-
-      if ((var97 & 536870912) != 0) {
-         var30 = null;
-      }
-
-      if ((var97 & 1073741824) != 0) {
-         var31 = null;
-      }
-
-      if ((var97 & -2147483648) != 0) {
-         var32 = null;
-      }
-
-      if ((var98 & 1) != 0) {
-         var33 = null;
-      }
-
-      if ((var98 & 2) != 0) {
-         var34 = null;
-      }
-
-      if ((var98 & 4) != 0) {
-         var35 = null;
-      }
-
-      if ((var98 & 8) != 0) {
-         var36 = null;
-      }
-
-      if ((var98 & 16) != 0) {
-         var37 = null;
-      }
-
-      if ((var98 & 32) != 0) {
-         var38 = null;
-      }
-
-      if ((var98 & 64) != 0) {
-         var39 = null;
-      }
-
-      if ((var98 & 128) != 0) {
-         var40 = null;
-      }
-
-      if ((var98 & 256) != 0) {
-         var41 = null;
-      }
-
-      if ((var98 & 512) != 0) {
-         var42 = null;
-      }
-
-      if ((var98 & 1024) != 0) {
-         var43 = null;
-      }
-
-      if ((var98 & 2048) != 0) {
-         var44 = null;
-      }
-
-      if ((var98 & 4096) != 0) {
-         var45 = null;
-      }
-
-      if ((var98 & 8192) != 0) {
-         var46 = null;
-      }
-
-      if ((var98 & 16384) != 0) {
-         var47 = null;
-      }
-
-      if ((var98 & 32768) != 0) {
-         var48 = null;
-      }
-
-      if ((var98 & 65536) != 0) {
-         var49 = null;
-      }
-
-      if ((var98 & 131072) != 0) {
-         var50 = null;
-      }
-
-      if ((var98 & 262144) != 0) {
-         var51 = null;
-      }
-
-      if ((var98 & 524288) != 0) {
-         var52 = null;
-      }
-
-      if ((var98 & 1048576) != 0) {
-         var53 = null;
-      }
-
-      if ((var98 & 2097152) != 0) {
-         var54 = null;
-      }
-
-      if ((var98 & 4194304) != 0) {
-         var55 = null;
-      }
-
-      if ((var98 & 8388608) != 0) {
-         var56 = null;
-      }
-
-      if ((var98 & 16777216) != 0) {
-         var57 = null;
-      }
-
-      if ((var98 & 33554432) != 0) {
-         var58 = null;
-      }
-
-      if ((var98 & 67108864) != 0) {
-         var59 = null;
-      }
-
-      if ((var98 & 134217728) != 0) {
-         var60 = null;
-      }
-
-      if ((var98 & 268435456) != 0) {
-         var61 = null;
-      }
-
-      if ((var98 & 536870912) != 0) {
-         var62 = null;
-      }
-
-      if ((var98 & 1073741824) != 0) {
-         var63 = null;
-      }
-
-      if ((var98 & -2147483648) != 0) {
-         var64 = null;
-      }
-
-      if ((var99 & 1) != 0) {
-         var65 = null;
-      }
-
-      if ((var99 & 2) != 0) {
-         var66 = null;
-      }
-
-      if ((var99 & 4) != 0) {
-         var67 = null;
-      }
-
-      if ((var99 & 8) != 0) {
-         var68 = null;
-      }
-
-      if ((var99 & 16) != 0) {
-         var69 = null;
-      }
-
-      if ((var99 & 32) != 0) {
-         var70 = null;
-      }
-
-      if ((var99 & 64) != 0) {
-         var71 = null;
-      }
-
-      if ((var99 & 128) != 0) {
-         var72 = null;
-      }
-
-      if ((var99 & 256) != 0) {
-         var73 = null;
-      }
-
-      if ((var99 & 512) != 0) {
-         var74 = null;
-      }
-
-      if ((var99 & 1024) != 0) {
-         var75 = null;
-      }
-
-      if ((var99 & 2048) != 0) {
-         var76 = null;
-      }
-
-      if ((var99 & 4096) != 0) {
-         var77 = null;
-      }
-
-      if ((var99 & 8192) != 0) {
-         var78 = null;
-      }
-
-      if ((var99 & 16384) != 0) {
-         var79 = null;
-      }
-
-      if ((var99 & 32768) != 0) {
-         var80 = null;
-      }
-
-      if ((var99 & 65536) != 0) {
-         var81 = null;
-      }
-
-      if ((var99 & 131072) != 0) {
-         var82 = null;
-      }
-
-      if ((var99 & 262144) != 0) {
-         var83 = null;
-      }
-
-      if ((var99 & 524288) != 0) {
-         var84 = null;
-      }
-
-      if ((var99 & 1048576) != 0) {
-         var85 = null;
-      }
-
-      if ((var99 & 2097152) != 0) {
-         var86 = null;
-      }
-
-      if ((var99 & 4194304) != 0) {
-         var87 = null;
-      }
-
-      if ((var99 & 8388608) != 0) {
-         var88 = null;
-      }
-
-      if ((var99 & 16777216) != 0) {
-         var89 = null;
-      }
-
-      if ((var99 & 33554432) != 0) {
-         var90 = null;
-      }
-
-      if ((var99 & 67108864) != 0) {
-         var91 = null;
-      }
-
-      if ((var99 & 134217728) != 0) {
-         var92 = null;
-      }
-
-      if ((var99 & 268435456) != 0) {
-         var93 = null;
-      }
-
-      if ((var99 & 536870912) != 0) {
-         var94 = null;
-      }
-
-      if ((var99 & 1073741824) != 0) {
-         var95 = null;
-      }
-
-      if ((var99 & -2147483648) != 0) {
-         var96 = null;
-      }
-
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75,
-         var76,
-         var77,
-         var78,
-         var79,
-         var80,
-         var81,
-         var82,
-         var83,
-         var84,
-         var85,
-         var86,
-         var87,
-         var88,
-         var89,
-         var90,
-         var91,
-         var92,
-         var93,
-         var94,
-         var95,
-         var96
+         (String)((var97 & 1) != 0 ? null : var1),
+         (Boolean)((var97 & 2) != 0 ? null : var2),
+         (String)((var97 & 4) != 0 ? null : var3),
+         (String)((var97 & 8) != 0 ? null : var4),
+         (Boolean)((var97 & 16) != 0 ? null : var5),
+         (String)((var97 & 32) != 0 ? null : var6),
+         (String)((var97 & 64) != 0 ? null : var7),
+         (Contact.Salutation)((var97 & 128) != 0 ? null : var8),
+         (String)((var97 & 256) != 0 ? null : var9),
+         (String)((var97 & 512) != 0 ? null : var10),
+         (String)((var97 & 1024) != 0 ? null : var11),
+         (String)((var97 & 2048) != 0 ? null : var12),
+         (String)((var97 & 4096) != 0 ? null : var13),
+         (String)((var97 & 8192) != 0 ? null : var14),
+         (String)((var97 & 16384) != 0 ? null : var15),
+         (String)((var97 & 32768) != 0 ? null : var16),
+         (Contact.OtherStateCode)((var97 & 65536) != 0 ? null : var17),
+         (Contact.OtherCountryCode)((var97 & 131072) != 0 ? null : var18),
+         (Double)((var97 & 262144) != 0 ? null : var19),
+         (Double)((var97 & 524288) != 0 ? null : var20),
+         (Contact.OtherGeocodeAccuracy)((var97 & 1048576) != 0 ? null : var21),
+         (String)((var97 & 2097152) != 0 ? null : var22),
+         (String)((var97 & 4194304) != 0 ? null : var23),
+         (String)((var97 & 8388608) != 0 ? null : var24),
+         (String)((var97 & 16777216) != 0 ? null : var25),
+         (String)((var97 & 33554432) != 0 ? null : var26),
+         (String)((var97 & 67108864) != 0 ? null : var27),
+         (Contact.MailingStateCode)((var97 & 134217728) != 0 ? null : var28),
+         (Contact.MailingCountryCode)((var97 & 268435456) != 0 ? null : var29),
+         (Double)((var97 & 536870912) != 0 ? null : var30),
+         (Double)((var97 & 1073741824) != 0 ? null : var31),
+         (Contact.MailingGeocodeAccuracy)((var97 & -2147483648) != 0 ? null : var32),
+         (String)((var98 & 1) != 0 ? null : var33),
+         (String)((var98 & 2) != 0 ? null : var34),
+         (String)((var98 & 4) != 0 ? null : var35),
+         (String)((var98 & 8) != 0 ? null : var36),
+         (String)((var98 & 16) != 0 ? null : var37),
+         (String)((var98 & 32) != 0 ? null : var38),
+         (String)((var98 & 64) != 0 ? null : var39),
+         (String)((var98 & 128) != 0 ? null : var40),
+         (String)((var98 & 256) != 0 ? null : var41),
+         (String)((var98 & 512) != 0 ? null : var42),
+         (String)((var98 & 1024) != 0 ? null : var43),
+         (String)((var98 & 2048) != 0 ? null : var44),
+         (Contact.LeadSource)((var98 & 4096) != 0 ? null : var45),
+         (LocalDate)((var98 & 8192) != 0 ? null : var46),
+         (String)((var98 & 16384) != 0 ? null : var47),
+         (String)((var98 & 32768) != 0 ? null : var48),
+         (Boolean)((var98 & 65536) != 0 ? null : var49),
+         (Boolean)((var98 & 131072) != 0 ? null : var50),
+         (Boolean)((var98 & 262144) != 0 ? null : var51),
+         (String)((var98 & 524288) != 0 ? null : var52),
+         (String)((var98 & 1048576) != 0 ? null : var53),
+         (String)((var98 & 2097152) != 0 ? null : var54),
+         (String)((var98 & 4194304) != 0 ? null : var55),
+         (String)((var98 & 8388608) != 0 ? null : var56),
+         (LocalDate)((var98 & 16777216) != 0 ? null : var57),
+         (String)((var98 & 33554432) != 0 ? null : var58),
+         (String)((var98 & 67108864) != 0 ? null : var59),
+         (String)((var98 & 134217728) != 0 ? null : var60),
+         (String)((var98 & 268435456) != 0 ? null : var61),
+         (String)((var98 & 536870912) != 0 ? null : var62),
+         (String)((var98 & 1073741824) != 0 ? null : var63),
+         (Boolean)((var98 & -2147483648) != 0 ? null : var64),
+         (String)((var99 & 1) != 0 ? null : var65),
+         (String)((var99 & 2) != 0 ? null : var66),
+         (String)((var99 & 4) != 0 ? null : var67),
+         (String)((var99 & 8) != 0 ? null : var68),
+         (Contact.Gender)((var99 & 16) != 0 ? null : var69),
+         (String)((var99 & 32) != 0 ? null : var70),
+         (Contact.Language)((var99 & 64) != 0 ? null : var71),
+         (String)((var99 & 128) != 0 ? null : var72),
+         (String)((var99 & 256) != 0 ? null : var73),
+         (Contact.PortalRoles)((var99 & 512) != 0 ? null : var74),
+         (String)((var99 & 1024) != 0 ? null : var75),
+         (String)((var99 & 2048) != 0 ? null : var76),
+         (String)((var99 & 4096) != 0 ? null : var77),
+         (Contact.ContactConsumerSource)((var99 & 8192) != 0 ? null : var78),
+         (Contact.ContactType)((var99 & 16384) != 0 ? null : var79),
+         (Boolean)((var99 & 32768) != 0 ? null : var80),
+         (Boolean)((var99 & 65536) != 0 ? null : var81),
+         (Boolean)((var99 & 131072) != 0 ? null : var82),
+         (Contact.JobTitle)((var99 & 262144) != 0 ? null : var83),
+         (String)((var99 & 524288) != 0 ? null : var84),
+         (String)((var99 & 1048576) != 0 ? null : var85),
+         (String)((var99 & 2097152) != 0 ? null : var86),
+         (LocalDate)((var99 & 4194304) != 0 ? null : var87),
+         (Boolean)((var99 & 8388608) != 0 ? null : var88),
+         (Contact.ContactStatus)((var99 & 16777216) != 0 ? null : var89),
+         (String)((var99 & 33554432) != 0 ? null : var90),
+         (Boolean)((var99 & 67108864) != 0 ? null : var91),
+         (String)((var99 & 134217728) != 0 ? null : var92),
+         (String)((var99 & 268435456) != 0 ? null : var93),
+         (String)((var99 & 536870912) != 0 ? null : var94),
+         (String)((var99 & 1073741824) != 0 ? null : var95),
+         (Contact.ReasonForInactivity)((var99 & -2147483648) != 0 ? null : var96)
       );
    }
 

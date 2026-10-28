@@ -58,11 +58,11 @@ public final class UpdateSetIbdRequestApplicationsAssistModes {
    }
 
    public UpdateSetIbdRequestApplicationsAssistModes(String var1, int var2, Boolean var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(
+         var1,
+         var2,
+         (Boolean)((var4 & 4) != 0 ? null : var3)
+      );
    }
 
    @NotNull
