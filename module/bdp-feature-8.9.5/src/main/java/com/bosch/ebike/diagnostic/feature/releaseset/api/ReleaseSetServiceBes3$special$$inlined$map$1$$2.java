@@ -70,7 +70,7 @@ public final class ReleaseSetServiceBes3$special$$inlined$map$1$$2<T> implements
             BduApplications var10000 = Intrinsics.areEqual(it, Boxing.boxBoolean(true))
                ? ReleaseSetServiceBes3.access$getBus$p(this.this$0)
                   .rpcSync(DriveUnit.INSTANCE.getMethods().getGetApplications())
-                  .observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp(), "Error getting BDU applications"))
+                  .observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3(), "Error getting BDU applications"))
                   .orElse(null)
                : (BduApplications)null;
             $continuation.label = 1;

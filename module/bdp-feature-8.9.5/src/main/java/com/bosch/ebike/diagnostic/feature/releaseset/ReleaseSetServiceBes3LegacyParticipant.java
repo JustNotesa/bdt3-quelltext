@@ -70,7 +70,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
 
    private final ComponentUpdateCheck fromEither(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> $this$fromEither) {
       Either both = $this$fromEither.mapLeft(ReleaseSetServiceBes3LegacyParticipant::fromEither$lambda$1)
-         .mapRight(($a0) -> fromEither$lambda$3(this_fromEither, (List)$a0));
+         .mapRight(($a0) -> fromEither$lambda$3($this$fromEither, (List)$a0));
       Object var10000 = Either.fromEither(both);
       Intrinsics.checkNotNullExpressionValue(var10000, "fromEither(both)");
       return (ComponentUpdateCheck)var10000;
@@ -186,7 +186,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       }
 
       @Nullable
-      public final Object invoke(@NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>> p1, @Nullable Continuation<? super Unit> p2) {
          return ((ReleaseSetServiceBes3LegacyParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
@@ -198,7 +198,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class doInit$1$2 extends Lambda<Unit> implements Function1<Unit, Unit> {
+   static final class doInit$1$2 extends Lambda implements Function1 {
       final ReleaseSetServiceBes3LegacyParticipant this$0;
 
       doInit$1$2(ReleaseSetServiceBes3LegacyParticipant $receiver) {
@@ -209,6 +209,13 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       public final void invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          ReleaseSetServiceBes3LegacyParticipant.access$getImpl$p(this.this$0).triggerUpdateCheck();
+      }
+
+      // Bruecke wie im Bytecode (Kotlin-Lambda mit Unit-Rueckgabe)
+      @Override
+      public Object invoke(Object p1) {
+         this.invoke((Unit)p1);
+         return Unit.INSTANCE;
       }
    }
 }

@@ -549,7 +549,7 @@ public final class BctParticipant extends LegacyParticipant {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "status", "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;", "invoke"}
    )
-   static final class connectBattery$future$1 extends Lambda<Unit> implements Function1<BctStatusInfo, Unit> {
+   static final class connectBattery$future$1 extends Lambda implements Function1 {
       final BctParticipant this$0;
 
       connectBattery$future$1(BctParticipant $receiver) {
@@ -561,6 +561,12 @@ public final class BctParticipant extends LegacyParticipant {
          Intrinsics.checkNotNullParameter(status, "status");
          BctParticipant.access$loadStatus(this.this$0, status);
       }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((BctStatusInfo)p1);
+         return Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -570,7 +576,7 @@ public final class BctParticipant extends LegacyParticipant {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;", "invoke"}
    )
-   static final class handleNewlyConnectedBct$5 extends Lambda<Unit> implements Function1<BctStatusInfo, Unit> {
+   static final class handleNewlyConnectedBct$5 extends Lambda implements Function1 {
       final BctParticipant this$0;
 
       handleNewlyConnectedBct$5(BctParticipant $receiver) {
@@ -581,6 +587,12 @@ public final class BctParticipant extends LegacyParticipant {
       public final void invoke(@NotNull BctStatusInfo it) {
          Intrinsics.checkNotNullParameter(it, "it");
          BctParticipant.access$loadStatus(this.this$0, it);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((BctStatusInfo)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -630,7 +642,7 @@ public final class BctParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctParticipant.startBctServiceSubscriptions$1 var3 = new BctParticipant.startBctServiceSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

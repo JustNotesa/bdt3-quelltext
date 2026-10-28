@@ -284,7 +284,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new Bes3ProductNameService.getProductNameImpl$1(this.this$0, this.$comp, $completion);
       }
 
@@ -336,7 +336,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new Bes3ProductNameService.getProductNameImpl$2(this.this$0, this.$comp, $completion);
       }
 
@@ -388,7 +388,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new Bes3ProductNameService.getProductNameImpl$3(this.this$0, this.$comp, $completion);
       }
 

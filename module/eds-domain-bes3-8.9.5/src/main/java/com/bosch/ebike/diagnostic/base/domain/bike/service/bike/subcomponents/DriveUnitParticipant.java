@@ -436,8 +436,8 @@ public class DriveUnitParticipant extends ComponentParticipant<DriveUnit> {
    @Override
    protected void subscribeComponentRuntimeState() {
       super.subscribeComponentRuntimeState();
-      this.subscribeToDataPoint(IsIdConflictPresent.INSTANCE, discard -> this.updateComponentRuntimeState());
-      this.subscribeToDataPoint(this.getBaseAddressBook().getDataPoints().getComponentLocked(), discard -> this.updateComponentRuntimeState());
+      this.subscribeToDataPoint(IsIdConflictPresent.INSTANCE, (java.util.function.Consumer) discard -> this.updateComponentRuntimeState());
+      this.subscribeToDataPoint(this.getBaseAddressBook().getDataPoints().getComponentLocked(), (java.util.function.Consumer) discard -> this.updateComponentRuntimeState());
    }
 
    @NotNull

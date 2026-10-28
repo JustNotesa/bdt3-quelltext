@@ -122,8 +122,8 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       }
    )
    static final class doInit$1$2
-      extends Lambda<Either<ErrorResult, Set<? extends WithResource<? extends HasPath>>>>
-      implements Function1<CollectFilesForTransferArgs, Either<ErrorResult, Set<? extends WithResource<? extends HasPath>>>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerFlashParticipant this$0;
 
       doInit$1$2(ProductionContainerFlashParticipant $receiver) {
@@ -135,6 +135,11 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       public final Either<ErrorResult, Set<WithResource<? extends HasPath>>> invoke(@NotNull CollectFilesForTransferArgs it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return this.this$0.getDelegate$eds_domain_bes3().collectFilesForTransfer(it);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.ProductionContainerFlash.CollectFilesForTransferArgs)p1));
       }
    }
 
@@ -156,8 +161,8 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       }
    )
    static final class doInit$1$3
-      extends Lambda<Either<ErrorResult, List<? extends ErrorResult>>>
-      implements Function1<Pair<? extends Long, ? extends IdentificationData>, Either<ErrorResult, List<? extends ErrorResult>>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerFlashParticipant this$0;
 
       doInit$1$3(ProductionContainerFlashParticipant $receiver) {
@@ -169,6 +174,11 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       public final Either<ErrorResult, List<ErrorResult>> invoke(@NotNull Pair<Long, ? extends IdentificationData> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return this.this$0.getDelegate$eds_domain_bes3().checkCompatibility(it);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 }

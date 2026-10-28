@@ -629,12 +629,32 @@ public final class UrlProviderService extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UrlProviderService.cacheDealerPortalUrlsOnLogin$1 var3 = new UrlProviderService.cacheDealerPortalUrlsOnLogin$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((UrlProviderService.cacheDealerPortalUrlsOnLogin$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.urls.UrlFileLookupMode.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.urls.UrlFileLookupMode.FORCE_PRODUCTION_URLS_FROM_RESOURCES.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.urls.UrlFileLookupMode.FORCE_DEV_URLS_FROM_RESOURCES.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+         var0 = new int[com.bosch.ebike.diagnostic.common.common.settings.data.ExternalUrls.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.settings.data.ExternalUrls.PROD.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.settings.data.ExternalUrls.STAGE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.settings.data.ExternalUrls.QA.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.settings.data.ExternalUrls.DEV.ordinal()] = 4;
+         $EnumSwitchMapping$1 = var0;
       }
    }
 }

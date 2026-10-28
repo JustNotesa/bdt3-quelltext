@@ -143,7 +143,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1$1 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class doInit$1$1 extends SuspendLambda implements Function2<Object, Object, Object> {
       int label;
       boolean Z$0;
       final SecurityModuleParticipant this$0;
@@ -173,12 +173,17 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleParticipant.doInit$1$1 var3 = new SecurityModuleParticipant.doInit$1$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((SecurityModuleParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke((Boolean)p1, (Continuation)p2);
       }
    }
 
@@ -228,7 +233,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleParticipant.doInit$1$2 var3 = new SecurityModuleParticipant.doInit$1$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -283,7 +288,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleParticipant.doInit$1$3 var3 = new SecurityModuleParticipant.doInit$1$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

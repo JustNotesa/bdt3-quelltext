@@ -158,28 +158,28 @@ public final class BikeFlashFlags {
 
    @Override
    public int hashCode() {
-      int var10000 = this.checkPreconditions;
+      int var10000 = (int)(this.checkPreconditions ? 1 : 0);
       if (this.checkPreconditions) {
          var10000 = 1;
       }
 
       int result = var10000;
       var10000 = result * 31;
-      byte var10001 = this.deleteFilesBeforeUpload;
+      byte var10001 = (byte)(this.deleteFilesBeforeUpload ? 1 : 0);
       if (this.deleteFilesBeforeUpload) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.deleteIssuesBeforeFlash;
+      var10001 = (byte)(this.deleteIssuesBeforeFlash ? 1 : 0);
       if (this.deleteIssuesBeforeFlash) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.forceFlash;
+      var10001 = (byte)(this.forceFlash ? 1 : 0);
       if (this.forceFlash) {
          var10001 = 1;
       }

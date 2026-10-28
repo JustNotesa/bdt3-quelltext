@@ -199,8 +199,8 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       int $i$f$combine = 0;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(infos);
       int $i$f$toTypedArrayx = 0;
-      destination$iv$iv = $this$toTypedArray$iv$iv;
-      Object[] var10001 = destination$iv$iv.toArray(new Flow[0]);
+      Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
+      Object[] var10001 = thisCollection$iv$iv.toArray(new Flow[0]);
       if (var10001 == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
@@ -252,7 +252,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
-         nextValue$iv = (Boolean)prevValue$iv;
+         boolean it$bool = (Boolean)prevValue$iv;
          int $i$a$$update$ReleaseSetServiceBes2$triggerUpdateCheck$1 = 0;
          nextValue$iv = !nextValue$iv;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
@@ -286,7 +286,8 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       return newInfoDebounceDelay;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static Logger access$getLOGGER$cp$ReleaseSetServiceBes2() {
       return LOGGER;
    }
 
@@ -516,10 +517,10 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         ReleaseSetServiceBes2.access$getLOGGER$cp().info("Getting new release sets for bike {} | {}", infos, applicationId);
+         ReleaseSetServiceBes2.access$getLOGGER$cp$ReleaseSetServiceBes2().info("Getting new release sets for bike {} | {}", infos, applicationId);
          Either var7 = ReleaseSetServiceBes2.access$getObcApi$p(this.this$0)
             .getReleaseSets(infos, applicationId)
-            .observeLeft(EitherUtils.log(ReleaseSetServiceBes2.access$getLOGGER$cp(), "Error fetching release sets"))
+            .observeLeft(EitherUtils.log(ReleaseSetServiceBes2.access$getLOGGER$cp$ReleaseSetServiceBes2(), "Error fetching release sets"))
             .mapLeft(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0))
             .mapRight(($a0) -> invokeSuspend$lambda$2(infos, applicationId, (List)$a0));
          Continuation var9 = this;
@@ -611,7 +612,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
             case 0:
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
-               it.observeRight(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0));
+               it.observeRight(($a0) -> invokeSuspend$lambda$0((List)$a0));
                MutableStateFlow var10000 = ReleaseSetServiceBes2.access$get_availableReleaseSets$p(this.this$0);
                Intrinsics.checkNotNullExpressionValue(it, "it");
                var10000.setValue(it);
@@ -635,7 +636,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       }
 
       private static final void invokeSuspend$lambda$0(List it) {
-         ReleaseSetServiceBes2.access$getLOGGER$cp().info("New release set info available: {}", it);
+         ReleaseSetServiceBes2.access$getLOGGER$cp$ReleaseSetServiceBes2().info("New release set info available: {}", it);
       }
    }
 

@@ -269,7 +269,7 @@ public final class BctDataMiningService extends AbstractService {
             "Lcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;"
       }
    )
-   static final class doInit$1 extends SuspendLambda implements Function4<BctStatusInfo, Boolean, Context, Continuation<? super Unit>, Object> {
+   static final class doInit$1 extends SuspendLambda implements Function4<Object, Object, Object, Object, Object> {
       int label;
       Object L$0;
       boolean Z$0;
@@ -324,6 +324,11 @@ public final class BctDataMiningService extends AbstractService {
       private static final void invokeSuspend$lambda$0(BctDataMiningService this$0, BctStatusInfo $status, EnumMap it) {
          Intrinsics.checkNotNullExpressionValue(it, "it");
          BctDataMiningService.access$prepareDataAndWrite(this$0, $status, it);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1, Object p2, Object p3, Object p4) {
+         return this.invoke((BctStatusInfo)p1, (Boolean)p2, (Context)p3, (Continuation)p4);
       }
    }
 }

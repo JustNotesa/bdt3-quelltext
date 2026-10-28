@@ -395,7 +395,7 @@ public class ServiceCaseService extends AbstractParticipant {
          return var29;
       }
 
-      File zipFile = this.attachmentGenerator.createBikeDataAndLogsZip(dealerReportJson, (Map)bctBbpData, metaData);
+      File zipFile = this.attachmentGenerator.createBikeDataAndLogsZip(dealerReportJson, (Map)bctBbpData, (Map)metaData);
       if (zipFile == null) {
          LOGGER.error("Zip file was null");
          Either var27 = Either.left(new ErrorMessage("Failed to create zip file to attach!"));

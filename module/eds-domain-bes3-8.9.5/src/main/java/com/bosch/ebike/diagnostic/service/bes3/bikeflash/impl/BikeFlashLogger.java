@@ -82,7 +82,7 @@ public final class BikeFlashLogger extends AbstractService {
       $this.logBootloaderErrorStates(states);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   public static final Logger access$getLOGGER$cp$BikeFlashLogger() {
       return LOGGER;
    }
 
@@ -117,7 +117,7 @@ public final class BikeFlashLogger extends AbstractService {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "states", "Lcom/bosch/ebike/bes3/messagebus/BootloaderErrorStates;", "invoke"}
    )
-   static final class doInit$1 extends Lambda<Unit> implements Function1<BootloaderErrorStates, Unit> {
+   static final class doInit$1 extends Lambda implements Function1 {
       final BikeFlashLogger this$0;
 
       doInit$1(BikeFlashLogger $receiver) {
@@ -127,6 +127,12 @@ public final class BikeFlashLogger extends AbstractService {
 
       public final void invoke(@Nullable BootloaderErrorStates states) {
          BikeFlashLogger.access$logBootloaderErrorStates(this.this$0, states);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.bes3.messagebus.BootloaderErrorStates)p1));
+         return kotlin.Unit.INSTANCE;
       }
    }
 
@@ -143,7 +149,7 @@ public final class BikeFlashLogger extends AbstractService {
             "invoke"
       }
    )
-   static final class doInit$2 extends Lambda<Unit> implements Function1<SoftwareUpdateAvailableForInstallationEnum, Unit> {
+   static final class doInit$2 extends Lambda implements Function1 {
       public static final BikeFlashLogger.doInit$2 INSTANCE = new BikeFlashLogger.doInit$2();
 
       doInit$2() {
@@ -151,7 +157,13 @@ public final class BikeFlashLogger extends AbstractService {
       }
 
       public final void invoke(@Nullable SoftwareUpdateAvailableForInstallationEnum b) {
-         BikeFlashLogger.access$getLOGGER$cp().info("SoftwareUpdateAvailableForInstallation: {}", b);
+         BikeFlashLogger.access$getLOGGER$cp$BikeFlashLogger().info("SoftwareUpdateAvailableForInstallation: {}", b);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.bes3.messagebus.SoftwareUpdateAvailableForInstallationEnumType.SoftwareUpdateAvailableForInstallationEnum)p1));
+         return kotlin.Unit.INSTANCE;
       }
    }
 }

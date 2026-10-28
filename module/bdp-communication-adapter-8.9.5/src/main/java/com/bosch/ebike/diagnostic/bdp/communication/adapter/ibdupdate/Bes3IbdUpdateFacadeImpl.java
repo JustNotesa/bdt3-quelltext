@@ -363,7 +363,7 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
       for (Object item$iv$iv : var21) {
          BduApplication var26 = (BduApplication)item$iv$iv;
-         Collection var18 = destination$iv$iv;
+         Collection var18 = (Collection)destination$iv$iv;
          int $i$a$$map$Bes3IbdUpdateFacadeImpl$toApplications$am$2 = 0;
          String configId = var26.component1();
          int configVersion = var26.component2();
@@ -813,7 +813,11 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       InstallationReportRequestBootloaderErrorStatesFromBrc installationReportRequestBootloaderErrorStatesFromBrc = this.convertBootLoaderErrorStates(
          bootLoaderErrorStates
       );
-      LOGGER.info("bootloaderErrorStatesFromBrc: {}", new ObjectMapper().writeValueAsString(installationReportRequestBootloaderErrorStatesFromBrc));
+      try {
+         LOGGER.info("bootloaderErrorStatesFromBrc: {}", new ObjectMapper().writeValueAsString(installationReportRequestBootloaderErrorStatesFromBrc));
+      } catch (com.fasterxml.jackson.core.JsonProcessingException $e) {
+         throw Bes3IbdUpdateFacadeImpl.<RuntimeException>$sneakyThrow($e);
+      }
       return new InstallationReportRequest(
          overallStatus, brandId, errorStatusFromBdp, softwareUpdateStatusFromBrc, installationReportRequestBootloaderErrorStatesFromBrc, bikeInformation
       );
@@ -1034,5 +1038,9 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
       }
+   }
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

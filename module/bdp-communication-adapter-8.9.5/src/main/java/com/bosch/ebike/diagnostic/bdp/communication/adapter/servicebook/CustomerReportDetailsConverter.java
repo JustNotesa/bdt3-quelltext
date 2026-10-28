@@ -490,7 +490,11 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
                var27 = new StringReader(var10002);
                StringReader reader = var27;
-               var26 = this.jsonLib.readValue(reader, RideStatistics.class);
+               try {
+                  var26 = this.jsonLib.readValue(reader, RideStatistics.class);
+               } catch (java.io.IOException $e) {
+                  throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+               }
                break label62;
             }
          }
@@ -536,7 +540,11 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
                var30 = new StringReader(var31);
                StringReader reader = var30;
-               var29 = this.jsonLib.readValue(reader, short.class);
+               try {
+                  var29 = this.jsonLib.readValue(reader, short.class);
+               } catch (java.io.IOException $e) {
+                  throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+               }
                break label50;
             }
          }
@@ -694,8 +702,8 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
          }
 
-         $this$map$ivx = (List)destination$iv$ivxx;
-         var27.add(new CustomerReportComponent(var11, var12, var14, var13, var25, $this$map$ivx));
+         List var32 = (List)destination$iv$ivxx;
+         var27.add(new CustomerReportComponent(var11, var12, var14, var13, var25, var32));
       }
 
       return (List<CustomerReportComponent>)destination$iv$iv;
@@ -717,8 +725,18 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             .setLastResetTimestamp(Timestamp.newBuilder().setValue(((RideStatisticsDataBes3)rideStatistics).getLastReset().getEpochSecond()).build())
             .setTotalDistanceInOffMode(((RideStatisticsDataBes3)rideStatistics).getTotalDistanceInOffModeMeter())
             .build();
-         String serializedRideStatsValue = this.jsonLib.writeValueAsString(rideStatsBike);
-         String serializedAverageCadenceValue = this.jsonLib.writeValueAsString(((RideStatisticsDataBes3)rideStatistics).getAverageRiderCadence());
+         String serializedRideStatsValue;
+         try {
+            serializedRideStatsValue = this.jsonLib.writeValueAsString(rideStatsBike);
+         } catch (com.fasterxml.jackson.core.JsonProcessingException $e) {
+            throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+         }
+         String serializedAverageCadenceValue;
+         try {
+            serializedAverageCadenceValue = this.jsonLib.writeValueAsString(((RideStatisticsDataBes3)rideStatistics).getAverageRiderCadence());
+         } catch (com.fasterxml.jackson.core.JsonProcessingException $e) {
+            throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+         }
          datapointValues.add(new CustomerReportDataPointValue("DriveUnit/RideStatistics", serializedRideStatsValue));
          datapointValues.add(new CustomerReportDataPointValue("DriveUnit/AverageRiderCadence", serializedAverageCadenceValue));
       }
@@ -814,7 +832,12 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          if (it == null) {
             var10000 = null;
          } else {
-            String serializedValue = this.jsonLib.writeValueAsString(diagnosticDetail.getValue());
+            String serializedValue;
+            try {
+               serializedValue = this.jsonLib.writeValueAsString(diagnosticDetail.getValue());
+            } catch (com.fasterxml.jackson.core.JsonProcessingException $e) {
+               throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+            }
             var10000 = new CustomerReportDataPointValue(it, serializedValue);
          }
 
@@ -861,10 +884,18 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       StringReader reader = var8;
       Object var9;
       if (Intrinsics.areEqual(detailId, new WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE))) {
-         var9 = this.jsonLib.readValue(reader, Semver.class);
+         try {
+            var9 = this.jsonLib.readValue(reader, Semver.class);
+         } catch (java.io.IOException $e) {
+            throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+         }
       } else {
          JavaType javaType = this.jsonLib.getTypeFactory().constructType(type.getType());
-         var9 = this.jsonLib.readValue(reader, javaType);
+         try {
+            var9 = this.jsonLib.readValue(reader, javaType);
+         } catch (java.io.IOException $e) {
+            throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
+         }
       }
 
       Object parsed = var9;
@@ -900,5 +931,9 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
       }
+   }
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

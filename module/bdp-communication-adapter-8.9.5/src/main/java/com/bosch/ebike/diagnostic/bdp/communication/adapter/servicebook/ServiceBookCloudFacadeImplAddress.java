@@ -25,7 +25,15 @@ public final class ServiceBookCloudFacadeImplAddress extends AddressBook {
    @NotNull
    public static final ServiceBookCloudFacadeImplAddress INSTANCE = new ServiceBookCloudFacadeImplAddress();
    @NotNull
-   private static final URI address = new URI("/ServiceBookCloudFacadeImpl/");
+   private static final URI address;
+
+   static {
+      try {
+         address = new URI("/ServiceBookCloudFacadeImpl/");
+      } catch (java.net.URISyntaxException $e) {
+         throw ServiceBookCloudFacadeImplAddress.<RuntimeException>$sneakyThrow($e); // Kotlin: ungeprüft, unverändert weiterwerfen
+      }
+   }
 
    private ServiceBookCloudFacadeImplAddress() {
    }
@@ -34,5 +42,10 @@ public final class ServiceBookCloudFacadeImplAddress extends AddressBook {
    @Override
    public URI getAddress() {
       return address;
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t;
    }
 }

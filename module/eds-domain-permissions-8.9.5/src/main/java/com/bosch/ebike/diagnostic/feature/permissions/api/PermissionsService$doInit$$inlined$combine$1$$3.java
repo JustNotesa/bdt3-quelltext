@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class PermissionsService$doInit$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super Permissions>, Permissions[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super Permissions>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

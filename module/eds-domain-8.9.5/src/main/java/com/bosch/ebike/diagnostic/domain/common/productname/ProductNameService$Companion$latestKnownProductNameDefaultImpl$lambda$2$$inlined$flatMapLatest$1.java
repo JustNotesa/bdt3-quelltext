@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super ProductName>, String, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super ProductName>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

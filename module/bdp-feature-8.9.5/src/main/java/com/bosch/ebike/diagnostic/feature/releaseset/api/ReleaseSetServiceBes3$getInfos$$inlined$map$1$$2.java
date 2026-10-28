@@ -72,7 +72,7 @@ public final class ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2<T> implement
             IdentificationData var10000 = Intrinsics.areEqual(it, Boxing.boxBoolean(true))
                ? ReleaseSetServiceBes3.access$getBus$p(this.this$0)
                   .rpcSync(this.$c$inlined.getMethods().getGetIdentificationData())
-                  .observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp(), "Error getting identification data"))
+                  .observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3(), "Error getting identification data"))
                   .orElse(null)
                : (IdentificationData)null;
             $continuation.label = 1;

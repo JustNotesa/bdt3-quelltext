@@ -204,7 +204,7 @@ public class PermissionsService extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          PermissionsService.doInit$3 var3 = new PermissionsService.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

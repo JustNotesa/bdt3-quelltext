@@ -879,7 +879,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmServiceImpl.doInit$1 var3 = new HsmServiceImpl.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

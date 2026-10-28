@@ -152,7 +152,7 @@ public abstract class PermissionSource extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          PermissionSource.setupPermissionsState$2 var3 = new PermissionSource.setupPermissionsState$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

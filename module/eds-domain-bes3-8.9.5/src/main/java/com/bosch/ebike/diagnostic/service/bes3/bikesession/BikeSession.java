@@ -326,7 +326,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                "eds-domain-bes3"
          }
       )
-      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.BikeIdChanged.SubState.BikeIdChanged {
+      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.BikeIdChanged.SubState.BikeIdChanged$ {
          private SubState() {
          }
 
@@ -346,11 +346,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                   "eds-domain-bes3"
             }
          )
-         public static final class BikeIdChanged extends BikeSession.BikeIdChanged.SubState {
+         // UMBENANNT: Original-Klassenname "BikeIdChanged" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
+         public static final class BikeIdChanged$ extends BikeSession.BikeIdChanged.SubState {
             @NotNull
-            public static final BikeSession.BikeIdChanged.SubState.BikeIdChanged INSTANCE = new BikeSession.BikeIdChanged.SubState.BikeIdChanged();
+            public static final BikeSession.BikeIdChanged.SubState.BikeIdChanged$ INSTANCE = new BikeSession.BikeIdChanged.SubState.BikeIdChanged$();
 
-            private BikeIdChanged() {
+            private BikeIdChanged$() {
                super(null);
             }
          }
@@ -486,7 +487,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
       )
       public abstract static sealed class SubState
          implements BikeSession.SubState
-         permits BikeSession.Closed.SubState.Closed,
+         permits BikeSession.Closed.SubState.Closed$,
          BikeSession.Closed.SubState.InitialIdConflict,
          BikeSession.Closed.SubState.WaitingForBike {
          private SubState() {
@@ -508,11 +509,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                   "eds-domain-bes3"
             }
          )
-         public static final class Closed extends BikeSession.Closed.SubState {
+         // UMBENANNT: Original-Klassenname "Closed" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
+         public static final class Closed$ extends BikeSession.Closed.SubState {
             @NotNull
-            public static final BikeSession.Closed.SubState.Closed INSTANCE = new BikeSession.Closed.SubState.Closed();
+            public static final BikeSession.Closed.SubState.Closed$ INSTANCE = new BikeSession.Closed.SubState.Closed$();
 
-            private Closed() {
+            private Closed$() {
                super(null);
             }
          }
@@ -622,7 +624,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                "eds-domain-bes3"
          }
       )
-      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.Closing.SubState.Closing {
+      public abstract static sealed class SubState implements BikeSession.SubState permits BikeSession.Closing.SubState.Closing$ {
          private SubState() {
          }
 
@@ -642,11 +644,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
                   "eds-domain-bes3"
             }
          )
-         public static final class Closing extends BikeSession.Closing.SubState {
+         // UMBENANNT: Original-Klassenname "Closing" (gleich der umgebenden Klasse, in Java-Quelltext unzulässig)
+         public static final class Closing$ extends BikeSession.Closing.SubState {
             @NotNull
-            public static final BikeSession.Closing.SubState.Closing INSTANCE = new BikeSession.Closing.SubState.Closing();
+            public static final BikeSession.Closing.SubState.Closing$ INSTANCE = new BikeSession.Closing.SubState.Closing$();
 
-            private Closing() {
+            private Closing$() {
                super(null);
             }
          }

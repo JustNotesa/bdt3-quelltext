@@ -76,4 +76,18 @@ public final class BctDomainElementToHardwareDetailsFlowMapper
    @Override
    protected void doInit() {
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

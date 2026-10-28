@@ -1162,7 +1162,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ServiceBookParticipant.registerSubscriptions$2 var3 = new ServiceBookParticipant.registerSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -1229,7 +1229,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ServiceBookParticipant.registerSubscriptions$3 var3 = new ServiceBookParticipant.registerSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

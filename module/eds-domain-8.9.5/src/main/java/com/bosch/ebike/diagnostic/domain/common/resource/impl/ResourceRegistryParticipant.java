@@ -151,7 +151,7 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<UShort, String> var1) {
+      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<? extends UShort, ? extends String> var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          short address = KotlinBruecke.UShort_unbox$impl((UShort)var1.component1());
          String id = (String)var1.component2();

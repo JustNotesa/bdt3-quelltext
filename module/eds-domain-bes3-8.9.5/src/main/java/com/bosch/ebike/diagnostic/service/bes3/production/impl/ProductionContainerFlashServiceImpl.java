@@ -1317,7 +1317,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             "invoke"
       }
    )
-   static final class writeManufactureLogEntry$1 extends Lambda<Unit> implements Function1<Either<ErrorResult, Unit>, Unit> {
+   static final class writeManufactureLogEntry$1 extends Lambda implements Function1 {
       public static final ProductionContainerFlashServiceImpl.writeManufactureLogEntry$1 INSTANCE = new ProductionContainerFlashServiceImpl.writeManufactureLogEntry$1();
 
       writeManufactureLogEntry$1() {
@@ -1334,6 +1334,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       private static final void invoke$lambda$0(Unit it) {
          ProductionContainerFlashServiceImpl.access$getLOGGER$cp().info("Creating manufacture log entry was successful.");
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.diagnostic.common.common.either.Either)p1));
+         return kotlin.Unit.INSTANCE;
       }
    }
 

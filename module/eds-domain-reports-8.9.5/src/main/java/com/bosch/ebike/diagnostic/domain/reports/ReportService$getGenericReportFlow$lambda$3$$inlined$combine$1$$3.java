@@ -32,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends ReportComponentData>>, ReportComponentData[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends ReportComponentData>>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;
@@ -72,7 +72,9 @@ public final class ReportService$getGenericReportFlow$lambda$3$$inlined$combine$
 
    @Nullable
    public final Object invoke(
-      @NotNull FlowCollector<? super List<? extends ReportComponentData>> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3
+      @NotNull FlowCollector<? super List<? extends ReportComponentData>> p1,
+      @NotNull Object[] p2,
+      @Nullable Continuation<? super Unit> p3
    ) {
       ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3 var4 = new ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3(p3);
       var4.L$0 = p1;

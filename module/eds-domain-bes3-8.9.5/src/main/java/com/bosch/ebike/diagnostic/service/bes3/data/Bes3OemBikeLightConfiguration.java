@@ -117,14 +117,14 @@ public final class Bes3OemBikeLightConfiguration {
    public int hashCode() {
       int result = this.configuration.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.lightAvailable;
+      byte var10001 = (byte)(this.lightAvailable ? 1 : 0);
       if (this.lightAvailable) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.lightConfigurable;
+      var10001 = (byte)(this.lightConfigurable ? 1 : 0);
       if (this.lightConfigurable) {
          var10001 = 1;
       }

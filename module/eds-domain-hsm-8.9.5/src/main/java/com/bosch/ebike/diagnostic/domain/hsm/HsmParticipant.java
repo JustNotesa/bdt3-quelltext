@@ -140,7 +140,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$1 var3 = new HsmParticipant.doInit$1$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -443,7 +443,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$2 var3 = new HsmParticipant.doInit$1$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -498,7 +498,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$3 var3 = new HsmParticipant.doInit$1$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -553,7 +553,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$4 var3 = new HsmParticipant.doInit$1$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -608,7 +608,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$5 var3 = new HsmParticipant.doInit$1$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -663,7 +663,7 @@ public class HsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          HsmParticipant.doInit$1$6 var3 = new HsmParticipant.doInit$1$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -690,8 +690,8 @@ public class HsmParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$1$7
-      extends Lambda<Either<ErrorResult, List<? extends Dongle>>>
-      implements Function1<Unit, Either<ErrorResult, List<? extends Dongle>>> {
+      extends Lambda
+      implements Function1 {
       final HsmParticipant this$0;
 
       doInit$1$7(HsmParticipant $receiver) {
@@ -703,6 +703,11 @@ public class HsmParticipant extends LegacyParticipant {
       public final Either<ErrorResult, List<Dongle>> invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return this.this$0.getDelegate().getDongles();
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke((Unit)p1);
       }
    }
 

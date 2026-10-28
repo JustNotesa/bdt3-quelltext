@@ -81,14 +81,14 @@ public final class PowerPortsConfigurable {
 
    @Override
    public int hashCode() {
-      int var10000 = this.lppConfigurable;
+      int var10000 = (int)(this.lppConfigurable ? 1 : 0);
       if (this.lppConfigurable) {
          var10000 = 1;
       }
 
       int result = var10000;
       var10000 = result * 31;
-      byte var10001 = this.hppConfigurable;
+      byte var10001 = (byte)(this.hppConfigurable ? 1 : 0);
       if (this.hppConfigurable) {
          var10001 = 1;
       }

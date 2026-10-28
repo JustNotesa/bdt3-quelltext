@@ -2220,7 +2220,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.applyFirmwaresAction$1(this.this$0, $completion);
       }
 
@@ -2289,7 +2289,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.backupBduConfigAction$1(this.this$0, this.$ccf, $completion);
       }
 
@@ -2406,7 +2406,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.checkPreconditionsAction$1(this.this$0, $completion);
       }
 
@@ -2506,14 +2506,14 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             .discard()
             .handle(
                EitherUtils.log(BikeFlashServiceImpl.access$getLOGGER$cp(), "Error shutting down bike"),
-               BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1::invokeSuspend$lambda$2
+               lp$0 -> BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1.invokeSuspend$lambda$2((kotlin.Unit)lp$0)
             );
          return Unit.INSTANCE;
       }
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1(this.this$0, $completion);
       }
 
@@ -2579,7 +2579,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeFlashServiceImpl.doInit$1 var3 = new BikeFlashServiceImpl.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -2641,7 +2641,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeFlashServiceImpl.doInit$2 var3 = new BikeFlashServiceImpl.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -2669,7 +2669,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "refreshFinished", ""}
    )
-   static final class doInit$3 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class doInit$3 extends SuspendLambda implements Function2<Object, Object, Object> {
       int label;
       boolean Z$0;
       final BikeFlashServiceImpl this$0;
@@ -2699,7 +2699,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeFlashServiceImpl.doInit$3 var3 = new BikeFlashServiceImpl.doInit$3(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
          return var3;
@@ -2708,6 +2708,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((BikeFlashServiceImpl.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -2799,7 +2804,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1 var3 = new BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1(
             this.$progress, $completion
          );
@@ -2879,7 +2884,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$1(this.$futures, this.this$0, $completion);
       }
 
@@ -2956,7 +2961,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1(this.$it, this.this$0, $completion);
       }
 
@@ -3060,15 +3065,15 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                lp$0 -> BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1.invokeSuspend$lambda$1((Boolean)lp$0)
             )
             .handle(
-               BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1::invokeSuspend$lambda$2,
-               BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1::invokeSuspend$lambda$3
+               lp$0 -> BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1.invokeSuspend$lambda$2(this.this$0, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0),
+               lp$0 -> BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1.invokeSuspend$lambda$3((Boolean)lp$0)
             );
          return Unit.INSTANCE;
       }
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1(this.this$0, $completion);
       }
 
@@ -3218,7 +3223,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.resetDownloadsAction$1(this.this$0, $completion);
       }
 
@@ -3305,7 +3310,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1(this.$it, this.$resourceId, this.this$0, this.$progressPerFile, $completion);
       }
 
@@ -3373,7 +3378,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1 var3 = new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1(
                this.$resourceId, this.this$0, this.$progressPerFile, $completion
             );
@@ -3452,7 +3457,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeFlashServiceImpl.subscribeToUploadStates$1 var3 = new BikeFlashServiceImpl.subscribeToUploadStates$1(this.this$0, this.$neutralStates, $completion);
          var3.L$0 = value;
          return var3;
@@ -3581,7 +3586,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.uploadFirmwaresAction$1(this.this$0, $completion);
       }
 
@@ -3713,7 +3718,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BikeFlashServiceImpl.uploadNextConfigurationContainerAction$1(this.this$0, $completion);
       }
 

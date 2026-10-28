@@ -162,7 +162,7 @@ public class RemoteControlParticipant extends ComponentParticipant<RemoteControl
       this.registerBikeDataPoint(false, false, CAN_E_SHIFT_DEVICE_INFORMATION, mb.getCanEShiftDeviceInformation());
       this.subscribeToDataPointAndRead(
          dps.getEShiftAvailableAtSomePoint(),
-         isEShiftAvailableAtSomePoint -> this.modify(
+         (java.util.function.Consumer<com.bosch.ebike.bes3.messagebus.EShiftAvailableAtSomePoint>) isEShiftAvailableAtSomePoint -> this.modify(
             dps.getCanEShiftDeviceInfo(),
             canEShiftDeviceInfo -> canEShiftDeviceInfo.setIsAvailableAtSomePoint(isEShiftAvailableAtSomePoint != null && isEShiftAvailableAtSomePoint.getCan())
          )
@@ -531,7 +531,7 @@ public class RemoteControlParticipant extends ComponentParticipant<RemoteControl
                                     participants.put(entryId, participant);
                                     this.subscribeToDataPoint(
                                        participant.getBase().getDataPoints().getReadingDataFromDevice(),
-                                       readingData -> this.triggerCalculateConnectedAndReadOut()
+                                       (java.util.function.Consumer) readingData -> this.triggerCalculateConnectedAndReadOut()
                                     );
                                     this.modify(dps.getBleDevices(), oldList -> {
                                        ArrayList<BleDevice> newList = new ArrayList<>((Collection<? extends BleDevice>)oldList);
@@ -591,7 +591,7 @@ public class RemoteControlParticipant extends ComponentParticipant<RemoteControl
    private void setupBleInternalSubscriptions() {
       RemoteControlEvents events = this.getBaseAddressBook().getEvents();
       this.subscribeToDataPointAndRead(
-         this.getBaseAddressBook().getDataPoints().getBleCentralDatabase(), it -> this.startUpdateOfBleDevicesList(Objects.requireNonNullElseGet(it, List::of))
+         this.getBaseAddressBook().getDataPoints().getBleCentralDatabase(), (java.util.function.Consumer<List<Integer>>) it -> this.startUpdateOfBleDevicesList(Objects.requireNonNullElseGet(it, List::of))
       );
       this.subscribe(
          events.getBleCentralConnectionDataChanged(),
@@ -744,7 +744,7 @@ public class RemoteControlParticipant extends ComponentParticipant<RemoteControl
    @Override
    protected void subscribeComponentRuntimeState() {
       super.subscribeComponentRuntimeState();
-      this.subscribeToDataPoint(IsIdConflictPresent.INSTANCE, discard -> this.updateComponentRuntimeState());
+      this.subscribeToDataPoint(IsIdConflictPresent.INSTANCE, (java.util.function.Consumer) discard -> this.updateComponentRuntimeState());
    }
 
    @Override

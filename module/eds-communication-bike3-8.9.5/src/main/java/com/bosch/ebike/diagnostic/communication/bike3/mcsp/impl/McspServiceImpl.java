@@ -379,7 +379,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
          List mcspConfigCommands = CollectionsKt.listOf(var3);
          this.getChannel(McspChannel.MESSAGE_BUS).increaseReceiveWindow(receiveTransmitWindow);
          this.getChannel(McspChannel.LBTP).increaseReceiveWindow(receiveTransmitWindow);
-         mcspConfigCommands.stream().map(it -> McspServiceImpl.checkForInitialConnect$lambda$10(it)).forEach(data -> McspServiceImpl.checkForInitialConnect$lambda$11(this, data));
+         mcspConfigCommands.stream().map(it -> McspServiceImpl.checkForInitialConnect$lambda$10((McspCommand)it)).forEach(data -> McspServiceImpl.checkForInitialConnect$lambda$11(this, (byte[])data));
       }
    }
 
@@ -455,7 +455,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    private static final void initUsbAndListDevices$lambda$8(McspServiceImpl this$0, Stream devices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      devices.map(it -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$6(it)).forEach(usbEventData -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$7(this, usbEventData));
+      devices.map(it -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$6((UsbDevice)it)).forEach(usbEventData -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$7(this$0, (UsbEventData)usbEventData));
    }
 
    private static final String handleMcspMessage$lambda$9(McspDataChannelImpl $channel) {

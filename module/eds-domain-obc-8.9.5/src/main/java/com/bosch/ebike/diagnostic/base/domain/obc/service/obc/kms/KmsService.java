@@ -558,7 +558,7 @@ public final class KmsService extends HttpServiceLegacy {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "urlFileLookupMode", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/urls/UrlFileLookupMode;", "invoke"}
    )
-   static final class doInit$3 extends Lambda<Unit> implements Function1<UrlFileLookupMode, Unit> {
+   static final class doInit$3 extends Lambda implements Function1 {
       final KmsService this$0;
 
       doInit$3(KmsService $receiver) {
@@ -569,6 +569,12 @@ public final class KmsService extends HttpServiceLegacy {
       public final void invoke(@NotNull UrlFileLookupMode urlFileLookupMode) {
          Intrinsics.checkNotNullParameter(urlFileLookupMode, "urlFileLookupMode");
          this.this$0.updateUrls(urlFileLookupMode);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((UrlFileLookupMode)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -599,7 +605,7 @@ public final class KmsService extends HttpServiceLegacy {
       }
 
       @NotNull
-      public final Either<ErrorResult, String> invoke(@NotNull Pair<? extends RoleType, String> var1) {
+      public final Either<ErrorResult, String> invoke(@NotNull Pair<? extends RoleType, ? extends String> var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          RoleType role = (RoleType)var1.component1();
          String serialNumberHsm = (String)var1.component2();
@@ -694,6 +700,22 @@ public final class KmsService extends HttpServiceLegacy {
       public final Either<ErrorResult, byte[]> invoke(@NotNull Bes2ChallengeArgs it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return this.this$0.bes2Challenge(DiagnosisAccessLevel.l2, it);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.BUI330.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.BUI350.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.BDU.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.BBP.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device.BAS.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

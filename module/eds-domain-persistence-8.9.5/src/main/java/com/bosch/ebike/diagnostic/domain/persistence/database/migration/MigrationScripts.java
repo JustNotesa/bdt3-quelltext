@@ -840,8 +840,8 @@ public final class MigrationScripts {
       }
    )
    static final class get19to20Script$1
-      extends Lambda<Unit>
-      implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
+      extends Lambda
+      implements Function3 {
       final DdlTypeRegistry $ddlTypeRegistry;
 
       get19to20Script$1(DdlTypeRegistry $ddlTypeRegistry) {
@@ -1035,6 +1035,12 @@ public final class MigrationScripts {
          Intrinsics.checkNotNullParameter(it, "it");
          return new LinkedHashSet();
       }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke((Function1)p1, (Statement)p2, (Dialect)p3);
+         return Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -1057,8 +1063,8 @@ public final class MigrationScripts {
       }
    )
    static final class get4to5Script$1
-      extends Lambda<Unit>
-      implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
+      extends Lambda
+      implements Function3 {
       public static final MigrationScripts.get4to5Script$1 INSTANCE = new MigrationScripts.get4to5Script$1();
 
       get4to5Script$1() {
@@ -1129,6 +1135,12 @@ public final class MigrationScripts {
             String s = var18[var19];
             stmt.execute(s);
          }
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke((Function1)p1, (Statement)p2, (Dialect)p3);
+         return Unit.INSTANCE;
       }
    }
 }

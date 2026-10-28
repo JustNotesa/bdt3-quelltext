@@ -71,7 +71,7 @@ public class ConnectModuleParticipant extends ComponentParticipant<ConnectModule
    @Override
    protected void subscribeComponentRuntimeState() {
       super.subscribeComponentRuntimeState();
-      this.subscribeToDataPoint(this.getBaseAddressBook().getDataPoints().getTransportationModeConfiguration(), discard -> this.updateComponentRuntimeState());
+      this.subscribeToDataPoint(this.getBaseAddressBook().getDataPoints().getTransportationModeConfiguration(), (java.util.function.Consumer) discard -> this.updateComponentRuntimeState());
    }
 
    @Override

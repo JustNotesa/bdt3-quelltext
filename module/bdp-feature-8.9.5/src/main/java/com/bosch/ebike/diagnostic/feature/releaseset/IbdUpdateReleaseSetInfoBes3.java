@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.feature.releaseset;
 
+import kotlin.jvm.internal.PropertyReference1Impl;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.BduApplications;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.Bike;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.IdentificationData;
@@ -238,7 +239,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    public Either<ErrorResult, IbdUpdateReleaseSetInfoBes3> getWithoutUnknownApplications() {
       List filteredVersionInfos = new ArrayList();
 
-      for (IbdVersionInfoBes3 versionInfo : this.getArtifacts()) {
+      for (IbdVersionInfoBes3 versionInfo : (List<IbdVersionInfoBes3>)this.getArtifacts()) {
          if (Type.APPLICATION == versionInfo.getType()) {
             Either bduApplicationResult = this.getBduApplicationById(versionInfo.getId());
             if (bduApplicationResult.isLeft()) {
@@ -269,7 +270,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
       for (Entry entry : this.bikeInformation.getIdentificationData().entrySet()) {
          Set fwBlVersionInfos = new LinkedHashSet();
 
-         for (IbdVersionInfoBes3 versionInfo : this.getArtifacts()) {
+         for (IbdVersionInfoBes3 versionInfo : (List<IbdVersionInfoBes3>)this.getArtifacts()) {
             Regex regex = new Regex(Bike.convertProductCodeToRegex(versionInfo.getProductCodePattern()));
             if (regex.matches(((IdentificationData)entry.getValue()).getProductCode())) {
                Either versionInfoResult = this.handleVersionInfo(versionInfo, filteredVersionInfos, entry, fwBlVersionInfos);
@@ -309,7 +310,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
             filteredVersionInfos.add(versionInfo);
          }
       } else {
-         Boolean var8 = ((IdentificationData)entry.getValue()).getHardwareSoftwareVersion().getMajor();
+         Object var8 = ((IdentificationData)entry.getValue()).getHardwareSoftwareVersion().getMajor();
          Semver var10001 = versionInfo.getHardwareSoftwareVersion();
          if (Intrinsics.areEqual(var8, var10001 != null ? var10001.getMajor() : null)) {
             Either isInFblOrTargetVersionBigger = this.targetVersionGreaterOrComponentInBootloader((IdentificationData)entry.getValue(), versionInfo);
@@ -321,7 +322,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
 
             var8 = (Boolean)isInFblOrTargetVersionBigger.getRight();
             Intrinsics.checkNotNullExpressionValue(var8, "isInFblOrTargetVersionBigger.right");
-            if (var8) {
+            if ((Boolean)var8) {
                fwBlVersionInfos.add(versionInfo);
             }
          }
@@ -362,7 +363,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          var5 = 1;
       }
 
-      Either var4 = Either.right(Boolean.valueOf((boolean)var5));
+      Either var4 = Either.right(Boolean.valueOf(var5 != 0));
       Intrinsics.checkNotNullExpressionValue(var4, "right(\n      optionalBdu\u2026ersionInfo.version.minor)");
       return var4;
    }
@@ -412,7 +413,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    private final Set<IbdVersionInfoBes3> getVersionInfosForComponent(IdentificationData componentIdentificationData, boolean withSamegradeOrInBootloader) {
       Set versionInfosForComponent = new LinkedHashSet();
 
-      for (IbdVersionInfoBes3 versionInfo : this.getArtifacts()) {
+      for (IbdVersionInfoBes3 versionInfo : (List<IbdVersionInfoBes3>)this.getArtifacts()) {
          Regex regex = new Regex(Bike.convertProductCodeToRegex(versionInfo.getProductCodePattern()));
          if (regex.matches(componentIdentificationData.getProductCode())
             && this.versionInfoMatches(versionInfo, withSamegradeOrInBootloader, componentIdentificationData)) {
@@ -456,6 +457,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @NotNull
    @Override
    public Set<String> getPkiStrings() {
+      KProperty1 tmp0 = (KProperty1)IbdUpdateReleaseSetInfoBes3.getPkiStrings$1.INSTANCE;
       Object var10000 = this.getArtifacts().stream().map(($a0) -> getPkiStrings$lambda$1(tmp0, (IbdVersionInfoBes3)$a0)).collect(Collectors.toSet());
       Intrinsics.checkNotNullExpressionValue(var10000, "artifacts.stream().map(I\u2026llect(Collectors.toSet())");
       return (Set<String>)var10000;
@@ -529,6 +531,21 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Property-Referenz IbdVersionInfoBes3::pki
+   static final class getPkiStrings$1 extends PropertyReference1Impl {
+      public static final IbdUpdateReleaseSetInfoBes3.getPkiStrings$1 INSTANCE = new IbdUpdateReleaseSetInfoBes3.getPkiStrings$1();
+
+      getPkiStrings$1() {
+         super(IbdVersionInfoBes3.class, "pki", "getPki()Ljava/lang/String;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((IbdVersionInfoBes3)receiver0).getPki();
       }
    }
 }

@@ -787,6 +787,12 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          var7.L$4 = p5;
          return var7.invokeSuspend(Unit.INSTANCE);
       }
+
+      // Bruecke wie im Bytecode
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5) {
+         return this.invoke$7BNlggI((Byte)p0, (Boolean)p1, (UInt)p2, (Duration)p3, (Duration)p4, (Continuation)p5);
+      }
    }
 
    @DebugMetadata(
@@ -907,6 +913,244 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          var7.L$3 = p4;
          var7.L$4 = p5;
          return var7.invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Bruecke wie im Bytecode
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3, Object p4, Object p5) {
+         return this.invoke$Axtf0Vo((Bes2ComponentType)p0, (UInt)p1, (UInt)p2, (UInt)p3, (UInt)p4, (Continuation)p5);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class assistModeEcoFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      assistModeEcoFlow$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$assistModeEcoFlow$createAssistMode((SystemDetailsSourceBes2)assistModeEcoFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(assistModeEcoFlow$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class assistModeTourFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      assistModeTourFlow$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$assistModeTourFlow$createAssistMode$5((SystemDetailsSourceBes2)assistModeTourFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(assistModeTourFlow$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class assistModeSportOrEMtbFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      assistModeSportOrEMtbFlow$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$assistModeSportOrEMtbFlow$createAssistMode$6((SystemDetailsSourceBes2)assistModeSportOrEMtbFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(assistModeSportOrEMtbFlow$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class assistModeTurboFlow$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      assistModeTurboFlow$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$assistModeTurboFlow$createAssistMode$7((SystemDetailsSourceBes2)assistModeTurboFlow$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(assistModeTurboFlow$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class udam1$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      udam1$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$udam1$createAssistMode$8((SystemDetailsSourceBes2)udam1$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(udam1$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class udam2$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      udam2$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$udam2$createAssistMode$9((SystemDetailsSourceBes2)udam2$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(udam2$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class udam3$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      udam3$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$udam3$createAssistMode$10((SystemDetailsSourceBes2)udam3$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(udam3$1 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz this::createAssistMode (suspend, adaptiert)
+   static final class udam4$1 extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4<kotlin.UInt, Double, String, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData>, Object>,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      udam4$1(Object receiver) {
+         super(
+            4,
+            receiver,
+            SystemDetailsSourceBes2.class,
+            "createAssistMode",
+            "createAssistMode-K5VMiEY(Lkotlin/UInt;Ljava/lang/Double;Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/AssistModeChartData$ActualAssistModeChartData;",
+            4
+         );
+      }
+
+      public final Object invoke$li$XMhY(kotlin.UInt p0, Double p1, String p2, kotlin.coroutines.Continuation<? super com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.AssistModeChartData.ActualAssistModeChartData> $completion) {
+         return SystemDetailsSourceBes2.access$udam4$createAssistMode$11((SystemDetailsSourceBes2)udam4$1.access$getReceiver$p(this), p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+         return this.invoke$li$XMhY((kotlin.UInt)p0, (Double)p1, (String)p2, (kotlin.coroutines.Continuation)p3);
+      }
+
+      public static final Object access$getReceiver$p(udam4$1 $this) {
+         return $this.receiver;
       }
    }
 }

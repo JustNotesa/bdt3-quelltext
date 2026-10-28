@@ -392,7 +392,8 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       return dateDdMmYyyyFormatter;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static Logger access$getLOGGER$cp$SystemDetailsSourceBes3() {
       return LOGGER;
    }
 
@@ -456,7 +457,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          try {
             var2 = LocalDate.parse($this$toLocalDate.getValue(), SystemDetailsSourceBes3.access$getDateDdMmYyyyFormatter$cp());
          } catch (DateTimeParseException e) {
-            SystemDetailsSourceBes3.access$getLOGGER$cp().warn("Error parsing date {}", $this$toLocalDate.getValue(), e);
+            SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().warn("Error parsing date {}", $this$toLocalDate.getValue(), e);
             var2 = (LocalDate)null;
          }
 
@@ -472,7 +473,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
             try {
                var4 = Instant.ofEpochSecond($this$parseBrcTime.getValue(), 0L);
             } catch (DateTimeException e) {
-               SystemDetailsSourceBes3.access$getLOGGER$cp().error("Error parsing BRC time {}", $this$parseBrcTime, e);
+               SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().error("Error parsing BRC time {}", $this$parseBrcTime, e);
                var4 = (Instant)null;
             }
 
@@ -879,7 +880,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
             int $i$a$$handleKt$SystemDetailsSourceBes3$assistModeChart$offAssistMode$2$1 = 0;
-            EitherUtils.log(SystemDetailsSourceBes3.access$getLOGGER$cp(), e, "Error getting stats for off assist mode");
+            EitherUtils.log(SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3(), e, "Error getting stats for off assist mode");
             AssistModeStatisticsNullable var10001 = AssistModeStatisticsNullable.newBuilder().setValue(AssistModeStatistics.newBuilder()).build();
             this.L$0 = null;
             this.label = 2;
@@ -1238,7 +1239,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                         var10002, var10003, var10004, it.getTotalDistance(), it.getTotalDistanceInOffMode(), (Short)averageRiderCadence
                      );
                   } catch (DateTimeException e) {
-                     SystemDetailsSourceBes3.access$getLOGGER$cp().warn("Error parsing date", e);
+                     SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().warn("Error parsing date", e);
                      var6 = (RideStatisticsDataBes3)null;
                   }
 

@@ -988,7 +988,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
             "eds-domain-bes3"
       }
    )
-   public static final class $2 extends CacheLoader<Long, AbsConfigData> {
+   public static final class $2 extends CacheLoader {
       final ProductionContainerServiceImpl this$0;
 
       $2(ProductionContainerServiceImpl $receiver) {
@@ -1000,6 +1000,11 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
          Object var10000 = this.this$0.loadAbsConfigDataFromDb(key).getRight();
          Intrinsics.checkNotNullExpressionValue(var10000, "loadAbsConfigDataFromDb(key).right");
          return (AbsConfigData)var10000;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object load(java.lang.Object p1) {
+         return this.load(((java.lang.Number)p1).longValue());
       }
    }
 
@@ -1018,7 +1023,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
             "eds-domain-bes3"
       }
    )
-   public static final class $3 extends CacheLoader<Long, byte[]> {
+   public static final class $3 extends CacheLoader {
       final ProductionContainerServiceImpl this$0;
 
       $3(ProductionContainerServiceImpl $receiver) {
@@ -1030,6 +1035,11 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
          Object var10000 = this.this$0.loadContainerFileDataFromDb(key).getRight();
          Intrinsics.checkNotNullExpressionValue(var10000, "loadContainerFileDataFromDb(key).right");
          return (byte[])var10000;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object load(java.lang.Object p1) {
+         return this.load(((java.lang.Number)p1).longValue());
       }
    }
 
@@ -1327,8 +1337,8 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       }
    )
    static final class getApplicationsForComponent$apps$1
-      extends Lambda<Either<ErrorResult, Stream<HasPath>>>
-      implements Function1<Either<ErrorResult, ? extends Stream>, Either<ErrorResult, Stream<HasPath>>> {
+      extends Lambda
+      implements Function1 {
       public static final ProductionContainerServiceImpl.getApplicationsForComponent$apps$1 INSTANCE = new ProductionContainerServiceImpl.getApplicationsForComponent$apps$1();
 
       getApplicationsForComponent$apps$1() {
@@ -1369,6 +1379,11 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
          public final Stream<HasPath> invoke(Stream<? extends Object> it2) {
             return it2.map(Function.identity());
          }
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((com.bosch.ebike.diagnostic.common.common.either.Either)p1));
       }
    }
 }

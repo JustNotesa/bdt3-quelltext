@@ -611,8 +611,8 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       }
    )
    static final class getBctActionIssues$1
-      extends Lambda<Either<BctError, List<? extends BctIssue>>>
-      implements Function1<BctInterface, Either<BctError, List<? extends BctIssue>>> {
+      extends Lambda
+      implements Function1 {
       final BctStatusInfo $status;
 
       getBctActionIssues$1(BctStatusInfo $status) {
@@ -624,6 +624,11 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       public final Either<BctError, List<BctIssue>> invoke(@NotNull BctInterface it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return it.getBctActionIssues(this.$status);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke((BctInterface)p1);
       }
    }
 }

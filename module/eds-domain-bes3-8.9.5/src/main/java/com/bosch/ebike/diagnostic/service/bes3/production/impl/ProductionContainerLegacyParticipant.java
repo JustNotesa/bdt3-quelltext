@@ -182,8 +182,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$10
-      extends Lambda<Either<ErrorResult, ComponentResources>>
-      implements Function1<Pair<? extends Long, ? extends IdentificationData>, Either<ErrorResult, ComponentResources>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$10(ProductionContainerLegacyParticipant $receiver) {
@@ -197,6 +197,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          long id = ((Number)var1.component1()).longValue();
          IdentificationData bikeData = (IdentificationData)var1.component2();
          return this.this$0.getProductionContainerService().getResourcesForComponent(id, bikeData);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -220,8 +225,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$11
-      extends Lambda<Either<ErrorResult, Unit>>
-      implements Function1<Triple<? extends Path, ? extends Long, ? extends List<? extends ConfigurationData>>, Either<ErrorResult, Unit>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$11(ProductionContainerLegacyParticipant $receiver) {
@@ -236,6 +241,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          long id = ((Number)var1.component2()).longValue();
          List configs = (List)var1.component3();
          return this.this$0.getProductionContainerService().exportConfigurations(path, id, configs);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Triple)p1));
       }
    }
 
@@ -257,8 +267,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$2
-      extends Lambda<Either<ErrorResult, Long>>
-      implements Function1<Pair<? extends ProductionContainerFile, ? extends ProductionContainerRepr>, Either<ErrorResult, Long>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$2(ProductionContainerLegacyParticipant $receiver) {
@@ -272,6 +282,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          ProductionContainerFile file = (ProductionContainerFile)var1.component1();
          ProductionContainerRepr repr = (ProductionContainerRepr)var1.component2();
          return this.this$0.getProductionContainerService().importProductionContainerDirect(file, repr);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -293,8 +308,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$3
-      extends Lambda<Either<ErrorResult, Long>>
-      implements Function1<Pair<? extends Path, ? extends ProductionContainerRepr>, Either<ErrorResult, Long>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$3(ProductionContainerLegacyParticipant $receiver) {
@@ -308,6 +323,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          Path path = (Path)var1.component1();
          ProductionContainerRepr repr = (ProductionContainerRepr)var1.component2();
          return this.this$0.getProductionContainerService().importParsedProductionContainer(path, repr);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -328,8 +348,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$5
-      extends Lambda<Either<ErrorResult, Long>>
-      implements Function1<Pair<? extends String, ? extends String>, Either<ErrorResult, Long>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$5(ProductionContainerLegacyParticipant $receiver) {
@@ -343,6 +363,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          String brandId = (String)var1.component1();
          String releaseSetId = (String)var1.component2();
          return this.this$0.getProductionContainerService().findProductionContainer(brandId, releaseSetId);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -365,8 +390,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$8
-      extends Lambda<Either<ErrorResult, Stream<Firmware>>>
-      implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Firmware>>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$8(ProductionContainerLegacyParticipant $receiver) {
@@ -380,6 +405,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          long id = ((Number)var1.component1()).longValue();
          String productCode = (String)var1.component2();
          return this.this$0.getProductionContainerService().getFirmwareData(id, productCode);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -402,8 +432,8 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$9
-      extends Lambda<Either<ErrorResult, Stream<Bootloader>>>
-      implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Bootloader>>> {
+      extends Lambda
+      implements Function1 {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$9(ProductionContainerLegacyParticipant $receiver) {
@@ -417,6 +447,93 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
          long id = ((Number)var1.component1()).longValue();
          String productCode = (String)var1.component2();
          return this.this$0.getProductionContainerService().getBootloaderData(id, productCode);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$1(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.container.api.ProductionContainerParser.class, "parseContainer", "parseContainer(Ljava/nio/file/Path;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(java.nio.file.Path p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.service.bes3.container.api.ProductionContainerParser)this.receiver).parseContainer(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((java.nio.file.Path)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$12 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$12(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService.class, "deleteProductionContainer", "deleteProductionContainer(J)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(long p0) {
+         return ((com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService)this.receiver).deleteProductionContainer(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((java.lang.Number)p0).longValue());
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$13 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$13(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService.class, "loadProductionContainer", "loadProductionContainer(Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/db/production/ProductionContainerData;)V", 0);
+      }
+      public final void invoke(com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.ProductionContainerData p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         ((com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService)this.receiver).loadProductionContainer(p0);
+         return;
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         this.invoke(((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.ProductionContainerData)p0));
+         return kotlin.Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$4(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService.class, "getProductionContainerData", "getProductionContainerData(J)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(long p0) {
+         return ((com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService)this.receiver).getProductionContainerData(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((java.lang.Number)p0).longValue());
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$6 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$6(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService.class, "getAbsConfigData", "getAbsConfigData(J)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(long p0) {
+         return ((com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService)this.receiver).getAbsConfigData(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((java.lang.Number)p0).longValue());
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class doInit$7 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$7(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService.class, "getResourcesInContainer", "getResourcesInContainer(J)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(long p0) {
+         return ((com.bosch.ebike.diagnostic.service.bes3.production.api.ProductionContainerService)this.receiver).getResourcesInContainer(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((java.lang.Number)p0).longValue());
       }
    }
 }

@@ -266,6 +266,7 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
                int $i$f$firstOrNull = 0;
                Iterator var6 = $this$firstOrNull$iv.iterator();
 
+               Object var10;
                while (true) {
                   if (!var6.hasNext()) {
                      var10 = null;
@@ -309,7 +310,8 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       var destination$iv$iv = new ArrayList($this$map$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$mapTo$iv$iv.entrySet()) {
+      for (Object item$iv$iv$o : $this$mapTo$iv$iv.entrySet()) {
+         Entry item$iv$iv = (Entry)item$iv$iv$o;
          Entry entry = item$iv$iv;
          Collection var13 = destination$iv$iv;
          int $i$a$$map$SoftwareUpdateResultSourceBes3$getComponentSoftwareUpdateDetails$1 = 0;

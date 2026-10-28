@@ -875,4 +875,27 @@ public abstract sealed class ReportContentDefinition
          };
       }
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DRIVE_UNIT.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DISPLAY.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BATTERY.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.REMOTE_CONTROL.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.CONNECT_MODULE.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BOSCH_BLE_DEVICE.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_DISPLAY.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_MOTOR.ordinal()] = 9;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_BATTERY.ordinal()] = 10;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 11;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.THIRD_PARTY_DEVICE.ordinal()] = 12;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

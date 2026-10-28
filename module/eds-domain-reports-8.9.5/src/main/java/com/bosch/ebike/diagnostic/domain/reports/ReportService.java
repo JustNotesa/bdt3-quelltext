@@ -469,7 +469,7 @@ public final class ReportService {
       @Nullable
       public final Object invoke(
          @NotNull List<? extends DiagnosticDetail<?>> p1,
-         @NotNull List<ReportComponentData> p2,
+         @NotNull List<? extends ReportComponentData> p2,
          @NotNull ReportService.Statistics p3,
          @NotNull ReportService.AssistModes p4,
          @NotNull List<? extends DiagnosticDetail<?>> p5,
@@ -545,7 +545,7 @@ public final class ReportService {
 
       @Nullable
       public final Object invoke(
-         @NotNull Set<IbdAssistMode> p1,
+         @NotNull Set<? extends IbdAssistMode> p1,
          @NotNull List<? extends AssistModeChartData> p2,
          @Nullable AssistModeConfiguration p3,
          @Nullable Continuation<? super ReportService.AssistModes> p4

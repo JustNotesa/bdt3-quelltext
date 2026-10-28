@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReportService$getGenericReportFlow$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends ReportComponentData>>, List<? extends Flow<? extends ReportComponentData>>, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends ReportComponentData>>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

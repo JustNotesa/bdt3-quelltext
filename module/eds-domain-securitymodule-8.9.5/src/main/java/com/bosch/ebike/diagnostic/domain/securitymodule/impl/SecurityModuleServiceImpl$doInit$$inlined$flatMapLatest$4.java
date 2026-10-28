@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4
    extends SuspendLambda
-   implements Function3<FlowCollector<? super SecurityModuleRole>, SecurityModuleModule, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super SecurityModuleRole>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

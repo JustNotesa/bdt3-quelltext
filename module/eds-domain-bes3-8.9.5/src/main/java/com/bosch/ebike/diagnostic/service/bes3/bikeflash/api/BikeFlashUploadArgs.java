@@ -112,8 +112,8 @@ public abstract sealed class BikeFlashUploadArgs
          Intrinsics.checkNotNullParameter(componentsToConfigure, "componentsToConfigure");
          Intrinsics.checkNotNullParameter(configuration, "configuration");
          Intrinsics.checkNotNullParameter(flags, "flags");
-         this.filesInManifest = filesInManifest;
-         this.componentsToConfigure = componentsToConfigure;
+         this.filesInManifest = (Set)filesInManifest;
+         this.componentsToConfigure = (Set)componentsToConfigure;
          this.configuration = configuration;
          this.flags = flags;
       }
@@ -303,8 +303,8 @@ public abstract sealed class BikeFlashUploadArgs
          Intrinsics.checkNotNullParameter(expectedComponents, "expectedComponents");
          Intrinsics.checkNotNullParameter(configurationContainers, "configurationContainers");
          Intrinsics.checkNotNullParameter(flags, "flags");
-         this.expectedComponents = expectedComponents;
-         this.configurationContainers = configurationContainers;
+         this.expectedComponents = (Set)expectedComponents;
+         this.configurationContainers = (Set)configurationContainers;
          this.completeConfig = completeConfig;
          this.flags = flags;
       }
@@ -515,9 +515,9 @@ public abstract sealed class BikeFlashUploadArgs
          Intrinsics.checkNotNullParameter(filesInManifest, "filesInManifest");
          Intrinsics.checkNotNullParameter(configCcfs, "configCcfs");
          Intrinsics.checkNotNullParameter(flags, "flags");
-         this.expectedComponents = expectedComponents;
-         this.filesInManifest = filesInManifest;
-         this.configCcfs = configCcfs;
+         this.expectedComponents = (Set)expectedComponents;
+         this.filesInManifest = (Set)filesInManifest;
+         this.configCcfs = (Set)configCcfs;
          this.brcBackup = brcBackup;
          this.flags = flags;
       }

@@ -312,7 +312,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleServiceImpl.doInit$10 var3 = new SecurityModuleServiceImpl.doInit$10(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -388,7 +388,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleServiceImpl.doInit$2 var3 = new SecurityModuleServiceImpl.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -413,7 +413,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$4 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class doInit$4 extends SuspendLambda implements Function2<Object, Object, Object> {
       int label;
       boolean Z$0;
       final SecurityModuleServiceImpl this$0;
@@ -443,12 +443,17 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleServiceImpl.doInit$4 var3 = new SecurityModuleServiceImpl.doInit$4(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((SecurityModuleServiceImpl.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke((Boolean)p1, (Continuation)p2);
       }
    }
 
@@ -499,7 +504,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleServiceImpl.doInit$6 var3 = new SecurityModuleServiceImpl.doInit$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -554,7 +559,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SecurityModuleServiceImpl.doInit$8 var3 = new SecurityModuleServiceImpl.doInit$8(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

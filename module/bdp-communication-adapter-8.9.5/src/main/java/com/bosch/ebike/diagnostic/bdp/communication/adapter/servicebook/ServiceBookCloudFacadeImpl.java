@@ -146,6 +146,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
 
       Errors entries;
       try {
+         if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          ServiceBookEntries entriesx = this.fetchEntriesFromCloudAndConvert(bikeId);
          Either var11 = Either.right(entriesx);
          Intrinsics.checkNotNullExpressionValue(var11, "right(entries)");
@@ -176,6 +177,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
 
       Errors var4;
       try {
+         if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.postEntryInCloud(entry, bikeId);
          Either var10 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
@@ -204,6 +206,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
 
       Errors var4;
       try {
+         if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.deleteEntryByIdInCloud(bikeId, entryId);
          Either var10 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
@@ -231,6 +234,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
 
       Errors var3;
       try {
+         if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.deleteAllEntriesForEBikeFromCloud(bikeId);
          Either var9 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var9, "right(Unit)");

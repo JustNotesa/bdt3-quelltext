@@ -122,10 +122,10 @@ public final class ContextService extends AbstractService {
                if (it != null) {
                   RoleType var3 = it;
                   ContextService var4 = this.this$0;
-                  RoleType it = var3;
+                  RoleType it$1 = var3;
                   int $i$a$$let$ContextService$doInit$1$1 = 0;
 
-                  ContextService.access$get_currentContext$p(var4).setValue(switch (ContextService.doInit$1.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+                  ContextService.access$get_currentContext$p(var4).setValue(switch (ContextService.doInit$1.WhenMappings.$EnumSwitchMapping$0[it$1.ordinal()]) {
                      case 1, 2, 3 -> Context.OEM;
                      case 4 -> Context.SP;
                      case 5 -> Context.UNKNOWN;
@@ -144,12 +144,28 @@ public final class ContextService extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ContextService.doInit$1 var3 = new ContextService.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable RoleType p1, @Nullable Continuation<? super Unit> p2) {
          return ((ContextService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.RoleType.values().length];
+            var0[com.bosch.ebike.diagnostic.common.common.data.RoleType.OEM.ordinal()] = 1;
+            var0[com.bosch.ebike.diagnostic.common.common.data.RoleType.OEM_OFFLINE.ordinal()] = 2;
+            var0[com.bosch.ebike.diagnostic.common.common.data.RoleType.OEM_WORKER.ordinal()] = 3;
+            var0[com.bosch.ebike.diagnostic.common.common.data.RoleType.SP.ordinal()] = 4;
+            var0[com.bosch.ebike.diagnostic.common.common.data.RoleType.UNKNOWN.ordinal()] = 5;
+            $EnumSwitchMapping$0 = var0;
+         }
       }
    }
 }

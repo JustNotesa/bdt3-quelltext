@@ -248,17 +248,11 @@ public final class ReportComponentData {
       result = result * 31 + this.runtimeStates.hashCode();
       result = result * 31 + this.issues.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.updateAvailable;
-      if (this.updateAvailable) {
-         var10001 = 1;
-      }
+      byte var10001 = (byte)(this.updateAvailable ? 1 : 0);
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.connected;
-      if (this.connected) {
-         var10001 = 1;
-      }
+      var10001 = (byte)(this.connected ? 1 : 0);
 
       return var10000 + var10001;
    }

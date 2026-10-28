@@ -820,6 +820,24 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
       }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.values().length];
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BRC.ordinal()] = 1;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BDU.ordinal()] = 2;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BBP1.ordinal()] = 3;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BBP2.ordinal()] = 4;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BHU.ordinal()] = 5;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BAS.ordinal()] = 6;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.configuration.remotebike.RemoteBikeConfiguration.ComponentId.BCM.ordinal()] = 7;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
    }
 
    @Metadata(

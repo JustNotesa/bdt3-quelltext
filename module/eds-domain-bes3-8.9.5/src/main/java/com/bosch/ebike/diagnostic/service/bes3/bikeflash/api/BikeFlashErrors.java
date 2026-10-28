@@ -174,7 +174,7 @@ public abstract sealed class BikeFlashErrors
       public ComponentDisconnected(@NotNull Set<? extends IbdUpdateComponentId> components) {
          super(null);
          Intrinsics.checkNotNullParameter(components, "components");
-         this.components = components;
+         this.components = (Set)components;
       }
 
       @NotNull

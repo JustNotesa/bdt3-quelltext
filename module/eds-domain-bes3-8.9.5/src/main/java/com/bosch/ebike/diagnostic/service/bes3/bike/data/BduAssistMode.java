@@ -187,7 +187,7 @@ public final class BduAssistMode {
       result = result * 31 + this.configId.hashCode();
       result = result * 31 + Integer.hashCode(this.configVersion);
       int var10000 = result * 31;
-      byte var10001 = this.availableOnBrc;
+      byte var10001 = (byte)(this.availableOnBrc ? 1 : 0);
       if (this.availableOnBrc) {
          var10001 = 1;
       }

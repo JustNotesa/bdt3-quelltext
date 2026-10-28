@@ -480,7 +480,8 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       return true;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static Logger access$getLOGGER$cp$DiagnosticOverviewSourceBes3() {
       return LOGGER;
    }
 
@@ -576,7 +577,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       }
 
       private static final void isUpdateAvailable$lambda$1(ComponentUpdateCheckStatus it) {
-         DiagnosticOverviewSourceBes3.access$getLOGGER$cp().debug("Could not check for available bes3 component updates. ComponentUpdateCheckStatus: {}", it);
+         DiagnosticOverviewSourceBes3.access$getLOGGER$cp$DiagnosticOverviewSourceBes3().debug("Could not check for available bes3 component updates. ComponentUpdateCheckStatus: {}", it);
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -633,7 +634,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                   var9 = DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2.INSTANCE;
                   Object var10 = var12.<Object>andThen(new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(var9))
                      .mapRight(DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1::invoke$lambda$1$lambda$0)
-                     .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp(), "Could not resolve release set info"))
+                     .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp$DiagnosticOverviewSourceBes3(), "Could not resolve release set info"))
                      .orElse(false);
                   Intrinsics.checkNotNullExpressionValue(var10, "component: Component): B\u2026           .orElse(false)");
                   if ((Boolean)var10) {

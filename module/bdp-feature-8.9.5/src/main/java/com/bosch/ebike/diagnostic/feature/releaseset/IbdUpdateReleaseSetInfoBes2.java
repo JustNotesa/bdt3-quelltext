@@ -242,11 +242,11 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
 
          List firmwareInfos = (List)destination$iv$iv;
          if (!firmwareInfos.isEmpty() && this.containsFirmware(firmwareInfos)) {
-            $this$filter$iv = new ArrayList();
-            $this$filter$iv.addAll(firmwareInfos);
+            List componentVersionInfos = new ArrayList();
+            componentVersionInfos.addAll(firmwareInfos);
             if (bikeComponent instanceof Bes2BikeComponentMotor) {
                Iterable var18 = this.getReleaseSet().getDuApplications();
-               List var16 = $this$filter$iv;
+               List var16 = componentVersionInfos;
                int $i$f$filterxx = 0;
                Iterable var20 = var18;
                var destination$iv$ivx = new ArrayList();
@@ -263,7 +263,7 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
                var16.addAll((Collection & List)destination$iv$ivx);
             }
 
-            componentInformations.put(new IbdUpdateComponentIdBes2(bikeComponent.getBase()), $this$filter$iv);
+            componentInformations.put(new IbdUpdateComponentIdBes2(bikeComponent.getBase()), componentVersionInfos);
          }
       }
 

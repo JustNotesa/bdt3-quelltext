@@ -44,6 +44,9 @@ import java.util.UUID;
 import java.util.Map.Entry;
 import kotlin.Metadata;
 import kotlin.Pair;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
+import kotlin.jvm.internal.AdaptedFunctionReference;
+import kotlin.jvm.functions.Function6;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
@@ -241,7 +244,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
-         nextValue$iv = (Boolean)prevValue$iv;
+         boolean it$bool = (Boolean)prevValue$iv;
          int $i$a$$update$ReleaseSetServiceBes3$triggerUpdateCheck$1 = 0;
          nextValue$iv = !nextValue$iv;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
@@ -263,7 +266,8 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       return doInit$lambda$11(p0, p1, p2, p3, p4, $completion);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   static Logger access$getLOGGER$cp$ReleaseSetServiceBes3() {
       return LOGGER;
    }
 
@@ -417,7 +421,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
             "bdp-feature"
       }
    )
-   private static final class InternalBikeInfos {
+   static final class InternalBikeInfos {
       @Nullable
       private final Map<Component, IdentificationData> components;
       @Nullable
@@ -663,11 +667,12 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         ReleaseSetServiceBes3.access$getLOGGER$cp().info("Getting new release sets for bike {}", request);
+         ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3().info("Getting new release sets for bike {}", request);
          Either result = ReleaseSetServiceBes3.access$getBus$p(this.this$0).rpcSync(GetAvailableReleaseSets.INSTANCE, request);
-         Either var6 = result.observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp(), "Error fetching release sets"))
+         BikeInformation request$final = request;
+         Either var6 = result.observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3(), "Error fetching release sets"))
             .mapLeft(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0))
-            .mapRight(($a0) -> invokeSuspend$lambda$3(request, this, (Set)$a0));
+            .mapRight(($a0) -> invokeSuspend$lambda$3(request$final, this.this$0, (Set)$a0));
          Continuation var8 = this;
          this.L$0 = null;
          this.L$1 = null;
@@ -783,7 +788,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
             case 0:
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
-               it.observeRight(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0));
+               it.observeRight(($a0) -> invokeSuspend$lambda$0((List)$a0));
                MutableStateFlow var10000 = ReleaseSetServiceBes3.access$get_availableReleaseSets$p(this.this$0);
                Intrinsics.checkNotNullExpressionValue(it, "it");
                var10000.setValue(it);
@@ -807,7 +812,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       }
 
       private static final void invokeSuspend$lambda$0(List it) {
-         ReleaseSetServiceBes3.access$getLOGGER$cp().info("New release set info available: {}", it);
+         ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3().info("New release set info available: {}", it);
       }
    }
 
@@ -1084,6 +1089,35 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       @Override
       public final Object invoke(List<? extends Component> p1, Boolean p2, Continuation<? super List<? extends Component>> p3) {
          return this.invoke(p1, p2.booleanValue(), p3);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Konstruktorreferenz ::InternalBikeInfos (suspend, adaptiert)
+   static final class doInit$obcData$2 extends AdaptedFunctionReference
+      implements Function6<Map<Component, ? extends IdentificationData>, BduApplications, String, Pair<? extends UUID, ? extends String>, BikeCategoryEnum, Continuation<? super ReleaseSetServiceBes3.InternalBikeInfos>, Object>,
+      SuspendFunction {
+      public static final ReleaseSetServiceBes3.doInit$obcData$2 INSTANCE = new ReleaseSetServiceBes3.doInit$obcData$2();
+
+      doInit$obcData$2() {
+         super(
+            6,
+            ReleaseSetServiceBes3.InternalBikeInfos.class,
+            "<init>",
+            "<init>(Ljava/util/Map;Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/BduApplications;Ljava/lang/String;Lkotlin/Pair;Lcom/bosch/ebike/bes3/messagebus/BikeCategoryEnumType$BikeCategoryEnum;)V",
+            4
+         );
+      }
+
+      @Nullable
+      public final Object invoke(
+         @NotNull Map<Component, ? extends IdentificationData> p0,
+         @Nullable BduApplications p1,
+         @Nullable String p2,
+         @NotNull Pair<? extends UUID, ? extends String> p3,
+         @Nullable BikeCategoryEnum p4,
+         @NotNull Continuation<? super ReleaseSetServiceBes3.InternalBikeInfos> $completion
+      ) {
+         return ReleaseSetServiceBes3.access$doInit$lambda$11(p0, p1, p2, p3, p4, $completion);
       }
    }
 }

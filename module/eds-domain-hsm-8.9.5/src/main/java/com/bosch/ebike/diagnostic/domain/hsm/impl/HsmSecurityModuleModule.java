@@ -233,4 +233,17 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
          return it;
       }
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.hsm.Dongle.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.hsm.Dongle.OEM.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.hsm.Dongle.SP.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

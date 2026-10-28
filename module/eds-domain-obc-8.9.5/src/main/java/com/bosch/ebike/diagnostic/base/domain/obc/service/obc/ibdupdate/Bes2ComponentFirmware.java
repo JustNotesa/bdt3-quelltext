@@ -373,4 +373,19 @@ public final class Bes2ComponentFirmware implements IbdVersionInfo {
          return !Intrinsics.areEqual(this.segments, var2.segments) ? false : Intrinsics.areEqual(this.fblSignature, var2.fblSignature);
       }
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FLASH_DRIVER.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FIRMWARE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FRONTEND_APP.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.BACKEND_APP.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

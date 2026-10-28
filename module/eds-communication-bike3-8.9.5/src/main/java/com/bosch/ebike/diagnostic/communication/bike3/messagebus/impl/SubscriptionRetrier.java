@@ -201,223 +201,120 @@ public final class SubscriptionRetrier {
       return this.requestsInFlight;
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled"). Kotlin-Quelle sinngemäß:
+   //   requestQueue.consumeEach { req ->
+   //      LOGGER.debug("processing next subscription request: {}", req)
+   //      try { handleRequest(req); LOGGER.trace("finished handling subscribe request") }
+   //      catch (e: Throwable) { LOGGER.error("error handling request", e) }
+   //   }
+   // Zustände: 0 = Start, 1 = nach ChannelIterator.hasNext, 2 = nach handleRequest.
+   // Wie im Bytecode laufen die Rücksprünge bei Suspendierung (return COROUTINE_SUSPENDED) NICHT durch
+   // cancelConsumed (Flag $suspended); Ausnahmen aus dem Schleifenkörper setzen cause und laufen durch cancelConsumed.
    @Nullable
-   public final Object subscriptionLoop(@NotNull Continuation<? super Unit> param1) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: parsing failure!
-      //   at org.jetbrains.java.decompiler.modules.decompiler.decompose.DomHelper.parseGraph(DomHelper.java:211)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:174)
-      //
-      // Bytecode:
-      // 000: aload 1
-      // 001: instanceof com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1
-      // 004: ifeq 027
-      // 007: aload 1
-      // 008: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1
-      // 00b: astore 15
-      // 00d: aload 15
-      // 00f: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 012: ldc -2147483648
-      // 014: iand
-      // 015: ifeq 027
-      // 018: aload 15
-      // 01a: dup
-      // 01b: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 01e: ldc -2147483648
-      // 020: isub
-      // 021: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 024: goto 032
-      // 027: new com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1
-      // 02a: dup
-      // 02b: aload 0
-      // 02c: aload 1
-      // 02d: invokespecial com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.<init> (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier;Lkotlin/coroutines/Continuation;)V
-      // 030: astore 15
-      // 032: aload 15
-      // 034: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.result Ljava/lang/Object;
-      // 037: astore 14
-      // 039: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 03c: astore 16
-      // 03e: aload 15
-      // 040: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 043: tableswitch 366 0 2 25 111 244
-      // 05c: aload 14
-      // 05e: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 061: aload 0
-      // 062: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.requestQueue Lkotlinx/coroutines/channels/Channel;
-      // 065: checkcast kotlinx/coroutines/channels/ReceiveChannel
-      // 068: astore 2
-      // 069: bipush 0
-      // 06a: istore 3
-      // 06b: aload 2
-      // 06c: astore 4
-      // 06e: bipush 0
-      // 06f: istore 5
-      // 071: nop
-      // 072: aconst_null
-      // 073: astore 6
-      // 075: nop
-      // 076: aload 4
-      // 078: astore 7
-      // 07a: bipush 0
-      // 07b: istore 8
-      // 07d: aload 7
-      // 07f: invokeinterface kotlinx/coroutines/channels/ReceiveChannel.iterator ()Lkotlinx/coroutines/channels/ChannelIterator; 1
-      // 084: astore 9
-      // 086: aload 9
-      // 088: aload 15
-      // 08a: aload 15
-      // 08c: aload 0
-      // 08d: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$0 Ljava/lang/Object;
-      // 090: aload 15
-      // 092: aload 4
-      // 094: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$1 Ljava/lang/Object;
-      // 097: aload 15
-      // 099: aload 9
-      // 09b: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$2 Ljava/lang/Object;
-      // 09e: aload 15
-      // 0a0: bipush 1
-      // 0a1: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 0a4: invokeinterface kotlinx/coroutines/channels/ChannelIterator.hasNext (Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 2
-      // 0a9: dup
-      // 0aa: aload 16
-      // 0ac: if_acmpne 0e2
-      // 0af: aload 16
-      // 0b1: areturn
-      // 0b2: bipush 0
-      // 0b3: istore 3
-      // 0b4: bipush 0
-      // 0b5: istore 5
-      // 0b7: bipush 0
-      // 0b8: istore 8
-      // 0ba: aload 15
-      // 0bc: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$2 Ljava/lang/Object;
-      // 0bf: checkcast kotlinx/coroutines/channels/ChannelIterator
-      // 0c2: astore 9
-      // 0c4: aconst_null
-      // 0c5: astore 6
-      // 0c7: aload 15
-      // 0c9: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$1 Ljava/lang/Object;
-      // 0cc: checkcast kotlinx/coroutines/channels/ReceiveChannel
-      // 0cf: astore 4
-      // 0d1: aload 15
-      // 0d3: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$0 Ljava/lang/Object;
-      // 0d6: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier
-      // 0d9: astore 0
-      // 0da: nop
-      // 0db: aload 14
-      // 0dd: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 0e0: aload 14
-      // 0e2: checkcast java/lang/Boolean
-      // 0e5: invokevirtual java/lang/Boolean.booleanValue ()Z
-      // 0e8: ifeq 18c
-      // 0eb: aload 9
-      // 0ed: invokeinterface kotlinx/coroutines/channels/ChannelIterator.next ()Ljava/lang/Object; 1
-      // 0f2: astore 10
-      // 0f4: aload 10
-      // 0f6: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$SubscriptionRequest
-      // 0f9: astore 11
-      // 0fb: bipush 0
-      // 0fc: istore 12
-      // 0fe: getstatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.LOGGER Lorg/slf4j/Logger;
-      // 101: ldc_w "processing next subscription request: {}"
-      // 104: aload 11
-      // 106: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;)V 3
-      // 10b: nop
-      // 10c: aload 0
-      // 10d: aload 11
-      // 10f: aload 15
-      // 111: aload 15
-      // 113: aload 0
-      // 114: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$0 Ljava/lang/Object;
-      // 117: aload 15
-      // 119: aload 4
-      // 11b: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$1 Ljava/lang/Object;
-      // 11e: aload 15
-      // 120: aload 9
-      // 122: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$2 Ljava/lang/Object;
-      // 125: aload 15
-      // 127: bipush 2
-      // 128: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.label I
-      // 12b: invokevirtual com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.handleRequest (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$SubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 12e: dup
-      // 12f: aload 16
-      // 131: if_acmpne 16a
-      // 134: aload 16
-      // 136: areturn
-      // 137: bipush 0
-      // 138: istore 3
-      // 139: bipush 0
-      // 13a: istore 5
-      // 13c: bipush 0
-      // 13d: istore 8
-      // 13f: bipush 0
-      // 140: istore 12
-      // 142: aload 15
-      // 144: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$2 Ljava/lang/Object;
-      // 147: checkcast kotlinx/coroutines/channels/ChannelIterator
-      // 14a: astore 9
-      // 14c: aconst_null
-      // 14d: astore 6
-      // 14f: aload 15
-      // 151: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$1 Ljava/lang/Object;
-      // 154: checkcast kotlinx/coroutines/channels/ReceiveChannel
-      // 157: astore 4
-      // 159: aload 15
-      // 15b: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier$subscriptionLoop$1.L$0 Ljava/lang/Object;
-      // 15e: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier
-      // 161: astore 0
-      // 162: nop
-      // 163: aload 14
-      // 165: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 168: aload 14
-      // 16a: pop
-      // 16b: getstatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.LOGGER Lorg/slf4j/Logger;
-      // 16e: ldc_w "finished handling subscribe request"
-      // 171: invokeinterface org/slf4j/Logger.trace (Ljava/lang/String;)V 2
-      // 176: goto 188
-      // 179: astore 13
-      // 17b: getstatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.LOGGER Lorg/slf4j/Logger;
-      // 17e: ldc_w "error handling request"
-      // 181: aload 13
-      // 183: invokeinterface org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Throwable;)V 3
-      // 188: nop
-      // 189: goto 086
-      // 18c: nop
-      // 18d: aload 4
-      // 18f: aload 6
-      // 191: invokestatic kotlinx/coroutines/channels/ChannelsKt.cancelConsumed (Lkotlinx/coroutines/channels/ReceiveChannel;Ljava/lang/Throwable;)V
-      // 194: goto 1ac
-      // 197: astore 7
-      // 199: aload 7
-      // 19b: astore 6
-      // 19d: aload 7
-      // 19f: athrow
-      // 1a0: astore 7
-      // 1a2: aload 4
-      // 1a4: aload 6
-      // 1a6: invokestatic kotlinx/coroutines/channels/ChannelsKt.cancelConsumed (Lkotlinx/coroutines/channels/ReceiveChannel;Ljava/lang/Throwable;)V
-      // 1a9: aload 7
-      // 1ab: athrow
-      // 1ac: nop
-      // 1ad: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-      // 1b0: areturn
-      // 1b1: new java/lang/IllegalStateException
-      // 1b4: dup
-      // 1b5: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 1b8: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 1bb: athrow
-      // try (114 -> 131): 167 java/lang/Throwable
-      // try (158 -> 166): 167 java/lang/Throwable
-      // try (47 -> 70): 179 java/lang/Throwable
-      // try (95 -> 131): 179 java/lang/Throwable
-      // try (158 -> 175): 179 java/lang/Throwable
-      // try (47 -> 70): 184 null
-      // try (95 -> 131): 184 null
-      // try (158 -> 175): 184 null
-      // try (179 -> 184): 184 null
-      // try (184 -> 185): 184 null
+   public final Object subscriptionLoop(@NotNull Continuation<? super Unit> var1) {
+      SubscriptionRetrier.subscriptionLoop$1 $continuation;
+      label: {
+         if (var1 instanceof SubscriptionRetrier.subscriptionLoop$1) {
+            $continuation = (SubscriptionRetrier.subscriptionLoop$1)var1;
+            if (($continuation.label & Integer.MIN_VALUE) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label;
+            }
+         }
+
+         $continuation = new SubscriptionRetrier.subscriptionLoop$1(this, var1);
+      }
+
+      Object $result = $continuation.result;
+      Object var16 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      SubscriptionRetrier self = this;
+      kotlinx.coroutines.channels.ReceiveChannel $this$consume$iv$iv;
+      kotlinx.coroutines.channels.ChannelIterator var9 = null;
+      int entry = $continuation.label;
+      switch (entry) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            $this$consume$iv$iv = (kotlinx.coroutines.channels.ReceiveChannel)this.requestQueue;
+            break;
+         case 1:
+         case 2:
+            var9 = (kotlinx.coroutines.channels.ChannelIterator)$continuation.L$2;
+            $this$consume$iv$iv = (kotlinx.coroutines.channels.ReceiveChannel)$continuation.L$1;
+            self = (SubscriptionRetrier)$continuation.L$0;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Throwable cause$iv$iv = null;
+      boolean $suspended = false;
+      try {
+         if (entry == 0) {
+            var9 = $this$consume$iv$iv.iterator();
+         }
+
+         while (true) {
+            Object hasNext;
+            if (entry == 2) {
+               entry = -1;
+               try {
+                  ResultKt.throwOnFailure($result);
+                  LOGGER.trace("finished handling subscribe request");
+               } catch (Throwable e) {
+                  LOGGER.error("error handling request", e);
+               }
+               continue;
+            }
+
+            if (entry == 1) {
+               entry = -1;
+               ResultKt.throwOnFailure($result);
+               hasNext = $result;
+            } else {
+               $continuation.L$0 = self;
+               $continuation.L$1 = $this$consume$iv$iv;
+               $continuation.L$2 = var9;
+               $continuation.label = 1;
+               hasNext = var9.hasNext($continuation);
+               if (hasNext == var16) {
+                  $suspended = true;
+                  return var16;
+               }
+            }
+
+            if (!(Boolean)hasNext) {
+               break;
+            }
+
+            Object e$iv = var9.next();
+            SubscriptionRetrier.SubscriptionRequest request = (SubscriptionRetrier.SubscriptionRequest)e$iv;
+            LOGGER.debug("processing next subscription request: {}", request);
+
+            try {
+               $continuation.L$0 = self;
+               $continuation.L$1 = $this$consume$iv$iv;
+               $continuation.L$2 = var9;
+               $continuation.label = 2;
+               if (self.handleRequest(request, $continuation) == var16) {
+                  $suspended = true;
+                  return var16;
+               }
+
+               LOGGER.trace("finished handling subscribe request");
+            } catch (Throwable e) {
+               LOGGER.error("error handling request", e);
+            }
+         }
+      } catch (Throwable e$iv$iv) {
+         cause$iv$iv = e$iv$iv;
+         throw e$iv$iv;
+      } finally {
+         if (!$suspended) {
+            kotlinx.coroutines.channels.ChannelsKt.cancelConsumed($this$consume$iv$iv, cause$iv$iv);
+         }
+      }
+
+      return Unit.INSTANCE;
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
@@ -553,17 +450,16 @@ public final class SubscriptionRetrier {
                var39 = var27;
             }
 
-            Iterable $this$forEach$iv = var39;
-            List it = $this$forEach$iv;
+            List $this$also$iv = var39;
+            List itAlso = $this$also$iv;
             int $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3x = 0;
-            if (it.isEmpty()) {
+            if (itAlso.isEmpty()) {
                LOGGER.error("No matches found for response {}", msg);
             } else {
-               LOGGER.debug("Found {} entry/s for {}", Boxing.boxInt(it.size()), msg);
+               LOGGER.debug("Found {} entry/s for {}", Boxing.boxInt(itAlso.size()), msg);
             }
 
-            $this$forEach$iv = $this$forEach$iv;
-            int $i$f$forEach = 0;
+            Iterable $this$forEach$iv = $this$also$iv;
             $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3 = $this$forEach$iv.iterator();
             break;
          case 1: {
@@ -728,7 +624,6 @@ public final class SubscriptionRetrier {
             }
 
             Iterable $this$forEach$iv = var44;
-            int $i$f$forEach = 0;
             $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2 = $this$forEach$iv.iterator();
             break;
          case 1: {
@@ -905,11 +800,11 @@ public final class SubscriptionRetrier {
             ResultKt.throwOnFailure($result);
             var4 = null;
             var3 = msg;
-            var10000 = this.getSequenceNumberStore();
+            SequenceNumberStore var10002 = this.getSequenceNumberStore();
             Address var10001 = msg.getDestination();
             $continuation.L$0 = var3;
             $continuation.label = 1;
-            var10000 = (SequenceNumberStore)var10000.getFreeSequenceNumber(var10001, $continuation);
+            var10000 = var10002.getFreeSequenceNumber(var10001, $continuation);
             if (var10000 == var8) {
                return var8;
             }
@@ -918,7 +813,7 @@ public final class SubscriptionRetrier {
             var4 = null;
             var3 = (SubscribeMessage)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = (SequenceNumberStore)$result;
+            var10000 = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

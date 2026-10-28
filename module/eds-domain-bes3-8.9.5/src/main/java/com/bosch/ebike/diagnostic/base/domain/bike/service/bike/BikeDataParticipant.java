@@ -116,9 +116,9 @@ public class BikeDataParticipant extends AbstractParticipant {
       this.registerMethod(Bike.INSTANCE.getMethods().getReadIbdConfiguration(), this::readIbdConfiguration);
       this.registerMethodWrapped(Bike.INSTANCE.getMethods().getConfigureBike(), this::configureBike);
       this.registerThrowingMethodWrapped(Bike.INSTANCE.getMethods().getSetMainUseCaseAndWait(), this::setMainUseCaseAndWait);
-      this.subscribeToDataPointAndRead(RemoteControl.INSTANCE.getDataPoints().getBikeId(), it -> this.update(Bike.INSTANCE.getDataPoints().getID(), it));
+      this.subscribeToDataPointAndRead(RemoteControl.INSTANCE.getDataPoints().getBikeId(), (java.util.function.Consumer<java.util.UUID>) it -> this.update(Bike.INSTANCE.getDataPoints().getID(), it));
       this.update(Bike.INSTANCE.getDataPoints().getMainUseCase(), MainUseCase.START_CENTER);
-      this.subscribeToDataPointAndRead(Bike.INSTANCE.getDataPoints().getMainUseCase(), discard -> this.updateCurrentUseCases());
+      this.subscribeToDataPointAndRead(Bike.INSTANCE.getDataPoints().getMainUseCase(), (java.util.function.Consumer) discard -> this.updateCurrentUseCases());
       this.subscribeToDataPointAndRead(RemoteControl.INSTANCE.getDataPoints().getKeyExchangePending(), this::updateKeyExchangePending);
       this.subscribeToComponentReadOut(RemoteControl.INSTANCE);
       this.subscribeToComponentReadOut(DriveUnit.INSTANCE);
@@ -528,7 +528,7 @@ public class BikeDataParticipant extends AbstractParticipant {
    }
 
    private void subscribeToComponentReadOut(Component c) {
-      this.subscribeToDataPoint(c.getDataPoints().getComponentConnectedAndFullyReadOut(), specificComponentIsDone -> this.updateBikeConnectedAndReadOut());
+      this.subscribeToDataPoint(c.getDataPoints().getComponentConnectedAndFullyReadOut(), (java.util.function.Consumer) specificComponentIsDone -> this.updateBikeConnectedAndReadOut());
    }
 
    private void updateKeyExchangePending(Boolean keyExchangePending) {
@@ -565,7 +565,7 @@ public class BikeDataParticipant extends AbstractParticipant {
    private void subscribeToIssuesReadOut(Component c) {
       this.subscribeToDataPoint(
          c.getDataPoints().getIssuesReadOut(),
-         issuesReadOut -> this.update(
+         (java.util.function.Consumer) issuesReadOut -> this.update(
             Bike.INSTANCE.getDataPoints().getAllIssuesReadOut(),
             EConnectedState.isConnected(this.bus.read(RemoteControl.INSTANCE.getDataPoints().getConnectedState()))
                && this.getConnectedBikeComponentsInApplication(Unit.INSTANCE)

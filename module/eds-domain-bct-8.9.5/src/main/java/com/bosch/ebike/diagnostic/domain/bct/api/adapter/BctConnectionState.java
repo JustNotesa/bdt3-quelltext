@@ -91,10 +91,7 @@ public final class BctConnectionState {
 
    @Override
    public int hashCode() {
-      byte var10000 = this.connected;
-      if (this.connected) {
-         var10000 = 1;
-      }
+      byte var10000 = (byte)(this.connected ? 1 : 0);
 
       int result = var10000;
       return result * 31 + this.bct.hashCode();

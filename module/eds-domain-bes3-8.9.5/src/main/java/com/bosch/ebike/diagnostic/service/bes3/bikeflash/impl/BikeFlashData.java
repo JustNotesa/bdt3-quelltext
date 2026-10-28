@@ -66,7 +66,7 @@ public final class BikeFlashData {
       Intrinsics.checkNotNullParameter(flags, "flags");
       Intrinsics.checkNotNullParameter(originalArgs, "originalArgs");
       this.manifest = manifest;
-      this.resources = resources;
+      this.resources = (Set)resources;
       this.backupConfiguration = backupConfiguration;
       this.flags = flags;
       this.originalArgs = originalArgs;

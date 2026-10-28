@@ -81,7 +81,7 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
          this.$this_transform, $completion, this.$wasGiven$inlined
       );
       var3.L$0 = value;
-      return var3;
+      return (Continuation)var3;
    }
 
    @Nullable

@@ -241,19 +241,19 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       $i$f$unsafeTransform = 0;
       $i$f$unsafeFlow = 0;
       this.allIssuesReadOut = new Bes3BusBikeInformationService$special$$inlined$map$2($this$unsafeTransform$iv$iv);
-      this.configuredComponents = FlowKt.channelFlow(new Bes3BusBikeInformationService.configuredComponents$1(this, null));
+      this.configuredComponents = (Flow)FlowKt.channelFlow(new Bes3BusBikeInformationService.configuredComponents$1(this, null));
       $this$map$iv = this.configuredComponents;
       $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
       $i$f$unsafeTransform = 0;
       $i$f$unsafeFlow = 0;
-      this.connectedComponents = new Bes3BusBikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
+      this.connectedComponents = (Flow)new Bes3BusBikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
       $this$map$iv = this.connectedComponents;
       $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
       $i$f$unsafeTransform = 0;
       $i$f$unsafeFlow = 0;
-      this.connectedAndReadOutComponents = new Bes3BusBikeInformationService$special$$inlined$map$4($this$unsafeTransform$iv$iv, this);
+      this.connectedAndReadOutComponents = (Flow)new Bes3BusBikeInformationService$special$$inlined$map$4($this$unsafeTransform$iv$iv, this);
    }
 
    @NotNull
@@ -554,7 +554,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes3BusBikeInformationService.configuredComponents$1 var3 = new Bes3BusBikeInformationService.configuredComponents$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -585,7 +585,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
+      static final class $1 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -602,6 +602,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
             }
          }
+
+         // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+         public java.lang.Object invoke(java.lang.Object p1) {
+            this.invoke(((java.lang.Boolean)p1));
+            return kotlin.Unit.INSTANCE;
+         }
       }
 
       @Metadata(
@@ -611,7 +617,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $2 extends Lambda<Unit> implements Function1<Boolean, Unit> {
+      static final class $2 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -626,6 +632,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final void invoke(@Nullable Boolean it) {
             Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
          }
+
+         // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+         public java.lang.Object invoke(java.lang.Object p1) {
+            this.invoke(((java.lang.Boolean)p1));
+            return kotlin.Unit.INSTANCE;
+         }
       }
 
       @Metadata(
@@ -635,7 +647,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $3 extends Lambda<Unit> implements Function1<Boolean, Unit> {
+      static final class $3 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -650,6 +662,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final void invoke(@Nullable Boolean it) {
             Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
          }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((java.lang.Boolean)p1));
+         return kotlin.Unit.INSTANCE;
+      }
       }
 
       @Metadata(
@@ -659,7 +677,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $4 extends Lambda<Unit> implements Function1<Boolean, Unit> {
+      static final class $4 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -674,6 +692,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final void invoke(@Nullable Boolean it) {
             Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
          }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((java.lang.Boolean)p1));
+         return kotlin.Unit.INSTANCE;
+      }
       }
 
       @Metadata(
@@ -683,7 +707,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "bleDevices", "", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice;", "invoke"}
       )
-      static final class $5 extends Lambda<Unit> implements Function1<List<? extends BleDevice>, Unit> {
+      static final class $5 extends Lambda implements Function1 {
          final ParticipantMixin $bleMixin;
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
@@ -741,7 +765,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
             d2 = {"<anonymous>", "", "readingData", "", "invoke", "(Ljava/lang/Boolean;)V"}
          )
-         static final class $2$1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
+         static final class $2$1 extends Lambda implements Function1 {
             final Bes3BusBikeInformationService this$0;
             final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
             final CompletableJob $context;
@@ -758,6 +782,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                   Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
                }
             }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((java.lang.Boolean)p1));
+         return kotlin.Unit.INSTANCE;
+      }
          }
 
          @Metadata(
@@ -767,7 +797,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
             d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/BleConnectionStateEnumType$BleConnectionStateEnum;", "invoke"}
          )
-         static final class $2$2 extends Lambda<Unit> implements Function1<BleConnectionStateEnum, Unit> {
+         static final class $2$2 extends Lambda implements Function1 {
             final Bes3BusBikeInformationService this$0;
             final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
             final CompletableJob $context;
@@ -782,7 +812,19 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             public final void invoke(@Nullable BleConnectionStateEnum it) {
                Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
             }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.bes3.messagebus.BleConnectionStateEnumType.BleConnectionStateEnum)p1));
+         return kotlin.Unit.INSTANCE;
+      }
          }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((java.util.List)p1));
+         return kotlin.Unit.INSTANCE;
+      }
       }
 
       @Metadata(
@@ -798,7 +840,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                "invoke"
          }
       )
-      static final class $6 extends Lambda<Unit> implements Function1<ThirdPartyDeviceInfo, Unit> {
+      static final class $6 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -813,6 +855,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final void invoke(@Nullable ThirdPartyDeviceInfo var1) {
             Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
          }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ThirdPartyDeviceInfo)p1));
+         return kotlin.Unit.INSTANCE;
+      }
       }
 
       @Metadata(
@@ -822,7 +870,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
          d2 = {"<anonymous>", "", "invoke"}
       )
-      static final class $7 extends Lambda<Unit> implements Function0<Unit> {
+      static final class $7 extends Lambda implements Function0 {
          final ParticipantMixin $mixin;
          final ParticipantMixin $bleMixin;
          final CompletableJob $context;
@@ -834,7 +882,8 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             this.$context = $context;
          }
 
-         public final void invoke() {
+         // Kotlin: void invoke() + Bridge Object invoke() – in Java nicht beides möglich, daher zusammengelegt
+         public final Object invoke() {
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
             int $i$f$forEach = 0;
@@ -856,6 +905,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             }
 
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
+            return Unit.INSTANCE;
          }
       }
 
@@ -866,7 +916,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;", "invoke"}
       )
-      static final class subscribeDisconnectedEvents$1 extends Lambda<Unit> implements Function1<EConnectedState, Unit> {
+      static final class subscribeDisconnectedEvents$1 extends Lambda implements Function1 {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
@@ -883,6 +933,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
             }
          }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         this.invoke(((com.bosch.ebike.diagnostic.common.common.data.EConnectedState)p1));
+         return kotlin.Unit.INSTANCE;
+      }
       }
    }
 
@@ -944,7 +1000,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes3BusBikeInformationService.doInit$1 var3 = new Bes3BusBikeInformationService.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -977,10 +1033,10 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       final ProducerScope<List<? extends Diagnosable>> $this_emitBikeComponents;
       final Bes3BusBikeInformationService this$0;
 
-      emitBikeComponents$1(ProducerScope $receiver, Bes3BusBikeInformationService $receiver, Continuation $completion) {
+      emitBikeComponents$1(ProducerScope $receiver, Bes3BusBikeInformationService $receiver2, Continuation $completion) {
          super(2, $completion);
          this.$this_emitBikeComponents = $receiver;
-         this.this$0 = $receiver;
+         this.this$0 = $receiver2;
       }
 
       @Nullable
@@ -1010,7 +1066,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new Bes3BusBikeInformationService.emitBikeComponents$1(this.$this_emitBikeComponents, this.this$0, $completion);
       }
 
@@ -1036,7 +1092,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u00022\u0006\u0010\u0004\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "Lkotlinx/coroutines/flow/FlowCollector;", "", "keyExchangePending"}
    )
-   static final class readingOutOther$1 extends SuspendLambda implements Function3<FlowCollector<? super Boolean>, Boolean, Continuation<? super Unit>, Object> {
+   static final class readingOutOther$1 extends SuspendLambda implements Function3<Object, Object, Object, Object> {
       int label;
       private Object L$0;
       boolean Z$0;
@@ -1091,6 +1147,11 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          var4.L$0 = p1;
          var4.Z$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2, java.lang.Object p3) {
+         return this.invoke(((kotlinx.coroutines.flow.FlowCollector)p1), ((java.lang.Boolean)p2).booleanValue(), ((kotlin.coroutines.Continuation)p3));
       }
    }
 }

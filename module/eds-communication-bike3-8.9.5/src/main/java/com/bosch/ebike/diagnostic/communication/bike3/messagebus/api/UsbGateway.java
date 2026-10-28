@@ -233,7 +233,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                return Unit.INSTANCE;
             }
 
-            this.subscriptions.add(message);
+            this.subscriptions.add((SubscribeMessage)message);
             LOGGER.debug("registered subscription, total: {}", Boxing.boxInt(this.subscriptions.size()));
             if (this.brcConnected) {
                SubscriptionRetrier var10000 = this.subscriptionRetrier;
@@ -760,179 +760,125 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          this.this$0 = $receiver;
       }
 
-      // $VF: Handled exception range with multiple entry points by splitting it
-      // $VF: Duplicated exception handlers to handle obfuscated exceptions
+      // REKONSTRUIERT aus Bytecode (Vineflower-Fassung verlor Variablen/Ablauf). Ausnahmebereich wie im Original:
+      // alles nach throwOnFailure (Zustand 0) bzw. inkl. throwOnFailure (Zustände 1/2) -> Log "Error in handling message from USB".
+      // Auffällig (Bosch-Logik, unverändert): SubscribeResponseMessage geht nur an den SubscriptionRetrier, NICHT an den Broker;
+      // NotifyMessage mit Payload-Dekodierfehler wird verworfen ("Dropping notify").
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         label105: {
-            Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            switch (this.label) {
-               case 0:
-                  ResultKt.throwOnFailure($result);
-
-                  byte[] var24;
-                  label110: {
-                     Message message;
-                     try {
-                        UsbGateway.access$getLOGGER$cp$UsbGateway().trace("{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$0(messageBuffer)));
-                        var24 = Arrays.copyOf(this.$messageBuffer, this.$messageBuffer.length);
-                        Intrinsics.checkNotNullExpressionValue(var24, "copyOf(this, size)");
-                        List bytes = CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var24)));
-
-                        try {
-                           message = MessageDecodingKt.decodeToMessage$default(bytes, UsbGateway.handleMessageFromUsb$1.$2.INSTANCE, null, 2, null);
-                        } catch (InvalidProtocolBufferException e) {
-                           UsbGateway.access$getLOGGER$cp$UsbGateway()
-                              .error(
-                                 "Error in decoding message from USB: 0x{}: {}",
-                                 ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$1(messageBuffer)),
-                                 e.getMessage()
-                              );
-                           message = MessageDecodingKt.decodeToMessage(
-                              bytes, UsbGateway.handleMessageFromUsb$1.$4.INSTANCE, UsbGateway.handleMessageFromUsb$1.$5.INSTANCE
-                           );
-                           Message var17 = message;
-                           if (message == null) {
-                              Intrinsics.throwUninitializedPropertyAccessException("message");
-                              var17 = null;
-                           }
-
-                           Message var5 = var17;
-                           Message var18;
-                           if (var5 instanceof ReadResponseMessage) {
-                              var18 = ReadResponseMessage.copy$VCFxOWM$default(
-                                 (ReadResponseMessage)message, null, null, ResponseMessageStatusCode.MALFORMED, (byte)0, null, 27, null
-                              );
-                           } else {
-                              if (!(var5 instanceof RpcResponseMessage)) {
-                                 if (var5 instanceof WriteMessage) {
-                                    String var16 = "answer to usb with malformed";
-                                    throw new NotImplementedError("An operation is not implemented: " + var16);
-                                 }
-
-                                 if (var5 instanceof RpcCallMessage) {
-                                    String var6 = "answer to usb with malformed";
-                                    throw new NotImplementedError("An operation is not implemented: " + var6);
-                                 }
-
-                                 if (var5 instanceof NotifyMessage) {
-                                    UsbGateway.access$getLOGGER$cp$UsbGateway().warn("Dropping notify {}", message);
-                                    return Unit.INSTANCE;
-                                 }
-
-                                 throw new IllegalStateException("non-payloaded message threw InvalidProtocolBufferException during decoding", e);
-                              }
-
-                              var18 = RpcResponseMessage.copy$VCFxOWM$default(
-                                 (RpcResponseMessage)message, null, null, null, (byte)0, ResponseMessageStatusCode.MALFORMED, 15, null
-                              );
-                           }
-
-                           message = var18;
-                        }
-
-                        Logger var19 = UsbGateway.access$getLOGGER$cp$UsbGateway();
-                        SubscribeResponseMessage var10001 = message;
-                        if (message == null) {
-                           Intrinsics.throwUninitializedPropertyAccessException("message");
-                           var10001 = null;
-                        }
-
-                        var19.trace(var10001.toString());
-                        if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
-                           UsbGateway.access$getLOGGER$cp$UsbGateway().error("Got error {} ({})", ((ResponseMessage)message).getStatusCode(), message);
-                        }
-
-                        if (message instanceof SubscribeResponseMessage) {
-                           SubscriptionRetrier var23 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
-                           var10001 = (SubscribeResponseMessage)message;
-                           Continuation var26 = this;
-                           this.label = 1;
-                           var24 = (byte[])var23.handleSubscribeResponse(var10001, var26);
-                           break label110;
-                        }
-                     } catch (Throwable e) {
-                        UsbGateway.access$getLOGGER$cp$UsbGateway()
-                           .error(
-                              "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), e
-                           );
-                        return Unit.INSTANCE;
-                     }
-
-                     try {
-                        UsbGateway.access$getLOGGER$cp$UsbGateway().trace("Received message: {}", message);
-                        MessagebusLogger var20 = UsbGateway.access$getMessagebusLogger$p(this.this$0);
-                        if (var20 == null) {
-                           Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
-                           var20 = null;
-                        }
-
-                        var20.logRecvData(message);
-                        Broker var21 = UsbGateway.access$getBroker$p(this.this$0);
-                        Continuation var10002 = this;
-                        this.label = 2;
-                        var24 = (byte[])var21.handleMessageFromGateway(message, var10002);
-                     } catch (Throwable var12) {
-                        UsbGateway.access$getLOGGER$cp$UsbGateway()
-                           .error(
-                              "Error in handling message from USB: 0x{}",
-                              ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)),
-                              var12
-                           );
-                        return Unit.INSTANCE;
-                     }
-
-                     if (var24 == var7) {
-                        return var7;
-                     }
-                     break label105;
-                  }
-
-                  if (var24 == var7) {
-                     return var7;
-                  }
-                  break;
-               case 1:
-                  try {
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  } catch (Throwable var10) {
-                     UsbGateway.access$getLOGGER$cp$UsbGateway()
-                        .error(
-                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var10
-                        );
-                     return Unit.INSTANCE;
-                  }
-               case 2:
-                  try {
-                     ResultKt.throwOnFailure($result);
-                     break label105;
-                  } catch (Throwable var11) {
-                     UsbGateway.access$getLOGGER$cp$UsbGateway()
-                        .error(
-                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var11
-                        );
-                     return Unit.INSTANCE;
-                  }
-               default:
-                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            }
-
-            try {
-               return Unit.INSTANCE;
-            } catch (Throwable var9) {
-               UsbGateway.access$getLOGGER$cp$UsbGateway()
-                  .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var9);
-               return Unit.INSTANCE;
-            }
+         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         int entry = this.label;
+         switch (entry) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               break;
+            case 1:
+            case 2:
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
          try {
-            ;
-         } catch (Throwable var8) {
+            if (entry == 1 || entry == 2) {
+               ResultKt.throwOnFailure($result);
+               return Unit.INSTANCE;
+            }
+
+            byte[] mb0 = this.$messageBuffer;
+            UsbGateway.access$getLOGGER$cp$UsbGateway().trace("{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$0(mb0)));
+            byte[] var24 = Arrays.copyOf(this.$messageBuffer, this.$messageBuffer.length);
+            Intrinsics.checkNotNullExpressionValue(var24, "copyOf(this, size)");
+            List bytes = CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var24)));
+
+            Message message;
+            try {
+               message = MessageDecodingKt.decodeToMessage$default(bytes, UsbGateway.handleMessageFromUsb$1.$2.INSTANCE, null, 2, null);
+            } catch (InvalidProtocolBufferException e) {
+               byte[] mb1 = this.$messageBuffer;
+               UsbGateway.access$getLOGGER$cp$UsbGateway()
+                  .error(
+                     "Error in decoding message from USB: 0x{}: {}",
+                     ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$1(mb1)),
+                     e.getMessage()
+                  );
+               message = MessageDecodingKt.decodeToMessage(bytes, UsbGateway.handleMessageFromUsb$1.$4.INSTANCE, UsbGateway.handleMessageFromUsb$1.$5.INSTANCE);
+               Message var5 = message;
+               if (var5 == null) {
+                  Intrinsics.throwUninitializedPropertyAccessException("message");
+                  var5 = null;
+               }
+
+               Message var18;
+               if (var5 instanceof ReadResponseMessage) {
+                  var18 = ReadResponseMessage.copy$VCFxOWM$default((ReadResponseMessage)message, null, null, ResponseMessageStatusCode.MALFORMED, (byte)0, null, 27, null);
+               } else if (var5 instanceof RpcResponseMessage) {
+                  var18 = RpcResponseMessage.copy$VCFxOWM$default((RpcResponseMessage)message, null, null, null, (byte)0, ResponseMessageStatusCode.MALFORMED, 15, null);
+               } else {
+                  if (var5 instanceof WriteMessage) {
+                     String var16 = "answer to usb with malformed";
+                     throw new NotImplementedError("An operation is not implemented: " + var16);
+                  }
+
+                  if (var5 instanceof RpcCallMessage) {
+                     String var6 = "answer to usb with malformed";
+                     throw new NotImplementedError("An operation is not implemented: " + var6);
+                  }
+
+                  if (var5 instanceof NotifyMessage) {
+                     UsbGateway.access$getLOGGER$cp$UsbGateway().warn("Dropping notify {}", message);
+                     return Unit.INSTANCE;
+                  }
+
+                  throw new IllegalStateException("non-payloaded message threw InvalidProtocolBufferException during decoding", (Throwable)e);
+               }
+
+               message = var18;
+            }
+
+            Logger var19 = UsbGateway.access$getLOGGER$cp$UsbGateway();
+            Message var10001 = message;
+            if (var10001 == null) {
+               Intrinsics.throwUninitializedPropertyAccessException("message");
+               var10001 = null;
+            }
+
+            var19.trace(var10001.toString());
+            if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
+               UsbGateway.access$getLOGGER$cp$UsbGateway().error("Got error {} ({})", ((ResponseMessage)message).getStatusCode(), message);
+            }
+
+            if (message instanceof SubscribeResponseMessage) {
+               SubscriptionRetrier var23 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
+               SubscribeResponseMessage var25 = (SubscribeResponseMessage)message;
+               Continuation var26 = this;
+               this.label = 1;
+               if (var23.handleSubscribeResponse(var25, var26) == var7) {
+                  return var7;
+               }
+
+               return Unit.INSTANCE;
+            }
+
+            UsbGateway.access$getLOGGER$cp$UsbGateway().trace("Received message: {}", message);
+            MessagebusLogger var20 = UsbGateway.access$getMessagebusLogger$p(this.this$0);
+            if (var20 == null) {
+               Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
+               var20 = null;
+            }
+
+            var20.logRecvData(message);
+            Broker var21 = UsbGateway.access$getBroker$p(this.this$0);
+            Continuation var10002 = this;
+            this.label = 2;
+            if (var21.handleMessageFromGateway(message, var10002) == var7) {
+               return var7;
+            }
+         } catch (Throwable e) {
+            byte[] mb2 = this.$messageBuffer;
             UsbGateway.access$getLOGGER$cp$UsbGateway()
-               .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var8);
+               .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(mb2)), e);
          }
 
          return Unit.INSTANCE;
@@ -959,6 +905,27 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       private static final String invokeSuspend$lambda$2(byte[] $messageBuffer) {
          return HexFormat.of().formatHex($messageBuffer);
+      }
+
+      // REKONSTRUIERT aus Bytecode (handleMessageFromUsb$1$$2: Kotlin-Funktionsreferenz ::decodePayload, fehlte im Decompilat)
+      static final class $2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function3 {
+         public static final UsbGateway.handleMessageFromUsb$1.$2 INSTANCE = new UsbGateway.handleMessageFromUsb$1.$2();
+
+         $2() {
+            super(3, com.bosch.ebike.messagebus.message.PayloadKt.class, "decodePayload", "decodePayload(Lcom/bosch/ebike/messagebus/internal/Address;Z[B)Lcom/google/protobuf/MessageLite;", 1);
+         }
+
+         @NotNull
+         public final MessageLite invoke(@NotNull Address p0, boolean p1, @NotNull byte[] p2) {
+            Intrinsics.checkNotNullParameter(p0, "p0");
+            Intrinsics.checkNotNullParameter(p2, "p2");
+            return com.bosch.ebike.messagebus.message.PayloadKt.decodePayload(p0, p1, p2);
+         }
+
+         @Override
+         public Object invoke(Object p1, Object p2, Object p3) {
+            return this.invoke((Address)p1, ((Boolean)p2).booleanValue(), (byte[])p3);
+         }
       }
 
       @Metadata(

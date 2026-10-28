@@ -158,4 +158,17 @@ public final class SwsmSecurityModuleModule implements SecurityModuleModule {
    public static final SecurityModuleRole access$mapRole(SwsmSecurityModuleModule $this, SwsmRole swsmRole) {
       return $this.mapRole(swsmRole);
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.OEM.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.SP.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

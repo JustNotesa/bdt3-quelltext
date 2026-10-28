@@ -84,8 +84,8 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$1$1
-      extends Lambda<Either<ErrorResult, Resource>>
-      implements Function1<Pair<? extends IdentificationData, ? extends CompleteConfiguration>, Either<ErrorResult, Resource>> {
+      extends Lambda
+      implements Function1 {
       final ConfigurationContainerParticipant this$0;
 
       doInit$1$1(ConfigurationContainerParticipant $receiver) {
@@ -105,6 +105,11 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
          }
 
          return var10000.buildConfigurationContainer(component, config);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 
@@ -126,8 +131,8 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$1$2
-      extends Lambda<Either<ErrorResult, byte[]>>
-      implements Function1<Pair<? extends IdentificationData, ? extends CompleteConfiguration>, Either<ErrorResult, byte[]>> {
+      extends Lambda
+      implements Function1 {
       final ConfigurationContainerParticipant this$0;
 
       doInit$1$2(ConfigurationContainerParticipant $receiver) {
@@ -147,6 +152,11 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
          }
 
          return var10000.buildConfigurationContainerForBackup(component, config);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((kotlin.Pair)p1));
       }
    }
 }

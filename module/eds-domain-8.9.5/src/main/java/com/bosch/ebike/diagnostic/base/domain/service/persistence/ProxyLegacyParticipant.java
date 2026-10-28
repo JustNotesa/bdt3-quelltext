@@ -66,7 +66,7 @@ public final class ProxyLegacyParticipant extends LegacyParticipant {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/domain/persistence/ProxyState;", "invoke"}
    )
-   static final class doInit$1$1 extends Lambda<Unit> implements Function1<ProxyState, Unit> {
+   static final class doInit$1$1 extends Lambda implements Function1 {
       final ProxyLegacyParticipant this$0;
 
       doInit$1$1(ProxyLegacyParticipant $receiver) {
@@ -80,6 +80,12 @@ public final class ProxyLegacyParticipant extends LegacyParticipant {
          ProxyLegacyParticipant.access$update(
             this.this$0, Proxy.DataPoints.State.INSTANCE, ProxyLegacyParticipant.access$getProxyService$p(this.this$0).getProxySettings()
          );
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((ProxyState)p1);
+         return Unit.INSTANCE;
       }
    }
 }

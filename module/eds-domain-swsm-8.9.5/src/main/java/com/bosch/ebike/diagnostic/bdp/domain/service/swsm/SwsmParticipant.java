@@ -196,7 +196,7 @@ public class SwsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SwsmParticipant.doInit$1$3 var3 = new SwsmParticipant.doInit$1$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -251,7 +251,7 @@ public class SwsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SwsmParticipant.doInit$1$4 var3 = new SwsmParticipant.doInit$1$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -306,7 +306,7 @@ public class SwsmParticipant extends LegacyParticipant {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SwsmParticipant.doInit$1$5 var3 = new SwsmParticipant.doInit$1$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

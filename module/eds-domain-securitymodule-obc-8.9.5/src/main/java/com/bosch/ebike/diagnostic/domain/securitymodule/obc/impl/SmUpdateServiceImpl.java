@@ -108,10 +108,11 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
    @NotNull
    public final byte[] encodeObcResult$eds_domain_securitymodule_obc(@NotNull CertificateChainResponse response) {
       Intrinsics.checkNotNullParameter(response, "response");
-      ArrayList allCerts = response.getCertificateAuthorityChain()
+      KProperty1 var$tmp0 = (KProperty1)SmUpdateServiceImpl.encodeObcResult$allCerts$2.INSTANCE;
+      ArrayList allCerts = (ArrayList)response.getCertificateAuthorityChain()
          .stream()
          .sorted(Comparator.comparingInt(SmUpdateServiceImpl::encodeObcResult$lambda$4))
-         .map(SmUpdateServiceImpl::encodeObcResult$lambda$5)
+         .map(x$0 -> SmUpdateServiceImpl.encodeObcResult$lambda$5(var$tmp0, (CertificateAuthorityResponse)x$0))
          .map(x$0 -> SmUpdateServiceImpl.encodeObcResult$lambda$6(this, (String)x$0))
          .collect(Collectors.toCollection(SmUpdateServiceImpl::encodeObcResult$lambda$7));
       allCerts.add(this.decoder.decode(response.getCertificate()));
@@ -149,7 +150,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
                certChain.getPublicKey(), existingCertificate, certChain.getSerialNumber(), new SmUpdateServiceImpl.updateHsm$1$1($sm)
             )
          )
-         .mapLeft(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1$lambda$0(this, (ErrorResult)x$0));
+         .mapLeft(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1$lambda$0(this$0, (ErrorResult)x$0));
    }
 
    private static final Either updateHsm$lambda$3$lambda$2(UpdateableSecurityModule $sm, byte[] $chainBytes) {
@@ -209,6 +210,20 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
          Object var10000 = this.$sm.signEddsa(b).orElse(new byte[0]);
          Intrinsics.checkNotNullExpressionValue(var10000, "sm.signEddsa(b).orElse(ByteArray(0))");
          return (byte[])var10000;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz CertificateAuthorityResponse::certificate (von Vineflower weggelassen)
+   static final class encodeObcResult$allCerts$2 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final SmUpdateServiceImpl.encodeObcResult$allCerts$2 INSTANCE = new SmUpdateServiceImpl.encodeObcResult$allCerts$2();
+
+      encodeObcResult$allCerts$2() {
+         super(com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CertificateAuthorityResponse.class, "certificate", "getCertificate()Ljava/lang/String;", 0);
+      }
+
+      @Override
+      public Object get(Object receiver0) {
+         return ((com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CertificateAuthorityResponse)receiver0).getCertificate();
       }
    }
 }

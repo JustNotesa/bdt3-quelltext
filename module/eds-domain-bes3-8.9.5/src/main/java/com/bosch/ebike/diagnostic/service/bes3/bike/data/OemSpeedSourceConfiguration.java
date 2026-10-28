@@ -145,7 +145,7 @@ public final class OemSpeedSourceConfiguration {
    public int hashCode() {
       int result = this.speedSource.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.secondSpeedSourceRequired;
+      byte var10001 = (byte)(this.secondSpeedSourceRequired ? 1 : 0);
       if (this.secondSpeedSourceRequired) {
          var10001 = 1;
       }
@@ -153,7 +153,7 @@ public final class OemSpeedSourceConfiguration {
       result = var10000 + var10001;
       result = result * 31 + this.secondSpeedSource.hashCode();
       var10000 = result * 31;
-      var10001 = this.speedSourceConfigurableIbd;
+      var10001 = (byte)(this.speedSourceConfigurableIbd ? 1 : 0);
       if (this.speedSourceConfigurableIbd) {
          var10001 = 1;
       }

@@ -247,21 +247,24 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$1(tmp0, p0));
+      Function1 tmp0MaxRetryCountPerComponent = this.updateMaxRetryCountPerComponent; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$1(tmp0MaxRetryCountPerComponent, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$2(tmp0, p0));
+      Function1 tmp0MaxRetryCountPerRequest = this.updateMaxRetryCountPerRequest; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$2(tmp0MaxRetryCountPerRequest, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$3(tmp0, p0));
+      Function1 tmp0BikeRpcTimeout = this.updateBikeRpcTimeout; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$3(tmp0BikeRpcTimeout, p0));
       Settings var10001 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
@@ -283,21 +286,24 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$4(tmp0, p0));
+      Function1 tmp0MaxRetryCountPerComponent = this.updateMaxRetryCountPerComponent; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$4(tmp0MaxRetryCountPerComponent, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$5(tmp0, p0));
+      Function1 tmp0MaxRetryCountPerRequest = this.updateMaxRetryCountPerRequest; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$5(tmp0MaxRetryCountPerRequest, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$6(tmp0, p0));
+      Function1 tmp0BikeRpcTimeout = this.updateBikeRpcTimeout; // im Original beim Erzeugen des Consumers eingefangen
+      var10000.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$6(tmp0BikeRpcTimeout, p0));
       KotlinBruecke.SendChannel_DefaultImpls_close$default(this.dataQueue, null, 1, null);
    }
 
