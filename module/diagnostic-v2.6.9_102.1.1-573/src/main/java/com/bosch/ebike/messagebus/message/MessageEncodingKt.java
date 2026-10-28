@@ -13,6 +13,7 @@ import kotlin.UByte;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinbruecke.KotlinBruecke;
 import org.jetbrains.annotations.NotNull;
@@ -186,5 +187,20 @@ public final class MessageEncodingKt {
 
    private static final byte getMessageTypeByte(Message message) {
       return getMessageType(message).getValue$w2LRezQ();
+   }
+
+   // Standardwert von payloadWrapper: TypeUtilsKt::wrap (Original-Bytecode: MessageEncodingKt$encodeMessage$1)
+   static final class encodeMessage$1 extends FunctionReferenceImpl implements Function1 {
+      public static final encodeMessage$1 INSTANCE = new encodeMessage$1();
+
+      encodeMessage$1() {
+         super(1, TypeUtilsKt.class, "wrap", "wrap(Ljava/lang/Object;)Lcom/google/protobuf/MessageLite;", 1);
+      }
+
+      @Override
+      public final Object invoke(Object p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return TypeUtilsKt.wrap(p0);
+      }
    }
 }

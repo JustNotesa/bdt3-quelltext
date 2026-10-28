@@ -1896,7 +1896,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2411.build();
          }
 
-         GeneratedMessageV3 var18 = var10000;
+         GeneratedMessageV3 var18 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var18, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var18;
       } else if (Intrinsics.areEqual(var4, AntiLockBrakeSystemAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -1914,7 +1914,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2413.build();
          }
 
-         GeneratedMessageV3 var19 = var10000;
+         GeneratedMessageV3 var19 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var19, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var19;
       } else if (Intrinsics.areEqual(var4, AntiLockBrakeSystemAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -1932,7 +1932,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2415.build();
          }
 
-         GeneratedMessageV3 var20 = var10000;
+         GeneratedMessageV3 var20 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var20, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var20;
       } else if (Intrinsics.areEqual(var4, AntiLockBrakeSystemAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -1950,7 +1950,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2417.build();
          }
 
-         GeneratedMessageV3 var21 = var10000;
+         GeneratedMessageV3 var21 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var21, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var21;
       } else if (Intrinsics.areEqual(var4, AntiLockBrakeSystemAddresses.FRONT_BRAKE_DISC_SIZE.getAddress())) {
@@ -2204,7 +2204,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2447.build();
          }
 
-         GeneratedMessageV3 var53 = var10000;
+         GeneratedMessageV3 var53 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var53, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var53;
       } else if (Intrinsics.areEqual(var4, Battery2Addresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -2222,7 +2222,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2449.build();
          }
 
-         GeneratedMessageV3 var54 = var10000;
+         GeneratedMessageV3 var54 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var54, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var54;
       } else if (Intrinsics.areEqual(var4, Battery2Addresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -2240,7 +2240,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2451.build();
          }
 
-         GeneratedMessageV3 var55 = var10000;
+         GeneratedMessageV3 var55 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var55, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var55;
       } else if (Intrinsics.areEqual(var4, Battery2Addresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -2258,7 +2258,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2453.build();
          }
 
-         GeneratedMessageV3 var56 = var10000;
+         GeneratedMessageV3 var56 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var56, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var56;
       } else if (Intrinsics.areEqual(var4, Battery2Addresses.FEATURE_PROPERTIES_RELEASE1.getAddress())) {
@@ -2556,7 +2556,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2490.build();
          }
 
-         GeneratedMessageV3 var92 = var10000;
+         GeneratedMessageV3 var92 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var92, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var92;
       } else if (Intrinsics.areEqual(var4, BatteryAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -2574,7 +2574,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2492.build();
          }
 
-         GeneratedMessageV3 var93 = var10000;
+         GeneratedMessageV3 var93 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var93, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var93;
       } else if (Intrinsics.areEqual(var4, BatteryAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -2592,7 +2592,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2494.build();
          }
 
-         GeneratedMessageV3 var94 = var10000;
+         GeneratedMessageV3 var94 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var94, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var94;
       } else if (Intrinsics.areEqual(var4, BatteryAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -2610,7 +2610,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u2496.build();
          }
 
-         GeneratedMessageV3 var95 = var10000;
+         GeneratedMessageV3 var95 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var95, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var95;
       } else if (Intrinsics.areEqual(var4, BatteryAddresses.FEATURE_PROPERTIES_RELEASE1.getAddress())) {
@@ -2892,7 +2892,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24131.build();
          }
 
-         GeneratedMessageV3 var129 = var10000;
+         GeneratedMessageV3 var129 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var129, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var129;
       } else if (Intrinsics.areEqual(var4, ConnectModuleAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -2910,7 +2910,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24133.build();
          }
 
-         GeneratedMessageV3 var130 = var10000;
+         GeneratedMessageV3 var130 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var130, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var130;
       } else if (Intrinsics.areEqual(var4, ConnectModuleAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -2928,7 +2928,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24135.build();
          }
 
-         GeneratedMessageV3 var131 = var10000;
+         GeneratedMessageV3 var131 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var131, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var131;
       } else if (Intrinsics.areEqual(var4, ConnectModuleAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -2946,7 +2946,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24137.build();
          }
 
-         GeneratedMessageV3 var132 = var10000;
+         GeneratedMessageV3 var132 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var132, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var132;
       } else if (Intrinsics.areEqual(var4, ConnectModuleAddresses.HARDWARE_SOFTWARE_VERSION.getAddress())) {
@@ -3132,7 +3132,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24160.build();
          }
 
-         GeneratedMessageV3 var154 = var10000;
+         GeneratedMessageV3 var154 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var154, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var154;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.ASSIST_MODE_LONG_NAMES.getAddress())) {
@@ -3166,7 +3166,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24164.build();
          }
 
-         GeneratedMessageV3 var157 = var10000;
+         GeneratedMessageV3 var157 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var157, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var157;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.AVAILABLE_ASSIST_MODES_LOWER.getAddress())) {
@@ -3360,7 +3360,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24188.build();
          }
 
-         GeneratedMessageV3 var180 = var10000;
+         GeneratedMessageV3 var180 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var180, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var180;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -3378,7 +3378,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24190.build();
          }
 
-         GeneratedMessageV3 var181 = var10000;
+         GeneratedMessageV3 var181 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var181, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var181;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -3396,7 +3396,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24192.build();
          }
 
-         GeneratedMessageV3 var182 = var10000;
+         GeneratedMessageV3 var182 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var182, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var182;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -3414,7 +3414,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24194.build();
          }
 
-         GeneratedMessageV3 var183 = var10000;
+         GeneratedMessageV3 var183 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var183, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var183;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.EXTENDED_BIKE_SPEED.getAddress())) {
@@ -3472,7 +3472,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24201.build();
          }
 
-         GeneratedMessageV3 var189 = var10000;
+         GeneratedMessageV3 var189 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var189, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var189;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.GET_ASSIST_MODE_STATISTICS.getAddress())) {
@@ -3490,7 +3490,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24203.build();
          }
 
-         GeneratedMessageV3 var190 = var10000;
+         GeneratedMessageV3 var190 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var190, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var190;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.HARDWARE_SOFTWARE_VERSION.getAddress())) {
@@ -3804,7 +3804,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24242.build();
          }
 
-         GeneratedMessageV3 var228 = var10000;
+         GeneratedMessageV3 var228 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var228, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var228;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.READ_UDAM_LIMITS.getAddress())) {
@@ -3822,7 +3822,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24244.build();
          }
 
-         GeneratedMessageV3 var229 = var10000;
+         GeneratedMessageV3 var229 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var229, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var229;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.READ_UDAM_VALUES.getAddress())) {
@@ -3840,7 +3840,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24246.build();
          }
 
-         GeneratedMessageV3 var230 = var10000;
+         GeneratedMessageV3 var230 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var230, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var230;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.REAR_WHEEL_CIRCUMFERENCE_OEM.getAddress())) {
@@ -3914,7 +3914,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var239 = var10000;
+         GeneratedMessageV3 var239 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var239, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var239;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.RESET_RIDE_STATISTICS.getAddress())) {
@@ -3928,7 +3928,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var240 = var10000;
+         GeneratedMessageV3 var240 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var240, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var240;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.RESET_UDAM_VALUES.getAddress())) {
@@ -3946,7 +3946,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24257.build();
          }
 
-         GeneratedMessageV3 var241 = var10000;
+         GeneratedMessageV3 var241 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var241, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var241;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.RIDE_STATISTICS.getAddress())) {
@@ -3988,7 +3988,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24262.build();
          }
 
-         GeneratedMessageV3 var245 = var10000;
+         GeneratedMessageV3 var245 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var245, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var245;
       } else if (Intrinsics.areEqual(var4, DriveUnitAddresses.SOFTWARE_VERSION.getAddress())) {
@@ -4126,7 +4126,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24279.build();
          }
 
-         GeneratedMessageV3 var261 = var10000;
+         GeneratedMessageV3 var261 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var261, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var261;
       } else if (Intrinsics.areEqual(var4, HeadUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -4144,7 +4144,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24281.build();
          }
 
-         GeneratedMessageV3 var262 = var10000;
+         GeneratedMessageV3 var262 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var262, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var262;
       } else if (Intrinsics.areEqual(var4, HeadUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -4162,7 +4162,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24283.build();
          }
 
-         GeneratedMessageV3 var263 = var10000;
+         GeneratedMessageV3 var263 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var263, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var263;
       } else if (Intrinsics.areEqual(var4, HeadUnitAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -4180,7 +4180,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24285.build();
          }
 
-         GeneratedMessageV3 var264 = var10000;
+         GeneratedMessageV3 var264 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var264, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var264;
       } else if (Intrinsics.areEqual(var4, HeadUnitAddresses.HARDWARE_SOFTWARE_VERSION.getAddress())) {
@@ -4430,7 +4430,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24316.build();
          }
 
-         GeneratedMessageV3 var294 = var10000;
+         GeneratedMessageV3 var294 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var294, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var294;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_CLEAR_DATABASE.getAddress())) {
@@ -4456,7 +4456,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24318.build();
          }
 
-         GeneratedMessageV3 var297 = var10000;
+         GeneratedMessageV3 var297 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var297, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var297;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_CONNECTION_DATA_CHANGED.getAddress())) {
@@ -4486,7 +4486,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24321.build();
          }
 
-         GeneratedMessageV3 var300 = var10000;
+         GeneratedMessageV3 var300 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var300, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var300;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_DISCONNECT.getAddress())) {
@@ -4500,7 +4500,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24322.build();
          }
 
-         GeneratedMessageV3 var301 = var10000;
+         GeneratedMessageV3 var301 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var301, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var301;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_ENABLE_AUTO_RECONNECT.getAddress())) {
@@ -4514,7 +4514,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24323.build();
          }
 
-         GeneratedMessageV3 var302 = var10000;
+         GeneratedMessageV3 var302 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var302, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var302;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_AVAILABLE_DATABASE_SLOTS.getAddress())) {
@@ -4540,7 +4540,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24326.build();
          }
 
-         GeneratedMessageV3 var304 = var10000;
+         GeneratedMessageV3 var304 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var304, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var304;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_BOSCH_DEVICE_INFORMATION_SERVICE.getAddress())) {
@@ -4558,7 +4558,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24328.build();
          }
 
-         GeneratedMessageV3 var305 = var10000;
+         GeneratedMessageV3 var305 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var305, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var305;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_CONFIGURATION_DATA.getAddress())) {
@@ -4576,7 +4576,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24330.build();
          }
 
-         GeneratedMessageV3 var306 = var10000;
+         GeneratedMessageV3 var306 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var306, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var306;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_CONNECTION_DATA.getAddress())) {
@@ -4594,7 +4594,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24332.build();
          }
 
-         GeneratedMessageV3 var307 = var10000;
+         GeneratedMessageV3 var307 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var307, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var307;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_DEVICE_INFORMATION_SERVICE.getAddress())) {
@@ -4612,7 +4612,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24334.build();
          }
 
-         GeneratedMessageV3 var308 = var10000;
+         GeneratedMessageV3 var308 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var308, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var308;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_INITIALIZATION_STATE.getAddress())) {
@@ -4630,7 +4630,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24336.build();
          }
 
-         GeneratedMessageV3 var309 = var10000;
+         GeneratedMessageV3 var309 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var309, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var309;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_GET_PERIPHERAL_FOR_BUTTON_DEVICE.getAddress())) {
@@ -4648,7 +4648,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24338.build();
          }
 
-         GeneratedMessageV3 var310 = var10000;
+         GeneratedMessageV3 var310 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var310, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var310;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_CENTRAL_INITIALIZATION_STATE_CHANGED.getAddress())) {
@@ -4710,7 +4710,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24345.build();
          }
 
-         GeneratedMessageV3 var317 = var10000;
+         GeneratedMessageV3 var317 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var317, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var317;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_DEVICE_ADDRESS.getAddress())) {
@@ -4760,7 +4760,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24351.build();
          }
 
-         GeneratedMessageV3 var322 = var10000;
+         GeneratedMessageV3 var322 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var322, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var322;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.BLE_PERIPHERAL_PAIRING_ENABLED.getAddress())) {
@@ -4822,7 +4822,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var329 = var10000;
+         GeneratedMessageV3 var329 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var329, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var329;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.CANCEL_SOFTWARE_UPDATE_DOWNLOADS.getAddress())) {
@@ -4836,7 +4836,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var330 = var10000;
+         GeneratedMessageV3 var330 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var330, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var330;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.COMPONENT_LOCKED.getAddress())) {
@@ -4926,7 +4926,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24370.build();
          }
 
-         GeneratedMessageV3 var340 = var10000;
+         GeneratedMessageV3 var340 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var340, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var340;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.DOWNLOAD_SOFTWARE_UPDATE_MANIFEST.getAddress())) {
@@ -4944,7 +4944,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24372.build();
          }
 
-         GeneratedMessageV3 var341 = var10000;
+         GeneratedMessageV3 var341 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var341, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var341;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.DRIVE_UNIT_AVAILABLE.getAddress())) {
@@ -4990,7 +4990,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24377.build();
          }
 
-         GeneratedMessageV3 var346 = var10000;
+         GeneratedMessageV3 var346 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var346, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var346;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_IBD.getAddress())) {
@@ -5008,7 +5008,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24379.build();
          }
 
-         GeneratedMessageV3 var347 = var10000;
+         GeneratedMessageV3 var347 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var347, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var347;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_OEM.getAddress())) {
@@ -5026,7 +5026,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24381.build();
          }
 
-         GeneratedMessageV3 var348 = var10000;
+         GeneratedMessageV3 var348 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var348, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var348;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.EXECUTE_INFORMATION_MANAGER_COMMAND_SP.getAddress())) {
@@ -5044,7 +5044,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24383.build();
          }
 
-         GeneratedMessageV3 var349 = var10000;
+         GeneratedMessageV3 var349 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var349, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var349;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.E_SHIFT_AVAILABLE.getAddress())) {
@@ -5138,7 +5138,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var360 = var10000;
+         GeneratedMessageV3 var360 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var360, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var360;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.INSTALL_SOFTWARE_UPDATE.getAddress())) {
@@ -5156,7 +5156,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24396.build();
          }
 
-         GeneratedMessageV3 var361 = var10000;
+         GeneratedMessageV3 var361 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var361, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var361;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.INTERNAL_BATTERY_VOLTAGE.getAddress())) {
@@ -5246,7 +5246,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24407.build();
          }
 
-         GeneratedMessageV3 var371 = var10000;
+         GeneratedMessageV3 var371 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var371, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var371;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.LOCAL_TIME_OFFSET.getAddress())) {
@@ -5288,7 +5288,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24412.build();
          }
 
-         GeneratedMessageV3 var375 = var10000;
+         GeneratedMessageV3 var375 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var375, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var375;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.PART_NUMBER.getAddress())) {
@@ -5350,7 +5350,7 @@ public final class PayloadKt {
             var10000 = Empty.newBuilder().build();
          }
 
-         GeneratedMessageV3 var382 = var10000;
+         GeneratedMessageV3 var382 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var382, "if (isResponse) {\n      \u2026ilder().build()\n        }");
          var10000 = var382;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.REFRESH_SOFTWARE_INSTALLATION_COMPONENT_INFORMATION_STATUS.getAddress())) {
@@ -5436,7 +5436,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24429.build();
          }
 
-         GeneratedMessageV3 var392 = var10000;
+         GeneratedMessageV3 var392 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var392, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var392;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.SI_LA_LED_ENABLED.getAddress())) {
@@ -5510,7 +5510,7 @@ public final class PayloadKt {
             var10000 = $this$decodeJsonPayload_u24lambda_u24438.build();
          }
 
-         GeneratedMessageV3 var400 = var10000;
+         GeneratedMessageV3 var400 = (GeneratedMessageV3) var10000;
          Intrinsics.checkNotNullExpressionValue(var400, "if (isResponse) {\n      \u2026his); build() }\n        }");
          var10000 = var400;
       } else if (Intrinsics.areEqual(var4, RemoteControlAddresses.SYSTEM_LOCKED.getAddress())) {

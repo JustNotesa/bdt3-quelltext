@@ -271,12 +271,27 @@ public class LbtpStateMachine extends AbstractService {
       this.settings = settings;
       this.brcService = brcService;
       this.mcspService = mcspService;
-      this.statechart = new Statechart("LbtpStateMachine", 1, true);
+      this.statechart = LbtpStateMachine.newStatechart("LbtpStateMachine", 1, true);
       this.statechartState = new com.github.klangfarbe.statechart.Metadata();
       this.resourcePullStatuses = new HashMap<>();
       LocalDateTime var10001 = LocalDateTime.now();
       Intrinsics.checkNotNullExpressionValue(var10001, "now()");
       this.lastBrcConnect = var10001;
+   }
+
+   // REKONSTRUIERT: Kotlin kennt keine geprüften Ausnahmen – der Statechart-Konstruktor wirft
+   // StatechartException, im Original-Bytecode ohne Exception-Tabelle (also unverändert weiter).
+   private static Statechart newStatechart(String name, int maxStates, boolean validate) {
+      try {
+         return new Statechart(name, maxStates, validate);
+      } catch (StatechartException e) {
+         throw LbtpStateMachine.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    @Nullable
@@ -352,7 +367,7 @@ public class LbtpStateMachine extends AbstractService {
             this, "WFC2", LbtpState.WaitForComplete, this.statechart
          );
          this.errorOccurred = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ErrorOccurred, this.statechart);
-         Supplier getAllStates = () -> LbtpStateMachine.initStateMachine$lambda$1(this, pushReceived, receivePayload, pullReceived, sendCompletePush, waitForCompletePush, waitForCompletePull);
+         Supplier<Stream<State>> getAllStates = () -> LbtpStateMachine.initStateMachine$lambda$1(this, pushReceived, receivePayload, pullReceived, sendCompletePush, waitForCompletePush, waitForCompletePull);
          new Transition(start, this.idle);
          new Transition(
             this.idle,
@@ -392,8 +407,8 @@ public class LbtpStateMachine extends AbstractService {
          new Transition(waitForCompletePull, this.idle, okEvent, this.createAction(LbtpMessage.Completed.class, new LbtpStateMachine.initStateMachine$15(this)));
          new Transition(this.errorOccurred, this.idle, this.createAction(LbtpMessage.Interrupt.class, new LbtpStateMachine.initStateMachine$16(this)));
          new Transition(this.idle, this.idle, errorEvent);
-         ((Stream)getAllStates.get()).filter(it -> LbtpStateMachine.initStateMachine$lambda$2(this, it)).forEach(s -> LbtpStateMachine.initStateMachine$lambda$3(this, s));
-         ((Stream)getAllStates.get()).forEach(s -> LbtpStateMachine.initStateMachine$lambda$4(this, s));
+         getAllStates.get().filter(it -> LbtpStateMachine.initStateMachine$lambda$2(this, it)).forEach(s -> LbtpStateMachine.initStateMachine$lambda$3(this, s));
+         getAllStates.get().forEach(s -> LbtpStateMachine.initStateMachine$lambda$4(this, s));
          this.statechart.start(this.statechartState);
       } catch (StatechartException var9) {
          StatechartException e = var9;
@@ -735,6 +750,7 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullParameter(data, "data");
       if (this.settings.get(Bes3CommunicationSetting.DebugSaveTransferredFilesToDisk)) {
          try {
+            if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
             Path targetDir = this.fileSystem
                .getTemp()
                .resolve("bdpTransferredFiles")
@@ -855,7 +871,7 @@ public class LbtpStateMachine extends AbstractService {
       this$0.handleUsbMessage(byteBuffer);
    }
 
-   private static final Stream initStateMachine$lambda$1(
+   private static final Stream<State> initStateMachine$lambda$1(
       LbtpStateMachine this$0,
       LbtpStateMachine.LbtpStatemachineState $pushReceived,
       LbtpStateMachine.LbtpStatemachineState $receivePayload,
@@ -882,7 +898,8 @@ public class LbtpStateMachine extends AbstractService {
          $waitForCompletePull,
          this$0.errorOccurred
       };
-      return Stream.of(var7);
+      // Stream.<State>of erzwingt die Varargs-Form (Bytecode: Stream.of([Ljava/lang/Object;)), nicht of(T t)
+      return Stream.<State>of(var7);
    }
 
    private static final boolean initStateMachine$lambda$2(LbtpStateMachine this$0, State it) {
@@ -906,16 +923,20 @@ public class LbtpStateMachine extends AbstractService {
       return this$0.createResourceShouldBePulledCallbacks();
    }
 
-   private static final Either createAction$lambda$12$lambda$8(LbtpStateMachine this$0, Class $clazz, LbtpStateMachine.LbtpParameter it) {
+   private static final <T extends LbtpMessage> Either<StatusCode, T> createAction$lambda$12$lambda$8(
+      LbtpStateMachine this$0, Class<T> $clazz, LbtpStateMachine.LbtpParameter it
+   ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($clazz, "$clazz");
       LbtpMessage msg = it.getMsg();
       return this$0.cast(msg, $clazz);
    }
 
-   private static final Either createAction$lambda$12$lambda$9(Function1 $tmp0, LbtpMessage p0) {
+   private static final <T extends LbtpMessage, R> Either<StatusCode, R> createAction$lambda$12$lambda$9(
+      Function1<? super T, ? extends Either<StatusCode, R>> $tmp0, T p0
+   ) {
       Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
-      return (Either)$tmp0.invoke(p0);
+      return $tmp0.invoke(p0);
    }
 
    private static final void createAction$lambda$12$lambda$10(LbtpStateMachine this$0, Exception $creationStackTrace, Parameter $p, StatusCode e) {
@@ -926,19 +947,24 @@ public class LbtpStateMachine extends AbstractService {
       this$0.publishErrorOccurred(true, $creationStackTrace, e, $p);
    }
 
-   private static final void createAction$lambda$12$lambda$11(Function3 $fr, com.github.klangfarbe.statechart.Metadata $m, Parameter $p, Object r) {
+   private static final <R> void createAction$lambda$12$lambda$11(
+      Function3<? super com.github.klangfarbe.statechart.Metadata, ? super Parameter, ? super R, Unit> $fr,
+      com.github.klangfarbe.statechart.Metadata $m,
+      Parameter $p,
+      R r
+   ) {
       Intrinsics.checkNotNullParameter($fr, "$fr");
       Intrinsics.checkNotNullParameter($m, "$m");
       Intrinsics.checkNotNullParameter($p, "$p");
       $fr.invoke($m, $p, r);
    }
 
-   private static final void createAction$lambda$12(
+   private static final <T extends LbtpMessage, R> void createAction$lambda$12(
       LbtpStateMachine this$0,
-      Function1 $f,
-      Class $clazz,
+      Function1<? super T, ? extends Either<StatusCode, R>> $f,
+      Class<T> $clazz,
       Exception $creationStackTrace,
-      Function3 $fr,
+      Function3<? super com.github.klangfarbe.statechart.Metadata, ? super Parameter, ? super R, Unit> $fr,
       com.github.klangfarbe.statechart.Metadata m,
       Parameter p
    ) {
@@ -950,9 +976,12 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullParameter(m, "m");
       Intrinsics.checkNotNullParameter(p, "p");
       this$0.castParameter(p)
-         .andThen(it -> LbtpStateMachine.createAction$lambda$12$lambda$8(this, clazz, it))
-         .andThen(LbtpStateMachine::createAction$lambda$12$lambda$9)
-         .handle(LbtpStateMachine::createAction$lambda$12$lambda$10, LbtpStateMachine::createAction$lambda$12$lambda$11);
+         .andThen(it -> LbtpStateMachine.createAction$lambda$12$lambda$8(this$0, $clazz, it))
+         .andThen(it -> LbtpStateMachine.createAction$lambda$12$lambda$9($f, it))
+         .handle(
+            e -> LbtpStateMachine.createAction$lambda$12$lambda$10(this$0, $creationStackTrace, p, e),
+            r -> LbtpStateMachine.createAction$lambda$12$lambda$11($fr, m, p, r)
+         );
    }
 
    private static final Either checkPushMessage$lambda$14() {
@@ -1260,7 +1289,11 @@ public class LbtpStateMachine extends AbstractService {
       private final LbtpState lbtpState;
       final LbtpStateMachine this$0;
 
-      public LbtpStatemachineState(@Nullable LbtpStateMachine this$0, @NotNull String name, @Nullable LbtpState lbtpState, Context parent) {
+      // REKONSTRUIERT: State(name, parent) wirft StatechartException (geprüfte Ausnahme). Kotlin
+      // kennt keine geprüften Ausnahmen, deshalb steht im Original-Bytecode keine Exception-Tabelle
+      // und die Ausnahme wird unverändert weitergereicht. In Java muss sie hier deklariert werden –
+      // die einzige Aufrufstelle liegt in initStateMachine() im vorhandenen catch (StatechartException).
+      public LbtpStatemachineState(@Nullable LbtpStateMachine this$0, @NotNull String name, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
          super(name, parent);
          Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
          this.this$0 = this$0;
@@ -1268,7 +1301,7 @@ public class LbtpStateMachine extends AbstractService {
          this.setEntryAction((var1, var2) -> LbtpStateMachine.LbtpStatemachineState._init_$lambda$0(this, var1, var2));
       }
 
-      public LbtpStatemachineState(@NotNull LbtpStateMachine this$0, @Nullable LbtpState lbtpState, Context parent) {
+      public LbtpStatemachineState(@NotNull LbtpStateMachine this$0, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
          this(this$0, lbtpState.name(), lbtpState, parent);
          Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
       }

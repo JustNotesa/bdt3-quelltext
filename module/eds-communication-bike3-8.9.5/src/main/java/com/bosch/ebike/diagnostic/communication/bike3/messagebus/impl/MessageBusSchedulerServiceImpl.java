@@ -52,7 +52,9 @@ import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.channels.Channel;
+import kotlinx.coroutines.channels.ChannelIterator;
 import kotlinx.coroutines.channels.ChannelsKt;
+import kotlinx.coroutines.channels.ReceiveChannel;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.StateFlow;
@@ -211,7 +213,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       MessageBusSchedulerServiceImpl var5 = this;
       int $i$a$$also$MessageBusSchedulerServiceImpl$fallbackComponentState$1 = 0;
       it.setRetryCount(16777215);
-      var5.fallbackComponentState = var2;
+      this.fallbackComponentState = var2;
       this.componentStates = new LinkedHashMap<>();
       this.maxRetriesPerComponent = Bes3CommunicationSetting.MaxRetryCountPerComponent.getDefaultValue().longValue();
       this.maxRetriesPerRequest = Bes3CommunicationSetting.MaxRetryCountPerRequest.getDefaultValue().longValue();
@@ -321,7 +323,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       Either var5;
       try {
          int $i$a$$safe$MessageBusSchedulerServiceImpl$receiveRequest$1 = 0;
-         var5 = this.receiveRequest(r.toSuspend());
+         var5 = this.callReceiveRequest(r);
       } catch (InterruptedException e$iv) {
          Thread.currentThread().interrupt();
          String msg$iv = "call was interrupted";
@@ -351,29 +353,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       try {
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$MessageBusSchedulerServiceImpl$receiveRequest$2 = 0;
-         if (r.getInForeground()) {
-            MutableStateFlow $this$update$iv = this._openRequests;
-            int $i$f$update = 0;
-
-            Object prevValue$iv;
-            Object nextValue$iv;
-            do {
-               prevValue$iv = $this$update$iv.getValue();
-               nextValue$iv = ((Number)prevValue$iv).intValue();
-               int $i$a$$update$MessageBusSchedulerServiceImpl$receiveRequest$2$1 = 0;
-               nextValue$iv = nextValue$iv + 1;
-            } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
-         }
-
-         RequestSuspend var18 = r;
-         RequestSuspend var19 = var18;
-         MessageBusSchedulerServiceImpl var13 = this;
-         int $i$a$$also$MessageBusSchedulerServiceImpl$receiveRequest$2$2 = 0;
-         var19.setSequence(this.getComponentState(r.getDp()).getSequence());
-         var13.receiveInternalRequest(var18);
-         Either var23 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var23, "right(actual())");
-         var14 = var23;
+         var14 = this.doReceiveRequest(r);
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
@@ -389,6 +369,45 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       }
 
       return var14;
+   }
+
+   // REKONSTRUIERT aus Bytecode: Original-Exception-Tabelle
+   //   [14,28) -> InterruptedException, [14,28) -> Throwable
+   // In Kotlin sind geprueffte Ausnahmen nicht existent, daher ist der Aufruf in Java
+   // sonst nicht kompilierbar. Die Hilfsmethode deklariert InterruptedException, damit
+   // der Catch-Block erhalten bleibt und genau dieselbe Ausnahme behandelt wird.
+   private Either callReceiveRequest(Request<?> r) throws InterruptedException {
+      return this.receiveRequest(r.toSuspend());
+   }
+
+   // REKONSTRUIERT aus Bytecode: Original-Exception-Tabelle
+   //   [20,142) -> InterruptedException, [20,142) -> Throwable
+   // (entspricht dem Original-Try-Body von receiveRequest(RequestSuspend))
+   private Either doReceiveRequest(RequestSuspend<?> r) throws InterruptedException {
+      int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
+      int $i$a$$safeWrap$MessageBusSchedulerServiceImpl$receiveRequest$2 = 0;
+      if (r.getInForeground()) {
+         MutableStateFlow<Integer> $this$update$iv = this._openRequests;
+         int $i$f$update = 0;
+
+         Integer prevValue$iv;
+         Integer nextValue$iv;
+         do {
+            prevValue$iv = $this$update$iv.getValue();
+            int $i$a$$update$MessageBusSchedulerServiceImpl$receiveRequest$2$1 = 0;
+            nextValue$iv = ((Number)prevValue$iv).intValue() + 1;
+         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
+      }
+
+      RequestSuspend var18 = r;
+      RequestSuspend var19 = var18;
+      MessageBusSchedulerServiceImpl var13 = this;
+      int $i$a$$also$MessageBusSchedulerServiceImpl$receiveRequest$2$2 = 0;
+      var19.setSequence(this.getComponentState(r.getDp()).getSequence());
+      var13.receiveInternalRequest(var18);
+      Either var23 = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(var23, "right(actual())");
+      return var23;
    }
 
    private final <T> Object handleRequest(RequestSuspend<T> r, Continuation<? super Boolean> var2) {
@@ -496,7 +515,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       Object var12;
       MessageBusSchedulerServiceImpl var14;
       RequestSuspend var16;
-      ReadableDataPoint var23;
+      Object var23;
       label97: {
          label98: {
             Object $result = $continuation.result;
@@ -513,12 +532,12 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   if (var6 instanceof RequestSuspend.ReadRequest) {
                      var16 = r;
                      var14 = this;
-                     var23 = ((RequestSuspend.ReadRequest)r).getDp();
+                     ReadableDataPoint var25dp = ((RequestSuspend.ReadRequest)r).getDp();
                      $continuation.L$0 = var14;
                      $continuation.L$1 = var16;
                      $continuation.J$0 = startTime;
                      $continuation.label = 1;
-                     var23 = (ReadableDataPoint)ReadableDataPoint.read$KLykuaI$default(var23, 0L, 1, $continuation, 1, null);
+                     var23 = (Object)ReadableDataPoint.read$KLykuaI$default(var25dp, 0L, 1, $continuation, 1, null);
                      if (var23 == var12) {
                         return var12;
                      }
@@ -562,7 +581,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   var16 = (RequestSuspend)$continuation.L$1;
                   var14 = (MessageBusSchedulerServiceImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var23 = (ReadableDataPoint)$result;
+                  var23 = $result;
                   break label97;
                case 2:
                   ResultKt.throwOnFailure($result);
@@ -897,10 +916,14 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
       Object $result = $continuation.result;
       Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
+
+            // REKONSTRUIERT aus Bytecode: Original-Exception-Tabelle
+            //   [97,157) -> MessageBusException   (Aufruf von CallableDataPoint.invoke)
+            //   [166,178) -> MessageBusException  (Wiederaufnahme, label 1)
+            Object var10000;
 
             try {
                CallableDataPoint var11 = r.getDp();
@@ -914,7 +937,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   DurationUnit.MILLISECONDS
                );
                $continuation.label = 1;
-               var10000 = CallableDataPoint.invoke$WPwdCS8$default(var11, var10001, var10002, 1, false, $continuation, 8, null);
+               var10000 = dispatch$callDp$invoke(var11, var10001, var10002, $continuation);
             } catch (MessageBusException e) {
                return new Failure(e.getStatusCode());
             }
@@ -922,27 +945,36 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             if (var10000 == var7) {
                return var7;
             }
-            break;
+
+            // Der Cast auf Result (Bytecode-Offset 174) faengt nur MessageBusException;
+            // eine ClassCastException bleibt ungefaengt und wird weitergereicht.
+            return (Result<T>)var10000;
          case 1:
             try {
-               ResultKt.throwOnFailure($result);
-               var10000 = $result;
-               break;
+               return dispatch$callDp$resume($result);
             } catch (MessageBusException var10) {
                return new Failure(var10.getStatusCode());
             }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
+   }
 
-      Result var3;
-      try {
-         var3 = (Result)var10000;
-      } catch (MessageBusException var8) {
-         var3 = new Failure(var8.getStatusCode());
-      }
+   // REKONSTRUIERT aus Bytecode: MessageBusException ist in Kotlin eine ungeprueffte Ausnahme.
+   // Die Hilfsmethode deklariert sie, damit die Catch-Bloecke in Java zulaessig bleiben und
+   // weiterhin ausschliesslich MessageBusException abfangen.
+   private static Object dispatch$callDp$invoke(
+      CallableDataPoint dp, Object arg, long timeout, Continuation cont
+   ) throws MessageBusException {
+      return CallableDataPoint.invoke$WPwdCS8$default(dp, arg, timeout, 1, false, cont, 8, null);
+   }
 
-      return var3;
+   // REKONSTRUIERT aus Bytecode: die Wiederaufnahme (label 1) liegt im Original-Bytecode
+   // im Exception-Bereich [166,178) -> MessageBusException. ResultKt.throwOnFailure kann
+   // genau diese Ausnahme weiterreichen, daher muss sie hier deklariert werden.
+   private static <T> Result<T> dispatch$callDp$resume(Object $result) throws MessageBusException {
+      ResultKt.throwOnFailure($result);
+      return (Result<T>)$result;
    }
 
    private static final String dispatch$lambda$11(RequestSuspend $r) {
@@ -1288,149 +1320,81 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object param1) {
-         // $VF: Couldn't be decompiled
-         // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-         // java.lang.RuntimeException: parsing failure!
-         //   at org.jetbrains.java.decompiler.modules.decompiler.decompose.DomHelper.parseGraph(DomHelper.java:211)
-         //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:174)
-         //
-         // Bytecode:
-         // 000: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-         // 003: astore 14
-         // 005: aload 0
-         // 006: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.label I
-         // 009: tableswitch 257 0 1 23 112
-         // 020: aload 1
-         // 021: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-         // 024: aload 0
-         // 025: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-         // 028: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$getDataQueue$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;)Lkotlinx/coroutines/channels/Channel;
-         // 02b: checkcast kotlinx/coroutines/channels/ReceiveChannel
-         // 02e: astore 2
-         // 02f: aload 0
-         // 030: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-         // 033: astore 3
-         // 034: bipush 0
-         // 035: istore 4
-         // 037: aload 2
-         // 038: astore 5
-         // 03a: bipush 0
-         // 03b: istore 6
-         // 03d: nop
-         // 03e: aconst_null
-         // 03f: astore 7
-         // 041: nop
-         // 042: aload 5
-         // 044: astore 8
-         // 046: bipush 0
-         // 047: istore 9
-         // 049: aload 8
-         // 04b: invokeinterface kotlinx/coroutines/channels/ReceiveChannel.iterator ()Lkotlinx/coroutines/channels/ChannelIterator; 1
-         // 050: astore 10
-         // 052: aload 10
-         // 054: aload 0
-         // 055: aload 0
-         // 056: aload 3
-         // 057: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$0 Ljava/lang/Object;
-         // 05a: aload 0
-         // 05b: aload 5
-         // 05d: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$1 Ljava/lang/Object;
-         // 060: aload 0
-         // 061: aload 10
-         // 063: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$2 Ljava/lang/Object;
-         // 066: aload 0
-         // 067: bipush 1
-         // 068: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.label I
-         // 06b: invokeinterface kotlinx/coroutines/channels/ChannelIterator.hasNext (Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 2
-         // 070: dup
-         // 071: aload 14
-         // 073: if_acmpne 0a5
-         // 076: aload 14
-         // 078: areturn
-         // 079: bipush 0
-         // 07a: istore 4
-         // 07c: bipush 0
-         // 07d: istore 6
-         // 07f: bipush 0
-         // 080: istore 9
-         // 082: aload 0
-         // 083: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$2 Ljava/lang/Object;
-         // 086: checkcast kotlinx/coroutines/channels/ChannelIterator
-         // 089: astore 10
-         // 08b: aconst_null
-         // 08c: astore 7
-         // 08e: aload 0
-         // 08f: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$1 Ljava/lang/Object;
-         // 092: checkcast kotlinx/coroutines/channels/ReceiveChannel
-         // 095: astore 5
-         // 097: aload 0
-         // 098: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1.L$0 Ljava/lang/Object;
-         // 09b: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl
-         // 09e: astore 3
-         // 09f: nop
-         // 0a0: aload 1
-         // 0a1: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-         // 0a4: aload 1
-         // 0a5: checkcast java/lang/Boolean
-         // 0a8: invokevirtual java/lang/Boolean.booleanValue ()Z
-         // 0ab: ifeq 0e5
-         // 0ae: aload 10
-         // 0b0: invokeinterface kotlinx/coroutines/channels/ChannelIterator.next ()Ljava/lang/Object; 1
-         // 0b5: astore 11
-         // 0b7: aload 11
-         // 0b9: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend
-         // 0bc: astore 12
-         // 0be: bipush 0
-         // 0bf: istore 13
-         // 0c1: aload 3
-         // 0c2: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$getScope (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;)Lkotlinx/coroutines/CoroutineScope;
-         // 0c5: aload 3
-         // 0c6: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$getIo (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;)Lkotlinx/coroutines/CoroutineDispatcher;
-         // 0c9: checkcast kotlin/coroutines/CoroutineContext
-         // 0cc: aconst_null
-         // 0cd: new com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1
-         // 0d0: dup
-         // 0d1: aload 3
-         // 0d2: aload 12
-         // 0d4: aconst_null
-         // 0d5: invokespecial com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.<init> (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend;Lkotlin/coroutines/Continuation;)V
-         // 0d8: checkcast kotlin/jvm/functions/Function2
-         // 0db: bipush 2
-         // 0dc: aconst_null
-         // 0dd: invokestatic kotlinbruecke/KotlinBruecke.BuildersKt_launch$default (Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
-         // 0e0: pop
-         // 0e1: nop
-         // 0e2: goto 052
-         // 0e5: nop
-         // 0e6: aload 5
-         // 0e8: aload 7
-         // 0ea: invokestatic kotlinx/coroutines/channels/ChannelsKt.cancelConsumed (Lkotlinx/coroutines/channels/ReceiveChannel;Ljava/lang/Throwable;)V
-         // 0ed: goto 105
-         // 0f0: astore 8
-         // 0f2: aload 8
-         // 0f4: astore 7
-         // 0f6: aload 8
-         // 0f8: athrow
-         // 0f9: astore 8
-         // 0fb: aload 5
-         // 0fd: aload 7
-         // 0ff: invokestatic kotlinx/coroutines/channels/ChannelsKt.cancelConsumed (Lkotlinx/coroutines/channels/ReceiveChannel;Ljava/lang/Throwable;)V
-         // 102: aload 8
-         // 104: athrow
-         // 105: nop
-         // 106: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-         // 109: areturn
-         // 10a: new java/lang/IllegalStateException
-         // 10d: dup
-         // 10e: ldc "call to 'resume' before 'invoke' with coroutine"
-         // 110: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-         // 113: athrow
-         // try (24 -> 47): 111 java/lang/Throwable
-         // try (72 -> 107): 111 java/lang/Throwable
-         // try (24 -> 47): 116 null
-         // try (72 -> 107): 116 null
-         // try (111 -> 116): 116 null
-         // try (116 -> 117): 116 null
+         // REKONSTRUIERT aus Bytecode
+         // Kotlin-Coroutine-Zustandsautomat des SuspendLambdas (label 0 = Start,
+         // label 1 = nach dem Aufruf von ChannelIterator.hasNext() fortgesetzt).
+         // Entspricht dem inlineden kotlinx.coroutines.channels.consumeEach:
+         //   for (r in dataQueue) scope.launch(io) { … }
+         // mit try/catch (Throwable) und abschließendem cancelConsumed(channel, cause).
+         Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         ReceiveChannel var2;
+         MessageBusSchedulerServiceImpl var3;
+         ChannelIterator var10;
+         Throwable var7 = null;
+         Object var11 = null;
+         boolean var12 = false;
+
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure(param1);
+               var2 = (ReceiveChannel)MessageBusSchedulerServiceImpl.access$getDataQueue$p(this.this$0);
+               var3 = this.this$0;
+               var10 = var2.iterator();
+               break;
+            case 1:
+               var10 = (ChannelIterator)this.L$2;
+               var7 = null;
+               var2 = (ReceiveChannel)this.L$1;
+               var3 = (MessageBusSchedulerServiceImpl)this.L$0;
+               ResultKt.throwOnFailure(param1);
+               var11 = param1;
+               var12 = true;
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         try {
+            while (true) {
+               if (!var12) {
+                  this.L$0 = var3;
+                  this.L$1 = var2;
+                  this.L$2 = var10;
+                  this.label = 1;
+                  Object var13 = var10.hasNext(this);
+                  if (var13 == var9) {
+                     return var9;
+                  }
+
+                  var11 = var13;
+               }
+
+               var12 = false;
+               if (!((Boolean)var11).booleanValue()) {
+                  break;
+               }
+
+               Object var14 = var10.next();
+               RequestSuspend var15 = (RequestSuspend)var14;
+               KotlinBruecke.BuildersKt_launch$default(
+                  MessageBusSchedulerServiceImpl.access$getScope(var3),
+                  MessageBusSchedulerServiceImpl.access$getIo(var3),
+                  null,
+                  new MessageBusSchedulerServiceImpl.doInit$1.$1$1(var3, var15, null),
+                  2,
+                  null
+               );
+            }
+         } catch (Throwable var16) {
+            var7 = var16;
+            ChannelsKt.cancelConsumed(var2, var7);
+            throw var16;
+         }
+
+         // Im Original-Bytecode liegt das abschließende cancelConsumed ausserhalb des
+         // geschuetzten Exception-Bereichs [159,230) – hier ebenfalls ausserhalb des try.
+         ChannelsKt.cancelConsumed(var2, var7);
+         return Unit.INSTANCE;
       }
 
       @NotNull
@@ -1477,167 +1441,98 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object param1) {
-            // $VF: Couldn't be decompiled
-            // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-            // java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-            //   at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
-            //   at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
-            //   at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
-            //   at java.base/java.util.Objects.checkIndex(Objects.java:365)
-            //   at java.base/java.util.ArrayList.remove(ArrayList.java:552)
-            //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.removeExceptionInstructionsEx(FinallyProcessor.java:1065)
-            //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.verifyFinallyEx(FinallyProcessor.java:566)
-            //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.iterateGraph(FinallyProcessor.java:90)
-            //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:185)
-            //
-            // Bytecode:
-            // 000: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-            // 003: astore 9
-            // 005: aload 0
-            // 006: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.label I
-            // 009: tableswitch 281 0 2 27 107 183
-            // 024: aload 1
-            // 025: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-            // 028: aload 0
-            // 029: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-            // 02c: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$getMaximumParallelRequests$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;)Lkotlinx/coroutines/sync/Semaphore;
-            // 02f: dup
-            // 030: ifnonnull 03a
-            // 033: pop
-            // 034: ldc "maximumParallelRequests"
-            // 036: invokestatic kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException (Ljava/lang/String;)V
-            // 039: aconst_null
-            // 03a: astore 3
-            // 03b: aload 0
-            // 03c: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-            // 03f: astore 4
-            // 041: aload 0
-            // 042: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.$r Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend;
-            // 045: astore 5
-            // 047: bipush 0
-            // 048: istore 6
-            // 04a: nop
-            // 04b: aload 3
-            // 04c: aload 0
-            // 04d: checkcast kotlin/coroutines/Continuation
-            // 050: aload 0
-            // 051: aload 3
-            // 052: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$0 Ljava/lang/Object;
-            // 055: aload 0
-            // 056: aload 4
-            // 058: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$1 Ljava/lang/Object;
-            // 05b: aload 0
-            // 05c: aload 5
-            // 05e: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$2 Ljava/lang/Object;
-            // 061: aload 0
-            // 062: bipush 1
-            // 063: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.label I
-            // 066: invokeinterface kotlinx/coroutines/sync/Semaphore.acquire (Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 2
-            // 06b: dup
-            // 06c: aload 9
-            // 06e: if_acmpne 096
-            // 071: aload 9
-            // 073: areturn
-            // 074: bipush 0
-            // 075: istore 6
-            // 077: aload 0
-            // 078: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$2 Ljava/lang/Object;
-            // 07b: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend
-            // 07e: astore 5
-            // 080: aload 0
-            // 081: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$1 Ljava/lang/Object;
-            // 084: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl
-            // 087: astore 4
-            // 089: aload 0
-            // 08a: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$0 Ljava/lang/Object;
-            // 08d: checkcast kotlinx/coroutines/sync/Semaphore
-            // 090: astore 3
-            // 091: aload 1
-            // 092: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-            // 095: aload 1
-            // 096: pop
-            // 097: nop
-            // 098: bipush 0
-            // 099: istore 7
-            // 09b: aload 4
-            // 09d: aload 5
-            // 09f: aload 0
-            // 0a0: aload 0
-            // 0a1: aload 3
-            // 0a2: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$0 Ljava/lang/Object;
-            // 0a5: aload 0
-            // 0a6: aconst_null
-            // 0a7: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$1 Ljava/lang/Object;
-            // 0aa: aload 0
-            // 0ab: aconst_null
-            // 0ac: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$2 Ljava/lang/Object;
-            // 0af: aload 0
-            // 0b0: bipush 2
-            // 0b1: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.label I
-            // 0b4: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$handleRequest (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-            // 0b7: dup
-            // 0b8: aload 9
-            // 0ba: if_acmpne 0d4
-            // 0bd: aload 9
-            // 0bf: areturn
-            // 0c0: bipush 0
-            // 0c1: istore 6
-            // 0c3: bipush 0
-            // 0c4: istore 7
-            // 0c6: aload 0
-            // 0c7: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.L$0 Ljava/lang/Object;
-            // 0ca: checkcast kotlinx/coroutines/sync/Semaphore
-            // 0cd: astore 3
-            // 0ce: nop
-            // 0cf: aload 1
-            // 0d0: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-            // 0d3: aload 1
-            // 0d4: checkcast java/lang/Boolean
-            // 0d7: invokevirtual java/lang/Boolean.booleanValue ()Z
-            // 0da: istore 8
-            // 0dc: aload 3
-            // 0dd: invokeinterface kotlinx/coroutines/sync/Semaphore.release ()V 1
-            // 0e2: iload 8
-            // 0e4: goto 0f2
-            // 0e7: astore 8
-            // 0e9: aload 3
-            // 0ea: invokeinterface kotlinx/coroutines/sync/Semaphore.release ()V 1
-            // 0ef: aload 8
-            // 0f1: athrow
-            // 0f2: istore 2
-            // 0f3: aload 0
-            // 0f4: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-            // 0f7: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl.access$getScope (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;)Lkotlinx/coroutines/CoroutineScope;
-            // 0fa: aconst_null
-            // 0fb: aconst_null
-            // 0fc: new com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1$$1
-            // 0ff: dup
-            // 100: iload 2
-            // 101: ifeq 108
-            // 104: bipush 1
-            // 105: goto 109
-            // 108: bipush 0
-            // 109: aload 0
-            // 10a: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.$r Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend;
-            // 10d: aload 0
-            // 10e: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;
-            // 111: aconst_null
-            // 112: invokespecial com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl$doInit$1$$1$1$$1.<init> (ZLcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/RequestSuspend;Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/MessageBusSchedulerServiceImpl;Lkotlin/coroutines/Continuation;)V
-            // 115: checkcast kotlin/jvm/functions/Function2
-            // 118: bipush 3
-            // 119: aconst_null
-            // 11a: invokestatic kotlinbruecke/KotlinBruecke.BuildersKt_launch$default (Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/Job;
-            // 11d: pop
-            // 11e: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-            // 121: areturn
-            // 122: new java/lang/IllegalStateException
-            // 125: dup
-            // 126: ldc "call to 'resume' before 'invoke' with coroutine"
-            // 128: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-            // 12b: athrow
-            // try (65 -> 84): 108 null
-            // try (97 -> 104): 108 null
-            // try (108 -> 109): 108 null
+            // REKONSTRUIERT aus Bytecode
+            // Kotlin-Coroutine-Zustandsautomat des SuspendLambdas (label 0 = Start,
+            // label 1 = nach Semaphore.acquire() fortgesetzt, label 2 = nach handleRequest() fortgesetzt).
+            // Entspricht dem inlineden kotlinx.coroutines.sync.withPermit:
+            //   val removed = maximumParallelRequests.withPermit { handleRequest(r) }
+            //   scope.launch { if (removed && r.inForeground) _openRequests.update { it - 1 } }
+            // Original-Exception-Tabelle (Typ "any"):
+            //   [151,183) -> release() + Rethrow   (Aufruf handleRequest)
+            //   [206,220) -> release() + Rethrow   (Wiederaufnahme label 2 inkl. Cast auf Boolean)
+            Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Semaphore var3;
+            MessageBusSchedulerServiceImpl var4;
+            RequestSuspend<?> var5;
+            Object var8 = null;
+
+            switch (this.label) {
+               case 0:
+                  ResultKt.throwOnFailure(param1);
+                  var3 = MessageBusSchedulerServiceImpl.access$getMaximumParallelRequests$p(this.this$0);
+                  if (var3 == null) {
+                     Intrinsics.throwUninitializedPropertyAccessException("maximumParallelRequests");
+                     var3 = null;
+                  }
+
+                  var4 = this.this$0;
+                  var5 = this.$r;
+                  this.L$0 = var3;
+                  this.L$1 = var4;
+                  this.L$2 = var5;
+                  this.label = 1;
+                  Object var6 = var3.acquire(this);
+                  if (var6 == var9) {
+                     return var9;
+                  }
+               case 1:
+                  // Fallthrough entspricht dem Bytecode: wird nicht suspendiert, laeuft der
+                  // Zustandsautomat bei Offset 116 (case 1) weiter.
+                  var5 = (RequestSuspend<?>)this.L$2;
+                  var4 = (MessageBusSchedulerServiceImpl)this.L$1;
+                  var3 = (Semaphore)this.L$0;
+                  ResultKt.throwOnFailure(param1);
+
+                  try {
+                     this.L$0 = var3;
+                     this.L$1 = null;
+                     this.L$2 = null;
+                     this.label = 2;
+                     Object var10 = MessageBusSchedulerServiceImpl.access$handleRequest(var4, var5, this);
+                     if (var10 == var9) {
+                        return var9;
+                     }
+
+                     var8 = var10;
+                  } catch (Throwable var11) {
+                     var3.release();
+                     throw var11;
+                  }
+                  break;
+               case 2:
+                  var3 = (Semaphore)this.L$0;
+
+                  try {
+                     ResultKt.throwOnFailure(param1);
+                     var8 = param1;
+                  } catch (Throwable var12) {
+                     var3.release();
+                     throw var12;
+                  }
+                  break;
+               default:
+                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+
+            boolean removed;
+
+            try {
+               removed = ((Boolean)var8).booleanValue();
+            } catch (Throwable var13) {
+               var3.release();
+               throw var13;
+            }
+
+            var3.release();
+            KotlinBruecke.BuildersKt_launch$default(
+               MessageBusSchedulerServiceImpl.access$getScope(this.this$0),
+               null,
+               null,
+               new MessageBusSchedulerServiceImpl.doInit$1.$1$1.$1(removed, this.$r, this.this$0, null),
+               3,
+               null
+            );
+            return Unit.INSTANCE;
          }
 
          @NotNull
@@ -1692,12 +1587,11 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                         int $i$f$update = 0;
 
                         Object prevValue$iv;
-                        Object nextValue$iv;
+                        Integer nextValue$iv;
                         do {
                            prevValue$iv = $this$update$iv.getValue();
-                           nextValue$iv = ((Number)prevValue$iv).intValue();
                            int $i$a$$update$MessageBusSchedulerServiceImpl$doInit$1$1$1$1$1 = 0;
-                           nextValue$iv = Boxing.boxInt(nextValue$iv - 1);
+                           nextValue$iv = Boxing.boxInt(((Number)prevValue$iv).intValue() - 1);
                         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
                      }
 

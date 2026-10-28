@@ -120,7 +120,7 @@ public final class SequenceNumberStore {
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var10000 = var14.receive($continuation);
+      Object var10000 = ((Channel)var14).receive($continuation);
       return var10000 == var10 ? var10 : var10000;
    }
 

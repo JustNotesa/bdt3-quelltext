@@ -287,7 +287,8 @@ public abstract sealed class LbtpMessage
       public final LbtpMessage deserialize(@NotNull ByteBuffer buffer) {
          Intrinsics.checkNotNullParameter(buffer, "buffer");
          LbtpType var10000 = LbtpType.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
-         return switch (var10000 == null ? -1 : LbtpMessage.Companion.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         // WhenMappings liegt in Companion; der einfache Name vermeidet die Mehrdeutigkeit mit dem Feld LbtpMessage.Companion
+         return switch (var10000 == null ? -1 : WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
             case -1 -> null;
             default -> throw new NoWhenBranchMatchedException();
             case 1 -> {

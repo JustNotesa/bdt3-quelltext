@@ -53,7 +53,9 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
       return invoke$WPwdCS8$suspendImpl(this, (A)argument, timeout, maxAttempts, retryOnTimeout, $completion);
    }
 
-   static Object invoke$WPwdCS8$suspendImpl(
+   // Statische Methode: eigene Typvariablen (Interfaces dürfen die eigenen Typvariablen nicht
+   // in statischen Methoden verwenden); Erasure bleibt (CallableDataPoint, Object, long, int, boolean, Continuation).
+   static <A, R> Object invoke$WPwdCS8$suspendImpl(
       CallableDataPoint<A, R> $this, A argument, long timeout, int maxAttempts, boolean retryOnTimeout, Continuation<? super Result<R>> $completion
    ) {
       return $this.getAppGateway().sendRpcRequest$WPi__2c$MessageBus($this, argument, timeout, maxAttempts, retryOnTimeout, $completion);

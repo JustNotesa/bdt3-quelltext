@@ -111,16 +111,17 @@ public final class AppBrokerImpl implements Broker {
       Intrinsics.checkNotNullParameter(defaultGateway, "defaultGateway");
       Intrinsics.checkNotNullParameter(sequenceNumberStore, "sequenceNumberStore");
       Intrinsics.checkNotNullParameter(log, "log");
-      ((AppBrokerImpl)$this$TAG$iv).address = address;
-      ((AppBrokerImpl)$this$TAG$iv).defaultGateway = defaultGateway;
-      ((AppBrokerImpl)$this$TAG$iv).sequenceNumberStore = sequenceNumberStore;
-      ((AppBrokerImpl)$this$TAG$iv).log = log;
-      ((AppBrokerImpl)$this$TAG$iv).gateways = new LinkedHashMap<>();
-      ((AppBrokerImpl)$this$TAG$iv).subscriptions = new ConcurrentHashMap<>();
+      // REKONSTRUIERT: Vineflower-Emissionsartefakt "$this$TAG$iv" -> Zuweisung an this
+      this.address = address;
+      this.defaultGateway = defaultGateway;
+      this.sequenceNumberStore = sequenceNumberStore;
+      this.log = log;
+      this.gateways = new LinkedHashMap<>();
+      this.subscriptions = new ConcurrentHashMap<>();
       int $i$f$getTAG = 0;
       String var10001 = AppBrokerImpl.class.getSimpleName();
       Intrinsics.checkNotNullExpressionValue(var10001, "T::class.java.simpleName");
-      ((AppBrokerImpl)$this$TAG$iv).tag = var10001;
+      this.tag = var10001;
    }
 
    public AppBrokerImpl(Address var1, Address var2, SequenceNumberStore var3, Logger var4, int var5, DefaultConstructorMarker var6) {
@@ -240,7 +241,7 @@ public final class AppBrokerImpl implements Broker {
             ResultKt.throwOnFailure($result);
             return Unit.INSTANCE;
          case 5:
-            int $i$f$forEach = 0;
+            int $i$f$forEachx = 0;
             int $i$a$$forEach$AppBrokerImpl$handleMessageFromGateway$2 = 0;
             var6 = (Iterator)$continuation.L$2;
             message = (Message)$continuation.L$1;
@@ -444,7 +445,7 @@ public final class AppBrokerImpl implements Broker {
       Map $this$getOrPut$iv = this.subscriptions;
       int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(destination);
-      Object var7;
+      Set<Address> var7;
       if (value$iv == null) {
          int $i$a$$getOrPut$AppBrokerImpl$getSubscriptionsForDataPoint$1 = 0;
          var7 = ConcurrentHashMap.newKeySet();
@@ -479,7 +480,7 @@ public final class AppBrokerImpl implements Broker {
       $i$f$map = 0;
       Iterator var18 = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Address var10000;
       while (true) {
          if (var18.hasNext()) {
             Object element$iv = var18.next();

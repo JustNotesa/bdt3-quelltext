@@ -23,6 +23,7 @@ import kotlinbruecke.KotlinBruecke;
 import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.TimeoutCancellationException;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -72,13 +73,146 @@ public final class SendAndAwaitResponseWithRetryKt {
       @NotNull Function1<? super RequestMessage, Unit> param6,
       @NotNull Continuation<? super ResponseMessage> param7
    ) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: parsing failure!
-      //   at org.jetbrains.java.decompiler.modules.decompiler.decompose.DomHelper.parseGraph(DomHelper.java:211)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:174)
+      // REKONSTRUIERT aus Bytecode
       //
-      // Bytecode:
+      // Zustandsmaschine (ContinuationImpl): label 0 = Eintritt, 1 = nach withTimeout, 2 = nach delay.
+      // Die Zustände 3/4/5 sind interne Sprungziele: 3 = Schleifenkopf, 4 = Rumpf (withTimeout),
+      // 5 = nach dem Rumpf (Bedingung prüfen, attempts erhöhen, Backoff abwarten).
+      sendAndAwaitResponseWithRetry$1 $continuation;
+      Object $result;
+      Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      RequestMessage request = null;
+      Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> callbacks = null;
+      Function1<? super RequestMessage, Unit> send = null;
+      ObjectRef<ResponseMessage> responseRef = null;
+      IntRef attemptsRef = null;
+      boolean retryOnTimeout = false;
+      long timeout = 0L;
+      int maxAttempts = 0;
+      int state;
+
+      if (param7 instanceof sendAndAwaitResponseWithRetry$1) {
+         $continuation = (sendAndAwaitResponseWithRetry$1)param7;
+         if (($continuation.label & Integer.MIN_VALUE) != 0) {
+            $continuation.label -= Integer.MIN_VALUE;
+         }
+      } else {
+         $continuation = new sendAndAwaitResponseWithRetry$1(param7);
+      }
+
+      $result = $continuation.result;
+      state = $continuation.label;
+
+      for (;;) {
+         switch (state) {
+            case 0: {
+               ResultKt.throwOnFailure($result);
+               if (param5 < 1 || param5 > MAXIMUM_MAX_ATTEMPTS) {
+                  throw new IllegalArgumentException("maxAttempts must be strictly positive and at most 3");
+               }
+               request = param0;
+               callbacks = param1;
+               send = param6;
+               retryOnTimeout = param2;
+               timeout = param3;
+               maxAttempts = param5;
+               responseRef = new ObjectRef<>();
+               responseRef.element = request.createResponse(ResponseMessageStatusCode.OVERLOADED);
+               attemptsRef = new IntRef();
+               attemptsRef.element = 1;
+               state = 3;
+               break;
+            }
+            case 1: {
+               maxAttempts = $continuation.I$0;
+               timeout = $continuation.J$0;
+               retryOnTimeout = $continuation.Z$0;
+               attemptsRef = (IntRef)$continuation.L$4;
+               responseRef = (ObjectRef<ResponseMessage>)$continuation.L$3;
+               request = (RequestMessage)$continuation.L$2;
+               send = (Function1<? super RequestMessage, Unit>)$continuation.L$1;
+               callbacks = (Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>>)$continuation.L$0;
+               try {
+                  ResultKt.throwOnFailure($result);
+               } catch (TimeoutCancellationException e1) {
+                  responseRef.element = request.createResponse(ResponseMessageStatusCode.TIMEOUT);
+               }
+               state = 5;
+               break;
+            }
+            case 2: {
+               maxAttempts = $continuation.I$0;
+               timeout = $continuation.J$0;
+               retryOnTimeout = $continuation.Z$0;
+               attemptsRef = (IntRef)$continuation.L$4;
+               responseRef = (ObjectRef<ResponseMessage>)$continuation.L$3;
+               request = (RequestMessage)$continuation.L$2;
+               send = (Function1<? super RequestMessage, Unit>)$continuation.L$1;
+               callbacks = (Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>>)$continuation.L$0;
+               ResultKt.throwOnFailure($result);
+               state = 3;
+               break;
+            }
+            case 3: {
+               if (!sendAndAwaitResponseWithRetry_45ZY6uE$shouldRetry(responseRef, retryOnTimeout, attemptsRef, maxAttempts)) {
+                  return responseRef.element;
+               }
+               state = 4;
+               break;
+            }
+            case 4: {
+               try {
+                  $continuation.L$0 = callbacks;
+                  $continuation.L$1 = send;
+                  $continuation.L$2 = request;
+                  $continuation.L$3 = responseRef;
+                  $continuation.L$4 = attemptsRef;
+                  $continuation.Z$0 = retryOnTimeout;
+                  $continuation.J$0 = timeout;
+                  $continuation.I$0 = maxAttempts;
+                  $continuation.label = 1;
+                  Object var15 = KotlinBruecke.TimeoutKt_withTimeout$KLykuaI(
+                     timeout, new sendAndAwaitResponseWithRetry$3(responseRef, callbacks, send, request, null), $continuation
+                  );
+                  if (var15 == var14) {
+                     return var14;
+                  }
+               } catch (TimeoutCancellationException e4) {
+                  responseRef.element = request.createResponse(ResponseMessageStatusCode.TIMEOUT);
+               }
+               state = 5;
+               break;
+            }
+            case 5: {
+               if (!sendAndAwaitResponseWithRetry_45ZY6uE$shouldRetry(responseRef, retryOnTimeout, attemptsRef, maxAttempts)) {
+                  state = 3;
+                  break;
+               }
+               int tmp = attemptsRef.element;
+               attemptsRef.element = tmp + 1;
+               long backoff = KotlinBruecke.Duration_times$UwyO8pc(RETRY_BACKOFF, Math.pow(2.0, attemptsRef.element - 1));
+               $continuation.L$0 = callbacks;
+               $continuation.L$1 = send;
+               $continuation.L$2 = request;
+               $continuation.L$3 = responseRef;
+               $continuation.L$4 = attemptsRef;
+               $continuation.Z$0 = retryOnTimeout;
+               $continuation.J$0 = timeout;
+               $continuation.I$0 = maxAttempts;
+               $continuation.label = 2;
+               Object var13 = KotlinBruecke.DelayKt_delay$VtjQ1oo(backoff, $continuation);
+               if (var13 == var14) {
+                  return var14;
+               }
+               state = 3;
+               break;
+            }
+            default: {
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+         }
+      }
+      // Original-Bytecode:
       // 000: aload 7
       // 002: instanceof com/bosch/ebike/messagebus/message/SendAndAwaitResponseWithRetryKt$sendAndAwaitResponseWithRetry$1
       // 005: ifeq 029
@@ -472,7 +606,7 @@ public final class SendAndAwaitResponseWithRetryKt {
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
          Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         ObjectRef var12;
+         ObjectRef<ResponseMessage> var12;
          Object var10000;
          switch (this.label) {
             case 0: {
@@ -493,8 +627,8 @@ public final class SendAndAwaitResponseWithRetryKt {
                cancellable$iv.initCancellability();
                CancellableContinuation continuation = cancellable$iv;
                int $i$a$$suspendCancellableCoroutine$SendAndAwaitResponseWithRetryKt$sendAndAwaitResponseWithRetry$3$1 = 0;
-               ObjectRef callback = new ObjectRef();
-               callback.element = (T)(new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(var4, var2, callback, continuation, null));
+               ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> callback = new ObjectRef<>();
+               callback.element = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(var4, var2, callback, continuation, null);
                var2.add(callback.element);
                continuation.invokeOnCancellation(new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$2(var2, callback));
                var3.invoke(var4);
@@ -510,7 +644,7 @@ public final class SendAndAwaitResponseWithRetryKt {
             }
             case 1: {
                int $i$f$suspendCancellableCoroutine = 0;
-               var12 = (ObjectRef)this.L$3;
+               var12 = (ObjectRef<ResponseMessage>)this.L$3;
                ResultKt.throwOnFailure($result);
                var10000 = $result;
                break;
@@ -519,7 +653,7 @@ public final class SendAndAwaitResponseWithRetryKt {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         var12.element = (T)var10000;
+         var12.element = (ResponseMessage)var10000;
          return Unit.INSTANCE;
       }
 

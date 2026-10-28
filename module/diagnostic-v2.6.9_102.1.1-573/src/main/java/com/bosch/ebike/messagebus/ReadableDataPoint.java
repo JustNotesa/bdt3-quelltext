@@ -47,7 +47,9 @@ public interface ReadableDataPoint<T> extends DataPoint<T> {
       return read$KLykuaI$suspendImpl(this, timeout, maxAttempts, $completion);
    }
 
-   static Object read$KLykuaI$suspendImpl(ReadableDataPoint<T> $this, long timeout, int maxAttempts, Continuation<? super Result<T>> $completion) {
+   // Statische Methode: eigene Typvariable (Interfaces dürfen die eigene Typvariable nicht
+   // in statischen Methoden verwenden); Erasure bleibt (ReadableDataPoint, long, int, Continuation).
+   static <T> Object read$KLykuaI$suspendImpl(ReadableDataPoint<T> $this, long timeout, int maxAttempts, Continuation<? super Result<T>> $completion) {
       return $this.getAppGateway().sendReadRequest$dWUq8MI$MessageBus($this, timeout, maxAttempts, $completion);
    }
 

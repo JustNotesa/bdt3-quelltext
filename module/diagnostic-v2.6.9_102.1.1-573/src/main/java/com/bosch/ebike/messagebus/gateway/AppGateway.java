@@ -209,25 +209,25 @@ public final class AppGateway implements Gateway {
       Intrinsics.checkNotNullParameter(log, "log");
       Intrinsics.checkNotNullParameter(incomingRequestTracker, "incomingRequestTracker");
       Intrinsics.checkNotNullParameter(outgoingrequestTracker, "outgoingrequestTracker");
-      ((AppGateway)$this$TAG$iv).broker = broker;
-      ((AppGateway)$this$TAG$iv).scope = scope;
-      ((AppGateway)$this$TAG$iv).address = address;
-      ((AppGateway)$this$TAG$iv).sequenceNumberStore = sequenceNumberStore;
-      ((AppGateway)$this$TAG$iv).log = log;
-      ((AppGateway)$this$TAG$iv).incomingRequestTracker = incomingRequestTracker;
-      ((AppGateway)$this$TAG$iv).outgoingrequestTracker = outgoingrequestTracker;
-      ((AppGateway)$this$TAG$iv).dataProviders = new LinkedHashMap<>();
-      ((AppGateway)$this$TAG$iv).subscriptionCounts = new LinkedHashMap<>();
+      this.broker = broker;
+      this.scope = scope;
+      this.address = address;
+      this.sequenceNumberStore = sequenceNumberStore;
+      this.log = log;
+      this.incomingRequestTracker = incomingRequestTracker;
+      this.outgoingrequestTracker = outgoingrequestTracker;
+      this.dataProviders = new LinkedHashMap<>();
+      this.subscriptionCounts = new LinkedHashMap<>();
       KeySetView var10001 = ConcurrentHashMap.newKeySet();
       Intrinsics.checkNotNullExpressionValue(var10001, "newKeySet<ResponseCallback>()");
-      ((AppGateway)$this$TAG$iv).responseCallbacks = var10001;
+      this.responseCallbacks = var10001;
       var10001 = ConcurrentHashMap.newKeySet();
       Intrinsics.checkNotNullExpressionValue(var10001, "newKeySet<NotificationCallback>()");
-      ((AppGateway)$this$TAG$iv).notificationCallbacks = var10001;
+      this.notificationCallbacks = var10001;
       int $i$f$getTAG = 0;
       String var11 = AppGateway.class.getSimpleName();
       Intrinsics.checkNotNullExpressionValue(var11, "T::class.java.simpleName");
-      ((AppGateway)$this$TAG$iv).tag = var11;
+      this.tag = var11;
       ((AppGateway)this).broker.registerGateway((Gateway)this);
    }
 
@@ -484,7 +484,7 @@ public final class AppGateway implements Gateway {
       $this$map$iv = FlowKt.onEach(
          new AppGateway$sendSubscribeRequest$$inlined$filter$1<>($this$filter$iv$iv, dataPoint),
          (Function2<? super NotifyMessage<T>, ? super Continuation<? super Unit>, ? extends Object>)(
-            new AppGateway.sendSubscribeRequest$4<>(this, dataPoint, null)
+            new AppGateway.sendSubscribeRequest$4<T>(this, dataPoint, null)
          )
       );
       $i$f$filterIsInstance = 0;
@@ -652,7 +652,7 @@ public final class AppGateway implements Gateway {
          throw new IllegalStateException(var4.toString());
       }
 
-      this.dataProviders.put(dataPoint.getAddress(), provider);
+      this.dataProviders.put(dataPoint.getAddress(), (DataPointProvider<Object>)(Object)provider);
       if (provider instanceof SubscribableDataPointProvider) {
          KotlinBruecke.BuildersKt_launch$default(
             this.scope,
@@ -700,7 +700,7 @@ public final class AppGateway implements Gateway {
                $continuation.L$1 = message;
                $continuation.L$2 = provider;
                $continuation.label = 1;
-               var10000 = (ReadableDataPointProvider)var10000.getValue($continuation);
+               var10000 = ((ReadableDataPointProvider)var10000).getValue($continuation);
                if (var10000 == var9) {
                   return var9;
                }
@@ -813,7 +813,7 @@ public final class AppGateway implements Gateway {
                   }
                   break;
                case 1:
-                  int $i$a$$run$AppGateway$handleWriteMessage$statusCode$1 = 0;
+                  int $i$a$$run$AppGateway$handleWriteMessage$statusCode$1$1 = 0;
                   provider = (DataPointProvider)$continuation.L$2;
                   message = (WriteMessage)$continuation.L$1;
 
@@ -1446,7 +1446,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u0002H\u008a@\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "T", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"}
       )
-      static final class $1<T> implements FlowCollector {
+      static final class $1<T> implements FlowCollector<T> {
          final DataPoint<T> $dataPoint;
          final AppGateway this$0;
 
@@ -2092,7 +2092,8 @@ public final class AppGateway implements Gateway {
          public final Object invokeSuspend(@NotNull Object $result) {
             SubscribeMessage subscribeMessage;
             Object var12;
-            SequenceNumberStore var13;
+            Object var13 = null;
+            Object var10000 = null;
             label26: {
                var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                Address var7;
@@ -2103,25 +2104,25 @@ public final class AppGateway implements Gateway {
                      AppGateway.access$getLog$p(this.this$0)
                         .d(AppGateway.access$getTag$p(this.this$0), "Sending subscribe request for " + DataPointExtensionsKt.getName(this.$dataPoint));
                      var7 = this.$dataPoint.getAddress();
-                     var13 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+                     SequenceNumberStore var10004 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
                      Address var10001 = this.$dataPoint.getAddress();
                      Continuation var10002 = this;
                      this.L$0 = var7;
                      this.label = 1;
-                     var13 = var13.getFreeSequenceNumber(var10001, var10002);
-                     if (var13 == var12) {
+                     var10000 = var10004.getFreeSequenceNumber(var10001, var10002);
+                     if (var10000 == var12) {
                         return var12;
                      }
                      break;
                   case 1:
                      var7 = (Address)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var13 = $result;
+                     var10000 = $result;
                      break;
                   case 2:
                      subscribeMessage = (SubscribeMessage)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var13 = (SequenceNumberStore)$result;
+                     var13 = $result;
                      break label26;
                   case 3:
                      ResultKt.throwOnFailure($result);
@@ -2130,7 +2131,7 @@ public final class AppGateway implements Gateway {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               byte var18 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var13).intValue());
+               byte var18 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
                Address var21 = this.this$0.getAddress();
                Object var8 = null;
                Address var9 = var21;
@@ -2141,11 +2142,11 @@ public final class AppGateway implements Gateway {
                RequestMessage var16 = subscribeMessage;
                Collection var19 = AppGateway.access$getResponseCallbacks$p(this.this$0);
                long var10003 = AppGatewayKt.getDEFAULT_TIMEOUT();
-               Function1 var10005 = new AppGateway.sendSubscribeRequest$1.$1.$1(this.this$0);
+               Function1 var10005 = new AppGateway.sendSubscribeRequest$1.$1$$1(this.this$0);
                Continuation var10006 = this;
                this.L$0 = subscribeMessage;
                this.label = 2;
-               var13 = (SequenceNumberStore)SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE$default(
+               var13 = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE$default(
                   var16, var19, true, var10003, 0, var10005, var10006, 8, null
                );
                if (var13 == var12) {
@@ -2161,14 +2162,14 @@ public final class AppGateway implements Gateway {
             AppGateway.access$getLog$p(this.this$0)
                .v(AppGateway.access$getTag$p(this.this$0), "Received subscribe response for " + DataPointExtensionsKt.getName(this.$dataPoint));
             AppGateway.access$incrementSubscriptionCount(this.this$0, this.$dataPoint);
-            var13 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+            SequenceNumberStore var10008 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
             Address var20 = this.$dataPoint.getAddress();
             int var22 = subscribeMessage.getSequenceNumber$w2LRezQ() & 255;
             Continuation var23 = this;
             this.L$0 = null;
             this.label = 3;
-            Object var10000 = var13.releaseSequenceNumber(var20, var22, var23);
-            return var10000 == var12 ? var12 : var10000;
+            Object var10009 = var10008.releaseSequenceNumber(var20, var22, var23);
+            return var10009 == var12 ? var12 : var10009;
          }
 
          @NotNull
@@ -2181,91 +2182,92 @@ public final class AppGateway implements Gateway {
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
             return ((AppGateway.sendSubscribeRequest$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
+      }
 
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 3,
+         xi = 48,
+         d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+         d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
+      )
+      static final class $1$$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
+         final AppGateway this$0;
+
+         $1$$1(AppGateway $receiver) {
+            super(1);
+            this.this$0 = $receiver;
+         }
+
+         public final Unit invoke(@NotNull RequestMessage it) {
+            Intrinsics.checkNotNullParameter(it, "it");
+            KotlinBruecke.BuildersKt_launch$default(
+               this.this$0.getScope$MessageBus(), null, null, new AppGateway.sendSubscribeRequest$1.$1$$1.$1(this.this$0, it, null), 3, null
+            );
+            return Unit.INSTANCE;
+         }
+
+         @DebugMetadata(
+            f = "AppGateway.kt",
+            l = 190,
+            i = {},
+            s = {},
+            n = {},
+            m = "invokeSuspend",
+            c = "com.bosch.ebike.messagebus.gateway.AppGateway$sendSubscribeRequest$1$1$1$1"
+         )
          @Metadata(
             mv = {1, 7, 1},
             k = 3,
             xi = 48,
-            d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
-            d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
+            d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u0003H\u008a@",
+            d2 = {"<anonymous>", "", "T", "Lkotlinx/coroutines/CoroutineScope;"}
          )
-         static final class $1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
+         static final class $1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+            int label;
             final AppGateway this$0;
+            final RequestMessage $it;
 
-            $1(AppGateway $receiver) {
-               super(1);
+            $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
+               super(2, $completion);
                this.this$0 = $receiver;
+               this.$it = $it;
             }
 
-            public final void invoke(@NotNull RequestMessage it) {
-               Intrinsics.checkNotNullParameter(it, "it");
-               KotlinBruecke.BuildersKt_launch$default(
-                  this.this$0.getScope$MessageBus(), null, null, new AppGateway.sendSubscribeRequest$1.$1.$1.$1(this.this$0, it, null), 3, null
-               );
+            @Nullable
+            @Override
+            public final Object invokeSuspend(@NotNull Object $result) {
+               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               switch (this.label) {
+                  case 0:
+                     ResultKt.throwOnFailure($result);
+                     Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
+                     Message var10001 = this.$it;
+                     Continuation var10002 = this;
+                     this.label = 1;
+                     if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
+                        return var2;
+                     }
+                     break;
+                  case 1:
+                     ResultKt.throwOnFailure($result);
+                     break;
+                  default:
+                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+               }
+
+               return Unit.INSTANCE;
             }
 
-            @DebugMetadata(
-               f = "AppGateway.kt",
-               l = 190,
-               i = {},
-               s = {},
-               n = {},
-               m = "invokeSuspend",
-               c = "com.bosch.ebike.messagebus.gateway.AppGateway$sendSubscribeRequest$1$1$1$1"
-            )
-            @Metadata(
-               mv = {1, 7, 1},
-               k = 3,
-               xi = 48,
-               d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u0003H\u008a@",
-               d2 = {"<anonymous>", "", "T", "Lkotlinx/coroutines/CoroutineScope;"}
-            )
-            static final class $1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-               int label;
-               final AppGateway this$0;
-               final RequestMessage $it;
+            @NotNull
+            @Override
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+               return new AppGateway.sendSubscribeRequest$1.$1$$1.$1(this.this$0, this.$it, $completion);
+            }
 
-               $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
-                  super(2, $completion);
-                  this.this$0 = $receiver;
-                  this.$it = $it;
-               }
-
-               @Nullable
-               @Override
-               public final Object invokeSuspend(@NotNull Object $result) {
-                  Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                  switch (this.label) {
-                     case 0:
-                        ResultKt.throwOnFailure($result);
-                        Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
-                        Message var10001 = this.$it;
-                        Continuation var10002 = this;
-                        this.label = 1;
-                        if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
-                           return var2;
-                        }
-                        break;
-                     case 1:
-                        ResultKt.throwOnFailure($result);
-                        break;
-                     default:
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                  }
-
-                  return Unit.INSTANCE;
-               }
-
-               @NotNull
-               @Override
-               public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-                  return new AppGateway.sendSubscribeRequest$1.$1.$1.$1(this.this$0, this.$it, $completion);
-               }
-
-               @Nullable
-               public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-                  return ((AppGateway.sendSubscribeRequest$1.$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
-               }
+            @Nullable
+            public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+               return ((AppGateway.sendSubscribeRequest$1.$1$$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -2277,7 +2279,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2 extends Lambda implements Function0 {  // Typargumente angepasst (Original generisch)
+      static final class $2 extends Lambda<Unit> implements Function0<Unit> {
          final AppGateway this$0;
          final Function2<NotifyMessage<?>, Continuation<? super Unit>, Object> $callback;
 
@@ -2287,15 +2289,9 @@ public final class AppGateway implements Gateway {
             this.$callback = $callback;
          }
 
-         public final void invoke() {
+         public final Unit invoke() {
             AppGateway.access$getNotificationCallbacks$p(this.this$0).remove(this.$callback);
-         }
-
-         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
-         @Override
-         public Object invoke() {
-            this.invoke();
-            return kotlin.Unit.INSTANCE;
+            return Unit.INSTANCE;
          }
       }
 

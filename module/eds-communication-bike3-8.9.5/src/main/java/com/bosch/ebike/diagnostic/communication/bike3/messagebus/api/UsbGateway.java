@@ -30,9 +30,11 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HexFormat;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -57,6 +59,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
 import kotlinbruecke.KotlinBruecke;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.flow.FlowKt;
@@ -304,6 +307,14 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
    private final void handleMessageFromUsb(byte[] messageBuffer) {
       KotlinBruecke.BuildersKt_launch$default(this.getScope(), null, null, new UsbGateway.handleMessageFromUsb$1(messageBuffer, this, null), 3, null);
+   }
+
+   // REKONSTRUIERT aus Bytecode (rein technisch, ändert das Verhalten nicht):
+   // Kotlin ruft decodeToMessage ohne @Throws auf; die InvalidProtocolBufferException entsteht tiefer
+   // (Protobuf-Parser). Der Original-Bytecode von handleMessageFromUsb$1 fängt sie aber (Exception-Tabelle
+   // 93-108 -> 111). Der Wrapper deklariert sie, damit dieser catch-Block in Java übersetzbar bleibt.
+   private static Message decodeToMessage$default(List bytes, Function3 decodePayload) throws InvalidProtocolBufferException {
+      return MessageDecodingKt.decodeToMessage$default(bytes, decodePayload, null, 2, null);
    }
 
    public static final void access$setBrcConnected$p(UsbGateway $this, boolean $set$$$) {
@@ -794,7 +805,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
             Message message;
             try {
-               message = MessageDecodingKt.decodeToMessage$default(bytes, UsbGateway.handleMessageFromUsb$1.$2.INSTANCE, null, 2, null);
+               message = UsbGateway.decodeToMessage$default(bytes, UsbGateway.handleMessageFromUsb$1.$2.INSTANCE);
             } catch (InvalidProtocolBufferException e) {
                byte[] mb1 = this.$messageBuffer;
                UsbGateway.access$getLOGGER$cp$UsbGateway()
@@ -1024,184 +1035,111 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       @Override
-      public final Object invokeSuspend(@NotNull Object param1) {
-         // $VF: Couldn't be decompiled
-         // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-         // java.lang.RuntimeException: parsing failure!
-         //   at org.jetbrains.java.decompiler.modules.decompiler.decompose.DomHelper.parseGraph(DomHelper.java:211)
-         //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:174)
-         //
-         // Bytecode:
-         // 000: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-         // 003: astore 12
-         // 005: aload 0
-         // 006: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.label I
-         // 009: tableswitch 366 0 2 27 76 274
-         // 024: aload 1
-         // 025: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-         // 028: nop
-         // 029: aload 0
-         // 02a: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;
-         // 02d: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getSettings$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;)Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;
-         // 030: getstatic com/bosch/ebike/diagnostic/communication/bike3/Bes3CommunicationSetting.BikeDelaySubscriptions Lcom/bosch/ebike/diagnostic/common/common/settings/SettingBase;
-         // 033: invokeinterface com/bosch/ebike/diagnostic/common/common/settings/Settings.get (Lcom/bosch/ebike/diagnostic/common/common/settings/SettingBase;)Ljava/lang/Object; 2
-         // 038: checkcast java/lang/Number
-         // 03b: invokevirtual java/lang/Number.longValue ()J
-         // 03e: lstore 2
-         // 03f: lload 2
-         // 040: aload 0
-         // 041: checkcast kotlin/coroutines/Continuation
-         // 044: aload 0
-         // 045: bipush 1
-         // 046: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.label I
-         // 049: invokestatic kotlinx/coroutines/DelayKt.delay (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-         // 04c: dup
-         // 04d: aload 12
-         // 04f: if_acmpne 05b
-         // 052: aload 12
-         // 054: areturn
-         // 055: nop
-         // 056: aload 1
-         // 057: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-         // 05a: aload 1
-         // 05b: pop
-         // 05c: aload 0
-         // 05d: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;
-         // 060: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getSubscriptions$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;)Ljava/util/Set;
-         // 063: astore 4
-         // 065: aload 0
-         // 066: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;
-         // 069: astore 5
-         // 06b: aload 4
-         // 06d: astore 6
-         // 06f: aload 6
-         // 071: monitorenter
-         // 072: nop
-         // 073: bipush 0
-         // 074: istore 7
-         // 076: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 079: ldc "sending {} subscribe requests"
-         // 07b: aload 5
-         // 07d: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getSubscriptions$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;)Ljava/util/Set;
-         // 080: invokeinterface java/util/Set.size ()I 1
-         // 085: invokestatic kotlin/coroutines/jvm/internal/Boxing.boxInt (I)Ljava/lang/Integer;
-         // 088: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;)V 3
-         // 08d: new java/util/ArrayList
-         // 090: dup
-         // 091: aload 5
-         // 093: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getSubscriptions$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;)Ljava/util/Set;
-         // 096: checkcast java/util/Collection
-         // 099: invokespecial java/util/ArrayList.<init> (Ljava/util/Collection;)V
-         // 09c: astore 7
-         // 09e: aload 6
-         // 0a0: monitorexit
-         // 0a1: aload 7
-         // 0a3: goto 0ae
-         // 0a6: astore 7
-         // 0a8: aload 6
-         // 0aa: monitorexit
-         // 0ab: aload 7
-         // 0ad: athrow
-         // 0ae: checkcast java/lang/Iterable
-         // 0b1: astore 4
-         // 0b3: aload 0
-         // 0b4: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.this$0 Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;
-         // 0b7: astore 5
-         // 0b9: bipush 0
-         // 0ba: istore 6
-         // 0bc: aload 4
-         // 0be: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
-         // 0c3: astore 7
-         // 0c5: aload 7
-         // 0c7: invokeinterface java/util/Iterator.hasNext ()Z 1
-         // 0cc: ifeq 159
-         // 0cf: aload 7
-         // 0d1: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
-         // 0d6: astore 8
-         // 0d8: aload 8
-         // 0da: checkcast com/bosch/ebike/messagebus/message/SubscribeMessage
-         // 0dd: astore 9
-         // 0df: bipush 0
-         // 0e0: istore 10
-         // 0e2: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 0e5: ldc "sending {} to queue..."
-         // 0e7: aload 9
-         // 0e9: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;)V 3
-         // 0ee: nop
-         // 0ef: aload 5
-         // 0f1: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getSubscriptionRetrier$p (Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway;)Lcom/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier;
-         // 0f4: aload 9
-         // 0f6: ldc "it"
-         // 0f8: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-         // 0fb: aload 9
-         // 0fd: aload 0
-         // 0fe: aload 0
-         // 0ff: aload 5
-         // 101: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.L$0 Ljava/lang/Object;
-         // 104: aload 0
-         // 105: aload 7
-         // 107: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.L$1 Ljava/lang/Object;
-         // 10a: aload 0
-         // 10b: bipush 2
-         // 10c: putfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.label I
-         // 10f: invokevirtual com/bosch/ebike/diagnostic/communication/bike3/messagebus/impl/SubscriptionRetrier.processSubscriptionMessage (Lcom/bosch/ebike/messagebus/message/SubscribeMessage;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-         // 112: dup
-         // 113: aload 12
-         // 115: if_acmpne 139
-         // 118: aload 12
-         // 11a: areturn
-         // 11b: bipush 0
-         // 11c: istore 6
-         // 11e: bipush 0
-         // 11f: istore 10
-         // 121: aload 0
-         // 122: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.L$1 Ljava/lang/Object;
-         // 125: checkcast java/util/Iterator
-         // 128: astore 7
-         // 12a: aload 0
-         // 12b: getfield com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway$renewSubscriptions$1.L$0 Ljava/lang/Object;
-         // 12e: checkcast com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway
-         // 131: astore 5
-         // 133: nop
-         // 134: aload 1
-         // 135: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-         // 138: aload 1
-         // 139: pop
-         // 13a: goto 14b
-         // 13d: astore 11
-         // 13f: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 142: ldc "Error in sending subscription"
-         // 144: aload 11
-         // 146: invokeinterface org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Throwable;)V 3
-         // 14b: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 14e: ldc "done."
-         // 150: invokeinterface org/slf4j/Logger.trace (Ljava/lang/String;)V 2
-         // 155: nop
-         // 156: goto 0c5
-         // 159: nop
-         // 15a: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 15d: ldc "All subscribe requests sent"
-         // 15f: invokeinterface org/slf4j/Logger.trace (Ljava/lang/String;)V 2
-         // 164: goto 173
-         // 167: astore 2
-         // 168: invokestatic com/bosch/ebike/diagnostic/communication/bike3/messagebus/api/UsbGateway.access$getLOGGER$cp ()Lorg/slf4j/Logger;
-         // 16b: ldc "Error in renew subscriptions"
-         // 16d: aload 2
-         // 16e: invokeinterface org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Throwable;)V 3
-         // 173: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-         // 176: areturn
-         // 177: new java/lang/IllegalStateException
-         // 17a: dup
-         // 17b: ldc "call to 'resume' before 'invoke' with coroutine"
-         // 17d: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-         // 180: athrow
-         // try (44 -> 61): 65 null
-         // try (65 -> 66): 65 null
-         // try (95 -> 113): 136 java/lang/Throwable
-         // try (130 -> 135): 136 java/lang/Throwable
-         // try (7 -> 23): 151 java/lang/Throwable
-         // try (28 -> 113): 151 java/lang/Throwable
-         // try (130 -> 150): 151 java/lang/Throwable
+      public final Object invokeSuspend(@NotNull Object $result) {
+         // REKONSTRUIERT aus Bytecode
+         // Zustandsautomat von renewSubscriptions$1.invokeSuspend (Original: UsbGateway.kt, Zeilen 157-178).
+         // Zustand 0 (Start): throwOnFailure -> Verzoegerung (Settings-BikeDelaySubscriptions) ->
+         //                Snapshot der Subscriptions (synchronized) -> Sende-Schleife.
+         // Zustand 1: nach der Verzoegerung fortgesetzt (Label-Sprung 85).
+         // Zustand 2: mitten in der Sende-Schleife fortgesetzt; Iterator und this$0 stehen in L$1/L$0.
+         // Ausnahmebehandlung wie im Original-Bytecode: aeusseres try/catch (Throwable) ->
+         // "Error in renew subscriptions"; inneres try/catch (Throwable) nur um processSubscriptionMessage
+         // (und um den Wiederaufnahmepunkt 307-314) -> "Error in sending subscription".
+         // Logtexte und Reihenfolge unveraendert: "sending {} subscribe requests", "sending {} to queue...",
+         // "done.", "All subscribe requests sent", "Error in sending subscription", "Error in renew subscriptions".
+         Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         int entry = this.label;
+         if (entry != 0 && entry != 1 && entry != 2) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         // Zustand 2: Iterator und this$0 aus den Feldern wiederherstellen (Bytecode 289-305)
+         Iterator<SubscribeMessage> iterator = null;
+         UsbGateway var5 = this.this$0;
+         if (entry == 2) {
+            iterator = (Iterator<SubscribeMessage>)this.L$1;
+            var5 = (UsbGateway)this.L$0;
+         }
+
+         if (entry == 0) {
+            // Bytecode 36: throwOnFailure liegt vor dem aeusseren try
+            ResultKt.throwOnFailure($result);
+         }
+
+         try {
+            if (entry == 1) {
+               ResultKt.throwOnFailure($result);   // Bytecode 87
+            } else if (entry == 2) {
+               // Bytecode 309: Wiederaufnahme -> gehoert in den inneren try (Region 307-314)
+               try {
+                  ResultKt.throwOnFailure($result);
+               } catch (Throwable e) {
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in sending subscription", e);
+               }
+
+               UsbGateway.access$getLOGGER$cp$UsbGateway().trace("done.");   // Bytecode 331
+            }
+
+            if (entry == 0) {
+               // Bytecode 41-62: eigene Verzoegerung aus der Einstellung
+               long ownDelay = ((Number)UsbGateway.access$getSettings$p(var5).get(Bes3CommunicationSetting.BikeDelaySubscriptions)).longValue();
+               this.label = 1;
+               Object var13 = DelayKt.delay(ownDelay, (Continuation)this);
+               if (var13 == var12) {
+                  return var12;
+               }
+            }
+
+            if (entry != 2) {
+               // Bytecode 92-188: Snapshot der Subscriptions unter dem Monitor der Subscription-Menge
+               Set<SubscribeMessage> var4 = UsbGateway.access$getSubscriptions$p(var5);
+               Object var6 = var4;
+               ArrayList<SubscribeMessage> var7;
+               synchronized (var6) {
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().debug("sending {} subscribe requests", Boxing.boxInt(var4.size()));
+                  var7 = new ArrayList<SubscribeMessage>(var4);
+               }
+
+               iterator = var7.iterator();
+            }
+
+            while (iterator.hasNext()) {
+               // Bytecode 207-221
+               SubscribeMessage it = (SubscribeMessage)iterator.next();
+
+               // Bytecode 226-235: liegt ausserhalb des inneren try
+               UsbGateway.access$getLOGGER$cp$UsbGateway().debug("sending {} to queue...", it);
+
+               try {
+                  // Bytecode 239-248
+                  SubscriptionRetrier var9 = UsbGateway.access$getSubscriptionRetrier$p(var5);
+                  Intrinsics.checkNotNullExpressionValue(it, "it");
+                  this.L$0 = var5;
+                  this.L$1 = iterator;
+                  this.label = 2;
+                  Object var10 = var9.processSubscriptionMessage(it, (Continuation)this);
+                  if (var10 == var12) {
+                     return var12;
+                  }
+
+                  iterator = (Iterator<SubscribeMessage>)this.L$1;
+                  var5 = (UsbGateway)this.L$0;
+                  ResultKt.throwOnFailure($result);   // Bytecode 309/312 (Region 307-314)
+               } catch (Throwable e) {
+                  // Bytecode 317-330
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in sending subscription", e);
+               }
+
+               UsbGateway.access$getLOGGER$cp$UsbGateway().trace("done.");   // Bytecode 331
+            }
+
+            UsbGateway.access$getLOGGER$cp$UsbGateway().trace("All subscribe requests sent");   // Bytecode 346
+         } catch (Throwable e) {
+            // Bytecode 359-370
+            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in renew subscriptions", e);
+         }
+
+         return Unit.INSTANCE;   // Bytecode 371-374
       }
 
       @NotNull

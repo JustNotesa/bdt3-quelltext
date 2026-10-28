@@ -39,7 +39,9 @@ public interface ArgumentLessCallableDataPoint<T> extends CallableDataPoint<Unit
       return invoke$KLykuaI$suspendImpl(this, timeout, maxAttempts, $completion);
    }
 
-   static Object invoke$KLykuaI$suspendImpl(ArgumentLessCallableDataPoint<T> $this, long timeout, int maxAttempts, Continuation<? super Result<T>> $completion) {
+   // Statische Methode: eigene Typvariable (Interfaces dürfen die eigene Typvariable nicht
+   // in statischen Methoden verwenden); Erasure bleibt (ArgumentLessCallableDataPoint, long, int, Continuation).
+   static <T> Object invoke$KLykuaI$suspendImpl(ArgumentLessCallableDataPoint<T> $this, long timeout, int maxAttempts, Continuation<? super Result<T>> $completion) {
       return CallableDataPoint.invoke$WPwdCS8$default($this, Unit.INSTANCE, timeout, maxAttempts, false, $completion, 8, null);
    }
 

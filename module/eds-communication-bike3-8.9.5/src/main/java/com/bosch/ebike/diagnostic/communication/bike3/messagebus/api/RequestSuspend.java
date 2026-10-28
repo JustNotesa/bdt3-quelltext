@@ -168,7 +168,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
          Intrinsics.checkNotNullParameter(whenDone, "whenDone");
          this.inForeground = inForeground;
          this.dp = dp;
-         this.whenDone = whenDone;
+         this.whenDone = (Function2<Either<ErrorResult, T>, Continuation<? super Unit>, Object>)(Object)whenDone;
       }
 
       @Override
@@ -238,12 +238,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
 
       @Override
       public int hashCode() {
-         byte var10000 = this.getInForeground();
-         if (var10000 != 0) {
-            var10000 = 1;
-         }
-
-         int result = var10000;
+         int result = this.getInForeground() ? 1 : 0;
          result = result * 31 + this.getDp().hashCode();
          return result * 31 + this.getWhenDone().hashCode();
       }
@@ -330,7 +325,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
          this.inForeground = inForeground;
          this.dp = dp;
          this.arg = (A)arg;
-         this.whenDone = whenDone;
+         this.whenDone = (Function2<Either<ErrorResult, T>, Continuation<? super Unit>, Object>)(Object)whenDone;
       }
 
       @Override
@@ -413,12 +408,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
 
       @Override
       public int hashCode() {
-         byte var10000 = this.getInForeground();
-         if (var10000 != 0) {
-            var10000 = 1;
-         }
-
-         int result = var10000;
+         int result = this.getInForeground() ? 1 : 0;
          result = result * 31 + this.getDp().hashCode();
          result = result * 31 + (this.arg == null ? 0 : this.arg.hashCode());
          return result * 31 + this.getWhenDone().hashCode();
@@ -507,7 +497,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
          this.inForeground = inForeground;
          this.dp = dp;
          this.value = (T)value;
-         this.whenDone = whenDone;
+         this.whenDone = (Function2<Either<ErrorResult, T>, Continuation<? super Unit>, Object>)(Object)whenDone;
       }
 
       @Override
@@ -590,12 +580,7 @@ public abstract sealed class RequestSuspend<T> permits RequestSuspend.ReadReques
 
       @Override
       public int hashCode() {
-         byte var10000 = this.getInForeground();
-         if (var10000 != 0) {
-            var10000 = 1;
-         }
-
-         int result = var10000;
+         int result = this.getInForeground() ? 1 : 0;
          result = result * 31 + this.getDp().hashCode();
          result = result * 31 + (this.value == null ? 0 : this.value.hashCode());
          return result * 31 + this.getWhenDone().hashCode();

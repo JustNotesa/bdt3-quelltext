@@ -119,7 +119,7 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u0002H\u008a@\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "T", "it", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"}
       )
-      static final class $1<T> implements FlowCollector {
+      static final class $1<T> implements FlowCollector<T> {
          final SubscribeCallback<T> $callback;
 
          $1(SubscribeCallback $callback) {

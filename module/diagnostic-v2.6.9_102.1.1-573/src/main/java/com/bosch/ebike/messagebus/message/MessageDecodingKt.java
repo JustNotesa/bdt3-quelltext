@@ -14,6 +14,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.UCollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlinbruecke.KotlinBruecke;
@@ -291,5 +292,20 @@ public final class MessageDecodingKt {
 
    public static final Object access$unWrap(MessageLite messageLite) {
       return unWrap(messageLite);
+   }
+
+   // Standardwert von unwrapPayload: ::unWrap (Original-Bytecode: MessageDecodingKt$decodeToMessage$1)
+   static final class decodeToMessage$1 extends FunctionReferenceImpl implements Function1 {
+      public static final decodeToMessage$1 INSTANCE = new decodeToMessage$1();
+
+      decodeToMessage$1() {
+         super(1, MessageDecodingKt.class, "unWrap", "unWrap(Lcom/google/protobuf/MessageLite;)Ljava/lang/Object;", 1);
+      }
+
+      @Override
+      public final Object invoke(Object p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return MessageDecodingKt.access$unWrap((MessageLite)p0);
+      }
    }
 }

@@ -51,10 +51,12 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
       return write$WPwdCS8$suspendImpl(this, (T)value, timeout, maxAttempts, retryOnTimeout, $completion);
    }
 
-   static Object write$WPwdCS8$suspendImpl(
+   // Statische Methode: eigene Typvariable (Interfaces dürfen die eigene Typvariable nicht
+   // in statischen Methoden verwenden); Erasure bleibt (WritableDataPoint, Object, long, int, boolean, Continuation).
+   static <T> Object write$WPwdCS8$suspendImpl(
       WritableDataPoint<T> $this, T value, long timeout, int maxAttempts, boolean retryOnTimeout, Continuation<? super Result<T>> $completion
    ) {
-      return $this.getAppGateway().sendWriteRequest$WPi__2c$MessageBus($this, (T)value, timeout, maxAttempts, retryOnTimeout, $completion);
+      return $this.getAppGateway().sendWriteRequest$WPi__2c$MessageBus($this, value, timeout, maxAttempts, retryOnTimeout, $completion);
    }
 
    static Object write$WPwdCS8$default(WritableDataPoint var0, Object var1, long var2, int var4, boolean var5, Continuation var6, int var7, Object var8) {

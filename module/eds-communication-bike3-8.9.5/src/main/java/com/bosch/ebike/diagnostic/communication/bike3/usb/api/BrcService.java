@@ -158,7 +158,7 @@ public final class BrcService extends AbstractService {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
                   int $i$a$$update$BrcService$handleUsbEvent$2 = 0;
-                  nextValue$iv = nextValue$iv + 1;
+                  nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcCountApplication;
@@ -168,7 +168,7 @@ public final class BrcService extends AbstractService {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
                   int $i$a$$update$BrcService$handleUsbEvent$3 = 0;
-                  nextValue$iv = nextValue$iv + 1;
+                  nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
             } else if (UsbIdentifier.getBrcBootloaderPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
                KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$4(this, null), 1, null);
@@ -181,7 +181,7 @@ public final class BrcService extends AbstractService {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
                   int $i$a$$update$BrcService$handleUsbEvent$5 = 0;
-                  nextValue$iv = nextValue$iv + 1;
+                  nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcCountBootloader;
@@ -191,7 +191,7 @@ public final class BrcService extends AbstractService {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
                   int $i$a$$update$BrcService$handleUsbEvent$6 = 0;
-                  nextValue$iv = nextValue$iv + 1;
+                  nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcBootloaders;
@@ -215,7 +215,7 @@ public final class BrcService extends AbstractService {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
                int $i$a$$update$BrcService$handleUsbEvent$9 = 0;
-               nextValue$iv = nextValue$iv - 1;
+               nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcCountApplication;
@@ -225,7 +225,7 @@ public final class BrcService extends AbstractService {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
                int $i$a$$update$BrcService$handleUsbEvent$10 = 0;
-               nextValue$iv = nextValue$iv - 1;
+               nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
          } else if (UsbIdentifier.getBrcBootloaderPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
             KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$11(this, null), 1, null);
@@ -238,7 +238,7 @@ public final class BrcService extends AbstractService {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
                int $i$a$$update$BrcService$handleUsbEvent$12 = 0;
-               nextValue$iv = nextValue$iv - 1;
+               nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcCountBootloader;
@@ -248,7 +248,7 @@ public final class BrcService extends AbstractService {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
                int $i$a$$update$BrcService$handleUsbEvent$13 = 0;
-               nextValue$iv = nextValue$iv - 1;
+               nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcBootloaders;
@@ -278,9 +278,9 @@ public final class BrcService extends AbstractService {
       this$0.handleUsbEvent(it);
    }
 
-   private static final void doInit$lambda$2(BrcService this$0, Stream devices) {
+   private static final void doInit$lambda$2(BrcService this$0, Stream<UsbDevice> devices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      devices.map(it -> BrcService.doInit$lambda$2$lambda$0(it)).forEach(it -> BrcService.doInit$lambda$2$lambda$1(this, it));
+      devices.map(it -> BrcService.doInit$lambda$2$lambda$0(it)).forEach(it -> BrcService.doInit$lambda$2$lambda$1(this$0, it));
    }
 
    public static final void access$handleUsbEvent(BrcService $this, UsbEventData e) {

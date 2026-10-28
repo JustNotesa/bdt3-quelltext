@@ -49,13 +49,11 @@ public final class BrcParticipant extends LegacyParticipant {
    private BrcParticipant(BrcService delegate) {
       super(
          Brc.INSTANCE,
-         CollectionsKt.listOf(
-            new Brc.DataPoints[]{
-               Brc.DataPoints.BrcCount.INSTANCE,
-               Brc.DataPoints.BrcCountApplication.INSTANCE,
-               Brc.DataPoints.BrcCountBootloader.INSTANCE,
-               Brc.DataPoints.BrcBootloaders.INSTANCE
-            }
+         CollectionsKt.<DataPoint<?>>listOf(
+            Brc.DataPoints.BrcCount.INSTANCE,
+            Brc.DataPoints.BrcCountApplication.INSTANCE,
+            Brc.DataPoints.BrcCountBootloader.INSTANCE,
+            Brc.DataPoints.BrcBootloaders.INSTANCE
          )
       );
       this.delegate = delegate;

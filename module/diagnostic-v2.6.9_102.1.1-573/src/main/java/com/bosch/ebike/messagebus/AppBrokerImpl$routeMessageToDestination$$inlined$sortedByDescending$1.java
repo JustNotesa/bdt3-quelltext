@@ -23,9 +23,12 @@ import kotlinbruecke.KotlinBruecke;
          "kotlin/comparisons/ComparisonsKt__ComparisonsKt$compareByDescending$1"
    }
 )
-public final class AppBrokerImpl$routeMessageToDestination$$inlined$sortedByDescending$1<T> implements Comparator {
+// Comparator im Original roh (Comparator) mit compare(T, T); in Java kollidiert die
+// Typargument-Erasure, daher Comparator<Object> mit compare(Object, Object) – Erasure
+// (Ljava/lang/Object;Ljava/lang/Object;)I bleibt identisch.
+public final class AppBrokerImpl$routeMessageToDestination$$inlined$sortedByDescending$1<T> implements Comparator<Object> {
    @Override
-   public final int compare(T a, T b) {
+   public final int compare(Object a, Object b) {
       Address it = (Address)b;
       int $i$a$$sortedByDescending$AppBrokerImpl$routeMessageToDestination$nextHopAddress$2 = 0;
       Comparable var10000 = KotlinBruecke.UShort_box$impl(it.build$Mh2AYeg());
