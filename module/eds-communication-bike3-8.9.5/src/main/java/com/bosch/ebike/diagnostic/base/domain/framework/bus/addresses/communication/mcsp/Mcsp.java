@@ -37,7 +37,21 @@ public final class Mcsp extends AddressBook {
    public static final Mcsp INSTANCE = new Mcsp();
    public static final int USB_PROTOCOL_CURRENT_VERSION = 6;
    @NotNull
-   private static final URI address = new URI("/Mcsp/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/Mcsp/");
+      } catch (java.net.URISyntaxException $e) {
+         throw Mcsp.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private Mcsp() {
    }

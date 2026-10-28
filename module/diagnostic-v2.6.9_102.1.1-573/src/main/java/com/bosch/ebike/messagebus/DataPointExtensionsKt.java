@@ -118,6 +118,15 @@ public final class DataPointExtensionsKt {
       }
    }
 
+   // Kotlin kennt keine geprüften Ausnahmen: readOrThrow ist – anders als callOrThrow – nicht mit
+   // @Throws(MessageBusException) annotiert, hat also im Original-Bytecode kein Exceptions-Attribut.
+   // Die Ausnahme muss deshalb ungeprüft (gleicher Typ, gleiche Meldung) weitergeworfen werden, ohne
+   // die öffentliche Signatur zu ändern – sneakyThrow wirft die Originalinstanz, ohne sie zu ersetzen.
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    @Nullable
    public static final <T> Object readOrThrow$8Mi8wO0(
       @NotNull ReadableDataPoint<T> $this$readOrThrow_u2d8Mi8wO0, long timeout, @NotNull Continuation<? super T> var3
@@ -159,7 +168,8 @@ public final class DataPointExtensionsKt {
       if (result instanceof Result.Success) {
          return ((Result.Success)result).getValue();
       } else if (result instanceof Result.Failure) {
-         throw new MessageBusException(((Result.Failure)result).getStatusCode());
+         // Ungeprüfte Ausnahme (Kotlin): MessageBusException unverändert weiterwerfen.
+         throw DataPointExtensionsKt.<RuntimeException>sneakyThrow(new MessageBusException(((Result.Failure)result).getStatusCode()));
       } else {
          throw new NoWhenBranchMatchedException();
       }
@@ -298,7 +308,14 @@ public final class DataPointExtensionsKt {
       public final Object invokeSuspend(@NotNull Object $result) {
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
-         return DataPointExtensionsKt.callOrThrow(null, null, (Continuation<? super Object>)this);
+         try {
+            return DataPointExtensionsKt.callOrThrow(null, null, (Continuation<? super Object>)this);
+         } catch (MessageBusException e) {
+            // Kotlin: die Ausnahme ist ungeprüft und wird unverändert (gleiche Instanz) weitergeworfen.
+            // invokeSuspend überschreibt BaseContinuationImpl.invokeSuspend (ohne throws-Klausel),
+            // deshalb kann die Ausnahme hier nicht einfach deklariert werden.
+            throw DataPointExtensionsKt.<RuntimeException>sneakyThrow(e);
+         }
       }
    }
 

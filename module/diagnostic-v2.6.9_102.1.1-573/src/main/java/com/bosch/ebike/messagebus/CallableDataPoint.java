@@ -81,6 +81,15 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
       return var0.invoke$WPwdCS8(var1, var2, var4, var5, var6);
    }
 
+   // Kotlin kennt keine geprüften Ausnahmen: die MessageBusException wird unverändert (gleicher Typ,
+   // gleiche Meldung) weitergeworfen. invokeSuspend überschreibt kotlin.coroutines.jvm.internal.SuspendFunction.invokeSuspend
+   // (ohne throws-Klausel), deshalb kann hier kein "throws MessageBusException" deklariert werden –
+   // sneakyThrow wirft die Originalinstanz, ohne sie zu ersetzen.
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    @NotNull
    default CompletableFuture<R> callFuture(A value) throws ExecutionException {
       return KotlinBruecke.FutureKt_future$default(
@@ -136,7 +145,8 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
          if (result instanceof Result.Success) {
             return ((Result.Success)result).getValue();
          } else if (result instanceof Result.Failure) {
-            throw new MessageBusException(((Result.Failure)result).getStatusCode());
+            // Ungeprüfte Ausnahme (Kotlin): MessageBusException unverändert weiterwerfen.
+            throw CallableDataPoint.<RuntimeException>sneakyThrow(new MessageBusException(((Result.Failure)result).getStatusCode()));
          } else {
             throw new NoWhenBranchMatchedException();
          }

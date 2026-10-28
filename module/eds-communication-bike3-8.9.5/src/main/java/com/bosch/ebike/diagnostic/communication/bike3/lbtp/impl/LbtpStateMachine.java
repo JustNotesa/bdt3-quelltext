@@ -294,6 +294,21 @@ public class LbtpStateMachine extends AbstractService {
       throw (E)e;
    }
 
+   // Bytecode-Hilfe für LbtpStatemachineState (4-Parameter-Konstruktor): Original-Bytecode prüft
+   // lbtpState (Offset 0) VOR super(name, parent) (Offset 11). Die Prüfung läuft deshalb im
+   // super()-Argument, damit sie vor dem Aufruf der Basisklasse erfolgt.
+   private static String checkLbtpState(LbtpState lbtpState, String name) {
+      Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
+      return name;
+   }
+
+   // Bytecode-Hilfe für LbtpStatemachineState (3-Parameter-Konstruktor): Original-Bytecode prüft
+   // lbtpState (Offset 0) vor lbtpState.name() (Offset 9).
+   private static String lbtpStateName(LbtpState lbtpState) {
+      Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
+      return lbtpState.name();
+   }
+
    @Nullable
    public final Function1<String, Either<ErrorResult, Resource>> getGetResourceCallback() {
       return (Function1<String, Either<ErrorResult, Resource>>)this.getResourceCallback;
@@ -354,19 +369,19 @@ public class LbtpStateMachine extends AbstractService {
          this.setChannel(this.mcspService.getLbtpChannel());
          this.getChannel().addReceiver(this, byteBuffer -> LbtpStateMachine.initStateMachine$lambda$0(this, byteBuffer));
          PseudoState start = new PseudoState("init", this.statechart, 1);
-         this.idle = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.Idle, this.statechart);
-         LbtpStateMachine.LbtpStatemachineState pushReceived = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.PushReceived, this.statechart);
-         LbtpStateMachine.LbtpStatemachineState receivePayload = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ReceivePayload, this.statechart);
-         LbtpStateMachine.LbtpStatemachineState pullReceived = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.PullReceived, this.statechart);
-         this.sendPayload = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.SendPayload, this.statechart);
-         LbtpStateMachine.LbtpStatemachineState sendCompletePush = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.SendComplete, this.statechart);
+         this.idle = new LbtpStateMachine.LbtpStatemachineState(LbtpState.Idle, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState pushReceived = new LbtpStateMachine.LbtpStatemachineState(LbtpState.PushReceived, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState receivePayload = new LbtpStateMachine.LbtpStatemachineState(LbtpState.ReceivePayload, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState pullReceived = new LbtpStateMachine.LbtpStatemachineState(LbtpState.PullReceived, this.statechart);
+         this.sendPayload = new LbtpStateMachine.LbtpStatemachineState(LbtpState.SendPayload, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState sendCompletePush = new LbtpStateMachine.LbtpStatemachineState(LbtpState.SendComplete, this.statechart);
          LbtpStateMachine.LbtpStatemachineState waitForCompletePush = new LbtpStateMachine.LbtpStatemachineState(
-            this, "WFC1", LbtpState.WaitForComplete, this.statechart
+            "WFC1", LbtpState.WaitForComplete, this.statechart
          );
          LbtpStateMachine.LbtpStatemachineState waitForCompletePull = new LbtpStateMachine.LbtpStatemachineState(
-            this, "WFC2", LbtpState.WaitForComplete, this.statechart
+            "WFC2", LbtpState.WaitForComplete, this.statechart
          );
-         this.errorOccurred = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ErrorOccurred, this.statechart);
+         this.errorOccurred = new LbtpStateMachine.LbtpStatemachineState(LbtpState.ErrorOccurred, this.statechart);
          Supplier<Stream<State>> getAllStates = () -> LbtpStateMachine.initStateMachine$lambda$1(this, pushReceived, receivePayload, pullReceived, sendCompletePush, waitForCompletePush, waitForCompletePull);
          new Transition(start, this.idle);
          new Transition(
@@ -1287,23 +1302,29 @@ public class LbtpStateMachine extends AbstractService {
    public final class LbtpStatemachineState extends State {
       @NotNull
       private final LbtpState lbtpState;
-      final LbtpStateMachine this$0;
 
-      // REKONSTRUIERT: State(name, parent) wirft StatechartException (geprüfte Ausnahme). Kotlin
-      // kennt keine geprüften Ausnahmen, deshalb steht im Original-Bytecode keine Exception-Tabelle
-      // und die Ausnahme wird unverändert weitergereicht. In Java muss sie hier deklariert werden –
-      // die einzige Aufrufstelle liegt in initStateMachine() im vorhandenen catch (StatechartException).
-      public LbtpStatemachineState(@Nullable LbtpStateMachine this$0, @NotNull String name, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
-         super(name, parent);
-         Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
-         this.this$0 = this$0;
+      // REKONSTRUIERT: Kotlin-`inner class` → Java-Innenklasse: die äußere Instanz ist der
+      // implizite erste Konstruktorparameter (Original-Bytecode: Descriptor
+      // (LbtpStateMachine;String;LbtpState;Context)V; das Feld this$0 erzeugt javac).
+      // State(name, parent) wirft StatechartException (geprüfte Ausnahme). Kotlin kennt keine
+      // geprüften Ausnahmen, deshalb steht im Original-Bytecode keine Exception-Tabelle und die
+      // Ausnahme wird unverändert weitergereicht. In Java muss sie deklariert werden: javac erlaubt
+      // den super()-Aufruf nur als erste Anweisung ("call to super must be first statement in
+      // constructor"), ein try/catch um super() – und damit ein sneakyThrow – ist mit javac 17
+      // (--release 17) nicht darstellbar. Die Exception erreicht denselben Aufrufer wie im Original
+      // (initStateMachine() fängt StatechartException an dieser Stelle).
+      // Bytecode-Reihenfolge: checkNotNullParameter(lbtpState) (Offset 0) → this$0 (Offset 6) →
+      // super(name, parent) (Offset 11) → lbtpState (Offset 18) → setEntryAction (Offset 24).
+      public LbtpStatemachineState(@NotNull String name, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
+         super(LbtpStateMachine.checkLbtpState(lbtpState, name), parent);
          this.lbtpState = lbtpState;
          this.setEntryAction((var1, var2) -> LbtpStateMachine.LbtpStatemachineState._init_$lambda$0(this, var1, var2));
       }
 
-      public LbtpStatemachineState(@NotNull LbtpStateMachine this$0, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
-         this(this$0, lbtpState.name(), lbtpState, parent);
-         Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
+      // Bytecode-Reihenfolge: checkNotNullParameter(lbtpState) (Offset 0) → lbtpState.name()
+      // (Offset 9) → Aufruf des 4-Parameter-Konstruktors (Offset 14, dort erneut Prüfung).
+      public LbtpStatemachineState(@Nullable LbtpState lbtpState, Context parent) throws StatechartException {
+         this(LbtpStateMachine.lbtpStateName(lbtpState), lbtpState, parent);
       }
 
       private static final void _init_$lambda$0(LbtpStateMachine.LbtpStatemachineState this$0, com.github.klangfarbe.statechart.Metadata var1, Parameter var2) {

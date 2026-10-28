@@ -156,6 +156,7 @@ import com.bosch.ebike.messagebus.constants.RemoteControlAddresses;
 import com.bosch.ebike.messagebus.internal.Address;
 import com.google.protobuf.Empty;
 import com.google.protobuf.GeneratedMessageV3;
+import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 import com.google.protobuf.util.JsonFormat;
 import com.google.protobuf.util.JsonFormat.Parser;
@@ -183,10 +184,19 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class PayloadKt {
+   // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode);
+   // der Original-Bytecode hat kein Exceptions-Attribut, die Signatur bleibt deshalb unverändert.
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    @NotNull
    public static final MessageLite decodePayload(@NotNull Address address, boolean isResponse, @NotNull byte[] payload) {
       Intrinsics.checkNotNullParameter(address, "address");
       Intrinsics.checkNotNullParameter(payload, "payload");
+      // try-Block über den ganzen Decompilat-Körper (Einrückung des maschinellen Decompilats unverändert)
+      try {
       Address var3 = address;
       MessageLite var4;
       if (Intrinsics.areEqual(var3, AntiLockBrakeSystemAddresses.ABS_CALIBRATION_TYPE.getAddress())) {
@@ -1792,12 +1802,17 @@ public final class PayloadKt {
       }
 
       return var4;
+      } catch (InvalidProtocolBufferException $e) {
+         throw PayloadKt.<RuntimeException>sneakyThrow($e);
+      }
    }
 
    @NotNull
    public static final MessageLite decodeJsonPayload(@NotNull Address address, boolean isResponse, @NotNull String payload) {
       Intrinsics.checkNotNullParameter(address, "address");
       Intrinsics.checkNotNullParameter(payload, "payload");
+      // try-Block über den ganzen Decompilat-Körper (Einrückung des maschinellen Decompilats unverändert)
+      try {
       Parser parser = JsonFormat.parser().ignoringUnknownFields();
       Address var4 = address;
       MessageLite var10000;
@@ -5568,5 +5583,8 @@ public final class PayloadKt {
       }
 
       return var10000;
+      } catch (InvalidProtocolBufferException $e) {
+         throw PayloadKt.<RuntimeException>sneakyThrow($e);
+      }
    }
 }

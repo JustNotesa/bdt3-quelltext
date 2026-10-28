@@ -32,7 +32,21 @@ public final class Brc extends AddressBook {
    @NotNull
    public static final Brc INSTANCE = new Brc();
    @NotNull
-   private static final URI address = new URI("/BRC3/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/BRC3/");
+      } catch (java.net.URISyntaxException $e) {
+         throw Brc.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private Brc() {
    }

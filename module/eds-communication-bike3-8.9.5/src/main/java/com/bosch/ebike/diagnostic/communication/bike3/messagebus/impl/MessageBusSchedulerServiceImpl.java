@@ -1326,34 +1326,85 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          // Entspricht dem inlineden kotlinx.coroutines.channels.consumeEach:
          //   for (r in dataQueue) scope.launch(io) { … }
          // mit try/catch (Throwable) und abschließendem cancelConsumed(channel, cause).
+         //
+         // Original-Exception-Tabelle (jeweils "Class java/lang/Throwable" und "any"):
+         //   [65,112)  -> cause = Ausnahme; Rethrow; cancelConsumed(channel, cause)
+         //                (iterator(), Feldzuweisungen, hasNext())
+         //   [159,230) -> cause = Ausnahme; Rethrow; cancelConsumed(channel, cause)
+         //                (Wiederaufnahme: throwOnFailure, Boolean-Cast, next(), launch)
+         // Beide Bereiche teilen denselben Handler. Die Lücke dazwischen – die Rückgabe
+         // von COROUTINE_SUSPENDED und der Wiederaufnahme-Prolog – ist ungeschützt.
+         // Die Flags var16/var17 halten fest, ob der Aufruf bei label 0 beginnt und ob
+         // hasNext() suspendiert hat; die Rückgabe von COROUTINE_SUSPENDED erfolgt daher
+         // außerhalb der try-Bereiche (wie im Original).
          Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         ReceiveChannel var2;
-         MessageBusSchedulerServiceImpl var3;
-         ChannelIterator var10;
+         ReceiveChannel var2 = null;
+         MessageBusSchedulerServiceImpl var3 = null;
+         ChannelIterator var10 = null;
          Throwable var7 = null;
          Object var11 = null;
          boolean var12 = false;
+         boolean var16 = false;
+         boolean var17 = false;
 
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure(param1);
                var2 = (ReceiveChannel)MessageBusSchedulerServiceImpl.access$getDataQueue$p(this.this$0);
                var3 = this.this$0;
-               var10 = var2.iterator();
+               var7 = null;
+               var16 = true;
                break;
             case 1:
                var10 = (ChannelIterator)this.L$2;
                var7 = null;
                var2 = (ReceiveChannel)this.L$1;
                var3 = (MessageBusSchedulerServiceImpl)this.L$0;
-               ResultKt.throwOnFailure(param1);
-               var11 = param1;
-               var12 = true;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
+         if (var16) {
+            // Original-Bereich [65,112): iterator() + Feldzuweisungen + hasNext()
+            try {
+               var10 = var2.iterator();
+               this.L$0 = var3;
+               this.L$1 = var2;
+               this.L$2 = var10;
+               this.label = 1;
+               Object var13 = var10.hasNext(this);
+               if (var13 == var9) {
+                  var17 = true;
+               } else {
+                  var11 = var13;
+                  var12 = true;
+               }
+            } catch (Throwable var18) {
+               var7 = var18;
+               ChannelsKt.cancelConsumed(var2, var7);
+               throw var18;
+            }
+         } else {
+            // Original-Bereich [159,230): Wiederaufnahme (throwOnFailure)
+            try {
+               ResultKt.throwOnFailure(param1);
+               var11 = param1;
+               var12 = true;
+            } catch (Throwable var18) {
+               var7 = var18;
+               ChannelsKt.cancelConsumed(var2, var7);
+               throw var18;
+            }
+         }
+
+         if (var17) {
+            // hasNext() hat suspendiert: Rückgabe ausserhalb der try-Bereiche
+            // (im Original liegt das "return COROUTINE_SUSPENDED" in der Lücke).
+            return var9;
+         }
+
+         // Original-Bereich [159,230): Boolean-Cast, next() und launch
          try {
             while (true) {
                if (!var12) {
@@ -1363,7 +1414,8 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   this.label = 1;
                   Object var13 = var10.hasNext(this);
                   if (var13 == var9) {
-                     return var9;
+                     var17 = true;
+                     break;
                   }
 
                   var11 = var13;
@@ -1385,14 +1437,19 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   null
                );
             }
-         } catch (Throwable var16) {
-            var7 = var16;
+         } catch (Throwable var18) {
+            var7 = var18;
             ChannelsKt.cancelConsumed(var2, var7);
-            throw var16;
+            throw var18;
          }
 
-         // Im Original-Bytecode liegt das abschließende cancelConsumed ausserhalb des
-         // geschuetzten Exception-Bereichs [159,230) – hier ebenfalls ausserhalb des try.
+         if (var17) {
+            // hasNext() hat suspendiert: Rückgabe ausserhalb der try-Bereiche
+            return var9;
+         }
+
+         // Normaler Abschluss: das Original ruft hier cancelConsumed(channel, null)
+         // (Offset 230) – ausserhalb des geschuetzten Exception-Bereichs.
          ChannelsKt.cancelConsumed(var2, var7);
          return Unit.INSTANCE;
       }

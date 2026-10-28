@@ -1038,13 +1038,24 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       public final Object invokeSuspend(@NotNull Object $result) {
          // REKONSTRUIERT aus Bytecode
          // Zustandsautomat von renewSubscriptions$1.invokeSuspend (Original: UsbGateway.kt, Zeilen 157-178).
-         // Zustand 0 (Start): throwOnFailure -> Verzoegerung (Settings-BikeDelaySubscriptions) ->
-         //                Snapshot der Subscriptions (synchronized) -> Sende-Schleife.
-         // Zustand 1: nach der Verzoegerung fortgesetzt (Label-Sprung 85).
-         // Zustand 2: mitten in der Sende-Schleife fortgesetzt; Iterator und this$0 stehen in L$1/L$0.
-         // Ausnahmebehandlung wie im Original-Bytecode: aeusseres try/catch (Throwable) ->
-         // "Error in renew subscriptions"; inneres try/catch (Throwable) nur um processSubscriptionMessage
-         // (und um den Wiederaufnahmepunkt 307-314) -> "Error in sending subscription".
+         // Zustand 0 (Start): throwOnFailure (36) -> Verzoegerung (Settings-BikeDelaySubscriptions, 41-75) ->
+         //                Snapshot der Subscriptions (synchronized, 92-188) -> Sende-Schleife (197-345).
+         // Zustand 1: nach der Verzoegerung fortgesetzt (Label-Sprung 85): throwOnFailure (87), dann Snapshot.
+         // Zustand 2: mitten in der Sende-Schleife fortgesetzt (Label-Sprung 283): Iterator und this$0 stehen
+         //             in L$1/L$0 (Wiederherstellung 289-305), danach throwOnFailure (309).
+         // Ausnahmebehandlung wie im Original-Bytecode:
+         //   aeusseres try/catch (Throwable) -> "Error in renew subscriptions"
+         //   inneres try/catch (Throwable)  -> "Error in sending subscription"
+         // Exception-Regionen des Originals:
+         //   [ 40, 76) -> aeusserer Handler (Verzoegerung)
+         //   [ 85,274) -> aeusserer Handler (Snapshot, Schleifenkopf, Aufruf)
+         //   [238,274) -> innerer Handler (processSubscriptionMessage)
+         //   [307,314) -> innerer Handler (Wiederaufnahme Zustand 2, Offset 309)
+         //   [307,356) -> aeusserer Handler (Rest ab Wiederaufnahme)
+         // Die throwOnFailure-Pruefung gehoert NUR zum Wiederaufnahmepfad (Offset 87 bzw. 309).
+         // Nach dem nicht suspendierenden delay (Offset 76-91) wird das Ergebnis nur verworfen (pop) -
+         // dort steht im Original keine throwOnFailure. Ebenso steht nach dem nicht suspendierenden
+         // processSubscriptionMessage keine throwOnFailure (Offset 274-314: pop, dann "done.").
          // Logtexte und Reihenfolge unveraendert: "sending {} subscribe requests", "sending {} to queue...",
          // "done.", "All subscribe requests sent", "Error in sending subscription", "Error in renew subscriptions".
          Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -1067,12 +1078,13 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          }
 
          try {
-            if (entry == 1) {
-               ResultKt.throwOnFailure($result);   // Bytecode 87
-            } else if (entry == 2) {
-               // Bytecode 309: Wiederaufnahme -> gehoert in den inneren try (Region 307-314)
+            if (entry == 2) {
+               // Bytecode 283-313: Wiederaufnahme in der Sende-Schleife. Der Wiederaufnahmepunkt
+               // liegt in der Exception-Region 307-314 -> innerer Handler (317)
+               // ("Error in sending subscription"); danach "done." (331) und weiter mit dem
+               // naechsten Element der Schleife.
                try {
-                  ResultKt.throwOnFailure($result);
+                  ResultKt.throwOnFailure($result);   // Bytecode 309
                } catch (Throwable e) {
                   UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in sending subscription", e);
                }
@@ -1081,13 +1093,20 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             }
 
             if (entry == 0) {
-               // Bytecode 41-62: eigene Verzoegerung aus der Einstellung
+               // Bytecode 41-75: eigene Verzoegerung aus der Einstellung
                long ownDelay = ((Number)UsbGateway.access$getSettings$p(var5).get(Bes3CommunicationSetting.BikeDelaySubscriptions)).longValue();
                this.label = 1;
                Object var13 = DelayKt.delay(ownDelay, (Continuation)this);
                if (var13 == var12) {
                   return var12;
                }
+
+               // Bytecode 76-91: das Ergebnis der nicht suspendierenden Verzoegerung wird verworfen
+               // (pop). Eine throwOnFailure steht hier NICHT - sie folgt nur beim Wiederaufnahme-
+               // pfad (Zustand 1) direkt darunter.
+            } else if (entry == 1) {
+               // Bytecode 85-91: Fortsetzung nach der Verzoegerung, Ergebnis pruefen
+               ResultKt.throwOnFailure($result);   // Bytecode 87
             }
 
             if (entry != 2) {
@@ -1122,9 +1141,11 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                      return var12;
                   }
 
-                  iterator = (Iterator<SubscribeMessage>)this.L$1;
-                  var5 = (UsbGateway)this.L$0;
-                  ResultKt.throwOnFailure($result);   // Bytecode 309/312 (Region 307-314)
+                  // Bytecode 313/314: Ergebnis verwerfen, direkt weiter zu "done." (331).
+                  // Der Original-Bytecode prueft hier KEIN throwOnFailure - die Pruefung des
+                  // Ergebnisses steht nur im Wiederaufnahmepunkt (Offset 309, Zustand 2, oben).
+                  // Eine throwOnFailure an dieser Stelle wuerde bei einem Wiederaufnahme-Fehler
+                  // ein zweites "Error in sending subscription" loggen.
                } catch (Throwable e) {
                   // Bytecode 317-330
                   UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in sending subscription", e);
