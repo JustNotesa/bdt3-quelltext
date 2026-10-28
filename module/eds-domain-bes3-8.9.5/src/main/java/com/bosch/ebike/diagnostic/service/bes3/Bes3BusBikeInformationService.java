@@ -488,7 +488,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       private Object L$0;
       final Bes3BusBikeInformationService this$0;
 
-      configuredComponents$1(Bes3BusBikeInformationService $receiver, Continuation<? super Bes3BusBikeInformationService.configuredComponents$1> $completion) {
+      configuredComponents$1(Bes3BusBikeInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -562,7 +562,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super List<? extends Diagnosable>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BusBikeInformationService.configuredComponents$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BusBikeInformationService.configuredComponents$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$subscribeDisconnectedEvents(
@@ -585,12 +585,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $1 extends Lambda implements Function1<Boolean, Unit> {
+      static final class $1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $1(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+         $1(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -611,12 +611,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $2 extends Lambda implements Function1<Boolean, Unit> {
+      static final class $2 extends Lambda<Unit> implements Function1<Boolean, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $2(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+         $2(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -635,12 +635,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $3 extends Lambda implements Function1<Boolean, Unit> {
+      static final class $3 extends Lambda<Unit> implements Function1<Boolean, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $3(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+         $3(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -659,12 +659,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $4 extends Lambda implements Function1<Boolean, Unit> {
+      static final class $4 extends Lambda<Unit> implements Function1<Boolean, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $4(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+         $4(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -683,18 +683,13 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "bleDevices", "", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice;", "invoke"}
       )
-      static final class $5 extends Lambda implements Function1<List<? extends BleDevice>, Unit> {
+      static final class $5 extends Lambda<Unit> implements Function1<List<? extends BleDevice>, Unit> {
          final ParticipantMixin $bleMixin;
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $5(
-            ParticipantMixin $bleMixin,
-            Bes3BusBikeInformationService $receiver,
-            ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow,
-            CompletableJob $context
-         ) {
+         $5(ParticipantMixin $bleMixin, Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.$bleMixin = $bleMixin;
             this.this$0 = $receiver;
@@ -746,12 +741,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
             d2 = {"<anonymous>", "", "readingData", "", "invoke", "(Ljava/lang/Boolean;)V"}
          )
-         static final class $2$1 extends Lambda implements Function1<Boolean, Unit> {
+         static final class $2$1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
             final Bes3BusBikeInformationService this$0;
             final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
             final CompletableJob $context;
 
-            $2$1(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+            $2$1(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
                super(1);
                this.this$0 = $receiver;
                this.$$this$channelFlow = $$this$channelFlow;
@@ -772,12 +767,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
             d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/BleConnectionStateEnumType$BleConnectionStateEnum;", "invoke"}
          )
-         static final class $2$2 extends Lambda implements Function1<BleConnectionStateEnum, Unit> {
+         static final class $2$2 extends Lambda<Unit> implements Function1<BleConnectionStateEnum, Unit> {
             final Bes3BusBikeInformationService this$0;
             final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
             final CompletableJob $context;
 
-            $2$2(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+            $2$2(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
                super(1);
                this.this$0 = $receiver;
                this.$$this$channelFlow = $$this$channelFlow;
@@ -803,12 +798,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                "invoke"
          }
       )
-      static final class $6 extends Lambda implements Function1<ThirdPartyDeviceInfo, Unit> {
+      static final class $6 extends Lambda<Unit> implements Function1<ThirdPartyDeviceInfo, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         $6(Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context) {
+         $6(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -827,7 +822,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
          d2 = {"<anonymous>", "", "invoke"}
       )
-      static final class $7 extends Lambda implements Function0<Unit> {
+      static final class $7 extends Lambda<Unit> implements Function0<Unit> {
          final ParticipantMixin $mixin;
          final ParticipantMixin $bleMixin;
          final CompletableJob $context;
@@ -871,14 +866,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;", "invoke"}
       )
-      static final class subscribeDisconnectedEvents$1 extends Lambda implements Function1<EConnectedState, Unit> {
+      static final class subscribeDisconnectedEvents$1 extends Lambda<Unit> implements Function1<EConnectedState, Unit> {
          final Bes3BusBikeInformationService this$0;
          final ProducerScope<List<? extends Diagnosable>> $$this$channelFlow;
          final CompletableJob $context;
 
-         subscribeDisconnectedEvents$1(
-            Bes3BusBikeInformationService $receiver, ProducerScope<? super List<? extends Diagnosable>> $$this$channelFlow, CompletableJob $context
-         ) {
+         subscribeDisconnectedEvents$1(Bes3BusBikeInformationService $receiver, ProducerScope $$this$channelFlow, CompletableJob $context) {
             super(1);
             this.this$0 = $receiver;
             this.$$this$channelFlow = $$this$channelFlow;
@@ -914,7 +907,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       Object L$0;
       final Bes3BusBikeInformationService this$0;
 
-      doInit$1(Bes3BusBikeInformationService $receiver, Continuation<? super Bes3BusBikeInformationService.doInit$1> $completion) {
+      doInit$1(Bes3BusBikeInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -959,7 +952,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @Nullable
       public final Object invoke(@Nullable MainUseCase p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BusBikeInformationService.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BusBikeInformationService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -984,11 +977,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       final ProducerScope<List<? extends Diagnosable>> $this_emitBikeComponents;
       final Bes3BusBikeInformationService this$0;
 
-      emitBikeComponents$1(
-         ProducerScope<? super List<? extends Diagnosable>> $receiver,
-         Bes3BusBikeInformationService $receiver,
-         Continuation<? super Bes3BusBikeInformationService.emitBikeComponents$1> $completion
-      ) {
+      emitBikeComponents$1(ProducerScope $receiver, Bes3BusBikeInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.$this_emitBikeComponents = $receiver;
          this.this$0 = $receiver;
@@ -1027,7 +1016,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BusBikeInformationService.emitBikeComponents$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BusBikeInformationService.emitBikeComponents$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1052,7 +1041,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       private Object L$0;
       boolean Z$0;
 
-      readingOutOther$1(Continuation<? super Bes3BusBikeInformationService.readingOutOther$1> $completion) {
+      readingOutOther$1(Continuation $completion) {
          super(3, $completion);
       }
 

@@ -80,7 +80,7 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
    @NotNull
    default CompletableFuture<T> writeFuture(T value) throws ExecutionException {
       return KotlinBruecke.FutureKt_future$default(
-         this.getAppGateway().getScope$MessageBus(), null, null, new WritableDataPoint.writeFuture$1<>(this, (T)value, null), 3, null
+         this.getAppGateway().getScope$MessageBus(), null, null, new WritableDataPoint.writeFuture$1(this, value, null), 3, null
       );
    }
 
@@ -97,7 +97,7 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
       final WritableDataPoint<T> this$0;
       final T $value;
 
-      writeFuture$1(WritableDataPoint<T> $receiver, T $value, Continuation<? super WritableDataPoint.writeFuture$1> $completion) {
+      writeFuture$1(WritableDataPoint $receiver, Object $value, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$value = (T)$value;
@@ -141,12 +141,12 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new WritableDataPoint.writeFuture$1<>(this.this$0, this.$value, $completion);
+         return new WritableDataPoint.writeFuture$1(this.this$0, this.$value, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super T> p2) {
-         return ((WritableDataPoint.writeFuture$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((WritableDataPoint.writeFuture$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

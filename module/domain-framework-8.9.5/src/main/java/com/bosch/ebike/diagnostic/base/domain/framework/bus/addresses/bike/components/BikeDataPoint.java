@@ -35,7 +35,7 @@ public abstract class BikeDataPoint<T> extends DataPoint<T> {
    @NotNull
    private final BikeMethod<Boolean, T> ForceUpdate = (BikeMethod<Boolean, T>)(new BikeDataPoint.ForceUpdate$1<>(this));
    @NotNull
-   private final DataPoint<Object> RawValue = new BikeDataPoint.RawValue$1<>(this);
+   private final DataPoint<Object> RawValue = new BikeDataPoint.RawValue$1(this);
 
    @NotNull
    public final BikeMethod<Boolean, T> getForceUpdate() {
@@ -70,7 +70,7 @@ public abstract class BikeDataPoint<T> extends DataPoint<T> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      ForceUpdate$1(BikeDataPoint<T> $receiver) {
+      ForceUpdate$1(BikeDataPoint $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new BikeDataPoint.ForceUpdate$1.baseAddress$2($receiver));
       }
 
@@ -87,10 +87,10 @@ public abstract class BikeDataPoint<T> extends DataPoint<T> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "T", "invoke"}
       )
-      static final class baseAddress$2<T> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<T> extends Lambda<URI> implements Function0<URI> {
          final BikeDataPoint<T> this$0;
 
-         baseAddress$2(BikeDataPoint<T> $receiver) {
+         baseAddress$2(BikeDataPoint $receiver) {
             super(0);
             this.this$0 = $receiver;
          }
@@ -124,7 +124,7 @@ public abstract class BikeDataPoint<T> extends DataPoint<T> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      RawValue$1(BikeDataPoint<T> $receiver) {
+      RawValue$1(BikeDataPoint $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new BikeDataPoint.RawValue$1.baseAddress$2($receiver));
       }
 
@@ -141,10 +141,10 @@ public abstract class BikeDataPoint<T> extends DataPoint<T> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "T", "invoke"}
       )
-      static final class baseAddress$2<T> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<T> extends Lambda<URI> implements Function0<URI> {
          final BikeDataPoint<T> this$0;
 
-         baseAddress$2(BikeDataPoint<T> $receiver) {
+         baseAddress$2(BikeDataPoint $receiver) {
             super(0);
             this.this$0 = $receiver;
          }

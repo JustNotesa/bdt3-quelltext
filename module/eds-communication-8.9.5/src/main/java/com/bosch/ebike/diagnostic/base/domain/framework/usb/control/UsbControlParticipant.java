@@ -89,7 +89,9 @@ public class UsbControlParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$1$1 extends Lambda implements Function1<UsbDevice.DeviceType, Either<ErrorResult, Stream<UsbDevice>>> {
+   static final class doInit$1$1
+      extends Lambda<Either<ErrorResult, Stream<UsbDevice>>>
+      implements Function1<UsbDevice.DeviceType, Either<ErrorResult, Stream<UsbDevice>>> {
       final UsbControlParticipant this$0;
 
       doInit$1$1(UsbControlParticipant $receiver) {
@@ -121,7 +123,9 @@ public class UsbControlParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$1$2 extends Lambda implements Function1<Pair<? extends Short, ? extends Short>, Either<ErrorResult, Stream<String>>> {
+   static final class doInit$1$2
+      extends Lambda<Either<ErrorResult, Stream<String>>>
+      implements Function1<Pair<? extends Short, ? extends Short>, Either<ErrorResult, Stream<String>>> {
       final UsbControlParticipant this$0;
 
       doInit$1$2(UsbControlParticipant $receiver) {
@@ -152,7 +156,7 @@ public class UsbControlParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/impl/winusb/WinUsb;"
       }
    )
-   static final class doInit$1$3 extends Lambda implements Function1<Unit, WinUsb> {
+   static final class doInit$1$3 extends Lambda<WinUsb> implements Function1<Unit, WinUsb> {
       final UsbControlParticipant this$0;
 
       doInit$1$3(UsbControlParticipant $receiver) {
@@ -188,7 +192,7 @@ public class UsbControlParticipant extends LegacyParticipant {
       Object L$0;
       final UsbControlParticipant this$0;
 
-      doInit$1$4(UsbControlParticipant $receiver, Continuation<? super UsbControlParticipant.doInit$1$4> $completion) {
+      doInit$1$4(UsbControlParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -218,7 +222,7 @@ public class UsbControlParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbControlParticipant.doInit$1$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbControlParticipant.doInit$1$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

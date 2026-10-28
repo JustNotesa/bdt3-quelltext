@@ -317,7 +317,7 @@ public abstract class HttpService extends AbstractService {
       Object L$0;
       final HttpService this$0;
 
-      doInit$2(HttpService $receiver, Continuation<? super HttpService.doInit$2> $completion) {
+      doInit$2(HttpService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -349,7 +349,7 @@ public abstract class HttpService extends AbstractService {
       public final Object invoke(
          @Nullable com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken p1, @Nullable Continuation<? super Unit> p2
       ) {
-         return ((HttpService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HttpService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

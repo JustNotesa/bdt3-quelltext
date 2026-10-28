@@ -333,7 +333,7 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
       Object L$2;
       final BctBbpGuaranteeServiceImpl this$0;
 
-      doInit$1(BctBbpGuaranteeServiceImpl $receiver, Continuation<? super BctBbpGuaranteeServiceImpl.doInit$1> $completion) {
+      doInit$1(BctBbpGuaranteeServiceImpl $receiver, Continuation $completion) {
          super(5, $completion);
          this.this$0 = $receiver;
       }
@@ -406,7 +406,7 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
       Object L$3;
       final BctBbpGuaranteeServiceImpl this$0;
 
-      doInit$2(BctBbpGuaranteeServiceImpl $receiver, Continuation<? super BctBbpGuaranteeServiceImpl.doInit$2> $completion) {
+      doInit$2(BctBbpGuaranteeServiceImpl $receiver, Continuation $completion) {
          super(5, $completion);
          this.this$0 = $receiver;
       }

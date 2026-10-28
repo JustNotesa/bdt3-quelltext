@@ -1026,7 +1026,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      afterBaseReadout$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.afterBaseReadout$1> $completion) {
+      afterBaseReadout$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1056,7 +1056,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      changeContext$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.changeContext$1> $completion) {
+      changeContext$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1086,7 +1086,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      doFblIdentificationReading$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.doFblIdentificationReading$1> $completion) {
+      doFblIdentificationReading$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1116,7 +1116,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      doFblInitialization$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.doFblInitialization$1> $completion) {
+      doFblInitialization$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1146,7 +1146,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      readBatteryCode$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.readBatteryCode$1> $completion) {
+      readBatteryCode$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1179,7 +1179,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      readBatteryCodeLegacy$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.readBatteryCodeLegacy$1> $completion) {
+      readBatteryCodeLegacy$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1213,7 +1213,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BbpAdapterImpl this$0;
       int label;
 
-      readBatteryCodeMy18$1(Bes2BbpAdapterImpl this$0, Continuation<? super Bes2BbpAdapterImpl.readBatteryCodeMy18$1> $completion) {
+      readBatteryCodeMy18$1(Bes2BbpAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

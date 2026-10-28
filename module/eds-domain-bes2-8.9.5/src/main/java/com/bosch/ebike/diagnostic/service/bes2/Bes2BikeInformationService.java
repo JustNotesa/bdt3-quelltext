@@ -338,7 +338,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       boolean Z$0;
       boolean Z$1;
 
-      combineConnectedAndReadOut$1(Continuation<? super Bes2BikeInformationService.combineConnectedAndReadOut$1> $completion) {
+      combineConnectedAndReadOut$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -389,9 +389,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       Object L$0;
       boolean Z$0;
 
-      combineConnectedAndReadOut$componentConnectedImpliesReadOut$1(
-         Continuation<? super Bes2BikeInformationService.combineConnectedAndReadOut$componentConnectedImpliesReadOut$1> $completion
-      ) {
+      combineConnectedAndReadOut$componentConnectedImpliesReadOut$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -442,7 +440,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       int I$0;
       int I$1;
 
-      openRequestCount$1(Continuation<? super Bes2BikeInformationService.openRequestCount$1> $completion) {
+      openRequestCount$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -491,7 +489,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       int I$0;
       int I$1;
 
-      openRequestCount$2(Continuation<? super Bes2BikeInformationService.openRequestCount$2> $completion) {
+      openRequestCount$2(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -540,7 +538,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       int I$0;
       int I$1;
 
-      openRequestCount$3(Continuation<? super Bes2BikeInformationService.openRequestCount$3> $completion) {
+      openRequestCount$3(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -589,7 +587,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       int I$0;
       int I$1;
 
-      openRequestCount$4(Continuation<? super Bes2BikeInformationService.openRequestCount$4> $completion) {
+      openRequestCount$4(Continuation $completion) {
          super(3, $completion);
       }
 

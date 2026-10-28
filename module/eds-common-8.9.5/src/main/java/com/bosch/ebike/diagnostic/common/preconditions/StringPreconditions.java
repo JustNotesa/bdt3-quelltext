@@ -75,7 +75,7 @@ public final class StringPreconditions {
 
    @NotNull
    public final <T> Function1<T, Either<ErrorResult, T>> checkEquals(T expected) {
-      return (Function1<T, Either<ErrorResult, T>>)(new StringPreconditions.checkEquals$1<>((T)expected));
+      return (Function1<T, Either<ErrorResult, T>>)(new StringPreconditions.checkEquals$1<>(expected));
    }
 
    @NotNull
@@ -107,10 +107,10 @@ public final class StringPreconditions {
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class checkEquals$1<T> extends Lambda implements Function1<T, Either<ErrorResult, T>> {
+   static final class checkEquals$1<T> extends Lambda<Either<ErrorResult, T>> implements Function1<T, Either<ErrorResult, T>> {
       final T $expected;
 
-      checkEquals$1(T $expected) {
+      checkEquals$1(Object $expected) {
          super(1);
          this.$expected = (T)$expected;
       }
@@ -144,7 +144,7 @@ public final class StringPreconditions {
             "invoke"
       }
    )
-   static final class checkHexChars$1 extends Lambda implements Function1<String, Either<ErrorResult, String>> {
+   static final class checkHexChars$1 extends Lambda<Either<ErrorResult, String>> implements Function1<String, Either<ErrorResult, String>> {
       public static final StringPreconditions.checkHexChars$1 INSTANCE = new StringPreconditions.checkHexChars$1();
 
       checkHexChars$1() {
@@ -181,7 +181,7 @@ public final class StringPreconditions {
             "invoke"
       }
    )
-   static final class checkMaxLength$1 extends Lambda implements Function1<String, Either<ErrorResult, String>> {
+   static final class checkMaxLength$1 extends Lambda<Either<ErrorResult, String>> implements Function1<String, Either<ErrorResult, String>> {
       final int $maxLength;
 
       checkMaxLength$1(int $maxLength) {
@@ -226,7 +226,7 @@ public final class StringPreconditions {
             "invoke"
       }
    )
-   static final class checkMinLength$1 extends Lambda implements Function1<String, Either<ErrorResult, String>> {
+   static final class checkMinLength$1 extends Lambda<Either<ErrorResult, String>> implements Function1<String, Either<ErrorResult, String>> {
       final int $minLength;
 
       checkMinLength$1(int $minLength) {
@@ -265,7 +265,7 @@ public final class StringPreconditions {
             "invoke"
       }
    )
-   static final class checkResourceName$1 extends Lambda implements Function1<String, Either<ErrorResult, String>> {
+   static final class checkResourceName$1 extends Lambda<Either<ErrorResult, String>> implements Function1<String, Either<ErrorResult, String>> {
       final String $expectedExtension;
 
       checkResourceName$1(String $expectedExtension) {

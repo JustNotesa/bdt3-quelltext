@@ -160,7 +160,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
       boolean Z$0;
       final DealerReportModel this$0;
 
-      startSubscriptions$1(DealerReportModel $receiver, Continuation<? super DealerReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(DealerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -201,7 +201,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((DealerReportModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DealerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -225,7 +225,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
          final DealerReportModel this$0;
          final boolean $it;
 
-         $1(DealerReportModel $receiver, boolean $it, Continuation<? super DealerReportModel.startSubscriptions$1.$1> $completion) {
+         $1(DealerReportModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -253,7 +253,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((DealerReportModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((DealerReportModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -292,7 +292,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
       Object L$0;
       Object L$1;
 
-      startSubscriptions$2(Continuation<? super DealerReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(Continuation $completion) {
          super(5, $completion);
       }
 
@@ -356,7 +356,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
       Object L$0;
       final DealerReportModel this$0;
 
-      startSubscriptions$3(DealerReportModel $receiver, Continuation<? super DealerReportModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(DealerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -399,7 +399,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
 
       @Nullable
       public final Object invoke(@NotNull Pair<ReportData, ? extends Context> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((DealerReportModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DealerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -423,7 +423,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
          final DealerReportModel this$0;
          final DealerReportData $data;
 
-         $1(DealerReportModel $receiver, DealerReportData $data, Continuation<? super DealerReportModel.startSubscriptions$3.$1> $completion) {
+         $1(DealerReportModel $receiver, DealerReportData $data, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$data = $data;
@@ -451,7 +451,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((DealerReportModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((DealerReportModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

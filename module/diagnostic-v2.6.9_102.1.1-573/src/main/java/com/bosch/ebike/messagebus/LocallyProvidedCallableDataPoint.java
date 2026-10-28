@@ -53,7 +53,7 @@ public interface LocallyProvidedCallableDataPoint<A, R> extends CallableDataPoin
    final class setCallback$1<A, R> implements CallableDataPointProvider<A, R> {
       final Function2<A, Continuation<? super InvocationResult<R>>, Object> $callback;
 
-      setCallback$1(Function2<? super A, ? super Continuation<? super InvocationResult<R>>, ? extends Object> $callback) {
+      setCallback$1(Function2 $callback) {
          this.$callback = $callback;
       }
 

@@ -87,7 +87,7 @@ public class Product extends AddressBook {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ProductDataPoints;", "invoke"}
    )
-   static final class DataPoints$2 extends Lambda implements Function0<ProductDataPoints> {
+   static final class DataPoints$2 extends Lambda<ProductDataPoints> implements Function0<ProductDataPoints> {
       final Product this$0;
 
       DataPoints$2(Product $receiver) {
@@ -108,7 +108,7 @@ public class Product extends AddressBook {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ProductMethods;", "invoke"}
    )
-   static final class Methods$2 extends Lambda implements Function0<ProductMethods> {
+   static final class Methods$2 extends Lambda<ProductMethods> implements Function0<ProductMethods> {
       final Product this$0;
 
       Methods$2(Product $receiver) {

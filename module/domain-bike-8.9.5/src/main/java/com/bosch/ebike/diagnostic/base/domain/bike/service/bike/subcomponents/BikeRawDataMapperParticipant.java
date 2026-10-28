@@ -203,7 +203,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
                SequencesKt.mapNotNull(
                   SequencesKt.map(
                      CollectionsKt.asSequence(accessors),
-                     (Function1<? super KProperty1<Object, ?>, ? extends Pair<? extends String, ? extends Object>>)(
+                     (Function1<? super KProperty1<T, ?>, ? extends Pair<? extends String, ? extends Object>>)(
                         new BikeRawDataMapperParticipant.readByAccessors$1<>(dps)
                      )
                   ),
@@ -380,7 +380,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class baseBleDataPointAccessors$2 extends Lambda implements Function0<Collection<? extends KProperty1<BleDeviceDataPoints, ?>>> {
+   static final class baseBleDataPointAccessors$2
+      extends Lambda<Collection<? extends KProperty1<BleDeviceDataPoints, ?>>>
+      implements Function0<Collection<? extends KProperty1<BleDeviceDataPoints, ?>>> {
       public static final BikeRawDataMapperParticipant.baseBleDataPointAccessors$2 INSTANCE = new BikeRawDataMapperParticipant.baseBleDataPointAccessors$2();
 
       baseBleDataPointAccessors$2() {
@@ -406,7 +408,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class boschBleDataPointAccessors$2 extends Lambda implements Function0<Collection<? extends KProperty1<BoschBleDeviceDataPoints, ?>>> {
+   static final class boschBleDataPointAccessors$2
+      extends Lambda<Collection<? extends KProperty1<BoschBleDeviceDataPoints, ?>>>
+      implements Function0<Collection<? extends KProperty1<BoschBleDeviceDataPoints, ?>>> {
       public static final BikeRawDataMapperParticipant.boschBleDataPointAccessors$2 INSTANCE = new BikeRawDataMapperParticipant.boschBleDataPointAccessors$2();
 
       boschBleDataPointAccessors$2() {
@@ -437,7 +441,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<Unit, Either<ErrorResult, Map<String, ? extends Object>>> {
+   static final class doInit$1
+      extends Lambda<Either<ErrorResult, Map<String, ? extends Object>>>
+      implements Function1<Unit, Either<ErrorResult, Map<String, ? extends Object>>> {
       final BikeRawDataMapperParticipant this$0;
 
       doInit$1(BikeRawDataMapperParticipant $receiver) {
@@ -459,7 +465,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d1 = "\u0000\u0016\n\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u001c\u0012\u0004\u0012\u00020\u0002\u0012\u0012\u0012\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u00010\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
       d2 = {"<anonymous>", "", "", "", "component", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Component;", "invoke"}
    )
-   static final class getBikeRawDataMap$bikeRawDataMap$1 extends Lambda implements Function1<Component, Map<String, ? extends Map<String, ? extends Object>>> {
+   static final class getBikeRawDataMap$bikeRawDataMap$1
+      extends Lambda<Map<String, ? extends Map<String, ? extends Object>>>
+      implements Function1<Component, Map<String, ? extends Map<String, ? extends Object>>> {
       final BikeRawDataMapperParticipant this$0;
 
       getBikeRawDataMap$bikeRawDataMap$1(BikeRawDataMapperParticipant $receiver) {
@@ -482,7 +490,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d2 = {"<anonymous>", "", "", "", "", "", "m", "invoke"}
    )
    static final class getBikeRawDataMap$bikeRawDataMap$2
-      extends Lambda
+      extends Lambda<Set<? extends Entry<? extends String, ? extends Map<String, ? extends Object>>>>
       implements Function1<Map<String, ? extends Map<String, ? extends Object>>, Set<? extends Entry<? extends String, ? extends Map<String, ? extends Object>>>> {
       public static final BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$2 INSTANCE = new BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$2();
 
@@ -505,7 +513,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d2 = {"<anonymous>", "Lkotlin/Pair;", "", "", "", "it", "", "invoke"}
    )
    static final class getBikeRawDataMap$bikeRawDataMap$3
-      extends Lambda
+      extends Lambda<Pair<? extends String, ? extends Map<String, ? extends Object>>>
       implements Function1<Entry<? extends String, ? extends Map<String, ? extends Object>>, Pair<? extends String, ? extends Map<String, ? extends Object>>> {
       public static final BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$3 INSTANCE = new BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$3();
 
@@ -537,7 +545,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
    )
    static final class getBikeRawDataMap$bleDataMap$1
-      extends Lambda
+      extends Lambda<Pair<? extends String, ? extends Map<String, ? extends Object>>>
       implements Function1<BleDevice, Pair<? extends String, ? extends Map<String, ? extends Object>>> {
       final BikeRawDataMapperParticipant this$0;
 
@@ -567,10 +575,10 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "(Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;)Ljava/lang/Boolean;"
       }
    )
-   static final class getMapOfDataPointsForBleDevice$dpFilter$1 extends Lambda implements Function1<DataPoint<?>, Boolean> {
+   static final class getMapOfDataPointsForBleDevice$dpFilter$1 extends Lambda<Boolean> implements Function1<DataPoint<?>, Boolean> {
       final Set<DataPoint<? extends Object>> $filteredDps;
 
-      getMapOfDataPointsForBleDevice$dpFilter$1(Set<? extends DataPoint<? extends Object>> $filteredDps) {
+      getMapOfDataPointsForBleDevice$dpFilter$1(Set $filteredDps) {
          super(1);
          this.$filteredDps = $filteredDps;
       }
@@ -600,7 +608,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
    )
    static final class getMapOfDataPointsForComponent$dataPointsMap$1
-      extends Lambda
+      extends Lambda<Pair<? extends String, ? extends Object>>
       implements Function1<BikeDataPoint<?>, Pair<? extends String, ? extends Object>> {
       final BikeRawDataMapperParticipant this$0;
       final Component $component;
@@ -637,7 +645,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "(Lkotlin/Pair;)Ljava/lang/Boolean;"
       }
    )
-   static final class getMapOfDataPointsForComponent$dataPointsMap$2 extends Lambda implements Function1<Pair<? extends String, ? extends Object>, Boolean> {
+   static final class getMapOfDataPointsForComponent$dataPointsMap$2
+      extends Lambda<Boolean>
+      implements Function1<Pair<? extends String, ? extends Object>, Boolean> {
       public static final BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$2 INSTANCE = new BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$2();
 
       getMapOfDataPointsForComponent$dataPointsMap$2() {
@@ -660,10 +670,12 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0001\"\u0004\b\u0000\u0010\u00042\u0010\u0010\u0005\u001a\f\u0012\u0004\u0012\u0002H\u0004\u0012\u0002\b\u00030\u0006H\n\u00a2\u0006\u0002\b\u0007",
       d2 = {"<anonymous>", "Lkotlin/Pair;", "", "", "T", "it", "Lkotlin/reflect/KProperty1;", "invoke"}
    )
-   static final class readByAccessors$1<T> extends Lambda implements Function1<KProperty1<T, ?>, Pair<? extends String, ? extends Object>> {
+   static final class readByAccessors$1<T>
+      extends Lambda<Pair<? extends String, ? extends Object>>
+      implements Function1<KProperty1<T, ?>, Pair<? extends String, ? extends Object>> {
       final T $dps;
 
-      readByAccessors$1(T $dps) {
+      readByAccessors$1(Object $dps) {
          super(1);
          this.$dps = (T)$dps;
       }
@@ -683,7 +695,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d2 = {"<anonymous>", "Lkotlin/Pair;", "", "Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;", "T", "<name for destructuring parameter 0>", "", "invoke"}
    )
    static final class readByAccessors$2
-      extends Lambda
+      extends Lambda<Pair<? extends String, ? extends DataPoint<?>>>
       implements Function1<Pair<? extends String, ? extends Object>, Pair<? extends String, ? extends DataPoint<?>>> {
       public static final BikeRawDataMapperParticipant.readByAccessors$2 INSTANCE = new BikeRawDataMapperParticipant.readByAccessors$2();
 
@@ -725,10 +737,10 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "(Lkotlin/Pair;)Ljava/lang/Boolean;"
       }
    )
-   static final class readByAccessors$3 extends Lambda implements Function1<Pair<? extends String, ? extends DataPoint<?>>, Boolean> {
+   static final class readByAccessors$3 extends Lambda<Boolean> implements Function1<Pair<? extends String, ? extends DataPoint<?>>, Boolean> {
       final Function1<DataPoint<?>, Boolean> $dpFilter;
 
-      readByAccessors$3(Function1<? super DataPoint<?>, Boolean> $dpFilter) {
+      readByAccessors$3(Function1 $dpFilter) {
          super(1);
          this.$dpFilter = $dpFilter;
       }
@@ -749,7 +761,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       d2 = {"<anonymous>", "Lkotlin/Pair;", "", "", "T", "<name for destructuring parameter 0>", "Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;", "invoke"}
    )
    static final class readByAccessors$4
-      extends Lambda
+      extends Lambda<Pair<? extends String, ? extends Object>>
       implements Function1<Pair<? extends String, ? extends DataPoint<?>>, Pair<? extends String, ? extends Object>> {
       final BikeRawDataMapperParticipant this$0;
 

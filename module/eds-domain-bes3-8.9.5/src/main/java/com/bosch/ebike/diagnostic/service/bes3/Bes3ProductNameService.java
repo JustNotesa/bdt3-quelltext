@@ -263,7 +263,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
       final Bes3ProductNameService this$0;
       final Component $comp;
 
-      getProductNameImpl$1(Bes3ProductNameService $receiver, Component $comp, Continuation<? super Bes3ProductNameService.getProductNameImpl$1> $completion) {
+      getProductNameImpl$1(Bes3ProductNameService $receiver, Component $comp, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$comp = $comp;
@@ -290,7 +290,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super ProductName> p2) {
-         return ((Bes3ProductNameService.getProductNameImpl$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3ProductNameService.getProductNameImpl$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -315,7 +315,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
       final Bes3ProductNameService this$0;
       final BleDevice $comp;
 
-      getProductNameImpl$2(Bes3ProductNameService $receiver, BleDevice $comp, Continuation<? super Bes3ProductNameService.getProductNameImpl$2> $completion) {
+      getProductNameImpl$2(Bes3ProductNameService $receiver, BleDevice $comp, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$comp = $comp;
@@ -342,7 +342,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super ProductName> p2) {
-         return ((Bes3ProductNameService.getProductNameImpl$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3ProductNameService.getProductNameImpl$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -367,9 +367,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
       final Bes3ProductNameService this$0;
       final ThirdPartyComponent<?> $comp;
 
-      getProductNameImpl$3(
-         Bes3ProductNameService $receiver, ThirdPartyComponent<?> $comp, Continuation<? super Bes3ProductNameService.getProductNameImpl$3> $completion
-      ) {
+      getProductNameImpl$3(Bes3ProductNameService $receiver, ThirdPartyComponent $comp, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$comp = $comp;
@@ -396,7 +394,7 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super ProductName> p2) {
-         return ((Bes3ProductNameService.getProductNameImpl$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3ProductNameService.getProductNameImpl$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

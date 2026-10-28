@@ -145,7 +145,28 @@ def regel_okhttp(zeilen):
     return zeilen
 
 
-REGELN = [regel_okhttp, regel_konstruktor, regel_continuation, regel_this, regel_super, regel_protobuf_import]
+# Regel 7: Coroutine-Lambdas: create() liefert Continuation<Unit>, die Lambda-Klasse selbst ist aber
+# Continuation<Object>. Java lehnt den direkten Cast ab; über Object ist er erlaubt (gleiches Verhalten).
+CAST_CREATE = re.compile(r'\(\(([\w.$<>]+)\)this\.create\(')
+CAST_CONT = re.compile(r'return \(Continuation<Unit>\)(var\d+|\w+\$\w*);')
+
+
+def regel_coroutine_casts(zeilen):
+    for i, z in enumerate(zeilen):
+        if 'this.create(' in z:
+            neu = CAST_CREATE.sub(r'((\1)(Object)this.create(', z)
+            if neu != z:
+                zeilen[i] = neu
+                zaehle('7 Cast über Object (create)')
+        if 'return (Continuation<Unit>)' in z:
+            neu = CAST_CONT.sub(r'return (Continuation<Unit>)(Object)\1;', z)
+            if neu != z:
+                zeilen[i] = neu
+                zaehle('7 Cast über Object (Continuation)')
+    return zeilen
+
+
+REGELN = [regel_okhttp, regel_coroutine_casts, regel_konstruktor, regel_continuation, regel_this, regel_super, regel_protobuf_import]
 
 
 def bearbeite(datei: Path):

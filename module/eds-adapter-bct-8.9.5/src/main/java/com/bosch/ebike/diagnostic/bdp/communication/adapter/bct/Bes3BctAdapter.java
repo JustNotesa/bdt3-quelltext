@@ -845,7 +845,7 @@ public final class Bes3BctAdapter implements BctInterface {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
    )
-   static final class deleteAllIssues$3$1$1 extends Lambda implements Function1<BctResponse, Unit> {
+   static final class deleteAllIssues$3$1$1 extends Lambda<Unit> implements Function1<BctResponse, Unit> {
       public static final Bes3BctAdapter.deleteAllIssues$3$1$1 INSTANCE = new Bes3BctAdapter.deleteAllIssues$3$1$1();
 
       deleteAllIssues$3$1$1() {
@@ -871,7 +871,7 @@ public final class Bes3BctAdapter implements BctInterface {
             "(Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;)Ljava/lang/Double;"
       }
    )
-   static final class getFullChargeCycles$1 extends Lambda implements Function1<BctResponse, Double> {
+   static final class getFullChargeCycles$1 extends Lambda<Double> implements Function1<BctResponse, Double> {
       public static final Bes3BctAdapter.getFullChargeCycles$1 INSTANCE = new Bes3BctAdapter.getFullChargeCycles$1();
 
       getFullChargeCycles$1() {
@@ -899,7 +899,7 @@ public final class Bes3BctAdapter implements BctInterface {
             "(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)Ljava/lang/Boolean;"
       }
    )
-   static final class getStatusWithoutLastCommandInProgress$1 extends Lambda implements Function1<BctStatusInfo, Boolean> {
+   static final class getStatusWithoutLastCommandInProgress$1 extends Lambda<Boolean> implements Function1<BctStatusInfo, Boolean> {
       public static final Bes3BctAdapter.getStatusWithoutLastCommandInProgress$1 INSTANCE = new Bes3BctAdapter.getStatusWithoutLastCommandInProgress$1();
 
       getStatusWithoutLastCommandInProgress$1() {
@@ -920,7 +920,7 @@ public final class Bes3BctAdapter implements BctInterface {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
    )
-   static final class trigger$response$1 extends Lambda implements Function1<BctResponse, Unit> {
+   static final class trigger$response$1 extends Lambda<Unit> implements Function1<BctResponse, Unit> {
       public static final Bes3BctAdapter.trigger$response$1 INSTANCE = new Bes3BctAdapter.trigger$response$1();
 
       trigger$response$1() {

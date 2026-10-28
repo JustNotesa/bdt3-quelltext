@@ -2204,7 +2204,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      checkFirmwareVersion$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.checkFirmwareVersion$1> $completion) {
+      checkFirmwareVersion$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2235,7 +2235,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      enterMassStorageMode$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.enterMassStorageMode$1> $completion) {
+      enterMassStorageMode$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2268,7 +2268,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      findMassStorageDrive$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.findMassStorageDrive$1> $completion) {
+      findMassStorageDrive$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2298,9 +2298,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      handleReadFlashStateNegativeResponse$1(
-         Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1> $completion
-      ) {
+      handleReadFlashStateNegativeResponse$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2331,7 +2329,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      handleUnitStepResult$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.handleUnitStepResult$1> $completion) {
+      handleUnitStepResult$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2363,9 +2361,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      prepareProgrammingAndCheckPreconditions$1(
-         Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1> $completion
-      ) {
+      prepareProgrammingAndCheckPreconditions$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2587,7 +2583,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      programComponent$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.programComponent$1> $completion) {
+      programComponent$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2617,9 +2613,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      readFlashProgressWithRestartOnFailure$1(
-         Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1> $completion
-      ) {
+      readFlashProgressWithRestartOnFailure$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2649,7 +2643,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      restartComponent$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.restartComponent$1> $completion) {
+      restartComponent$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2680,7 +2674,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      startExtendedSession$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.startExtendedSession$1> $completion) {
+      startExtendedSession$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2709,7 +2703,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      startMassStorageMode$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.startMassStorageMode$1> $completion) {
+      startMassStorageMode$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2738,7 +2732,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      waitForDevice$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.waitForDevice$1> $completion) {
+      waitForDevice$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2773,9 +2767,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       final BuiDevice $device;
 
-      waitForDevice$result$1(
-         Bes2Bui330FlashAdapter $receiver, BuiDevice $device, Continuation<? super Bes2Bui330FlashAdapter.waitForDevice$result$1> $completion
-      ) {
+      waitForDevice$result$1(Bes2Bui330FlashAdapter $receiver, BuiDevice $device, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$device = $device;
@@ -2818,7 +2810,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((Bes2Bui330FlashAdapter.waitForDevice$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Bui330FlashAdapter.waitForDevice$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2837,7 +2829,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      waitForEndOfInternalRoutine$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1> $completion) {
+      waitForEndOfInternalRoutine$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2884,9 +2876,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       final int $progressRange;
 
-      waitForEndOfInternalRoutine$result$1(
-         Bes2Bui330FlashAdapter $receiver, int $progressRange, Continuation<? super Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1> $completion
-      ) {
+      waitForEndOfInternalRoutine$result$1(Bes2Bui330FlashAdapter $receiver, int $progressRange, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$progressRange = $progressRange;
@@ -2985,7 +2975,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, Unit>> p2) {
-         return ((Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -3004,7 +2994,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       final Bes2Bui330FlashAdapter this$0;
       int label;
 
-      waitForStartOfInternalRoutine$1(Bes2Bui330FlashAdapter this$0, Continuation<? super Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1> $completion) {
+      waitForStartOfInternalRoutine$1(Bes2Bui330FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -3038,9 +3028,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       int label;
       final Bes2Bui330FlashAdapter this$0;
 
-      waitForStartOfInternalRoutine$result$1(
-         Bes2Bui330FlashAdapter $receiver, Continuation<? super Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1> $completion
-      ) {
+      waitForStartOfInternalRoutine$result$1(Bes2Bui330FlashAdapter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -3110,7 +3098,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

@@ -289,7 +289,7 @@ public final class ButtonTestModel extends BdModel {
          final ButtonTestModel this$0;
          final ButtonDevice $deviceId;
 
-         load$1(ButtonTestModel $receiver, ButtonDevice $deviceId, Continuation<? super ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1> $completion) {
+         load$1(ButtonTestModel $receiver, ButtonDevice $deviceId, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$deviceId = $deviceId;
@@ -333,7 +333,7 @@ public final class ButtonTestModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Integer> p2) {
-            return ((ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -361,7 +361,7 @@ public final class ButtonTestModel extends BdModel {
       private Object L$0;
       final ButtonTestModel this$0;
 
-      startPolling$1(ButtonTestModel $receiver, Continuation<? super ButtonTestModel.startPolling$1> $completion) {
+      startPolling$1(ButtonTestModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -495,7 +495,7 @@ public final class ButtonTestModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super List<Button>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ButtonTestModel.startPolling$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ButtonTestModel.startPolling$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -520,7 +520,7 @@ public final class ButtonTestModel extends BdModel {
       Object L$0;
       final ButtonTestModel this$0;
 
-      startPolling$3(ButtonTestModel $receiver, Continuation<? super ButtonTestModel.startPolling$3> $completion) {
+      startPolling$3(ButtonTestModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -551,7 +551,7 @@ public final class ButtonTestModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Button p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ButtonTestModel.startPolling$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ButtonTestModel.startPolling$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

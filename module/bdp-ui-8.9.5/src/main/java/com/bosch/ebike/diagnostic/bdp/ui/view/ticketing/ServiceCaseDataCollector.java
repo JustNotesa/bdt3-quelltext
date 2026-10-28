@@ -607,15 +607,15 @@ public final class ServiceCaseDataCollector extends BdModel {
       final ServiceCaseDataCollector this$0;
 
       startSubscriptions$1(
-         Flow<com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails> $bctDetailsFlow,
-         Flow<BctStatusInfo> $bctStatusFlow,
-         Flow<? extends List<BctIssue>> $bctIssuesFlow,
-         Flow<Integer> $measuredCapacityFlow,
-         Flow<com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails> $bbpDetailsFlow,
-         Flow<? extends com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken> $tokenFlow,
-         Flow<Integer> $bctNumberFlow,
+         Flow $bctDetailsFlow,
+         Flow $bctStatusFlow,
+         Flow $bctIssuesFlow,
+         Flow $measuredCapacityFlow,
+         Flow $bbpDetailsFlow,
+         Flow $tokenFlow,
+         Flow $bctNumberFlow,
          ServiceCaseDataCollector $receiver,
-         Continuation<? super ServiceCaseDataCollector.startSubscriptions$1> $completion
+         Continuation $completion
       ) {
          super(2, $completion);
          this.$bctDetailsFlow = $bctDetailsFlow;
@@ -691,7 +691,7 @@ public final class ServiceCaseDataCollector extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceCaseDataCollector.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceCaseDataCollector.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Object invokeSuspend$lambda$0(
@@ -764,7 +764,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          Object L$1;
          final ServiceCaseDataCollector this$0;
 
-         $5(ServiceCaseDataCollector $receiver, Continuation<? super ServiceCaseDataCollector.startSubscriptions$1.$5> $completion) {
+         $5(ServiceCaseDataCollector $receiver, Continuation $completion) {
             super(3, $completion);
             this.this$0 = $receiver;
          }
@@ -833,7 +833,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          Object L$0;
          final ServiceCaseDataCollector this$0;
 
-         $6(ServiceCaseDataCollector $receiver, Continuation<? super ServiceCaseDataCollector.startSubscriptions$1.$6> $completion) {
+         $6(ServiceCaseDataCollector $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -866,7 +866,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          public final Object invoke(
             @NotNull Pair<? extends Map<String, ? extends Object>, ? extends Map<String, ? extends Object>> p1, @Nullable Continuation<? super Unit> p2
          ) {
-            return ((ServiceCaseDataCollector.startSubscriptions$1.$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDataCollector.startSubscriptions$1.$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -891,7 +891,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          Object L$0;
          final ServiceCaseDataCollector this$0;
 
-         $7(ServiceCaseDataCollector $receiver, Continuation<? super ServiceCaseDataCollector.startSubscriptions$1.$7> $completion) {
+         $7(ServiceCaseDataCollector $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -923,7 +923,7 @@ public final class ServiceCaseDataCollector extends BdModel {
 
          @Nullable
          public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceCaseDataCollector.startSubscriptions$1.$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDataCollector.startSubscriptions$1.$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -954,7 +954,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          Object L$0;
          Object L$1;
 
-         $8(Continuation<? super ServiceCaseDataCollector.startSubscriptions$1.$8> $completion) {
+         $8(Continuation $completion) {
             super(3, $completion);
          }
 
@@ -1009,7 +1009,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          Object L$0;
          final ServiceCaseDataCollector this$0;
 
-         $9(ServiceCaseDataCollector $receiver, Continuation<? super ServiceCaseDataCollector.startSubscriptions$1.$9> $completion) {
+         $9(ServiceCaseDataCollector $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -1039,7 +1039,7 @@ public final class ServiceCaseDataCollector extends BdModel {
 
          @Nullable
          public final Object invoke(@Nullable ReportData p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceCaseDataCollector.startSubscriptions$1.$9)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDataCollector.startSubscriptions$1.$9)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

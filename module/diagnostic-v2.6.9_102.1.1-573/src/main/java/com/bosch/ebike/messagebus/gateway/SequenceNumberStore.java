@@ -237,7 +237,7 @@ public final class SequenceNumberStore {
       final SequenceNumberStore this$0;
       int label;
 
-      getFreeSequenceNumber$1(SequenceNumberStore this$0, Continuation<? super SequenceNumberStore.getFreeSequenceNumber$1> $completion) {
+      getFreeSequenceNumber$1(SequenceNumberStore this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -269,7 +269,7 @@ public final class SequenceNumberStore {
       final SequenceNumberStore this$0;
       int label;
 
-      newChannel$1(SequenceNumberStore this$0, Continuation<? super SequenceNumberStore.newChannel$1> $completion) {
+      newChannel$1(SequenceNumberStore this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

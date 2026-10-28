@@ -370,7 +370,7 @@ public final class TicketingFactory extends AbstractUiService {
       boolean Z$0;
       final TicketingFactory this$0;
 
-      doInit$1(TicketingFactory $receiver, Continuation<? super TicketingFactory.doInit$1> $completion) {
+      doInit$1(TicketingFactory $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -411,7 +411,7 @@ public final class TicketingFactory extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingFactory.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingFactory.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -435,7 +435,7 @@ public final class TicketingFactory extends AbstractUiService {
          final TicketingFactory this$0;
          final boolean $it;
 
-         $1(TicketingFactory $receiver, boolean $it, Continuation<? super TicketingFactory.doInit$1.$1> $completion) {
+         $1(TicketingFactory $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -463,7 +463,7 @@ public final class TicketingFactory extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingFactory.doInit$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingFactory.doInit$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -489,7 +489,7 @@ public final class TicketingFactory extends AbstractUiService {
       boolean Z$0;
       final TicketingFactory this$0;
 
-      doInit$2(TicketingFactory $receiver, Continuation<? super TicketingFactory.doInit$2> $completion) {
+      doInit$2(TicketingFactory $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -530,7 +530,7 @@ public final class TicketingFactory extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingFactory.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingFactory.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -554,7 +554,7 @@ public final class TicketingFactory extends AbstractUiService {
          final TicketingFactory this$0;
          final boolean $it;
 
-         $1(TicketingFactory $receiver, boolean $it, Continuation<? super TicketingFactory.doInit$2.$1> $completion) {
+         $1(TicketingFactory $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -582,7 +582,7 @@ public final class TicketingFactory extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingFactory.doInit$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingFactory.doInit$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -608,7 +608,7 @@ public final class TicketingFactory extends AbstractUiService {
       boolean Z$0;
       final TicketingFactory this$0;
 
-      doInit$3(TicketingFactory $receiver, Continuation<? super TicketingFactory.doInit$3> $completion) {
+      doInit$3(TicketingFactory $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -649,7 +649,7 @@ public final class TicketingFactory extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingFactory.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingFactory.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -673,7 +673,7 @@ public final class TicketingFactory extends AbstractUiService {
          final TicketingFactory this$0;
          final boolean $it;
 
-         $1(TicketingFactory $receiver, boolean $it, Continuation<? super TicketingFactory.doInit$3.$1> $completion) {
+         $1(TicketingFactory $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -701,7 +701,7 @@ public final class TicketingFactory extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingFactory.doInit$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingFactory.doInit$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -727,7 +727,7 @@ public final class TicketingFactory extends AbstractUiService {
       Object L$0;
       final TicketingFactory this$0;
 
-      doInit$4(TicketingFactory $receiver, Continuation<? super TicketingFactory.doInit$4> $completion) {
+      doInit$4(TicketingFactory $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -768,7 +768,7 @@ public final class TicketingFactory extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull Context p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingFactory.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingFactory.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -792,7 +792,7 @@ public final class TicketingFactory extends AbstractUiService {
          final TicketingFactory this$0;
          final Context $it;
 
-         $1(TicketingFactory $receiver, Context $it, Continuation<? super TicketingFactory.doInit$4.$1> $completion) {
+         $1(TicketingFactory $receiver, Context $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -821,7 +821,7 @@ public final class TicketingFactory extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingFactory.doInit$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingFactory.doInit$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

@@ -479,7 +479,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$1;
       final Bes2DisplayInformationService this$0;
 
-      doInit$1(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$1> $completion) {
+      doInit$1(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -545,7 +545,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$10(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$10> $completion) {
+      doInit$10(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -575,7 +575,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke$dnQKTGw(@Nullable Duration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$10)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -600,7 +600,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$2(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$2> $completion) {
+      doInit$2(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -630,7 +630,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -657,7 +657,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       Object L$1;
 
-      doInit$3(Continuation<? super Bes2DisplayInformationService.doInit$3> $completion) {
+      doInit$3(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -711,7 +711,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$4(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$4> $completion) {
+      doInit$4(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -749,7 +749,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Bes2BuiDistanceUnit p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -774,7 +774,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       Object L$1;
 
-      doInit$5(Continuation<? super Bes2DisplayInformationService.doInit$5> $completion) {
+      doInit$5(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -828,7 +828,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$6(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$6> $completion) {
+      doInit$6(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -858,7 +858,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Bes2BuiLanguage p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -883,7 +883,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$7(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$7> $completion) {
+      doInit$7(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -925,7 +925,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Bes2BuiDateTime p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -950,7 +950,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      doInit$8(Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.doInit$8> $completion) {
+      doInit$8(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -988,7 +988,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Bes2BuiTimeDisplayMode p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.doInit$8)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.doInit$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1017,9 +1017,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$2;
       final Bes2DisplayInformationService this$0;
 
-      initManufactureDateCalculation$1(
-         Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.initManufactureDateCalculation$1> $completion
-      ) {
+      initManufactureDateCalculation$1(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(4, $completion);
          this.this$0 = $receiver;
       }
@@ -1079,9 +1077,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2DisplayInformationService this$0;
 
-      initManufactureDateCalculation$2(
-         Bes2DisplayInformationService $receiver, Continuation<? super Bes2DisplayInformationService.initManufactureDateCalculation$2> $completion
-      ) {
+      initManufactureDateCalculation$2(Bes2DisplayInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1113,7 +1109,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable LocalDate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2DisplayInformationService.initManufactureDateCalculation$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2DisplayInformationService.initManufactureDateCalculation$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

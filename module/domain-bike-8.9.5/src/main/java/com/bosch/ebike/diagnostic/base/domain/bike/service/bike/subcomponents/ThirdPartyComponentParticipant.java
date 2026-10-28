@@ -82,7 +82,7 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
    @Override
    protected void doInit() {
       this.subscribeToDataPointAndRead(this.getDelegateDp(), new ThirdPartyComponentParticipant.doInit$1<>(this));
-      this.registerMethodWrapped(this.getBase().getMethods().getRemove(), new ThirdPartyComponentParticipant.doInit$2<>(this));
+      this.registerMethodWrapped(this.getBase().getMethods().getRemove(), new ThirdPartyComponentParticipant.doInit$2(this));
    }
 
    private final void readOrClear(T deviceInfo) {
@@ -137,10 +137,10 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
             "(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ThirdPartyDeviceInfo;)V"
       }
    )
-   static final class doInit$1<T extends ThirdPartyDeviceInfo, A extends ThirdPartyComponent<T>> extends Lambda implements Function1<T, Unit> {
+   static final class doInit$1<T extends ThirdPartyDeviceInfo, A extends ThirdPartyComponent<T>> extends Lambda<Unit> implements Function1<T, Unit> {
       final ThirdPartyComponentParticipant<A, T> this$0;
 
-      doInit$1(ThirdPartyComponentParticipant<A, T> $receiver) {
+      doInit$1(ThirdPartyComponentParticipant $receiver) {
          super(1);
          this.this$0 = $receiver;
       }
@@ -171,11 +171,11 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
       }
    )
    static final class doInit$2<A extends ThirdPartyComponent<T>, T extends ThirdPartyDeviceInfo>
-      extends Lambda
+      extends Lambda<CompletableFuture<Either<ErrorResult, Unit>>>
       implements Function1<Unit, CompletableFuture<Either<ErrorResult, Unit>>> {
       final ThirdPartyComponentParticipant<A, T> this$0;
 
-      doInit$2(ThirdPartyComponentParticipant<A, T> $receiver) {
+      doInit$2(ThirdPartyComponentParticipant $receiver) {
          super(1);
          this.this$0 = $receiver;
       }

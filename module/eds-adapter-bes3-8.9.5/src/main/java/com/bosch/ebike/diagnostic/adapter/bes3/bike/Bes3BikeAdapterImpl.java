@@ -363,7 +363,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       int I$1;
       final Bes3BikeAdapterImpl this$0;
 
-      doInit$1(Bes3BikeAdapterImpl $receiver, Continuation<? super Bes3BikeAdapterImpl.doInit$1> $completion) {
+      doInit$1(Bes3BikeAdapterImpl $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -418,7 +418,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       boolean Z$0;
       boolean Z$1;
 
-      manageAdapterConnected$1(Continuation<? super Bes3BikeAdapterImpl.manageAdapterConnected$1> $completion) {
+      manageAdapterConnected$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -468,9 +468,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       final Bes3BikeAdapterImpl this$0;
       final Bes3ComponentAdapterImpl $adapter;
 
-      manageAdapterConnectedFlow$1(
-         Bes3BikeAdapterImpl $receiver, Bes3ComponentAdapterImpl $adapter, Continuation<? super Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1> $completion
-      ) {
+      manageAdapterConnectedFlow$1(Bes3BikeAdapterImpl $receiver, Bes3ComponentAdapterImpl $adapter, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$adapter = $adapter;
@@ -502,7 +500,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -528,9 +526,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       final Bes3ComponentAdapterImpl $adapter;
       final Bes3BikeAdapterImpl this$0;
 
-      manageAdapterConnectedFlow$2(
-         Bes3ComponentAdapterImpl $adapter, Bes3BikeAdapterImpl $receiver, Continuation<? super Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2> $completion
-      ) {
+      manageAdapterConnectedFlow$2(Bes3ComponentAdapterImpl $adapter, Bes3BikeAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.$adapter = $adapter;
          this.this$0 = $receiver;
@@ -575,7 +571,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -596,7 +592,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       final Bes3BikeAdapterImpl this$0;
       int label;
 
-      setMainUseCase$1(Bes3BikeAdapterImpl this$0, Continuation<? super Bes3BikeAdapterImpl.setMainUseCase$1> $completion) {
+      setMainUseCase$1(Bes3BikeAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

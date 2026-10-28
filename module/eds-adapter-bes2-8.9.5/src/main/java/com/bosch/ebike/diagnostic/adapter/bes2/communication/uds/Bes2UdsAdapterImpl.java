@@ -668,7 +668,7 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
       final Bes2UdsAdapterImpl this$0;
       int label;
 
-      sendRequest$1(Bes2UdsAdapterImpl this$0, Continuation<? super Bes2UdsAdapterImpl.sendRequest$1> $completion) {
+      sendRequest$1(Bes2UdsAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

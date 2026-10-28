@@ -175,11 +175,7 @@ public interface ProductNameService<T> extends IService {
          final Flow<ProductName> $transformedFlow;
          final MutableStateFlow<ProductName> $result;
 
-         latestKnownProductNameDefaultImpl$1$1(
-            Flow<? extends ProductName> $transformedFlow,
-            MutableStateFlow<ProductName> $result,
-            Continuation<? super ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1> $completion
-         ) {
+         latestKnownProductNameDefaultImpl$1$1(Flow $transformedFlow, MutableStateFlow $result, Continuation $completion) {
             super(2, $completion);
             this.$transformedFlow = $transformedFlow;
             this.$result = $result;
@@ -218,7 +214,7 @@ public interface ProductNameService<T> extends IService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          @Metadata(
@@ -239,7 +235,7 @@ public interface ProductNameService<T> extends IService {
          static final class $1<T> implements FlowCollector {
             final MutableStateFlow<ProductName> $result;
 
-            $1(MutableStateFlow<ProductName> $result) {
+            $1(MutableStateFlow $result) {
                this.$result = $result;
             }
 

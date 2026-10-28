@@ -327,7 +327,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       final DataPointCacheManagerImpl this$0;
       int label;
 
-      triggerDataPointCaching$1(DataPointCacheManagerImpl this$0, Continuation<? super DataPointCacheManagerImpl.triggerDataPointCaching$1> $completion) {
+      triggerDataPointCaching$1(DataPointCacheManagerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -368,7 +368,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       int label;
       final BikeStateImpl<?, ?> $dp;
 
-      triggerDataPointCaching$jobs$1$1(BikeStateImpl<?, ?> $dp, Continuation<? super DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1> $completion) {
+      triggerDataPointCaching$jobs$1$1(BikeStateImpl $dp, Continuation $completion) {
          super(2, $completion);
          this.$dp = $dp;
       }
@@ -408,7 +408,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super BikeStateImpl<?, ?>> p2) {
-         return ((DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final BikeStateImpl invokeSuspend$lambda$0(BikeStateImpl $dp, Object it) {

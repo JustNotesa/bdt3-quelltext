@@ -243,7 +243,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       Object L$0;
       final Bes2AbsInformationService this$0;
 
-      doInit$1(Bes2AbsInformationService $receiver, Continuation<? super Bes2AbsInformationService.doInit$1> $completion) {
+      doInit$1(Bes2AbsInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -285,7 +285,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
 
       @Nullable
       public final Object invoke(@Nullable byte[] p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2AbsInformationService.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2AbsInformationService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -319,7 +319,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       Object L$1;
       Object L$2;
 
-      doInit$2(Continuation<? super Bes2AbsInformationService.doInit$2> $completion) {
+      doInit$2(Continuation $completion) {
          super(4, $completion);
       }
 
@@ -378,7 +378,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       Object L$0;
       final Bes2AbsInformationService this$0;
 
-      doInit$3(Bes2AbsInformationService $receiver, Continuation<? super Bes2AbsInformationService.doInit$3> $completion) {
+      doInit$3(Bes2AbsInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -408,7 +408,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
 
       @Nullable
       public final Object invoke(@NotNull Bes2AbsSynchronizationStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2AbsInformationService.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2AbsInformationService.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -433,7 +433,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       Object L$0;
       final Bes2AbsInformationService this$0;
 
-      doInit$4(Bes2AbsInformationService $receiver, Continuation<? super Bes2AbsInformationService.doInit$4> $completion) {
+      doInit$4(Bes2AbsInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -466,7 +466,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
 
       @Nullable
       public final Object invoke(@Nullable Bes2BduAbsVariantData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2AbsInformationService.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2AbsInformationService.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -491,7 +491,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       Object L$0;
       final Bes2AbsInformationService this$0;
 
-      doInit$5(Bes2AbsInformationService $receiver, Continuation<? super Bes2AbsInformationService.doInit$5> $completion) {
+      doInit$5(Bes2AbsInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -522,7 +522,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
 
       @Nullable
       public final Object invoke(@Nullable Bes2AbsWssTestData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2AbsInformationService.doInit$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2AbsInformationService.doInit$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

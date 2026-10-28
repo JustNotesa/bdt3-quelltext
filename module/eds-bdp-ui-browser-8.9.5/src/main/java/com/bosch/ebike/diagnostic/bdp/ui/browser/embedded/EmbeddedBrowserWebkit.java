@@ -515,12 +515,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       final ObjectRef<String> $userAgent;
       final String $whitelistedUrl;
 
-      browseTo$1(
-         EmbeddedBrowserWebkit $receiver,
-         ObjectRef<String> $userAgent,
-         String $whitelistedUrl,
-         Continuation<? super EmbeddedBrowserWebkit.browseTo$1> $completion
-      ) {
+      browseTo$1(EmbeddedBrowserWebkit $receiver, ObjectRef $userAgent, String $whitelistedUrl, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$userAgent = $userAgent;
@@ -550,7 +545,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((EmbeddedBrowserWebkit.browseTo$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((EmbeddedBrowserWebkit.browseTo$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -574,7 +569,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       int label;
       final EmbeddedBrowserWebkit this$0;
 
-      clear$1(EmbeddedBrowserWebkit $receiver, Continuation<? super EmbeddedBrowserWebkit.clear$1> $completion) {
+      clear$1(EmbeddedBrowserWebkit $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -602,7 +597,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((EmbeddedBrowserWebkit.clear$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((EmbeddedBrowserWebkit.clear$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -626,7 +621,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       int label;
       final EmbeddedBrowserWebkit this$0;
 
-      configure$1(EmbeddedBrowserWebkit $receiver, Continuation<? super EmbeddedBrowserWebkit.configure$1> $completion) {
+      configure$1(EmbeddedBrowserWebkit $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -653,7 +648,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((EmbeddedBrowserWebkit.configure$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((EmbeddedBrowserWebkit.configure$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -678,7 +673,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       final EmbeddedBrowserWebkit this$0;
       final String $html;
 
-      showErrorPage$1(EmbeddedBrowserWebkit $receiver, String $html, Continuation<? super EmbeddedBrowserWebkit.showErrorPage$1> $completion) {
+      showErrorPage$1(EmbeddedBrowserWebkit $receiver, String $html, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$html = $html;
@@ -706,7 +701,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((EmbeddedBrowserWebkit.showErrorPage$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((EmbeddedBrowserWebkit.showErrorPage$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

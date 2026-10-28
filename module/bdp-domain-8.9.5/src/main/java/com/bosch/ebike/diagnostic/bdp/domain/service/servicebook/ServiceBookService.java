@@ -806,7 +806,7 @@ public final class ServiceBookService {
             "(Lcom/bosch/ebike/diagnostic/bdp/domain/service/servicebook/ServiceBookEntry;)Ljava/lang/Boolean;"
       }
    )
-   static final class addOrReplaceUnsavedEntry$addOrReplace$1 extends Lambda implements Function1<ServiceBookEntry, Boolean> {
+   static final class addOrReplaceUnsavedEntry$addOrReplace$1 extends Lambda<Boolean> implements Function1<ServiceBookEntry, Boolean> {
       final ServiceBookEntry $serviceBookEntry;
 
       addOrReplaceUnsavedEntry$addOrReplace$1(ServiceBookEntry $serviceBookEntry) {
@@ -828,7 +828,7 @@ public final class ServiceBookService {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class participantCallback$1 extends Lambda implements Function0<Unit> {
+   static final class participantCallback$1 extends Lambda<Unit> implements Function0<Unit> {
       public static final ServiceBookService.participantCallback$1 INSTANCE = new ServiceBookService.participantCallback$1();
 
       participantCallback$1() {

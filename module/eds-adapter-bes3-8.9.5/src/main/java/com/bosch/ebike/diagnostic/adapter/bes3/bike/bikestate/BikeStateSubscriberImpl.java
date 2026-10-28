@@ -161,7 +161,7 @@ public final class BikeStateSubscriberImpl<K> implements BikeStateSubscriber {
       Object L$0;
       final BikeStateSubscriberImpl<K> this$0;
 
-      subscribe$1(BikeStateSubscriberImpl<K> $receiver, Continuation<? super BikeStateSubscriberImpl.subscribe$1> $completion) {
+      subscribe$1(BikeStateSubscriberImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -184,14 +184,14 @@ public final class BikeStateSubscriberImpl<K> implements BikeStateSubscriber {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateSubscriberImpl.subscribe$1 var3 = new BikeStateSubscriberImpl.subscribe$1<>(this.this$0, $completion);
+         BikeStateSubscriberImpl.subscribe$1 var3 = new BikeStateSubscriberImpl.subscribe$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(K p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeStateSubscriberImpl.subscribe$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeStateSubscriberImpl.subscribe$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

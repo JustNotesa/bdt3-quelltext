@@ -177,7 +177,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$1(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -218,7 +218,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -242,7 +242,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$1.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -270,7 +270,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -296,7 +296,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$2(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -337,7 +337,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -361,7 +361,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$2.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -389,7 +389,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -415,7 +415,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$3(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -456,7 +456,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -480,7 +480,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$3.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -508,7 +508,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -534,7 +534,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$4(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -575,7 +575,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -599,7 +599,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$4.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -627,7 +627,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -653,7 +653,7 @@ public final class TicketingModel extends BdModel {
       Object L$0;
       final TicketingModel this$0;
 
-      startSubscriptions$5(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -694,7 +694,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull Context p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -718,7 +718,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final Context $it;
 
-         $1(TicketingModel $receiver, Context $it, Continuation<? super TicketingModel.startSubscriptions$5.$1> $completion) {
+         $1(TicketingModel $receiver, Context $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -746,7 +746,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -772,7 +772,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$6(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$6> $completion) {
+      startSubscriptions$6(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -813,7 +813,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -837,7 +837,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$6.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -865,7 +865,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$6.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$6.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -891,7 +891,7 @@ public final class TicketingModel extends BdModel {
       boolean Z$0;
       final TicketingModel this$0;
 
-      startSubscriptions$7(TicketingModel $receiver, Continuation<? super TicketingModel.startSubscriptions$7> $completion) {
+      startSubscriptions$7(TicketingModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -932,7 +932,7 @@ public final class TicketingModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((TicketingModel.startSubscriptions$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((TicketingModel.startSubscriptions$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -956,7 +956,7 @@ public final class TicketingModel extends BdModel {
          final TicketingModel this$0;
          final boolean $it;
 
-         $1(TicketingModel $receiver, boolean $it, Continuation<? super TicketingModel.startSubscriptions$7.$1> $completion) {
+         $1(TicketingModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -984,7 +984,7 @@ public final class TicketingModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((TicketingModel.startSubscriptions$7.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((TicketingModel.startSubscriptions$7.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

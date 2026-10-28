@@ -84,7 +84,7 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$1$1
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Resource>>
       implements Function1<Pair<? extends IdentificationData, ? extends CompleteConfiguration>, Either<ErrorResult, Resource>> {
       final ConfigurationContainerParticipant this$0;
 
@@ -126,7 +126,7 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$1$2
-      extends Lambda
+      extends Lambda<Either<ErrorResult, byte[]>>
       implements Function1<Pair<? extends IdentificationData, ? extends CompleteConfiguration>, Either<ErrorResult, byte[]>> {
       final ConfigurationContainerParticipant this$0;
 

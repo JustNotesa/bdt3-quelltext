@@ -358,7 +358,7 @@ public final class ReportService {
       d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lkotlinx/coroutines/flow/Flow;", "Lcom/bosch/ebike/diagnostic/domain/reports/ReportData;", "invoke"}
    )
-   static final class customerReportFlow$2 extends Lambda implements Function0<Flow<? extends ReportData>> {
+   static final class customerReportFlow$2 extends Lambda<Flow<? extends ReportData>> implements Function0<Flow<? extends ReportData>> {
       final ReportService this$0;
 
       customerReportFlow$2(ReportService $receiver) {
@@ -379,7 +379,7 @@ public final class ReportService {
       d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lkotlinx/coroutines/flow/Flow;", "Lcom/bosch/ebike/diagnostic/domain/reports/ReportData;", "invoke"}
    )
-   static final class dealerReportFlow$2 extends Lambda implements Function0<Flow<? extends ReportData>> {
+   static final class dealerReportFlow$2 extends Lambda<Flow<? extends ReportData>> implements Function0<Flow<? extends ReportData>> {
       final ReportService this$0;
 
       dealerReportFlow$2(ReportService $receiver) {
@@ -434,7 +434,7 @@ public final class ReportService {
       Object L$4;
       final ReportContentDefinition $content;
 
-      getGenericReportFlow$1(ReportContentDefinition $content, Continuation<? super ReportService.getGenericReportFlow$1> $completion) {
+      getGenericReportFlow$1(ReportContentDefinition $content, Continuation $completion) {
          super(6, $completion);
          this.$content = $content;
       }
@@ -522,7 +522,7 @@ public final class ReportService {
       Object L$2;
       final ReportService this$0;
 
-      getGenericReportFlow$assistModeFlow$1(ReportService $receiver, Continuation<? super ReportService.getGenericReportFlow$assistModeFlow$1> $completion) {
+      getGenericReportFlow$assistModeFlow$1(ReportService $receiver, Continuation $completion) {
          super(4, $completion);
          this.this$0 = $receiver;
       }
@@ -590,7 +590,7 @@ public final class ReportService {
       Object L$1;
       final ReportService this$0;
 
-      getGenericReportFlow$statisticsFlow$1(ReportService $receiver, Continuation<? super ReportService.getGenericReportFlow$statisticsFlow$1> $completion) {
+      getGenericReportFlow$statisticsFlow$1(ReportService $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -628,7 +628,7 @@ public final class ReportService {
       d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lkotlinx/coroutines/flow/Flow;", "Lcom/bosch/ebike/diagnostic/domain/reports/ReportData;", "invoke"}
    )
-   static final class manufacturerReportFlow$2 extends Lambda implements Function0<Flow<? extends ReportData>> {
+   static final class manufacturerReportFlow$2 extends Lambda<Flow<? extends ReportData>> implements Function0<Flow<? extends ReportData>> {
       final ReportService this$0;
 
       manufacturerReportFlow$2(ReportService $receiver) {

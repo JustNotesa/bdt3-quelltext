@@ -239,7 +239,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       int label;
       final AbstractDatabaseTileStateManager this$0;
 
-      doInit$1(AbstractDatabaseTileStateManager $receiver, Continuation<? super AbstractDatabaseTileStateManager.doInit$1> $completion) {
+      doInit$1(AbstractDatabaseTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -276,7 +276,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractDatabaseTileStateManager.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractDatabaseTileStateManager.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -300,7 +300,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       int label;
       final AbstractDatabaseTileStateManager this$0;
 
-      doInit$2(AbstractDatabaseTileStateManager $receiver, Continuation<? super AbstractDatabaseTileStateManager.doInit$2> $completion) {
+      doInit$2(AbstractDatabaseTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -337,7 +337,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
 
       @Nullable
       public final Object invoke(@Nullable List<ErrorResult> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractDatabaseTileStateManager.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractDatabaseTileStateManager.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -361,7 +361,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       int label;
       final AbstractDatabaseTileStateManager this$0;
 
-      doInit$3$1(AbstractDatabaseTileStateManager $receiver, Continuation<? super AbstractDatabaseTileStateManager.doInit$3$1> $completion) {
+      doInit$3$1(AbstractDatabaseTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -398,7 +398,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractDatabaseTileStateManager.doInit$3$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractDatabaseTileStateManager.doInit$3$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

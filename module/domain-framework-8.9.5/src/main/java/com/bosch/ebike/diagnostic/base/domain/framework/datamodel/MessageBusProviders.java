@@ -187,7 +187,7 @@ public final class MessageBusProviders {
             d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
             d2 = {"<anonymous>", "Lcom/bosch/ebike/messagebus/gateway/AppGateway;", "invoke"}
          )
-         static final class instance$2 extends Lambda implements Function0<AppGateway> {
+         static final class instance$2 extends Lambda<AppGateway> implements Function0<AppGateway> {
             final MessageBusProviders.MessageBusProvider.AppGatewayProvider this$0;
 
             instance$2(MessageBusProviders.MessageBusProvider.AppGatewayProvider $receiver) {
@@ -529,7 +529,7 @@ public final class MessageBusProviders {
    public static final class getMessageBusLogger$1 implements Logger {
       private final org.slf4j.Logger delegate;
 
-      getMessageBusLogger$1(Class<?> $appBrokerClass) {
+      getMessageBusLogger$1(Class $appBrokerClass) {
          this.delegate = LoggerFactory.getLogger($appBrokerClass);
       }
 

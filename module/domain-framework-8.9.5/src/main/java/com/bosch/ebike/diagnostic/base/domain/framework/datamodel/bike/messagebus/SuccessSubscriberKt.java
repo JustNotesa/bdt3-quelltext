@@ -39,7 +39,7 @@ public final class SuccessSubscriberKt {
    public static final class toSubscriber$1<T> extends SubscribeCallback<T> {
       final Function1<T, Unit> $this_toSubscriber;
 
-      toSubscriber$1(Function1<? super T, Unit> $receiver) {
+      toSubscriber$1(Function1 $receiver) {
          this.$this_toSubscriber = $receiver;
       }
 

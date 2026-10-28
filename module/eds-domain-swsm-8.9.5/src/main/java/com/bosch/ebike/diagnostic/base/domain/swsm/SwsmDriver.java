@@ -321,7 +321,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
             "invoke"
       }
    )
-   static final class container$2 extends Lambda implements Function0<Either<ErrorResult, Container>> {
+   static final class container$2 extends Lambda<Either<ErrorResult, Container>> implements Function0<Either<ErrorResult, Container>> {
       final SwsmDriver this$0;
 
       container$2(SwsmDriver $receiver) {
@@ -350,7 +350,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
             "invoke"
       }
    )
-   static final class expirationDate$2 extends Lambda implements Function0<Either<ErrorResult, ZonedDateTime>> {
+   static final class expirationDate$2 extends Lambda<Either<ErrorResult, ZonedDateTime>> implements Function0<Either<ErrorResult, ZonedDateTime>> {
       final SwsmDriver this$0;
 
       expirationDate$2(SwsmDriver $receiver) {
@@ -384,7 +384,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
             "invoke"
       }
    )
-   static final class lazyCertificateChainValidationResult$2 extends Lambda implements Function0<Either<ErrorResult, KnownRoot>> {
+   static final class lazyCertificateChainValidationResult$2
+      extends Lambda<Either<ErrorResult, KnownRoot>>
+      implements Function0<Either<ErrorResult, KnownRoot>> {
       final SwsmDriver this$0;
 
       lazyCertificateChainValidationResult$2(SwsmDriver $receiver) {
@@ -418,7 +420,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
             "invoke"
       }
    )
-   static final class lazySignatureVerificationResult$2 extends Lambda implements Function0<Either<ErrorResult, Boolean>> {
+   static final class lazySignatureVerificationResult$2 extends Lambda<Either<ErrorResult, Boolean>> implements Function0<Either<ErrorResult, Boolean>> {
       final SwsmDriver this$0;
 
       lazySignatureVerificationResult$2(SwsmDriver $receiver) {
@@ -452,7 +454,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
             "invoke"
       }
    )
-   static final class swSubstitutePkg$2 extends Lambda implements Function0<Either<ErrorResult, SwSubstitutePkg>> {
+   static final class swSubstitutePkg$2 extends Lambda<Either<ErrorResult, SwSubstitutePkg>> implements Function0<Either<ErrorResult, SwSubstitutePkg>> {
       final SwsmDriver this$0;
 
       swSubstitutePkg$2(SwsmDriver $receiver) {

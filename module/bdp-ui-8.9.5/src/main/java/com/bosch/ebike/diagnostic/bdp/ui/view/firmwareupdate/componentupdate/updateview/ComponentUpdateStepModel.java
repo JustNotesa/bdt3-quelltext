@@ -323,11 +323,7 @@ public final class ComponentUpdateStepModel extends BdModel {
       final ComponentUpdateStepModel this$0;
       final BikeUpdateInstallationReport $report;
 
-      reportInstallationResult$1(
-         ComponentUpdateStepModel $receiver,
-         BikeUpdateInstallationReport $report,
-         Continuation<? super ComponentUpdateStepModel.reportInstallationResult$1> $completion
-      ) {
+      reportInstallationResult$1(ComponentUpdateStepModel $receiver, BikeUpdateInstallationReport $report, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$report = $report;
@@ -355,7 +351,7 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentUpdateStepModel.reportInstallationResult$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateStepModel.reportInstallationResult$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -384,11 +380,7 @@ public final class ComponentUpdateStepModel extends BdModel {
       final IbdUpdateReleaseSetInfo $updateSet;
 
       reportUpdateWhenComplete$1(
-         ComponentUpdateStepModel $receiver,
-         Long $odometer,
-         boolean $samegradeAllowed,
-         IbdUpdateReleaseSetInfo $updateSet,
-         Continuation<? super ComponentUpdateStepModel.reportUpdateWhenComplete$1> $completion
+         ComponentUpdateStepModel $receiver, Long $odometer, boolean $samegradeAllowed, IbdUpdateReleaseSetInfo $updateSet, Continuation $completion
       ) {
          super(2, $completion);
          this.this$0 = $receiver;
@@ -439,7 +431,7 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BikeUpdateProgress p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((ComponentUpdateStepModel.reportUpdateWhenComplete$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateStepModel.reportUpdateWhenComplete$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -466,12 +458,7 @@ public final class ComponentUpdateStepModel extends BdModel {
       final IbdUpdateComponentId $component;
       final Function1<BikeUpdateComponentInfo, Unit> $callback;
 
-      subscribeToComponentInfos$1(
-         ComponentUpdateStepModel $receiver,
-         IbdUpdateComponentId $component,
-         Function1<? super BikeUpdateComponentInfo, Unit> $callback,
-         Continuation<? super ComponentUpdateStepModel.subscribeToComponentInfos$1> $completion
-      ) {
+      subscribeToComponentInfos$1(ComponentUpdateStepModel $receiver, IbdUpdateComponentId $component, Function1 $callback, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$component = $component;
@@ -511,7 +498,7 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentUpdateStepModel.subscribeToComponentInfos$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateStepModel.subscribeToComponentInfos$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Object invokeSuspend$suspendConversion0(
@@ -549,12 +536,7 @@ public final class ComponentUpdateStepModel extends BdModel {
       final BikeGenerationStatic $forGeneration;
       final Function1<BikeUpdateProgress, Unit> $callback;
 
-      subscribeToUpdateState$1(
-         ComponentUpdateStepModel $receiver,
-         BikeGenerationStatic $forGeneration,
-         Function1<? super BikeUpdateProgress, Unit> $callback,
-         Continuation<? super ComponentUpdateStepModel.subscribeToUpdateState$1> $completion
-      ) {
+      subscribeToUpdateState$1(ComponentUpdateStepModel $receiver, BikeGenerationStatic $forGeneration, Function1 $callback, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$forGeneration = $forGeneration;
@@ -594,7 +576,7 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentUpdateStepModel.subscribeToUpdateState$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateStepModel.subscribeToUpdateState$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Object invokeSuspend$suspendConversion0(

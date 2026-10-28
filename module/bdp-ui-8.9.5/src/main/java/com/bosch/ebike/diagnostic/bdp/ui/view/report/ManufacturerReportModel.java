@@ -162,7 +162,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
       boolean Z$0;
       final ManufacturerReportModel this$0;
 
-      startSubscriptions$1(ManufacturerReportModel $receiver, Continuation<? super ManufacturerReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ManufacturerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -203,7 +203,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ManufacturerReportModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ManufacturerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -227,7 +227,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
          final ManufacturerReportModel this$0;
          final boolean $it;
 
-         $1(ManufacturerReportModel $receiver, boolean $it, Continuation<? super ManufacturerReportModel.startSubscriptions$1.$1> $completion) {
+         $1(ManufacturerReportModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -255,7 +255,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ManufacturerReportModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ManufacturerReportModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -295,7 +295,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
       Object L$1;
       Object L$2;
 
-      startSubscriptions$2(Continuation<? super ManufacturerReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(Continuation $completion) {
          super(5, $completion);
       }
 
@@ -362,7 +362,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
       Object L$0;
       final ManufacturerReportModel this$0;
 
-      startSubscriptions$3(ManufacturerReportModel $receiver, Continuation<? super ManufacturerReportModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ManufacturerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -405,7 +405,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
 
       @Nullable
       public final Object invoke(@NotNull Triple<ReportData, ? extends BdLanguage, ? extends Context> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ManufacturerReportModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ManufacturerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -429,7 +429,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
          final ManufacturerReportModel this$0;
          final DealerReportData $data;
 
-         $1(ManufacturerReportModel $receiver, DealerReportData $data, Continuation<? super ManufacturerReportModel.startSubscriptions$3.$1> $completion) {
+         $1(ManufacturerReportModel $receiver, DealerReportData $data, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$data = $data;
@@ -457,7 +457,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ManufacturerReportModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ManufacturerReportModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

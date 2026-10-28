@@ -122,7 +122,7 @@ public final class ComponentUpdateModel extends BdModel {
       Object L$0;
       final ComponentUpdateModel this$0;
 
-      startSubscriptions$1(ComponentUpdateModel $receiver, Continuation<? super ComponentUpdateModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ComponentUpdateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -163,7 +163,7 @@ public final class ComponentUpdateModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BikeGeneration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentUpdateModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -187,7 +187,7 @@ public final class ComponentUpdateModel extends BdModel {
          final ComponentUpdateModel this$0;
          final BikeGeneration $it;
 
-         $1(ComponentUpdateModel $receiver, BikeGeneration $it, Continuation<? super ComponentUpdateModel.startSubscriptions$1.$1> $completion) {
+         $1(ComponentUpdateModel $receiver, BikeGeneration $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -215,7 +215,7 @@ public final class ComponentUpdateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ComponentUpdateModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ComponentUpdateModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

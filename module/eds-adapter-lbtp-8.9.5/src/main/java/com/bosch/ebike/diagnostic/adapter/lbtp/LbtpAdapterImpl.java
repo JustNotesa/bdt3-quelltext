@@ -159,7 +159,7 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
             "invoke"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<String, Either<ErrorResult, Resource>> {
+   static final class doInit$1 extends Lambda<Either<ErrorResult, Resource>> implements Function1<String, Either<ErrorResult, Resource>> {
       final LbtpAdapterImpl this$0;
 
       doInit$1(LbtpAdapterImpl $receiver) {

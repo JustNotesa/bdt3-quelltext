@@ -294,7 +294,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       super(var10001, (List<? extends DataPoint<?>>)var10002);
       this.baseAddressBook = (A)baseAddressBook;
       this.componentAddresses = componentAddresses;
-      this.retryCount = new ProductParticipant.retryCount$1<>(this);
+      this.retryCount = new ProductParticipant.retryCount$1(this);
       this.bulkReadSinceLastConnect = Collections.synchronizedSet(new HashSet<>());
       this.dataPointsInBulkReadQueue = Collections.synchronizedSet(new HashSet<>());
       this.subscriptions = new ArrayList<>();
@@ -662,10 +662,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
    @Override
    protected void doInit() {
-      this.registerMethodWrapped(
-         this.baseAddressBook.getMethods().getMessagBusDataPointName(),
-         (Function1<? super BikeDataPoint<?>, ? extends String>)(new ProductParticipant.doInit$1<>(this))
-      );
+      this.registerMethodWrapped(this.baseAddressBook.getMethods().getMessagBusDataPointName(), new ProductParticipant.doInit$1(this));
       this.update(this.baseAddressBook.getDataPoints().getConnectedState(), EConnectedState.DISCONNECTED);
       MainUseCase[] var2 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
       Set everywhereButStartCenter = SetsKt.setOf(var2);
@@ -1307,7 +1304,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                "(Ljava/lang/Object;)Ljava/lang/Object;"
          }
       )
-      static final class identity$1<P> extends Lambda implements Function1<P, P> {
+      static final class identity$1<P> extends Lambda<P> implements Function1<P, P> {
          public static final ProductParticipant.Companion.identity$1 INSTANCE = new ProductParticipant.Companion.identity$1();
 
          identity$1() {
@@ -1649,11 +1646,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)V"
       }
    )
-   static final class autoReadOrSubscribeViaMessageBus$1<P1, A extends Product, P2> extends Lambda implements Function1<P1, Unit> {
+   static final class autoReadOrSubscribeViaMessageBus$1<P1, A extends Product, P2> extends Lambda<Unit> implements Function1<P1, Unit> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
-      autoReadOrSubscribeViaMessageBus$1(ProductParticipant<A> $receiver, ProductParticipant.MessageBusMapping<P1, P2> $mapping) {
+      autoReadOrSubscribeViaMessageBus$1(ProductParticipant $receiver, ProductParticipant.MessageBusMapping $mapping) {
          super(1);
          this.this$0 = $receiver;
          this.$mapping = $mapping;
@@ -1684,12 +1681,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class callBikeRpcFuture$1<R1, R2, A extends Product> extends Lambda implements Function1<Either<ErrorResult, R1>, Unit> {
+   static final class callBikeRpcFuture$1<R1, R2, A extends Product> extends Lambda<Unit> implements Function1<Either<ErrorResult, R1>, Unit> {
       final CompletableFuture<Either<ErrorResult, R2>> $result;
       final ProductParticipant<A> this$0;
       final Function<R1, R2> $fromBike;
 
-      callBikeRpcFuture$1(CompletableFuture<Either<ErrorResult, R2>> $result, ProductParticipant<A> $receiver, Function<R1, R2> $fromBike) {
+      callBikeRpcFuture$1(CompletableFuture $result, ProductParticipant $receiver, Function $fromBike) {
          super(1);
          this.$result = $result;
          this.this$0 = $receiver;
@@ -1722,10 +1719,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$1<A extends Product> extends Lambda implements Function1<BikeDataPoint<?>, String> {
+   static final class doInit$1<A extends Product> extends Lambda<String> implements Function1<BikeDataPoint<?>, String> {
       final ProductParticipant<A> this$0;
 
-      doInit$1(ProductParticipant<A> $receiver) {
+      doInit$1(ProductParticipant $receiver) {
          super(1);
          this.this$0 = $receiver;
       }
@@ -1752,7 +1749,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$2 extends Lambda implements Function1<ProductCode, String> {
+   static final class doInit$2 extends Lambda<String> implements Function1<ProductCode, String> {
       public static final ProductParticipant.doInit$2 INSTANCE = new ProductParticipant.doInit$2();
 
       doInit$2() {
@@ -1781,7 +1778,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$3 extends Lambda implements Function1<SerialNumber, String> {
+   static final class doInit$3 extends Lambda<String> implements Function1<SerialNumber, String> {
       public static final ProductParticipant.doInit$3 INSTANCE = new ProductParticipant.doInit$3();
 
       doInit$3() {
@@ -1810,7 +1807,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$4 extends Lambda implements Function1<DateDDMMYYYY, String> {
+   static final class doInit$4 extends Lambda<String> implements Function1<DateDDMMYYYY, String> {
       public static final ProductParticipant.doInit$4 INSTANCE = new ProductParticipant.doInit$4();
 
       doInit$4() {
@@ -1839,7 +1836,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$5 extends Lambda implements Function1<String, DateDDMMYYYY> {
+   static final class doInit$5 extends Lambda<DateDDMMYYYY> implements Function1<String, DateDDMMYYYY> {
       public static final ProductParticipant.doInit$5 INSTANCE = new ProductParticipant.doInit$5();
 
       doInit$5() {
@@ -1869,7 +1866,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$6 extends Lambda implements Function1<ProductName, String> {
+   static final class doInit$6 extends Lambda<String> implements Function1<ProductName, String> {
       public static final ProductParticipant.doInit$6 INSTANCE = new ProductParticipant.doInit$6();
 
       doInit$6() {
@@ -1898,7 +1895,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class doInit$7 extends Lambda implements Function1<PartNumber, String> {
+   static final class doInit$7 extends Lambda<String> implements Function1<PartNumber, String> {
       public static final ProductParticipant.doInit$7 INSTANCE = new ProductParticipant.doInit$7();
 
       doInit$7() {
@@ -1927,7 +1924,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class fallbackDataPointName$1 extends Lambda implements Function1<BikeDataPoint<?>, String> {
+   static final class fallbackDataPointName$1 extends Lambda<String> implements Function1<BikeDataPoint<?>, String> {
       public static final ProductParticipant.fallbackDataPointName$1 INSTANCE = new ProductParticipant.fallbackDataPointName$1();
 
       fallbackDataPointName$1() {
@@ -1959,14 +1956,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class readOwnBikeDataPoint$1<P2, A extends Product, P1> extends Lambda implements Function1<Either<ErrorResult, P2>, Unit> {
+   static final class readOwnBikeDataPoint$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Either<ErrorResult, P2>, Unit> {
       final ProductParticipant<A> this$0;
       final CompletableFuture<Either<ErrorResult, P1>> $result;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
-      readOwnBikeDataPoint$1(
-         ProductParticipant<A> $receiver, CompletableFuture<Either<ErrorResult, P1>> $result, ProductParticipant.MessageBusMapping<P1, P2> $mapping
-      ) {
+      readOwnBikeDataPoint$1(ProductParticipant $receiver, CompletableFuture $result, ProductParticipant.MessageBusMapping $mapping) {
          super(1);
          this.this$0 = $receiver;
          this.$result = $result;
@@ -1993,7 +1988,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)Ljava/lang/Object;"
       }
    )
-   static final class registerBikeEvent$1<A> extends Lambda implements Function1<A, A> {
+   static final class registerBikeEvent$1<A> extends Lambda<A> implements Function1<A, A> {
       public static final ProductParticipant.registerBikeEvent$1 INSTANCE = new ProductParticipant.registerBikeEvent$1();
 
       registerBikeEvent$1() {
@@ -2022,11 +2017,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)V"
       }
    )
-   static final class registerBikeEvent$2<R, A> extends Lambda implements Function1<R, Unit> {
+   static final class registerBikeEvent$2<R, A> extends Lambda<Unit> implements Function1<R, Unit> {
       final ProductParticipant<A> this$0;
       final Event<R> $event;
 
-      registerBikeEvent$2(ProductParticipant<A> $receiver, Event<R> $event) {
+      registerBikeEvent$2(ProductParticipant $receiver, Event $event) {
          super(1);
          this.this$0 = $receiver;
          this.$event = $event;
@@ -2057,20 +2052,16 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class registerBikeRpc$1<A1, R2, A extends Product, A2, R1> extends Lambda implements Function1<A1, Either<ErrorResult, R2>> {
+   static final class registerBikeRpc$1<A1, R2, A extends Product, A2, R1>
+      extends Lambda<Either<ErrorResult, R2>>
+      implements Function1<A1, Either<ErrorResult, R2>> {
       final ProductParticipant<A> this$0;
       final CallableDataPoint<A2, R1> $dataPoint;
       final Function1<A1, A2> $toBike;
       final Function1<R1, R2> $fromBike;
       final Method<A1, R2> $method;
 
-      registerBikeRpc$1(
-         ProductParticipant<A> $receiver,
-         CallableDataPoint<A2, R1> $dataPoint,
-         Function1<? super A1, ? extends A2> $toBike,
-         Function1<? super R1, ? extends R2> $fromBike,
-         Method<A1, R2> $method
-      ) {
+      registerBikeRpc$1(ProductParticipant $receiver, CallableDataPoint $dataPoint, Function1 $toBike, Function1 $fromBike, Method $method) {
          super(1);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2139,19 +2130,14 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
    )
    static final class registerBikeRpc$2<A1, R2, A extends Product, A2, R1>
-      extends Lambda
+      extends Lambda<Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>
       implements Function1<A1, Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>> {
       final ProductParticipant<A> this$0;
       final CallableDataPoint<A2, R1> $dataPoint;
       final Function1<A1, A2> $toBike;
       final Function1<R1, R2> $fromBike;
 
-      registerBikeRpc$2(
-         ProductParticipant<A> $receiver,
-         CallableDataPoint<A2, R1> $dataPoint,
-         Function1<? super A1, ? extends A2> $toBike,
-         Function1<? super R1, ? extends R2> $fromBike
-      ) {
+      registerBikeRpc$2(ProductParticipant $receiver, CallableDataPoint $dataPoint, Function1 $toBike, Function1 $fromBike) {
          super(1);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2207,19 +2193,14 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
    )
    static final class registerBikeRpc$3<A1, R2, A extends Product, A2, R1>
-      extends Lambda
+      extends Lambda<Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>
       implements Function1<A1, Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>> {
       final ProductParticipant<A> this$0;
       final CallableDataPoint<A2, R1> $dataPoint;
       final Function1<A1, A2> $toBike;
       final Function1<R1, R2> $fromBike;
 
-      registerBikeRpc$3(
-         ProductParticipant<A> $receiver,
-         CallableDataPoint<A2, R1> $dataPoint,
-         Function1<? super A1, ? extends A2> $toBike,
-         Function1<? super R1, ? extends R2> $fromBike
-      ) {
+      registerBikeRpc$3(ProductParticipant $receiver, CallableDataPoint $dataPoint, Function1 $toBike, Function1 $fromBike) {
          super(1);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2271,11 +2252,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class registerForceUpdate$1<P1, A extends Product, P2> extends Lambda implements Function1<Boolean, Either<ErrorResult, P1>> {
+   static final class registerForceUpdate$1<P1, A extends Product, P2>
+      extends Lambda<Either<ErrorResult, P1>>
+      implements Function1<Boolean, Either<ErrorResult, P1>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
-      registerForceUpdate$1(ProductParticipant<A> $receiver, ProductParticipant.MessageBusMapping<P1, P2> $mapping) {
+      registerForceUpdate$1(ProductParticipant $receiver, ProductParticipant.MessageBusMapping $mapping) {
          super(1);
          this.this$0 = $receiver;
          this.$mapping = $mapping;
@@ -2323,11 +2306,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class registerForceUpdate$2<P1, A extends Product, P2> extends Lambda implements Function1<Boolean, CompletableFuture<Either<ErrorResult, P1>>> {
+   static final class registerForceUpdate$2<P1, A extends Product, P2>
+      extends Lambda<CompletableFuture<Either<ErrorResult, P1>>>
+      implements Function1<Boolean, CompletableFuture<Either<ErrorResult, P1>>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
-      registerForceUpdate$2(ProductParticipant<A> $receiver, ProductParticipant.MessageBusMapping<P1, P2> $mapping) {
+      registerForceUpdate$2(ProductParticipant $receiver, ProductParticipant.MessageBusMapping $mapping) {
          super(1);
          this.this$0 = $receiver;
          this.$mapping = $mapping;
@@ -2359,15 +2344,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
    )
    static final class registerWriteToMessageBus$1<P1, A extends Product, P2>
-      extends Lambda
+      extends Lambda<Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>
       implements Function1<P1, Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
       final WritableDataPoint<P2> $messageBusDataPoint;
 
-      registerWriteToMessageBus$1(
-         ProductParticipant<A> $receiver, ProductParticipant.MessageBusMapping<P1, P2> $mapping, WritableDataPoint<P2> $messageBusDataPoint
-      ) {
+      registerWriteToMessageBus$1(ProductParticipant $receiver, ProductParticipant.MessageBusMapping $mapping, WritableDataPoint $messageBusDataPoint) {
          super(1);
          this.this$0 = $receiver;
          this.$mapping = $mapping;
@@ -2400,15 +2383,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
    )
    static final class registerWriteToMessageBus$2<P1, A extends Product, P2>
-      extends Lambda
+      extends Lambda<Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>
       implements Function1<P1, Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
       final WritableDataPoint<P2> $messageBusDataPoint;
 
-      registerWriteToMessageBus$2(
-         ProductParticipant<A> $receiver, ProductParticipant.MessageBusMapping<P1, P2> $mapping, WritableDataPoint<P2> $messageBusDataPoint
-      ) {
+      registerWriteToMessageBus$2(ProductParticipant $receiver, ProductParticipant.MessageBusMapping $mapping, WritableDataPoint $messageBusDataPoint) {
          super(1);
          this.this$0 = $receiver;
          this.$mapping = $mapping;
@@ -2440,7 +2421,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    public static final class retryCount$1<A extends Product> extends DataPoint<Integer> {
       final ProductParticipant<A> this$0;
 
-      retryCount$1(ProductParticipant<A> $receiver) {
+      retryCount$1(ProductParticipant $receiver) {
          this.this$0 = $receiver;
       }
 
@@ -2470,15 +2451,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)V"
       }
    )
-   static final class subscribeViaMessagebus$subscriber$1<P2, A extends Product, P1> extends Lambda implements Function1<P2, Unit> {
+   static final class subscribeViaMessagebus$subscriber$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<P2, Unit> {
       final ProductParticipant<A> this$0;
       final Function1<P2, P1> $readFunction;
       final String $dpName;
       final Function1<P1, Unit> $callback;
 
-      subscribeViaMessagebus$subscriber$1(
-         ProductParticipant<A> $receiver, Function1<? super P2, ? extends P1> $readFunction, String $dpName, Function1<? super P1, Unit> $callback
-      ) {
+      subscribeViaMessagebus$subscriber$1(ProductParticipant $receiver, Function1 $readFunction, String $dpName, Function1 $callback) {
          super(1);
          this.this$0 = $receiver;
          this.$readFunction = $readFunction;
@@ -2523,14 +2502,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class writeToMessageBus$1<P2, A extends Product, P1> extends Lambda implements Function1<Either<ErrorResult, P2>, Unit> {
+   static final class writeToMessageBus$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Either<ErrorResult, P2>, Unit> {
       final ProductParticipant<A> this$0;
       final CompletableFuture<Either<ErrorResult, P1>> $result;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
-      writeToMessageBus$1(
-         ProductParticipant<A> $receiver, CompletableFuture<Either<ErrorResult, P1>> $result, ProductParticipant.MessageBusMapping<P1, P2> $mapping
-      ) {
+      writeToMessageBus$1(ProductParticipant $receiver, CompletableFuture $result, ProductParticipant.MessageBusMapping $mapping) {
          super(1);
          this.this$0 = $receiver;
          this.$result = $result;

@@ -212,7 +212,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
       Object L$0;
       final SystemGenerationBrandingService this$0;
 
-      doInit$1(SystemGenerationBrandingService $receiver, Continuation<? super SystemGenerationBrandingService.doInit$1> $completion) {
+      doInit$1(SystemGenerationBrandingService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -281,7 +281,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull BikeGeneration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemGenerationBrandingService.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemGenerationBrandingService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -304,7 +304,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          int label;
          final SystemGenerationBrandingService this$0;
 
-         $1(SystemGenerationBrandingService $receiver, Continuation<? super SystemGenerationBrandingService.doInit$1.$1> $completion) {
+         $1(SystemGenerationBrandingService $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -348,7 +348,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((SystemGenerationBrandingService.doInit$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((SystemGenerationBrandingService.doInit$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -372,7 +372,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          int label;
          final SystemGenerationBrandingService this$0;
 
-         $2(SystemGenerationBrandingService $receiver, Continuation<? super SystemGenerationBrandingService.doInit$1.$2> $completion) {
+         $2(SystemGenerationBrandingService $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -416,7 +416,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((SystemGenerationBrandingService.doInit$1.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((SystemGenerationBrandingService.doInit$1.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -440,7 +440,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          int label;
          final SystemGenerationBrandingService this$0;
 
-         $3(SystemGenerationBrandingService $receiver, Continuation<? super SystemGenerationBrandingService.doInit$1.$3> $completion) {
+         $3(SystemGenerationBrandingService $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -469,7 +469,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((SystemGenerationBrandingService.doInit$1.$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((SystemGenerationBrandingService.doInit$1.$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

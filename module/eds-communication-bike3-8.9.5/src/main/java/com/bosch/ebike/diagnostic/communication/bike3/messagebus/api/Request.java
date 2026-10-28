@@ -299,7 +299,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          Object L$0;
          final Request.ReadRequest<T> this$0;
 
-         toSuspend$1(Request.ReadRequest<T> $receiver, Continuation<? super Request.ReadRequest.toSuspend$1> $completion) {
+         toSuspend$1(Request.ReadRequest $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -322,14 +322,14 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.ReadRequest.toSuspend$1 var3 = new Request.ReadRequest.toSuspend$1<>(this.this$0, $completion);
+            Request.ReadRequest.toSuspend$1 var3 = new Request.ReadRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
          }
 
          @Nullable
          public final Object invoke(@NotNull Either<ErrorResult, T> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Request.ReadRequest.toSuspend$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Request.ReadRequest.toSuspend$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -547,7 +547,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          Object L$0;
          final Request.RpcRequest<A, T> this$0;
 
-         toSuspend$1(Request.RpcRequest<A, T> $receiver, Continuation<? super Request.RpcRequest.toSuspend$1> $completion) {
+         toSuspend$1(Request.RpcRequest $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -570,14 +570,14 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.RpcRequest.toSuspend$1 var3 = new Request.RpcRequest.toSuspend$1<>(this.this$0, $completion);
+            Request.RpcRequest.toSuspend$1 var3 = new Request.RpcRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
          }
 
          @Nullable
          public final Object invoke(@NotNull Either<ErrorResult, T> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Request.RpcRequest.toSuspend$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Request.RpcRequest.toSuspend$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -799,7 +799,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          Object L$0;
          final Request.WriteRequest<T> this$0;
 
-         toSuspend$1(Request.WriteRequest<T> $receiver, Continuation<? super Request.WriteRequest.toSuspend$1> $completion) {
+         toSuspend$1(Request.WriteRequest $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -822,14 +822,14 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.WriteRequest.toSuspend$1 var3 = new Request.WriteRequest.toSuspend$1<>(this.this$0, $completion);
+            Request.WriteRequest.toSuspend$1 var3 = new Request.WriteRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
          }
 
          @Nullable
          public final Object invoke(@NotNull Either<ErrorResult, T> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Request.WriteRequest.toSuspend$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Request.WriteRequest.toSuspend$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

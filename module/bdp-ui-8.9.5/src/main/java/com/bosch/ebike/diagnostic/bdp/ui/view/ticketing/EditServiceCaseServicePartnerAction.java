@@ -146,12 +146,12 @@ public final class EditServiceCaseServicePartnerAction extends BaseServiceCaseAc
       }
    )
    static final class handleEditServiceCasePopupResult$2
-      extends Lambda
+      extends Lambda<Unit>
       implements Function1<Either<ErrorResult, Pair<? extends SubscribableProgress, ? extends URI>>, Unit> {
       final EditServiceCaseServicePartnerAction this$0;
       final BdPopupControl<Boolean> $submittingAttachmentPopup;
 
-      handleEditServiceCasePopupResult$2(EditServiceCaseServicePartnerAction $receiver, BdPopupControl<Boolean> $submittingAttachmentPopup) {
+      handleEditServiceCasePopupResult$2(EditServiceCaseServicePartnerAction $receiver, BdPopupControl $submittingAttachmentPopup) {
          super(1);
          this.this$0 = $receiver;
          this.$submittingAttachmentPopup = $submittingAttachmentPopup;

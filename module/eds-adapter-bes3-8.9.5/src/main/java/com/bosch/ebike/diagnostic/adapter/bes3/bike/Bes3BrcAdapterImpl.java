@@ -1040,7 +1040,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _connectModuleAvailableAtSomePoint$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class _connectModuleAvailableAtSomePoint$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$1();
 
       _connectModuleAvailableAtSomePoint$1() {
@@ -1060,7 +1060,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _connectModuleAvailableAtSomePoint$2 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class _connectModuleAvailableAtSomePoint$2 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$2();
 
       _connectModuleAvailableAtSomePoint$2() {
@@ -1080,7 +1080,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _headUnitAvailableAtSomePoint$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class _headUnitAvailableAtSomePoint$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$1();
 
       _headUnitAvailableAtSomePoint$1() {
@@ -1100,7 +1100,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _headUnitAvailableAtSomePoint$2 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class _headUnitAvailableAtSomePoint$2 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$2();
 
       _headUnitAvailableAtSomePoint$2() {
@@ -1120,7 +1120,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(I)B"}
    )
-   static final class _maximumBatteriesAvailableAtSomePoint$1 extends Lambda implements Function1<Integer, UByte> {
+   static final class _maximumBatteriesAvailableAtSomePoint$1 extends Lambda<UByte> implements Function1<Integer, UByte> {
       public static final Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$1();
 
       _maximumBatteriesAvailableAtSomePoint$1() {
@@ -1139,7 +1139,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class _maximumBatteriesAvailableAtSomePoint$2 extends Lambda implements Function1<UByte, Integer> {
+   static final class _maximumBatteriesAvailableAtSomePoint$2 extends Lambda<Integer> implements Function1<UByte, Integer> {
       public static final Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$2();
 
       _maximumBatteriesAvailableAtSomePoint$2() {
@@ -1159,7 +1159,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class antiLockBrakeSystemConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class antiLockBrakeSystemConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInApplication$1();
 
       antiLockBrakeSystemConnectedInApplication$1() {
@@ -1179,7 +1179,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class antiLockBrakeSystemConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class antiLockBrakeSystemConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInBootloader$1();
 
       antiLockBrakeSystemConnectedInBootloader$1() {
@@ -1199,7 +1199,9 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class antiLockBrakeSystemUdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class antiLockBrakeSystemUdsIdentificationData$1
+      extends Lambda<UdsIdentificationData>
+      implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.antiLockBrakeSystemUdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.antiLockBrakeSystemUdsIdentificationData$1();
 
       antiLockBrakeSystemUdsIdentificationData$1() {
@@ -1220,7 +1222,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class availableConfigurationBackupSlots$1 extends Lambda implements Function1<UByte, Integer> {
+   static final class availableConfigurationBackupSlots$1 extends Lambda<Integer> implements Function1<UByte, Integer> {
       public static final Bes3BrcAdapterImpl.availableConfigurationBackupSlots$1 INSTANCE = new Bes3BrcAdapterImpl.availableConfigurationBackupSlots$1();
 
       availableConfigurationBackupSlots$1() {
@@ -1240,7 +1242,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery1ConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class battery1ConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.battery1ConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.battery1ConnectedInApplication$1();
 
       battery1ConnectedInApplication$1() {
@@ -1260,7 +1262,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery1ConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class battery1ConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.battery1ConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.battery1ConnectedInBootloader$1();
 
       battery1ConnectedInBootloader$1() {
@@ -1280,7 +1282,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class battery1UdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class battery1UdsIdentificationData$1 extends Lambda<UdsIdentificationData> implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.battery1UdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.battery1UdsIdentificationData$1();
 
       battery1UdsIdentificationData$1() {
@@ -1301,7 +1303,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery2ConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class battery2ConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.battery2ConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.battery2ConnectedInApplication$1();
 
       battery2ConnectedInApplication$1() {
@@ -1321,7 +1323,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery2ConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class battery2ConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.battery2ConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.battery2ConnectedInBootloader$1();
 
       battery2ConnectedInBootloader$1() {
@@ -1341,7 +1343,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class battery2UdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class battery2UdsIdentificationData$1 extends Lambda<UdsIdentificationData> implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.battery2UdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.battery2UdsIdentificationData$1();
 
       battery2UdsIdentificationData$1() {
@@ -1368,7 +1370,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "invoke"
       }
    )
-   static final class configurationContainerDownloadsFinished$1 extends Lambda implements Function1<DownloadStatusEnumMessage, DownloadStatus> {
+   static final class configurationContainerDownloadsFinished$1 extends Lambda<DownloadStatus> implements Function1<DownloadStatusEnumMessage, DownloadStatus> {
       public static final Bes3BrcAdapterImpl.configurationContainerDownloadsFinished$1 INSTANCE = new Bes3BrcAdapterImpl.configurationContainerDownloadsFinished$1();
 
       configurationContainerDownloadsFinished$1() {
@@ -1392,7 +1394,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class connectModuleConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class connectModuleConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.connectModuleConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.connectModuleConnectedInApplication$1();
 
       connectModuleConnectedInApplication$1() {
@@ -1412,7 +1414,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class connectModuleConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class connectModuleConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.connectModuleConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.connectModuleConnectedInBootloader$1();
 
       connectModuleConnectedInBootloader$1() {
@@ -1432,7 +1434,9 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class connectModuleUdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class connectModuleUdsIdentificationData$1
+      extends Lambda<UdsIdentificationData>
+      implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.connectModuleUdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.connectModuleUdsIdentificationData$1();
 
       connectModuleUdsIdentificationData$1() {
@@ -1461,7 +1465,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       final Bes3BrcAdapterImpl this$0;
       int label;
 
-      downloadConfigurationContainer$1(Bes3BrcAdapterImpl this$0, Continuation<? super Bes3BrcAdapterImpl.downloadConfigurationContainer$1> $completion) {
+      downloadConfigurationContainer$1(Bes3BrcAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1490,7 +1494,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       final Bes3BrcAdapterImpl this$0;
       int label;
 
-      downloadSoftwareUpdateManifest$1(Bes3BrcAdapterImpl this$0, Continuation<? super Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1> $completion) {
+      downloadSoftwareUpdateManifest$1(Bes3BrcAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1511,7 +1515,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class driveUnitConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class driveUnitConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.driveUnitConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.driveUnitConnectedInApplication$1();
 
       driveUnitConnectedInApplication$1() {
@@ -1531,7 +1535,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class driveUnitConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class driveUnitConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.driveUnitConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.driveUnitConnectedInBootloader$1();
 
       driveUnitConnectedInBootloader$1() {
@@ -1551,7 +1555,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class driveUnitUdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class driveUnitUdsIdentificationData$1 extends Lambda<UdsIdentificationData> implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.driveUnitUdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.driveUnitUdsIdentificationData$1();
 
       driveUnitUdsIdentificationData$1() {
@@ -1580,7 +1584,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       final Bes3BrcAdapterImpl this$0;
       int label;
 
-      getPeripheralForButtonDevice$1(Bes3BrcAdapterImpl this$0, Continuation<? super Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1> $completion) {
+      getPeripheralForButtonDevice$1(Bes3BrcAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1601,7 +1605,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class headUnitConnectedInApplication$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class headUnitConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.headUnitConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.headUnitConnectedInApplication$1();
 
       headUnitConnectedInApplication$1() {
@@ -1621,7 +1625,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class headUnitConnectedInBootloader$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class headUnitConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.headUnitConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.headUnitConnectedInBootloader$1();
 
       headUnitConnectedInBootloader$1() {
@@ -1641,7 +1645,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/UdsIdentificationData;", "it", "invoke"}
    )
-   static final class headUnitUdsIdentificationData$1 extends Lambda implements Function1<UdsIdentificationData, UdsIdentificationData> {
+   static final class headUnitUdsIdentificationData$1 extends Lambda<UdsIdentificationData> implements Function1<UdsIdentificationData, UdsIdentificationData> {
       public static final Bes3BrcAdapterImpl.headUnitUdsIdentificationData$1 INSTANCE = new Bes3BrcAdapterImpl.headUnitUdsIdentificationData$1();
 
       headUnitUdsIdentificationData$1() {
@@ -1670,7 +1674,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       final Bes3BrcAdapterImpl this$0;
       int label;
 
-      installSoftwareUpdate$1(Bes3BrcAdapterImpl this$0, Continuation<? super Bes3BrcAdapterImpl.installSoftwareUpdate$1> $completion) {
+      installSoftwareUpdate$1(Bes3BrcAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1691,7 +1695,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class keyExchangePending$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class keyExchangePending$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.keyExchangePending$1 INSTANCE = new Bes3BrcAdapterImpl.keyExchangePending$1();
 
       keyExchangePending$1() {
@@ -1711,7 +1715,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/Language;", "invoke"}
    )
-   static final class language$1 extends Lambda implements Function1<Language, String> {
+   static final class language$1 extends Lambda<String> implements Function1<Language, String> {
       public static final Bes3BrcAdapterImpl.language$1 INSTANCE = new Bes3BrcAdapterImpl.language$1();
 
       language$1() {
@@ -1739,7 +1743,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "invoke"
       }
    )
-   static final class pressedButtons$1 extends Lambda implements Function1<ListOfButtons, List<? extends Button>> {
+   static final class pressedButtons$1 extends Lambda<List<? extends Button>> implements Function1<ListOfButtons, List<? extends Button>> {
       public static final Bes3BrcAdapterImpl.pressedButtons$1 INSTANCE = new Bes3BrcAdapterImpl.pressedButtons$1();
 
       pressedButtons$1() {
@@ -1771,7 +1775,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       }
    )
    static final class refreshSoftwareInstallationComponentInformationFinished$1
-      extends Lambda
+      extends Lambda<Boolean>
       implements Function1<RefreshSoftwareInstallationComponentInformationStatusEnumMessage, Boolean> {
       public static final Bes3BrcAdapterImpl.refreshSoftwareInstallationComponentInformationFinished$1 INSTANCE = new Bes3BrcAdapterImpl.refreshSoftwareInstallationComponentInformationFinished$1();
 
@@ -1801,7 +1805,9 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "(S)Ljava/util/Set;"
       }
    )
-   static final class softwareInstallationMissingPreconditions$1 extends Lambda implements Function1<UShort, Set<? extends Precondition>> {
+   static final class softwareInstallationMissingPreconditions$1
+      extends Lambda<Set<? extends Precondition>>
+      implements Function1<UShort, Set<? extends Precondition>> {
       public static final Bes3BrcAdapterImpl.softwareInstallationMissingPreconditions$1 INSTANCE = new Bes3BrcAdapterImpl.softwareInstallationMissingPreconditions$1();
 
       softwareInstallationMissingPreconditions$1() {
@@ -1827,7 +1833,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "invoke"
       }
    )
-   static final class softwareUpdateDownloadsFinished$1 extends Lambda implements Function1<DownloadStatusEnumMessage, DownloadStatus> {
+   static final class softwareUpdateDownloadsFinished$1 extends Lambda<DownloadStatus> implements Function1<DownloadStatusEnumMessage, DownloadStatus> {
       public static final Bes3BrcAdapterImpl.softwareUpdateDownloadsFinished$1 INSTANCE = new Bes3BrcAdapterImpl.softwareUpdateDownloadsFinished$1();
 
       softwareUpdateDownloadsFinished$1() {
@@ -1851,7 +1857,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class systemLockFeatureEnabled$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class systemLockFeatureEnabled$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BrcAdapterImpl.systemLockFeatureEnabled$1 INSTANCE = new Bes3BrcAdapterImpl.systemLockFeatureEnabled$1();
 
       systemLockFeatureEnabled$1() {
@@ -1877,7 +1883,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "invoke"
       }
    )
-   static final class timeFormat$1 extends Lambda implements Function1<TimeFormatEnumMessage, TimeFormat> {
+   static final class timeFormat$1 extends Lambda<TimeFormat> implements Function1<TimeFormatEnumMessage, TimeFormat> {
       public static final Bes3BrcAdapterImpl.timeFormat$1 INSTANCE = new Bes3BrcAdapterImpl.timeFormat$1();
 
       timeFormat$1() {
@@ -1907,7 +1913,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             "invoke"
       }
    )
-   static final class units$1 extends Lambda implements Function1<UnitEnumMessage, UnitSystem> {
+   static final class units$1 extends Lambda<UnitSystem> implements Function1<UnitEnumMessage, UnitSystem> {
       public static final Bes3BrcAdapterImpl.units$1 INSTANCE = new Bes3BrcAdapterImpl.units$1();
 
       units$1() {

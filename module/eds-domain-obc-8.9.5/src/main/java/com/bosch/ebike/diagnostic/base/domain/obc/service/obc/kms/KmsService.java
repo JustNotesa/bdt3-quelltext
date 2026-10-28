@@ -502,7 +502,9 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<IssueCertificateParameters, Either<ErrorResult, IssueCertificateResponse>> {
+   static final class doInit$1
+      extends Lambda<Either<ErrorResult, IssueCertificateResponse>>
+      implements Function1<IssueCertificateParameters, Either<ErrorResult, IssueCertificateResponse>> {
       final KmsService this$0;
 
       doInit$1(KmsService $receiver) {
@@ -532,7 +534,9 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$2 extends Lambda implements Function1<RenewCertificateParameters, Either<ErrorResult, CertificateChainResponse>> {
+   static final class doInit$2
+      extends Lambda<Either<ErrorResult, CertificateChainResponse>>
+      implements Function1<RenewCertificateParameters, Either<ErrorResult, CertificateChainResponse>> {
       final KmsService this$0;
 
       doInit$2(KmsService $receiver) {
@@ -554,7 +558,7 @@ public final class KmsService extends HttpServiceLegacy {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "urlFileLookupMode", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/urls/UrlFileLookupMode;", "invoke"}
    )
-   static final class doInit$3 extends Lambda implements Function1<UrlFileLookupMode, Unit> {
+   static final class doInit$3 extends Lambda<Unit> implements Function1<UrlFileLookupMode, Unit> {
       final KmsService this$0;
 
       doInit$3(KmsService $receiver) {
@@ -584,7 +588,9 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$4 extends Lambda implements Function1<Pair<? extends RoleType, ? extends String>, Either<ErrorResult, String>> {
+   static final class doInit$4
+      extends Lambda<Either<ErrorResult, String>>
+      implements Function1<Pair<? extends RoleType, ? extends String>, Either<ErrorResult, String>> {
       final KmsService this$0;
 
       doInit$4(KmsService $receiver) {
@@ -616,7 +622,7 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$5 extends Lambda implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
+   static final class doInit$5 extends Lambda<Either<ErrorResult, byte[]>> implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
       final KmsService this$0;
 
       doInit$5(KmsService $receiver) {
@@ -646,7 +652,7 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$6 extends Lambda implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
+   static final class doInit$6 extends Lambda<Either<ErrorResult, byte[]>> implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
       final KmsService this$0;
 
       doInit$6(KmsService $receiver) {
@@ -676,7 +682,7 @@ public final class KmsService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$7 extends Lambda implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
+   static final class doInit$7 extends Lambda<Either<ErrorResult, byte[]>> implements Function1<Bes2ChallengeArgs, Either<ErrorResult, byte[]>> {
       final KmsService this$0;
 
       doInit$7(KmsService $receiver) {

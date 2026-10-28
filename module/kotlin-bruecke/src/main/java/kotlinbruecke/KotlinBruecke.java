@@ -748,12 +748,12 @@ public final class KotlinBruecke {
       }
    }
 
-   private static final MethodHandle MH_JobKt_cancelChildren$default = finde(kotlinx.coroutines.JobKt.class, "cancelChildren$default", true, MethodType.methodType(void.class, kotlinx.coroutines.Job.class, java.util.concurrent.CancellationException.class, int.class, java.lang.Object.class));
+   private static final MethodHandle MH_JobKt_cancelChildren$default_2 = finde(kotlinx.coroutines.JobKt.class, "cancelChildren$default", true, MethodType.methodType(void.class, kotlinx.coroutines.Job.class, java.util.concurrent.CancellationException.class, int.class, java.lang.Object.class));
 
    /** Ruft {@code kotlinx.coroutines.JobKt.cancelChildren$default} auf. */
    public static void JobKt_cancelChildren$default(kotlinx.coroutines.Job a0, java.util.concurrent.CancellationException a1, int a2, java.lang.Object a3) {
       try {
-         MH_JobKt_cancelChildren$default.invokeExact(a0, a1, a2, a3);
+         MH_JobKt_cancelChildren$default_2.invokeExact(a0, a1, a2, a3);
       } catch (Throwable t) {
          throw weiter(t);
       }

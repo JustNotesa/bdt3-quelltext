@@ -149,7 +149,7 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
       Object L$0;
       Object L$1;
 
-      productNames$1(Continuation<? super Bes2ProductNameService.productNames$1> $completion) {
+      productNames$1(Continuation $completion) {
          super(3, $completion);
       }
 

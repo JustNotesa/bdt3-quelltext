@@ -1316,7 +1316,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\f\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0010\u0012\f\u0012\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "", "Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/bikestate/BikeStateImpl;", "invoke"}
    )
-   static final class $1 extends Lambda implements Function0<List<? extends BikeStateImpl<?, ?>>> {
+   static final class $1 extends Lambda<List<? extends BikeStateImpl<?, ?>>> implements Function0<List<? extends BikeStateImpl<?, ?>>> {
       final Bes3ComponentAdapterImpl this$0;
 
       $1(Bes3ComponentAdapterImpl $receiver) {
@@ -1444,7 +1444,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/vdurmont/semver4j/Semver;", "it", "Lcom/bosch/ebike/bes3/messagebus/SoftwareVersion;", "invoke"}
    )
-   static final class bootloaderVersion$1 extends Lambda implements Function1<SoftwareVersion, Semver> {
+   static final class bootloaderVersion$1 extends Lambda<Semver> implements Function1<SoftwareVersion, Semver> {
       public static final Bes3ComponentAdapterImpl.bootloaderVersion$1 INSTANCE = new Bes3ComponentAdapterImpl.bootloaderVersion$1();
 
       bootloaderVersion$1() {
@@ -1487,9 +1487,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Object L$0;
       final Continuation<Either<ErrorResult, T>> $cont;
 
-      callMessageBusRpc$2$1(
-         Continuation<? super Either<ErrorResult, T>> $cont, Continuation<? super Bes3ComponentAdapterImpl.callMessageBusRpc$2$1> $completion
-      ) {
+      callMessageBusRpc$2$1(Continuation $cont, Continuation $completion) {
          super(2, $completion);
          this.$cont = $cont;
       }
@@ -1512,14 +1510,14 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3ComponentAdapterImpl.callMessageBusRpc$2$1 var3 = new Bes3ComponentAdapterImpl.callMessageBusRpc$2$1<>(this.$cont, $completion);
+         Bes3ComponentAdapterImpl.callMessageBusRpc$2$1 var3 = new Bes3ComponentAdapterImpl.callMessageBusRpc$2$1(this.$cont, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull Either<ErrorResult, T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3ComponentAdapterImpl.callMessageBusRpc$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3ComponentAdapterImpl.callMessageBusRpc$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1542,7 +1540,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       final Bes3ComponentAdapterImpl this$0;
       int label;
 
-      deleteAllIssues$1(Bes3ComponentAdapterImpl this$0, Continuation<? super Bes3ComponentAdapterImpl.deleteAllIssues$1> $completion) {
+      deleteAllIssues$1(Bes3ComponentAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1563,7 +1561,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/vdurmont/semver4j/Semver;", "it", "Lcom/bosch/ebike/bes3/messagebus/ShortVersion;", "invoke"}
    )
-   static final class hardwareSoftwareVersion$1 extends Lambda implements Function1<ShortVersion, Semver> {
+   static final class hardwareSoftwareVersion$1 extends Lambda<Semver> implements Function1<ShortVersion, Semver> {
       public static final Bes3ComponentAdapterImpl.hardwareSoftwareVersion$1 INSTANCE = new Bes3ComponentAdapterImpl.hardwareSoftwareVersion$1();
 
       hardwareSoftwareVersion$1() {
@@ -1584,7 +1582,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/vdurmont/semver4j/Semver;", "it", "Lcom/bosch/ebike/bes3/messagebus/ShortVersion;", "invoke"}
    )
-   static final class hardwareVersion$1 extends Lambda implements Function1<ShortVersion, Semver> {
+   static final class hardwareVersion$1 extends Lambda<Semver> implements Function1<ShortVersion, Semver> {
       public static final Bes3ComponentAdapterImpl.hardwareVersion$1 INSTANCE = new Bes3ComponentAdapterImpl.hardwareVersion$1();
 
       hardwareVersion$1() {
@@ -1605,7 +1603,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/DateDDMMYYYY;", "invoke"}
    )
-   static final class manufacturingDate$1 extends Lambda implements Function1<DateDDMMYYYY, String> {
+   static final class manufacturingDate$1 extends Lambda<String> implements Function1<DateDDMMYYYY, String> {
       public static final Bes3ComponentAdapterImpl.manufacturingDate$1 INSTANCE = new Bes3ComponentAdapterImpl.manufacturingDate$1();
 
       manufacturingDate$1() {
@@ -1626,7 +1624,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/PartNumber;", "invoke"}
    )
-   static final class partNumber$1 extends Lambda implements Function1<PartNumber, String> {
+   static final class partNumber$1 extends Lambda<String> implements Function1<PartNumber, String> {
       public static final Bes3ComponentAdapterImpl.partNumber$1 INSTANCE = new Bes3ComponentAdapterImpl.partNumber$1();
 
       partNumber$1() {
@@ -1647,7 +1645,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/ProductCode;", "invoke"}
    )
-   static final class productCode$1 extends Lambda implements Function1<ProductCode, String> {
+   static final class productCode$1 extends Lambda<String> implements Function1<ProductCode, String> {
       public static final Bes3ComponentAdapterImpl.productCode$1 INSTANCE = new Bes3ComponentAdapterImpl.productCode$1();
 
       productCode$1() {
@@ -1668,7 +1666,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/ProductName;", "invoke"}
    )
-   static final class productName$1 extends Lambda implements Function1<ProductName, String> {
+   static final class productName$1 extends Lambda<String> implements Function1<ProductName, String> {
       public static final Bes3ComponentAdapterImpl.productName$1 INSTANCE = new Bes3ComponentAdapterImpl.productName$1();
 
       productName$1() {
@@ -1689,7 +1687,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/SerialNumber;", "invoke"}
    )
-   static final class serialNumber$1 extends Lambda implements Function1<SerialNumber, String> {
+   static final class serialNumber$1 extends Lambda<String> implements Function1<SerialNumber, String> {
       public static final Bes3ComponentAdapterImpl.serialNumber$1 INSTANCE = new Bes3ComponentAdapterImpl.serialNumber$1();
 
       serialNumber$1() {
@@ -1734,7 +1732,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       final Bes3ComponentAdapterImpl this$0;
       int label;
 
-      setConnected$1(Bes3ComponentAdapterImpl this$0, Continuation<? super Bes3ComponentAdapterImpl.setConnected$1> $completion) {
+      setConnected$1(Bes3ComponentAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1755,7 +1753,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/vdurmont/semver4j/Semver;", "it", "Lcom/bosch/ebike/bes3/messagebus/SoftwareVersion;", "invoke"}
    )
-   static final class softwareVersion$1 extends Lambda implements Function1<SoftwareVersion, Semver> {
+   static final class softwareVersion$1 extends Lambda<Semver> implements Function1<SoftwareVersion, Semver> {
       public static final Bes3ComponentAdapterImpl.softwareVersion$1 INSTANCE = new Bes3ComponentAdapterImpl.softwareVersion$1();
 
       softwareVersion$1() {
@@ -1787,7 +1785,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       final Bes3ComponentAdapterImpl this$0;
       int label;
 
-      useCaseChanged$1(Bes3ComponentAdapterImpl this$0, Continuation<? super Bes3ComponentAdapterImpl.useCaseChanged$1> $completion) {
+      useCaseChanged$1(Bes3ComponentAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

@@ -915,7 +915,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$10(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$10> $completion) {
+      doInit$10(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -956,7 +956,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$10)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -980,7 +980,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$10.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1008,7 +1008,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$10.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$10.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1034,7 +1034,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$11(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$11> $completion) {
+      doInit$11(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1075,7 +1075,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$11)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$11)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1099,7 +1099,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$11.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1127,7 +1127,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$11.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$11.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1153,7 +1153,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$12(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$12> $completion) {
+      doInit$12(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1194,7 +1194,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$12)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$12)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1218,7 +1218,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$12.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1246,7 +1246,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$12.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$12.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1272,7 +1272,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$13(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$13> $completion) {
+      doInit$13(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1302,7 +1302,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$13)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$13)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1327,7 +1327,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$14(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$14> $completion) {
+      doInit$14(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1368,7 +1368,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$14)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$14)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1392,7 +1392,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$14.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1420,7 +1420,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$14.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$14.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1446,7 +1446,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$15(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$15> $completion) {
+      doInit$15(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1487,7 +1487,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$15)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$15)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1511,7 +1511,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$15.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1539,7 +1539,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$15.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$15.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1565,7 +1565,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$16(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$16> $completion) {
+      doInit$16(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1606,7 +1606,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$16)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$16)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1630,7 +1630,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$16.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1658,7 +1658,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$16.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$16.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1684,7 +1684,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$17(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$17> $completion) {
+      doInit$17(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1725,7 +1725,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$17)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$17)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1749,7 +1749,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$17.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1777,7 +1777,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$17.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$17.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1803,7 +1803,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       Object L$0;
       final MenuModuleStarter this$0;
 
-      doInit$18(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$18> $completion) {
+      doInit$18(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1844,7 +1844,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull Context p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$18)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$18)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1868,7 +1868,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final Context $context;
 
-         $1(MenuModuleStarter $receiver, Context $context, Continuation<? super MenuModuleStarter.doInit$18.$1> $completion) {
+         $1(MenuModuleStarter $receiver, Context $context, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$context = $context;
@@ -1898,7 +1898,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$18.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$18.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -1923,7 +1923,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       int label;
       final MenuModuleStarter this$0;
 
-      doInit$19(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$19> $completion) {
+      doInit$19(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1962,7 +1962,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$19)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$19)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1987,7 +1987,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       Object L$0;
       final MenuModuleStarter this$0;
 
-      doInit$2(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$2> $completion) {
+      doInit$2(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2028,7 +2028,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull BikeGeneration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2052,7 +2052,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final BikeGeneration $it;
 
-         $1(MenuModuleStarter $receiver, BikeGeneration $it, Continuation<? super MenuModuleStarter.doInit$2.$1> $completion) {
+         $1(MenuModuleStarter $receiver, BikeGeneration $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2082,7 +2082,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2108,7 +2108,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       Object L$0;
       final MenuModuleStarter this$0;
 
-      doInit$3(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$3> $completion) {
+      doInit$3(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2149,7 +2149,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2173,7 +2173,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final Boolean $it;
 
-         $1(MenuModuleStarter $receiver, Boolean $it, Continuation<? super MenuModuleStarter.doInit$3.$1> $completion) {
+         $1(MenuModuleStarter $receiver, Boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2202,7 +2202,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2228,7 +2228,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$4(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$4> $completion) {
+      doInit$4(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2269,7 +2269,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2293,7 +2293,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$4.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2321,7 +2321,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2347,7 +2347,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$5(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$5> $completion) {
+      doInit$5(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2388,7 +2388,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2412,7 +2412,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$5.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2440,7 +2440,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2466,7 +2466,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$6(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$6> $completion) {
+      doInit$6(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2507,7 +2507,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2531,7 +2531,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$6.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2559,7 +2559,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$6.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$6.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2585,7 +2585,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$7(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$7> $completion) {
+      doInit$7(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2626,7 +2626,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2650,7 +2650,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$7.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2678,7 +2678,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$7.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$7.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2704,7 +2704,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$8(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$8> $completion) {
+      doInit$8(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2745,7 +2745,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$8)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2769,7 +2769,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$8.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2797,7 +2797,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$8.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$8.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2823,7 +2823,7 @@ public final class MenuModuleStarter extends AbstractUiService {
       boolean Z$0;
       final MenuModuleStarter this$0;
 
-      doInit$9(MenuModuleStarter $receiver, Continuation<? super MenuModuleStarter.doInit$9> $completion) {
+      doInit$9(MenuModuleStarter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2864,7 +2864,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MenuModuleStarter.doInit$9)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MenuModuleStarter.doInit$9)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2888,7 +2888,7 @@ public final class MenuModuleStarter extends AbstractUiService {
          final MenuModuleStarter this$0;
          final boolean $it;
 
-         $1(MenuModuleStarter $receiver, boolean $it, Continuation<? super MenuModuleStarter.doInit$9.$1> $completion) {
+         $1(MenuModuleStarter $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -2916,7 +2916,7 @@ public final class MenuModuleStarter extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MenuModuleStarter.doInit$9.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MenuModuleStarter.doInit$9.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

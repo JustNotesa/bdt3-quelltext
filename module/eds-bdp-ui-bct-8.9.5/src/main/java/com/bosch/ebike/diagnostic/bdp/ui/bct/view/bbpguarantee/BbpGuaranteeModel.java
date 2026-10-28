@@ -244,7 +244,7 @@ public final class BbpGuaranteeModel extends BdModel {
       final BbpGuaranteeModel this$0;
       final boolean $forced;
 
-      forceInGuaranteeToNull$1(BbpGuaranteeModel $receiver, boolean $forced, Continuation<? super BbpGuaranteeModel.forceInGuaranteeToNull$1> $completion) {
+      forceInGuaranteeToNull$1(BbpGuaranteeModel $receiver, boolean $forced, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$forced = $forced;
@@ -272,7 +272,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.forceInGuaranteeToNull$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.forceInGuaranteeToNull$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -297,7 +297,7 @@ public final class BbpGuaranteeModel extends BdModel {
       final BbpGuaranteeModel this$0;
       final BatteryUsage $batteryUsage;
 
-      setBatteryUsage$1(BbpGuaranteeModel $receiver, BatteryUsage $batteryUsage, Continuation<? super BbpGuaranteeModel.setBatteryUsage$1> $completion) {
+      setBatteryUsage$1(BbpGuaranteeModel $receiver, BatteryUsage $batteryUsage, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$batteryUsage = $batteryUsage;
@@ -325,7 +325,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.setBatteryUsage$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.setBatteryUsage$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -350,7 +350,7 @@ public final class BbpGuaranteeModel extends BdModel {
       final BbpGuaranteeModel this$0;
       final LocalDate $purchaseDate;
 
-      setPurchaseDate$1(BbpGuaranteeModel $receiver, LocalDate $purchaseDate, Continuation<? super BbpGuaranteeModel.setPurchaseDate$1> $completion) {
+      setPurchaseDate$1(BbpGuaranteeModel $receiver, LocalDate $purchaseDate, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$purchaseDate = $purchaseDate;
@@ -378,7 +378,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.setPurchaseDate$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.setPurchaseDate$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -403,7 +403,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$1(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -444,7 +444,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable BctStatusInfo p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -468,7 +468,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final BctStatusInfo $it;
 
-         $1(BbpGuaranteeModel $receiver, BctStatusInfo $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$1.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, BctStatusInfo $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -496,7 +496,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -522,7 +522,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$2(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -563,7 +563,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -587,7 +587,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final Boolean $it;
 
-         $1(BbpGuaranteeModel $receiver, Boolean $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$2.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, Boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -615,7 +615,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -641,7 +641,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$3(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -682,7 +682,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable BatteryUsage p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -706,7 +706,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final BatteryUsage $it;
 
-         $1(BbpGuaranteeModel $receiver, BatteryUsage $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$3.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, BatteryUsage $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -734,7 +734,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -760,7 +760,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$4(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -801,7 +801,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable LocalDate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -825,7 +825,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final LocalDate $it;
 
-         $1(BbpGuaranteeModel $receiver, LocalDate $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$4.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, LocalDate $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -853,7 +853,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -879,7 +879,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$5(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -920,7 +920,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull TestResultAssessment p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -944,7 +944,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final TestResultAssessment $it;
 
-         $1(BbpGuaranteeModel $receiver, TestResultAssessment $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$5.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, TestResultAssessment $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -972,7 +972,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -998,7 +998,7 @@ public final class BbpGuaranteeModel extends BdModel {
       Object L$0;
       final BbpGuaranteeModel this$0;
 
-      startSubscriptions$6(BbpGuaranteeModel $receiver, Continuation<? super BbpGuaranteeModel.startSubscriptions$6> $completion) {
+      startSubscriptions$6(BbpGuaranteeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1039,7 +1039,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable LocalDate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpGuaranteeModel.startSubscriptions$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpGuaranteeModel.startSubscriptions$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1063,7 +1063,7 @@ public final class BbpGuaranteeModel extends BdModel {
          final BbpGuaranteeModel this$0;
          final LocalDate $it;
 
-         $1(BbpGuaranteeModel $receiver, LocalDate $it, Continuation<? super BbpGuaranteeModel.startSubscriptions$6.$1> $completion) {
+         $1(BbpGuaranteeModel $receiver, LocalDate $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -1091,7 +1091,7 @@ public final class BbpGuaranteeModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BbpGuaranteeModel.startSubscriptions$6.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BbpGuaranteeModel.startSubscriptions$6.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

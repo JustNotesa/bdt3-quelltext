@@ -79,7 +79,7 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$1$1 extends Lambda implements Function1<String, Either<ErrorResult, Resource>> {
+   static final class doInit$1$1 extends Lambda<Either<ErrorResult, Resource>> implements Function1<String, Either<ErrorResult, Resource>> {
       final ResourceRegistryParticipant this$0;
 
       doInit$1$1(ResourceRegistryParticipant $receiver) {
@@ -108,7 +108,7 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$1$2 extends Lambda implements Function1<Resource, Either<ErrorResult, Resource>> {
+   static final class doInit$1$2 extends Lambda<Either<ErrorResult, Resource>> implements Function1<Resource, Either<ErrorResult, Resource>> {
       final ResourceRegistryParticipant this$0;
 
       doInit$1$2(ResourceRegistryParticipant $receiver) {
@@ -140,7 +140,9 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$1$3 extends Lambda implements Function1<Pair<? extends UShort, ? extends String>, Either<ErrorResult, Resource>> {
+   static final class doInit$1$3
+      extends Lambda<Either<ErrorResult, Resource>>
+      implements Function1<Pair<? extends UShort, ? extends String>, Either<ErrorResult, Resource>> {
       final ResourceRegistryParticipant this$0;
 
       doInit$1$3(ResourceRegistryParticipant $receiver) {

@@ -241,7 +241,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
    }
 
    private final Object programComponent(Bes2Device type, Bes2FlashData data, Continuation<? super Either<ErrorResult, Unit>> var3) {
-      Continuation $continuation;
+      Bes2UdsFlashAdapter.programComponent$3 $continuation;
       label83: {
          if (var3 instanceof Bes2UdsFlashAdapter.programComponent$3) {
             $continuation = (Bes2UdsFlashAdapter.programComponent$3)var3;
@@ -251,7 +251,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             }
          }
 
-         $continuation = new Bes2UdsFlashAdapter.programComponent$3<>(this, var3);
+         $continuation = new Bes2UdsFlashAdapter.programComponent$3(this, var3);
       }
 
       Either result;
@@ -648,7 +648,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
    }
 
    private final Object loadFlashDriver(Bes2FlashDataSet fdsBoot, Continuation<? super Either<ErrorResult, Unit>> var2) {
-      Continuation $continuation;
+      Bes2UdsFlashAdapter.loadFlashDriver$1 $continuation;
       label42: {
          if (var2 instanceof Bes2UdsFlashAdapter.loadFlashDriver$1) {
             $continuation = (Bes2UdsFlashAdapter.loadFlashDriver$1)var2;
@@ -658,7 +658,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             }
          }
 
-         $continuation = new Bes2UdsFlashAdapter.loadFlashDriver$1<>(this, var2);
+         $continuation = new Bes2UdsFlashAdapter.loadFlashDriver$1(this, var2);
       }
 
       Object var10000;
@@ -865,7 +865,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
    private final Object downloadFlashDataSet(
       Bes2FlashDataSet flashData, double stepStart, double stepSize, Continuation<? super Either<ErrorResult, Unit>> var6
    ) {
-      Continuation $continuation;
+      Bes2UdsFlashAdapter.downloadFlashDataSet$1 $continuation;
       label41: {
          if (var6 instanceof Bes2UdsFlashAdapter.downloadFlashDataSet$1) {
             $continuation = (Bes2UdsFlashAdapter.downloadFlashDataSet$1)var6;
@@ -875,7 +875,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             }
          }
 
-         $continuation = new Bes2UdsFlashAdapter.downloadFlashDataSet$1<>(this, var6);
+         $continuation = new Bes2UdsFlashAdapter.downloadFlashDataSet$1(this, var6);
       }
 
       Object $result = $continuation.result;
@@ -942,7 +942,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
    private final Object downloadDataSegment(
       boolean encrypted, byte[] address, byte[] data, int size, double stepStart, double stepSize, Continuation<? super Either<ErrorResult, Unit>> var9
    ) {
-      Continuation $continuation;
+      Bes2UdsFlashAdapter.downloadDataSegment$1 $continuation;
       label58: {
          if (var9 instanceof Bes2UdsFlashAdapter.downloadDataSegment$1) {
             $continuation = (Bes2UdsFlashAdapter.downloadDataSegment$1)var9;
@@ -952,7 +952,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             }
          }
 
-         $continuation = new Bes2UdsFlashAdapter.downloadDataSegment$1<>(this, var9);
+         $continuation = new Bes2UdsFlashAdapter.downloadDataSegment$1(this, var9);
       }
 
       Object var16;
@@ -1138,7 +1138,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      downloadDataSegment$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.downloadDataSegment$1> $completion) {
+      downloadDataSegment$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1173,7 +1173,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      downloadFlashDataSet$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.downloadFlashDataSet$1> $completion) {
+      downloadFlashDataSet$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1204,7 +1204,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      loadFlashDriver$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.loadFlashDriver$1> $completion) {
+      loadFlashDriver$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1235,7 +1235,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      programApplicationSoftware$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.programApplicationSoftware$1> $completion) {
+      programApplicationSoftware$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1268,7 +1268,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      programComponent$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.programComponent$1> $completion) {
+      programComponent$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1300,7 +1300,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      programComponent$3(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.programComponent$3> $completion) {
+      programComponent$3(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1330,7 +1330,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      restartAfterProgramming$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.restartAfterProgramming$1> $completion) {
+      restartAfterProgramming$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1361,7 +1361,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       final Bes2UdsFlashAdapter<T> this$0;
       int label;
 
-      updateComponent$1(Bes2UdsFlashAdapter<T> this$0, Continuation<? super Bes2UdsFlashAdapter.updateComponent$1> $completion) {
+      updateComponent$1(Bes2UdsFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

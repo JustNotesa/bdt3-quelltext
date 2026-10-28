@@ -104,7 +104,7 @@ public final class SoftwareUpdateResultSourceBes2 extends AbstractService {
       Object L$0;
       Object L$1;
 
-      getBikeIdentifier$1(Continuation<? super SoftwareUpdateResultSourceBes2.getBikeIdentifier$1> $completion) {
+      getBikeIdentifier$1(Continuation $completion) {
          super(3, $completion);
       }
 

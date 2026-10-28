@@ -220,10 +220,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
       Object L$0;
       final DiagnosticOverviewComponentProductNameService this$0;
 
-      startSubscriptions$2(
-         DiagnosticOverviewComponentProductNameService $receiver,
-         Continuation<? super DiagnosticOverviewComponentProductNameService.startSubscriptions$2> $completion
-      ) {
+      startSubscriptions$2(DiagnosticOverviewComponentProductNameService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -255,7 +252,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
 
       @Nullable
       public final Object invoke(@NotNull ProductName p1, @Nullable Continuation<? super Unit> p2) {
-         return ((DiagnosticOverviewComponentProductNameService.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DiagnosticOverviewComponentProductNameService.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

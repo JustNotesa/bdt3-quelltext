@@ -145,9 +145,7 @@ public final class BdApplicationCalloutModel extends BdModel {
       boolean Z$0;
       final BdApplicationCalloutModel this$0;
 
-      startBatteryBootloaderSubscription$1(
-         BdApplicationCalloutModel $receiver, Continuation<? super BdApplicationCalloutModel.startBatteryBootloaderSubscription$1> $completion
-      ) {
+      startBatteryBootloaderSubscription$1(BdApplicationCalloutModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -190,7 +188,7 @@ public final class BdApplicationCalloutModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BdApplicationCalloutModel.startBatteryBootloaderSubscription$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BdApplicationCalloutModel.startBatteryBootloaderSubscription$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -214,11 +212,7 @@ public final class BdApplicationCalloutModel extends BdModel {
          final BdApplicationCalloutModel this$0;
          final boolean $it;
 
-         $1(
-            BdApplicationCalloutModel $receiver,
-            boolean $it,
-            Continuation<? super BdApplicationCalloutModel.startBatteryBootloaderSubscription$1.$1> $completion
-         ) {
+         $1(BdApplicationCalloutModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -246,7 +240,7 @@ public final class BdApplicationCalloutModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BdApplicationCalloutModel.startBatteryBootloaderSubscription$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BdApplicationCalloutModel.startBatteryBootloaderSubscription$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

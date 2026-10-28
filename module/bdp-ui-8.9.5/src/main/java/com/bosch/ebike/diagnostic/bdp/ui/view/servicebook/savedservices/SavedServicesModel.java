@@ -147,7 +147,7 @@ public final class SavedServicesModel extends BdModel {
       boolean Z$0;
       final SavedServicesModel this$0;
 
-      startSubscriptions$1(SavedServicesModel $receiver, Continuation<? super SavedServicesModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(SavedServicesModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -177,7 +177,7 @@ public final class SavedServicesModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SavedServicesModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SavedServicesModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -202,7 +202,7 @@ public final class SavedServicesModel extends BdModel {
       Object L$0;
       final SavedServicesModel this$0;
 
-      startSubscriptions$2(SavedServicesModel $receiver, Continuation<? super SavedServicesModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(SavedServicesModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -232,7 +232,7 @@ public final class SavedServicesModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SavedServicesModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SavedServicesModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -257,7 +257,7 @@ public final class SavedServicesModel extends BdModel {
       Object L$0;
       final SavedServicesModel this$0;
 
-      startSubscriptions$3(SavedServicesModel $receiver, Continuation<? super SavedServicesModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(SavedServicesModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -310,7 +310,7 @@ public final class SavedServicesModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable DeactivatedServiceBookEntries p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SavedServicesModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SavedServicesModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final String invokeSuspend$lambda$0() {

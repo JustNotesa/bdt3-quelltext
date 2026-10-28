@@ -216,7 +216,7 @@ public final class ServiceInspectionModel extends BdModel {
       int label;
       final ServiceInspectionModel this$0;
 
-      setMainUseCase$1(ServiceInspectionModel $receiver, Continuation<? super ServiceInspectionModel.setMainUseCase$1> $completion) {
+      setMainUseCase$1(ServiceInspectionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -247,7 +247,7 @@ public final class ServiceInspectionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionModel.setMainUseCase$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionModel.setMainUseCase$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -282,7 +282,7 @@ public final class ServiceInspectionModel extends BdModel {
       Object L$0;
       Object L$1;
 
-      startSubscriptions$1(Continuation<? super ServiceInspectionModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -345,7 +345,7 @@ public final class ServiceInspectionModel extends BdModel {
       Object L$0;
       final ServiceInspectionModel this$0;
 
-      startSubscriptions$2(ServiceInspectionModel $receiver, Continuation<? super ServiceInspectionModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ServiceInspectionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -405,7 +405,7 @@ public final class ServiceInspectionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull Pair<? extends BikeIdentifier, ? extends List<InspectionCategory>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -429,11 +429,7 @@ public final class ServiceInspectionModel extends BdModel {
          final ServiceInspectionModel this$0;
          final Pair<BikeIdentifier, List<InspectionCategory>> $it;
 
-         $1(
-            ServiceInspectionModel $receiver,
-            Pair<? extends BikeIdentifier, ? extends List<InspectionCategory>> $it,
-            Continuation<? super ServiceInspectionModel.startSubscriptions$2.$1> $completion
-         ) {
+         $1(ServiceInspectionModel $receiver, Pair $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -461,7 +457,7 @@ public final class ServiceInspectionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceInspectionModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceInspectionModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -486,11 +482,7 @@ public final class ServiceInspectionModel extends BdModel {
          final ServiceInspectionModel this$0;
          final Pair<BikeIdentifier, List<InspectionCategory>> $it;
 
-         $2(
-            ServiceInspectionModel $receiver,
-            Pair<? extends BikeIdentifier, ? extends List<InspectionCategory>> $it,
-            Continuation<? super ServiceInspectionModel.startSubscriptions$2.$2> $completion
-         ) {
+         $2(ServiceInspectionModel $receiver, Pair $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -522,7 +514,7 @@ public final class ServiceInspectionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceInspectionModel.startSubscriptions$2.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceInspectionModel.startSubscriptions$2.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -548,7 +540,7 @@ public final class ServiceInspectionModel extends BdModel {
       Object L$0;
       final ServiceInspectionModel this$0;
 
-      startSubscriptions$3(ServiceInspectionModel $receiver, Continuation<? super ServiceInspectionModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ServiceInspectionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -589,7 +581,7 @@ public final class ServiceInspectionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable ServiceInspectionResult p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -613,7 +605,7 @@ public final class ServiceInspectionModel extends BdModel {
          final ServiceInspectionModel this$0;
          final ServiceInspectionResult $it;
 
-         $1(ServiceInspectionModel $receiver, ServiceInspectionResult $it, Continuation<? super ServiceInspectionModel.startSubscriptions$3.$1> $completion) {
+         $1(ServiceInspectionModel $receiver, ServiceInspectionResult $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -641,7 +633,7 @@ public final class ServiceInspectionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceInspectionModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceInspectionModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -667,7 +659,7 @@ public final class ServiceInspectionModel extends BdModel {
       private Object L$0;
       final ServiceInspectionModel this$0;
 
-      startSubscriptions$4(ServiceInspectionModel $receiver, Continuation<? super ServiceInspectionModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(ServiceInspectionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -703,7 +695,7 @@ public final class ServiceInspectionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -727,7 +719,7 @@ public final class ServiceInspectionModel extends BdModel {
          boolean Z$0;
          final ServiceInspectionModel this$0;
 
-         $1(ServiceInspectionModel $receiver, Continuation<? super ServiceInspectionModel.startSubscriptions$4.$1> $completion) {
+         $1(ServiceInspectionModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -768,7 +760,7 @@ public final class ServiceInspectionModel extends BdModel {
 
          @Nullable
          public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceInspectionModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceInspectionModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          @DebugMetadata(
@@ -792,7 +784,7 @@ public final class ServiceInspectionModel extends BdModel {
             final ServiceInspectionModel this$0;
             final boolean $it;
 
-            $1(ServiceInspectionModel $receiver, boolean $it, Continuation<? super ServiceInspectionModel.startSubscriptions$4.$1.$1> $completion) {
+            $1(ServiceInspectionModel $receiver, boolean $it, Continuation $completion) {
                super(2, $completion);
                this.this$0 = $receiver;
                this.$it = $it;
@@ -820,7 +812,7 @@ public final class ServiceInspectionModel extends BdModel {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((ServiceInspectionModel.startSubscriptions$4.$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((ServiceInspectionModel.startSubscriptions$4.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }

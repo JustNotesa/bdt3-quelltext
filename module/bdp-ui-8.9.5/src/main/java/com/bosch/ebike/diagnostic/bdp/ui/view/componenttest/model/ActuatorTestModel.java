@@ -520,7 +520,7 @@ public final class ActuatorTestModel {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "bleConnectedState", "Lcom/bosch/ebike/bes3/messagebus/BleConnectionStateEnumType$BleConnectionStateEnum;", "invoke"}
    )
-   static final class subscribeConnectionStateForBleDevice$1 extends Lambda implements Function1<BleConnectionStateEnum, Unit> {
+   static final class subscribeConnectionStateForBleDevice$1 extends Lambda<Unit> implements Function1<BleConnectionStateEnum, Unit> {
       final ActuatorTestModel this$0;
 
       subscribeConnectionStateForBleDevice$1(ActuatorTestModel $receiver) {
@@ -540,7 +540,7 @@ public final class ActuatorTestModel {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "connectedAndReadOut", "", "invoke", "(Ljava/lang/Boolean;)V"}
    )
-   static final class subscribeConnectionStateForComponent$1 extends Lambda implements Function1<Boolean, Unit> {
+   static final class subscribeConnectionStateForComponent$1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
       final ActuatorTestModel this$0;
       final Component $component;
 

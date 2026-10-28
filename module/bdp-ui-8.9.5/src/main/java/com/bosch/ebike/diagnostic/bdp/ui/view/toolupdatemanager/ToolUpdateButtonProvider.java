@@ -198,7 +198,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       boolean Z$0;
       final ToolUpdateButtonProvider this$0;
 
-      doInit$1(ToolUpdateButtonProvider $receiver, Continuation<? super ToolUpdateButtonProvider.doInit$1> $completion) {
+      doInit$1(ToolUpdateButtonProvider $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -239,7 +239,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ToolUpdateButtonProvider.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ToolUpdateButtonProvider.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -263,7 +263,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
          final ToolUpdateButtonProvider this$0;
          final boolean $it;
 
-         $1(ToolUpdateButtonProvider $receiver, boolean $it, Continuation<? super ToolUpdateButtonProvider.doInit$1.$1> $completion) {
+         $1(ToolUpdateButtonProvider $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -291,7 +291,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ToolUpdateButtonProvider.doInit$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ToolUpdateButtonProvider.doInit$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -317,7 +317,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       boolean Z$0;
       final ToolUpdateButtonProvider this$0;
 
-      doInit$2(ToolUpdateButtonProvider $receiver, Continuation<? super ToolUpdateButtonProvider.doInit$2> $completion) {
+      doInit$2(ToolUpdateButtonProvider $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -358,7 +358,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ToolUpdateButtonProvider.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ToolUpdateButtonProvider.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -382,7 +382,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
          final ToolUpdateButtonProvider this$0;
          final boolean $it;
 
-         $1(ToolUpdateButtonProvider $receiver, boolean $it, Continuation<? super ToolUpdateButtonProvider.doInit$2.$1> $completion) {
+         $1(ToolUpdateButtonProvider $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -410,7 +410,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ToolUpdateButtonProvider.doInit$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ToolUpdateButtonProvider.doInit$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

@@ -119,7 +119,7 @@ public final class ConfigurationOverviewModel extends BdModel {
       boolean Z$0;
       final ConfigurationOverviewModel this$0;
 
-      startSubscriptions$1(ConfigurationOverviewModel $receiver, Continuation<? super ConfigurationOverviewModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ConfigurationOverviewModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -160,7 +160,7 @@ public final class ConfigurationOverviewModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationOverviewModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationOverviewModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -184,7 +184,7 @@ public final class ConfigurationOverviewModel extends BdModel {
          final ConfigurationOverviewModel this$0;
          final boolean $it;
 
-         $1(ConfigurationOverviewModel $receiver, boolean $it, Continuation<? super ConfigurationOverviewModel.startSubscriptions$1.$1> $completion) {
+         $1(ConfigurationOverviewModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -212,7 +212,7 @@ public final class ConfigurationOverviewModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ConfigurationOverviewModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ConfigurationOverviewModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -238,7 +238,7 @@ public final class ConfigurationOverviewModel extends BdModel {
       boolean Z$0;
       final ConfigurationOverviewModel this$0;
 
-      startSubscriptions$2(ConfigurationOverviewModel $receiver, Continuation<? super ConfigurationOverviewModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ConfigurationOverviewModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -279,7 +279,7 @@ public final class ConfigurationOverviewModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationOverviewModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationOverviewModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -303,7 +303,7 @@ public final class ConfigurationOverviewModel extends BdModel {
          final ConfigurationOverviewModel this$0;
          final boolean $it;
 
-         $1(ConfigurationOverviewModel $receiver, boolean $it, Continuation<? super ConfigurationOverviewModel.startSubscriptions$2.$1> $completion) {
+         $1(ConfigurationOverviewModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -331,7 +331,7 @@ public final class ConfigurationOverviewModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ConfigurationOverviewModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ConfigurationOverviewModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

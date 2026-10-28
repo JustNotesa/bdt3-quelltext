@@ -336,7 +336,7 @@ public final class BrcService extends AbstractService {
       Object L$0;
       final BrcService this$0;
 
-      doInit$2(BrcService $receiver, Continuation<? super BrcService.doInit$2> $completion) {
+      doInit$2(BrcService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -366,7 +366,7 @@ public final class BrcService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -390,7 +390,7 @@ public final class BrcService extends AbstractService {
       int label;
       final BrcService this$0;
 
-      handleUsbEvent$1(BrcService $receiver, Continuation<? super BrcService.handleUsbEvent$1> $completion) {
+      handleUsbEvent$1(BrcService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -428,7 +428,7 @@ public final class BrcService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcService.handleUsbEvent$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcService.handleUsbEvent$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -452,7 +452,7 @@ public final class BrcService extends AbstractService {
       int label;
       final BrcService this$0;
 
-      handleUsbEvent$11(BrcService $receiver, Continuation<? super BrcService.handleUsbEvent$11> $completion) {
+      handleUsbEvent$11(BrcService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -490,7 +490,7 @@ public final class BrcService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcService.handleUsbEvent$11)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcService.handleUsbEvent$11)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -514,7 +514,7 @@ public final class BrcService extends AbstractService {
       int label;
       final BrcService this$0;
 
-      handleUsbEvent$4(BrcService $receiver, Continuation<? super BrcService.handleUsbEvent$4> $completion) {
+      handleUsbEvent$4(BrcService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -552,7 +552,7 @@ public final class BrcService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcService.handleUsbEvent$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcService.handleUsbEvent$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -576,7 +576,7 @@ public final class BrcService extends AbstractService {
       int label;
       final BrcService this$0;
 
-      handleUsbEvent$8(BrcService $receiver, Continuation<? super BrcService.handleUsbEvent$8> $completion) {
+      handleUsbEvent$8(BrcService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -614,7 +614,7 @@ public final class BrcService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcService.handleUsbEvent$8)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcService.handleUsbEvent$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

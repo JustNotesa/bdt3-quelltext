@@ -397,7 +397,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       boolean Z$0;
       final UsbGateway this$0;
 
-      doInit$2(UsbGateway $receiver, Continuation<? super UsbGateway.doInit$2> $completion) {
+      doInit$2(UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -434,7 +434,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -459,7 +459,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       private Object L$0;
       final UsbGateway this$0;
 
-      doInit$3(UsbGateway $receiver, Continuation<? super UsbGateway.doInit$3> $completion) {
+      doInit$3(UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -526,7 +526,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -550,7 +550,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       int label;
       final UsbGateway this$0;
 
-      doInit$4(UsbGateway $receiver, Continuation<? super UsbGateway.doInit$4> $completion) {
+      doInit$4(UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -614,7 +614,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -638,7 +638,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       int label;
       final UsbGateway this$0;
 
-      doShutdown$1(UsbGateway $receiver, Continuation<? super UsbGateway.doShutdown$1> $completion) {
+      doShutdown$1(UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -691,7 +691,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.doShutdown$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.doShutdown$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -712,7 +712,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       final UsbGateway this$0;
       int label;
 
-      handleMessageFromBroker$1(UsbGateway this$0, Continuation<? super UsbGateway.handleMessageFromBroker$1> $completion) {
+      handleMessageFromBroker$1(UsbGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -747,7 +747,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       final byte[] $messageBuffer;
       final UsbGateway this$0;
 
-      handleMessageFromUsb$1(byte[] $messageBuffer, UsbGateway $receiver, Continuation<? super UsbGateway.handleMessageFromUsb$1> $completion) {
+      handleMessageFromUsb$1(byte[] $messageBuffer, UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.$messageBuffer = $messageBuffer;
          this.this$0 = $receiver;
@@ -939,7 +939,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.handleMessageFromUsb$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.handleMessageFromUsb$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final String invokeSuspend$lambda$0(byte[] $messageBuffer) {
@@ -971,7 +971,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                "invoke"
          }
       )
-      static final class $4 extends Lambda implements Function3<Address, Boolean, byte[], MessageLite> {
+      static final class $4 extends Lambda<MessageLite> implements Function3<Address, Boolean, byte[], MessageLite> {
          public static final UsbGateway.handleMessageFromUsb$1.$4 INSTANCE = new UsbGateway.handleMessageFromUsb$1.$4();
 
          $4() {
@@ -995,7 +995,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "Lcom/google/protobuf/MessageLite;", "invoke"}
       )
-      static final class $5 extends Lambda implements Function1<MessageLite, Unit> {
+      static final class $5 extends Lambda<Unit> implements Function1<MessageLite, Unit> {
          public static final UsbGateway.handleMessageFromUsb$1.$5 INSTANCE = new UsbGateway.handleMessageFromUsb$1.$5();
 
          $5() {
@@ -1030,7 +1030,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       int label;
       final UsbGateway this$0;
 
-      renewSubscriptions$1(UsbGateway $receiver, Continuation<? super UsbGateway.renewSubscriptions$1> $completion) {
+      renewSubscriptions$1(UsbGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1225,7 +1225,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbGateway.renewSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbGateway.renewSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

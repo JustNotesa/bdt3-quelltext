@@ -164,7 +164,7 @@ public final class BrcLcdTestController {
       int label;
       final BrcLcdTestController this$0;
 
-      startTest$1(BrcLcdTestController $receiver, Continuation<? super BrcLcdTestController.startTest$1> $completion) {
+      startTest$1(BrcLcdTestController $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -191,7 +191,7 @@ public final class BrcLcdTestController {
 
       @Nullable
       public final Object invoke(@NotNull Unit p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcLcdTestController.startTest$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcLcdTestController.startTest$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -215,7 +215,7 @@ public final class BrcLcdTestController {
       int label;
       private Object L$0;
 
-      timerFlow$1(Continuation<? super BrcLcdTestController.timerFlow$1> $completion) {
+      timerFlow$1(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -276,7 +276,7 @@ public final class BrcLcdTestController {
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super Unit> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcLcdTestController.timerFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcLcdTestController.timerFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

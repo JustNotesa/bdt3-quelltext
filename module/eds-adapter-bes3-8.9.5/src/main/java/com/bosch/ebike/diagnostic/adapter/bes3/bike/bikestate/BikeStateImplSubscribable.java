@@ -112,10 +112,10 @@ public class BikeStateImplSubscribable<K, T> extends BikeStateImpl<K, T> impleme
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\n\u00a2\u0006\u0004\b\u0005\u0010\u0006",
       d2 = {"<anonymous>", "", "K", "T", "it", "invoke", "(Ljava/lang/Object;)V"}
    )
-   static final class $1<K, T> extends Lambda implements Function1<K, Unit> {
+   static final class $1<K, T> extends Lambda<Unit> implements Function1<K, Unit> {
       final BikeStateImplSubscribable<K, T> this$0;
 
-      $1(BikeStateImplSubscribable<K, T> $receiver) {
+      $1(BikeStateImplSubscribable $receiver) {
          super(1);
          this.this$0 = $receiver;
       }

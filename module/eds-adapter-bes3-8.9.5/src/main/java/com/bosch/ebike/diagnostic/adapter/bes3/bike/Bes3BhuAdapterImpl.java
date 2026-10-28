@@ -128,7 +128,7 @@ public final class Bes3BhuAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       boolean Z$0;
       final Bes3BhuAdapterImpl this$0;
 
-      doInit$1(Bes3BhuAdapterImpl $receiver, Continuation<? super Bes3BhuAdapterImpl.doInit$1> $completion) {
+      doInit$1(Bes3BhuAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -158,7 +158,7 @@ public final class Bes3BhuAdapterImpl extends Bes3SubAdapterImpl implements Bes3
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BhuAdapterImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BhuAdapterImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

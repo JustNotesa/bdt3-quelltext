@@ -355,15 +355,15 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       this._isSampleSoftware = AbstractService.Companion.state();
       this._issues = AbstractService.Companion.state();
       this.dataPointMappings = new ArrayList<>();
-      this.productCodeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.productCodeMapping$2<>(this));
-      this.componentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.componentTypeMapping$2<>(this));
-      this.hardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.hardwareVersionMapping$2<>(this));
-      this.softwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.softwareVersionMapping$2<>(this));
-      this.fblComponentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblComponentTypeMapping$2<>(this));
-      this.fblSoftwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSoftwareVersionMapping$2<>(this));
-      this.fblHardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblHardwareVersionMapping$2<>(this));
-      this.fblSerialNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSerialNumberMapping$2<>(this));
-      this.fblPartNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblPartNumberMapping$2<>(this));
+      this.productCodeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.productCodeMapping$2(this));
+      this.componentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.componentTypeMapping$2(this));
+      this.hardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.hardwareVersionMapping$2(this));
+      this.softwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.softwareVersionMapping$2(this));
+      this.fblComponentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblComponentTypeMapping$2(this));
+      this.fblSoftwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSoftwareVersionMapping$2(this));
+      this.fblHardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblHardwareVersionMapping$2(this));
+      this.fblSerialNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSerialNumberMapping$2(this));
+      this.fblPartNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblPartNumberMapping$2(this));
       this.currentReadContextMutex = new Object();
       this.currentReadContext = KotlinBruecke.JobKt_Job$default(null, 1, null);
    }
@@ -623,7 +623,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             this.getScope(),
             this.currentReadContext.plus(this.getIo()),
             null,
-            new AbstractBes2ComponentAdapter.onComponentConnected$2$1<>(this, continuation, null),
+            new AbstractBes2ComponentAdapter.onComponentConnected$2$1(this, continuation, null),
             2,
             null
          );
@@ -643,7 +643,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    private final Object doOnComponentConnected(Continuation<? super Unit> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.doOnComponentConnected$1 $continuation;
       label27: {
          if (var1 instanceof AbstractBes2ComponentAdapter.doOnComponentConnected$1) {
             $continuation = (AbstractBes2ComponentAdapter.doOnComponentConnected$1)var1;
@@ -653,7 +653,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnComponentConnected$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnComponentConnected$1(this, var1);
       }
 
       Object $result = $continuation.result;
@@ -706,7 +706,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final Object doOnBootloaderConnected(@NotNull Continuation<? super Unit> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.doOnBootloaderConnected$1 $continuation;
       label27: {
          if (var1 instanceof AbstractBes2ComponentAdapter.doOnBootloaderConnected$1) {
             $continuation = (AbstractBes2ComponentAdapter.doOnBootloaderConnected$1)var1;
@@ -716,7 +716,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnBootloaderConnected$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnBootloaderConnected$1(this, var1);
       }
 
       label22: {
@@ -763,7 +763,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final <T> Object readFromEeprom$_TFR7lA(short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super Unit> var3) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.readFromEeprom$1 $continuation;
       label43: {
          if (var3 instanceof AbstractBes2ComponentAdapter.readFromEeprom$1) {
             $continuation = (AbstractBes2ComponentAdapter.readFromEeprom$1)var3;
@@ -773,7 +773,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readFromEeprom$1<>(this, var3);
+         $continuation = new AbstractBes2ComponentAdapter.readFromEeprom$1(this, var3);
       }
 
       label47: {
@@ -838,7 +838,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    protected final <T> Object readFromEepromWithFallback$k_pLkZQ(
       short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull T fallback, @NotNull Continuation<? super Unit> var4
    ) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.readFromEepromWithFallback$1 $continuation;
       label24: {
          if (var4 instanceof AbstractBes2ComponentAdapter.readFromEepromWithFallback$1) {
             $continuation = (AbstractBes2ComponentAdapter.readFromEepromWithFallback$1)var4;
@@ -848,7 +848,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readFromEepromWithFallback$1<>(this, var4);
+         $continuation = new AbstractBes2ComponentAdapter.readFromEepromWithFallback$1(this, var4);
       }
 
       Object $result = $continuation.result;
@@ -882,7 +882,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final Object doOnApplicationConnected(@NotNull Continuation<? super Unit> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.doOnApplicationConnected$1 $continuation;
       label73: {
          if (var1 instanceof AbstractBes2ComponentAdapter.doOnApplicationConnected$1) {
             $continuation = (AbstractBes2ComponentAdapter.doOnApplicationConnected$1)var1;
@@ -892,7 +892,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnApplicationConnected$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnApplicationConnected$1(this, var1);
       }
 
       label85: {
@@ -995,7 +995,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final Object startSession(@NotNull UdsSession session, @NotNull Continuation<? super Boolean> var2) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.startSession$1 $continuation;
       label20: {
          if (var2 instanceof AbstractBes2ComponentAdapter.startSession$1) {
             $continuation = (AbstractBes2ComponentAdapter.startSession$1)var2;
@@ -1005,7 +1005,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.startSession$1<>(this, var2);
+         $continuation = new AbstractBes2ComponentAdapter.startSession$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -1039,7 +1039,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object readDatapointMappings(Continuation<? super Unit> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.readDatapointMappings$1 $continuation;
       label54: {
          if (var1 instanceof AbstractBes2ComponentAdapter.readDatapointMappings$1) {
             $continuation = (AbstractBes2ComponentAdapter.readDatapointMappings$1)var1;
@@ -1049,7 +1049,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readDatapointMappings$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.readDatapointMappings$1(this, var1);
       }
 
       Iterator prevValue$iv;
@@ -1138,7 +1138,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final Object authenticate(@NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Unit> var3) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.authenticate$1 $continuation;
       label37: {
          if (var3 instanceof AbstractBes2ComponentAdapter.authenticate$1) {
             $continuation = (AbstractBes2ComponentAdapter.authenticate$1)var3;
@@ -1148,7 +1148,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.authenticate$1<>(this, var3);
+         $continuation = new AbstractBes2ComponentAdapter.authenticate$1(this, var3);
       }
 
       Either var17;
@@ -1232,7 +1232,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             this.currentReadContextMutex,
             this.getSettings().get(Setting.Bes2ReadCancelTimeoutMs).longValue(),
             new AbstractBes2ComponentAdapter.onComponentDisconnected$1(this),
-            new AbstractBes2ComponentAdapter.onComponentDisconnected$2<>(this)
+            new AbstractBes2ComponentAdapter.onComponentDisconnected$2(this)
          );
    }
 
@@ -1241,7 +1241,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final <T> Object readUdsDataPoint(@NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super T> var2) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.readUdsDataPoint$1 $continuation;
       label24: {
          if (var2 instanceof AbstractBes2ComponentAdapter.readUdsDataPoint$1) {
             $continuation = (AbstractBes2ComponentAdapter.readUdsDataPoint$1)var2;
@@ -1251,7 +1251,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readUdsDataPoint$1<>(this, var2);
+         $continuation = new AbstractBes2ComponentAdapter.readUdsDataPoint$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -1350,7 +1350,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    private final Object readErrorMemory(Continuation<? super Unit> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.readErrorMemory$1 $continuation;
       label20: {
          if (var1 instanceof AbstractBes2ComponentAdapter.readErrorMemory$1) {
             $continuation = (AbstractBes2ComponentAdapter.readErrorMemory$1)var1;
@@ -1360,7 +1360,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readErrorMemory$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.readErrorMemory$1(this, var1);
       }
 
       Object $result = $continuation.result;
@@ -1393,7 +1393,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    private final Object clearErrorMemory(Continuation<? super Either<ErrorResult, Unit>> var1) {
-      Continuation $continuation;
+      AbstractBes2ComponentAdapter.clearErrorMemory$1 $continuation;
       label20: {
          if (var1 instanceof AbstractBes2ComponentAdapter.clearErrorMemory$1) {
             $continuation = (AbstractBes2ComponentAdapter.clearErrorMemory$1)var1;
@@ -1403,7 +1403,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.clearErrorMemory$1<>(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.clearErrorMemory$1(this, var1);
       }
 
       Object $result = $continuation.result;
@@ -1624,7 +1624,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      authenticate$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.authenticate$1> $completion) {
+      authenticate$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1654,9 +1654,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      clearAndReadErrorMemory$1(
-         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1> $completion
-      ) {
+      clearAndReadErrorMemory$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1686,7 +1684,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      clearErrorMemory$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.clearErrorMemory$1> $completion) {
+      clearErrorMemory$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1714,10 +1712,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class componentTypeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
+   static final class componentTypeMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Bes2ComponentType>>
+      implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      componentTypeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      componentTypeMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1744,9 +1744,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      doOnApplicationConnected$1(
-         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnApplicationConnected$1> $completion
-      ) {
+      doOnApplicationConnected$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1776,9 +1774,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      doOnBootloaderConnected$1(
-         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnBootloaderConnected$1> $completion
-      ) {
+      doOnBootloaderConnected$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1808,7 +1804,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      doOnComponentConnected$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnComponentConnected$1> $completion) {
+      doOnComponentConnected$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1836,10 +1832,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class fblComponentTypeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
+   static final class fblComponentTypeMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Bes2ComponentType>>
+      implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      fblComponentTypeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      fblComponentTypeMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1864,10 +1862,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class fblHardwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+   static final class fblHardwareVersionMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Semver>>
+      implements Function0<UdsDataPointMapping<Semver>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      fblHardwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      fblHardwareVersionMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1894,10 +1894,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class fblPartNumberMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<String>> {
+   static final class fblPartNumberMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<String>>
+      implements Function0<UdsDataPointMapping<String>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      fblPartNumberMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      fblPartNumberMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1924,10 +1926,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class fblSerialNumberMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<byte[]>> {
+   static final class fblSerialNumberMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<byte[]>>
+      implements Function0<UdsDataPointMapping<byte[]>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      fblSerialNumberMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      fblSerialNumberMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1954,10 +1958,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class fblSoftwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+   static final class fblSoftwareVersionMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Semver>>
+      implements Function0<UdsDataPointMapping<Semver>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      fblSoftwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      fblSoftwareVersionMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -1984,10 +1990,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class hardwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+   static final class hardwareVersionMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Semver>>
+      implements Function0<UdsDataPointMapping<Semver>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      hardwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      hardwareVersionMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -2019,7 +2027,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    static final class onComponentConnected$1 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
       int label;
 
-      onComponentConnected$1(Continuation<? super AbstractBes2ComponentAdapter.onComponentConnected$1> $completion) {
+      onComponentConnected$1(Continuation $completion) {
          super(1, $completion);
       }
 
@@ -2044,7 +2052,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
       @Nullable
       public final Object invoke(@Nullable Continuation<? super Unit> p1) {
-         return ((AbstractBes2ComponentAdapter.onComponentConnected$1)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBes2ComponentAdapter.onComponentConnected$1)(Object)this.create(p1)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2071,11 +2079,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       final Function1<Continuation<? super Unit>, Object> $continuation;
 
-      onComponentConnected$2$1(
-         AbstractBes2ComponentAdapter<T> $receiver,
-         Function1<? super Continuation<? super Unit>, ? extends Object> $continuation,
-         Continuation<? super AbstractBes2ComponentAdapter.onComponentConnected$2$1> $completion
-      ) {
+      onComponentConnected$2$1(AbstractBes2ComponentAdapter $receiver, Function1 $continuation, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$continuation = $continuation;
@@ -2122,12 +2126,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractBes2ComponentAdapter.onComponentConnected$2$1<>(this.this$0, this.$continuation, $completion);
+         return new AbstractBes2ComponentAdapter.onComponentConnected$2$1(this.this$0, this.$continuation, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractBes2ComponentAdapter.onComponentConnected$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBes2ComponentAdapter.onComponentConnected$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2138,10 +2142,10 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "T", "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;", "invoke"}
    )
-   static final class onComponentDisconnected$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<Unit> {
+   static final class onComponentDisconnected$2<T extends Bes2ComponentAddresses> extends Lambda<Unit> implements Function0<Unit> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      onComponentDisconnected$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      onComponentDisconnected$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -2180,10 +2184,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class productCodeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<String>> {
+   static final class productCodeMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<String>>
+      implements Function0<UdsDataPointMapping<String>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      productCodeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      productCodeMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -2213,7 +2219,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      readDatapointMappings$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readDatapointMappings$1> $completion) {
+      readDatapointMappings$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2243,7 +2249,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      readErrorMemory$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readErrorMemory$1> $completion) {
+      readErrorMemory$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2274,7 +2280,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      readFromEeprom$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readFromEeprom$1> $completion) {
+      readFromEeprom$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2305,9 +2311,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      readFromEepromWithFallback$1(
-         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readFromEepromWithFallback$1> $completion
-      ) {
+      readFromEepromWithFallback$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2338,7 +2342,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      readUdsDataPoint$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readUdsDataPoint$1> $completion) {
+      readUdsDataPoint$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2366,10 +2370,12 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             "invoke"
       }
    )
-   static final class softwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+   static final class softwareVersionMapping$2<T extends Bes2ComponentAddresses>
+      extends Lambda<UdsDataPointMapping<Semver>>
+      implements Function0<UdsDataPointMapping<Semver>> {
       final AbstractBes2ComponentAdapter<T> this$0;
 
-      softwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+      softwareVersionMapping$2(AbstractBes2ComponentAdapter $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -2398,7 +2404,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       final AbstractBes2ComponentAdapter<T> this$0;
       int label;
 
-      startSession$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.startSession$1> $completion) {
+      startSession$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

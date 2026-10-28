@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
    d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0005\u0010\u0000\u001a\f\u0012\u0006\u0012\u0004\u0018\u0001H\u0002\u0018\u00010\u0001\"\u0006\b\u0000\u0010\u0002\u0018\u0001\"\u0004\b\u0001\u0010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005\u00a8\u0006\u0006",
    d2 = {"<anonymous>", "", "T", "R", "invoke", "()[Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__ZipKt$combine$5$1"}
 )
-public final class Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$2 extends Lambda implements Function0<Double[]> {
+public final class Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$2 extends Lambda<Double[]> implements Function0<Double[]> {
    final Flow[] $flows;
 
    public Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$2(Flow[] $flows) {

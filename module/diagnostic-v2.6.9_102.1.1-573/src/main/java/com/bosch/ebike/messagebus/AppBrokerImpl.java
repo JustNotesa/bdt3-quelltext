@@ -571,7 +571,7 @@ public final class AppBrokerImpl implements Broker {
       final AppBrokerImpl this$0;
       int label;
 
-      createSubscription$1(AppBrokerImpl this$0, Continuation<? super AppBrokerImpl.createSubscription$1> $completion) {
+      createSubscription$1(AppBrokerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -603,7 +603,7 @@ public final class AppBrokerImpl implements Broker {
       final AppBrokerImpl this$0;
       int label;
 
-      handleMessageFromGateway$1(AppBrokerImpl this$0, Continuation<? super AppBrokerImpl.handleMessageFromGateway$1> $completion) {
+      handleMessageFromGateway$1(AppBrokerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -635,7 +635,7 @@ public final class AppBrokerImpl implements Broker {
       final AppBrokerImpl this$0;
       int label;
 
-      removeSubscription$1(AppBrokerImpl this$0, Continuation<? super AppBrokerImpl.removeSubscription$1> $completion) {
+      removeSubscription$1(AppBrokerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

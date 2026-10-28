@@ -227,7 +227,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
       int I$0;
       final BikeCommunicationListener this$0;
 
-      doInit$1(BikeCommunicationListener $receiver, Continuation<? super BikeCommunicationListener.doInit$1> $completion) {
+      doInit$1(BikeCommunicationListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -257,7 +257,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeCommunicationListener.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeCommunicationListener.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -291,7 +291,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
       Object L$0;
       final BikeCommunicationListener this$0;
 
-      doInit$2(BikeCommunicationListener $receiver, Continuation<? super BikeCommunicationListener.doInit$2> $completion) {
+      doInit$2(BikeCommunicationListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -333,7 +333,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull Pair<CommunicationState, Boolean> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeCommunicationListener.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeCommunicationListener.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -354,7 +354,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
       }
    )
    static final class doInit$showPopup$2
-      extends Lambda
+      extends Lambda<Boolean>
       implements Function2<Pair<? extends CommunicationState, ? extends Boolean>, Pair<? extends CommunicationState, ? extends Boolean>, Boolean> {
       public static final BikeCommunicationListener.doInit$showPopup$2 INSTANCE = new BikeCommunicationListener.doInit$showPopup$2();
 
@@ -390,7 +390,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
       final BikeCommunicationListener this$0;
       int label;
 
-      showOrHidePopup$1(BikeCommunicationListener this$0, Continuation<? super BikeCommunicationListener.showOrHidePopup$1> $completion) {
+      showOrHidePopup$1(BikeCommunicationListener this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

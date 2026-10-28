@@ -201,7 +201,7 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       Object L$0;
       final SoftwareUpdateResultService this$0;
 
-      doInit$2(SoftwareUpdateResultService $receiver, Continuation<? super SoftwareUpdateResultService.doInit$2> $completion) {
+      doInit$2(SoftwareUpdateResultService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -243,7 +243,7 @@ public final class SoftwareUpdateResultService extends AbstractService implement
 
       @Nullable
       public final Object invoke(@Nullable BikeIdentifier p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SoftwareUpdateResultService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SoftwareUpdateResultService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

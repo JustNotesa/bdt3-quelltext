@@ -223,7 +223,7 @@ public final class FileDownloadViewModel implements BdViewModel {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class closePopupCallback$1 extends Lambda implements Function0<Unit> {
+   static final class closePopupCallback$1 extends Lambda<Unit> implements Function0<Unit> {
       public static final FileDownloadViewModel.closePopupCallback$1 INSTANCE = new FileDownloadViewModel.closePopupCallback$1();
 
       closePopupCallback$1() {

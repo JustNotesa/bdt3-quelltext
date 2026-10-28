@@ -309,7 +309,7 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       Object L$0;
       final IbdBikeUpdateServiceBes3 this$0;
 
-      doInit$1(IbdBikeUpdateServiceBes3 $receiver, Continuation<? super IbdBikeUpdateServiceBes3.doInit$1> $completion) {
+      doInit$1(IbdBikeUpdateServiceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -339,7 +339,7 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull Bes3BikeUpdateProgress p1, @Nullable Continuation<? super Unit> p2) {
-         return ((IbdBikeUpdateServiceBes3.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((IbdBikeUpdateServiceBes3.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

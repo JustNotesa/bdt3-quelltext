@@ -531,7 +531,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       Object L$1;
       Object L$2;
 
-      assistModeChart$1(Continuation<? super SystemDetailsSourceBes3.assistModeChart$1> $completion) {
+      assistModeChart$1(Continuation $completion) {
          super(4, $completion);
       }
 
@@ -639,7 +639,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       private Object L$0;
 
-      assistModeChart$2(Continuation<? super SystemDetailsSourceBes3.assistModeChart$2> $completion) {
+      assistModeChart$2(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -678,7 +678,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super List<? extends AssistModeChartData>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemDetailsSourceBes3.assistModeChart$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.assistModeChart$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -702,9 +702,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      assistModeChart$bduInApplication$1(
-         SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.assistModeChart$bduInApplication$1> $completion
-      ) {
+      assistModeChart$bduInApplication$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -730,7 +728,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((SystemDetailsSourceBes3.assistModeChart$bduInApplication$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.assistModeChart$bduInApplication$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -757,7 +755,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       boolean Z$0;
       Object L$0;
 
-      assistModeChart$offAssistMode$1(Continuation<? super SystemDetailsSourceBes3.assistModeChart$offAssistMode$1> $completion) {
+      assistModeChart$offAssistMode$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -820,9 +818,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       Object L$1;
       final SystemDetailsSourceBes3 this$0;
 
-      assistModeChart$offAssistMode$2(
-         SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.assistModeChart$offAssistMode$2> $completion
-      ) {
+      assistModeChart$offAssistMode$2(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -933,7 +929,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      assistModeConfiguration$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.assistModeConfiguration$1> $completion) {
+      assistModeConfiguration$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -983,7 +979,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super AssistModeConfiguration> p2) {
-         return ((SystemDetailsSourceBes3.assistModeConfiguration$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.assistModeConfiguration$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1007,7 +1003,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      assistModes$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.assistModes$1> $completion) {
+      assistModes$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1038,7 +1034,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Set<IbdAssistMode>> p2) {
-         return ((SystemDetailsSourceBes3.assistModes$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.assistModes$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1070,7 +1066,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      dependencyList$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.dependencyList$1> $completion) {
+      dependencyList$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1111,7 +1107,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super List<? extends DiagnosticDetail<? extends Serializable>>> p2) {
-         return ((SystemDetailsSourceBes3.dependencyList$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.dependencyList$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1135,7 +1131,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      generalStatistics$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.generalStatistics$1> $completion) {
+      generalStatistics$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1177,7 +1173,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super GeneralStatisticsData> p2) {
-         return ((SystemDetailsSourceBes3.generalStatistics$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.generalStatistics$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1201,7 +1197,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      rideStatistics$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.rideStatistics$1> $completion) {
+      rideStatistics$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1260,7 +1256,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super RideStatisticsDataBes3> p2) {
-         return ((SystemDetailsSourceBes3.rideStatistics$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.rideStatistics$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1306,7 +1302,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          DriveUnitDataPoints $bduDps,
          AntiLockBrakeSystemDataPoints $basDps,
          RemoteControlDataPoints $brcDps,
-         Continuation<? super SystemDetailsSourceBes3.systemDetailsFlow$1> $completion
+         Continuation $completion
       ) {
          super(4, $completion);
          this.this$0 = $receiver;
@@ -1647,7 +1643,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/DiagnosticDetail;", "", "invoke"}
       )
-      static final class $1 extends Lambda implements Function0<DiagnosticDetail<String>> {
+      static final class $1 extends Lambda<DiagnosticDetail<String>> implements Function0<DiagnosticDetail<String>> {
          final SystemDetailsSourceBes3 this$0;
          final DriveUnitDataPoints $bduDps;
 
@@ -1670,7 +1666,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/DiagnosticDetail;", "", "invoke"}
       )
-      static final class $2 extends Lambda implements Function0<DiagnosticDetail<Double>> {
+      static final class $2 extends Lambda<DiagnosticDetail<Double>> implements Function0<DiagnosticDetail<Double>> {
          final SystemDetailsSourceBes3 this$0;
          final AntiLockBrakeSystemDataPoints $basDps;
 
@@ -1695,7 +1691,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/DiagnosticDetail;", "", "invoke"}
       )
-      static final class $4 extends Lambda implements Function0<DiagnosticDetail<String>> {
+      static final class $4 extends Lambda<DiagnosticDetail<String>> implements Function0<DiagnosticDetail<String>> {
          final SystemDetailsSourceBes3 this$0;
 
          $4(SystemDetailsSourceBes3 $receiver) {
@@ -1731,7 +1727,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    static final class systemDetailsFlow$otherDependencies$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
       int label;
 
-      systemDetailsFlow$otherDependencies$1(Continuation<? super SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1> $completion) {
+      systemDetailsFlow$otherDependencies$1(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -1756,7 +1752,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1780,7 +1776,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       int label;
       final SystemDetailsSourceBes3 this$0;
 
-      systemDetailsFlow$userRole$1(SystemDetailsSourceBes3 $receiver, Continuation<? super SystemDetailsSourceBes3.systemDetailsFlow$userRole$1> $completion) {
+      systemDetailsFlow$userRole$1(SystemDetailsSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1806,7 +1802,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super RoleType> p2) {
-         return ((SystemDetailsSourceBes3.systemDetailsFlow$userRole$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsSourceBes3.systemDetailsFlow$userRole$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

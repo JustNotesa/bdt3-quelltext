@@ -122,7 +122,7 @@ public final class BrcProgressListener extends AbstractUiService {
       Object L$0;
       final BrcProgressListener this$0;
 
-      doInit$1(BrcProgressListener $receiver, Continuation<? super BrcProgressListener.doInit$1> $completion) {
+      doInit$1(BrcProgressListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -152,7 +152,7 @@ public final class BrcProgressListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@Nullable Bes3BikeUpdate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcProgressListener.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcProgressListener.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -176,7 +176,7 @@ public final class BrcProgressListener extends AbstractUiService {
       int label;
       final BrcProgressListener this$0;
 
-      updateProgress$1(BrcProgressListener $receiver, Continuation<? super BrcProgressListener.updateProgress$1> $completion) {
+      updateProgress$1(BrcProgressListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -206,7 +206,7 @@ public final class BrcProgressListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcProgressListener.updateProgress$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcProgressListener.updateProgress$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -231,7 +231,7 @@ public final class BrcProgressListener extends AbstractUiService {
       final BrcProgressListener this$0;
       final Bes3BikeUpdate $update;
 
-      updateProgress$2(BrcProgressListener $receiver, Bes3BikeUpdate $update, Continuation<? super BrcProgressListener.updateProgress$2> $completion) {
+      updateProgress$2(BrcProgressListener $receiver, Bes3BikeUpdate $update, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$update = $update;
@@ -261,7 +261,7 @@ public final class BrcProgressListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcProgressListener.updateProgress$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcProgressListener.updateProgress$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

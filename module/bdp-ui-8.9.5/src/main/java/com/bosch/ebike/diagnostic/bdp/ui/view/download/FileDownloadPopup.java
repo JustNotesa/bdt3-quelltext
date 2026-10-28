@@ -57,7 +57,7 @@ public final class FileDownloadPopup extends BdViewPopup<FileDownloadView, FileD
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class $2 extends Lambda implements Function0<Unit> {
+   static final class $2 extends Lambda<Unit> implements Function0<Unit> {
       final FileDownloadPopup this$0;
 
       $2(FileDownloadPopup $receiver) {

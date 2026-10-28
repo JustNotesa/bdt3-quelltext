@@ -79,10 +79,12 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
             "invoke"
       }
    )
-   static final class DataPoints$2<T extends ThirdPartyDeviceInfo> extends Lambda implements Function0<ThirdPartyComponent.ThirdPartyComponentDataPoints<T>> {
+   static final class DataPoints$2<T extends ThirdPartyDeviceInfo>
+      extends Lambda<ThirdPartyComponent.ThirdPartyComponentDataPoints<T>>
+      implements Function0<ThirdPartyComponent.ThirdPartyComponentDataPoints<T>> {
       final ThirdPartyComponent<T> this$0;
 
-      DataPoints$2(ThirdPartyComponent<T> $receiver) {
+      DataPoints$2(ThirdPartyComponent $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -106,10 +108,12 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
             "invoke"
       }
    )
-   static final class Methods$2<T extends ThirdPartyDeviceInfo> extends Lambda implements Function0<ThirdPartyComponent.ThirdPartyComponentMethods<T>> {
+   static final class Methods$2<T extends ThirdPartyDeviceInfo>
+      extends Lambda<ThirdPartyComponent.ThirdPartyComponentMethods<T>>
+      implements Function0<ThirdPartyComponent.ThirdPartyComponentMethods<T>> {
       final ThirdPartyComponent<T> this$0;
 
-      Methods$2(ThirdPartyComponent<T> $receiver) {
+      Methods$2(ThirdPartyComponent $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -195,15 +199,15 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
          Intrinsics.checkNotNullParameter(base, "base");
          this.base = base;
          this.FullInfo = new ThirdPartyComponent.ThirdPartyComponentDataPoints.FullInfo$1<>(this);
-         this.ManufacturerName = new ThirdPartyComponent.ThirdPartyComponentDataPoints.ManufacturerName$1<>(this);
-         this.HardwareVersion = new ThirdPartyComponent.ThirdPartyComponentDataPoints.HardwareVersion$1<>(this);
-         this.SoftwareVersion = new ThirdPartyComponent.ThirdPartyComponentDataPoints.SoftwareVersion$1<>(this);
-         this.IsConnected = new ThirdPartyComponent.ThirdPartyComponentDataPoints.IsConnected$1<>(this);
-         this.AvailableAtSomePoint = new ThirdPartyComponent.ThirdPartyComponentDataPoints.AvailableAtSomePoint$1<>(this);
-         this.TypeVariant = new ThirdPartyComponent.ThirdPartyComponentDataPoints.TypeVariant$1<>(this);
-         this.ProductName = new ThirdPartyComponent.ThirdPartyComponentDataPoints.ProductName$1<>(this);
-         this.RuntimeStates = new ThirdPartyComponent.ThirdPartyComponentDataPoints.RuntimeStates$1<>(this);
-         this.SerialNumber = new ThirdPartyComponent.ThirdPartyComponentDataPoints.SerialNumber$1<>(this);
+         this.ManufacturerName = new ThirdPartyComponent.ThirdPartyComponentDataPoints.ManufacturerName$1(this);
+         this.HardwareVersion = new ThirdPartyComponent.ThirdPartyComponentDataPoints.HardwareVersion$1(this);
+         this.SoftwareVersion = new ThirdPartyComponent.ThirdPartyComponentDataPoints.SoftwareVersion$1(this);
+         this.IsConnected = new ThirdPartyComponent.ThirdPartyComponentDataPoints.IsConnected$1(this);
+         this.AvailableAtSomePoint = new ThirdPartyComponent.ThirdPartyComponentDataPoints.AvailableAtSomePoint$1(this);
+         this.TypeVariant = new ThirdPartyComponent.ThirdPartyComponentDataPoints.TypeVariant$1(this);
+         this.ProductName = new ThirdPartyComponent.ThirdPartyComponentDataPoints.ProductName$1(this);
+         this.RuntimeStates = new ThirdPartyComponent.ThirdPartyComponentDataPoints.RuntimeStates$1(this);
+         this.SerialNumber = new ThirdPartyComponent.ThirdPartyComponentDataPoints.SerialNumber$1(this);
       }
 
       @NotNull
@@ -285,7 +289,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class AvailableAtSomePoint$1<T extends ThirdPartyDeviceInfo> extends DataPoint<Boolean> {
          private final URI baseAddress;
 
-         AvailableAtSomePoint$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         AvailableAtSomePoint$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("AvailableAtSomePoint/");
          }
 
@@ -314,7 +318,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class FullInfo$1<T extends ThirdPartyDeviceInfo> extends DataPoint<T> {
          private final URI baseAddress;
 
-         FullInfo$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         FullInfo$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("FullInfo/");
          }
 
@@ -344,7 +348,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class HardwareVersion$1<T extends ThirdPartyDeviceInfo> extends DataPoint<Semver> {
          private final URI baseAddress;
 
-         HardwareVersion$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         HardwareVersion$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("HardwareVersion/");
          }
 
@@ -374,7 +378,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class IsConnected$1<T extends ThirdPartyDeviceInfo> extends DataPoint<Boolean> {
          private final URI baseAddress;
 
-         IsConnected$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         IsConnected$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("IsConnected/");
          }
 
@@ -404,7 +408,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class ManufacturerName$1<T extends ThirdPartyDeviceInfo> extends DataPoint<String> {
          private final URI baseAddress;
 
-         ManufacturerName$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         ManufacturerName$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("ManufacturerName/");
          }
 
@@ -434,7 +438,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class ProductName$1<T extends ThirdPartyDeviceInfo> extends DataPoint<String> {
          private final URI baseAddress;
 
-         ProductName$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         ProductName$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("Name/");
          }
 
@@ -465,7 +469,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class RuntimeStates$1<T extends ThirdPartyDeviceInfo> extends DataPoint<Set<ComponentRuntimeState>> {
          private final URI baseAddress;
 
-         RuntimeStates$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         RuntimeStates$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("RuntimeState/");
          }
 
@@ -495,7 +499,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class SerialNumber$1<T extends ThirdPartyDeviceInfo> extends DataPoint<String> {
          private final URI baseAddress;
 
-         SerialNumber$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         SerialNumber$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("PartNumber/");
          }
 
@@ -525,7 +529,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class SoftwareVersion$1<T extends ThirdPartyDeviceInfo> extends DataPoint<Semver> {
          private final URI baseAddress;
 
-         SoftwareVersion$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         SoftwareVersion$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("SoftwareVersion/");
          }
 
@@ -555,7 +559,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class TypeVariant$1<T extends ThirdPartyDeviceInfo> extends DataPoint<TYPE_VARIANT> {
          private final URI baseAddress;
 
-         TypeVariant$1(ThirdPartyComponent.ThirdPartyComponentDataPoints<T> $receiver) {
+         TypeVariant$1(ThirdPartyComponent.ThirdPartyComponentDataPoints $receiver) {
             this.baseAddress = $receiver.getBase().getAddress().resolve("TypeVariant/");
          }
 
@@ -628,7 +632,7 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
       public static final class Remove$1<T extends ThirdPartyDeviceInfo> extends Method<Unit, CompletableFuture<Either<ErrorResult, Unit>>> {
          private final URI baseAddress;
 
-         Remove$1(ThirdPartyComponent<T> $base) {
+         Remove$1(ThirdPartyComponent $base) {
             this.baseAddress = $base.getAddress().resolve("Remove/");
          }
 

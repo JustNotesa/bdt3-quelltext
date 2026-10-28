@@ -138,7 +138,7 @@ public final class ServiceReportsTileStateManager extends AbstractBikeGeneration
       int label;
       final ServiceReportsTileStateManager this$0;
 
-      doInit$1(ServiceReportsTileStateManager $receiver, Continuation<? super ServiceReportsTileStateManager.doInit$1> $completion) {
+      doInit$1(ServiceReportsTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -175,7 +175,7 @@ public final class ServiceReportsTileStateManager extends AbstractBikeGeneration
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceReportsTileStateManager.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceReportsTileStateManager.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

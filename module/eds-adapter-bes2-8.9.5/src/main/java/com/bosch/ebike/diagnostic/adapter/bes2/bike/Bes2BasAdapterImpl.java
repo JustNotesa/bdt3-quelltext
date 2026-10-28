@@ -314,7 +314,7 @@ public final class Bes2BasAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BasAdapterImpl this$0;
       int label;
 
-      doFblIdentificationReading$1(Bes2BasAdapterImpl this$0, Continuation<? super Bes2BasAdapterImpl.doFblIdentificationReading$1> $completion) {
+      doFblIdentificationReading$1(Bes2BasAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

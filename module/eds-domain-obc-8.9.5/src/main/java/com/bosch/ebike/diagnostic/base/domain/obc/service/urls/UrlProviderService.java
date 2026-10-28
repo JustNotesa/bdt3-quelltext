@@ -601,7 +601,7 @@ public final class UrlProviderService extends AbstractService {
       Object L$0;
       final UrlProviderService this$0;
 
-      cacheDealerPortalUrlsOnLogin$1(UrlProviderService $receiver, Continuation<? super UrlProviderService.cacheDealerPortalUrlsOnLogin$1> $completion) {
+      cacheDealerPortalUrlsOnLogin$1(UrlProviderService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -634,7 +634,7 @@ public final class UrlProviderService extends AbstractService {
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UrlProviderService.cacheDealerPortalUrlsOnLogin$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UrlProviderService.cacheDealerPortalUrlsOnLogin$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

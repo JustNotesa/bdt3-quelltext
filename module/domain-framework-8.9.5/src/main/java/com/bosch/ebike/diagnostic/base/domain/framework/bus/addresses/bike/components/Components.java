@@ -1148,7 +1148,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints> {
+      static final class DataPoints$2
+         extends Lambda<Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints>
+         implements Function0<Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints> {
          public static final Components.AntiLockBrakeSystem.DataPoints$2 INSTANCE = new Components.AntiLockBrakeSystem.DataPoints$2();
 
          DataPoints$2() {
@@ -1172,7 +1174,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class Methods$2 extends Lambda implements Function0<Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods> {
+      static final class Methods$2
+         extends Lambda<Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods>
+         implements Function0<Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods> {
          public static final Components.AntiLockBrakeSystem.Methods$2 INSTANCE = new Components.AntiLockBrakeSystem.Methods$2();
 
          Methods$2() {
@@ -2077,7 +2081,7 @@ public final class Components {
          d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
          d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Components$Battery$BatteryDataPoints;", "invoke"}
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.Battery.BatteryDataPoints> {
+      static final class DataPoints$2 extends Lambda<Components.Battery.BatteryDataPoints> implements Function0<Components.Battery.BatteryDataPoints> {
          final Components.Battery this$0;
 
          DataPoints$2(Components.Battery $receiver) {
@@ -2614,7 +2618,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.ConnectModule.ConnectModuleSystemDataPoints> {
+      static final class DataPoints$2
+         extends Lambda<Components.ConnectModule.ConnectModuleSystemDataPoints>
+         implements Function0<Components.ConnectModule.ConnectModuleSystemDataPoints> {
          public static final Components.ConnectModule.DataPoints$2 INSTANCE = new Components.ConnectModule.DataPoints$2();
 
          DataPoints$2() {
@@ -2726,7 +2732,7 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.DriveUnit.DriveUnitDataPoints> {
+      static final class DataPoints$2 extends Lambda<Components.DriveUnit.DriveUnitDataPoints> implements Function0<Components.DriveUnit.DriveUnitDataPoints> {
          public static final Components.DriveUnit.DataPoints$2 INSTANCE = new Components.DriveUnit.DataPoints$2();
 
          DataPoints$2() {
@@ -6431,7 +6437,7 @@ public final class Components {
                "invoke"
          }
       )
-      static final class Methods$2 extends Lambda implements Function0<Components.DriveUnit.DriveUnitMethods> {
+      static final class Methods$2 extends Lambda<Components.DriveUnit.DriveUnitMethods> implements Function0<Components.DriveUnit.DriveUnitMethods> {
          public static final Components.DriveUnit.Methods$2 INSTANCE = new Components.DriveUnit.Methods$2();
 
          Methods$2() {
@@ -6505,7 +6511,7 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.HeadUnit.HeadUnitDataPoints> {
+      static final class DataPoints$2 extends Lambda<Components.HeadUnit.HeadUnitDataPoints> implements Function0<Components.HeadUnit.HeadUnitDataPoints> {
          public static final Components.HeadUnit.DataPoints$2 INSTANCE = new Components.HeadUnit.DataPoints$2();
 
          DataPoints$2() {
@@ -6783,7 +6789,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.PrimaryBattery.PrimaryBatteryDataPoints> {
+      static final class DataPoints$2
+         extends Lambda<Components.PrimaryBattery.PrimaryBatteryDataPoints>
+         implements Function0<Components.PrimaryBattery.PrimaryBatteryDataPoints> {
          public static final Components.PrimaryBattery.DataPoints$2 INSTANCE = new Components.PrimaryBattery.DataPoints$2();
 
          DataPoints$2() {
@@ -7073,7 +7081,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class DataPoints$2 extends Lambda implements Function0<Components.RemoteControl.RemoteControlDataPoints> {
+      static final class DataPoints$2
+         extends Lambda<Components.RemoteControl.RemoteControlDataPoints>
+         implements Function0<Components.RemoteControl.RemoteControlDataPoints> {
          public static final Components.RemoteControl.DataPoints$2 INSTANCE = new Components.RemoteControl.DataPoints$2();
 
          DataPoints$2() {
@@ -7097,7 +7107,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class Events$2 extends Lambda implements Function0<Components.RemoteControl.RemoteControlEvents> {
+      static final class Events$2
+         extends Lambda<Components.RemoteControl.RemoteControlEvents>
+         implements Function0<Components.RemoteControl.RemoteControlEvents> {
          public static final Components.RemoteControl.Events$2 INSTANCE = new Components.RemoteControl.Events$2();
 
          Events$2() {
@@ -7121,7 +7133,9 @@ public final class Components {
                "invoke"
          }
       )
-      static final class Methods$2 extends Lambda implements Function0<Components.RemoteControl.RemoteControlMethods> {
+      static final class Methods$2
+         extends Lambda<Components.RemoteControl.RemoteControlMethods>
+         implements Function0<Components.RemoteControl.RemoteControlMethods> {
          public static final Components.RemoteControl.Methods$2 INSTANCE = new Components.RemoteControl.Methods$2();
 
          Methods$2() {

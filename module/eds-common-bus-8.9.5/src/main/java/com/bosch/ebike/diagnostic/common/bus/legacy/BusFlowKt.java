@@ -103,12 +103,7 @@ public final class BusFlowKt {
       final List<DataPoint<?>> $dps;
       final Function2<CoroutineScope, Continuation<? super T>, Object> $producer;
 
-      busFlow$1(
-         Bus $receiver,
-         List<? extends DataPoint<?>> $dps,
-         Function2<? super CoroutineScope, ? super Continuation<? super T>, ? extends Object> $producer,
-         Continuation<? super BusFlowKt.busFlow$1> $completion
-      ) {
+      busFlow$1(Bus $receiver, List $dps, Function2 $producer, Continuation $completion) {
          super(2, $completion);
          this.$this_busFlow = $receiver;
          this.$dps = $dps;
@@ -198,14 +193,14 @@ public final class BusFlowKt {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BusFlowKt.busFlow$1 var3 = new BusFlowKt.busFlow$1<>(this.$this_busFlow, this.$dps, this.$producer, $completion);
+         BusFlowKt.busFlow$1 var3 = new BusFlowKt.busFlow$1(this.$this_busFlow, this.$dps, this.$producer, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BusFlowKt.busFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BusFlowKt.busFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -220,11 +215,7 @@ public final class BusFlowKt {
          final CompletableJob $context;
          final Function2<CoroutineScope, Continuation<? super T>, Object> $producer;
 
-         $1$1(
-            ProducerScope<? super T> $$this$callbackFlow,
-            CompletableJob $context,
-            Function2<? super CoroutineScope, ? super Continuation<? super T>, ? extends Object> $producer
-         ) {
+         $1$1(ProducerScope $$this$callbackFlow, CompletableJob $context, Function2 $producer) {
             super(1);
             this.$$this$callbackFlow = $$this$callbackFlow;
             this.$context = $context;
@@ -235,7 +226,7 @@ public final class BusFlowKt {
          @Override
          public final Object invoke(@Nullable Object it) {
             return KotlinBruecke.BuildersKt_launch$default(
-               this.$$this$callbackFlow, this.$context, null, new BusFlowKt.busFlow$1.$1$1.$1<>(this.$$this$callbackFlow, this.$producer, null), 2, null
+               this.$$this$callbackFlow, this.$context, null, new BusFlowKt.busFlow$1.$1$1.$1(this.$$this$callbackFlow, this.$producer, null), 2, null
             );
          }
 
@@ -261,11 +252,7 @@ public final class BusFlowKt {
             final ProducerScope<T> $$this$callbackFlow;
             final Function2<CoroutineScope, Continuation<? super T>, Object> $producer;
 
-            $1(
-               ProducerScope<? super T> $$this$callbackFlow,
-               Function2<? super CoroutineScope, ? super Continuation<? super T>, ? extends Object> $producer,
-               Continuation<? super BusFlowKt.busFlow$1.$1$1.$1> $completion
-            ) {
+            $1(ProducerScope $$this$callbackFlow, Function2 $producer, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
                this.$producer = $producer;
@@ -311,14 +298,14 @@ public final class BusFlowKt {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               BusFlowKt.busFlow$1.$1$1.$1 var3 = new BusFlowKt.busFlow$1.$1$1.$1<>(this.$$this$callbackFlow, this.$producer, $completion);
+               BusFlowKt.busFlow$1.$1$1.$1 var3 = new BusFlowKt.busFlow$1.$1$1.$1(this.$$this$callbackFlow, this.$producer, $completion);
                var3.L$0 = value;
                return var3;
             }
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BusFlowKt.busFlow$1.$1$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BusFlowKt.busFlow$1.$1$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -330,7 +317,7 @@ public final class BusFlowKt {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2 extends Lambda implements Function0<Unit> {
+      static final class $2 extends Lambda<Unit> implements Function0<Unit> {
          final CompletableJob $context;
          final ParticipantMixin $mixin;
 
@@ -377,7 +364,7 @@ public final class BusFlowKt {
       final Bus $this_busFlow;
       final DataPoint<T> $dp;
 
-      busFlow$2(Bus $receiver, DataPoint<T> $dp, Continuation<? super BusFlowKt.busFlow$2> $completion) {
+      busFlow$2(Bus $receiver, DataPoint $dp, Continuation $completion) {
          super(2, $completion);
          this.$this_busFlow = $receiver;
          this.$dp = $dp;
@@ -414,14 +401,14 @@ public final class BusFlowKt {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BusFlowKt.busFlow$2 var3 = new BusFlowKt.busFlow$2<>(this.$this_busFlow, this.$dp, $completion);
+         BusFlowKt.busFlow$2 var3 = new BusFlowKt.busFlow$2(this.$this_busFlow, this.$dp, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BusFlowKt.busFlow$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BusFlowKt.busFlow$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -431,11 +418,11 @@ public final class BusFlowKt {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\b\u0010\u0003\u001a\u0004\u0018\u0001H\u0002H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "T", "dpVal", "invoke", "(Ljava/lang/Object;)V"}
       )
-      static final class $1<T> extends Lambda implements Function1<T, Unit> {
+      static final class $1<T> extends Lambda<Unit> implements Function1<T, Unit> {
          final ProducerScope<T> $$this$callbackFlow;
          final CompletableJob $context;
 
-         $1(ProducerScope<? super T> $$this$callbackFlow, CompletableJob $context) {
+         $1(ProducerScope $$this$callbackFlow, CompletableJob $context) {
             super(1);
             this.$$this$callbackFlow = $$this$callbackFlow;
             this.$context = $context;
@@ -443,7 +430,7 @@ public final class BusFlowKt {
 
          public final void invoke(@Nullable T dpVal) {
             KotlinBruecke.BuildersKt_launch$default(
-               this.$$this$callbackFlow, this.$context, null, new BusFlowKt.busFlow$2.$1.$1<>(this.$$this$callbackFlow, (T)dpVal, null), 2, null
+               this.$$this$callbackFlow, this.$context, null, new BusFlowKt.busFlow$2.$1.$1(this.$$this$callbackFlow, dpVal, null), 2, null
             );
          }
 
@@ -468,7 +455,7 @@ public final class BusFlowKt {
             final ProducerScope<T> $$this$callbackFlow;
             final T $dpVal;
 
-            $1(ProducerScope<? super T> $$this$callbackFlow, T $dpVal, Continuation<? super BusFlowKt.busFlow$2.$1.$1> $completion) {
+            $1(ProducerScope $$this$callbackFlow, Object $dpVal, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
                this.$dpVal = (T)$dpVal;
@@ -502,12 +489,12 @@ public final class BusFlowKt {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new BusFlowKt.busFlow$2.$1.$1<>(this.$$this$callbackFlow, this.$dpVal, $completion);
+               return new BusFlowKt.busFlow$2.$1.$1(this.$$this$callbackFlow, this.$dpVal, $completion);
             }
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BusFlowKt.busFlow$2.$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BusFlowKt.busFlow$2.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -519,7 +506,7 @@ public final class BusFlowKt {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2 extends Lambda implements Function0<Unit> {
+      static final class $2 extends Lambda<Unit> implements Function0<Unit> {
          final CompletableJob $context;
          final ParticipantMixin $mixin;
 

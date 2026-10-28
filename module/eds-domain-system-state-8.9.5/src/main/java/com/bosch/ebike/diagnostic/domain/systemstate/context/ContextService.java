@@ -106,7 +106,7 @@ public final class ContextService extends AbstractService {
       Object L$0;
       final ContextService this$0;
 
-      doInit$1(ContextService $receiver, Continuation<? super ContextService.doInit$1> $completion) {
+      doInit$1(ContextService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -149,7 +149,7 @@ public final class ContextService extends AbstractService {
 
       @Nullable
       public final Object invoke(@Nullable RoleType p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ContextService.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ContextService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

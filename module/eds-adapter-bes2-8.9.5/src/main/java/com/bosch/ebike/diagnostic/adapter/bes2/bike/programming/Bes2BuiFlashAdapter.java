@@ -613,7 +613,7 @@ public final class Bes2BuiFlashAdapter extends AbstractBes2FlashAdapter<Bes2Uds.
       final Bes2BuiFlashAdapter this$0;
       int label;
 
-      programApplicationSoftware$1(Bes2BuiFlashAdapter this$0, Continuation<? super Bes2BuiFlashAdapter.programApplicationSoftware$1> $completion) {
+      programApplicationSoftware$1(Bes2BuiFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -645,7 +645,7 @@ public final class Bes2BuiFlashAdapter extends AbstractBes2FlashAdapter<Bes2Uds.
       final Bes2BuiFlashAdapter this$0;
       int label;
 
-      programApplicationSoftwareBlock$1(Bes2BuiFlashAdapter this$0, Continuation<? super Bes2BuiFlashAdapter.programApplicationSoftwareBlock$1> $completion) {
+      programApplicationSoftwareBlock$1(Bes2BuiFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -678,7 +678,7 @@ public final class Bes2BuiFlashAdapter extends AbstractBes2FlashAdapter<Bes2Uds.
       final Bes2BuiFlashAdapter this$0;
       int label;
 
-      programComponent$1(Bes2BuiFlashAdapter this$0, Continuation<? super Bes2BuiFlashAdapter.programComponent$1> $completion) {
+      programComponent$1(Bes2BuiFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -710,7 +710,7 @@ public final class Bes2BuiFlashAdapter extends AbstractBes2FlashAdapter<Bes2Uds.
       final Bes2BuiFlashAdapter this$0;
       int label;
 
-      programComponent$2(Bes2BuiFlashAdapter this$0, Continuation<? super Bes2BuiFlashAdapter.programComponent$2> $completion) {
+      programComponent$2(Bes2BuiFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

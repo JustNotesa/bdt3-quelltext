@@ -1244,7 +1244,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
          d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "invoke", "()Ljava/lang/Long;"}
       )
-      static final class size$2 extends Lambda implements Function0<Long> {
+      static final class size$2 extends Lambda<Long> implements Function0<Long> {
          final ProductionContainerServiceImpl.ProductionContainerResource this$0;
 
          size$2(ProductionContainerServiceImpl.ProductionContainerResource $receiver) {
@@ -1281,7 +1281,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       }
    )
    static final class findProductionContainer$1
-      extends Lambda
+      extends Lambda<CriteriaQuery<ProductionContainerData>>
       implements Function3<CriteriaBuilder, CriteriaQuery<ProductionContainerData>, EntityManager, CriteriaQuery<ProductionContainerData>> {
       final String $brandId;
       final String $releaseSetId;
@@ -1327,7 +1327,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       }
    )
    static final class getApplicationsForComponent$apps$1
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Stream<HasPath>>>
       implements Function1<Either<ErrorResult, ? extends Stream>, Either<ErrorResult, Stream<HasPath>>> {
       public static final ProductionContainerServiceImpl.getApplicationsForComponent$apps$1 INSTANCE = new ProductionContainerServiceImpl.getApplicationsForComponent$apps$1();
 
@@ -1359,7 +1359,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
                "invoke"
          }
       )
-      static final class $1 extends Lambda implements Function1<Stream, Stream<HasPath>> {
+      static final class $1 extends Lambda<Stream<HasPath>> implements Function1<Stream, Stream<HasPath>> {
          public static final ProductionContainerServiceImpl.getApplicationsForComponent$apps$1.$1 INSTANCE = new ProductionContainerServiceImpl.getApplicationsForComponent$apps$1.$1();
 
          $1() {

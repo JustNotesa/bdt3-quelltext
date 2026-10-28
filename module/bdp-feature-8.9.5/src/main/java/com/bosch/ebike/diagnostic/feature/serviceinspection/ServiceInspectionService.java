@@ -234,7 +234,7 @@ public final class ServiceInspectionService extends AbstractService implements I
       Object L$0;
       final ServiceInspectionService this$0;
 
-      doInit$1(ServiceInspectionService $receiver, Continuation<? super ServiceInspectionService.doInit$1> $completion) {
+      doInit$1(ServiceInspectionService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -276,7 +276,7 @@ public final class ServiceInspectionService extends AbstractService implements I
 
       @Nullable
       public final Object invoke(@Nullable BikeIdentifier p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionService.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionService.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -301,7 +301,7 @@ public final class ServiceInspectionService extends AbstractService implements I
       Object L$0;
       final ServiceInspectionService this$0;
 
-      doInit$3(ServiceInspectionService $receiver, Continuation<? super ServiceInspectionService.doInit$3> $completion) {
+      doInit$3(ServiceInspectionService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -334,7 +334,7 @@ public final class ServiceInspectionService extends AbstractService implements I
 
       @Nullable
       public final Object invoke(@Nullable BikeIdentifier p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceInspectionService.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceInspectionService.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

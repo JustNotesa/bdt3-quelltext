@@ -889,11 +889,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       final boolean $bikeConnectedAndReadOut;
 
       doRecalculateCompatibility$1(
-         ConfigurationTreeModel $receiver,
-         ConfigurationData $bikeConfiguration,
-         Map<Component, ? extends IdentificationData> $bikeData,
-         boolean $bikeConnectedAndReadOut,
-         Continuation<? super ConfigurationTreeModel.doRecalculateCompatibility$1> $completion
+         ConfigurationTreeModel $receiver, ConfigurationData $bikeConfiguration, Map $bikeData, boolean $bikeConnectedAndReadOut, Continuation $completion
       ) {
          super(2, $completion);
          this.this$0 = $receiver;
@@ -944,7 +940,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationTreeModel.doRecalculateCompatibility$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationTreeModel.doRecalculateCompatibility$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -984,9 +980,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       Object L$0;
       final ConfigurationTreeModel this$0;
 
-      initializeRecalculateCompatibilitySink$1$1(
-         ConfigurationTreeModel $receiver, Continuation<? super ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1> $completion
-      ) {
+      initializeRecalculateCompatibilitySink$1$1(ConfigurationTreeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1118,7 +1112,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
          @NotNull ConfigurationTreeModel.RecalculateCompatibilityStartArgs p1,
          @Nullable Continuation<? super List<RecalculateCompatibilityIntermediateArgs>> p2
       ) {
-         return ((ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1150,7 +1144,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       int label;
       Object L$0;
 
-      initializeRecalculateCompatibilitySink$1$2(Continuation<? super ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2> $completion) {
+      initializeRecalculateCompatibilitySink$1$2(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -1199,7 +1193,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(@NotNull List<RecalculateCompatibilityIntermediateArgs> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1223,7 +1217,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       int label;
       final ConfigurationTreeModel this$0;
 
-      startSubscriptions$1(ConfigurationTreeModel $receiver, Continuation<? super ConfigurationTreeModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ConfigurationTreeModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1250,7 +1244,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(@NotNull List<? extends Diagnosable> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationTreeModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationTreeModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1261,7 +1255,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/Boolean;)V"}
    )
-   static final class startSubscriptions$2 extends Lambda implements Function1<Boolean, Unit> {
+   static final class startSubscriptions$2 extends Lambda<Unit> implements Function1<Boolean, Unit> {
       final ConfigurationTreeModel this$0;
 
       startSubscriptions$2(ConfigurationTreeModel $receiver) {

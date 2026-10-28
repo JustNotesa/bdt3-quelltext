@@ -233,7 +233,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       Object L$4;
       final ExtendedCapacityReportModel this$0;
 
-      startSubscriptions$1(ExtendedCapacityReportModel $receiver, Continuation<? super ExtendedCapacityReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ExtendedCapacityReportModel $receiver, Continuation $completion) {
          super(6, $completion);
          this.this$0 = $receiver;
       }
@@ -300,7 +300,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
    static final class startSubscriptions$2 extends SuspendLambda implements Function3<Unit, Unit, Continuation<? super Unit>, Object> {
       int label;
 
-      startSubscriptions$2(Continuation<? super ExtendedCapacityReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -343,7 +343,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       int label;
       final ExtendedCapacityReportModel this$0;
 
-      startSubscriptions$3(ExtendedCapacityReportModel $receiver, Continuation<? super ExtendedCapacityReportModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ExtendedCapacityReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -381,7 +381,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
 
       @Nullable
       public final Object invoke(@NotNull Unit p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ExtendedCapacityReportModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ExtendedCapacityReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -404,7 +404,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
          int label;
          final ExtendedCapacityReportModel this$0;
 
-         $1(ExtendedCapacityReportModel $receiver, Continuation<? super ExtendedCapacityReportModel.startSubscriptions$3.$1> $completion) {
+         $1(ExtendedCapacityReportModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -431,7 +431,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ExtendedCapacityReportModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ExtendedCapacityReportModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -476,9 +476,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       Object L$4;
       final ExtendedCapacityReportModel this$0;
 
-      startSubscriptions$dataChanged$1(
-         ExtendedCapacityReportModel $receiver, Continuation<? super ExtendedCapacityReportModel.startSubscriptions$dataChanged$1> $completion
-      ) {
+      startSubscriptions$dataChanged$1(ExtendedCapacityReportModel $receiver, Continuation $completion) {
          super(6, $completion);
          this.this$0 = $receiver;
       }
@@ -572,7 +570,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
             ExtendedCapacityReportModel $receiver,
             BctStatusInfo $bctStatus,
             GuaranteeResultReportCumulatedData $bctBbpGuarantee,
-            Continuation<? super ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1> $completion
+            Continuation $completion
          ) {
             super(2, $completion);
             this.$extendedCapacityReportCumulatedData = $extendedCapacityReportCumulatedData;
@@ -621,7 +619,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

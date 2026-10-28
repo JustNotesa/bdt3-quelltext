@@ -182,7 +182,7 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$10
-      extends Lambda
+      extends Lambda<Either<ErrorResult, ComponentResources>>
       implements Function1<Pair<? extends Long, ? extends IdentificationData>, Either<ErrorResult, ComponentResources>> {
       final ProductionContainerLegacyParticipant this$0;
 
@@ -220,7 +220,7 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$11
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Unit>>
       implements Function1<Triple<? extends Path, ? extends Long, ? extends List<? extends ConfigurationData>>, Either<ErrorResult, Unit>> {
       final ProductionContainerLegacyParticipant this$0;
 
@@ -257,7 +257,7 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
    )
    static final class doInit$2
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Long>>
       implements Function1<Pair<? extends ProductionContainerFile, ? extends ProductionContainerRepr>, Either<ErrorResult, Long>> {
       final ProductionContainerLegacyParticipant this$0;
 
@@ -292,7 +292,9 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$3 extends Lambda implements Function1<Pair<? extends Path, ? extends ProductionContainerRepr>, Either<ErrorResult, Long>> {
+   static final class doInit$3
+      extends Lambda<Either<ErrorResult, Long>>
+      implements Function1<Pair<? extends Path, ? extends ProductionContainerRepr>, Either<ErrorResult, Long>> {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$3(ProductionContainerLegacyParticipant $receiver) {
@@ -325,7 +327,9 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$5 extends Lambda implements Function1<Pair<? extends String, ? extends String>, Either<ErrorResult, Long>> {
+   static final class doInit$5
+      extends Lambda<Either<ErrorResult, Long>>
+      implements Function1<Pair<? extends String, ? extends String>, Either<ErrorResult, Long>> {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$5(ProductionContainerLegacyParticipant $receiver) {
@@ -360,7 +364,9 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$8 extends Lambda implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Firmware>>> {
+   static final class doInit$8
+      extends Lambda<Either<ErrorResult, Stream<Firmware>>>
+      implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Firmware>>> {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$8(ProductionContainerLegacyParticipant $receiver) {
@@ -395,7 +401,9 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
             "invoke"
       }
    )
-   static final class doInit$9 extends Lambda implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Bootloader>>> {
+   static final class doInit$9
+      extends Lambda<Either<ErrorResult, Stream<Bootloader>>>
+      implements Function1<Pair<? extends Long, ? extends String>, Either<ErrorResult, Stream<Bootloader>>> {
       final ProductionContainerLegacyParticipant this$0;
 
       doInit$9(ProductionContainerLegacyParticipant $receiver) {

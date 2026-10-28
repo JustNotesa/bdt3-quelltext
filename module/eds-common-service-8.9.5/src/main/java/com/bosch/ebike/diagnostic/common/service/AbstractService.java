@@ -374,7 +374,7 @@ public abstract class AbstractService implements IService {
       int label;
       final AbstractService this$0;
 
-      init$2(AbstractService $receiver, Continuation<? super AbstractService.init$2> $completion) {
+      init$2(AbstractService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -446,7 +446,7 @@ public abstract class AbstractService implements IService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractService.init$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractService.init$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -470,7 +470,7 @@ public abstract class AbstractService implements IService {
          boolean Z$0;
          boolean Z$1;
 
-         $2$1(Continuation<? super AbstractService.init$2.$2$1> $completion) {
+         $2$1(Continuation $completion) {
             super(3, $completion);
          }
 

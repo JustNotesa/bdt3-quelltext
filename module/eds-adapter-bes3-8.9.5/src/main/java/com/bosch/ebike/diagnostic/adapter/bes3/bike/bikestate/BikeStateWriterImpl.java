@@ -201,11 +201,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       final BikeStateWriterImpl<K, T> this$0;
       final Continuation<Either<ErrorResult, Unit>> $cont;
 
-      write$2$1(
-         BikeStateWriterImpl<K, T> $receiver,
-         Continuation<? super Either<ErrorResult, Unit>> $cont,
-         Continuation<? super BikeStateWriterImpl.write$2$1> $completion
-      ) {
+      write$2$1(BikeStateWriterImpl $receiver, Continuation $cont, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$cont = $cont;
@@ -220,7 +216,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
                ResultKt.throwOnFailure($result);
                Either writeResult = (Either)this.L$0;
                CoroutineContext var10000 = BikeStateWriterImpl.access$getSingleThreadedScheduler$p(this.this$0);
-               Function2 var10001 = new BikeStateWriterImpl.write$2$1.$1<>(this.this$0, writeResult, this.$cont, null);
+               Function2 var10001 = new BikeStateWriterImpl.write$2$1.$1(this.this$0, writeResult, this.$cont, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
@@ -240,14 +236,14 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateWriterImpl.write$2$1 var3 = new BikeStateWriterImpl.write$2$1<>(this.this$0, this.$cont, $completion);
+         BikeStateWriterImpl.write$2$1 var3 = new BikeStateWriterImpl.write$2$1(this.this$0, this.$cont, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull Either<ErrorResult, K> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeStateWriterImpl.write$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeStateWriterImpl.write$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -272,12 +268,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
          final Either<ErrorResult, K> $writeResult;
          final Continuation<Either<ErrorResult, Unit>> $cont;
 
-         $1(
-            BikeStateWriterImpl<K, T> $receiver,
-            Either<ErrorResult, K> $writeResult,
-            Continuation<? super Either<ErrorResult, Unit>> $cont,
-            Continuation<? super BikeStateWriterImpl.write$2$1.$1> $completion
-         ) {
+         $1(BikeStateWriterImpl $receiver, Either $writeResult, Continuation $cont, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$writeResult = $writeResult;
@@ -302,12 +293,12 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BikeStateWriterImpl.write$2$1.$1<>(this.this$0, this.$writeResult, this.$cont, $completion);
+            return new BikeStateWriterImpl.write$2$1.$1(this.this$0, this.$writeResult, this.$cont, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BikeStateWriterImpl.write$2$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BikeStateWriterImpl.write$2$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -322,7 +313,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
    static final class write$2$2<T> implements Consumer {
       final Continuation<Either<ErrorResult, Unit>> $cont;
 
-      write$2$2(Continuation<? super Either<ErrorResult, Unit>> $cont) {
+      write$2$2(Continuation $cont) {
          this.$cont = $cont;
       }
 

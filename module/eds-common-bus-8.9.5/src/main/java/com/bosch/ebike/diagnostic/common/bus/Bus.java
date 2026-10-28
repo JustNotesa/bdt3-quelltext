@@ -567,7 +567,7 @@ public final class Bus {
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Ljava/net/URI;", "it", "invoke"}
    )
-   static final class getHandler$2$1 extends Lambda implements Function1<URI, URI> {
+   static final class getHandler$2$1 extends Lambda<URI> implements Function1<URI, URI> {
       public static final Bus.getHandler$2$1 INSTANCE = new Bus.getHandler$2$1();
 
       getHandler$2$1() {
@@ -597,10 +597,10 @@ public final class Bus {
             "invoke"
       }
    )
-   static final class rpcAsync$2<ReturnType> extends Lambda implements Function1<Either<ErrorResult, ReturnType>, Unit> {
+   static final class rpcAsync$2<ReturnType> extends Lambda<Unit> implements Function1<Either<ErrorResult, ReturnType>, Unit> {
       final Consumer<Either<ErrorResult, ReturnType>> $callback;
 
-      rpcAsync$2(Consumer<Either<ErrorResult, ReturnType>> $callback) {
+      rpcAsync$2(Consumer $callback) {
          super(1);
          this.$callback = $callback;
       }
@@ -626,7 +626,9 @@ public final class Bus {
             "invoke"
       }
    )
-   static final class rpcAsync$3<ReturnType> extends Lambda implements Function1<Either<ErrorResult, ReturnType>, Either<ErrorResult, ReturnType>> {
+   static final class rpcAsync$3<ReturnType>
+      extends Lambda<Either<ErrorResult, ReturnType>>
+      implements Function1<Either<ErrorResult, ReturnType>, Either<ErrorResult, ReturnType>> {
       public static final Bus.rpcAsync$3 INSTANCE = new Bus.rpcAsync$3();
 
       rpcAsync$3() {

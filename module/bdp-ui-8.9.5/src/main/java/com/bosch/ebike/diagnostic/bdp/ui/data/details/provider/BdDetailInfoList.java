@@ -2849,7 +2849,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "", "invoke"}
    )
-   static final class absCalibrationType$1 extends Lambda implements Function1<String, StringBinding> {
+   static final class absCalibrationType$1 extends Lambda<StringBinding> implements Function1<String, StringBinding> {
       final BdDetailInfoList this$0;
 
       absCalibrationType$1(BdDetailInfoList $receiver) {
@@ -2879,7 +2879,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class absSynchronizationStatus$1 extends Lambda implements Function1<Bes2AbsSynchronizationStatus, StringBinding> {
+   static final class absSynchronizationStatus$1 extends Lambda<StringBinding> implements Function1<Bes2AbsSynchronizationStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       absSynchronizationStatus$1(BdDetailInfoList $receiver) {
@@ -2903,7 +2903,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001*\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/BdDetailInfoBuilder;", "Lkotlin/UByte;", "", "invoke"}
    )
-   static final class absVariantChecksum$1 extends Lambda implements Function1<BdDetailInfoBuilder<UByte, UByte>, BdDetailInfoBuilder<UByte, String>> {
+   static final class absVariantChecksum$1
+      extends Lambda<BdDetailInfoBuilder<UByte, String>>
+      implements Function1<BdDetailInfoBuilder<UByte, UByte>, BdDetailInfoBuilder<UByte, String>> {
       public static final BdDetailInfoList.absVariantChecksum$1 INSTANCE = new BdDetailInfoList.absVariantChecksum$1();
 
       absVariantChecksum$1() {
@@ -2923,7 +2925,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/String;"}
       )
-      static final class $1 extends Lambda implements Function1<UByte, String> {
+      static final class $1 extends Lambda<String> implements Function1<UByte, String> {
          public static final BdDetailInfoList.absVariantChecksum$1.$1 INSTANCE = new BdDetailInfoList.absVariantChecksum$1.$1();
 
          $1() {
@@ -2949,7 +2951,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001*\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/BdDetailInfoBuilder;", "Lkotlin/UByte;", "", "invoke"}
    )
-   static final class absVariantId$1 extends Lambda implements Function1<BdDetailInfoBuilder<UByte, UByte>, BdDetailInfoBuilder<UByte, String>> {
+   static final class absVariantId$1
+      extends Lambda<BdDetailInfoBuilder<UByte, String>>
+      implements Function1<BdDetailInfoBuilder<UByte, UByte>, BdDetailInfoBuilder<UByte, String>> {
       public static final BdDetailInfoList.absVariantId$1 INSTANCE = new BdDetailInfoList.absVariantId$1();
 
       absVariantId$1() {
@@ -2969,7 +2973,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/String;"}
       )
-      static final class $1 extends Lambda implements Function1<UByte, String> {
+      static final class $1 extends Lambda<String> implements Function1<UByte, String> {
          public static final BdDetailInfoList.absVariantId$1.$1 INSTANCE = new BdDetailInfoList.absVariantId$1.$1();
 
          $1() {
@@ -2995,7 +2999,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "status", "Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", "invoke"}
    )
-   static final class absWssTestStatusBack$1 extends Lambda implements Function1<AbsWssTestStatus, StringBinding> {
+   static final class absWssTestStatusBack$1 extends Lambda<StringBinding> implements Function1<AbsWssTestStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       absWssTestStatusBack$1(BdDetailInfoList $receiver) {
@@ -3019,7 +3023,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "status", "Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", "invoke"}
    )
-   static final class absWssTestStatusFront$1 extends Lambda implements Function1<AbsWssTestStatus, StringBinding> {
+   static final class absWssTestStatusFront$1 extends Lambda<StringBinding> implements Function1<AbsWssTestStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       absWssTestStatusFront$1(BdDetailInfoList $receiver) {
@@ -3049,7 +3053,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class alarmFeatureSettingsMotionAlarm$1 extends Lambda implements Function1<AlarmFeatureSetting, StringBinding> {
+   static final class alarmFeatureSettingsMotionAlarm$1 extends Lambda<StringBinding> implements Function1<AlarmFeatureSetting, StringBinding> {
       final BdDetailInfoList this$0;
 
       alarmFeatureSettingsMotionAlarm$1(BdDetailInfoList $receiver) {
@@ -3079,7 +3083,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class alarmFeatureSettingsMotionAlarmOld$1 extends Lambda implements Function1<AlarmFeatureSettings, StringBinding> {
+   static final class alarmFeatureSettingsMotionAlarmOld$1 extends Lambda<StringBinding> implements Function1<AlarmFeatureSettings, StringBinding> {
       final BdDetailInfoList this$0;
 
       alarmFeatureSettingsMotionAlarmOld$1(BdDetailInfoList $receiver) {
@@ -3109,7 +3113,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class alarmFeatureSettingsSignificantMotionAlarm$1 extends Lambda implements Function1<AlarmFeatureSetting, StringBinding> {
+   static final class alarmFeatureSettingsSignificantMotionAlarm$1 extends Lambda<StringBinding> implements Function1<AlarmFeatureSetting, StringBinding> {
       final BdDetailInfoList this$0;
 
       alarmFeatureSettingsSignificantMotionAlarm$1(BdDetailInfoList $receiver) {
@@ -3139,7 +3143,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class alarmFeatureSettingsSignificantMotionAlarmOld$1 extends Lambda implements Function1<AlarmFeatureSettings, StringBinding> {
+   static final class alarmFeatureSettingsSignificantMotionAlarmOld$1 extends Lambda<StringBinding> implements Function1<AlarmFeatureSettings, StringBinding> {
       final BdDetailInfoList this$0;
 
       alarmFeatureSettingsSignificantMotionAlarmOld$1(BdDetailInfoList $receiver) {
@@ -3163,7 +3167,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0012\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "", "invoke"}
    )
-   static final class batteryCode$1 extends Lambda implements Function1<byte[], String> {
+   static final class batteryCode$1 extends Lambda<String> implements Function1<byte[], String> {
       public static final BdDetailInfoList.batteryCode$1 INSTANCE = new BdDetailInfoList.batteryCode$1();
 
       batteryCode$1() {
@@ -3192,7 +3196,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class batteryStatusBcm$1 extends Lambda implements Function1<InternalBatteryStatus, StringBinding> {
+   static final class batteryStatusBcm$1 extends Lambda<StringBinding> implements Function1<InternalBatteryStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       batteryStatusBcm$1(BdDetailInfoList $receiver) {
@@ -3216,7 +3220,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "value", "", "invoke", "(I)Ljava/lang/Double;"}
    )
-   static final class batteryVoltageBcm$1 extends Lambda implements Function1<Integer, Double> {
+   static final class batteryVoltageBcm$1 extends Lambda<Double> implements Function1<Integer, Double> {
       public static final BdDetailInfoList.batteryVoltageBcm$1 INSTANCE = new BdDetailInfoList.batteryVoltageBcm$1();
 
       batteryVoltageBcm$1() {
@@ -3243,7 +3247,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       }
    )
    static final class bes2BikeCategory$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<Bes2BikeCategory, String>>
       implements Function1<BdDetailInfoBuilder<Bes2BikeCategory, Bes2BikeCategory>, BdDetailInfoBuilder<Bes2BikeCategory, String>> {
       final BdDetailInfoList this$0;
 
@@ -3273,7 +3277,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       }
    )
    static final class bes2BikeLightConfiguration$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<Bes2BikeLightConfiguration, String>>
       implements Function1<BdDetailInfoBuilder<Bes2BikeLightConfiguration, Bes2BikeLightConfiguration>, BdDetailInfoBuilder<Bes2BikeLightConfiguration, String>> {
       final BdDetailInfoList this$0;
 
@@ -3304,7 +3308,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
                "invoke"
          }
       )
-      static final class $1 extends Lambda implements Function1<Bes2BikeLightConfiguration, Bes3BikeLightConfigurationEnum> {
+      static final class $1 extends Lambda<Bes3BikeLightConfigurationEnum> implements Function1<Bes2BikeLightConfiguration, Bes3BikeLightConfigurationEnum> {
          public static final BdDetailInfoList.bes2BikeLightConfiguration$1.$1 INSTANCE = new BdDetailInfoList.bes2BikeLightConfiguration$1.$1();
 
          $1() {
@@ -3337,7 +3341,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
                "invoke"
          }
       )
-      static final class $2 extends Lambda implements Function1<Bes3BikeLightConfigurationEnum, StringBinding> {
+      static final class $2 extends Lambda<StringBinding> implements Function1<Bes3BikeLightConfigurationEnum, StringBinding> {
          final BdDetailInfoList this$0;
 
          $2(BdDetailInfoList $receiver) {
@@ -3369,7 +3373,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       }
    )
    static final class bes2language$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<Bes2BuiLanguage, String>>
       implements Function1<BdDetailInfoBuilder<Bes2BuiLanguage, Bes2BuiLanguage>, BdDetailInfoBuilder<Bes2BuiLanguage, String>> {
       final BdDetailInfoList this$0;
 
@@ -3391,7 +3395,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "lang", "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2BuiLanguage;", "invoke"}
       )
-      static final class $1 extends Lambda implements Function1<Bes2BuiLanguage, String> {
+      static final class $1 extends Lambda<String> implements Function1<Bes2BuiLanguage, String> {
          final BdDetailInfoList this$0;
 
          $1(BdDetailInfoList $receiver) {
@@ -3445,7 +3449,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/diagnostic/service/bes3/data/Bes3BikeCategory;", "invoke"}
    )
-   static final class bikeCategory$1 extends Lambda implements Function1<Bes3BikeCategory, StringBinding> {
+   static final class bikeCategory$1 extends Lambda<StringBinding> implements Function1<Bes3BikeCategory, StringBinding> {
       final BdDetailInfoList this$0;
 
       bikeCategory$1(BdDetailInfoList $receiver) {
@@ -3469,7 +3473,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/bes3/messagebus/BikeCategoryEnumType$BikeCategoryEnum;", "invoke"}
    )
-   static final class bikeCategoryOld$1 extends Lambda implements Function1<BikeCategoryEnum, StringBinding> {
+   static final class bikeCategoryOld$1 extends Lambda<StringBinding> implements Function1<BikeCategoryEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       bikeCategoryOld$1(BdDetailInfoList $receiver) {
@@ -3501,7 +3505,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/BikeLightConfigurationOem;)Ljava/lang/Boolean;"
       }
    )
-   static final class bikeLightConfigurableIbdOld$1 extends Lambda implements Function1<BikeLightConfigurationOem, Boolean> {
+   static final class bikeLightConfigurableIbdOld$1 extends Lambda<Boolean> implements Function1<BikeLightConfigurationOem, Boolean> {
       public static final BdDetailInfoList.bikeLightConfigurableIbdOld$1 INSTANCE = new BdDetailInfoList.bikeLightConfigurableIbdOld$1();
 
       bikeLightConfigurableIbdOld$1() {
@@ -3527,7 +3531,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class bikeLightConfiguration$1 extends Lambda implements Function1<Bes3BikeLightConfiguration, StringBinding> {
+   static final class bikeLightConfiguration$1 extends Lambda<StringBinding> implements Function1<Bes3BikeLightConfiguration, StringBinding> {
       final BdDetailInfoList this$0;
 
       bikeLightConfiguration$1(BdDetailInfoList $receiver) {
@@ -3557,7 +3561,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class bikeLightConfigurationOld$1 extends Lambda implements Function1<BikeLightConfigurationEnum, StringBinding> {
+   static final class bikeLightConfigurationOld$1 extends Lambda<StringBinding> implements Function1<BikeLightConfigurationEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       bikeLightConfigurationOld$1(BdDetailInfoList $receiver) {
@@ -3588,7 +3592,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       }
    )
    static final class bikeLightOutput$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<Bes2BduLightOutput, Integer>>
       implements Function1<BdDetailInfoBuilder<Bes2BduLightOutput, Bes2BduLightOutput>, BdDetailInfoBuilder<Bes2BduLightOutput, Integer>> {
       public static final BdDetailInfoList.bikeLightOutput$1 INSTANCE = new BdDetailInfoList.bikeLightOutput$1();
 
@@ -3616,7 +3620,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
                "(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2BduLightOutput;)Ljava/lang/Integer;"
          }
       )
-      static final class $1 extends Lambda implements Function1<Bes2BduLightOutput, Integer> {
+      static final class $1 extends Lambda<Integer> implements Function1<Bes2BduLightOutput, Integer> {
          public static final BdDetailInfoList.bikeLightOutput$1.$1 INSTANCE = new BdDetailInfoList.bikeLightOutput$1.$1();
 
          $1() {
@@ -3652,7 +3656,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/ComponentLockConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class componentLockFeatureEnabledBdu$1 extends Lambda implements Function1<ComponentLockConfiguration, Boolean> {
+   static final class componentLockFeatureEnabledBdu$1 extends Lambda<Boolean> implements Function1<ComponentLockConfiguration, Boolean> {
       public static final BdDetailInfoList.componentLockFeatureEnabledBdu$1 INSTANCE = new BdDetailInfoList.componentLockFeatureEnabledBdu$1();
 
       componentLockFeatureEnabledBdu$1() {
@@ -3671,7 +3675,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentType;", "invoke"}
    )
-   static final class componentType$1 extends Lambda implements Function1<Bes2ComponentType, String> {
+   static final class componentType$1 extends Lambda<String> implements Function1<Bes2ComponentType, String> {
       public static final BdDetailInfoList.componentType$1 INSTANCE = new BdDetailInfoList.componentType$1();
 
       componentType$1() {
@@ -3692,7 +3696,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "it", "Lcom/bosch/ebike/bes3/messagebus/IdentifierAvailableApplication;", "invoke"}
    )
-   static final class createForApplicationId$1 extends Lambda implements Function1<IdentifierAvailableApplication, String> {
+   static final class createForApplicationId$1 extends Lambda<String> implements Function1<IdentifierAvailableApplication, String> {
       public static final BdDetailInfoList.createForApplicationId$1 INSTANCE = new BdDetailInfoList.createForApplicationId$1();
 
       createForApplicationId$1() {
@@ -3712,7 +3716,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "obj", "Lcom/bosch/ebike/bes3/messagebus/IdentifierAvailableApplication;", "invoke"}
    )
-   static final class createForApplicationName$1 extends Lambda implements Function1<IdentifierAvailableApplication, String> {
+   static final class createForApplicationName$1 extends Lambda<String> implements Function1<IdentifierAvailableApplication, String> {
       public static final BdDetailInfoList.createForApplicationName$1 INSTANCE = new BdDetailInfoList.createForApplicationName$1();
 
       createForApplicationName$1() {
@@ -3732,7 +3736,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
-   static final class deliveredAhOverLifetime$1 extends Lambda implements Function1<Double, Double> {
+   static final class deliveredAhOverLifetime$1 extends Lambda<Double> implements Function1<Double, Double> {
       public static final BdDetailInfoList.deliveredAhOverLifetime$1 INSTANCE = new BdDetailInfoList.deliveredAhOverLifetime$1();
 
       deliveredAhOverLifetime$1() {
@@ -3758,7 +3762,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class driveOffEnabled$1 extends Lambda implements Function1<BdDetailInfoBuilder<Boolean, Boolean>, BdDetailInfoBuilder<Boolean, BooleanText>> {
+   static final class driveOffEnabled$1
+      extends Lambda<BdDetailInfoBuilder<Boolean, BooleanText>>
+      implements Function1<BdDetailInfoBuilder<Boolean, Boolean>, BdDetailInfoBuilder<Boolean, BooleanText>> {
       public static final BdDetailInfoList.driveOffEnabled$1 INSTANCE = new BdDetailInfoList.driveOffEnabled$1();
 
       driveOffEnabled$1() {
@@ -3781,7 +3787,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "", "invoke"}
    )
-   static final class frontBrakeFoundation$1 extends Lambda implements Function1<String, StringBinding> {
+   static final class frontBrakeFoundation$1 extends Lambda<StringBinding> implements Function1<String, StringBinding> {
       final BdDetailInfoList this$0;
 
       frontBrakeFoundation$1(BdDetailInfoList $receiver) {
@@ -3811,7 +3817,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class frontWheelSpeedSensorAssemblyTest$1 extends Lambda implements Function1<TestResultEnum, AbsWssTestStatus> {
+   static final class frontWheelSpeedSensorAssemblyTest$1 extends Lambda<AbsWssTestStatus> implements Function1<TestResultEnum, AbsWssTestStatus> {
       public static final BdDetailInfoList.frontWheelSpeedSensorAssemblyTest$1 INSTANCE = new BdDetailInfoList.frontWheelSpeedSensorAssemblyTest$1();
 
       frontWheelSpeedSensorAssemblyTest$1() {
@@ -3832,7 +3838,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", "invoke"}
    )
-   static final class frontWheelSpeedSensorAssemblyTest$2 extends Lambda implements Function1<AbsWssTestStatus, StringBinding> {
+   static final class frontWheelSpeedSensorAssemblyTest$2 extends Lambda<StringBinding> implements Function1<AbsWssTestStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       frontWheelSpeedSensorAssemblyTest$2(BdDetailInfoList $receiver) {
@@ -3856,7 +3862,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "byteArray", "", "invoke"}
    )
-   static final class getBleMacAddress$1 extends Lambda implements Function1<byte[], String> {
+   static final class getBleMacAddress$1 extends Lambda<String> implements Function1<byte[], String> {
       final BdDetailInfoList this$0;
 
       getBleMacAddress$1(BdDetailInfoList $receiver) {
@@ -3877,7 +3883,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "value", "", "invoke", "(J)Ljava/lang/Double;"}
    )
-   static final class getDeliveredWhOverLifetime$1 extends Lambda implements Function1<Long, Double> {
+   static final class getDeliveredWhOverLifetime$1 extends Lambda<Double> implements Function1<Long, Double> {
       public static final BdDetailInfoList.getDeliveredWhOverLifetime$1 INSTANCE = new BdDetailInfoList.getDeliveredWhOverLifetime$1();
 
       getDeliveredWhOverLifetime$1() {
@@ -3897,7 +3903,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "value", "invoke", "(J)Ljava/lang/Long;"}
    )
-   static final class getDurationInThermalProtection$1 extends Lambda implements Function1<Long, Long> {
+   static final class getDurationInThermalProtection$1 extends Lambda<Long> implements Function1<Long, Long> {
       public static final BdDetailInfoList.getDurationInThermalProtection$1 INSTANCE = new BdDetailInfoList.getDurationInThermalProtection$1();
 
       getDurationInThermalProtection$1() {
@@ -3917,7 +3923,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "obj", "", "invoke", "(D)Ljava/lang/Integer;"}
    )
-   static final class getNumberOfChargeCycles$1 extends Lambda implements Function1<Double, Integer> {
+   static final class getNumberOfChargeCycles$1 extends Lambda<Integer> implements Function1<Double, Integer> {
       public static final BdDetailInfoList.getNumberOfChargeCycles$1 INSTANCE = new BdDetailInfoList.getNumberOfChargeCycles$1();
 
       getNumberOfChargeCycles$1() {
@@ -3945,7 +3951,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/Bes3OemPortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class highPowerPortConfigurableByIbd$1 extends Lambda implements Function1<Bes3OemPortConfiguration, Boolean> {
+   static final class highPowerPortConfigurableByIbd$1 extends Lambda<Boolean> implements Function1<Bes3OemPortConfiguration, Boolean> {
       public static final BdDetailInfoList.highPowerPortConfigurableByIbd$1 INSTANCE = new BdDetailInfoList.highPowerPortConfigurableByIbd$1();
 
       highPowerPortConfigurableByIbd$1() {
@@ -3972,7 +3978,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/OemPortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class highPowerPortConfigurableByIbdOld$1 extends Lambda implements Function1<OemPortConfiguration, Boolean> {
+   static final class highPowerPortConfigurableByIbdOld$1 extends Lambda<Boolean> implements Function1<OemPortConfiguration, Boolean> {
       public static final BdDetailInfoList.highPowerPortConfigurableByIbdOld$1 INSTANCE = new BdDetailInfoList.highPowerPortConfigurableByIbdOld$1();
 
       highPowerPortConfigurableByIbdOld$1() {
@@ -3991,7 +3997,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(I)Ljava/lang/Double;"}
    )
-   static final class internalBatteryVoltageBrc$1 extends Lambda implements Function1<Integer, Double> {
+   static final class internalBatteryVoltageBrc$1 extends Lambda<Double> implements Function1<Integer, Double> {
       public static final BdDetailInfoList.internalBatteryVoltageBrc$1 INSTANCE = new BdDetailInfoList.internalBatteryVoltageBrc$1();
 
       internalBatteryVoltageBrc$1() {
@@ -4011,7 +4017,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/translation/SystemLanguage;", "kotlin.jvm.PlatformType", "localeStr", "", "invoke"}
    )
-   static final class language$1 extends Lambda implements Function1<String, SystemLanguage> {
+   static final class language$1 extends Lambda<SystemLanguage> implements Function1<String, SystemLanguage> {
       public static final BdDetailInfoList.language$1 INSTANCE = new BdDetailInfoList.language$1();
 
       language$1() {
@@ -4038,7 +4044,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class language$2 extends Lambda implements Function1<SystemLanguage, StringBinding> {
+   static final class language$2 extends Lambda<StringBinding> implements Function1<SystemLanguage, StringBinding> {
       final BdDetailInfoList this$0;
 
       language$2(BdDetailInfoList $receiver) {
@@ -4069,7 +4075,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/Bes3OemPortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class lowPowerPortConfigurableByIbd$1 extends Lambda implements Function1<Bes3OemPortConfiguration, Boolean> {
+   static final class lowPowerPortConfigurableByIbd$1 extends Lambda<Boolean> implements Function1<Bes3OemPortConfiguration, Boolean> {
       public static final BdDetailInfoList.lowPowerPortConfigurableByIbd$1 INSTANCE = new BdDetailInfoList.lowPowerPortConfigurableByIbd$1();
 
       lowPowerPortConfigurableByIbd$1() {
@@ -4096,7 +4102,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/OemPortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class lowPowerPortConfigurableByIbdOld$1 extends Lambda implements Function1<OemPortConfiguration, Boolean> {
+   static final class lowPowerPortConfigurableByIbdOld$1 extends Lambda<Boolean> implements Function1<OemPortConfiguration, Boolean> {
       public static final BdDetailInfoList.lowPowerPortConfigurableByIbdOld$1 INSTANCE = new BdDetailInfoList.lowPowerPortConfigurableByIbdOld$1();
 
       lowPowerPortConfigurableByIbdOld$1() {
@@ -4115,7 +4121,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "it", "Ljava/time/LocalDate;", "invoke"}
    )
-   static final class manufacturingDate$1 extends Lambda implements Function1<LocalDate, String> {
+   static final class manufacturingDate$1 extends Lambda<String> implements Function1<LocalDate, String> {
       final BdFormatter $formatter;
 
       manufacturingDate$1(BdFormatter $formatter) {
@@ -4142,7 +4148,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class mapSoftwareVersion$1 extends Lambda implements Function1<BdDetailInfoBuilder<Semver, Semver>, BdDetailInfoBuilder<Semver, String>> {
+   static final class mapSoftwareVersion$1
+      extends Lambda<BdDetailInfoBuilder<Semver, String>>
+      implements Function1<BdDetailInfoBuilder<Semver, Semver>, BdDetailInfoBuilder<Semver, String>> {
       public static final BdDetailInfoList.mapSoftwareVersion$1 INSTANCE = new BdDetailInfoList.mapSoftwareVersion$1();
 
       mapSoftwareVersion$1() {
@@ -4162,7 +4170,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "semver", "Lcom/vdurmont/semver4j/Semver;", "invoke"}
       )
-      static final class $1 extends Lambda implements Function1<Semver, String> {
+      static final class $1 extends Lambda<String> implements Function1<Semver, String> {
          public static final BdDetailInfoList.mapSoftwareVersion$1.$1 INSTANCE = new BdDetailInfoList.mapSoftwareVersion$1.$1();
 
          $1() {
@@ -4205,7 +4213,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(D)Ljava/lang/Integer;"}
    )
-   static final class maxAssistantSpeed$1 extends Lambda implements Function1<Double, Integer> {
+   static final class maxAssistantSpeed$1 extends Lambda<Integer> implements Function1<Double, Integer> {
       public static final BdDetailInfoList.maxAssistantSpeed$1 INSTANCE = new BdDetailInfoList.maxAssistantSpeed$1();
 
       maxAssistantSpeed$1() {
@@ -4225,7 +4233,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(D)Ljava/lang/Integer;"}
    )
-   static final class maxSpeed$1 extends Lambda implements Function1<Double, Integer> {
+   static final class maxSpeed$1 extends Lambda<Integer> implements Function1<Double, Integer> {
       public static final BdDetailInfoList.maxSpeed$1 INSTANCE = new BdDetailInfoList.maxSpeed$1();
 
       maxSpeed$1() {
@@ -4252,7 +4260,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/bike/data/MaximumMotorTorque;)Ljava/lang/Double;"
       }
    )
-   static final class maximumAvailableMotorTorque$1 extends Lambda implements Function1<MaximumMotorTorque, Double> {
+   static final class maximumAvailableMotorTorque$1 extends Lambda<Double> implements Function1<MaximumMotorTorque, Double> {
       public static final BdDetailInfoList.maximumAvailableMotorTorque$1 INSTANCE = new BdDetailInfoList.maximumAvailableMotorTorque$1();
 
       maximumAvailableMotorTorque$1() {
@@ -4273,7 +4281,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "a", "", "invoke", "(D)Ljava/lang/Long;"}
    )
-   static final class maximumAvailableMotorTorque$2 extends Lambda implements Function1<Double, Long> {
+   static final class maximumAvailableMotorTorque$2 extends Lambda<Long> implements Function1<Double, Long> {
       public static final BdDetailInfoList.maximumAvailableMotorTorque$2 INSTANCE = new BdDetailInfoList.maximumAvailableMotorTorque$2();
 
       maximumAvailableMotorTorque$2() {
@@ -4293,7 +4301,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0001*\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/BdDetailInfoBuilder;", "", "invoke"}
    )
-   static final class minimumGearRatio$1 extends Lambda implements Function1<BdDetailInfoBuilder<Double, Double>, BdDetailInfoBuilder<Double, Double>> {
+   static final class minimumGearRatio$1
+      extends Lambda<BdDetailInfoBuilder<Double, Double>>
+      implements Function1<BdDetailInfoBuilder<Double, Double>, BdDetailInfoBuilder<Double, Double>> {
       public static final BdDetailInfoList.minimumGearRatio$1 INSTANCE = new BdDetailInfoList.minimumGearRatio$1();
 
       minimumGearRatio$1() {
@@ -4321,7 +4331,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       }
    )
    static final class modelYear$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<Bes2ModelYear, String>>
       implements Function1<BdDetailInfoBuilder<Bes2ModelYear, Bes2ModelYear>, BdDetailInfoBuilder<Bes2ModelYear, String>> {
       final BdDetailInfoList this$0;
 
@@ -4343,7 +4353,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ModelYear;", "invoke"}
       )
-      static final class $1 extends Lambda implements Function1<Bes2ModelYear, String> {
+      static final class $1 extends Lambda<String> implements Function1<Bes2ModelYear, String> {
          final BdDetailInfoList this$0;
 
          $1(BdDetailInfoList $receiver) {
@@ -4381,7 +4391,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/diagnostic/feature/diagnostic/detail/data/Bes3MultiPurposePortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class multiPurposePortConfigurableByIbd$1 extends Lambda implements Function1<Bes3MultiPurposePortConfiguration, Boolean> {
+   static final class multiPurposePortConfigurableByIbd$1 extends Lambda<Boolean> implements Function1<Bes3MultiPurposePortConfiguration, Boolean> {
       public static final BdDetailInfoList.multiPurposePortConfigurableByIbd$1 INSTANCE = new BdDetailInfoList.multiPurposePortConfigurableByIbd$1();
 
       multiPurposePortConfigurableByIbd$1() {
@@ -4408,7 +4418,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/OemMultiPurposePortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class multiPurposePortConfigurableByIbdOld$1 extends Lambda implements Function1<OemMultiPurposePortConfiguration, Boolean> {
+   static final class multiPurposePortConfigurableByIbdOld$1 extends Lambda<Boolean> implements Function1<OemMultiPurposePortConfiguration, Boolean> {
       public static final BdDetailInfoList.multiPurposePortConfigurableByIbdOld$1 INSTANCE = new BdDetailInfoList.multiPurposePortConfigurableByIbdOld$1();
 
       multiPurposePortConfigurableByIbdOld$1() {
@@ -4433,7 +4443,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class multiPurposePowerPort$1 extends Lambda implements Function1<MultiPurposePortConfigurationEnum, MultiPurposePortStatus> {
+   static final class multiPurposePowerPort$1
+      extends Lambda<MultiPurposePortStatus>
+      implements Function1<MultiPurposePortConfigurationEnum, MultiPurposePortStatus> {
       public static final BdDetailInfoList.multiPurposePowerPort$1 INSTANCE = new BdDetailInfoList.multiPurposePowerPort$1();
 
       multiPurposePowerPort$1() {
@@ -4460,7 +4472,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class multiPurposePowerPort$2 extends Lambda implements Function1<MultiPurposePortStatus, StringBinding> {
+   static final class multiPurposePowerPort$2 extends Lambda<StringBinding> implements Function1<MultiPurposePortStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       multiPurposePowerPort$2(BdDetailInfoList $receiver) {
@@ -4490,7 +4502,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class primarySpeedSource$1 extends Lambda implements Function1<SpeedSourceConfigurationEnum, StringBinding> {
+   static final class primarySpeedSource$1 extends Lambda<StringBinding> implements Function1<SpeedSourceConfigurationEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       primarySpeedSource$1(BdDetailInfoList $receiver) {
@@ -4522,7 +4534,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2BuiPurionBatteryChargeState;)Ljava/lang/Boolean;"
       }
    )
-   static final class purionBatteryChargeState$1 extends Lambda implements Function1<Bes2BuiPurionBatteryChargeState, Boolean> {
+   static final class purionBatteryChargeState$1 extends Lambda<Boolean> implements Function1<Bes2BuiPurionBatteryChargeState, Boolean> {
       public static final BdDetailInfoList.purionBatteryChargeState$1 INSTANCE = new BdDetailInfoList.purionBatteryChargeState$1();
 
       purionBatteryChargeState$1() {
@@ -4542,7 +4554,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/BdDetailInfoBuilder;", "Lkotlin/UShort;", "", "invoke"}
    )
    static final class rearWheelCircumferenceChecksum$1
-      extends Lambda
+      extends Lambda<BdDetailInfoBuilder<UShort, String>>
       implements Function1<BdDetailInfoBuilder<UShort, UShort>, BdDetailInfoBuilder<UShort, String>> {
       public static final BdDetailInfoList.rearWheelCircumferenceChecksum$1 INSTANCE = new BdDetailInfoList.rearWheelCircumferenceChecksum$1();
 
@@ -4563,7 +4575,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/String;"}
       )
-      static final class $1 extends Lambda implements Function1<UShort, String> {
+      static final class $1 extends Lambda<String> implements Function1<UShort, String> {
          public static final BdDetailInfoList.rearWheelCircumferenceChecksum$1.$1 INSTANCE = new BdDetailInfoList.rearWheelCircumferenceChecksum$1.$1();
 
          $1() {
@@ -4594,7 +4606,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class rearWheelSpeedSensorAssemblyTest$1 extends Lambda implements Function1<TestResultEnum, AbsWssTestStatus> {
+   static final class rearWheelSpeedSensorAssemblyTest$1 extends Lambda<AbsWssTestStatus> implements Function1<TestResultEnum, AbsWssTestStatus> {
       public static final BdDetailInfoList.rearWheelSpeedSensorAssemblyTest$1 INSTANCE = new BdDetailInfoList.rearWheelSpeedSensorAssemblyTest$1();
 
       rearWheelSpeedSensorAssemblyTest$1() {
@@ -4615,7 +4627,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/diagnostic/data/AbsWssTestStatus;", "invoke"}
    )
-   static final class rearWheelSpeedSensorAssemblyTest$2 extends Lambda implements Function1<AbsWssTestStatus, StringBinding> {
+   static final class rearWheelSpeedSensorAssemblyTest$2 extends Lambda<StringBinding> implements Function1<AbsWssTestStatus, StringBinding> {
       final BdDetailInfoList this$0;
 
       rearWheelSpeedSensorAssemblyTest$2(BdDetailInfoList $receiver) {
@@ -4646,7 +4658,9 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class secondSpeedSource$1 extends Lambda implements Function1<OemSpeedSourceConfiguration, SpeedSourceConfigurationEnum> {
+   static final class secondSpeedSource$1
+      extends Lambda<SpeedSourceConfigurationEnum>
+      implements Function1<OemSpeedSourceConfiguration, SpeedSourceConfigurationEnum> {
       public static final BdDetailInfoList.secondSpeedSource$1 INSTANCE = new BdDetailInfoList.secondSpeedSource$1();
 
       secondSpeedSource$1() {
@@ -4673,7 +4687,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class secondSpeedSource$2 extends Lambda implements Function1<SpeedSourceConfigurationEnum, StringBinding> {
+   static final class secondSpeedSource$2 extends Lambda<StringBinding> implements Function1<SpeedSourceConfigurationEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       secondSpeedSource$2(BdDetailInfoList $receiver) {
@@ -4704,7 +4718,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/SpeedManipulationStatus;)Ljava/lang/Boolean;"
       }
    )
-   static final class speedManipulationOld$1 extends Lambda implements Function1<SpeedManipulationStatus, Boolean> {
+   static final class speedManipulationOld$1 extends Lambda<Boolean> implements Function1<SpeedManipulationStatus, Boolean> {
       public static final BdDetailInfoList.speedManipulationOld$1 INSTANCE = new BdDetailInfoList.speedManipulationOld$1();
 
       speedManipulationOld$1() {
@@ -4729,7 +4743,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "invoke"
       }
    )
-   static final class startAssistModeConfiguration$1 extends Lambda implements Function1<StartAssistModePositionEnum, StringBinding> {
+   static final class startAssistModeConfiguration$1 extends Lambda<StringBinding> implements Function1<StartAssistModePositionEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       startAssistModeConfiguration$1(BdDetailInfoList $receiver) {
@@ -4753,7 +4767,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/diagnostic/data/BikeTimeFormat;", "invoke"}
    )
-   static final class timeFormat$1 extends Lambda implements Function1<BikeTimeFormat, StringBinding> {
+   static final class timeFormat$1 extends Lambda<StringBinding> implements Function1<BikeTimeFormat, StringBinding> {
       final BdDetailInfoList this$0;
 
       timeFormat$1(BdDetailInfoList $receiver) {
@@ -4777,7 +4791,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/bes3/messagebus/TimeFormatEnumType$TimeFormatEnum;", "invoke"}
    )
-   static final class timeFormatOld$1 extends Lambda implements Function1<TimeFormatEnum, StringBinding> {
+   static final class timeFormatOld$1 extends Lambda<StringBinding> implements Function1<TimeFormatEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       timeFormatOld$1(BdDetailInfoList $receiver) {
@@ -4801,7 +4815,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "obj", "Lcom/bosch/ebike/bes3/messagebus/TimeZone;", "invoke"}
    )
-   static final class timeZoneOld$1 extends Lambda implements Function1<TimeZone, String> {
+   static final class timeZoneOld$1 extends Lambda<String> implements Function1<TimeZone, String> {
       public static final BdDetailInfoList.timeZoneOld$1 INSTANCE = new BdDetailInfoList.timeZoneOld$1();
 
       timeZoneOld$1() {
@@ -4829,7 +4843,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/TransportationModeConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class transportationModeConfiguration$1 extends Lambda implements Function1<TransportationModeConfiguration, Boolean> {
+   static final class transportationModeConfiguration$1 extends Lambda<Boolean> implements Function1<TransportationModeConfiguration, Boolean> {
       public static final BdDetailInfoList.transportationModeConfiguration$1 INSTANCE = new BdDetailInfoList.transportationModeConfiguration$1();
 
       transportationModeConfiguration$1() {
@@ -4848,7 +4862,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/time/Duration;", "invoke-LRDsOJo", "(J)Ljava/lang/String;"}
    )
-   static final class tripTime$1 extends Lambda implements Function1<Duration, String> {
+   static final class tripTime$1 extends Lambda<String> implements Function1<Duration, String> {
       public static final BdDetailInfoList.tripTime$1 INSTANCE = new BdDetailInfoList.tripTime$1();
 
       tripTime$1() {
@@ -4883,7 +4897,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/TuningDetectionInformation;)Ljava/lang/Boolean;"
       }
    )
-   static final class tuningDetection$1 extends Lambda implements Function1<TuningDetectionInformation, Boolean> {
+   static final class tuningDetection$1 extends Lambda<Boolean> implements Function1<TuningDetectionInformation, Boolean> {
       public static final BdDetailInfoList.tuningDetection$1 INSTANCE = new BdDetailInfoList.tuningDetection$1();
 
       tuningDetection$1() {
@@ -4902,7 +4916,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/diagnostic/data/BikeUnits;", "invoke"}
    )
-   static final class units$1 extends Lambda implements Function1<BikeUnits, StringBinding> {
+   static final class units$1 extends Lambda<StringBinding> implements Function1<BikeUnits, StringBinding> {
       final BdDetailInfoList this$0;
 
       units$1(BdDetailInfoList $receiver) {
@@ -4926,7 +4940,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Ljavafx/beans/binding/StringBinding;", "value", "Lcom/bosch/ebike/bes3/messagebus/UnitEnumType$UnitEnum;", "invoke"}
    )
-   static final class unitsOld$1 extends Lambda implements Function1<UnitEnum, StringBinding> {
+   static final class unitsOld$1 extends Lambda<StringBinding> implements Function1<UnitEnum, StringBinding> {
       final BdDetailInfoList this$0;
 
       unitsOld$1(BdDetailInfoList $receiver) {
@@ -4958,7 +4972,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/WalkAssistConfigurationOem;)Ljava/lang/Boolean;"
       }
    )
-   static final class walkAssistConfigurableIbdOld$1 extends Lambda implements Function1<WalkAssistConfigurationOem, Boolean> {
+   static final class walkAssistConfigurableIbdOld$1 extends Lambda<Boolean> implements Function1<WalkAssistConfigurationOem, Boolean> {
       public static final BdDetailInfoList.walkAssistConfigurableIbdOld$1 INSTANCE = new BdDetailInfoList.walkAssistConfigurableIbdOld$1();
 
       walkAssistConfigurableIbdOld$1() {
@@ -4984,7 +4998,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/WalkAssistConfiguration;)Ljava/lang/Double;"
       }
    )
-   static final class walkAssistConfigurationMaximumSpeedOld$1 extends Lambda implements Function1<WalkAssistConfiguration, Double> {
+   static final class walkAssistConfigurationMaximumSpeedOld$1 extends Lambda<Double> implements Function1<WalkAssistConfiguration, Double> {
       public static final BdDetailInfoList.walkAssistConfigurationMaximumSpeedOld$1 INSTANCE = new BdDetailInfoList.walkAssistConfigurationMaximumSpeedOld$1();
 
       walkAssistConfigurationMaximumSpeedOld$1() {
@@ -5013,7 +5027,7 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             "(Lcom/bosch/ebike/bes3/messagebus/WalkAssistConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class walkAssistEnabledOld$1 extends Lambda implements Function1<WalkAssistConfiguration, Boolean> {
+   static final class walkAssistEnabledOld$1 extends Lambda<Boolean> implements Function1<WalkAssistConfiguration, Boolean> {
       public static final BdDetailInfoList.walkAssistEnabledOld$1 INSTANCE = new BdDetailInfoList.walkAssistEnabledOld$1();
 
       walkAssistEnabledOld$1() {

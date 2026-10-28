@@ -1293,7 +1293,7 @@ public class LbtpStateMachine extends AbstractService {
             "(Lcom/github/klangfarbe/statechart/Metadata;Lcom/github/klangfarbe/statechart/Parameter;Ljava/lang/Object;)V"
       }
    )
-   static final class createAction$2<R> extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, R, Unit> {
+   static final class createAction$2<R> extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, R, Unit> {
       public static final LbtpStateMachine.createAction$2 INSTANCE = new LbtpStateMachine.createAction$2();
 
       createAction$2() {
@@ -1322,7 +1322,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class createInterruptTransition$1 extends Lambda implements Function1<LbtpMessage.Interrupt, Either<StatusCode, Unit>> {
+   static final class createInterruptTransition$1
+      extends Lambda<Either<StatusCode, Unit>>
+      implements Function1<LbtpMessage.Interrupt, Either<StatusCode, Unit>> {
       final LbtpStateMachine this$0;
 
       createInterruptTransition$1(LbtpStateMachine $receiver) {
@@ -1368,7 +1370,7 @@ public class LbtpStateMachine extends AbstractService {
       int I$0;
       final LbtpStateMachine this$0;
 
-      doInit$1(LbtpStateMachine $receiver, Continuation<? super LbtpStateMachine.doInit$1> $completion) {
+      doInit$1(LbtpStateMachine $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1402,7 +1404,7 @@ public class LbtpStateMachine extends AbstractService {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LbtpStateMachine.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LbtpStateMachine.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1427,7 +1429,7 @@ public class LbtpStateMachine extends AbstractService {
       boolean Z$0;
       final LbtpStateMachine this$0;
 
-      initStateMachine$1(LbtpStateMachine $receiver, Continuation<? super LbtpStateMachine.initStateMachine$1> $completion) {
+      initStateMachine$1(LbtpStateMachine $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1466,7 +1468,7 @@ public class LbtpStateMachine extends AbstractService {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LbtpStateMachine.initStateMachine$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LbtpStateMachine.initStateMachine$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1485,7 +1487,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$10 extends Lambda implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$10
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$10(LbtpStateMachine $receiver) {
@@ -1517,7 +1521,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$11 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$11 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
       final LbtpStateMachine this$0;
 
       initStateMachine$11(LbtpStateMachine $receiver) {
@@ -1548,7 +1552,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$12 extends Lambda implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$12
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$12(LbtpStateMachine $receiver) {
@@ -1578,7 +1584,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$13 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$13
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$13(LbtpStateMachine $receiver) {
@@ -1610,7 +1618,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$14 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$14 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
       final LbtpStateMachine this$0;
 
       initStateMachine$14(LbtpStateMachine $receiver) {
@@ -1641,7 +1649,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$15 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$15
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$15(LbtpStateMachine $receiver) {
@@ -1670,7 +1680,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$16 extends Lambda implements Function1<LbtpMessage.Interrupt, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$16
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Interrupt, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$16(LbtpStateMachine $receiver) {
@@ -1700,7 +1712,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$3 extends Lambda implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$3
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$3(LbtpStateMachine $receiver) {
@@ -1732,7 +1746,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$4 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$4 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
       final LbtpStateMachine this$0;
 
       initStateMachine$4(LbtpStateMachine $receiver) {
@@ -1763,7 +1777,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$5 extends Lambda implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$5
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$5(LbtpStateMachine $receiver) {
@@ -1793,7 +1809,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$6 extends Lambda implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$6
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$6(LbtpStateMachine $receiver) {
@@ -1825,7 +1843,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$7 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$7 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
       final LbtpStateMachine this$0;
 
       initStateMachine$7(LbtpStateMachine $receiver) {
@@ -1856,7 +1874,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$8 extends Lambda implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$8
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$8(LbtpStateMachine $receiver) {
@@ -1885,7 +1905,9 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$9 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+   static final class initStateMachine$9
+      extends Lambda<Either<StatusCode, LbtpMessage>>
+      implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
       final LbtpStateMachine this$0;
 
       initStateMachine$9(LbtpStateMachine $receiver) {

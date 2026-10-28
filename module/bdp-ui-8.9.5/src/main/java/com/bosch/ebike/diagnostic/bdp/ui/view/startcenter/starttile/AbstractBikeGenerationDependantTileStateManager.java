@@ -479,9 +479,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       Object L$0;
       final AbstractBikeGenerationDependantTileStateManager this$0;
 
-      doInit$1(
-         AbstractBikeGenerationDependantTileStateManager $receiver, Continuation<? super AbstractBikeGenerationDependantTileStateManager.doInit$1> $completion
-      ) {
+      doInit$1(AbstractBikeGenerationDependantTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -522,7 +520,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
 
       @Nullable
       public final Object invoke(@Nullable Short p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractBikeGenerationDependantTileStateManager.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBikeGenerationDependantTileStateManager.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -547,9 +545,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       Object L$0;
       final AbstractBikeGenerationDependantTileStateManager this$0;
 
-      doInit$2(
-         AbstractBikeGenerationDependantTileStateManager $receiver, Continuation<? super AbstractBikeGenerationDependantTileStateManager.doInit$2> $completion
-      ) {
+      doInit$2(AbstractBikeGenerationDependantTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -589,7 +585,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
 
       @Nullable
       public final Object invoke(@NotNull BikeGeneration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractBikeGenerationDependantTileStateManager.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBikeGenerationDependantTileStateManager.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

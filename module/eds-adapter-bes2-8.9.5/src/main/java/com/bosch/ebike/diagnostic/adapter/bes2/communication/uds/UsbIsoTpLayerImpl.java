@@ -1330,7 +1330,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      receiveUdsResponseMessage$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.receiveUdsResponseMessage$1> $completion) {
+      receiveUdsResponseMessage$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1359,7 +1359,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      sendFirstFrame$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.sendFirstFrame$1> $completion) {
+      sendFirstFrame$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1393,7 +1393,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      sendRequest$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.sendRequest$1> $completion) {
+      sendRequest$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1422,7 +1422,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      sendRequestWithoutIsoTp$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1> $completion) {
+      sendRequestWithoutIsoTp$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1455,7 +1455,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      sendSegmentedMessage$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.sendSegmentedMessage$1> $completion) {
+      sendSegmentedMessage$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1514,7 +1514,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       final UsbIsoTpLayerImpl this$0;
       int label;
 
-      waitForPendingUdsResponse$1(UsbIsoTpLayerImpl this$0, Continuation<? super UsbIsoTpLayerImpl.waitForPendingUdsResponse$1> $completion) {
+      waitForPendingUdsResponse$1(UsbIsoTpLayerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

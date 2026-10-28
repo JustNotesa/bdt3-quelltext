@@ -70,7 +70,7 @@ public interface ReadableDataPoint<T> extends DataPoint<T> {
    @NotNull
    default CompletableFuture<T> readFuture() throws ExecutionException {
       return KotlinBruecke.FutureKt_future$default(
-         this.getAppGateway().getScope$MessageBus(), null, null, new ReadableDataPoint.readFuture$1<>(this, null), 3, null
+         this.getAppGateway().getScope$MessageBus(), null, null, new ReadableDataPoint.readFuture$1(this, null), 3, null
       );
    }
 
@@ -86,7 +86,7 @@ public interface ReadableDataPoint<T> extends DataPoint<T> {
       int label;
       final ReadableDataPoint<T> this$0;
 
-      readFuture$1(ReadableDataPoint<T> $receiver, Continuation<? super ReadableDataPoint.readFuture$1> $completion) {
+      readFuture$1(ReadableDataPoint $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -128,12 +128,12 @@ public interface ReadableDataPoint<T> extends DataPoint<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ReadableDataPoint.readFuture$1<>(this.this$0, $completion);
+         return new ReadableDataPoint.readFuture$1(this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super T> p2) {
-         return ((ReadableDataPoint.readFuture$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ReadableDataPoint.readFuture$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

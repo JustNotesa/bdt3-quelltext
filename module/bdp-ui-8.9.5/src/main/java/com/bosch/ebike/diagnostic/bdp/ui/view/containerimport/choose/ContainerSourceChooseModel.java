@@ -279,7 +279,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       final ContainerSourceChooseModel this$0;
       int label;
 
-      getBrands$1(ContainerSourceChooseModel this$0, Continuation<? super ContainerSourceChooseModel.getBrands$1> $completion) {
+      getBrands$1(ContainerSourceChooseModel this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -308,7 +308,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       final ContainerSourceChooseModel this$0;
       int label;
 
-      getReleaseSets$1(ContainerSourceChooseModel this$0, Continuation<? super ContainerSourceChooseModel.getReleaseSets$1> $completion) {
+      getReleaseSets$1(ContainerSourceChooseModel this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -353,7 +353,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       private Object L$0;
       final ContainerSourceChooseModel this$0;
 
-      startSubscriptions$1(ContainerSourceChooseModel $receiver, Continuation<? super ContainerSourceChooseModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ContainerSourceChooseModel $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -474,7 +474,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       Object L$0;
       final ContainerSourceChooseModel this$0;
 
-      startSubscriptions$2(ContainerSourceChooseModel $receiver, Continuation<? super ContainerSourceChooseModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ContainerSourceChooseModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -504,7 +504,7 @@ public final class ContainerSourceChooseModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull FetchState<BrandInfo> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ContainerSourceChooseModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ContainerSourceChooseModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -540,7 +540,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       Object L$1;
       final ContainerSourceChooseModel this$0;
 
-      startSubscriptions$3(ContainerSourceChooseModel $receiver, Continuation<? super ContainerSourceChooseModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ContainerSourceChooseModel $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -684,7 +684,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       Object L$0;
       final ContainerSourceChooseModel this$0;
 
-      startSubscriptions$4(ContainerSourceChooseModel $receiver, Continuation<? super ContainerSourceChooseModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(ContainerSourceChooseModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -714,7 +714,7 @@ public final class ContainerSourceChooseModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull FetchState<ReleaseSetOemResponse> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ContainerSourceChooseModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ContainerSourceChooseModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -739,7 +739,7 @@ public final class ContainerSourceChooseModel extends BdModel {
       boolean Z$0;
       final ContainerSourceChooseModel this$0;
 
-      startSubscriptions$5(ContainerSourceChooseModel $receiver, Continuation<? super ContainerSourceChooseModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(ContainerSourceChooseModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -769,7 +769,7 @@ public final class ContainerSourceChooseModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ContainerSourceChooseModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ContainerSourceChooseModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

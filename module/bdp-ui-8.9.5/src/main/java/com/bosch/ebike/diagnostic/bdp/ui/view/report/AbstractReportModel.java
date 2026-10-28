@@ -207,22 +207,8 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       this.setLanguageFlow(var10001.asFlow(var10002));
       Flow idConflictFlow = BusFlowKt.busFlow(this.bus, IdConflict.INSTANCE);
       Flow profileFlow = BusFlowKt.busFlow(this.bus, Profile.INSTANCE);
-      FlowKt.launchIn(
-         FlowKt.onEach(
-            idConflictFlow,
-            (Function2<? super Boolean, ? super Continuation<? super Unit>, ? extends Object>)(new AbstractReportModel.startSubscriptions$1<>(this, null))
-         ),
-         this.getScope()
-      );
-      FlowKt.launchIn(
-         FlowKt.onEach(
-            profileFlow,
-            (Function2<? super UserProfileData, ? super Continuation<? super Unit>, ? extends Object>)(
-               new AbstractReportModel.startSubscriptions$2<>(this, null)
-            )
-         ),
-         this.getScope()
-      );
+      FlowKt.launchIn(FlowKt.onEach(idConflictFlow, new AbstractReportModel.startSubscriptions$1(this, null)), this.getScope());
+      FlowKt.launchIn(FlowKt.onEach(profileFlow, new AbstractReportModel.startSubscriptions$2(this, null)), this.getScope());
    }
 
    @Override
@@ -268,7 +254,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       Object L$0;
       final AbstractReportModel<DATA> this$0;
 
-      startSubscriptions$1(AbstractReportModel<DATA> $receiver, Continuation<? super AbstractReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(AbstractReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -282,7 +268,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
                ResultKt.throwOnFailure($result);
                Boolean it = (Boolean)this.L$0;
                CoroutineContext var10000 = AbstractReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractReportModel.startSubscriptions$1.$1<>(this.this$0, it, null);
+               Function2 var10001 = new AbstractReportModel.startSubscriptions$1.$1(this.this$0, it, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
@@ -302,14 +288,14 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractReportModel.startSubscriptions$1 var3 = new AbstractReportModel.startSubscriptions$1<>(this.this$0, $completion);
+         AbstractReportModel.startSubscriptions$1 var3 = new AbstractReportModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractReportModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -333,7 +319,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
          final AbstractReportModel<DATA> this$0;
          final Boolean $it;
 
-         $1(AbstractReportModel<DATA> $receiver, Boolean $it, Continuation<? super AbstractReportModel.startSubscriptions$1.$1> $completion) {
+         $1(AbstractReportModel $receiver, Boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -356,12 +342,12 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new AbstractReportModel.startSubscriptions$1.$1<>(this.this$0, this.$it, $completion);
+            return new AbstractReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AbstractReportModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AbstractReportModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -396,7 +382,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       Object L$0;
       final AbstractReportModel<DATA> this$0;
 
-      startSubscriptions$2(AbstractReportModel<DATA> $receiver, Continuation<? super AbstractReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(AbstractReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -410,7 +396,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
                ResultKt.throwOnFailure($result);
                UserProfileData it = (UserProfileData)this.L$0;
                CoroutineContext var10000 = AbstractReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractReportModel.startSubscriptions$2.$1<>(this.this$0, it, null);
+               Function2 var10001 = new AbstractReportModel.startSubscriptions$2.$1(this.this$0, it, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
@@ -430,14 +416,14 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractReportModel.startSubscriptions$2 var3 = new AbstractReportModel.startSubscriptions$2<>(this.this$0, $completion);
+         AbstractReportModel.startSubscriptions$2 var3 = new AbstractReportModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable UserProfileData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractReportModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractReportModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -461,7 +447,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
          final AbstractReportModel<DATA> this$0;
          final UserProfileData $it;
 
-         $1(AbstractReportModel<DATA> $receiver, UserProfileData $it, Continuation<? super AbstractReportModel.startSubscriptions$2.$1> $completion) {
+         $1(AbstractReportModel $receiver, UserProfileData $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -484,12 +470,12 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new AbstractReportModel.startSubscriptions$2.$1<>(this.this$0, this.$it, $completion);
+            return new AbstractReportModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AbstractReportModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AbstractReportModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

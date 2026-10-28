@@ -652,7 +652,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       Object L$0;
       Object L$1;
 
-      assistModeChart$2(Continuation<? super SystemDetailsSourceBes2.assistModeChart$2> $completion) {
+      assistModeChart$2(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -722,7 +722,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       Object L$3;
       Object L$4;
 
-      generalStatistics$1(Continuation<? super SystemDetailsSourceBes2.generalStatistics$1> $completion) {
+      generalStatistics$1(Continuation $completion) {
          super(6, $completion);
       }
 
@@ -794,7 +794,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       Object L$0;
       boolean Z$0;
 
-      systemDetailsFlow$1(Continuation<? super SystemDetailsSourceBes2.systemDetailsFlow$1> $completion) {
+      systemDetailsFlow$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -848,7 +848,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       Object L$3;
       Object L$4;
 
-      udamsSupported$1(Continuation<? super SystemDetailsSourceBes2.udamsSupported$1> $completion) {
+      udamsSupported$1(Continuation $completion) {
          super(6, $completion);
       }
 

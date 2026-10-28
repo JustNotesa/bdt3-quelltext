@@ -479,7 +479,7 @@ public final class Cff2Container extends AbstractCffContainer {
                "invoke"
          }
       )
-      static final class getAbsIds$1 extends Lambda implements Function1<ReplyType, List<ParameterReplyType>> {
+      static final class getAbsIds$1 extends Lambda<List<ParameterReplyType>> implements Function1<ReplyType, List<ParameterReplyType>> {
          public static final Cff2Container.Companion.getAbsIds$1 INSTANCE = new Cff2Container.Companion.getAbsIds$1();
 
          getAbsIds$1() {
@@ -509,7 +509,7 @@ public final class Cff2Container extends AbstractCffContainer {
                "(Lcom/bosch/ebike/diagnostic/service/bes2/cff/cff2/ParameterReplyType;)Ljava/lang/Boolean;"
          }
       )
-      static final class getAbsIds$2 extends Lambda implements Function1<ParameterReplyType, Boolean> {
+      static final class getAbsIds$2 extends Lambda<Boolean> implements Function1<ParameterReplyType, Boolean> {
          public static final Cff2Container.Companion.getAbsIds$2 INSTANCE = new Cff2Container.Companion.getAbsIds$2();
 
          getAbsIds$2() {
@@ -538,7 +538,9 @@ public final class Cff2Container extends AbstractCffContainer {
                "invoke"
          }
       )
-      static final class getAbsIds$3 extends Lambda implements Function1<ParameterReplyType, Pair<? extends String, ? extends DataType>> {
+      static final class getAbsIds$3
+         extends Lambda<Pair<? extends String, ? extends DataType>>
+         implements Function1<ParameterReplyType, Pair<? extends String, ? extends DataType>> {
          public static final Cff2Container.Companion.getAbsIds$3 INSTANCE = new Cff2Container.Companion.getAbsIds$3();
 
          getAbsIds$3() {
@@ -567,7 +569,7 @@ public final class Cff2Container extends AbstractCffContainer {
                "invoke"
          }
       )
-      static final class getAbsIds$4 extends Lambda implements Function1<Pair<? extends String, ? extends DataType>, AbsMetaInfo> {
+      static final class getAbsIds$4 extends Lambda<AbsMetaInfo> implements Function1<Pair<? extends String, ? extends DataType>, AbsMetaInfo> {
          public static final Cff2Container.Companion.getAbsIds$4 INSTANCE = new Cff2Container.Companion.getAbsIds$4();
 
          getAbsIds$4() {
@@ -626,7 +628,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllApplicationData$1 extends Lambda implements Function1<ReplyType, List<DuParameterReplyType>> {
+   static final class getAllApplicationData$1 extends Lambda<List<DuParameterReplyType>> implements Function1<ReplyType, List<DuParameterReplyType>> {
       public static final Cff2Container.getAllApplicationData$1 INSTANCE = new Cff2Container.getAllApplicationData$1();
 
       getAllApplicationData$1() {
@@ -655,7 +657,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllApplicationData$2 extends Lambda implements Function1<DuParameterReplyType, CffApplicationInfo> {
+   static final class getAllApplicationData$2 extends Lambda<CffApplicationInfo> implements Function1<DuParameterReplyType, CffApplicationInfo> {
       final Cff2Container this$0;
 
       getAllApplicationData$2(Cff2Container $receiver) {
@@ -840,7 +842,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllFirmwareData$1 extends Lambda implements Function1<ReplyType, List<ExecutableReplyType>> {
+   static final class getAllFirmwareData$1 extends Lambda<List<ExecutableReplyType>> implements Function1<ReplyType, List<ExecutableReplyType>> {
       public static final Cff2Container.getAllFirmwareData$1 INSTANCE = new Cff2Container.getAllFirmwareData$1();
 
       getAllFirmwareData$1() {
@@ -870,7 +872,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "(Lcom/bosch/ebike/diagnostic/service/bes2/cff/cff2/ExecutableReplyType;)Ljava/lang/Boolean;"
       }
    )
-   static final class getAllFirmwareData$2 extends Lambda implements Function1<ExecutableReplyType, Boolean> {
+   static final class getAllFirmwareData$2 extends Lambda<Boolean> implements Function1<ExecutableReplyType, Boolean> {
       public static final Cff2Container.getAllFirmwareData$2 INSTANCE = new Cff2Container.getAllFirmwareData$2();
 
       getAllFirmwareData$2() {
@@ -897,7 +899,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllFirmwareData$3 extends Lambda implements Function1<ExecutableReplyType, CffFirmwareInfo> {
+   static final class getAllFirmwareData$3 extends Lambda<CffFirmwareInfo> implements Function1<ExecutableReplyType, CffFirmwareInfo> {
       final Cff2Container this$0;
 
       getAllFirmwareData$3(Cff2Container $receiver) {
@@ -930,7 +932,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllFlashDriverData$1 extends Lambda implements Function1<ReplyType, List<ExecutableReplyType>> {
+   static final class getAllFlashDriverData$1 extends Lambda<List<ExecutableReplyType>> implements Function1<ReplyType, List<ExecutableReplyType>> {
       public static final Cff2Container.getAllFlashDriverData$1 INSTANCE = new Cff2Container.getAllFlashDriverData$1();
 
       getAllFlashDriverData$1() {
@@ -960,7 +962,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "(Lcom/bosch/ebike/diagnostic/service/bes2/cff/cff2/ExecutableReplyType;)Ljava/lang/Boolean;"
       }
    )
-   static final class getAllFlashDriverData$2 extends Lambda implements Function1<ExecutableReplyType, Boolean> {
+   static final class getAllFlashDriverData$2 extends Lambda<Boolean> implements Function1<ExecutableReplyType, Boolean> {
       public static final Cff2Container.getAllFlashDriverData$2 INSTANCE = new Cff2Container.getAllFlashDriverData$2();
 
       getAllFlashDriverData$2() {
@@ -987,7 +989,7 @@ public final class Cff2Container extends AbstractCffContainer {
             "invoke"
       }
    )
-   static final class getAllFlashDriverData$3 extends Lambda implements Function1<ExecutableReplyType, CffFirmwareInfo> {
+   static final class getAllFlashDriverData$3 extends Lambda<CffFirmwareInfo> implements Function1<ExecutableReplyType, CffFirmwareInfo> {
       final Cff2Container this$0;
 
       getAllFlashDriverData$3(Cff2Container $receiver) {

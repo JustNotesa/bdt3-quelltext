@@ -172,7 +172,7 @@ public final class UsbVersionListener extends AbstractService {
       Object L$0;
       final UsbVersionListener this$0;
 
-      doInit$1(UsbVersionListener $receiver, Continuation<? super UsbVersionListener.doInit$1> $completion) {
+      doInit$1(UsbVersionListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -202,7 +202,7 @@ public final class UsbVersionListener extends AbstractService {
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbVersionListener.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbVersionListener.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(UsbVersionListener this$0, Integer $version) {
@@ -217,7 +217,7 @@ public final class UsbVersionListener extends AbstractService {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a&\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002 \u0003*\u0012\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0018\u00010\u00010\u0001H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/contract/popup/BdPopupControl;", "Ljava/lang/Void;", "kotlin.jvm.PlatformType", "invoke"}
    )
-   static final class popup$2 extends Lambda implements Function0<BdPopupControl<Void>> {
+   static final class popup$2 extends Lambda<BdPopupControl<Void>> implements Function0<BdPopupControl<Void>> {
       final UsbVersionListener this$0;
 
       popup$2(UsbVersionListener $receiver) {

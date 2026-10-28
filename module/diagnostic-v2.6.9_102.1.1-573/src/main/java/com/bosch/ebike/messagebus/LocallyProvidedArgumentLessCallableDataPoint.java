@@ -53,7 +53,7 @@ public interface LocallyProvidedArgumentLessCallableDataPoint<T> extends Argumen
    final class setCallback$1<T> implements CallableDataPointProvider<Unit, T> {
       final Function1<Continuation<? super InvocationResult<T>>, Object> $callback;
 
-      setCallback$1(Function1<? super Continuation<? super InvocationResult<T>>, ? extends Object> $callback) {
+      setCallback$1(Function1 $callback) {
          this.$callback = $callback;
       }
 

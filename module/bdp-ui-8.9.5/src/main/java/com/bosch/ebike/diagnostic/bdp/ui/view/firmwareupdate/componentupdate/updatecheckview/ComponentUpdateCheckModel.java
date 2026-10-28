@@ -205,7 +205,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
       Object L$0;
       final ComponentUpdateCheckModel this$0;
 
-      startSubscriptions$1(ComponentUpdateCheckModel $receiver, Continuation<? super ComponentUpdateCheckModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ComponentUpdateCheckModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -239,7 +239,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
       public final Object invoke(
          @NotNull Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>> p1, @Nullable Continuation<? super Unit> p2
       ) {
-         return ((ComponentUpdateCheckModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateCheckModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(ComponentUpdateCheckModel this$0, ComponentUpdateCheckStatus it) {
@@ -275,11 +275,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
          final ComponentUpdateCheckModel this$0;
          final ComponentUpdateCheckStatus $it;
 
-         $1$1(
-            ComponentUpdateCheckModel $receiver,
-            ComponentUpdateCheckStatus $it,
-            Continuation<? super ComponentUpdateCheckModel.startSubscriptions$1.$1$1> $completion
-         ) {
+         $1$1(ComponentUpdateCheckModel $receiver, ComponentUpdateCheckStatus $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -308,7 +304,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ComponentUpdateCheckModel.startSubscriptions$1.$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ComponentUpdateCheckModel.startSubscriptions$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -359,11 +355,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
             final ComponentUpdateCheckModel this$0;
             final List<IbdUpdateReleaseSetInfo> $it;
 
-            $1(
-               ComponentUpdateCheckModel $receiver,
-               List<? extends IbdUpdateReleaseSetInfo> $it,
-               Continuation<? super ComponentUpdateCheckModel.startSubscriptions$1.$2.$1> $completion
-            ) {
+            $1(ComponentUpdateCheckModel $receiver, List $it, Continuation $completion) {
                super(2, $completion);
                this.this$0 = $receiver;
                this.$it = $it;
@@ -392,7 +384,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((ComponentUpdateCheckModel.startSubscriptions$1.$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((ComponentUpdateCheckModel.startSubscriptions$1.$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }

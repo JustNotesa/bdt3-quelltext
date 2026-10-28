@@ -329,7 +329,7 @@ public final class ProblemModel extends BdModel {
       boolean Z$0;
       final ProblemModel this$0;
 
-      startSubscriptions$1(ProblemModel $receiver, Continuation<? super ProblemModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ProblemModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -359,7 +359,7 @@ public final class ProblemModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProblemModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProblemModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -384,7 +384,7 @@ public final class ProblemModel extends BdModel {
       Object L$0;
       final ProblemModel this$0;
 
-      startSubscriptions$3$1(ProblemModel $receiver, Continuation<? super ProblemModel.startSubscriptions$3$1> $completion) {
+      startSubscriptions$3$1(ProblemModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -414,7 +414,7 @@ public final class ProblemModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable List<BikeComponentIssue> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProblemModel.startSubscriptions$3$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProblemModel.startSubscriptions$3$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

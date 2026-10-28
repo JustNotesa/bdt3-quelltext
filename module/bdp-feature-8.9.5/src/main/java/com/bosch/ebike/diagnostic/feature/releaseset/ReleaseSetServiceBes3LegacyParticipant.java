@@ -155,7 +155,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       Object L$0;
       final ReleaseSetServiceBes3LegacyParticipant this$0;
 
-      doInit$1$1(ReleaseSetServiceBes3LegacyParticipant $receiver, Continuation<? super ReleaseSetServiceBes3LegacyParticipant.doInit$1$1> $completion) {
+      doInit$1$1(ReleaseSetServiceBes3LegacyParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -187,7 +187,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
 
       @Nullable
       public final Object invoke(@NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ReleaseSetServiceBes3LegacyParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ReleaseSetServiceBes3LegacyParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -198,7 +198,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class doInit$1$2 extends Lambda implements Function1<Unit, Unit> {
+   static final class doInit$1$2 extends Lambda<Unit> implements Function1<Unit, Unit> {
       final ReleaseSetServiceBes3LegacyParticipant this$0;
 
       doInit$1$2(ReleaseSetServiceBes3LegacyParticipant $receiver) {

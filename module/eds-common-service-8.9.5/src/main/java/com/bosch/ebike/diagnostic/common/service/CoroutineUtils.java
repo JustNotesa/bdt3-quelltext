@@ -89,7 +89,7 @@ public final class CoroutineUtils {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class reinitializeJob$1 extends Lambda implements Function0<Unit> {
+   static final class reinitializeJob$1 extends Lambda<Unit> implements Function0<Unit> {
       public static final CoroutineUtils.reinitializeJob$1 INSTANCE = new CoroutineUtils.reinitializeJob$1();
 
       reinitializeJob$1() {
@@ -121,7 +121,7 @@ public final class CoroutineUtils {
       final long $timeout;
       final KMutableProperty0<CompletableJob> $job;
 
-      reinitializeJob$2$1(long $timeout, KMutableProperty0<CompletableJob> $job, Continuation<? super CoroutineUtils.reinitializeJob$2$1> $completion) {
+      reinitializeJob$2$1(long $timeout, KMutableProperty0 $job, Continuation $completion) {
          super(2, $completion);
          this.$timeout = $timeout;
          this.$job = $job;
@@ -185,7 +185,7 @@ public final class CoroutineUtils {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CoroutineUtils.reinitializeJob$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CoroutineUtils.reinitializeJob$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -208,7 +208,7 @@ public final class CoroutineUtils {
          int label;
          final KMutableProperty0<CompletableJob> $job;
 
-         $1(KMutableProperty0<CompletableJob> $job, Continuation<? super CoroutineUtils.reinitializeJob$2$1.$1> $completion) {
+         $1(KMutableProperty0 $job, Continuation $completion) {
             super(2, $completion);
             this.$job = $job;
          }
@@ -245,7 +245,7 @@ public final class CoroutineUtils {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CoroutineUtils.reinitializeJob$2$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CoroutineUtils.reinitializeJob$2$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

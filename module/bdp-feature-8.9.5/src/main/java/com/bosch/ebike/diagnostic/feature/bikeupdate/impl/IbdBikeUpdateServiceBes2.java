@@ -703,7 +703,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       final IbdBikeUpdateServiceBes2 this$0;
       int label;
 
-      reportInstallationResult$1(IbdBikeUpdateServiceBes2 this$0, Continuation<? super IbdBikeUpdateServiceBes2.reportInstallationResult$1> $completion) {
+      reportInstallationResult$1(IbdBikeUpdateServiceBes2 this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -732,7 +732,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       final IbdBikeUpdateServiceBes2 this$0;
       int label;
 
-      waitForBikeData$1(IbdBikeUpdateServiceBes2 this$0, Continuation<? super IbdBikeUpdateServiceBes2.waitForBikeData$1> $completion) {
+      waitForBikeData$1(IbdBikeUpdateServiceBes2 this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -769,11 +769,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       final IbdBikeUpdateServiceBes2 this$0;
       final List<Bes2Component> $expectedComponents;
 
-      waitForBikeData$result$1(
-         IbdBikeUpdateServiceBes2 $receiver,
-         List<? extends Bes2Component> $expectedComponents,
-         Continuation<? super IbdBikeUpdateServiceBes2.waitForBikeData$result$1> $completion
-      ) {
+      waitForBikeData$result$1(IbdBikeUpdateServiceBes2 $receiver, List $expectedComponents, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$expectedComponents = $expectedComponents;
@@ -816,7 +812,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super List<? extends Bes2BikeComponent>> p2) {
-         return ((IbdBikeUpdateServiceBes2.waitForBikeData$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((IbdBikeUpdateServiceBes2.waitForBikeData$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

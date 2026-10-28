@@ -315,7 +315,7 @@ public final class DataPointFilter {
             "(Ljava/lang/Integer;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class absHoseFilter$1 extends Lambda implements Function1<Integer, FilterResult> {
+   static final class absHoseFilter$1 extends Lambda<FilterResult> implements Function1<Integer, FilterResult> {
       final DataPointFilter this$0;
 
       absHoseFilter$1(DataPointFilter $receiver) {
@@ -337,7 +337,7 @@ public final class DataPointFilter {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;", "str", "", "invoke"}
    )
-   static final class blankFilter$1 extends Lambda implements Function1<String, FilterResult> {
+   static final class blankFilter$1 extends Lambda<FilterResult> implements Function1<String, FilterResult> {
       public static final DataPointFilter.blankFilter$1 INSTANCE = new DataPointFilter.blankFilter$1();
 
       blankFilter$1() {
@@ -364,7 +364,7 @@ public final class DataPointFilter {
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class getBduLockFilter$1<T> extends Lambda implements Function1<T, FilterResult> {
+   static final class getBduLockFilter$1<T> extends Lambda<FilterResult> implements Function1<T, FilterResult> {
       final DataPointFilter this$0;
 
       getBduLockFilter$1(DataPointFilter $receiver) {
@@ -393,7 +393,7 @@ public final class DataPointFilter {
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class getBrcLockFilter$1<T> extends Lambda implements Function1<T, FilterResult> {
+   static final class getBrcLockFilter$1<T> extends Lambda<FilterResult> implements Function1<T, FilterResult> {
       final DataPointFilter this$0;
 
       getBrcLockFilter$1(DataPointFilter $receiver) {
@@ -424,7 +424,7 @@ public final class DataPointFilter {
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class getLightAvailableFilterOld$1<T> extends Lambda implements Function1<T, FilterResult> {
+   static final class getLightAvailableFilterOld$1<T> extends Lambda<FilterResult> implements Function1<T, FilterResult> {
       final DataPointFilter this$0;
 
       getLightAvailableFilterOld$1(DataPointFilter $receiver) {
@@ -460,7 +460,7 @@ public final class DataPointFilter {
             "(Ljava/lang/Long;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class latestGnssTimestampFilter$1 extends Lambda implements Function1<Long, FilterResult> {
+   static final class latestGnssTimestampFilter$1 extends Lambda<FilterResult> implements Function1<Long, FilterResult> {
       public static final DataPointFilter.latestGnssTimestampFilter$1 INSTANCE = new DataPointFilter.latestGnssTimestampFilter$1();
 
       latestGnssTimestampFilter$1() {
@@ -491,7 +491,7 @@ public final class DataPointFilter {
             "invoke"
       }
    )
-   static final class lightAvailableFilter$1 extends Lambda implements Function1<Bes3BikeLightConfiguration, FilterResult> {
+   static final class lightAvailableFilter$1 extends Lambda<FilterResult> implements Function1<Bes3BikeLightConfiguration, FilterResult> {
       public static final DataPointFilter.lightAvailableFilter$1 INSTANCE = new DataPointFilter.lightAvailableFilter$1();
 
       lightAvailableFilter$1() {

@@ -194,7 +194,7 @@ public final class StartTileModel extends BdModel {
       Object L$0;
       final StartTileModel this$0;
 
-      startSubscriptions$1(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -224,7 +224,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -249,7 +249,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$2(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -290,7 +290,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -314,7 +314,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$2.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -342,7 +342,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -368,7 +368,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$3(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -409,7 +409,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -433,7 +433,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$3.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -461,7 +461,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -487,7 +487,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$4(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -528,7 +528,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -552,7 +552,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$4.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -580,7 +580,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -606,7 +606,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$5(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -647,7 +647,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -671,7 +671,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$5.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -699,7 +699,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -725,7 +725,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$6(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$6> $completion) {
+      startSubscriptions$6(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -766,7 +766,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -790,7 +790,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$6.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -818,7 +818,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$6.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$6.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -844,7 +844,7 @@ public final class StartTileModel extends BdModel {
       boolean Z$0;
       final StartTileModel this$0;
 
-      startSubscriptions$7(StartTileModel $receiver, Continuation<? super StartTileModel.startSubscriptions$7> $completion) {
+      startSubscriptions$7(StartTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -885,7 +885,7 @@ public final class StartTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((StartTileModel.startSubscriptions$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((StartTileModel.startSubscriptions$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -909,7 +909,7 @@ public final class StartTileModel extends BdModel {
          final StartTileModel this$0;
          final boolean $it;
 
-         $1(StartTileModel $receiver, boolean $it, Continuation<? super StartTileModel.startSubscriptions$7.$1> $completion) {
+         $1(StartTileModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -937,7 +937,7 @@ public final class StartTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((StartTileModel.startSubscriptions$7.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((StartTileModel.startSubscriptions$7.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

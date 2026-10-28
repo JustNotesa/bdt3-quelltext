@@ -1195,7 +1195,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       final MessageBusSchedulerServiceImpl this$0;
       int label;
 
-      dispatch$1(MessageBusSchedulerServiceImpl this$0, Continuation<? super MessageBusSchedulerServiceImpl.dispatch$1> $completion) {
+      dispatch$1(MessageBusSchedulerServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1223,7 +1223,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       Object result;
       int label;
 
-      dispatch$callDp$1(Continuation<? super MessageBusSchedulerServiceImpl.dispatch$callDp$1> $completion) {
+      dispatch$callDp$1(Continuation $completion) {
          super($completion);
       }
 
@@ -1259,7 +1259,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       int label;
       final MessageBusSchedulerServiceImpl this$0;
 
-      doInit$1(MessageBusSchedulerServiceImpl $receiver, Continuation<? super MessageBusSchedulerServiceImpl.doInit$1> $completion) {
+      doInit$1(MessageBusSchedulerServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1420,7 +1420,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MessageBusSchedulerServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MessageBusSchedulerServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1447,7 +1447,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          final MessageBusSchedulerServiceImpl this$0;
          final RequestSuspend<?> $r;
 
-         $1$1(MessageBusSchedulerServiceImpl $receiver, RequestSuspend<?> $r, Continuation<? super MessageBusSchedulerServiceImpl.doInit$1.$1$1> $completion) {
+         $1$1(MessageBusSchedulerServiceImpl $receiver, RequestSuspend $r, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$r = $r;
@@ -1627,7 +1627,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((MessageBusSchedulerServiceImpl.doInit$1.$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((MessageBusSchedulerServiceImpl.doInit$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          @DebugMetadata(
@@ -1652,12 +1652,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             final RequestSuspend<?> $r;
             final MessageBusSchedulerServiceImpl this$0;
 
-            $1(
-               boolean $removed,
-               RequestSuspend<?> $r,
-               MessageBusSchedulerServiceImpl $receiver,
-               Continuation<? super MessageBusSchedulerServiceImpl.doInit$1.$1$1.$1> $completion
-            ) {
+            $1(boolean $removed, RequestSuspend $r, MessageBusSchedulerServiceImpl $receiver, Continuation $completion) {
                super(2, $completion);
                this.$removed = $removed;
                this.$r = $r;
@@ -1699,7 +1694,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((MessageBusSchedulerServiceImpl.doInit$1.$1$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((MessageBusSchedulerServiceImpl.doInit$1.$1$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -1723,7 +1718,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       final MessageBusSchedulerServiceImpl this$0;
       int label;
 
-      handleRequest$1(MessageBusSchedulerServiceImpl this$0, Continuation<? super MessageBusSchedulerServiceImpl.handleRequest$1> $completion) {
+      handleRequest$1(MessageBusSchedulerServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1752,7 +1747,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       final MessageBusSchedulerServiceImpl this$0;
       int label;
 
-      processResult$1(MessageBusSchedulerServiceImpl this$0, Continuation<? super MessageBusSchedulerServiceImpl.processResult$1> $completion) {
+      processResult$1(MessageBusSchedulerServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1773,7 +1768,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateBikeRpcTimeout$1 extends Lambda implements Function1<Long, Unit> {
+   static final class updateBikeRpcTimeout$1 extends Lambda<Unit> implements Function1<Long, Unit> {
       final MessageBusSchedulerServiceImpl this$0;
 
       updateBikeRpcTimeout$1(MessageBusSchedulerServiceImpl $receiver) {
@@ -1793,7 +1788,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateMaxRetryCountPerComponent$1 extends Lambda implements Function1<Long, Unit> {
+   static final class updateMaxRetryCountPerComponent$1 extends Lambda<Unit> implements Function1<Long, Unit> {
       final MessageBusSchedulerServiceImpl this$0;
 
       updateMaxRetryCountPerComponent$1(MessageBusSchedulerServiceImpl $receiver) {
@@ -1813,7 +1808,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateMaxRetryCountPerRequest$1 extends Lambda implements Function1<Long, Unit> {
+   static final class updateMaxRetryCountPerRequest$1 extends Lambda<Unit> implements Function1<Long, Unit> {
       final MessageBusSchedulerServiceImpl this$0;
 
       updateMaxRetryCountPerRequest$1(MessageBusSchedulerServiceImpl $receiver) {

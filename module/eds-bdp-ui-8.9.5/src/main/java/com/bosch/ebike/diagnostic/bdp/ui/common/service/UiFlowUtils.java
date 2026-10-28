@@ -93,7 +93,7 @@ public final class UiFlowUtils {
       private Object L$0;
       final ObservableValue<T> $this_asFlow;
 
-      asFlow$1(ObservableValue<T> $receiver, Continuation<? super UiFlowUtils.asFlow$1> $completion) {
+      asFlow$1(ObservableValue $receiver, Continuation $completion) {
          super(2, $completion);
          this.$this_asFlow = $receiver;
       }
@@ -131,7 +131,7 @@ public final class UiFlowUtils {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Function0 var5 = new UiFlowUtils.asFlow$1.$1<>(this.$this_asFlow, listener);
+         Function0 var5 = new UiFlowUtils.asFlow$1.$1(this.$this_asFlow, listener);
          Continuation var6 = this;
          this.L$0 = null;
          this.L$1 = null;
@@ -142,14 +142,14 @@ public final class UiFlowUtils {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UiFlowUtils.asFlow$1 var3 = new UiFlowUtils.asFlow$1<>(this.$this_asFlow, $completion);
+         UiFlowUtils.asFlow$1 var3 = new UiFlowUtils.asFlow$1(this.$this_asFlow, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UiFlowUtils.asFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UiFlowUtils.asFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(ProducerScope $$this$callbackFlow, ObservableValue var1, Object var2, Object newValue) {
@@ -163,11 +163,11 @@ public final class UiFlowUtils {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $1<T> extends Lambda implements Function0<Unit> {
+      static final class $1<T> extends Lambda<Unit> implements Function0<Unit> {
          final ObservableValue<T> $this_asFlow;
          final ChangeListener<T> $listener;
 
-         $1(ObservableValue<T> $receiver, ChangeListener<T> $listener) {
+         $1(ObservableValue $receiver, ChangeListener $listener) {
             super(0);
             this.$this_asFlow = $receiver;
             this.$listener = $listener;

@@ -599,7 +599,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/bes3/messagebus/BleCentralPeripheralIdentifier;", "kotlin.jvm.PlatformType", "invoke"}
    )
-   static final class bleIdentifier$2 extends Lambda implements Function0<BleCentralPeripheralIdentifier> {
+   static final class bleIdentifier$2 extends Lambda<BleCentralPeripheralIdentifier> implements Function0<BleCentralPeripheralIdentifier> {
       final BleDeviceParticipant this$0;
 
       bleIdentifier$2(BleDeviceParticipant $receiver) {
@@ -627,7 +627,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<Unit, Either<ErrorResult, Unit>> {
+   static final class doInit$1 extends Lambda<Either<ErrorResult, Unit>> implements Function1<Unit, Either<ErrorResult, Unit>> {
       final BleDeviceParticipant this$0;
 
       doInit$1(BleDeviceParticipant $receiver) {

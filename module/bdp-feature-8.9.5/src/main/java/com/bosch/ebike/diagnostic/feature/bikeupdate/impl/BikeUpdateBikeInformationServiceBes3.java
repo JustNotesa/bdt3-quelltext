@@ -217,11 +217,7 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
       final BikeUpdateBikeInformationServiceBes3 this$0;
       final IbdUpdateComponentIdBes3 $component;
 
-      getComponentInfos$1(
-         BikeUpdateBikeInformationServiceBes3 $receiver,
-         IbdUpdateComponentIdBes3 $component,
-         Continuation<? super BikeUpdateBikeInformationServiceBes3.getComponentInfos$1> $completion
-      ) {
+      getComponentInfos$1(BikeUpdateBikeInformationServiceBes3 $receiver, IbdUpdateComponentIdBes3 $component, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$component = $component;
@@ -248,7 +244,7 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super BikeUpdateComponentInfo> p2) {
-         return ((BikeUpdateBikeInformationServiceBes3.getComponentInfos$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeUpdateBikeInformationServiceBes3.getComponentInfos$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

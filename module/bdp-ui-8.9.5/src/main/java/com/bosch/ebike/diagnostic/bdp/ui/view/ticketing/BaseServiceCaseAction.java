@@ -490,11 +490,13 @@ public abstract class BaseServiceCaseAction extends Action {
             "invoke"
       }
    )
-   static final class initiateServiceCase$2 extends Lambda implements Function1<Either<ErrorResult, Pair<? extends SubscribableProgress, ? extends URI>>, Unit> {
+   static final class initiateServiceCase$2
+      extends Lambda<Unit>
+      implements Function1<Either<ErrorResult, Pair<? extends SubscribableProgress, ? extends URI>>, Unit> {
       final BaseServiceCaseAction this$0;
       final BdPopupControl<Boolean> $submittingPopup;
 
-      initiateServiceCase$2(BaseServiceCaseAction $receiver, BdPopupControl<Boolean> $submittingPopup) {
+      initiateServiceCase$2(BaseServiceCaseAction $receiver, BdPopupControl $submittingPopup) {
          super(1);
          this.this$0 = $receiver;
          this.$submittingPopup = $submittingPopup;

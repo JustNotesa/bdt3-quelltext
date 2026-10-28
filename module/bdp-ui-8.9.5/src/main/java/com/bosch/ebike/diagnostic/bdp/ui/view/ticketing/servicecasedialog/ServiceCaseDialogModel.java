@@ -135,7 +135,7 @@ public final class ServiceCaseDialogModel extends BdModel {
       Object L$0;
       final ServiceCaseDialogModel this$0;
 
-      startSubscriptions$1(ServiceCaseDialogModel $receiver, Continuation<? super ServiceCaseDialogModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ServiceCaseDialogModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -176,7 +176,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceCaseDialogModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceCaseDialogModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -200,7 +200,7 @@ public final class ServiceCaseDialogModel extends BdModel {
          final ServiceCaseDialogModel this$0;
          final Integer $it;
 
-         $1(ServiceCaseDialogModel $receiver, Integer $it, Continuation<? super ServiceCaseDialogModel.startSubscriptions$1.$1> $completion) {
+         $1(ServiceCaseDialogModel $receiver, Integer $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -230,7 +230,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceCaseDialogModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDialogModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -258,7 +258,7 @@ public final class ServiceCaseDialogModel extends BdModel {
       Object L$0;
       final ServiceCaseDialogModel this$0;
 
-      startSubscriptions$2(ServiceCaseDialogModel $receiver, Continuation<? super ServiceCaseDialogModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ServiceCaseDialogModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -299,7 +299,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceCaseDialogModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceCaseDialogModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -323,11 +323,7 @@ public final class ServiceCaseDialogModel extends BdModel {
          final ServiceCaseDialogModel this$0;
          final com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails $it;
 
-         $1(
-            ServiceCaseDialogModel $receiver,
-            com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails $it,
-            Continuation<? super ServiceCaseDialogModel.startSubscriptions$2.$1> $completion
-         ) {
+         $1(ServiceCaseDialogModel $receiver, com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -355,7 +351,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceCaseDialogModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDialogModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -381,7 +377,7 @@ public final class ServiceCaseDialogModel extends BdModel {
       Object L$0;
       final ServiceCaseDialogModel this$0;
 
-      startSubscriptions$3(ServiceCaseDialogModel $receiver, Continuation<? super ServiceCaseDialogModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ServiceCaseDialogModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -422,7 +418,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceCaseDialogModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceCaseDialogModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -446,7 +442,7 @@ public final class ServiceCaseDialogModel extends BdModel {
          final ServiceCaseDialogModel this$0;
          final EConnectedState $it;
 
-         $1(ServiceCaseDialogModel $receiver, EConnectedState $it, Continuation<? super ServiceCaseDialogModel.startSubscriptions$3.$1> $completion) {
+         $1(ServiceCaseDialogModel $receiver, EConnectedState $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -474,7 +470,7 @@ public final class ServiceCaseDialogModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServiceCaseDialogModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServiceCaseDialogModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

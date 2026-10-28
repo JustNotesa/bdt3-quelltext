@@ -354,7 +354,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          d1 = "\u0000\u0004\n\u0002\b\u0005\u0010\u0000\u001a\u0004\b\u0002H\u0001\"\u0004\b\u0000\u0010\u00012\b\u0010\u0002\u001a\u0004\u0018\u0001H\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
          d2 = {"<anonymous>", "T", "elem", "invoke", "(Ljava/lang/Object;)Ljava/lang/Object;"}
       )
-      static final class ensureAllNotNull$1$2<T> extends Lambda implements Function1<T, T> {
+      static final class ensureAllNotNull$1$2<T> extends Lambda<T> implements Function1<T, T> {
          public static final ReleaseSetServiceBes3.Companion.ensureAllNotNull$1$2 INSTANCE = new ReleaseSetServiceBes3.Companion.ensureAllNotNull$1$2();
 
          ensureAllNotNull$1$2() {
@@ -611,7 +611,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object L$1;
       final ReleaseSetServiceBes3 this$0;
 
-      doInit$1(ReleaseSetServiceBes3 $receiver, Continuation<? super ReleaseSetServiceBes3.doInit$1> $completion) {
+      doInit$1(ReleaseSetServiceBes3 $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -770,7 +770,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object L$0;
       final ReleaseSetServiceBes3 this$0;
 
-      doInit$2(ReleaseSetServiceBes3 $receiver, Continuation<? super ReleaseSetServiceBes3.doInit$2> $completion) {
+      doInit$2(ReleaseSetServiceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -803,7 +803,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
       @Nullable
       public final Object invoke(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ReleaseSetServiceBes3.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ReleaseSetServiceBes3.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(List it) {
@@ -832,7 +832,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object L$0;
       Object L$1;
 
-      doInit$bikeIdFlow$1(Continuation<? super ReleaseSetServiceBes3.doInit$bikeIdFlow$1> $completion) {
+      doInit$bikeIdFlow$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -888,7 +888,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object L$0;
       Object L$1;
 
-      doInit$idPairFlow$1(Continuation<? super ReleaseSetServiceBes3.doInit$idPairFlow$1> $completion) {
+      doInit$idPairFlow$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -936,7 +936,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       int label;
       final ReleaseSetServiceBes3 this$0;
 
-      doInit$isUpdateCheckPossible$1(ReleaseSetServiceBes3 $receiver, Continuation<? super ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1> $completion) {
+      doInit$isUpdateCheckPossible$1(ReleaseSetServiceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -969,7 +969,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -996,7 +996,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       boolean Z$0;
       Object L$0;
 
-      doInit$requestIfPossible$1(Continuation<? super ReleaseSetServiceBes3.doInit$requestIfPossible$1> $completion) {
+      doInit$requestIfPossible$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -1047,9 +1047,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Object L$0;
       boolean Z$0;
 
-      getComponentInfos$1$connectedComponentsFiltered$1(
-         Continuation<? super ReleaseSetServiceBes3.getComponentInfos$1$connectedComponentsFiltered$1> $completion
-      ) {
+      getComponentInfos$1$connectedComponentsFiltered$1(Continuation $completion) {
          super(3, $completion);
       }
 

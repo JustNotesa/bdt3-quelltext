@@ -850,9 +850,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       final BoschDevNodeCleanWatchdogService this$0;
       int label;
 
-      checkServiceStateOrStartIt$1(
-         BoschDevNodeCleanWatchdogService this$0, Continuation<? super BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1> $completion
-      ) {
+      checkServiceStateOrStartIt$1(BoschDevNodeCleanWatchdogService this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -897,7 +895,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       Object L$1;
       final BoschDevNodeCleanWatchdogService this$0;
 
-      doInit$1(BoschDevNodeCleanWatchdogService $receiver, Continuation<? super BoschDevNodeCleanWatchdogService.doInit$1> $completion) {
+      doInit$1(BoschDevNodeCleanWatchdogService $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -980,7 +978,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       Object L$0;
       final BoschDevNodeCleanWatchdogService this$0;
 
-      doInit$2(BoschDevNodeCleanWatchdogService $receiver, Continuation<? super BoschDevNodeCleanWatchdogService.doInit$2> $completion) {
+      doInit$2(BoschDevNodeCleanWatchdogService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1011,7 +1009,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull BoschDevNodeCleanStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BoschDevNodeCleanWatchdogService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BoschDevNodeCleanWatchdogService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1030,7 +1028,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       final BoschDevNodeCleanWatchdogService this$0;
       int label;
 
-      getServiceState$1(BoschDevNodeCleanWatchdogService this$0, Continuation<? super BoschDevNodeCleanWatchdogService.getServiceState$1> $completion) {
+      getServiceState$1(BoschDevNodeCleanWatchdogService this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1051,7 +1049,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "", "it", "invoke"}
    )
-   static final class getServiceState$stateStr$1 extends Lambda implements Function1<String, String> {
+   static final class getServiceState$stateStr$1 extends Lambda<String> implements Function1<String, String> {
       public static final BoschDevNodeCleanWatchdogService.getServiceState$stateStr$1 INSTANCE = new BoschDevNodeCleanWatchdogService.getServiceState$stateStr$1();
 
       getServiceState$stateStr$1() {
@@ -1072,7 +1070,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(Ljava/lang/String;)Ljava/lang/Boolean;"}
    )
-   static final class getServiceState$stateStr$2 extends Lambda implements Function1<String, Boolean> {
+   static final class getServiceState$stateStr$2 extends Lambda<Boolean> implements Function1<String, Boolean> {
       public static final BoschDevNodeCleanWatchdogService.getServiceState$stateStr$2 INSTANCE = new BoschDevNodeCleanWatchdogService.getServiceState$stateStr$2();
 
       getServiceState$stateStr$2() {
@@ -1093,7 +1091,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "", "it", "invoke"}
    )
-   static final class getServiceState$stateStr$3 extends Lambda implements Function1<String, String> {
+   static final class getServiceState$stateStr$3 extends Lambda<String> implements Function1<String, String> {
       public static final BoschDevNodeCleanWatchdogService.getServiceState$stateStr$3 INSTANCE = new BoschDevNodeCleanWatchdogService.getServiceState$stateStr$3();
 
       getServiceState$stateStr$3() {
@@ -1123,7 +1121,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       final BoschDevNodeCleanWatchdogService this$0;
       int label;
 
-      startService$1(BoschDevNodeCleanWatchdogService this$0, Continuation<? super BoschDevNodeCleanWatchdogService.startService$1> $completion) {
+      startService$1(BoschDevNodeCleanWatchdogService this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

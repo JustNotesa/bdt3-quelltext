@@ -424,9 +424,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       final BikeStateImpl<K, T> this$0;
       final Continuation<Either<ErrorResult, T>> $cont;
 
-      forceUpdate$2$1(
-         BikeStateImpl<K, T> $receiver, Continuation<? super Either<ErrorResult, T>> $cont, Continuation<? super BikeStateImpl.forceUpdate$2$1> $completion
-      ) {
+      forceUpdate$2$1(BikeStateImpl $receiver, Continuation $cont, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$cont = $cont;
@@ -441,7 +439,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
                ResultKt.throwOnFailure($result);
                Either readResult = (Either)this.L$0;
                CoroutineContext var10000 = BikeStateImpl.access$getSingleThreadedScheduler$p(this.this$0);
-               Function2 var10001 = new BikeStateImpl.forceUpdate$2$1.$1<>(this.this$0, readResult, this.$cont, null);
+               Function2 var10001 = new BikeStateImpl.forceUpdate$2$1.$1(this.this$0, readResult, this.$cont, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
@@ -461,14 +459,14 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateImpl.forceUpdate$2$1 var3 = new BikeStateImpl.forceUpdate$2$1<>(this.this$0, this.$cont, $completion);
+         BikeStateImpl.forceUpdate$2$1 var3 = new BikeStateImpl.forceUpdate$2$1(this.this$0, this.$cont, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull Either<ErrorResult, K> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeStateImpl.forceUpdate$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeStateImpl.forceUpdate$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -493,12 +491,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
          final Either<ErrorResult, K> $readResult;
          final Continuation<Either<ErrorResult, T>> $cont;
 
-         $1(
-            BikeStateImpl<K, T> $receiver,
-            Either<ErrorResult, K> $readResult,
-            Continuation<? super Either<ErrorResult, T>> $cont,
-            Continuation<? super BikeStateImpl.forceUpdate$2$1.$1> $completion
-         ) {
+         $1(BikeStateImpl $receiver, Either $readResult, Continuation $cont, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$readResult = $readResult;
@@ -523,12 +516,12 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BikeStateImpl.forceUpdate$2$1.$1<>(this.this$0, this.$readResult, this.$cont, $completion);
+            return new BikeStateImpl.forceUpdate$2$1.$1(this.this$0, this.$readResult, this.$cont, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BikeStateImpl.forceUpdate$2$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BikeStateImpl.forceUpdate$2$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -543,7 +536,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
    static final class forceUpdate$2$2<T> implements Consumer {
       final Continuation<Either<ErrorResult, T>> $cont;
 
-      forceUpdate$2$2(Continuation<? super Either<ErrorResult, T>> $cont) {
+      forceUpdate$2$2(Continuation $cont) {
          this.$cont = $cont;
       }
 
@@ -583,9 +576,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       final BikeStateImpl<K, T> this$0;
       final Either<ErrorResult, K> $readResult;
 
-      updateCacheExternal$2(
-         BikeStateImpl<K, T> $receiver, Either<ErrorResult, K> $readResult, Continuation<? super BikeStateImpl.updateCacheExternal$2> $completion
-      ) {
+      updateCacheExternal$2(BikeStateImpl $receiver, Either $readResult, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$readResult = $readResult;
@@ -607,12 +598,12 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BikeStateImpl.updateCacheExternal$2<>(this.this$0, this.$readResult, $completion);
+         return new BikeStateImpl.updateCacheExternal$2(this.this$0, this.$readResult, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, T>> p2) {
-         return ((BikeStateImpl.updateCacheExternal$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeStateImpl.updateCacheExternal$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

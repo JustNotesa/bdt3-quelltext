@@ -113,7 +113,7 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
       int label;
       final AbstractDetailsSource<D> this$0;
 
-      getDetailsFlow$1(AbstractDetailsSource<D> $receiver, Continuation<? super AbstractDetailsSource.getDetailsFlow$1> $completion) {
+      getDetailsFlow$1(AbstractDetailsSource $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -134,12 +134,12 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractDetailsSource.getDetailsFlow$1<>(this.this$0, $completion);
+         return new AbstractDetailsSource.getDetailsFlow$1(this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super D> p2) {
-         return ((AbstractDetailsSource.getDetailsFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractDetailsSource.getDetailsFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

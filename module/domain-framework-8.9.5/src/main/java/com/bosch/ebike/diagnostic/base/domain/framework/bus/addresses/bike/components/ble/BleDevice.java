@@ -834,7 +834,7 @@ public class BleDevice extends AddressBook implements Diagnosable {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice$BleDeviceDataPoints;", "invoke"}
    )
-   static final class DataPoints$2 extends Lambda implements Function0<BleDevice.BleDeviceDataPoints> {
+   static final class DataPoints$2 extends Lambda<BleDevice.BleDeviceDataPoints> implements Function0<BleDevice.BleDeviceDataPoints> {
       final BleDevice this$0;
 
       DataPoints$2(BleDevice $receiver) {
@@ -855,7 +855,7 @@ public class BleDevice extends AddressBook implements Diagnosable {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice$BleDeviceMethods;", "invoke"}
    )
-   static final class Methods$2 extends Lambda implements Function0<BleDevice.BleDeviceMethods> {
+   static final class Methods$2 extends Lambda<BleDevice.BleDeviceMethods> implements Function0<BleDevice.BleDeviceMethods> {
       final BleDevice this$0;
 
       Methods$2(BleDevice $receiver) {

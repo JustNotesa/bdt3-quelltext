@@ -200,7 +200,7 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
       Object L$0;
       Object L$1;
 
-      getBikeIdentifier$1(Continuation<? super ServiceInspectionSourceBes2.getBikeIdentifier$1> $completion) {
+      getBikeIdentifier$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -262,10 +262,7 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
       final TYPE_VARIANT $fallbackTypeVariant;
 
       toServiceInspectionComponent$1(
-         InspectionCategoryType $category,
-         Bes2ComponentInformationService<? extends Bes2ComponentAdapter> $infoService,
-         TYPE_VARIANT $fallbackTypeVariant,
-         Continuation<? super ServiceInspectionSourceBes2.toServiceInspectionComponent$1> $completion
+         InspectionCategoryType $category, Bes2ComponentInformationService $infoService, TYPE_VARIANT $fallbackTypeVariant, Continuation $completion
       ) {
          super(3, $completion);
          this.$category = $category;

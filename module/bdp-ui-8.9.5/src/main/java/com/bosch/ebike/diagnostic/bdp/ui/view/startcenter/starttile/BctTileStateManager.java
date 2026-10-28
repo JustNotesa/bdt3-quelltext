@@ -209,7 +209,7 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       Object L$0;
       final BctTileStateManager this$0;
 
-      doInit$1(BctTileStateManager $receiver, Continuation<? super BctTileStateManager.doInit$1> $completion) {
+      doInit$1(BctTileStateManager $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -249,7 +249,7 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctTileStateManager.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctTileStateManager.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

@@ -1024,7 +1024,7 @@ public final class Bike extends AddressBook {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/Bike$BikeDataPoints;", "invoke"}
    )
-   static final class DataPoints$2 extends Lambda implements Function0<Bike.BikeDataPoints> {
+   static final class DataPoints$2 extends Lambda<Bike.BikeDataPoints> implements Function0<Bike.BikeDataPoints> {
       public static final Bike.DataPoints$2 INSTANCE = new Bike.DataPoints$2();
 
       DataPoints$2() {
@@ -1170,7 +1170,7 @@ public final class Bike extends AddressBook {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/Bike$BikeMethods;", "invoke"}
    )
-   static final class Methods$2 extends Lambda implements Function0<Bike.BikeMethods> {
+   static final class Methods$2 extends Lambda<Bike.BikeMethods> implements Function0<Bike.BikeMethods> {
       public static final Bike.Methods$2 INSTANCE = new Bike.Methods$2();
 
       Methods$2() {

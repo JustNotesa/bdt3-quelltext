@@ -131,10 +131,10 @@ public final class BikeStateImplWritable<K, T> extends BikeStateImpl<K, T> imple
             "invoke"
       }
    )
-   static final class $1<K, T> extends Lambda implements Function1<Either<ErrorResult, K>, Either<ErrorResult, T>> {
+   static final class $1<K, T> extends Lambda<Either<ErrorResult, T>> implements Function1<Either<ErrorResult, K>, Either<ErrorResult, T>> {
       final BikeStateImplWritable<K, T> this$0;
 
-      $1(BikeStateImplWritable<K, T> $receiver) {
+      $1(BikeStateImplWritable $receiver) {
          super(1);
          this.this$0 = $receiver;
       }

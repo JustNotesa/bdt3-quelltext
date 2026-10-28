@@ -287,7 +287,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       Object L$0;
       final SecurityModuleServiceImpl this$0;
 
-      doInit$10(SecurityModuleServiceImpl $receiver, Continuation<? super SecurityModuleServiceImpl.doInit$10> $completion) {
+      doInit$10(SecurityModuleServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -317,7 +317,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(@Nullable SecurityModuleRole p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleServiceImpl.doInit$10)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleServiceImpl.doInit$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -342,7 +342,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       Object L$0;
       final SecurityModuleServiceImpl this$0;
 
-      doInit$2(SecurityModuleServiceImpl $receiver, Continuation<? super SecurityModuleServiceImpl.doInit$2> $completion) {
+      doInit$2(SecurityModuleServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -393,7 +393,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(@Nullable SecurityModuleModule p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleServiceImpl.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleServiceImpl.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -418,7 +418,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       boolean Z$0;
       final SecurityModuleServiceImpl this$0;
 
-      doInit$4(SecurityModuleServiceImpl $receiver, Continuation<? super SecurityModuleServiceImpl.doInit$4> $completion) {
+      doInit$4(SecurityModuleServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -448,7 +448,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleServiceImpl.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleServiceImpl.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -473,7 +473,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       Object L$0;
       final SecurityModuleServiceImpl this$0;
 
-      doInit$6(SecurityModuleServiceImpl $receiver, Continuation<? super SecurityModuleServiceImpl.doInit$6> $completion) {
+      doInit$6(SecurityModuleServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -504,7 +504,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleServiceImpl.doInit$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleServiceImpl.doInit$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -529,7 +529,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       Object L$0;
       final SecurityModuleServiceImpl this$0;
 
-      doInit$8(SecurityModuleServiceImpl $receiver, Continuation<? super SecurityModuleServiceImpl.doInit$8> $completion) {
+      doInit$8(SecurityModuleServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -559,7 +559,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(@Nullable ZonedDateTime p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleServiceImpl.doInit$8)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleServiceImpl.doInit$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

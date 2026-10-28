@@ -934,7 +934,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final Bes2BuiAdapterImpl this$0;
       int label;
 
-      doBaudrateCheck$1(Bes2BuiAdapterImpl this$0, Continuation<? super Bes2BuiAdapterImpl.doBaudrateCheck$1> $completion) {
+      doBaudrateCheck$1(Bes2BuiAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -969,7 +969,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final BuiDevice $device;
       final Bes2BuiAdapterImpl this$0;
 
-      onBes2BikeConnected$1(BuiDevice $device, Bes2BuiAdapterImpl $receiver, Continuation<? super Bes2BuiAdapterImpl.onBes2BikeConnected$1> $completion) {
+      onBes2BikeConnected$1(BuiDevice $device, Bes2BuiAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.$device = $device;
          this.this$0 = $receiver;
@@ -1011,7 +1011,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BuiAdapterImpl.onBes2BikeConnected$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BuiAdapterImpl.onBes2BikeConnected$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1031,7 +1031,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final Bes2BuiAdapterImpl this$0;
       int label;
 
-      onBui21xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation<? super Bes2BuiAdapterImpl.onBui21xConnectedInBootloader$1> $completion) {
+      onBui21xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1061,7 +1061,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final Bes2BuiAdapterImpl this$0;
       int label;
 
-      onBui25xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation<? super Bes2BuiAdapterImpl.onBui25xConnectedInBootloader$1> $completion) {
+      onBui25xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1091,7 +1091,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final Bes2BuiAdapterImpl this$0;
       int label;
 
-      onBui33xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation<? super Bes2BuiAdapterImpl.onBui33xConnectedInBootloader$1> $completion) {
+      onBui33xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1121,7 +1121,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       final Bes2BuiAdapterImpl this$0;
       int label;
 
-      onBui35xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation<? super Bes2BuiAdapterImpl.onBui35xConnectedInBootloader$1> $completion) {
+      onBui35xConnectedInBootloader$1(Bes2BuiAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1155,7 +1155,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       int label;
       final Bes2BuiAdapterImpl this$0;
 
-      onConnectedInApplication$1$1(Bes2BuiAdapterImpl $receiver, Continuation<? super Bes2BuiAdapterImpl.onConnectedInApplication$1$1> $completion) {
+      onConnectedInApplication$1$1(Bes2BuiAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1205,7 +1205,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BuiAdapterImpl.onConnectedInApplication$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BuiAdapterImpl.onConnectedInApplication$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1230,7 +1230,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       private Object L$0;
       final Bes2BuiAdapterImpl this$0;
 
-      startOnboardConditionPolling$1(Bes2BuiAdapterImpl $receiver, Continuation<? super Bes2BuiAdapterImpl.startOnboardConditionPolling$1> $completion) {
+      startOnboardConditionPolling$1(Bes2BuiAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1297,7 +1297,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BuiAdapterImpl.startOnboardConditionPolling$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BuiAdapterImpl.startOnboardConditionPolling$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

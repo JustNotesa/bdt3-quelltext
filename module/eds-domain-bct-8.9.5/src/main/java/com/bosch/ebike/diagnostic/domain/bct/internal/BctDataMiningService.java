@@ -276,7 +276,7 @@ public final class BctDataMiningService extends AbstractService {
       Object L$1;
       final BctDataMiningService this$0;
 
-      doInit$1(BctDataMiningService $receiver, Continuation<? super BctDataMiningService.doInit$1> $completion) {
+      doInit$1(BctDataMiningService $receiver, Continuation $completion) {
          super(4, $completion);
          this.this$0 = $receiver;
       }

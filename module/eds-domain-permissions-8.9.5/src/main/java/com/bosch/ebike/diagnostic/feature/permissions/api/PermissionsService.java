@@ -174,7 +174,7 @@ public class PermissionsService extends AbstractService {
       Object L$0;
       final PermissionsService this$0;
 
-      doInit$3(PermissionsService $receiver, Continuation<? super PermissionsService.doInit$3> $completion) {
+      doInit$3(PermissionsService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -204,7 +204,7 @@ public class PermissionsService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull Permissions p1, @Nullable Continuation<? super Unit> p2) {
-         return ((PermissionsService.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((PermissionsService.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

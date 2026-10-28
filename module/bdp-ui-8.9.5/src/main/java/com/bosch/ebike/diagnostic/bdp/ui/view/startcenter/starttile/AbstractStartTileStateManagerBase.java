@@ -406,7 +406,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       Object L$0;
       final AbstractStartTileStateManagerBase this$0;
 
-      doInit$1(AbstractStartTileStateManagerBase $receiver, Continuation<? super AbstractStartTileStateManagerBase.doInit$1> $completion) {
+      doInit$1(AbstractStartTileStateManagerBase $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -456,7 +456,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull TileState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -481,7 +481,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       Object L$0;
       final AbstractStartTileStateManagerBase this$0;
 
-      doInit$2(AbstractStartTileStateManagerBase $receiver, Continuation<? super AbstractStartTileStateManagerBase.doInit$2> $completion) {
+      doInit$2(AbstractStartTileStateManagerBase $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -523,7 +523,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@Nullable States p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -548,7 +548,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       final AbstractStartTileStateManagerBase this$0;
       final States $state;
 
-      doInit$3$1(AbstractStartTileStateManagerBase $receiver, States $state, Continuation<? super AbstractStartTileStateManagerBase.doInit$3$1> $completion) {
+      doInit$3$1(AbstractStartTileStateManagerBase $receiver, States $state, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$state = $state;
@@ -587,7 +587,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.doInit$3$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.doInit$3$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -620,8 +620,8 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
          StringBinding $buttonLabelText,
          BdIcon $disabledButtonIcon,
          boolean $isButtonDisabled,
-         EventHandler<ActionEvent> $disabledActionButtonEvent,
-         Continuation<? super AbstractStartTileStateManagerBase.doUpdateDisabledButton$2> $completion
+         EventHandler $disabledActionButtonEvent,
+         Continuation $completion
       ) {
          super(2, $completion);
          this.this$0 = $receiver;
@@ -660,7 +660,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.doUpdateDisabledButton$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.doUpdateDisabledButton$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -685,9 +685,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       final AbstractStartTileStateManagerBase this$0;
       final ActionEvent $event;
 
-      handleLogin$2(
-         AbstractStartTileStateManagerBase $receiver, ActionEvent $event, Continuation<? super AbstractStartTileStateManagerBase.handleLogin$2> $completion
-      ) {
+      handleLogin$2(AbstractStartTileStateManagerBase $receiver, ActionEvent $event, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$event = $event;
@@ -723,7 +721,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.handleLogin$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.handleLogin$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -748,11 +746,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       final AbstractStartTileStateManagerBase this$0;
       final ActionEvent $event;
 
-      updateDisabledButton$2$1(
-         AbstractStartTileStateManagerBase $receiver,
-         ActionEvent $event,
-         Continuation<? super AbstractStartTileStateManagerBase.updateDisabledButton$2$1> $completion
-      ) {
+      updateDisabledButton$2$1(AbstractStartTileStateManagerBase $receiver, ActionEvent $event, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$event = $event;
@@ -791,7 +785,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.updateDisabledButton$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.updateDisabledButton$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -815,9 +809,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       int label;
       final AbstractStartTileStateManagerBase this$0;
 
-      updateDisabledButton$3(
-         AbstractStartTileStateManagerBase $receiver, Continuation<? super AbstractStartTileStateManagerBase.updateDisabledButton$3> $completion
-      ) {
+      updateDisabledButton$3(AbstractStartTileStateManagerBase $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -845,7 +837,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.updateDisabledButton$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.updateDisabledButton$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -870,11 +862,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       final AbstractStartTileStateManagerBase this$0;
       final TileState $tileState;
 
-      updateTileState$2(
-         AbstractStartTileStateManagerBase $receiver,
-         TileState $tileState,
-         Continuation<? super AbstractStartTileStateManagerBase.updateTileState$2> $completion
-      ) {
+      updateTileState$2(AbstractStartTileStateManagerBase $receiver, TileState $tileState, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$tileState = $tileState;
@@ -902,7 +890,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractStartTileStateManagerBase.updateTileState$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractStartTileStateManagerBase.updateTileState$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

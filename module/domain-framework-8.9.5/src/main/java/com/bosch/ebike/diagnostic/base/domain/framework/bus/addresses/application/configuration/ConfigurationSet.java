@@ -548,7 +548,9 @@ public final class ConfigurationSet extends DbChildClientAddressBook<Configurati
             "invoke"
       }
    )
-   static final class DataPoints$2 extends Lambda implements Function0<ConfigurationSet.ConfigurationSetDataPoints> {
+   static final class DataPoints$2
+      extends Lambda<ConfigurationSet.ConfigurationSetDataPoints>
+      implements Function0<ConfigurationSet.ConfigurationSetDataPoints> {
       final ConfigurationSet this$0;
 
       DataPoints$2(ConfigurationSet $receiver) {
@@ -573,7 +575,7 @@ public final class ConfigurationSet extends DbChildClientAddressBook<Configurati
             "invoke"
       }
    )
-   static final class Events$2 extends Lambda implements Function0<ConfigurationSet.ConfigurationSetEvents> {
+   static final class Events$2 extends Lambda<ConfigurationSet.ConfigurationSetEvents> implements Function0<ConfigurationSet.ConfigurationSetEvents> {
       public static final ConfigurationSet.Events$2 INSTANCE = new ConfigurationSet.Events$2();
 
       Events$2() {
@@ -706,7 +708,7 @@ public final class ConfigurationSet extends DbChildClientAddressBook<Configurati
             "invoke"
       }
    )
-   static final class Methods$2 extends Lambda implements Function0<ConfigurationSet.ConfigurationSetMethods> {
+   static final class Methods$2 extends Lambda<ConfigurationSet.ConfigurationSetMethods> implements Function0<ConfigurationSet.ConfigurationSetMethods> {
       final ConfigurationSet this$0;
 
       Methods$2(ConfigurationSet $receiver) {

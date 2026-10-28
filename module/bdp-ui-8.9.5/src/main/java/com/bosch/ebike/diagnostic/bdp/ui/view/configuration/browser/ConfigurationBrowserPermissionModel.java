@@ -120,9 +120,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
       boolean Z$0;
       final ConfigurationBrowserPermissionModel this$0;
 
-      startSubscriptions$1(
-         ConfigurationBrowserPermissionModel $receiver, Continuation<? super ConfigurationBrowserPermissionModel.startSubscriptions$1> $completion
-      ) {
+      startSubscriptions$1(ConfigurationBrowserPermissionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -163,7 +161,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationBrowserPermissionModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationBrowserPermissionModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -187,11 +185,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
          final ConfigurationBrowserPermissionModel this$0;
          final boolean $it;
 
-         $1(
-            ConfigurationBrowserPermissionModel $receiver,
-            boolean $it,
-            Continuation<? super ConfigurationBrowserPermissionModel.startSubscriptions$1.$1> $completion
-         ) {
+         $1(ConfigurationBrowserPermissionModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -219,7 +213,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ConfigurationBrowserPermissionModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ConfigurationBrowserPermissionModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -245,9 +239,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
       boolean Z$0;
       final ConfigurationBrowserPermissionModel this$0;
 
-      startSubscriptions$2(
-         ConfigurationBrowserPermissionModel $receiver, Continuation<? super ConfigurationBrowserPermissionModel.startSubscriptions$2> $completion
-      ) {
+      startSubscriptions$2(ConfigurationBrowserPermissionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -288,7 +280,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationBrowserPermissionModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationBrowserPermissionModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -312,11 +304,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
          final ConfigurationBrowserPermissionModel this$0;
          final boolean $it;
 
-         $1(
-            ConfigurationBrowserPermissionModel $receiver,
-            boolean $it,
-            Continuation<? super ConfigurationBrowserPermissionModel.startSubscriptions$2.$1> $completion
-         ) {
+         $1(ConfigurationBrowserPermissionModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -344,7 +332,7 @@ public final class ConfigurationBrowserPermissionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ConfigurationBrowserPermissionModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ConfigurationBrowserPermissionModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

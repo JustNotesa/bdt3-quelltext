@@ -231,7 +231,7 @@ public final class MessageBusConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "it", "Lcom/bosch/ebike/bes3/messagebus/ProductionLine;", "invoke"}
    )
-   static final class productionLineToString$1 extends Lambda implements Function1<ProductionLine, String> {
+   static final class productionLineToString$1 extends Lambda<String> implements Function1<ProductionLine, String> {
       public static final MessageBusConversionsKt.productionLineToString$1 INSTANCE = new MessageBusConversionsKt.productionLineToString$1();
 
       productionLineToString$1() {
@@ -253,7 +253,7 @@ public final class MessageBusConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "it", "Lcom/bosch/ebike/bes3/messagebus/ProductionPlantCode;", "invoke"}
    )
-   static final class productionPlantCodeToString$1 extends Lambda implements Function1<ProductionPlantCode, String> {
+   static final class productionPlantCodeToString$1 extends Lambda<String> implements Function1<ProductionPlantCode, String> {
       public static final MessageBusConversionsKt.productionPlantCodeToString$1 INSTANCE = new MessageBusConversionsKt.productionPlantCodeToString$1();
 
       productionPlantCodeToString$1() {
@@ -275,7 +275,7 @@ public final class MessageBusConversionsKt {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\n\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/messagebus/internal/Address;", "it", "", "invoke"}
    )
-   static final class shortToAddress$1 extends Lambda implements Function1<Short, Address> {
+   static final class shortToAddress$1 extends Lambda<Address> implements Function1<Short, Address> {
       public static final MessageBusConversionsKt.shortToAddress$1 INSTANCE = new MessageBusConversionsKt.shortToAddress$1();
 
       shortToAddress$1() {

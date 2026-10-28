@@ -399,7 +399,7 @@ public final class BdDetailInfoBuilder<T, S> {
          d1 = "\u0000\u0004\n\u0002\b\u0006\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001\"\u0004\b\u0001\u0010\u0001\"\u0004\b\u0002\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u0001H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "T", "S", "it", "invoke", "(Ljava/lang/Object;)Ljava/lang/Object;"}
       )
-      static final class create$1<T> extends Lambda implements Function1<T, T> {
+      static final class create$1<T> extends Lambda<T> implements Function1<T, T> {
          public static final BdDetailInfoBuilder.Companion.create$1 INSTANCE = new BdDetailInfoBuilder.Companion.create$1();
 
          create$1() {
@@ -419,7 +419,7 @@ public final class BdDetailInfoBuilder<T, S> {
          d1 = "\u0000\u0004\n\u0002\b\u0006\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001\"\u0004\b\u0001\u0010\u0001\"\u0004\b\u0002\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u0001H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
          d2 = {"<anonymous>", "T", "S", "it", "invoke", "(Ljava/lang/Object;)Ljava/lang/Object;"}
       )
-      static final class simple$1<T> extends Lambda implements Function1<T, T> {
+      static final class simple$1<T> extends Lambda<T> implements Function1<T, T> {
          public static final BdDetailInfoBuilder.Companion.simple$1 INSTANCE = new BdDetailInfoBuilder.Companion.simple$1();
 
          simple$1() {
@@ -440,11 +440,11 @@ public final class BdDetailInfoBuilder<T, S> {
       d1 = "\u0000\u0004\n\u0002\b\u0007\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001\"\u0004\b\u0001\u0010\u0002\"\u0004\b\u0002\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\n\u00a2\u0006\u0004\b\u0005\u0010\u0006",
       d2 = {"<anonymous>", "S1", "T", "S", "it", "invoke", "(Ljava/lang/Object;)Ljava/lang/Object;"}
    )
-   static final class chainConverter$1<T, S1, S> extends Lambda implements Function1<T, S1> {
+   static final class chainConverter$1<T, S1, S> extends Lambda<S1> implements Function1<T, S1> {
       final Function1<S, S1> $newConverter;
       final Function1<T, S> $oldConverter;
 
-      chainConverter$1(Function1<? super S, ? extends S1> $newConverter, Function1<? super T, ? extends S> $oldConverter) {
+      chainConverter$1(Function1 $newConverter, Function1 $oldConverter) {
          super(1);
          this.$newConverter = $newConverter;
          this.$oldConverter = $oldConverter;
@@ -463,11 +463,11 @@ public final class BdDetailInfoBuilder<T, S> {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u00042\u0006\u0010\u0005\u001a\u0002H\u0003H\n\u00a2\u0006\u0004\b\u0006\u0010\u0007",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "T", "S", "it", "invoke", "(Ljava/lang/Object;)Ljava/lang/String;"}
    )
-   static final class chainConverterBinding$1<T, S> extends Lambda implements Function1<T, String> {
+   static final class chainConverterBinding$1<T, S> extends Lambda<String> implements Function1<T, String> {
       final Function1<S, StringBinding> $newConverter;
       final Function1<T, S> $oldConverter;
 
-      chainConverterBinding$1(Function1<? super S, ? extends StringBinding> $newConverter, Function1<? super T, ? extends S> $oldConverter) {
+      chainConverterBinding$1(Function1 $newConverter, Function1 $oldConverter) {
          super(1);
          this.$newConverter = $newConverter;
          this.$oldConverter = $oldConverter;
@@ -493,7 +493,7 @@ public final class BdDetailInfoBuilder<T, S> {
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class globalStateFilter$1<T> extends Lambda implements Function1<T, FilterResult> {
+   static final class globalStateFilter$1<T> extends Lambda<FilterResult> implements Function1<T, FilterResult> {
       public static final BdDetailInfoBuilder.globalStateFilter$1 INSTANCE = new BdDetailInfoBuilder.globalStateFilter$1();
 
       globalStateFilter$1() {
@@ -513,10 +513,10 @@ public final class BdDetailInfoBuilder<T, S> {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u00042\u0006\u0010\u0005\u001a\u0002H\u0003H\n\u00a2\u0006\u0004\b\u0006\u0010\u0007",
       d2 = {"<anonymous>", "", "kotlin.jvm.PlatformType", "T", "S", "it", "invoke", "(Ljava/lang/Object;)Ljava/lang/String;"}
    )
-   static final class setConverterBinding$1<T> extends Lambda implements Function1<T, String> {
+   static final class setConverterBinding$1<T> extends Lambda<String> implements Function1<T, String> {
       final Function1<T, StringBinding> $converter;
 
-      setConverterBinding$1(Function1<? super T, ? extends StringBinding> $converter) {
+      setConverterBinding$1(Function1 $converter) {
          super(1);
          this.$converter = $converter;
       }

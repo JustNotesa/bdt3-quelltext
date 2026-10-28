@@ -473,7 +473,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Object L$1;
       final BikeUpdateServiceBes3 this$0;
 
-      getUpdateStatus$1(BikeUpdateServiceBes3 $receiver, Continuation<? super BikeUpdateServiceBes3.getUpdateStatus$1> $completion) {
+      getUpdateStatus$1(BikeUpdateServiceBes3 $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -532,11 +532,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       final Bes3BikeUpdate $bes3BikeUpdate;
       final BikeUpdateServiceBes3 this$0;
 
-      overallProgress$1$1$progress$1(
-         Bes3BikeUpdate $bes3BikeUpdate,
-         BikeUpdateServiceBes3 $receiver,
-         Continuation<? super BikeUpdateServiceBes3.overallProgress$1$1$progress$1> $completion
-      ) {
+      overallProgress$1$1$progress$1(Bes3BikeUpdate $bes3BikeUpdate, BikeUpdateServiceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.$bes3BikeUpdate = $bes3BikeUpdate;
          this.this$0 = $receiver;
@@ -581,7 +577,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super Double> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -595,7 +591,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          final BikeUpdateServiceBes3 this$0;
          final ProducerScope<Double> $$this$callbackFlow;
 
-         $1(BikeUpdateServiceBes3 $receiver, ProducerScope<? super Double> $$this$callbackFlow) {
+         $1(BikeUpdateServiceBes3 $receiver, ProducerScope $$this$callbackFlow) {
             this.this$0 = $receiver;
             this.$$this$callbackFlow = $$this$callbackFlow;
          }
@@ -633,11 +629,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             final ProducerScope<Double> $$this$callbackFlow;
             final double $it;
 
-            $1(
-               ProducerScope<? super Double> $$this$callbackFlow,
-               double $it,
-               Continuation<? super BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1> $completion
-            ) {
+            $1(ProducerScope $$this$callbackFlow, double $it, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
                this.$it = $it;
@@ -676,7 +668,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -706,9 +698,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       final Bes3BikeUpdate $bes3BikeUpdate;
       final BikeUpdateServiceBes3 this$0;
 
-      overallProgress$1$1$state$1(
-         Bes3BikeUpdate $bes3BikeUpdate, BikeUpdateServiceBes3 $receiver, Continuation<? super BikeUpdateServiceBes3.overallProgress$1$1$state$1> $completion
-      ) {
+      overallProgress$1$1$state$1(Bes3BikeUpdate $bes3BikeUpdate, BikeUpdateServiceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.$bes3BikeUpdate = $bes3BikeUpdate;
          this.this$0 = $receiver;
@@ -765,7 +755,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super BikeUpdateResult> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -780,7 +770,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          final BikeUpdateServiceBes3 this$0;
          final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
 
-         $1(Bes3BikeUpdate $bes3BikeUpdate, BikeUpdateServiceBes3 $receiver, ProducerScope<? super BikeUpdateResult> $$this$callbackFlow) {
+         $1(Bes3BikeUpdate $bes3BikeUpdate, BikeUpdateServiceBes3 $receiver, ProducerScope $$this$callbackFlow) {
             this.$bes3BikeUpdate = $bes3BikeUpdate;
             this.this$0 = $receiver;
             this.$$this$callbackFlow = $$this$callbackFlow;
@@ -820,10 +810,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             int label;
             final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
 
-            $1(
-               ProducerScope<? super BikeUpdateResult> $$this$callbackFlow,
-               Continuation<? super BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1> $completion
-            ) {
+            $1(ProducerScope $$this$callbackFlow, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
             }
@@ -861,7 +848,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -877,7 +864,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          final BikeUpdateServiceBes3 this$0;
          final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
 
-         $2(BikeUpdateServiceBes3 $receiver, ProducerScope<? super BikeUpdateResult> $$this$callbackFlow) {
+         $2(BikeUpdateServiceBes3 $receiver, ProducerScope $$this$callbackFlow) {
             this.this$0 = $receiver;
             this.$$this$callbackFlow = $$this$callbackFlow;
          }
@@ -917,12 +904,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             final BikeUpdateServiceBes3 this$0;
             final ErrorResult $it;
 
-            $1(
-               ProducerScope<? super BikeUpdateResult> $$this$callbackFlow,
-               BikeUpdateServiceBes3 $receiver,
-               ErrorResult $it,
-               Continuation<? super BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1> $completion
-            ) {
+            $1(ProducerScope $$this$callbackFlow, BikeUpdateServiceBes3 $receiver, ErrorResult $it, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
                this.this$0 = $receiver;
@@ -965,7 +947,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }

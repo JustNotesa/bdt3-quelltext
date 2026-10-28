@@ -86,7 +86,7 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super ProductName> p1, @Nullable Continuation<? super Unit> p2) {
-      return ((ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1)this.create(p1, p2))
+      return ((ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1)(Object)this.create(p1, p2))
          .invokeSuspend(Unit.INSTANCE);
    }
 }

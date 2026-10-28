@@ -420,7 +420,7 @@ public final class SendAndAwaitResponseWithRetryKt {
       Object result;
       int label;
 
-      sendAndAwaitResponseWithRetry$1(Continuation<? super SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$1> $completion) {
+      sendAndAwaitResponseWithRetry$1(Continuation $completion) {
          super($completion);
       }
 
@@ -460,13 +460,7 @@ public final class SendAndAwaitResponseWithRetryKt {
       final Function1<RequestMessage, Unit> $send;
       final RequestMessage $request;
 
-      sendAndAwaitResponseWithRetry$3(
-         ObjectRef<ResponseMessage> $response,
-         Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callbacks,
-         Function1<? super RequestMessage, Unit> $send,
-         RequestMessage $request,
-         Continuation<? super SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3> $completion
-      ) {
+      sendAndAwaitResponseWithRetry$3(ObjectRef $response, Collection $callbacks, Function1 $send, RequestMessage $request, Continuation $completion) {
          super(2, $completion);
          this.$response = $response;
          this.$callbacks = $callbacks;
@@ -537,7 +531,7 @@ public final class SendAndAwaitResponseWithRetryKt {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -564,13 +558,7 @@ public final class SendAndAwaitResponseWithRetryKt {
          final ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callback;
          final CancellableContinuation<ResponseMessage> $continuation;
 
-         $1$1(
-            RequestMessage $request,
-            Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callbacks,
-            ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callback,
-            CancellableContinuation<? super ResponseMessage> $continuation,
-            Continuation<? super SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1> $completion
-         ) {
+         $1$1(RequestMessage $request, Collection $callbacks, ObjectRef $callback, CancellableContinuation $continuation, Continuation $completion) {
             super(2, $completion);
             this.$request = $request;
             this.$callbacks = $callbacks;
@@ -615,7 +603,7 @@ public final class SendAndAwaitResponseWithRetryKt {
 
          @Nullable
          public final Object invoke(@NotNull ResponseMessage p1, @Nullable Continuation<? super Unit> p2) {
-            return ((SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -626,14 +614,11 @@ public final class SendAndAwaitResponseWithRetryKt {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "", "invoke"}
       )
-      static final class $1$2 extends Lambda implements Function1<Throwable, Unit> {
+      static final class $1$2 extends Lambda<Unit> implements Function1<Throwable, Unit> {
          final Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callbacks;
          final ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callback;
 
-         $1$2(
-            Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callbacks,
-            ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callback
-         ) {
+         $1$2(Collection $callbacks, ObjectRef $callback) {
             super(1);
             this.$callbacks = $callbacks;
             this.$callback = $callback;

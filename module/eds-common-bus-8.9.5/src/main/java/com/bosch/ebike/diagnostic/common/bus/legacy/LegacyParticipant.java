@@ -180,9 +180,7 @@ public abstract class LegacyParticipant extends AbstractParticipant {
       final IService $service;
       final Runnable $then;
 
-      afterInitialization$2(
-         LegacyParticipant $receiver, IService $service, Runnable $then, Continuation<? super LegacyParticipant.afterInitialization$2> $completion
-      ) {
+      afterInitialization$2(LegacyParticipant $receiver, IService $service, Runnable $then, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$service = $service;
@@ -213,7 +211,7 @@ public abstract class LegacyParticipant extends AbstractParticipant {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LegacyParticipant.afterInitialization$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LegacyParticipant.afterInitialization$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

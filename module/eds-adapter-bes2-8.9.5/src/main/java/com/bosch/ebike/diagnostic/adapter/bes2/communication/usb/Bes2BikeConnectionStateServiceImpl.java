@@ -194,7 +194,7 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
       Object L$0;
       final Bes2BikeConnectionStateServiceImpl this$0;
 
-      doInit$1(Bes2BikeConnectionStateServiceImpl $receiver, Continuation<? super Bes2BikeConnectionStateServiceImpl.doInit$1> $completion) {
+      doInit$1(Bes2BikeConnectionStateServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -235,7 +235,7 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeConnectionStateServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeConnectionStateServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

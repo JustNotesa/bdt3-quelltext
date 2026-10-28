@@ -259,7 +259,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       boolean Z$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$1(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -300,7 +300,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -324,7 +324,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final boolean $it;
 
-         $1(CustomerReportModel $receiver, boolean $it, Continuation<? super CustomerReportModel.startSubscriptions$1.$1> $completion) {
+         $1(CustomerReportModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -352,7 +352,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -378,7 +378,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       boolean Z$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$2(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -419,7 +419,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -443,7 +443,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final boolean $it;
 
-         $1(CustomerReportModel $receiver, boolean $it, Continuation<? super CustomerReportModel.startSubscriptions$2.$1> $completion) {
+         $1(CustomerReportModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -471,7 +471,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -497,7 +497,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       boolean Z$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$3(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -538,7 +538,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -562,7 +562,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final boolean $it;
 
-         $1(CustomerReportModel $receiver, boolean $it, Continuation<? super CustomerReportModel.startSubscriptions$3.$1> $completion) {
+         $1(CustomerReportModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -590,7 +590,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -616,7 +616,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       Object L$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$4(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -657,7 +657,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(@NotNull Context p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -681,7 +681,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final Context $context;
 
-         $1(CustomerReportModel $receiver, Context $context, Continuation<? super CustomerReportModel.startSubscriptions$4.$1> $completion) {
+         $1(CustomerReportModel $receiver, Context $context, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$context = $context;
@@ -709,7 +709,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -735,7 +735,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       Object L$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$5(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -776,7 +776,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(@NotNull ReportData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -800,7 +800,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final ReportData $it;
 
-         $1(CustomerReportModel $receiver, ReportData $it, Continuation<? super CustomerReportModel.startSubscriptions$5.$1> $completion) {
+         $1(CustomerReportModel $receiver, ReportData $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -828,7 +828,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -870,7 +870,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       Object L$1;
       Object L$2;
 
-      startSubscriptions$6(Continuation<? super CustomerReportModel.startSubscriptions$6> $completion) {
+      startSubscriptions$6(Continuation $completion) {
          super(6, $completion);
       }
 
@@ -938,7 +938,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       Object L$0;
       final CustomerReportModel this$0;
 
-      startSubscriptions$7(CustomerReportModel $receiver, Continuation<? super CustomerReportModel.startSubscriptions$7> $completion) {
+      startSubscriptions$7(CustomerReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -981,7 +981,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
       @Nullable
       public final Object invoke(@NotNull Triple<ReportData, ? extends Context, DeactivatedServiceBookEntries> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerReportModel.startSubscriptions$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerReportModel.startSubscriptions$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1005,7 +1005,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          final CustomerReportModel this$0;
          final CustomerReportData $data;
 
-         $1(CustomerReportModel $receiver, CustomerReportData $data, Continuation<? super CustomerReportModel.startSubscriptions$7.$1> $completion) {
+         $1(CustomerReportModel $receiver, CustomerReportData $data, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$data = $data;
@@ -1033,7 +1033,7 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerReportModel.startSubscriptions$7.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerReportModel.startSubscriptions$7.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

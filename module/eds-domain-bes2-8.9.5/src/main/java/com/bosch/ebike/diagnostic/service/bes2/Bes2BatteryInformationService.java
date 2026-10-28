@@ -423,7 +423,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u00012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0001H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "pn1", "pn2", "invoke"}
    )
-   static final class doInit$1 extends Lambda implements Function2<String, String, String> {
+   static final class doInit$1 extends Lambda<String> implements Function2<String, String, String> {
       public static final Bes2BatteryInformationService.doInit$1 INSTANCE = new Bes2BatteryInformationService.doInit$1();
 
       doInit$1() {
@@ -448,7 +448,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
-   static final class doInit$10 extends Lambda implements Function1<Double, Double> {
+   static final class doInit$10 extends Lambda<Double> implements Function1<Double, Double> {
       public static final Bes2BatteryInformationService.doInit$10 INSTANCE = new Bes2BatteryInformationService.doInit$10();
 
       doInit$10() {
@@ -468,7 +468,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u00012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "sn1", "sn2", "", "invoke"}
    )
-   static final class doInit$2 extends Lambda implements Function2<String, byte[], String> {
+   static final class doInit$2 extends Lambda<String> implements Function2<String, byte[], String> {
       public static final Bes2BatteryInformationService.doInit$2 INSTANCE = new Bes2BatteryInformationService.doInit$2();
 
       doInit$2() {
@@ -521,7 +521,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2BatteryInformationService this$0;
 
-      doInit$4(Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.doInit$4> $completion) {
+      doInit$4(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -551,7 +551,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Double p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BatteryInformationService.doInit$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BatteryInformationService.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -576,7 +576,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2BatteryInformationService this$0;
 
-      doInit$6(Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.doInit$6> $completion) {
+      doInit$6(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -606,7 +606,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Byte p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BatteryInformationService.doInit$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BatteryInformationService.doInit$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -617,7 +617,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "c1", "c2", "invoke", "(DD)Ljava/lang/Double;"}
    )
-   static final class doInit$7 extends Lambda implements Function2<Double, Double, Double> {
+   static final class doInit$7 extends Lambda<Double> implements Function2<Double, Double, Double> {
       public static final Bes2BatteryInformationService.doInit$7 INSTANCE = new Bes2BatteryInformationService.doInit$7();
 
       doInit$7() {
@@ -637,7 +637,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
-   static final class doInit$8 extends Lambda implements Function1<Double, Double> {
+   static final class doInit$8 extends Lambda<Double> implements Function1<Double, Double> {
       public static final Bes2BatteryInformationService.doInit$8 INSTANCE = new Bes2BatteryInformationService.doInit$8();
 
       doInit$8() {
@@ -657,7 +657,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
-   static final class doInit$9 extends Lambda implements Function1<Double, Double> {
+   static final class doInit$9 extends Lambda<Double> implements Function1<Double, Double> {
       public static final Bes2BatteryInformationService.doInit$9 INSTANCE = new Bes2BatteryInformationService.doInit$9();
 
       doInit$9() {
@@ -704,9 +704,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$2;
       final Bes2BatteryInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$1(
-         Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$1> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$1(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(4, $completion);
          this.this$0 = $receiver;
       }
@@ -764,9 +762,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2BatteryInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$2(
-         Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$2(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -798,7 +794,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -833,9 +829,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$1;
       final Bes2BatteryInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$3(
-         Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$3> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$3(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -889,9 +883,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       Object L$0;
       final Bes2BatteryInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$4(
-         Bes2BatteryInformationService $receiver, Continuation<? super Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$4(Bes2BatteryInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -923,7 +915,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable TYPE_VARIANT p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

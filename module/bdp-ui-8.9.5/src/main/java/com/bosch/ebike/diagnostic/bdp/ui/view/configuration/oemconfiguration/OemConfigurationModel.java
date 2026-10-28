@@ -99,7 +99,7 @@ public final class OemConfigurationModel extends BdModuleModel {
       boolean Z$0;
       final OemConfigurationModel this$0;
 
-      startSubscriptions$1(OemConfigurationModel $receiver, Continuation<? super OemConfigurationModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(OemConfigurationModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -140,7 +140,7 @@ public final class OemConfigurationModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((OemConfigurationModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((OemConfigurationModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -164,7 +164,7 @@ public final class OemConfigurationModel extends BdModuleModel {
          final OemConfigurationModel this$0;
          final boolean $it;
 
-         $1(OemConfigurationModel $receiver, boolean $it, Continuation<? super OemConfigurationModel.startSubscriptions$1.$1> $completion) {
+         $1(OemConfigurationModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -192,7 +192,7 @@ public final class OemConfigurationModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((OemConfigurationModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((OemConfigurationModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

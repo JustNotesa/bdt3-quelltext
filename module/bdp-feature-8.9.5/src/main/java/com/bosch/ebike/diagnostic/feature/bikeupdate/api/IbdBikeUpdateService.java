@@ -732,7 +732,7 @@ public final class IbdBikeUpdateService extends AbstractService {
       final IbdBikeUpdateService this$0;
       int label;
 
-      reportInstallationResult$1(IbdBikeUpdateService this$0, Continuation<? super IbdBikeUpdateService.reportInstallationResult$1> $completion) {
+      reportInstallationResult$1(IbdBikeUpdateService this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -768,9 +768,7 @@ public final class IbdBikeUpdateService extends AbstractService {
       final IbdBikeUpdateService this$0;
       final IbdUpdateReleaseSetInfo $updateSet;
 
-      reportUpdateWhenComplete$1(
-         IbdBikeUpdateService $receiver, IbdUpdateReleaseSetInfo $updateSet, Continuation<? super IbdBikeUpdateService.reportUpdateWhenComplete$1> $completion
-      ) {
+      reportUpdateWhenComplete$1(IbdBikeUpdateService $receiver, IbdUpdateReleaseSetInfo $updateSet, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$updateSet = $updateSet;
@@ -832,7 +830,7 @@ public final class IbdBikeUpdateService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull BikeUpdateProgress p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((IbdBikeUpdateService.reportUpdateWhenComplete$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((IbdBikeUpdateService.reportUpdateWhenComplete$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

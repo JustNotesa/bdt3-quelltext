@@ -116,12 +116,7 @@ public final class ComponentUpdateStatusTileModel extends BdModel {
       final IbdUpdateComponentId $component;
       final Function1<BikeUpdateComponentInfo, Unit> $callback;
 
-      subscribeToComponentChanges$1(
-         ComponentUpdateStatusTileModel $receiver,
-         IbdUpdateComponentId $component,
-         Function1<? super BikeUpdateComponentInfo, Unit> $callback,
-         Continuation<? super ComponentUpdateStatusTileModel.subscribeToComponentChanges$1> $completion
-      ) {
+      subscribeToComponentChanges$1(ComponentUpdateStatusTileModel $receiver, IbdUpdateComponentId $component, Function1 $callback, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$component = $component;
@@ -161,7 +156,7 @@ public final class ComponentUpdateStatusTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentUpdateStatusTileModel.subscribeToComponentChanges$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentUpdateStatusTileModel.subscribeToComponentChanges$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Object invokeSuspend$suspendConversion0(

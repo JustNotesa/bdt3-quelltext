@@ -172,7 +172,7 @@ public final class Cff3Container extends AbstractCffContainer {
                "(Lcom/bosch/ebike/diagnostic/service/bes2/cff/cff3/ParameterReplyType;)Ljava/lang/Boolean;"
          }
       )
-      static final class getAbsIds$1 extends Lambda implements Function1<ParameterReplyType, Boolean> {
+      static final class getAbsIds$1 extends Lambda<Boolean> implements Function1<ParameterReplyType, Boolean> {
          public static final Cff3Container.Companion.getAbsIds$1 INSTANCE = new Cff3Container.Companion.getAbsIds$1();
 
          getAbsIds$1() {
@@ -201,7 +201,9 @@ public final class Cff3Container extends AbstractCffContainer {
                "invoke"
          }
       )
-      static final class getAbsIds$2 extends Lambda implements Function1<ParameterReplyType, Pair<? extends String, ? extends DataType>> {
+      static final class getAbsIds$2
+         extends Lambda<Pair<? extends String, ? extends DataType>>
+         implements Function1<ParameterReplyType, Pair<? extends String, ? extends DataType>> {
          public static final Cff3Container.Companion.getAbsIds$2 INSTANCE = new Cff3Container.Companion.getAbsIds$2();
 
          getAbsIds$2() {
@@ -230,7 +232,7 @@ public final class Cff3Container extends AbstractCffContainer {
                "invoke"
          }
       )
-      static final class getAbsIds$3 extends Lambda implements Function1<Pair<? extends String, ? extends DataType>, AbsMetaInfo> {
+      static final class getAbsIds$3 extends Lambda<AbsMetaInfo> implements Function1<Pair<? extends String, ? extends DataType>, AbsMetaInfo> {
          public static final Cff3Container.Companion.getAbsIds$3 INSTANCE = new Cff3Container.Companion.getAbsIds$3();
 
          getAbsIds$3() {

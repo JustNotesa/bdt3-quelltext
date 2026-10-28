@@ -1211,7 +1211,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       final BbpManagerImpl this$0;
       int label;
 
-      doOnBes2BikeConnected$1(BbpManagerImpl this$0, Continuation<? super BbpManagerImpl.doOnBes2BikeConnected$1> $completion) {
+      doOnBes2BikeConnected$1(BbpManagerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1241,7 +1241,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       final BbpManagerImpl this$0;
       int label;
 
-      getBatteryFblPingCounter$1(BbpManagerImpl this$0, Continuation<? super BbpManagerImpl.getBatteryFblPingCounter$1> $completion) {
+      getBatteryFblPingCounter$1(BbpManagerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1270,7 +1270,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       final BbpManagerImpl this$0;
       int label;
 
-      getContextAndChanged$1(BbpManagerImpl this$0, Continuation<? super BbpManagerImpl.getContextAndChanged$1> $completion) {
+      getContextAndChanged$1(BbpManagerImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1305,7 +1305,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       private Object L$0;
       final BbpManagerImpl this$0;
 
-      onBes2BikeConnected$1$1(BbpManagerImpl $receiver, Continuation<? super BbpManagerImpl.onBes2BikeConnected$1$1> $completion) {
+      onBes2BikeConnected$1$1(BbpManagerImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1345,7 +1345,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BbpManagerImpl.onBes2BikeConnected$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BbpManagerImpl.onBes2BikeConnected$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

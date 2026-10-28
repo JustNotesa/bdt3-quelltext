@@ -173,7 +173,7 @@ public final class CertificateRenewalModel extends BdModel {
       boolean Z$0;
       final CertificateRenewalModel this$0;
 
-      startSubscriptions$1(CertificateRenewalModel $receiver, Continuation<? super CertificateRenewalModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(CertificateRenewalModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -203,7 +203,7 @@ public final class CertificateRenewalModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CertificateRenewalModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CertificateRenewalModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -228,7 +228,7 @@ public final class CertificateRenewalModel extends BdModel {
       final CertificateRenewalModel this$0;
       final Consumer<LicenseRenewState> $onDone;
 
-      updateHsm$1(CertificateRenewalModel $receiver, Consumer<LicenseRenewState> $onDone, Continuation<? super CertificateRenewalModel.updateHsm$1> $completion) {
+      updateHsm$1(CertificateRenewalModel $receiver, Consumer $onDone, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$onDone = $onDone;
@@ -270,7 +270,7 @@ public final class CertificateRenewalModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CertificateRenewalModel.updateHsm$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CertificateRenewalModel.updateHsm$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Either invokeSuspend$lambda$1(CertificateRenewalModel this$0, UpdateableSecurityModule it) {
@@ -312,7 +312,7 @@ public final class CertificateRenewalModel extends BdModel {
          final Either<ErrorResult, Unit> $result;
          final Consumer<LicenseRenewState> $onDone;
 
-         $1(Either<ErrorResult, Unit> $result, Consumer<LicenseRenewState> $onDone, Continuation<? super CertificateRenewalModel.updateHsm$1.$1> $completion) {
+         $1(Either $result, Consumer $onDone, Continuation $completion) {
             super(2, $completion);
             this.$result = $result;
             this.$onDone = $onDone;
@@ -341,7 +341,7 @@ public final class CertificateRenewalModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CertificateRenewalModel.updateHsm$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CertificateRenewalModel.updateHsm$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          private static final void invokeSuspend$lambda$0(Consumer $onDone, ErrorResult e) {

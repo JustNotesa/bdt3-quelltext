@@ -196,7 +196,9 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
             "invoke"
       }
    )
-   static final class get$1 extends Lambda implements Function1<HsmDriver<?>, Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>> {
+   static final class get$1
+      extends Lambda<Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>>
+      implements Function1<HsmDriver<?>, Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>> {
       public static final HsmSecurityModuleModule.get$1 INSTANCE = new HsmSecurityModuleModule.get$1();
 
       get$1() {
@@ -224,7 +226,7 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
             "invoke"
       }
    )
-   static final class get$2 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, SecurityModuleDriver> {
+   static final class get$2 extends Lambda<SecurityModuleDriver> implements Function1<HsmDriver<? extends Session>.WithSession, SecurityModuleDriver> {
       public static final HsmSecurityModuleModule.get$2 INSTANCE = new HsmSecurityModuleModule.get$2();
 
       get$2() {

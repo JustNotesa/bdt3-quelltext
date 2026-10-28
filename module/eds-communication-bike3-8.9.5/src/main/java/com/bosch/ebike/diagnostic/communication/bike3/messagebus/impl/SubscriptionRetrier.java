@@ -1275,7 +1275,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      checkTimeouts$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.checkTimeouts$1> $completion) {
+      checkTimeouts$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1306,7 +1306,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      getRetryRequest$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.getRetryRequest$1> $completion) {
+      getRetryRequest$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1336,7 +1336,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      getRetrySubscriptionMessage$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.getRetrySubscriptionMessage$1> $completion) {
+      getRetrySubscriptionMessage$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1369,7 +1369,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      handleSubscribeResponse$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.handleSubscribeResponse$1> $completion) {
+      handleSubscribeResponse$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1400,7 +1400,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      processSubscriptionMessage$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.processSubscriptionMessage$1> $completion) {
+      processSubscriptionMessage$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1432,7 +1432,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      subscriptionLoop$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.subscriptionLoop$1> $completion) {
+      subscriptionLoop$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1463,7 +1463,7 @@ public final class SubscriptionRetrier {
       final SubscriptionRetrier this$0;
       int label;
 
-      timeoutCheckLoop$1(SubscriptionRetrier this$0, Continuation<? super SubscriptionRetrier.timeoutCheckLoop$1> $completion) {
+      timeoutCheckLoop$1(SubscriptionRetrier this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

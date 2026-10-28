@@ -169,7 +169,7 @@ public final class ProcessUtilsImpl implements ProcessUtils {
       final ProcessUtilsImpl this$0;
       int label;
 
-      runCommand$1(ProcessUtilsImpl this$0, Continuation<? super ProcessUtilsImpl.runCommand$1> $completion) {
+      runCommand$1(ProcessUtilsImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -204,7 +204,7 @@ public final class ProcessUtilsImpl implements ProcessUtils {
       final Process $p;
       final long $timeoutMs;
 
-      runCommand$queryFinished$1(Process $p, long $timeoutMs, Continuation<? super ProcessUtilsImpl.runCommand$queryFinished$1> $completion) {
+      runCommand$queryFinished$1(Process $p, long $timeoutMs, Continuation $completion) {
          super(2, $completion);
          this.$p = $p;
          this.$timeoutMs = $timeoutMs;
@@ -231,7 +231,7 @@ public final class ProcessUtilsImpl implements ProcessUtils {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((ProcessUtilsImpl.runCommand$queryFinished$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProcessUtilsImpl.runCommand$queryFinished$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

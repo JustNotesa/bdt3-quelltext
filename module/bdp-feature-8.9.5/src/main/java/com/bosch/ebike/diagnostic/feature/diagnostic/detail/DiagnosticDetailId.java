@@ -3739,7 +3739,7 @@ public abstract sealed class DiagnosticDetailId<T>
       d2 = {"com/bosch/ebike/diagnostic/feature/diagnostic/detail/DiagnosticDetailId$type$1", "Lcom/google/common/reflect/TypeToken;", "bdp-feature"}
    )
    public static final class type$1<T> extends TypeToken<T> {
-      type$1(Class<DiagnosticDetailId<T>> $super_call_param$1) {
+      type$1(Class $super_call_param$1) {
          super($super_call_param$1);
       }
    }

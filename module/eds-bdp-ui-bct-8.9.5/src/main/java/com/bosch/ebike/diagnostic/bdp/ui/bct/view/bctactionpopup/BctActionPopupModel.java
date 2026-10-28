@@ -234,7 +234,7 @@ public final class BctActionPopupModel extends BdModel {
       int I$0;
       final BctActionPopupModel this$0;
 
-      startSubscriptions$1(BctActionPopupModel $receiver, Continuation<? super BctActionPopupModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(BctActionPopupModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -275,7 +275,7 @@ public final class BctActionPopupModel extends BdModel {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctActionPopupModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctActionPopupModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -299,7 +299,7 @@ public final class BctActionPopupModel extends BdModel {
          final BctActionPopupModel this$0;
          final int $it;
 
-         $1(BctActionPopupModel $receiver, int $it, Continuation<? super BctActionPopupModel.startSubscriptions$1.$1> $completion) {
+         $1(BctActionPopupModel $receiver, int $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -329,7 +329,7 @@ public final class BctActionPopupModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctActionPopupModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctActionPopupModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -355,7 +355,7 @@ public final class BctActionPopupModel extends BdModel {
       int I$0;
       final BctActionPopupModel this$0;
 
-      startSubscriptions$2(BctActionPopupModel $receiver, Continuation<? super BctActionPopupModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(BctActionPopupModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -396,7 +396,7 @@ public final class BctActionPopupModel extends BdModel {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctActionPopupModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctActionPopupModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -420,7 +420,7 @@ public final class BctActionPopupModel extends BdModel {
          final BctActionPopupModel this$0;
          final int $it;
 
-         $1(BctActionPopupModel $receiver, int $it, Continuation<? super BctActionPopupModel.startSubscriptions$2.$1> $completion) {
+         $1(BctActionPopupModel $receiver, int $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -449,7 +449,7 @@ public final class BctActionPopupModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctActionPopupModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctActionPopupModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -475,7 +475,7 @@ public final class BctActionPopupModel extends BdModel {
       Object L$0;
       final BctActionPopupModel this$0;
 
-      startSubscriptions$3(BctActionPopupModel $receiver, Continuation<? super BctActionPopupModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(BctActionPopupModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -516,7 +516,7 @@ public final class BctActionPopupModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BctStatusInfo p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctActionPopupModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctActionPopupModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -540,7 +540,7 @@ public final class BctActionPopupModel extends BdModel {
          final BctActionPopupModel this$0;
          final BctStatusInfo $it;
 
-         $1(BctActionPopupModel $receiver, BctStatusInfo $it, Continuation<? super BctActionPopupModel.startSubscriptions$3.$1> $completion) {
+         $1(BctActionPopupModel $receiver, BctStatusInfo $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -568,7 +568,7 @@ public final class BctActionPopupModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctActionPopupModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctActionPopupModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -594,7 +594,7 @@ public final class BctActionPopupModel extends BdModel {
       Object L$0;
       final BctActionPopupModel this$0;
 
-      startSubscriptions$4(BctActionPopupModel $receiver, Continuation<? super BctActionPopupModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(BctActionPopupModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -635,7 +635,7 @@ public final class BctActionPopupModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BbpDetails p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctActionPopupModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctActionPopupModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -659,7 +659,7 @@ public final class BctActionPopupModel extends BdModel {
          final BctActionPopupModel this$0;
          final BbpDetails $it;
 
-         $1(BctActionPopupModel $receiver, BbpDetails $it, Continuation<? super BctActionPopupModel.startSubscriptions$4.$1> $completion) {
+         $1(BctActionPopupModel $receiver, BbpDetails $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -687,7 +687,7 @@ public final class BctActionPopupModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctActionPopupModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctActionPopupModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

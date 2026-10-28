@@ -210,7 +210,7 @@ public final class Bes2BbpTwoFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BB
       final Bes2BbpTwoFlashAdapter this$0;
       int label;
 
-      restartAfterProgramming$1(Bes2BbpTwoFlashAdapter this$0, Continuation<? super Bes2BbpTwoFlashAdapter.restartAfterProgramming$1> $completion) {
+      restartAfterProgramming$1(Bes2BbpTwoFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

@@ -278,9 +278,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    @Nullable
    @Override
    public <T> Object write(@NotNull Bes2UdsDataPoint.IWritable<T> dp, @NotNull T value, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
-      return this.withLock(
-         (Function1<? super Continuation<? super Either<ErrorResult, Unit>>, ? extends Object>)(new Bes2Gateway.write$2<>(this, dp, value, null)), $completion
-      );
+      return this.withLock(new Bes2Gateway.write$2(this, dp, value, null), $completion);
    }
 
    @Nullable
@@ -736,7 +734,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2UdsDataPoint.ICallable<A, R> $dp;
       final A $arg;
 
-      call$2(Bes2Gateway $receiver, Bes2UdsDataPoint.ICallable<A, R> $dp, A $arg, Continuation<? super Bes2Gateway.call$2> $completion) {
+      call$2(Bes2Gateway $receiver, Bes2UdsDataPoint.ICallable $dp, Object $arg, Continuation $completion) {
          super(1, $completion);
          this.this$0 = $receiver;
          this.$dp = $dp;
@@ -775,12 +773,12 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       @NotNull
       @Override
       public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
-         return new Bes2Gateway.call$2<>(this.this$0, this.$dp, this.$arg, $completion);
+         return new Bes2Gateway.call$2(this.this$0, this.$dp, this.$arg, $completion);
       }
 
       @Nullable
       public final Object invoke(@Nullable Continuation<? super Either<ErrorResult, R>> p1) {
-         return ((Bes2Gateway.call$2)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Gateway.call$2)(Object)this.create(p1)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -801,7 +799,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2Gateway this$0;
       int label;
 
-      callPriority$1(Bes2Gateway this$0, Continuation<? super Bes2Gateway.callPriority$1> $completion) {
+      callPriority$1(Bes2Gateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -836,7 +834,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2Gateway this$0;
       final Bes2UdsDataPoint.IReadable<T> $dp;
 
-      read$2(Bes2Gateway $receiver, Bes2UdsDataPoint.IReadable<T> $dp, Continuation<? super Bes2Gateway.read$2> $completion) {
+      read$2(Bes2Gateway $receiver, Bes2UdsDataPoint.IReadable $dp, Continuation $completion) {
          super(1, $completion);
          this.this$0 = $receiver;
          this.$dp = $dp;
@@ -873,12 +871,12 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       @NotNull
       @Override
       public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
-         return new Bes2Gateway.read$2<>(this.this$0, this.$dp, $completion);
+         return new Bes2Gateway.read$2(this.this$0, this.$dp, $completion);
       }
 
       @Nullable
       public final Object invoke(@Nullable Continuation<? super Either<ErrorResult, T>> p1) {
-         return ((Bes2Gateway.read$2)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Gateway.read$2)(Object)this.create(p1)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -899,7 +897,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2Gateway this$0;
       int label;
 
-      readPriority$1(Bes2Gateway this$0, Continuation<? super Bes2Gateway.readPriority$1> $completion) {
+      readPriority$1(Bes2Gateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -930,7 +928,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2Gateway this$0;
       int label;
 
-      withLock$1(Bes2Gateway this$0, Continuation<? super Bes2Gateway.withLock$1> $completion) {
+      withLock$1(Bes2Gateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -966,7 +964,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2UdsDataPoint.IWritable<T> $dp;
       final T $value;
 
-      write$2(Bes2Gateway $receiver, Bes2UdsDataPoint.IWritable<T> $dp, T $value, Continuation<? super Bes2Gateway.write$2> $completion) {
+      write$2(Bes2Gateway $receiver, Bes2UdsDataPoint.IWritable $dp, Object $value, Continuation $completion) {
          super(1, $completion);
          this.this$0 = $receiver;
          this.$dp = $dp;
@@ -1005,12 +1003,12 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       @NotNull
       @Override
       public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
-         return new Bes2Gateway.write$2<>(this.this$0, this.$dp, this.$value, $completion);
+         return new Bes2Gateway.write$2(this.this$0, this.$dp, this.$value, $completion);
       }
 
       @Nullable
       public final Object invoke(@Nullable Continuation<? super Either<ErrorResult, Unit>> p1) {
-         return ((Bes2Gateway.write$2)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2Gateway.write$2)(Object)this.create(p1)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1031,7 +1029,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       final Bes2Gateway this$0;
       int label;
 
-      writePriority$1(Bes2Gateway this$0, Continuation<? super Bes2Gateway.writePriority$1> $completion) {
+      writePriority$1(Bes2Gateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

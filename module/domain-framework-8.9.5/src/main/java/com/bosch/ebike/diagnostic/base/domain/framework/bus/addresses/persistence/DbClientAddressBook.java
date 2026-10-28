@@ -70,8 +70,8 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
 
    public DbClientAddressBook(long id) {
       this.id = id;
-      this.address$delegate = LazyKt.lazy(new DbClientAddressBook.address$2<>(this));
-      this.DataPoints$delegate = LazyKt.lazy(new DbClientAddressBook.DataPoints$2<>(this));
+      this.address$delegate = LazyKt.lazy(new DbClientAddressBook.address$2(this));
+      this.DataPoints$delegate = LazyKt.lazy(new DbClientAddressBook.DataPoints$2(this));
       this.Methods$delegate = LazyKt.lazy(new DbClientAddressBook.Methods$2<>(this));
       this.Events$delegate = LazyKt.lazy(DbClientAddressBook.Events$2.INSTANCE);
    }
@@ -118,10 +118,12 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
             "invoke"
       }
    )
-   static final class DataPoints$2<BeanType extends DatabaseObject> extends Lambda implements Function0<DbClientAddressBook.DbClientDataPoints> {
+   static final class DataPoints$2<BeanType extends DatabaseObject>
+      extends Lambda<DbClientAddressBook.DbClientDataPoints>
+      implements Function0<DbClientAddressBook.DbClientDataPoints> {
       final DbClientAddressBook<BeanType> this$0;
 
-      DataPoints$2(DbClientAddressBook<BeanType> $receiver) {
+      DataPoints$2(DbClientAddressBook $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -207,7 +209,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class Created$1 extends DataPoint<Timestamp> {
          private final URI baseAddress;
 
-         Created$1(DbClientAddressBook<?> $base) {
+         Created$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("Created/");
          }
 
@@ -237,7 +239,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class DbChecksum$1 extends DataPoint<Long> {
          private final URI baseAddress;
 
-         DbChecksum$1(DbClientAddressBook<?> $base) {
+         DbChecksum$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("DbChecksum/");
          }
 
@@ -267,7 +269,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class Modified$1 extends DataPoint<Timestamp> {
          private final URI baseAddress;
 
-         Modified$1(DbClientAddressBook<?> $base) {
+         Modified$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("Modified/");
          }
 
@@ -410,7 +412,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class GetBean$1<BeanType extends DatabaseObject> extends Method<Unit, BeanType> {
          private final URI baseAddress;
 
-         GetBean$1(DbClientAddressBook<BeanType> $base) {
+         GetBean$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("GetBean/");
          }
 
@@ -440,7 +442,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class LoadFromDb$1<BeanType extends DatabaseObject> extends Method<Unit, BeanType> {
          private final URI baseAddress;
 
-         LoadFromDb$1(DbClientAddressBook<BeanType> $base) {
+         LoadFromDb$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("LoadFromDb/");
          }
 
@@ -469,7 +471,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class SetBean$1<BeanType extends DatabaseObject> extends Method<BeanType, BeanType> {
          private final URI baseAddress;
 
-         SetBean$1(DbClientAddressBook<BeanType> $base) {
+         SetBean$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("SetBean/");
          }
 
@@ -499,7 +501,7 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
       public static final class SetBeanWithoutDbUpdate$1<BeanType extends DatabaseObject> extends Method<BeanType, Unit> {
          private final URI baseAddress;
 
-         SetBeanWithoutDbUpdate$1(DbClientAddressBook<BeanType> $base) {
+         SetBeanWithoutDbUpdate$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("SetBeanWithoutDbUpdate/");
          }
 
@@ -523,7 +525,9 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
             "invoke"
       }
    )
-   static final class Events$2<BeanType extends DatabaseObject> extends Lambda implements Function0<DbClientAddressBook.DbClientEvents<BeanType>> {
+   static final class Events$2<BeanType extends DatabaseObject>
+      extends Lambda<DbClientAddressBook.DbClientEvents<BeanType>>
+      implements Function0<DbClientAddressBook.DbClientEvents<BeanType>> {
       public static final DbClientAddressBook.Events$2 INSTANCE = new DbClientAddressBook.Events$2();
 
       Events$2() {
@@ -549,10 +553,12 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
             "invoke"
       }
    )
-   static final class Methods$2<BeanType extends DatabaseObject> extends Lambda implements Function0<DbClientAddressBook.DbClientMethods<BeanType>> {
+   static final class Methods$2<BeanType extends DatabaseObject>
+      extends Lambda<DbClientAddressBook.DbClientMethods<BeanType>>
+      implements Function0<DbClientAddressBook.DbClientMethods<BeanType>> {
       final DbClientAddressBook<BeanType> this$0;
 
-      Methods$2(DbClientAddressBook<BeanType> $receiver) {
+      Methods$2(DbClientAddressBook $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -576,10 +582,10 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
             "invoke"
       }
    )
-   static final class address$2<BeanType extends DatabaseObject> extends Lambda implements Function0<URI> {
+   static final class address$2<BeanType extends DatabaseObject> extends Lambda<URI> implements Function0<URI> {
       final DbClientAddressBook<BeanType> this$0;
 
-      address$2(DbClientAddressBook<BeanType> $receiver) {
+      address$2(DbClientAddressBook $receiver) {
          super(0);
          this.this$0 = $receiver;
       }

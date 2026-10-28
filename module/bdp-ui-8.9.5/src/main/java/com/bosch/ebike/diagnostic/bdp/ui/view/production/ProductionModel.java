@@ -230,7 +230,7 @@ public final class ProductionModel extends BdModel {
       int label;
       final ProductionModel this$0;
 
-      setMainUseCaseToProduction$1(ProductionModel $receiver, Continuation<? super ProductionModel.setMainUseCaseToProduction$1> $completion) {
+      setMainUseCaseToProduction$1(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -257,7 +257,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.setMainUseCaseToProduction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.setMainUseCaseToProduction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -284,9 +284,7 @@ public final class ProductionModel extends BdModel {
       private Object L$0;
       final ProductionModel this$0;
 
-      startAutoCloseOnConnectNewBikeSubscription$1(
-         ProductionModel $receiver, Continuation<? super ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1> $completion
-      ) {
+      startAutoCloseOnConnectNewBikeSubscription$1(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -328,7 +326,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -351,7 +349,7 @@ public final class ProductionModel extends BdModel {
          int label;
          final ProductionModel this$0;
 
-         $1(ProductionModel $receiver, Continuation<? super ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1> $completion) {
+         $1(ProductionModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -377,7 +375,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super String> p2) {
-            return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -402,7 +400,7 @@ public final class ProductionModel extends BdModel {
          Object L$0;
          final ProductionModel this$0;
 
-         $2(ProductionModel $receiver, Continuation<? super ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2> $completion) {
+         $2(ProductionModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -461,7 +459,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -487,7 +485,7 @@ public final class ProductionModel extends BdModel {
       boolean Z$0;
       final ProductionModel this$0;
 
-      startSubscriptions$1(ProductionModel $receiver, Continuation<? super ProductionModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -528,7 +526,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -552,7 +550,7 @@ public final class ProductionModel extends BdModel {
          final ProductionModel this$0;
          final boolean $it;
 
-         $1(ProductionModel $receiver, boolean $it, Continuation<? super ProductionModel.startSubscriptions$1.$1> $completion) {
+         $1(ProductionModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -580,7 +578,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductionModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -606,7 +604,7 @@ public final class ProductionModel extends BdModel {
       Object L$0;
       final ProductionModel this$0;
 
-      startSubscriptions$2(ProductionModel $receiver, Continuation<? super ProductionModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -647,7 +645,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull List<? extends Diagnosable> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -671,7 +669,7 @@ public final class ProductionModel extends BdModel {
          final ProductionModel this$0;
          final List<Diagnosable> $it;
 
-         $1(ProductionModel $receiver, List<? extends Diagnosable> $it, Continuation<? super ProductionModel.startSubscriptions$2.$1> $completion) {
+         $1(ProductionModel $receiver, List $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -699,7 +697,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductionModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -724,7 +722,7 @@ public final class ProductionModel extends BdModel {
       int label;
       final ProductionModel this$0;
 
-      startSubscriptions$3(ProductionModel $receiver, Continuation<? super ProductionModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -752,7 +750,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((ProductionModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -777,7 +775,7 @@ public final class ProductionModel extends BdModel {
       boolean Z$0;
       final ProductionModel this$0;
 
-      startSubscriptions$4(ProductionModel $receiver, Continuation<? super ProductionModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -818,7 +816,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -842,7 +840,7 @@ public final class ProductionModel extends BdModel {
          final ProductionModel this$0;
          final boolean $it;
 
-         $1(ProductionModel $receiver, boolean $it, Continuation<? super ProductionModel.startSubscriptions$4.$1> $completion) {
+         $1(ProductionModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -870,7 +868,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductionModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -896,7 +894,7 @@ public final class ProductionModel extends BdModel {
       Object L$0;
       final ProductionModel this$0;
 
-      startSubscriptions$5(ProductionModel $receiver, Continuation<? super ProductionModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(ProductionModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -937,7 +935,7 @@ public final class ProductionModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Bes3BikeUpdate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -961,7 +959,7 @@ public final class ProductionModel extends BdModel {
          final ProductionModel this$0;
          final Bes3BikeUpdate $it;
 
-         $1(ProductionModel $receiver, Bes3BikeUpdate $it, Continuation<? super ProductionModel.startSubscriptions$5.$1> $completion) {
+         $1(ProductionModel $receiver, Bes3BikeUpdate $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -989,7 +987,7 @@ public final class ProductionModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ProductionModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ProductionModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

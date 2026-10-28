@@ -35,7 +35,7 @@ import org.jetbrains.annotations.NotNull;
 )
 public abstract class DbChildClientAddressBook<BeanType extends ChildObject> extends DbClientAddressBook<BeanType> {
    @NotNull
-   private final Lazy DataPoints$delegate = LazyKt.lazy(new DbChildClientAddressBook.DataPoints$2<>(this));
+   private final Lazy DataPoints$delegate = LazyKt.lazy(new DbChildClientAddressBook.DataPoints$2(this));
 
    public DbChildClientAddressBook(long id) {
       super(id);
@@ -60,10 +60,12 @@ public abstract class DbChildClientAddressBook<BeanType extends ChildObject> ext
             "invoke"
       }
    )
-   static final class DataPoints$2<BeanType extends ChildObject> extends Lambda implements Function0<DbChildClientAddressBook.DbChildClientDataPoints> {
+   static final class DataPoints$2<BeanType extends ChildObject>
+      extends Lambda<DbChildClientAddressBook.DbChildClientDataPoints>
+      implements Function0<DbChildClientAddressBook.DbChildClientDataPoints> {
       final DbChildClientAddressBook<BeanType> this$0;
 
-      DataPoints$2(DbChildClientAddressBook<BeanType> $receiver) {
+      DataPoints$2(DbChildClientAddressBook $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -128,7 +130,7 @@ public abstract class DbChildClientAddressBook<BeanType extends ChildObject> ext
       public static final class ParentId$1 extends WritableDataPoint<Long> {
          private final URI baseAddress;
 
-         ParentId$1(DbClientAddressBook<?> $base) {
+         ParentId$1(DbClientAddressBook $base) {
             this.baseAddress = $base.getAddress().resolve("ParentId/");
          }
 

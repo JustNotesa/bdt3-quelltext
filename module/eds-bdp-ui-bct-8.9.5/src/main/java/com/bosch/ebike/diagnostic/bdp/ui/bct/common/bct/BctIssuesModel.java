@@ -197,7 +197,7 @@ public final class BctIssuesModel extends BdModel {
       final BctIssuesModel this$0;
       final List<BctIssue> $it;
 
-      getBctActionIssues$2$1(BctIssuesModel $receiver, List<BctIssue> $it, Continuation<? super BctIssuesModel.getBctActionIssues$2$1> $completion) {
+      getBctActionIssues$2$1(BctIssuesModel $receiver, List $it, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$it = $it;
@@ -225,7 +225,7 @@ public final class BctIssuesModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctIssuesModel.getBctActionIssues$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctIssuesModel.getBctActionIssues$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -250,7 +250,7 @@ public final class BctIssuesModel extends BdModel {
       Object L$0;
       final BctIssuesModel this$0;
 
-      startSubscriptions$1(BctIssuesModel $receiver, Continuation<? super BctIssuesModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(BctIssuesModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -291,7 +291,7 @@ public final class BctIssuesModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull List<BctIssue> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctIssuesModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctIssuesModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -315,7 +315,7 @@ public final class BctIssuesModel extends BdModel {
          final BctIssuesModel this$0;
          final List<BctIssue> $it;
 
-         $1(BctIssuesModel $receiver, List<BctIssue> $it, Continuation<? super BctIssuesModel.startSubscriptions$1.$1> $completion) {
+         $1(BctIssuesModel $receiver, List $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -343,7 +343,7 @@ public final class BctIssuesModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctIssuesModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctIssuesModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -369,7 +369,7 @@ public final class BctIssuesModel extends BdModel {
       Object L$0;
       final BctIssuesModel this$0;
 
-      startSubscriptions$2(BctIssuesModel $receiver, Continuation<? super BctIssuesModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(BctIssuesModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -399,7 +399,7 @@ public final class BctIssuesModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BctStatusInfo p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctIssuesModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctIssuesModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

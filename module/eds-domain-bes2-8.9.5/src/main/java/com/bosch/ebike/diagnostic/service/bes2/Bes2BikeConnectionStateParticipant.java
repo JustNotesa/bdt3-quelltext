@@ -95,7 +95,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       Object L$0;
       final Bes2BikeConnectionStateParticipant this$0;
 
-      doInit$1$1(Bes2BikeConnectionStateParticipant $receiver, Continuation<? super Bes2BikeConnectionStateParticipant.doInit$1$1> $completion) {
+      doInit$1$1(Bes2BikeConnectionStateParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -125,7 +125,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
 
       @Nullable
       public final Object invoke(@Nullable Short p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeConnectionStateParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeConnectionStateParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -150,7 +150,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       boolean Z$0;
       final Bes2BikeConnectionStateParticipant this$0;
 
-      doInit$1$2(Bes2BikeConnectionStateParticipant $receiver, Continuation<? super Bes2BikeConnectionStateParticipant.doInit$1$2> $completion) {
+      doInit$1$2(Bes2BikeConnectionStateParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -180,7 +180,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeConnectionStateParticipant.doInit$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeConnectionStateParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

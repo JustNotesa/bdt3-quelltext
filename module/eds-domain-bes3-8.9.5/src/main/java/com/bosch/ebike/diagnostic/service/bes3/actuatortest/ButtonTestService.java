@@ -207,7 +207,7 @@ public final class ButtonTestService extends AbstractService {
       final ButtonTestService this$0;
       int label;
 
-      getPeripheralForButtonDevice$1(ButtonTestService this$0, Continuation<? super ButtonTestService.getPeripheralForButtonDevice$1> $completion) {
+      getPeripheralForButtonDevice$1(ButtonTestService this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

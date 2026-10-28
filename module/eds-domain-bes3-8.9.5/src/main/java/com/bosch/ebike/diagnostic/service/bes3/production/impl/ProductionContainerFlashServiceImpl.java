@@ -1318,7 +1318,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             "invoke"
       }
    )
-   static final class writeManufactureLogEntry$1 extends Lambda implements Function1<Either<ErrorResult, Unit>, Unit> {
+   static final class writeManufactureLogEntry$1 extends Lambda<Unit> implements Function1<Either<ErrorResult, Unit>, Unit> {
       public static final ProductionContainerFlashServiceImpl.writeManufactureLogEntry$1 INSTANCE = new ProductionContainerFlashServiceImpl.writeManufactureLogEntry$1();
 
       writeManufactureLogEntry$1() {

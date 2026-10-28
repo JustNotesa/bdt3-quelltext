@@ -142,7 +142,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
       private Object L$0;
       final UnsavedServicesPopupManagerModel this$0;
 
-      startSubscriptions$1(UnsavedServicesPopupManagerModel $receiver, Continuation<? super UnsavedServicesPopupManagerModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(UnsavedServicesPopupManagerModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -200,7 +200,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UnsavedServicesPopupManagerModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UnsavedServicesPopupManagerModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -226,7 +226,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          Object L$0;
          boolean Z$0;
 
-         $1(Continuation<? super UnsavedServicesPopupManagerModel.startSubscriptions$1.$1> $completion) {
+         $1(Continuation $completion) {
             super(3, $completion);
          }
 
@@ -275,7 +275,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          Object L$0;
          final UnsavedServicesPopupManagerModel this$0;
 
-         $2(UnsavedServicesPopupManagerModel $receiver, Continuation<? super UnsavedServicesPopupManagerModel.startSubscriptions$1.$2> $completion) {
+         $2(UnsavedServicesPopupManagerModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -312,7 +312,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull Pair<Bes3BikeUpdate, Boolean> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -337,7 +337,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          Object L$0;
          final UnsavedServicesPopupManagerModel this$0;
 
-         $3(UnsavedServicesPopupManagerModel $receiver, Continuation<? super UnsavedServicesPopupManagerModel.startSubscriptions$1.$3> $completion) {
+         $3(UnsavedServicesPopupManagerModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -369,7 +369,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@Nullable List<ServiceBookEntry> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -394,7 +394,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          Object L$0;
          final UnsavedServicesPopupManagerModel this$0;
 
-         $4(UnsavedServicesPopupManagerModel $receiver, Continuation<? super UnsavedServicesPopupManagerModel.startSubscriptions$1.$4> $completion) {
+         $4(UnsavedServicesPopupManagerModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -426,7 +426,7 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@Nullable List<ServiceBookEntry> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((UnsavedServicesPopupManagerModel.startSubscriptions$1.$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

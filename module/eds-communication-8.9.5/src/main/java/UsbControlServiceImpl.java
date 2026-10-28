@@ -474,11 +474,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       final UsbControlServiceImpl this$0;
       final UsbEventData $usbData;
 
-      createDeviceConnectionStateListener$l$1$1(
-         UsbControlServiceImpl $receiver,
-         UsbEventData $usbData,
-         Continuation<? super UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$1> $completion
-      ) {
+      createDeviceConnectionStateListener$l$1$1(UsbControlServiceImpl $receiver, UsbEventData $usbData, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$usbData = $usbData;
@@ -517,7 +513,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -542,11 +538,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       final UsbControlServiceImpl this$0;
       final UsbEventData $usbData;
 
-      createDeviceConnectionStateListener$l$1$2(
-         UsbControlServiceImpl $receiver,
-         UsbEventData $usbData,
-         Continuation<? super UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$2> $completion
-      ) {
+      createDeviceConnectionStateListener$l$1$2(UsbControlServiceImpl $receiver, UsbEventData $usbData, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$usbData = $usbData;
@@ -585,7 +577,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -603,7 +595,9 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             "invoke"
       }
    )
-   static final class getUsbDevices$1$1 extends Lambda implements Function1<String, Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>> {
+   static final class getUsbDevices$1$1
+      extends Lambda<Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>>
+      implements Function1<String, Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>> {
       final UsbControlServiceImpl this$0;
 
       getUsbDevices$1$1(UsbControlServiceImpl $receiver) {
@@ -644,7 +638,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             "(Lkotlin/Pair;)Ljava/lang/Boolean;"
       }
    )
-   static final class getUsbDevices$1$2 extends Lambda implements Function1<Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>, Boolean> {
+   static final class getUsbDevices$1$2 extends Lambda<Boolean> implements Function1<Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>, Boolean> {
       final UsbControlServiceImpl this$0;
       final String $guid;
       final UsbDevice.DeviceType $deviceType;
@@ -679,7 +673,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             "invoke"
       }
    )
-   static final class getUsbDevices$1$3 extends Lambda implements Function1<Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>, UsbDevice> {
+   static final class getUsbDevices$1$3 extends Lambda<UsbDevice> implements Function1<Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo>, UsbDevice> {
       final UsbDevice.DeviceType $deviceType;
 
       getUsbDevices$1$3(UsbDevice.DeviceType $deviceType) {
@@ -707,7 +701,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/impl/winusb/WinUsbJna$UsbDeviceInfo;", "path", "", "invoke"}
    )
-   static final class getUsbSerialNumbers$1$1 extends Lambda implements Function1<String, WinUsbJna.UsbDeviceInfo> {
+   static final class getUsbSerialNumbers$1$1 extends Lambda<WinUsbJna.UsbDeviceInfo> implements Function1<String, WinUsbJna.UsbDeviceInfo> {
       final UsbControlServiceImpl this$0;
 
       getUsbSerialNumbers$1$1(UsbControlServiceImpl $receiver) {
@@ -736,7 +730,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             "(Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/impl/winusb/WinUsbJna$UsbDeviceInfo;)Ljava/lang/Boolean;"
       }
    )
-   static final class getUsbSerialNumbers$1$2 extends Lambda implements Function1<WinUsbJna.UsbDeviceInfo, Boolean> {
+   static final class getUsbSerialNumbers$1$2 extends Lambda<Boolean> implements Function1<WinUsbJna.UsbDeviceInfo, Boolean> {
       final short $vid;
       final short $pid;
 
@@ -767,7 +761,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             "invoke"
       }
    )
-   static final class getUsbSerialNumbers$1$3 extends Lambda implements Function1<WinUsbJna.UsbDeviceInfo, String> {
+   static final class getUsbSerialNumbers$1$3 extends Lambda<String> implements Function1<WinUsbJna.UsbDeviceInfo, String> {
       public static final UsbControlServiceImpl.getUsbSerialNumbers$1$3 INSTANCE = new UsbControlServiceImpl.getUsbSerialNumbers$1$3();
 
       getUsbSerialNumbers$1$3() {

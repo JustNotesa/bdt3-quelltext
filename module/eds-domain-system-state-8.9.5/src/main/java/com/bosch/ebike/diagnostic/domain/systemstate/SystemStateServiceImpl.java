@@ -194,7 +194,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       Object L$0;
       final SystemStateServiceImpl this$0;
 
-      doInit$1(SystemStateServiceImpl $receiver, Continuation<? super SystemStateServiceImpl.doInit$1> $completion) {
+      doInit$1(SystemStateServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -224,7 +224,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemStateServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemStateServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -249,7 +249,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       Object L$0;
       final SystemStateServiceImpl this$0;
 
-      doInit$2(SystemStateServiceImpl $receiver, Continuation<? super SystemStateServiceImpl.doInit$2> $completion) {
+      doInit$2(SystemStateServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -279,7 +279,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemStateServiceImpl.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemStateServiceImpl.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -304,7 +304,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       Object L$0;
       final SystemStateServiceImpl this$0;
 
-      doInit$3(SystemStateServiceImpl $receiver, Continuation<? super SystemStateServiceImpl.doInit$3> $completion) {
+      doInit$3(SystemStateServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -334,7 +334,7 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
 
       @Nullable
       public final Object invoke(@Nullable RoleType p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemStateServiceImpl.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemStateServiceImpl.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

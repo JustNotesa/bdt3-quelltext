@@ -245,7 +245,7 @@ public final class BoschBleDevice extends BleDevice {
             "invoke"
       }
    )
-   static final class DataPoints$2 extends Lambda implements Function0<BoschBleDevice.BoschBleDeviceDataPoints> {
+   static final class DataPoints$2 extends Lambda<BoschBleDevice.BoschBleDeviceDataPoints> implements Function0<BoschBleDevice.BoschBleDeviceDataPoints> {
       final BoschBleDevice this$0;
 
       DataPoints$2(BoschBleDevice $receiver) {

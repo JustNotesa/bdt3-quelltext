@@ -389,7 +389,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object L$0;
       Object L$1;
 
-      doInit$1(Continuation<? super ReleaseSetServiceBes2.doInit$1> $completion) {
+      doInit$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -459,7 +459,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object L$1;
       final ReleaseSetServiceBes2 this$0;
 
-      doInit$2(ReleaseSetServiceBes2 $receiver, Continuation<? super ReleaseSetServiceBes2.doInit$2> $completion) {
+      doInit$2(ReleaseSetServiceBes2 $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -598,7 +598,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object L$0;
       final ReleaseSetServiceBes2 this$0;
 
-      doInit$3(ReleaseSetServiceBes2 $receiver, Continuation<? super ReleaseSetServiceBes2.doInit$3> $completion) {
+      doInit$3(ReleaseSetServiceBes2 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -631,7 +631,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
 
       @Nullable
       public final Object invoke(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ReleaseSetServiceBes2.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ReleaseSetServiceBes2.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(List it) {
@@ -673,7 +673,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object L$2;
       final Bes2Component $it;
 
-      getInfos$1(Bes2Component $it, Continuation<? super ReleaseSetServiceBes2.getInfos$1> $completion) {
+      getInfos$1(Bes2Component $it, Continuation $completion) {
          super(4, $completion);
          this.$it = $it;
       }
@@ -752,7 +752,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       Object L$3;
       final Bes2Component $it;
 
-      getInfos$basicComponentFlow$1(Bes2Component $it, Continuation<? super ReleaseSetServiceBes2.getInfos$basicComponentFlow$1> $completion) {
+      getInfos$basicComponentFlow$1(Bes2Component $it, Continuation $completion) {
          super(5, $completion);
          this.$it = $it;
       }

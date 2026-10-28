@@ -610,7 +610,9 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
             "invoke"
       }
    )
-   static final class getBctActionIssues$1 extends Lambda implements Function1<BctInterface, Either<BctError, List<? extends BctIssue>>> {
+   static final class getBctActionIssues$1
+      extends Lambda<Either<BctError, List<? extends BctIssue>>>
+      implements Function1<BctInterface, Either<BctError, List<? extends BctIssue>>> {
       final BctStatusInfo $status;
 
       getBctActionIssues$1(BctStatusInfo $status) {

@@ -114,7 +114,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
       private Object L$0;
       final GenerationServiceImpl this$0;
 
-      doInit$1(GenerationServiceImpl $receiver, Continuation<? super GenerationServiceImpl.doInit$1> $completion) {
+      doInit$1(GenerationServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -154,7 +154,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((GenerationServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((GenerationServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -178,7 +178,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
          boolean Z$0;
          boolean Z$1;
 
-         $1(Continuation<? super GenerationServiceImpl.doInit$1.$1> $completion) {
+         $1(Continuation $completion) {
             super(3, $completion);
          }
 
@@ -227,7 +227,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
          Object L$0;
          final GenerationServiceImpl this$0;
 
-         $2(GenerationServiceImpl $receiver, Continuation<? super GenerationServiceImpl.doInit$1.$2> $completion) {
+         $2(GenerationServiceImpl $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -257,7 +257,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
 
          @Nullable
          public final Object invoke(@NotNull BikeGeneration p1, @Nullable Continuation<? super Unit> p2) {
-            return ((GenerationServiceImpl.doInit$1.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((GenerationServiceImpl.doInit$1.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

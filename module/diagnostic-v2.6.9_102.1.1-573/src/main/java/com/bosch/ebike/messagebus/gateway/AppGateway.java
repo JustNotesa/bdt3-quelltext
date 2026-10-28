@@ -462,7 +462,7 @@ public final class AppGateway implements Gateway {
    ) {
       return BuildersKt.withContext(
          this.scope.getCoroutineContext().plus(NonCancellable.INSTANCE),
-         (Function2<? super CoroutineScope, ? super Continuation<? super Result<Object>>, ? extends Object>)(
+         (Function2<? super CoroutineScope, ? super Continuation<? super Result<T>>, ? extends Object>)(
             new AppGateway.sendWriteRequest$2<>(this, dataPoint, value, autoRetry, timeout, maxAttempts, null)
          ),
          $completion
@@ -1248,7 +1248,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      handleMessageFromBroker$1(AppGateway this$0, Continuation<? super AppGateway.handleMessageFromBroker$1> $completion) {
+      handleMessageFromBroker$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1280,7 +1280,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      handleReadMessage$1(AppGateway this$0, Continuation<? super AppGateway.handleReadMessage$1> $completion) {
+      handleReadMessage$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1311,7 +1311,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      handleRpcMessage$1(AppGateway this$0, Continuation<? super AppGateway.handleRpcMessage$1> $completion) {
+      handleRpcMessage$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1343,7 +1343,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      handleSubscribeMessage$1(AppGateway this$0, Continuation<? super AppGateway.handleSubscribeMessage$1> $completion) {
+      handleSubscribeMessage$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1375,7 +1375,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      handleWriteMessage$1(AppGateway this$0, Continuation<? super AppGateway.handleWriteMessage$1> $completion) {
+      handleWriteMessage$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1411,9 +1411,7 @@ public final class AppGateway implements Gateway {
       final DataPoint<T> $dataPoint;
       final AppGateway this$0;
 
-      registerProvider$2(
-         DataPointProvider<T> $provider, DataPoint<T> $dataPoint, AppGateway $receiver, Continuation<? super AppGateway.registerProvider$2> $completion
-      ) {
+      registerProvider$2(DataPointProvider $provider, DataPoint $dataPoint, AppGateway $receiver, Continuation $completion) {
          super(2, $completion);
          this.$provider = $provider;
          this.$dataPoint = $dataPoint;
@@ -1428,7 +1426,7 @@ public final class AppGateway implements Gateway {
             case 0:
                ResultKt.throwOnFailure($result);
                Flow var10000 = ((SubscribableDataPointProvider)this.$provider).getValuePublisher();
-               FlowCollector var10001 = new AppGateway.registerProvider$2.$1<>(this.$dataPoint, this.this$0);
+               FlowCollector var10001 = new AppGateway.registerProvider$2.$1(this.$dataPoint, this.this$0);
                Continuation var10002 = this;
                this.label = 1;
                if (var10000.collect(var10001, var10002) == var2) {
@@ -1448,12 +1446,12 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AppGateway.registerProvider$2<>(this.$provider, this.$dataPoint, this.this$0, $completion);
+         return new AppGateway.registerProvider$2(this.$provider, this.$dataPoint, this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AppGateway.registerProvider$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.registerProvider$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -1467,7 +1465,7 @@ public final class AppGateway implements Gateway {
          final DataPoint<T> $dataPoint;
          final AppGateway this$0;
 
-         $1(DataPoint<T> $dataPoint, AppGateway $receiver) {
+         $1(DataPoint $dataPoint, AppGateway $receiver) {
             this.$dataPoint = $dataPoint;
             this.this$0 = $receiver;
          }
@@ -1514,9 +1512,7 @@ public final class AppGateway implements Gateway {
       final long $timeout;
       final int $maxAttempts;
 
-      sendReadRequest$2(
-         AppGateway $receiver, DataPoint<T> $dataPoint, long $timeout, int $maxAttempts, Continuation<? super AppGateway.sendReadRequest$2> $completion
-      ) {
+      sendReadRequest$2(AppGateway $receiver, DataPoint $dataPoint, long $timeout, int $maxAttempts, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -1634,12 +1630,12 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AppGateway.sendReadRequest$2<>(this.this$0, this.$dataPoint, this.$timeout, this.$maxAttempts, $completion);
+         return new AppGateway.sendReadRequest$2(this.this$0, this.$dataPoint, this.$timeout, this.$maxAttempts, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Result<T>> p2) {
-         return ((AppGateway.sendReadRequest$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.sendReadRequest$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -1649,7 +1645,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -1685,7 +1681,7 @@ public final class AppGateway implements Gateway {
             final AppGateway this$0;
             final RequestMessage $it;
 
-            $1(AppGateway $receiver, RequestMessage $it, Continuation<? super AppGateway.sendReadRequest$2.response$1.$1> $completion) {
+            $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
                super(2, $completion);
                this.this$0 = $receiver;
                this.$it = $it;
@@ -1724,7 +1720,7 @@ public final class AppGateway implements Gateway {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((AppGateway.sendReadRequest$2.response$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((AppGateway.sendReadRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -1757,13 +1753,7 @@ public final class AppGateway implements Gateway {
       final int $maxAttempts;
 
       sendRpcRequest$2(
-         AppGateway $receiver,
-         DataPoint<R> $dataPoint,
-         A $argument,
-         boolean $autoRetry,
-         long $timeout,
-         int $maxAttempts,
-         Continuation<? super AppGateway.sendRpcRequest$2> $completion
+         AppGateway $receiver, DataPoint $dataPoint, Object $argument, boolean $autoRetry, long $timeout, int $maxAttempts, Continuation $completion
       ) {
          super(2, $completion);
          this.this$0 = $receiver;
@@ -1887,12 +1877,12 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AppGateway.sendRpcRequest$2<>(this.this$0, this.$dataPoint, this.$argument, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
+         return new AppGateway.sendRpcRequest$2(this.this$0, this.$dataPoint, this.$argument, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Result<R>> p2) {
-         return ((AppGateway.sendRpcRequest$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.sendRpcRequest$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -1902,7 +1892,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
          d2 = {"<anonymous>", "", "A", "R", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -1938,7 +1928,7 @@ public final class AppGateway implements Gateway {
             final AppGateway this$0;
             final RequestMessage $it;
 
-            $1(AppGateway $receiver, RequestMessage $it, Continuation<? super AppGateway.sendRpcRequest$2.response$1.$1> $completion) {
+            $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
                super(2, $completion);
                this.this$0 = $receiver;
                this.$it = $it;
@@ -1977,7 +1967,7 @@ public final class AppGateway implements Gateway {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((AppGateway.sendRpcRequest$2.response$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((AppGateway.sendRpcRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -2008,7 +1998,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       final DataPoint<T> $dataPoint;
 
-      sendSubscribeRequest$1(AppGateway $receiver, DataPoint<T> $dataPoint, Continuation<? super AppGateway.sendSubscribeRequest$1> $completion) {
+      sendSubscribeRequest$1(AppGateway $receiver, DataPoint $dataPoint, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2026,7 +2016,7 @@ public final class AppGateway implements Gateway {
                $this$callbackFlow = (ProducerScope)this.L$0;
                callback = new AppGateway.sendSubscribeRequest$1.callback$1($this$callbackFlow, null);
                CoroutineContext var10000 = NonCancellable.INSTANCE;
-               Function2 var10001 = new AppGateway.sendSubscribeRequest$1.$1<>(this.this$0, callback, this.$dataPoint, null);
+               Function2 var10001 = new AppGateway.sendSubscribeRequest$1.$1(this.this$0, callback, this.$dataPoint, null);
                Continuation var10002 = this;
                this.L$0 = $this$callbackFlow;
                this.L$1 = callback;
@@ -2058,14 +2048,14 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AppGateway.sendSubscribeRequest$1 var3 = new AppGateway.sendSubscribeRequest$1<>(this.this$0, this.$dataPoint, $completion);
+         AppGateway.sendSubscribeRequest$1 var3 = new AppGateway.sendSubscribeRequest$1(this.this$0, this.$dataPoint, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super NotifyMessage<?>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AppGateway.sendSubscribeRequest$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.sendSubscribeRequest$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2091,12 +2081,7 @@ public final class AppGateway implements Gateway {
          final Function2<NotifyMessage<?>, Continuation<? super Unit>, Object> $callback;
          final DataPoint<T> $dataPoint;
 
-         $1(
-            AppGateway $receiver,
-            Function2<? super NotifyMessage<?>, ? super Continuation<? super Unit>, ? extends Object> $callback,
-            DataPoint<T> $dataPoint,
-            Continuation<? super AppGateway.sendSubscribeRequest$1.$1> $completion
-         ) {
+         $1(AppGateway $receiver, Function2 $callback, DataPoint $dataPoint, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$callback = $callback;
@@ -2190,12 +2175,12 @@ public final class AppGateway implements Gateway {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new AppGateway.sendSubscribeRequest$1.$1<>(this.this$0, this.$callback, this.$dataPoint, $completion);
+            return new AppGateway.sendSubscribeRequest$1.$1(this.this$0, this.$callback, this.$dataPoint, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AppGateway.sendSubscribeRequest$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AppGateway.sendSubscribeRequest$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          @Metadata(
@@ -2205,7 +2190,7 @@ public final class AppGateway implements Gateway {
             d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
             d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
          )
-         static final class $1 extends Lambda implements Function1<RequestMessage, Unit> {
+         static final class $1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
             final AppGateway this$0;
 
             $1(AppGateway $receiver) {
@@ -2241,7 +2226,7 @@ public final class AppGateway implements Gateway {
                final AppGateway this$0;
                final RequestMessage $it;
 
-               $1(AppGateway $receiver, RequestMessage $it, Continuation<? super AppGateway.sendSubscribeRequest$1.$1.$1.$1> $completion) {
+               $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
                   super(2, $completion);
                   this.this$0 = $receiver;
                   this.$it = $it;
@@ -2280,7 +2265,7 @@ public final class AppGateway implements Gateway {
 
                @Nullable
                public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-                  return ((AppGateway.sendSubscribeRequest$1.$1.$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+                  return ((AppGateway.sendSubscribeRequest$1.$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
                }
             }
          }
@@ -2293,11 +2278,11 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2 extends Lambda implements Function0<Unit> {
+      static final class $2 extends Lambda<Unit> implements Function0<Unit> {
          final AppGateway this$0;
          final Function2<NotifyMessage<?>, Continuation<? super Unit>, Object> $callback;
 
-         $2(AppGateway $receiver, Function2<? super NotifyMessage<?>, ? super Continuation<? super Unit>, ? extends Object> $callback) {
+         $2(AppGateway $receiver, Function2 $callback) {
             super(0);
             this.this$0 = $receiver;
             this.$callback = $callback;
@@ -2329,7 +2314,7 @@ public final class AppGateway implements Gateway {
          Object L$0;
          final ProducerScope<NotifyMessage<?>> $$this$callbackFlow;
 
-         callback$1(ProducerScope<? super NotifyMessage<?>> $$this$callbackFlow, Continuation<? super AppGateway.sendSubscribeRequest$1.callback$1> $completion) {
+         callback$1(ProducerScope $$this$callbackFlow, Continuation $completion) {
             super(2, $completion);
             this.$$this$callbackFlow = $$this$callbackFlow;
          }
@@ -2388,7 +2373,7 @@ public final class AppGateway implements Gateway {
 
          @Nullable
          public final Object invoke(@NotNull NotifyMessage<?> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AppGateway.sendSubscribeRequest$1.callback$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AppGateway.sendSubscribeRequest$1.callback$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2416,7 +2401,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       final DataPoint<T> $dataPoint;
 
-      sendSubscribeRequest$2(AppGateway $receiver, DataPoint<T> $dataPoint, Continuation<? super AppGateway.sendSubscribeRequest$2> $completion) {
+      sendSubscribeRequest$2(AppGateway $receiver, DataPoint $dataPoint, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2433,7 +2418,7 @@ public final class AppGateway implements Gateway {
                   .v(AppGateway.access$getTag$p(this.this$0), "A subscription for " + DataPointExtensionsKt.getName(this.$dataPoint) + " has been cancelled.");
                AppGateway.access$decrementSubscriptionCount(this.this$0, this.$dataPoint);
                CoroutineContext var10000 = NonCancellable.INSTANCE;
-               Function2 var10001 = new AppGateway.sendSubscribeRequest$2.$1<>(this.this$0, this.$dataPoint, null);
+               Function2 var10001 = new AppGateway.sendSubscribeRequest$2.$1(this.this$0, this.$dataPoint, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var2) {
@@ -2452,7 +2437,7 @@ public final class AppGateway implements Gateway {
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super NotifyMessage<?>> p1, @Nullable Throwable p2, @Nullable Continuation<? super Unit> p3) {
-         return new AppGateway.sendSubscribeRequest$2<>(this.this$0, this.$dataPoint, p3).invokeSuspend(Unit.INSTANCE);
+         return new AppGateway.sendSubscribeRequest$2(this.this$0, this.$dataPoint, p3).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -2476,7 +2461,7 @@ public final class AppGateway implements Gateway {
          final AppGateway this$0;
          final DataPoint<T> $dataPoint;
 
-         $1(AppGateway $receiver, DataPoint<T> $dataPoint, Continuation<? super AppGateway.sendSubscribeRequest$2.$1> $completion) {
+         $1(AppGateway $receiver, DataPoint $dataPoint, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$dataPoint = $dataPoint;
@@ -2510,12 +2495,12 @@ public final class AppGateway implements Gateway {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new AppGateway.sendSubscribeRequest$2.$1<>(this.this$0, this.$dataPoint, $completion);
+            return new AppGateway.sendSubscribeRequest$2.$1(this.this$0, this.$dataPoint, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AppGateway.sendSubscribeRequest$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AppGateway.sendSubscribeRequest$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -2542,7 +2527,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       final DataPoint<T> $dataPoint;
 
-      sendSubscribeRequest$4(AppGateway $receiver, DataPoint<T> $dataPoint, Continuation<? super AppGateway.sendSubscribeRequest$4> $completion) {
+      sendSubscribeRequest$4(AppGateway $receiver, DataPoint $dataPoint, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$dataPoint = $dataPoint;
@@ -2573,14 +2558,14 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AppGateway.sendSubscribeRequest$4 var3 = new AppGateway.sendSubscribeRequest$4<>(this.this$0, this.$dataPoint, $completion);
+         AppGateway.sendSubscribeRequest$4 var3 = new AppGateway.sendSubscribeRequest$4(this.this$0, this.$dataPoint, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull NotifyMessage<T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AppGateway.sendSubscribeRequest$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.sendSubscribeRequest$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2602,7 +2587,7 @@ public final class AppGateway implements Gateway {
       final AppGateway this$0;
       int label;
 
-      sendUnsubscribeRequestIfNecessary$1(AppGateway this$0, Continuation<? super AppGateway.sendUnsubscribeRequestIfNecessary$1> $completion) {
+      sendUnsubscribeRequestIfNecessary$1(AppGateway this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2643,13 +2628,7 @@ public final class AppGateway implements Gateway {
       final int $maxAttempts;
 
       sendWriteRequest$2(
-         AppGateway $receiver,
-         DataPoint<T> $dataPoint,
-         T $value,
-         boolean $autoRetry,
-         long $timeout,
-         int $maxAttempts,
-         Continuation<? super AppGateway.sendWriteRequest$2> $completion
+         AppGateway $receiver, DataPoint $dataPoint, Object $value, boolean $autoRetry, long $timeout, int $maxAttempts, Continuation $completion
       ) {
          super(2, $completion);
          this.this$0 = $receiver;
@@ -2766,12 +2745,12 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AppGateway.sendWriteRequest$2<>(this.this$0, this.$dataPoint, this.$value, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
+         return new AppGateway.sendWriteRequest$2(this.this$0, this.$dataPoint, this.$value, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Result<T>> p2) {
-         return ((AppGateway.sendWriteRequest$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AppGateway.sendWriteRequest$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -2781,7 +2760,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -2817,7 +2796,7 @@ public final class AppGateway implements Gateway {
             final AppGateway this$0;
             final RequestMessage $it;
 
-            $1(AppGateway $receiver, RequestMessage $it, Continuation<? super AppGateway.sendWriteRequest$2.response$1.$1> $completion) {
+            $1(AppGateway $receiver, RequestMessage $it, Continuation $completion) {
                super(2, $completion);
                this.this$0 = $receiver;
                this.$it = $it;
@@ -2856,7 +2835,7 @@ public final class AppGateway implements Gateway {
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((AppGateway.sendWriteRequest$2.response$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((AppGateway.sendWriteRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }

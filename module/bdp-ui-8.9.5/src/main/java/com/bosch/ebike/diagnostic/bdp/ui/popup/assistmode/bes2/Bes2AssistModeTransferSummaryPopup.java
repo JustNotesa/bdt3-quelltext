@@ -71,7 +71,7 @@ public final class Bes2AssistModeTransferSummaryPopup extends BdViewPopup<Bes2As
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class $1 extends Lambda implements Function0<Unit> {
+   static final class $1 extends Lambda<Unit> implements Function0<Unit> {
       final Bes2AssistModeTransferSummaryPopup this$0;
 
       $1(Bes2AssistModeTransferSummaryPopup $receiver) {
@@ -91,7 +91,7 @@ public final class Bes2AssistModeTransferSummaryPopup extends BdViewPopup<Bes2As
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class $2 extends Lambda implements Function0<Unit> {
+   static final class $2 extends Lambda<Unit> implements Function0<Unit> {
       final Bes2AssistModeTransferSummaryPopup this$0;
 
       $2(Bes2AssistModeTransferSummaryPopup $receiver) {

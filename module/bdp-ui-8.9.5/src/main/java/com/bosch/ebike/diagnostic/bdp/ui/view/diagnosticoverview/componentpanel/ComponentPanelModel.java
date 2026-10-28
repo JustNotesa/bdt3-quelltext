@@ -175,7 +175,7 @@ public final class ComponentPanelModel extends BdModel {
       Object L$0;
       final ComponentPanelModel this$0;
 
-      startSubscriptions$1(ComponentPanelModel $receiver, Continuation<? super ComponentPanelModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ComponentPanelModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -216,7 +216,7 @@ public final class ComponentPanelModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull DiagnosticOverviewComponent p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentPanelModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentPanelModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -240,7 +240,7 @@ public final class ComponentPanelModel extends BdModel {
          final ComponentPanelModel this$0;
          final DiagnosticOverviewComponent $it;
 
-         $1(ComponentPanelModel $receiver, DiagnosticOverviewComponent $it, Continuation<? super ComponentPanelModel.startSubscriptions$1.$1> $completion) {
+         $1(ComponentPanelModel $receiver, DiagnosticOverviewComponent $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -268,7 +268,7 @@ public final class ComponentPanelModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ComponentPanelModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ComponentPanelModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -294,7 +294,7 @@ public final class ComponentPanelModel extends BdModel {
       boolean Z$0;
       final ComponentPanelModel this$0;
 
-      startSubscriptions$2(ComponentPanelModel $receiver, Continuation<? super ComponentPanelModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(ComponentPanelModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -335,7 +335,7 @@ public final class ComponentPanelModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ComponentPanelModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ComponentPanelModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -359,7 +359,7 @@ public final class ComponentPanelModel extends BdModel {
          final ComponentPanelModel this$0;
          final boolean $it;
 
-         $1(ComponentPanelModel $receiver, boolean $it, Continuation<? super ComponentPanelModel.startSubscriptions$2.$1> $completion) {
+         $1(ComponentPanelModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -387,7 +387,7 @@ public final class ComponentPanelModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ComponentPanelModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ComponentPanelModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

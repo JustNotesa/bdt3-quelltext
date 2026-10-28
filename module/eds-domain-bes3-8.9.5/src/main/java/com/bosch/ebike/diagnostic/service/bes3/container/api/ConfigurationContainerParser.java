@@ -281,7 +281,9 @@ public final class ConfigurationContainerParser extends ContainerParser {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\u0010\u0000\u001a\u0012\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u0003\u0018\u00010\u0001H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lkotlin/Function1;", "Lcom/google/protobuf/MessageLite;", "", "invoke"}
    )
-   static final class Companion$unwrap$2 extends Lambda implements Function0<Function1<? super MessageLite, ? extends Object>> {
+   static final class Companion$unwrap$2
+      extends Lambda<Function1<? super MessageLite, ? extends Object>>
+      implements Function0<Function1<? super MessageLite, ? extends Object>> {
       public static final ConfigurationContainerParser.Companion$unwrap$2 INSTANCE = new ConfigurationContainerParser.Companion$unwrap$2();
 
       Companion$unwrap$2() {
@@ -314,7 +316,7 @@ public final class ConfigurationContainerParser extends ContainerParser {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "m", "Lcom/google/protobuf/MessageLite;", "invoke"}
       )
-      static final class $1 extends Lambda implements Function1<MessageLite, Object> {
+      static final class $1 extends Lambda<Object> implements Function1<MessageLite, Object> {
          final Method $method;
 
          $1(Method $method) {

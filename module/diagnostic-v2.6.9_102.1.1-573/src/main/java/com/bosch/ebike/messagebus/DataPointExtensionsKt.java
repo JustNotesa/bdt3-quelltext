@@ -289,7 +289,7 @@ public final class DataPointExtensionsKt {
       Object result;
       int label;
 
-      callOrThrow$1(Continuation<? super DataPointExtensionsKt.callOrThrow$1> $completion) {
+      callOrThrow$1(Continuation $completion) {
          super($completion);
       }
 
@@ -316,7 +316,7 @@ public final class DataPointExtensionsKt {
       Object result;
       int label;
 
-      readOrThrow$1(Continuation<? super DataPointExtensionsKt.readOrThrow$1> $completion) {
+      readOrThrow$1(Continuation $completion) {
          super($completion);
       }
 
@@ -357,7 +357,7 @@ public final class DataPointExtensionsKt {
    public static final class setDefaultProvider$2<T> extends ReadableSubscribableDataPointProvider<T> {
       final T $initialValue;
 
-      setDefaultProvider$2(T $initialValue) {
+      setDefaultProvider$2(Object $initialValue) {
          this.$initialValue = (T)$initialValue;
       }
 
@@ -384,7 +384,7 @@ public final class DataPointExtensionsKt {
    public static final class setFixedValueProvider$1<T> implements ReadableDataPointProvider<T> {
       final T $value;
 
-      setFixedValueProvider$1(T $value) {
+      setFixedValueProvider$1(Object $value) {
          this.$value = (T)$value;
       }
 
@@ -401,7 +401,7 @@ public final class DataPointExtensionsKt {
       Object result;
       int label;
 
-      simpleWrite$1(Continuation<? super DataPointExtensionsKt.simpleWrite$1> $completion) {
+      simpleWrite$1(Continuation $completion) {
          super($completion);
       }
 

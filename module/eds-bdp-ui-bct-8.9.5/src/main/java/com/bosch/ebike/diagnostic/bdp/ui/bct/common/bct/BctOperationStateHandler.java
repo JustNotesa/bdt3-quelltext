@@ -495,7 +495,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       Object L$0;
       final BctOperationStateHandler this$0;
 
-      doInit$1(BctOperationStateHandler $receiver, Continuation<? super BctOperationStateHandler.doInit$1> $completion) {
+      doInit$1(BctOperationStateHandler $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -536,7 +536,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
 
       @Nullable
       public final Object invoke(@NotNull BctStatusInfo p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctOperationStateHandler.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctOperationStateHandler.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -560,7 +560,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          final BctOperationStateHandler this$0;
          final BctStatusInfo $it;
 
-         $1(BctOperationStateHandler $receiver, BctStatusInfo $it, Continuation<? super BctOperationStateHandler.doInit$1.$1> $completion) {
+         $1(BctOperationStateHandler $receiver, BctStatusInfo $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -588,7 +588,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctOperationStateHandler.doInit$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctOperationStateHandler.doInit$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -614,7 +614,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       Object L$0;
       final BctOperationStateHandler this$0;
 
-      doInit$3(BctOperationStateHandler $receiver, Continuation<? super BctOperationStateHandler.doInit$3> $completion) {
+      doInit$3(BctOperationStateHandler $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -655,7 +655,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
 
       @Nullable
       public final Object invoke(@NotNull BctOperationStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctOperationStateHandler.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctOperationStateHandler.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -679,7 +679,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          final BctOperationStateHandler this$0;
          final BctOperationStatus $it;
 
-         $1(BctOperationStateHandler $receiver, BctOperationStatus $it, Continuation<? super BctOperationStateHandler.doInit$3.$1> $completion) {
+         $1(BctOperationStateHandler $receiver, BctOperationStatus $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -707,7 +707,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((BctOperationStateHandler.doInit$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BctOperationStateHandler.doInit$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

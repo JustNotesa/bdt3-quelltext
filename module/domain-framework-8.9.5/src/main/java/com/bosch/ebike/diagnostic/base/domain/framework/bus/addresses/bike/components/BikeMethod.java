@@ -75,7 +75,7 @@ public abstract class BikeMethod<A, R> extends Method<A, R> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      InBackgroundNativeAsync$1(BikeMethod<A, R> $receiver) {
+      InBackgroundNativeAsync$1(BikeMethod $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new BikeMethod.InBackgroundNativeAsync$1.baseAddress$2($receiver));
       }
 
@@ -92,10 +92,10 @@ public abstract class BikeMethod<A, R> extends Method<A, R> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "A", "R", "invoke"}
       )
-      static final class baseAddress$2<A, R> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<A, R> extends Lambda<URI> implements Function0<URI> {
          final BikeMethod<A, R> this$0;
 
-         baseAddress$2(BikeMethod<A, R> $receiver) {
+         baseAddress$2(BikeMethod $receiver) {
             super(0);
             this.this$0 = $receiver;
          }
@@ -131,7 +131,7 @@ public abstract class BikeMethod<A, R> extends Method<A, R> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      NativeAsync$1(BikeMethod<A, R> $receiver) {
+      NativeAsync$1(BikeMethod $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new BikeMethod.NativeAsync$1.baseAddress$2($receiver));
       }
 
@@ -148,10 +148,10 @@ public abstract class BikeMethod<A, R> extends Method<A, R> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "A", "R", "invoke"}
       )
-      static final class baseAddress$2<A, R> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<A, R> extends Lambda<URI> implements Function0<URI> {
          final BikeMethod<A, R> this$0;
 
-         baseAddress$2(BikeMethod<A, R> $receiver) {
+         baseAddress$2(BikeMethod $receiver) {
             super(0);
             this.this$0 = $receiver;
          }

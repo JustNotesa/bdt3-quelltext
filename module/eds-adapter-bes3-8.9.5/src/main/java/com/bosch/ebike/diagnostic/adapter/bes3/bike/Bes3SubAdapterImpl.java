@@ -288,7 +288,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
       final Bes3SubAdapterImpl this$0;
       int label;
 
-      readBootloaderState$1(Bes3SubAdapterImpl this$0, Continuation<? super Bes3SubAdapterImpl.readBootloaderState$1> $completion) {
+      readBootloaderState$1(Bes3SubAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

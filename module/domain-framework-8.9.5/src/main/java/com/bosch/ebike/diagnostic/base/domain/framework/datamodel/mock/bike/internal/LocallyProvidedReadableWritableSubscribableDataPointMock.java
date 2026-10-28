@@ -260,17 +260,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
       Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
       CoroutineScope scope = (CoroutineScope)var10000;
-      BuildersKt.runBlocking(
-         scope.getCoroutineContext(),
-         (Function2<? super CoroutineScope, ? super Continuation<? super Unit>, ? extends Object>)(
-            new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1<>(this, (T)t, null)
-         )
-      );
+      BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1(this, t, null));
    }
 
    public final void setValueSyncForTestJava(@Nullable T t) {
       KotlinBruecke.BuildersKt_runBlocking$default(
-         null, new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1<>(this, (T)t, null), 1, null
+         null, new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1(this, t, null), 1, null
       );
    }
 
@@ -278,7 +273,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    public final Object notify(T t, @NotNull Continuation<? super Unit> var2) {
-      Continuation $continuation;
+      LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1 $continuation;
       label43: {
          if (var2 instanceof LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1) {
             $continuation = (LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1)var2;
@@ -288,7 +283,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
             }
          }
 
-         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1<>(this, var2);
+         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -339,12 +334,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
       Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
       CoroutineScope scope = (CoroutineScope)var10000;
-      BuildersKt.runBlocking(
-         scope.getCoroutineContext(),
-         (Function2<? super CoroutineScope, ? super Continuation<? super Unit>, ? extends Object>)(
-            new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1<>(this, (T)t, null)
-         )
-      );
+      BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1(this, t, null));
    }
 
    @Nullable
@@ -469,10 +459,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
       int label;
 
-      notify$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1> $completion
-      ) {
+      notify$1(LocallyProvidedReadableWritableSubscribableDataPointMock this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -507,11 +494,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
       final T $t;
 
-      notifySync$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> $receiver,
-         T $t,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1> $completion
-      ) {
+      notifySync$1(LocallyProvidedReadableWritableSubscribableDataPointMock $receiver, Object $t, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$t = (T)$t;
@@ -545,12 +528,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1<>(this.this$0, this.$t, $completion);
+         return new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1(this.this$0, this.$t, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -572,7 +555,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    public static final class readFuture$callback$1<T> extends SubscribeCallback<T> {
       final CompletableFuture<T> $result;
 
-      readFuture$callback$1(CompletableFuture<T> $result) {
+      readFuture$callback$1(CompletableFuture $result) {
          this.$result = $result;
       }
 
@@ -604,11 +587,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
       final T $t;
 
-      setValueSync$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> $receiver,
-         T $t,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1> $completion
-      ) {
+      setValueSync$1(LocallyProvidedReadableWritableSubscribableDataPointMock $receiver, Object $t, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$t = (T)$t;
@@ -642,12 +621,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1<>(this.this$0, this.$t, $completion);
+         return new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1(this.this$0, this.$t, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -672,11 +651,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
       final T $t;
 
-      setValueSyncForTestJava$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> $receiver,
-         T $t,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1> $completion
-      ) {
+      setValueSyncForTestJava$1(LocallyProvidedReadableWritableSubscribableDataPointMock $receiver, Object $t, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$t = (T)$t;
@@ -710,12 +685,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1<>(this.this$0, this.$t, $completion);
+         return new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1(this.this$0, this.$t, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSyncForTestJava$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -740,10 +715,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       private Object L$0;
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
 
-      subscribe$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> $receiver,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1> $completion
-      ) {
+      subscribe$1(LocallyProvidedReadableWritableSubscribableDataPointMock $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -766,7 +738,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
                   Unit var10 = Unit.INSTANCE;
                }
 
-               Function0 var10001 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.$2<>(this.this$0, callback);
+               Function0 var10001 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.$2(this.this$0, callback);
                Continuation var10002 = this;
                this.label = 1;
                if (ProduceKt.awaitClose($this$callbackFlow, var10001, var10002) == var8) {
@@ -786,7 +758,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1<>(
+         LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1(
             this.this$0, $completion
          );
          var3.L$0 = value;
@@ -795,7 +767,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
 
       @Nullable
       public final Object invoke(@NotNull ProducerScope<? super T> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -805,14 +777,11 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2<T> extends Lambda implements Function0<Unit> {
+      static final class $2<T> extends Lambda<Unit> implements Function0<Unit> {
          final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
          final Function2<T, Continuation<? super Unit>, Object> $callback;
 
-         $2(
-            LocallyProvidedReadableWritableSubscribableDataPointMock<T> $receiver,
-            Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> $callback
-         ) {
+         $2(LocallyProvidedReadableWritableSubscribableDataPointMock $receiver, Function2 $callback) {
             super(0);
             this.this$0 = $receiver;
             this.$callback = $callback;
@@ -852,10 +821,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          Object L$0;
          final ProducerScope<T> $$this$callbackFlow;
 
-         callback$1(
-            ProducerScope<? super T> $$this$callbackFlow,
-            Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1> $completion
-         ) {
+         callback$1(ProducerScope $$this$callbackFlow, Continuation $completion) {
             super(2, $completion);
             this.$$this$callbackFlow = $$this$callbackFlow;
          }
@@ -888,7 +854,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1<>(
+            LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1(
                this.$$this$callbackFlow, $completion
             );
             var3.L$0 = value;
@@ -897,7 +863,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
 
          @Nullable
          public final Object invoke(T p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -918,10 +884,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
       int label;
 
-      write$1(
-         LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0,
-         Continuation<? super LocallyProvidedReadableWritableSubscribableDataPointMock.write$1> $completion
-      ) {
+      write$1(LocallyProvidedReadableWritableSubscribableDataPointMock this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

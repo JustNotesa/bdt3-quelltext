@@ -174,7 +174,7 @@ public final class BikeDataCollector {
       boolean Z$0;
       final BikeDataCollector this$0;
 
-      $1(BikeDataCollector $receiver, Continuation<? super BikeDataCollector.$1> $completion) {
+      $1(BikeDataCollector $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -204,7 +204,7 @@ public final class BikeDataCollector {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeDataCollector.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeDataCollector.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

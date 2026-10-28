@@ -143,7 +143,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       boolean Z$0;
       final SecurityModuleParticipant this$0;
 
-      doInit$1$1(SecurityModuleParticipant $receiver, Continuation<? super SecurityModuleParticipant.doInit$1$1> $completion) {
+      doInit$1$1(SecurityModuleParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -173,7 +173,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -198,7 +198,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       Object L$0;
       final SecurityModuleParticipant this$0;
 
-      doInit$1$2(SecurityModuleParticipant $receiver, Continuation<? super SecurityModuleParticipant.doInit$1$2> $completion) {
+      doInit$1$2(SecurityModuleParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -228,7 +228,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleParticipant.doInit$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -253,7 +253,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       Object L$0;
       final SecurityModuleParticipant this$0;
 
-      doInit$1$3(SecurityModuleParticipant $receiver, Continuation<? super SecurityModuleParticipant.doInit$1$3> $completion) {
+      doInit$1$3(SecurityModuleParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -283,7 +283,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable ZonedDateTime p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SecurityModuleParticipant.doInit$1$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SecurityModuleParticipant.doInit$1$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -303,7 +303,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$4 extends Lambda implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
+   static final class doInit$1$4 extends Lambda<Either<ErrorResult, ValidationResult>> implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
       final SecurityModuleParticipant this$0;
 
       doInit$1$4(SecurityModuleParticipant $receiver) {
@@ -334,7 +334,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$5 extends Lambda implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
+   static final class doInit$1$5 extends Lambda<Either<ErrorResult, Bes3Certificate>> implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
       final SecurityModuleParticipant this$0;
 
       doInit$1$5(SecurityModuleParticipant $receiver) {

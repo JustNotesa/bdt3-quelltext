@@ -262,7 +262,7 @@ public final class LoginStateModel extends BdModel {
       boolean Z$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$1(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -303,7 +303,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -327,7 +327,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final boolean $it;
 
-         $1(LoginStateModel $receiver, boolean $it, Continuation<? super LoginStateModel.startSubscriptions$1.$1> $completion) {
+         $1(LoginStateModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -355,7 +355,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -381,7 +381,7 @@ public final class LoginStateModel extends BdModel {
       Object L$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$2(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -422,7 +422,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull Context p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -446,7 +446,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final Context $context;
 
-         $1(LoginStateModel $receiver, Context $context, Continuation<? super LoginStateModel.startSubscriptions$2.$1> $completion) {
+         $1(LoginStateModel $receiver, Context $context, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$context = $context;
@@ -474,7 +474,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -500,7 +500,7 @@ public final class LoginStateModel extends BdModel {
       boolean Z$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$3(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -541,7 +541,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -565,7 +565,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final boolean $it;
 
-         $1(LoginStateModel $receiver, boolean $it, Continuation<? super LoginStateModel.startSubscriptions$3.$1> $completion) {
+         $1(LoginStateModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -593,7 +593,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -619,7 +619,7 @@ public final class LoginStateModel extends BdModel {
       Object L$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$4(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -660,7 +660,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable UserProfileData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -684,7 +684,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final UserProfileData $it;
 
-         $1(LoginStateModel $receiver, UserProfileData $it, Continuation<? super LoginStateModel.startSubscriptions$4.$1> $completion) {
+         $1(LoginStateModel $receiver, UserProfileData $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -712,7 +712,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -738,7 +738,7 @@ public final class LoginStateModel extends BdModel {
       Object L$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$5(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -779,7 +779,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -803,7 +803,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final String $it;
 
-         $1(LoginStateModel $receiver, String $it, Continuation<? super LoginStateModel.startSubscriptions$5.$1> $completion) {
+         $1(LoginStateModel $receiver, String $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -831,7 +831,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -857,7 +857,7 @@ public final class LoginStateModel extends BdModel {
       boolean Z$0;
       final LoginStateModel this$0;
 
-      startSubscriptions$6(LoginStateModel $receiver, Continuation<? super LoginStateModel.startSubscriptions$6> $completion) {
+      startSubscriptions$6(LoginStateModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -898,7 +898,7 @@ public final class LoginStateModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((LoginStateModel.startSubscriptions$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((LoginStateModel.startSubscriptions$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -922,7 +922,7 @@ public final class LoginStateModel extends BdModel {
          final LoginStateModel this$0;
          final boolean $it;
 
-         $1(LoginStateModel $receiver, boolean $it, Continuation<? super LoginStateModel.startSubscriptions$6.$1> $completion) {
+         $1(LoginStateModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -950,7 +950,7 @@ public final class LoginStateModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((LoginStateModel.startSubscriptions$6.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((LoginStateModel.startSubscriptions$6.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

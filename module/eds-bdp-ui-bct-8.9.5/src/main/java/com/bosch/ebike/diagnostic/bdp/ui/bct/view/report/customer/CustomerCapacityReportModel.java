@@ -102,7 +102,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
    static final class startSubscriptions$1 extends SuspendLambda implements Function3<Unit, Unit, Continuation<? super Unit>, Object> {
       int label;
 
-      startSubscriptions$1(Continuation<? super CustomerCapacityReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -145,7 +145,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
       int label;
       final CustomerCapacityReportModel this$0;
 
-      startSubscriptions$2(CustomerCapacityReportModel $receiver, Continuation<? super CustomerCapacityReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(CustomerCapacityReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -183,7 +183,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
 
       @Nullable
       public final Object invoke(@NotNull Unit p1, @Nullable Continuation<? super Unit> p2) {
-         return ((CustomerCapacityReportModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CustomerCapacityReportModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -206,7 +206,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
          int label;
          final CustomerCapacityReportModel this$0;
 
-         $1(CustomerCapacityReportModel $receiver, Continuation<? super CustomerCapacityReportModel.startSubscriptions$2.$1> $completion) {
+         $1(CustomerCapacityReportModel $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -233,7 +233,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerCapacityReportModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerCapacityReportModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -269,9 +269,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
       Object L$1;
       final CustomerCapacityReportModel this$0;
 
-      startSubscriptions$dataChanged$1(
-         CustomerCapacityReportModel $receiver, Continuation<? super CustomerCapacityReportModel.startSubscriptions$dataChanged$1> $completion
-      ) {
+      startSubscriptions$dataChanged$1(CustomerCapacityReportModel $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -343,7 +341,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
             CapacityTestResultReportCumulatedData $capacityTestInfo,
             BbpDetails $bbpDetails,
             CustomerCapacityReportModel $receiver,
-            Continuation<? super CustomerCapacityReportModel.startSubscriptions$dataChanged$1.$1> $completion
+            Continuation $completion
          ) {
             super(2, $completion);
             this.$customerCapacityReportCumulatedData = $customerCapacityReportCumulatedData;
@@ -378,7 +376,7 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((CustomerCapacityReportModel.startSubscriptions$dataChanged$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CustomerCapacityReportModel.startSubscriptions$dataChanged$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

@@ -90,7 +90,7 @@ public final class ProductionSettingsModel extends BdModel {
       boolean Z$0;
       final ProductionSettingsModel this$0;
 
-      startSubscriptions$1(ProductionSettingsModel $receiver, Continuation<? super ProductionSettingsModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ProductionSettingsModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -120,7 +120,7 @@ public final class ProductionSettingsModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ProductionSettingsModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ProductionSettingsModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

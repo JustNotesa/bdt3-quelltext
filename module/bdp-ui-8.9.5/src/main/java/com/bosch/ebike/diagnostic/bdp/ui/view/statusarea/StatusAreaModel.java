@@ -183,7 +183,7 @@ public final class StatusAreaModel extends BdModuleModel {
       Object L$0;
       final StatusAreaModel this$0;
 
-      startSubscriptions$1(StatusAreaModel $receiver, Continuation<? super StatusAreaModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(StatusAreaModel $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }

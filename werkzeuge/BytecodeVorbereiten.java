@@ -203,6 +203,33 @@ public class BytecodeVorbereiten {
         });
     }
 
+    /**
+     * Kotlin-Lambdas erben roh von kotlin.jvm.internal.Lambda, implementieren aber Function0<R>.
+     * Java meldet dann "Function cannot be inherited with different arguments". Lambda<R> passt.
+     */
+    static String lambdaMitTypArgument(String sig) {
+        String roh = "Lkotlin/jvm/internal/Lambda;";
+        if (sig == null || !sig.contains(roh)) return sig;
+        int f = sig.indexOf("Lkotlin/jvm/functions/Function");
+        if (f < 0) return sig;
+        int auf = sig.indexOf('<', f), semi = sig.indexOf(';', f);
+        if (auf < 0 || auf > semi) return sig;
+        // Typargumente der FunctionN auf oberster Ebene zerlegen, das letzte ist der Rückgabetyp R
+        List<String> argumente = new ArrayList<>();
+        int i = auf + 1;
+        while (sig.charAt(i) != '>') {
+            int start = i;
+            char c = sig.charAt(i);
+            if (c == '*') { i++; argumente.add("Ljava/lang/Object;"); continue; }
+            if (c == '+' || c == '-') { i++; start = i; }
+            i = typSignaturEnde(sig, i);
+            argumente.add(sig.substring(start, i));
+        }
+        String r = argumente.get(argumente.size() - 1);
+        return sig.replaceFirst(java.util.regex.Pattern.quote(roh),
+                java.util.regex.Matcher.quoteReplacement("Lkotlin/jvm/internal/Lambda<" + r + ">;"));
+    }
+
     /** Zerlegt "<T:Ljava/lang/Object;A::Lx/Y<TT;>;>..." in Name -> "T:Ljava/lang/Object;". */
     static Map<String, String> formaleTypParameter(String sig) {
         Map<String, String> m = new LinkedHashMap<>();
@@ -361,6 +388,7 @@ public class BytecodeVorbereiten {
                 umgebaut = umbau.containsKey(name);
                 KlassenInfo info = INFOS.get(cr.getClassName());
                 if (umgebaut || (info != null && !info.innereKlasse)) sig = ergaenzeTypParameter(info, sig, sup, itf);
+                if (umgebaut) sig = lambdaMitTypArgument(sig);
                 super.visit(v, acc, name, sig, sup, itf);
             }
             @Override public void visitOuterClass(String owner, String name, String desc) {
@@ -381,6 +409,9 @@ public class BytecodeVorbereiten {
             }
             @Override public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
                 if ((umgebaut || kotlin()) && (acc & Opcodes.ACC_BRIDGE) == 0) acc &= ~Opcodes.ACC_SYNTHETIC;
+                // Kotlin schreibt Konstruktoren von Coroutine-Lambdas als (…, Continuation<? super Foo$1>);
+                // der Superkonstruktor erwartet Continuation<Object>. Ohne Signatur: roher Typ, passt.
+                if (umgebaut && name.equals("<init>")) sig = null;
                 MethodVisitor mv = super.visitMethod(acc, name, desc, sig, ex);
                 return new MethodVisitor(Opcodes.ASM9, mv) {
                     @Override public void visitLocalVariable(String n, String d, String s, Label a, Label b, int i) {
@@ -465,10 +496,12 @@ public class BytecodeVorbereiten {
               .append("      if (t instanceof RuntimeException) return (RuntimeException) t;\n")
               .append("      if (t instanceof Error) throw (Error) t;\n")
               .append("      return new RuntimeException(t);\n   }\n");
+            Map<String, Integer> felder = new HashMap<>();
             for (Bruecke b : ALLE.values()) {
+                int nr = felder.merge(b.name, 1, Integer::sum);
                 Type orig = Type.getMethodType(b.origDesc);
                 Type neu = Type.getMethodType(b.desc);
-                String feld = "MH_" + b.name;
+                String feld = "MH_" + b.name + (nr > 1 ? "_" + nr : ""); // Überladungen
                 boolean statisch = b.op == Opcodes.INVOKESTATIC;
                 StringBuilder mt = new StringBuilder("MethodType.methodType(" + javaTyp(orig.getReturnType()) + ".class");
                 for (Type a : orig.getArgumentTypes()) mt.append(", ").append(javaTyp(a)).append(".class");

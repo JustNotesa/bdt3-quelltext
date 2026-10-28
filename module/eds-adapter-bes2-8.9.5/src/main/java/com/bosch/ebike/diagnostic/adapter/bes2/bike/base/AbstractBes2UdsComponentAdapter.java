@@ -94,7 +94,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
             this.getScope(),
             this.testerPresentComponentDetectionJob.plus(this.getIo()),
             null,
-            new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1<>(this, null),
+            new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1(this, null),
             2,
             null
          );
@@ -103,7 +103,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object doOnBes2BikeConnected(CoroutineScope $this$doOnBes2BikeConnected, Continuation<? super Unit> var2) {
-      Continuation $continuation;
+      AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1 $continuation;
       label44: {
          if (var2 instanceof AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1) {
             $continuation = (AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1)var2;
@@ -113,7 +113,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
             }
          }
 
-         $continuation = new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1<>(this, var2);
+         $continuation = new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -238,9 +238,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       final AbstractBes2UdsComponentAdapter<T> this$0;
       int label;
 
-      doOnBes2BikeConnected$1(
-         AbstractBes2UdsComponentAdapter<T> this$0, Continuation<? super AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1> $completion
-      ) {
+      doOnBes2BikeConnected$1(AbstractBes2UdsComponentAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -276,9 +274,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       int label;
       final AbstractBes2UdsComponentAdapter<T> this$0;
 
-      doOnBes2BikeConnected$3$1(
-         AbstractBes2UdsComponentAdapter<T> $receiver, Continuation<? super AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1> $completion
-      ) {
+      doOnBes2BikeConnected$3$1(AbstractBes2UdsComponentAdapter $receiver, Continuation $completion) {
          super(1, $completion);
          this.this$0 = $receiver;
       }
@@ -310,12 +306,12 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @NotNull
       @Override
       public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
-         return new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1<>(this.this$0, $completion);
+         return new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1(this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@Nullable Continuation<? super Unit> p1) {
-         return ((AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1)(Object)this.create(p1)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -342,9 +338,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       private Object L$0;
       final AbstractBes2UdsComponentAdapter<T> this$0;
 
-      onBes2BikeConnected$1$1(
-         AbstractBes2UdsComponentAdapter<T> $receiver, Continuation<? super AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1> $completion
-      ) {
+      onBes2BikeConnected$1$1(AbstractBes2UdsComponentAdapter $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -377,14 +371,14 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1 var3 = new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1<>(this.this$0, $completion);
+         AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1 var3 = new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

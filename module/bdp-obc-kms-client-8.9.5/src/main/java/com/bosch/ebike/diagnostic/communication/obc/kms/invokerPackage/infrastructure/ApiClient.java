@@ -1132,7 +1132,7 @@ public class ApiClient {
       d1 = "\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "Lokhttp3/OkHttpClient;", "invoke"}
    )
-   static final class Companion$client$2 extends Lambda implements Function0<OkHttpClient> {
+   static final class Companion$client$2 extends Lambda<OkHttpClient> implements Function0<OkHttpClient> {
       public static final ApiClient.Companion$client$2 INSTANCE = new ApiClient.Companion$client$2();
 
       Companion$client$2() {

@@ -99,7 +99,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       this.methodBaseAddress = this.base.getAddress().resolve(this.cbClass.getSimpleName() + "/");
       this.Add = new ChildMethods.Add$1<>(this);
       this.Remove = new ChildMethods.Remove$1<>(this);
-      this.RemoveById = new ChildMethods.RemoveById$1<>(this);
+      this.RemoveById = new ChildMethods.RemoveById$1(this);
       this.All = new ChildMethods.All$1<>(this);
       this.GetById = new ChildMethods.GetById$1<>(this);
       this.GetByField = new ChildMethods.GetByField$1<>(this);
@@ -172,7 +172,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<ChildBeanType, ChildBeanType> {
       private final URI baseAddress;
 
-      Add$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      Add$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("Add/");
       }
 
@@ -204,7 +204,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<Unit, Stream<ChildBook>> {
       private final URI baseAddress;
 
-      All$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      All$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("All/");
       }
 
@@ -236,7 +236,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<FieldAndValue<ChildBeanType, ?>, List<ChildBeanType>> {
       private final URI baseAddress;
 
-      GetAllByField$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      GetAllByField$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("GetAllByField/");
       }
 
@@ -267,7 +267,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<FieldAndValue<ChildBeanType, ?>, ChildBeanType> {
       private final URI baseAddress;
 
-      GetByField$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      GetByField$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("GetByField/");
       }
 
@@ -298,7 +298,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<Long, ChildBeanType> {
       private final URI baseAddress;
 
-      GetById$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      GetById$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("GetById/");
       }
 
@@ -324,11 +324,11 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       }
    )
    static final class Internal$2<ChildBook extends DbChildClientAddressBook<ChildBeanType>, ChildBeanType extends ChildObject>
-      extends Lambda
+      extends Lambda<ChildMethods.InternalMethods<ChildBook, ChildBeanType>>
       implements Function0<ChildMethods.InternalMethods<ChildBook, ChildBeanType>> {
       final ChildMethods<ChildBook, ChildBeanType> this$0;
 
-      Internal$2(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      Internal$2(ChildMethods $receiver) {
          super(0);
          this.this$0 = $receiver;
       }
@@ -478,7 +478,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
          extends Method<ChildBeanType, Unit> {
          private final URI baseAddress;
 
-         LoadFromDb$1(ChildMethods.InternalMethods<ChildBook, ChildBeanType> $receiver) {
+         LoadFromDb$1(ChildMethods.InternalMethods $receiver) {
             this.baseAddress = $receiver.getOwner().getMethodBaseAddress().resolve("LoadFromDb/");
          }
 
@@ -510,7 +510,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
          extends Method<DbChildClientParticipant<ChildBook, ChildBeanType>, Unit> {
          private final URI baseAddress;
 
-         ManageParticipant$1(ChildMethods.InternalMethods<ChildBook, ChildBeanType> $receiver) {
+         ManageParticipant$1(ChildMethods.InternalMethods $receiver) {
             this.baseAddress = $receiver.getOwner().getMethodBaseAddress().resolve("Add/");
          }
 
@@ -542,7 +542,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
          extends Method<Long, DbChildClientParticipant<ChildBook, ChildBeanType>> {
          private final URI baseAddress;
 
-         UnmanageParticipant$1(ChildMethods.InternalMethods<ChildBook, ChildBeanType> $receiver) {
+         UnmanageParticipant$1(ChildMethods.InternalMethods $receiver) {
             this.baseAddress = $receiver.getOwner().getMethodBaseAddress().resolve("Add/");
          }
 
@@ -574,7 +574,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<ChildBeanType, Unit> {
       private final URI baseAddress;
 
-      Remove$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      Remove$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("Remove/");
       }
 
@@ -606,7 +606,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
       extends Method<Long, Unit> {
       private final URI baseAddress;
 
-      RemoveById$1(ChildMethods<ChildBook, ChildBeanType> $receiver) {
+      RemoveById$1(ChildMethods $receiver) {
          this.baseAddress = $receiver.getMethodBaseAddress().resolve("Remove/");
       }
 

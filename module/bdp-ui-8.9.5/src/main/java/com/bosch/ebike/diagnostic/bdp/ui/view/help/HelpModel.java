@@ -284,7 +284,7 @@ public final class HelpModel extends BdModuleModel {
       boolean Z$0;
       final HelpModel this$0;
 
-      startSubscriptions$1(HelpModel $receiver, Continuation<? super HelpModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(HelpModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -325,7 +325,7 @@ public final class HelpModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HelpModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HelpModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -349,7 +349,7 @@ public final class HelpModel extends BdModuleModel {
          final HelpModel this$0;
          final boolean $it;
 
-         $1(HelpModel $receiver, boolean $it, Continuation<? super HelpModel.startSubscriptions$1.$1> $completion) {
+         $1(HelpModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -377,7 +377,7 @@ public final class HelpModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((HelpModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((HelpModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -403,7 +403,7 @@ public final class HelpModel extends BdModuleModel {
       boolean Z$0;
       final HelpModel this$0;
 
-      startSubscriptions$2(HelpModel $receiver, Continuation<? super HelpModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(HelpModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -444,7 +444,7 @@ public final class HelpModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HelpModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HelpModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -468,7 +468,7 @@ public final class HelpModel extends BdModuleModel {
          final HelpModel this$0;
          final boolean $it;
 
-         $1(HelpModel $receiver, boolean $it, Continuation<? super HelpModel.startSubscriptions$2.$1> $completion) {
+         $1(HelpModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -496,7 +496,7 @@ public final class HelpModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((HelpModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((HelpModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -522,7 +522,7 @@ public final class HelpModel extends BdModuleModel {
       boolean Z$0;
       final HelpModel this$0;
 
-      startSubscriptions$3(HelpModel $receiver, Continuation<? super HelpModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(HelpModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -563,7 +563,7 @@ public final class HelpModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HelpModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HelpModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -587,7 +587,7 @@ public final class HelpModel extends BdModuleModel {
          final HelpModel this$0;
          final boolean $it;
 
-         $1(HelpModel $receiver, boolean $it, Continuation<? super HelpModel.startSubscriptions$3.$1> $completion) {
+         $1(HelpModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -615,7 +615,7 @@ public final class HelpModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((HelpModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((HelpModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -641,7 +641,7 @@ public final class HelpModel extends BdModuleModel {
       boolean Z$0;
       final HelpModel this$0;
 
-      startSubscriptions$4(HelpModel $receiver, Continuation<? super HelpModel.startSubscriptions$4> $completion) {
+      startSubscriptions$4(HelpModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -682,7 +682,7 @@ public final class HelpModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HelpModel.startSubscriptions$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HelpModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -706,7 +706,7 @@ public final class HelpModel extends BdModuleModel {
          final HelpModel this$0;
          final boolean $it;
 
-         $1(HelpModel $receiver, boolean $it, Continuation<? super HelpModel.startSubscriptions$4.$1> $completion) {
+         $1(HelpModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -734,7 +734,7 @@ public final class HelpModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((HelpModel.startSubscriptions$4.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((HelpModel.startSubscriptions$4.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -760,7 +760,7 @@ public final class HelpModel extends BdModuleModel {
       boolean Z$0;
       final HelpModel this$0;
 
-      startSubscriptions$5(HelpModel $receiver, Continuation<? super HelpModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(HelpModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -801,7 +801,7 @@ public final class HelpModel extends BdModuleModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HelpModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HelpModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -825,7 +825,7 @@ public final class HelpModel extends BdModuleModel {
          final HelpModel this$0;
          final boolean $it;
 
-         $1(HelpModel $receiver, boolean $it, Continuation<? super HelpModel.startSubscriptions$5.$1> $completion) {
+         $1(HelpModel $receiver, boolean $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -853,7 +853,7 @@ public final class HelpModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((HelpModel.startSubscriptions$5.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((HelpModel.startSubscriptions$5.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

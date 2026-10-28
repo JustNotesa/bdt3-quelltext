@@ -95,7 +95,7 @@ public final class McspParticipant extends LegacyParticipant {
       boolean Z$0;
       final McspParticipant this$0;
 
-      doInit$1$1(McspParticipant $receiver, Continuation<? super McspParticipant.doInit$1$1> $completion) {
+      doInit$1$1(McspParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -125,7 +125,7 @@ public final class McspParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((McspParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((McspParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -150,7 +150,7 @@ public final class McspParticipant extends LegacyParticipant {
       Object L$0;
       final McspParticipant this$0;
 
-      doInit$1$2(McspParticipant $receiver, Continuation<? super McspParticipant.doInit$1$2> $completion) {
+      doInit$1$2(McspParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -180,7 +180,7 @@ public final class McspParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
-         return ((McspParticipant.doInit$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((McspParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -198,7 +198,7 @@ public final class McspParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspDataChannel;"
       }
    )
-   static final class doInit$1$3 extends Lambda implements Function1<Unit, McspDataChannel> {
+   static final class doInit$1$3 extends Lambda<McspDataChannel> implements Function1<Unit, McspDataChannel> {
       final McspParticipant this$0;
 
       doInit$1$3(McspParticipant $receiver) {

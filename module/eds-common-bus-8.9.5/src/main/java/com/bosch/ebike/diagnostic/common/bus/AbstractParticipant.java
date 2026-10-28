@@ -685,7 +685,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "initDone", "", "invoke", "(Ljava/lang/Boolean;)V"}
    )
-   static final class afterInitialization$1 extends Lambda implements Function1<Boolean, Unit> {
+   static final class afterInitialization$1 extends Lambda<Unit> implements Function1<Boolean, Unit> {
       final AbstractParticipant this$0;
       final AddressBook $service;
       final Runnable $then;
@@ -722,10 +722,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/bus/Constraint;"
       }
    )
-   static final class registerDataPointConstraint$1<T> extends Lambda implements Function1<Unit, Constraint<? super T>> {
+   static final class registerDataPointConstraint$1<T> extends Lambda<Constraint<? super T>> implements Function1<Unit, Constraint<? super T>> {
       final Constraint<T> $c;
 
-      registerDataPointConstraint$1(Constraint<? super T> $c) {
+      registerDataPointConstraint$1(Constraint $c) {
          super(1);
          this.$c = $c;
       }
@@ -753,10 +753,12 @@ public abstract class AbstractParticipant implements Participant, Initializable 
             "(Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class registerMethodWrapped$1<ArgType, ReturnType> extends Lambda implements Function1<ArgType, Either<ErrorResult, ReturnType>> {
+   static final class registerMethodWrapped$1<ArgType, ReturnType>
+      extends Lambda<Either<ErrorResult, ReturnType>>
+      implements Function1<ArgType, Either<ErrorResult, ReturnType>> {
       final Function1<ArgType, ReturnType> $f;
 
-      registerMethodWrapped$1(Function1<? super ArgType, ? extends ReturnType> $f) {
+      registerMethodWrapped$1(Function1 $f) {
          super(1);
          this.$f = $f;
       }
@@ -782,10 +784,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\b\u0010\u0003\u001a\u0004\u0018\u0001H\u0002H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "PayloadType", "it", "invoke", "(Ljava/lang/Object;)V"}
    )
-   static final class subscribe$1<PayloadType> extends Lambda implements Function1<PayloadType, Unit> {
+   static final class subscribe$1<PayloadType> extends Lambda<Unit> implements Function1<PayloadType, Unit> {
       final Consumer<PayloadType> $f;
 
-      subscribe$1(Consumer<PayloadType> $f) {
+      subscribe$1(Consumer $f) {
          super(1);
          this.$f = $f;
       }
@@ -802,10 +804,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\b\u0010\u0003\u001a\u0004\u0018\u0001H\u0002H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "PayloadType", "it", "invoke", "(Ljava/lang/Object;)V"}
    )
-   static final class subscribeToDataPoint$1<PayloadType> extends Lambda implements Function1<PayloadType, Unit> {
+   static final class subscribeToDataPoint$1<PayloadType> extends Lambda<Unit> implements Function1<PayloadType, Unit> {
       final Consumer<PayloadType> $f;
 
-      subscribeToDataPoint$1(Consumer<PayloadType> $f) {
+      subscribeToDataPoint$1(Consumer $f) {
          super(1);
          this.$f = $f;
       }
@@ -822,10 +824,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\b\u0010\u0003\u001a\u0004\u0018\u0001H\u0002H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "PayloadType", "it", "invoke", "(Ljava/lang/Object;)V"}
    )
-   static final class subscribeToDataPointAndRead$1<PayloadType> extends Lambda implements Function1<PayloadType, Unit> {
+   static final class subscribeToDataPointAndRead$1<PayloadType> extends Lambda<Unit> implements Function1<PayloadType, Unit> {
       final Consumer<PayloadType> $f;
 
-      subscribeToDataPointAndRead$1(Consumer<PayloadType> $f) {
+      subscribeToDataPointAndRead$1(Consumer $f) {
          super(1);
          this.$f = $f;
       }

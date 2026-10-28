@@ -106,7 +106,7 @@ public final class BrcParticipant extends LegacyParticipant {
       int I$0;
       final BrcParticipant this$0;
 
-      doInit$1$1(BrcParticipant $receiver, Continuation<? super BrcParticipant.doInit$1$1> $completion) {
+      doInit$1$1(BrcParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -136,7 +136,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -161,7 +161,7 @@ public final class BrcParticipant extends LegacyParticipant {
       int I$0;
       final BrcParticipant this$0;
 
-      doInit$1$2(BrcParticipant $receiver, Continuation<? super BrcParticipant.doInit$1$2> $completion) {
+      doInit$1$2(BrcParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -191,7 +191,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcParticipant.doInit$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -216,7 +216,7 @@ public final class BrcParticipant extends LegacyParticipant {
       int I$0;
       final BrcParticipant this$0;
 
-      doInit$1$3(BrcParticipant $receiver, Continuation<? super BrcParticipant.doInit$1$3> $completion) {
+      doInit$1$3(BrcParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -246,7 +246,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcParticipant.doInit$1$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcParticipant.doInit$1$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -271,7 +271,7 @@ public final class BrcParticipant extends LegacyParticipant {
       Object L$0;
       final BrcParticipant this$0;
 
-      doInit$1$4(BrcParticipant $receiver, Continuation<? super BrcParticipant.doInit$1$4> $completion) {
+      doInit$1$4(BrcParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -301,7 +301,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull List<Integer> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcParticipant.doInit$1$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcParticipant.doInit$1$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -326,7 +326,7 @@ public final class BrcParticipant extends LegacyParticipant {
       Object L$0;
       final BrcParticipant this$0;
 
-      doInit$1$5(BrcParticipant $receiver, Continuation<? super BrcParticipant.doInit$1$5> $completion) {
+      doInit$1$5(BrcParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -356,7 +356,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull Brc.BrcUsbEventType p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BrcParticipant.doInit$1$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BrcParticipant.doInit$1$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

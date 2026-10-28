@@ -881,13 +881,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       final List<IbdUpdateComponentIdBes2> $components;
       final boolean $allowApplicationChange;
 
-      startTransfer$1$1(
-         BikeUpdateServiceBes2 $receiver,
-         Either<ErrorResult, List<Bes2UpdatePackage>> $updatePackages,
-         List<IbdUpdateComponentIdBes2> $components,
-         boolean $allowApplicationChange,
-         Continuation<? super BikeUpdateServiceBes2.startTransfer$1$1> $completion
-      ) {
+      startTransfer$1$1(BikeUpdateServiceBes2 $receiver, Either $updatePackages, List $components, boolean $allowApplicationChange, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$updatePackages = $updatePackages;
@@ -947,7 +941,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeUpdateServiceBes2.startTransfer$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeUpdateServiceBes2.startTransfer$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -990,7 +984,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Object L$2;
       final BikeUpdateServiceBes2 this$0;
 
-      subscribeBikeUpdateProgress$1(BikeUpdateServiceBes2 $receiver, Continuation<? super BikeUpdateServiceBes2.subscribeBikeUpdateProgress$1> $completion) {
+      subscribeBikeUpdateProgress$1(BikeUpdateServiceBes2 $receiver, Continuation $completion) {
          super(6, $completion);
          this.this$0 = $receiver;
       }
@@ -1055,7 +1049,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Object L$0;
       final BikeUpdateServiceBes2 this$0;
 
-      subscribeBikeUpdateProgress$2(BikeUpdateServiceBes2 $receiver, Continuation<? super BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2> $completion) {
+      subscribeBikeUpdateProgress$2(BikeUpdateServiceBes2 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1085,7 +1079,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull BikeUpdateProgress p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

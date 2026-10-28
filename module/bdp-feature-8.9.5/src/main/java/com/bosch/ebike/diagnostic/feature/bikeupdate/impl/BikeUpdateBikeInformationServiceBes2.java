@@ -232,11 +232,7 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
       final BikeUpdateBikeInformationServiceBes2 this$0;
       final IbdUpdateComponentIdBes2 $component;
 
-      getComponentInfos$1(
-         BikeUpdateBikeInformationServiceBes2 $receiver,
-         IbdUpdateComponentIdBes2 $component,
-         Continuation<? super BikeUpdateBikeInformationServiceBes2.getComponentInfos$1> $completion
-      ) {
+      getComponentInfos$1(BikeUpdateBikeInformationServiceBes2 $receiver, IbdUpdateComponentIdBes2 $component, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
          this.$component = $component;

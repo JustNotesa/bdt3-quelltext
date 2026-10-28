@@ -137,7 +137,7 @@ public abstract class ServicesInitializer extends AbstractService {
       private Object L$0;
       final ServicesInitializer this$0;
 
-      doInit$1(ServicesInitializer $receiver, Continuation<? super ServicesInitializer.doInit$1> $completion) {
+      doInit$1(ServicesInitializer $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -208,7 +208,7 @@ public abstract class ServicesInitializer extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServicesInitializer.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServicesInitializer.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -232,7 +232,7 @@ public abstract class ServicesInitializer extends AbstractService {
          Object L$0;
          final ServicesInitializer this$0;
 
-         $3(ServicesInitializer $receiver, Continuation<? super ServicesInitializer.doInit$1.$3> $completion) {
+         $3(ServicesInitializer $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -262,7 +262,7 @@ public abstract class ServicesInitializer extends AbstractService {
 
          @Nullable
          public final Object invoke(@NotNull List<? extends ErrorResult> p1, @Nullable Continuation<? super Unit> p2) {
-            return ((ServicesInitializer.doInit$1.$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((ServicesInitializer.doInit$1.$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -273,7 +273,7 @@ public abstract class ServicesInitializer extends AbstractService {
          d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "Lkotlinx/coroutines/flow/StateFlow;", "", "it", "Lcom/bosch/ebike/diagnostic/common/common/Initializable;", "invoke"}
       )
-      static final class servicesInitialized$1 extends Lambda implements Function1<Initializable, StateFlow<? extends Boolean>> {
+      static final class servicesInitialized$1 extends Lambda<StateFlow<? extends Boolean>> implements Function1<Initializable, StateFlow<? extends Boolean>> {
          public static final ServicesInitializer.doInit$1.servicesInitialized$1 INSTANCE = new ServicesInitializer.doInit$1.servicesInitialized$1();
 
          servicesInitialized$1() {
@@ -305,7 +305,7 @@ public abstract class ServicesInitializer extends AbstractService {
             "(Lcom/bosch/ebike/diagnostic/common/common/Initializable;)Ljava/lang/Boolean;"
       }
    )
-   static final class getUninitialized$1 extends Lambda implements Function1<Initializable, Boolean> {
+   static final class getUninitialized$1 extends Lambda<Boolean> implements Function1<Initializable, Boolean> {
       public static final ServicesInitializer.getUninitialized$1 INSTANCE = new ServicesInitializer.getUninitialized$1();
 
       getUninitialized$1() {
@@ -336,7 +336,7 @@ public abstract class ServicesInitializer extends AbstractService {
             "invoke"
       }
    )
-   static final class getUninitialized$2 extends Lambda implements Function1<Initializable, List<? extends IService>> {
+   static final class getUninitialized$2 extends Lambda<List<? extends IService>> implements Function1<Initializable, List<? extends IService>> {
       public static final ServicesInitializer.getUninitialized$2 INSTANCE = new ServicesInitializer.getUninitialized$2();
 
       getUninitialized$2() {

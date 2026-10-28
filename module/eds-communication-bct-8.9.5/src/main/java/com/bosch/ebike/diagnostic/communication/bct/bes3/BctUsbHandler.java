@@ -270,7 +270,7 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
       Object L$0;
       final BctUsbHandler this$0;
 
-      doInit$1(BctUsbHandler $receiver, Continuation<? super BctUsbHandler.doInit$1> $completion) {
+      doInit$1(BctUsbHandler $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -300,7 +300,7 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctUsbHandler.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctUsbHandler.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

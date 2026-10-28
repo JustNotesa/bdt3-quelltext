@@ -1083,7 +1083,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       Object L$1;
 
-      doInit$1(Continuation<? super Bes2MotorInformationService.doInit$1> $completion) {
+      doInit$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -1137,7 +1137,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$10(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$10> $completion) {
+      doInit$10(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1167,7 +1167,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke$dnQKTGw(@Nullable Duration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$10)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$10)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1192,7 +1192,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$12(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$12> $completion) {
+      doInit$12(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1222,7 +1222,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke$dnQKTGw(@Nullable Duration p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$12)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$12)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1247,7 +1247,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$2(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$2> $completion) {
+      doInit$2(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1277,7 +1277,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1302,7 +1302,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$3(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$3> $completion) {
+      doInit$3(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1343,7 +1343,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable byte[] p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1368,7 +1368,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       Object L$1;
 
-      doInit$4(Continuation<? super Bes2MotorInformationService.doInit$4> $completion) {
+      doInit$4(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -1422,7 +1422,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$5(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$5> $completion) {
+      doInit$5(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1452,7 +1452,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1485,7 +1485,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       Object L$1;
 
-      doInit$6(Continuation<? super Bes2MotorInformationService.doInit$6> $completion) {
+      doInit$6(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -1547,7 +1547,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$7(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$7> $completion) {
+      doInit$7(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1579,7 +1579,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable Bes2BduRearWheelCircumferenceData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$7)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$7)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1604,7 +1604,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      doInit$8(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.doInit$8> $completion) {
+      doInit$8(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1637,7 +1637,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable Bes2BduAbsVariantData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.doInit$8)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.doInit$8)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1662,9 +1662,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       double D$0;
       final Bes2MotorInformationService this$0;
 
-      initEnergyConsumptionData$1(
-         Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initEnergyConsumptionData$1> $completion
-      ) {
+      initEnergyConsumptionData$1(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1694,7 +1692,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(double p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initEnergyConsumptionData$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initEnergyConsumptionData$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1719,7 +1717,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       Object L$1;
 
-      initGearboxData$1(Continuation<? super Bes2MotorInformationService.initGearboxData$1> $completion) {
+      initGearboxData$1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -1787,7 +1785,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      initGearboxData$2(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initGearboxData$2> $completion) {
+      initGearboxData$2(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1817,7 +1815,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initGearboxData$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initGearboxData$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1853,7 +1851,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$1;
       Object L$2;
 
-      initLightData$1(Continuation<? super Bes2MotorInformationService.initLightData$1> $completion) {
+      initLightData$1(Continuation $completion) {
          super(4, $completion);
       }
 
@@ -1912,7 +1910,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      initLightData$2(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initLightData$2> $completion) {
+      initLightData$2(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1942,7 +1940,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable Bes2BduLightOutput p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initLightData$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initLightData$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1961,7 +1959,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
             "invoke"
       }
    )
-   static final class initLightData$3 extends Lambda implements Function2<Boolean, Bes2BduLightSwitching, Bes2BikeLightConfiguration> {
+   static final class initLightData$3
+      extends Lambda<Bes2BikeLightConfiguration>
+      implements Function2<Boolean, Bes2BduLightSwitching, Bes2BikeLightConfiguration> {
       public static final Bes2MotorInformationService.initLightData$3 INSTANCE = new Bes2MotorInformationService.initLightData$3();
 
       initLightData$3() {
@@ -1998,7 +1998,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      initLockData$1(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initLockData$1> $completion) {
+      initLockData$1(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2035,7 +2035,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable Bes2LockStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initLockData$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initLockData$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2060,7 +2060,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       Object L$1;
 
-      initLockData$2(Continuation<? super Bes2MotorInformationService.initLockData$2> $completion) {
+      initLockData$2(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -2111,7 +2111,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      initLockData$3(Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initLockData$3> $completion) {
+      initLockData$3(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2141,7 +2141,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@NotNull String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initLockData$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initLockData$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2181,9 +2181,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$2;
       final Bes2MotorInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$1(
-         Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$1(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(4, $completion);
          this.this$0 = $receiver;
       }
@@ -2251,9 +2249,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       Object L$0;
       final Bes2MotorInformationService this$0;
 
-      initTypeVariantAndProductNameCalculation$2(
-         Bes2MotorInformationService $receiver, Continuation<? super Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2> $completion
-      ) {
+      initTypeVariantAndProductNameCalculation$2(Bes2MotorInformationService $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2288,7 +2284,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@NotNull Pair<? extends TYPE_VARIANT, String> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

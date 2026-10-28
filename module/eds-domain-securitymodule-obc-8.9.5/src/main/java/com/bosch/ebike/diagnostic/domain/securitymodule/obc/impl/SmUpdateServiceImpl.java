@@ -195,7 +195,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "", "b", "invoke"}
    )
-   static final class updateHsm$1$1 extends Lambda implements Function1<byte[], byte[]> {
+   static final class updateHsm$1$1 extends Lambda<byte[]> implements Function1<byte[], byte[]> {
       final UpdateableSecurityModule $sm;
 
       updateHsm$1$1(UpdateableSecurityModule $sm) {

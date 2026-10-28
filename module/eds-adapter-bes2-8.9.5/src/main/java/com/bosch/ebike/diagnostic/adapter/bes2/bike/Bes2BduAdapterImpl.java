@@ -1492,7 +1492,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BduAdapterImpl this$0;
       int label;
 
-      awaitGearBoxPropertiesReceived$1(Bes2BduAdapterImpl this$0, Continuation<? super Bes2BduAdapterImpl.awaitGearBoxPropertiesReceived$1> $completion) {
+      awaitGearBoxPropertiesReceived$1(Bes2BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1522,7 +1522,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BduAdapterImpl this$0;
       int label;
 
-      doFblIdentificationReading$1(Bes2BduAdapterImpl this$0, Continuation<? super Bes2BduAdapterImpl.doFblIdentificationReading$1> $completion) {
+      doFblIdentificationReading$1(Bes2BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1552,7 +1552,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BduAdapterImpl this$0;
       int label;
 
-      doFblInitialization$1(Bes2BduAdapterImpl this$0, Continuation<? super Bes2BduAdapterImpl.doFblInitialization$1> $completion) {
+      doFblInitialization$1(Bes2BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1583,7 +1583,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       final Bes2BduAdapterImpl this$0;
       int label;
 
-      readGearBoxProperties$1(Bes2BduAdapterImpl this$0, Continuation<? super Bes2BduAdapterImpl.readGearBoxProperties$1> $completion) {
+      readGearBoxProperties$1(Bes2BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1619,7 +1619,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       int label;
       final Bes2BduAdapterImpl this$0;
 
-      readRideStatistics$1(Bes2BduAdapterImpl $receiver, Continuation<? super Bes2BduAdapterImpl.readRideStatistics$1> $completion) {
+      readRideStatistics$1(Bes2BduAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1675,7 +1675,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BduAdapterImpl.readRideStatistics$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BduAdapterImpl.readRideStatistics$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1699,7 +1699,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       int label;
       final Bes2BduAdapterImpl this$0;
 
-      resetRideStatistics$1(Bes2BduAdapterImpl $receiver, Continuation<? super Bes2BduAdapterImpl.resetRideStatistics$1> $completion) {
+      resetRideStatistics$1(Bes2BduAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1738,7 +1738,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BduAdapterImpl.resetRideStatistics$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BduAdapterImpl.resetRideStatistics$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1763,7 +1763,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       private Object L$0;
       final Bes2BduAdapterImpl this$0;
 
-      startGearBoxPropertiesReceiver$1(Bes2BduAdapterImpl $receiver, Continuation<? super Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1> $completion) {
+      startGearBoxPropertiesReceiver$1(Bes2BduAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1859,7 +1859,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -1882,7 +1882,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          int label;
          final Deferred<Unit> $deferredGearBoxPropertiesReceived;
 
-         $1(Deferred<Unit> $deferredGearBoxPropertiesReceived, Continuation<? super Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1> $completion) {
+         $1(Deferred $deferredGearBoxPropertiesReceived, Continuation $completion) {
             super(2, $completion);
             this.$deferredGearBoxPropertiesReceived = $deferredGearBoxPropertiesReceived;
          }
@@ -1919,7 +1919,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -1943,10 +1943,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          int label;
          final Bes2BduAdapterImpl this$0;
 
-         deferredGearBoxPropertiesReceived$1(
-            Bes2BduAdapterImpl $receiver,
-            Continuation<? super Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1> $completion
-         ) {
+         deferredGearBoxPropertiesReceived$1(Bes2BduAdapterImpl $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -1983,7 +1980,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

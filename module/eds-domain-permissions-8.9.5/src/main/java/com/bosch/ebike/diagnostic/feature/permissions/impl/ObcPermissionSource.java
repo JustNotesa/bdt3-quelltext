@@ -121,7 +121,7 @@ public final class ObcPermissionSource extends PermissionSource {
       int label;
       final ObcPermissionSource this$0;
 
-      doInit$2(ObcPermissionSource $receiver, Continuation<? super ObcPermissionSource.doInit$2> $completion) {
+      doInit$2(ObcPermissionSource $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -148,7 +148,7 @@ public final class ObcPermissionSource extends PermissionSource {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ObcPermissionSource.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ObcPermissionSource.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

@@ -253,7 +253,7 @@ public final class NavigationTileModel extends BdModel {
       Object L$0;
       Object L$1;
 
-      $1(Continuation<? super NavigationTileModel.$1> $completion) {
+      $1(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -322,7 +322,7 @@ public final class NavigationTileModel extends BdModel {
       Object L$0;
       final NavigationTileModel this$0;
 
-      startSubscriptions$1(NavigationTileModel $receiver, Continuation<? super NavigationTileModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(NavigationTileModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -363,7 +363,7 @@ public final class NavigationTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull DiagnosticOverviewComponent p1, @Nullable Continuation<? super Unit> p2) {
-         return ((NavigationTileModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((NavigationTileModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -387,7 +387,7 @@ public final class NavigationTileModel extends BdModel {
          final NavigationTileModel this$0;
          final DiagnosticOverviewComponent $it;
 
-         $1(NavigationTileModel $receiver, DiagnosticOverviewComponent $it, Continuation<? super NavigationTileModel.startSubscriptions$1.$1> $completion) {
+         $1(NavigationTileModel $receiver, DiagnosticOverviewComponent $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -415,7 +415,7 @@ public final class NavigationTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((NavigationTileModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((NavigationTileModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -442,7 +442,7 @@ public final class NavigationTileModel extends BdModel {
       Object L$0;
       final NavigationTileModel this$0;
 
-      startSubscriptions$2(NavigationTileModel $receiver, Continuation<? super NavigationTileModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(NavigationTileModel $receiver, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
       }
@@ -516,7 +516,7 @@ public final class NavigationTileModel extends BdModel {
             Severity $worstIssueSeverity,
             boolean $isIbdAndLoggedIn,
             DiagnosticOverviewComponent $componentInfo,
-            Continuation<? super NavigationTileModel.startSubscriptions$2.$1> $completion
+            Continuation $completion
          ) {
             super(2, $completion);
             this.this$0 = $receiver;
@@ -555,7 +555,7 @@ public final class NavigationTileModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((NavigationTileModel.startSubscriptions$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((NavigationTileModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

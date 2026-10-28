@@ -430,7 +430,7 @@ public final class BduAssistModeReader {
       final BduAssistModeReader this$0;
       int label;
 
-      getAssistModes$1(BduAssistModeReader this$0, Continuation<? super BduAssistModeReader.getAssistModes$1> $completion) {
+      getAssistModes$1(BduAssistModeReader this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -475,9 +475,7 @@ public final class BduAssistModeReader {
       final BduAssistModeReader this$0;
       final boolean $inForeground;
 
-      getAssistModes$activeAmsDeferred$1(
-         BduAssistModeReader $receiver, boolean $inForeground, Continuation<? super BduAssistModeReader.getAssistModes$activeAmsDeferred$1> $completion
-      ) {
+      getAssistModes$activeAmsDeferred$1(BduAssistModeReader $receiver, boolean $inForeground, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$inForeground = $inForeground;
@@ -519,7 +517,7 @@ public final class BduAssistModeReader {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, List<String>>> p2) {
-         return ((BduAssistModeReader.getAssistModes$activeAmsDeferred$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BduAssistModeReader.getAssistModes$activeAmsDeferred$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -556,9 +554,7 @@ public final class BduAssistModeReader {
       final BduAssistModeReader this$0;
       final boolean $inForeground;
 
-      getAssistModes$assistModesLower$1(
-         BduAssistModeReader $receiver, boolean $inForeground, Continuation<? super BduAssistModeReader.getAssistModes$assistModesLower$1> $completion
-      ) {
+      getAssistModes$assistModesLower$1(BduAssistModeReader $receiver, boolean $inForeground, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$inForeground = $inForeground;
@@ -622,7 +618,7 @@ public final class BduAssistModeReader {
          @NotNull CoroutineScope p1,
          @Nullable Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> p2
       ) {
-         return ((BduAssistModeReader.getAssistModes$assistModesLower$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BduAssistModeReader.getAssistModes$assistModesLower$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -659,9 +655,7 @@ public final class BduAssistModeReader {
       final BduAssistModeReader this$0;
       final boolean $inForeground;
 
-      getAssistModes$assistModesUpper$1(
-         BduAssistModeReader $receiver, boolean $inForeground, Continuation<? super BduAssistModeReader.getAssistModes$assistModesUpper$1> $completion
-      ) {
+      getAssistModes$assistModesUpper$1(BduAssistModeReader $receiver, boolean $inForeground, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$inForeground = $inForeground;
@@ -725,7 +719,7 @@ public final class BduAssistModeReader {
          @NotNull CoroutineScope p1,
          @Nullable Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> p2
       ) {
-         return ((BduAssistModeReader.getAssistModes$assistModesUpper$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BduAssistModeReader.getAssistModes$assistModesUpper$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -751,7 +745,7 @@ public final class BduAssistModeReader {
       final BduAssistModeReader this$0;
       int label;
 
-      getDetails$1(BduAssistModeReader this$0, Continuation<? super BduAssistModeReader.getDetails$1> $completion) {
+      getDetails$1(BduAssistModeReader this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -795,12 +789,7 @@ public final class BduAssistModeReader {
       final ApplicationIdentifier $applicationIdentifier;
       final boolean $inForeground;
 
-      getDetails$2$info$1(
-         BduAssistModeReader $receiver,
-         ApplicationIdentifier $applicationIdentifier,
-         boolean $inForeground,
-         Continuation<? super BduAssistModeReader.getDetails$2$info$1> $completion
-      ) {
+      getDetails$2$info$1(BduAssistModeReader $receiver, ApplicationIdentifier $applicationIdentifier, boolean $inForeground, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$applicationIdentifier = $applicationIdentifier;
@@ -845,7 +834,7 @@ public final class BduAssistModeReader {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, AssistModeInformation>> p2) {
-         return ((BduAssistModeReader.getDetails$2$info$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BduAssistModeReader.getDetails$2$info$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -879,12 +868,7 @@ public final class BduAssistModeReader {
       final ApplicationIdentifier $applicationIdentifier;
       final boolean $inForeground;
 
-      getDetails$2$strength$1(
-         BduAssistModeReader $receiver,
-         ApplicationIdentifier $applicationIdentifier,
-         boolean $inForeground,
-         Continuation<? super BduAssistModeReader.getDetails$2$strength$1> $completion
-      ) {
+      getDetails$2$strength$1(BduAssistModeReader $receiver, ApplicationIdentifier $applicationIdentifier, boolean $inForeground, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$applicationIdentifier = $applicationIdentifier;
@@ -929,7 +913,7 @@ public final class BduAssistModeReader {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, Integer>> p2) {
-         return ((BduAssistModeReader.getDetails$2$strength$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BduAssistModeReader.getDetails$2$strength$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

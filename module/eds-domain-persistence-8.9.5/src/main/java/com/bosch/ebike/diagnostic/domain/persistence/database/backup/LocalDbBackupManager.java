@@ -422,7 +422,7 @@ public final class LocalDbBackupManager {
       d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n\u00a2\u0006\u0002\b\u0003",
       d2 = {"<anonymous>", "Ljava/time/format/DateTimeFormatter;", "kotlin.jvm.PlatformType", "invoke"}
    )
-   static final class dateTimeFormat$2 extends Lambda implements Function0<DateTimeFormatter> {
+   static final class dateTimeFormat$2 extends Lambda<DateTimeFormatter> implements Function0<DateTimeFormatter> {
       public static final LocalDbBackupManager.dateTimeFormat$2 INSTANCE = new LocalDbBackupManager.dateTimeFormat$2();
 
       dateTimeFormat$2() {

@@ -128,7 +128,7 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
       int I$0;
       final Bes3Bbp3AdapterImpl this$0;
 
-      doInit$1(Bes3Bbp3AdapterImpl $receiver, Continuation<? super Bes3Bbp3AdapterImpl.doInit$1> $completion) {
+      doInit$1(Bes3Bbp3AdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -158,7 +158,7 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3Bbp3AdapterImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3Bbp3AdapterImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

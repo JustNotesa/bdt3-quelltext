@@ -549,7 +549,7 @@ public final class BctParticipant extends LegacyParticipant {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "status", "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;", "invoke"}
    )
-   static final class connectBattery$future$1 extends Lambda implements Function1<BctStatusInfo, Unit> {
+   static final class connectBattery$future$1 extends Lambda<Unit> implements Function1<BctStatusInfo, Unit> {
       final BctParticipant this$0;
 
       connectBattery$future$1(BctParticipant $receiver) {
@@ -570,7 +570,7 @@ public final class BctParticipant extends LegacyParticipant {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;", "invoke"}
    )
-   static final class handleNewlyConnectedBct$5 extends Lambda implements Function1<BctStatusInfo, Unit> {
+   static final class handleNewlyConnectedBct$5 extends Lambda<Unit> implements Function1<BctStatusInfo, Unit> {
       final BctParticipant this$0;
 
       handleNewlyConnectedBct$5(BctParticipant $receiver) {
@@ -605,7 +605,7 @@ public final class BctParticipant extends LegacyParticipant {
       Object L$0;
       final BctParticipant this$0;
 
-      startBctServiceSubscriptions$1(BctParticipant $receiver, Continuation<? super BctParticipant.startBctServiceSubscriptions$1> $completion) {
+      startBctServiceSubscriptions$1(BctParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -635,7 +635,7 @@ public final class BctParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull BbpDetails p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BctParticipant.startBctServiceSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BctParticipant.startBctServiceSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

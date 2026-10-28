@@ -80,7 +80,7 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      Set$1(SettableBikeDataPoint<T> $receiver) {
+      Set$1(SettableBikeDataPoint $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new SettableBikeDataPoint.Set$1.baseAddress$2($receiver));
       }
 
@@ -97,10 +97,10 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "T", "invoke"}
       )
-      static final class baseAddress$2<T> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<T> extends Lambda<URI> implements Function0<URI> {
          final SettableBikeDataPoint<T> this$0;
 
-         baseAddress$2(SettableBikeDataPoint<T> $receiver) {
+         baseAddress$2(SettableBikeDataPoint $receiver) {
             super(0);
             this.this$0 = $receiver;
          }
@@ -136,7 +136,7 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
       @NotNull
       private final Lazy baseAddress$delegate;
 
-      SetInBackground$1(SettableBikeDataPoint<T> $receiver) {
+      SetInBackground$1(SettableBikeDataPoint $receiver) {
          this.baseAddress$delegate = LazyKt.lazy(new SettableBikeDataPoint.SetInBackground$1.baseAddress$2($receiver));
       }
 
@@ -153,10 +153,10 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
          d1 = "\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001\"\u0004\b\u0000\u0010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "Ljava/net/URI;", "kotlin.jvm.PlatformType", "T", "invoke"}
       )
-      static final class baseAddress$2<T> extends Lambda implements Function0<URI> {
+      static final class baseAddress$2<T> extends Lambda<URI> implements Function0<URI> {
          final SettableBikeDataPoint<T> this$0;
 
-         baseAddress$2(SettableBikeDataPoint<T> $receiver) {
+         baseAddress$2(SettableBikeDataPoint $receiver) {
             super(0);
             this.this$0 = $receiver;
          }

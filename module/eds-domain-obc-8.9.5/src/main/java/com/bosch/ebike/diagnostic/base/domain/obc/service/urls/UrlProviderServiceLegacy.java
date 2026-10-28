@@ -104,7 +104,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
       boolean Z$0;
       final UrlProviderServiceLegacy this$0;
 
-      doInit$1$1(UrlProviderServiceLegacy $receiver, Continuation<? super UrlProviderServiceLegacy.doInit$1$1> $completion) {
+      doInit$1$1(UrlProviderServiceLegacy $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -134,7 +134,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((UrlProviderServiceLegacy.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((UrlProviderServiceLegacy.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -156,7 +156,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
       }
    )
    static final class doInit$1$2
-      extends Lambda
+      extends Lambda<Either<ErrorResult, ExternalSystemUrlFromJson>>
       implements Function1<Pair<? extends ExternalSystemUrl, ? extends UrlFileLookupMode>, Either<ErrorResult, ExternalSystemUrlFromJson>> {
       final UrlProviderServiceLegacy this$0;
 
@@ -190,7 +190,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$4 extends Lambda implements Function1<Unit, Either<ErrorResult, Semver>> {
+   static final class doInit$1$4 extends Lambda<Either<ErrorResult, Semver>> implements Function1<Unit, Either<ErrorResult, Semver>> {
       final UrlProviderServiceLegacy this$0;
 
       doInit$1$4(UrlProviderServiceLegacy $receiver) {
@@ -221,7 +221,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$5 extends Lambda implements Function1<Unit, Either<ErrorResult, String>> {
+   static final class doInit$1$5 extends Lambda<Either<ErrorResult, String>> implements Function1<Unit, Either<ErrorResult, String>> {
       final UrlProviderServiceLegacy this$0;
 
       doInit$1$5(UrlProviderServiceLegacy $receiver) {

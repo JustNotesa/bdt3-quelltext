@@ -192,10 +192,10 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0018\u0010\u0003\u001a\u0014\u0012\u0004\u0012\u00020\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u00050\u0004H\n\u00a2\u0006\u0002\b\u0006",
       d2 = {"<anonymous>", "", "R", "it", "Lkotlin/Function1;", "Ljava/util/concurrent/CompletableFuture;", "invoke"}
    )
-   static final class callFuture$2$1<R> extends Lambda implements Function1<Function1<? super Unit, ? extends CompletableFuture<R>>, Unit> {
+   static final class callFuture$2$1<R> extends Lambda<Unit> implements Function1<Function1<? super Unit, ? extends CompletableFuture<R>>, Unit> {
       final CompletableFuture<R> $f;
 
-      callFuture$2$1(CompletableFuture<R> $f) {
+      callFuture$2$1(CompletableFuture $f) {
          super(1);
          this.$f = $f;
       }
@@ -226,7 +226,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       final ArgumentLessCallableDataPointMock<R> this$0;
       int label;
 
-      invoke$1(ArgumentLessCallableDataPointMock<R> this$0, Continuation<? super ArgumentLessCallableDataPointMock.invoke$1> $completion) {
+      invoke$1(ArgumentLessCallableDataPointMock this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -260,7 +260,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       int label;
       final ArgumentLessCallableDataPointMock<R> this$0;
 
-      invoke$result$1(ArgumentLessCallableDataPointMock<R> $receiver, Continuation<? super ArgumentLessCallableDataPointMock.invoke$result$1> $completion) {
+      invoke$result$1(ArgumentLessCallableDataPointMock $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -303,12 +303,12 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ArgumentLessCallableDataPointMock.invoke$result$1<>(this.this$0, $completion);
+         return new ArgumentLessCallableDataPointMock.invoke$result$1(this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super R> p2) {
-         return ((ArgumentLessCallableDataPointMock.invoke$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ArgumentLessCallableDataPointMock.invoke$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -319,10 +319,10 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0004\b\u0005\u0010\u0006",
       d2 = {"<anonymous>", "Ljava/util/concurrent/CompletableFuture;", "R", "it", "", "invoke", "(Lkotlin/Unit;)Ljava/util/concurrent/CompletableFuture;"}
    )
-   static final class setFutureCallback$1<R> extends Lambda implements Function1<Unit, CompletableFuture<R>> {
+   static final class setFutureCallback$1<R> extends Lambda<CompletableFuture<R>> implements Function1<Unit, CompletableFuture<R>> {
       final Function0<CompletableFuture<R>> $it;
 
-      setFutureCallback$1(Function0<? extends CompletableFuture<R>> $it) {
+      setFutureCallback$1(Function0 $it) {
          super(1);
          this.$it = $it;
       }

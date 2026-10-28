@@ -163,7 +163,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       CompletableFuture var2 = new CompletableFuture();
       CompletableFuture f = var2;
       int $i$a$$also$CallableDataPointMock$callFuture$2 = 0;
-      this.pendingFutures.add(new CallableDataPointMock.callFuture$2$1<>((A)value, f));
+      this.pendingFutures.add(new CallableDataPointMock.callFuture$2$1<>(value, f));
       return var2;
    }
 
@@ -201,7 +201,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
                Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
                CoroutineScope scope = (CoroutineScope)var10000;
                var10000 = scope.getCoroutineContext();
-               Function2 var10001 = new CallableDataPointMock.invoke$result$1<>(timeout, $this, argument, null);
+               Function2 var10001 = new CallableDataPointMock.invoke$result$1(timeout, $this, argument, null);
                $continuation.label = 1;
                var10000 = (CoroutineContext)BuildersKt.withContext(var10000, var10001, $continuation);
             } catch (TimeoutCancellationException var14) {
@@ -246,11 +246,11 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u00060\u0005H\n\u00a2\u0006\u0002\b\u0007",
       d2 = {"<anonymous>", "", "A", "R", "it", "Lkotlin/Function1;", "Ljava/util/concurrent/CompletableFuture;", "invoke"}
    )
-   static final class callFuture$2$1<A, R> extends Lambda implements Function1<Function1<? super A, ? extends CompletableFuture<R>>, Unit> {
+   static final class callFuture$2$1<A, R> extends Lambda<Unit> implements Function1<Function1<? super A, ? extends CompletableFuture<R>>, Unit> {
       final A $value;
       final CompletableFuture<R> $f;
 
-      callFuture$2$1(A $value, CompletableFuture<R> $f) {
+      callFuture$2$1(Object $value, CompletableFuture $f) {
          super(1);
          this.$value = (A)$value;
          this.$f = $f;
@@ -282,7 +282,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       final CallableDataPointMock<A, R> this$0;
       int label;
 
-      invoke$1(CallableDataPointMock<A, R> this$0, Continuation<? super CallableDataPointMock.invoke$1> $completion) {
+      invoke$1(CallableDataPointMock this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -318,9 +318,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       final CallableDataPointMock<A, R> this$0;
       final A $argument;
 
-      invoke$result$1(
-         long $timeout, CallableDataPointMock<A, R> $receiver, A $argument, Continuation<? super CallableDataPointMock.invoke$result$1> $completion
-      ) {
+      invoke$result$1(long $timeout, CallableDataPointMock $receiver, Object $argument, Continuation $completion) {
          super(2, $completion);
          this.$timeout = $timeout;
          this.this$0 = $receiver;
@@ -340,7 +338,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
                long var5 = KotlinBruecke.Duration_getInWholeSeconds$impl(var2);
                var10000 = Duration.ofSeconds(var5, var4);
                Intrinsics.checkNotNullExpressionValue(var10000, "toJavaDuration-LRDsOJo");
-               Function2 var10001 = new CallableDataPointMock.invoke$result$1.$1<>(this.this$0, this.$argument, null);
+               Function2 var10001 = new CallableDataPointMock.invoke$result$1.$1(this.this$0, this.$argument, null);
                Continuation var10002 = this;
                this.label = 1;
                var10000 = (Duration)TimeKt.withTimeout(var10000, var10001, var10002);
@@ -362,12 +360,12 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new CallableDataPointMock.invoke$result$1<>(this.$timeout, this.this$0, this.$argument, $completion);
+         return new CallableDataPointMock.invoke$result$1(this.$timeout, this.this$0, this.$argument, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super R> p2) {
-         return ((CallableDataPointMock.invoke$result$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CallableDataPointMock.invoke$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -391,7 +389,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
          final CallableDataPointMock<A, R> this$0;
          final A $argument;
 
-         $1(CallableDataPointMock<A, R> $receiver, A $argument, Continuation<? super CallableDataPointMock.invoke$result$1.$1> $completion) {
+         $1(CallableDataPointMock $receiver, Object $argument, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$argument = (A)$argument;
@@ -428,12 +426,12 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new CallableDataPointMock.invoke$result$1.$1<>(this.this$0, this.$argument, $completion);
+            return new CallableDataPointMock.invoke$result$1.$1(this.this$0, this.$argument, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super R> p2) {
-            return ((CallableDataPointMock.invoke$result$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((CallableDataPointMock.invoke$result$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

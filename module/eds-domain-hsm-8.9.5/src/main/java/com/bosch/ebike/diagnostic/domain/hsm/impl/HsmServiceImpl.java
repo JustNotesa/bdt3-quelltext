@@ -854,7 +854,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       Object L$0;
       final HsmServiceImpl this$0;
 
-      doInit$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.doInit$1> $completion) {
+      doInit$1(HsmServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -884,7 +884,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -904,7 +904,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
             "invoke"
       }
    )
-   static final class getCertificateChain$liveResult$1 extends Lambda implements Function1<HsmDriver<?>, Either<ErrorResult, byte[]>> {
+   static final class getCertificateChain$liveResult$1
+      extends Lambda<Either<ErrorResult, byte[]>>
+      implements Function1<HsmDriver<?>, Either<ErrorResult, byte[]>> {
       public static final HsmServiceImpl.getCertificateChain$liveResult$1 INSTANCE = new HsmServiceImpl.getCertificateChain$liveResult$1();
 
       getCertificateChain$liveResult$1() {
@@ -950,7 +952,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
                "invoke"
          }
       )
-      static final class $1$1 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, Either<ErrorResult, byte[]>> {
+      static final class $1$1
+         extends Lambda<Either<ErrorResult, byte[]>>
+         implements Function1<HsmDriver<? extends Session>.WithSession, Either<ErrorResult, byte[]>> {
          public static final HsmServiceImpl.getCertificateChain$liveResult$1.$1$1 INSTANCE = new HsmServiceImpl.getCertificateChain$liveResult$1.$1$1();
 
          $1$1() {
@@ -979,7 +983,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
             "invoke"
       }
    )
-   static final class getSerialNumber1$1 extends Lambda implements Function1<HsmDriver<?>, Either<ErrorResult, String>> {
+   static final class getSerialNumber1$1 extends Lambda<Either<ErrorResult, String>> implements Function1<HsmDriver<?>, Either<ErrorResult, String>> {
       public static final HsmServiceImpl.getSerialNumber1$1 INSTANCE = new HsmServiceImpl.getSerialNumber1$1();
 
       getSerialNumber1$1() {
@@ -1021,7 +1025,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
    )
    static final class getUpdateableSm$1$1
-      extends Lambda
+      extends Lambda<Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>>
       implements Function1<HsmDriver<?>, Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>> {
       public static final HsmServiceImpl.getUpdateableSm$1$1 INSTANCE = new HsmServiceImpl.getUpdateableSm$1$1();
 
@@ -1050,7 +1054,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
             "invoke"
       }
    )
-   static final class getUpdateableSm$1$2 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, UpdateableSecurityModule> {
+   static final class getUpdateableSm$1$2
+      extends Lambda<UpdateableSecurityModule>
+      implements Function1<HsmDriver<? extends Session>.WithSession, UpdateableSecurityModule> {
       final HsmServiceImpl this$0;
       final String $sn;
 
@@ -1090,7 +1096,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       int label;
       final HsmServiceImpl this$0;
 
-      handleUsbEvent$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.handleUsbEvent$1> $completion) {
+      handleUsbEvent$1(HsmServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1128,7 +1134,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.handleUsbEvent$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.handleUsbEvent$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1152,7 +1158,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       int label;
       final HsmServiceImpl this$0;
 
-      handleUsbEvent$2(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.handleUsbEvent$2> $completion) {
+      handleUsbEvent$2(HsmServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1190,7 +1196,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.handleUsbEvent$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.handleUsbEvent$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1215,7 +1221,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       final HsmServiceImpl this$0;
       final Dongle $dongleType;
 
-      handleUsbEvent$3(HsmServiceImpl $receiver, Dongle $dongleType, Continuation<? super HsmServiceImpl.handleUsbEvent$3> $completion) {
+      handleUsbEvent$3(HsmServiceImpl $receiver, Dongle $dongleType, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$dongleType = $dongleType;
@@ -1254,7 +1260,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.handleUsbEvent$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.handleUsbEvent$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1279,7 +1285,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       final HsmServiceImpl this$0;
       final Dongle $dongleType;
 
-      handleUsbEvent$4(HsmServiceImpl $receiver, Dongle $dongleType, Continuation<? super HsmServiceImpl.handleUsbEvent$4> $completion) {
+      handleUsbEvent$4(HsmServiceImpl $receiver, Dongle $dongleType, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$dongleType = $dongleType;
@@ -1318,7 +1324,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.handleUsbEvent$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.handleUsbEvent$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1342,7 +1348,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       int label;
       final HsmServiceImpl this$0;
 
-      initDongles$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.initDongles$1> $completion) {
+      initDongles$1(HsmServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1380,7 +1386,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmServiceImpl.initDongles$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmServiceImpl.initDongles$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1402,7 +1408,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
    )
    static final class validateCurrentCertificateChain$validationResult$2
-      extends Lambda
+      extends Lambda<Either<ErrorResult, HsmDriver<? extends Session>.WithSession>>
       implements Function1<HsmDriver<?>, Either<ErrorResult, HsmDriver<? extends Session>.WithSession>> {
       public static final HsmServiceImpl.validateCurrentCertificateChain$validationResult$2 INSTANCE = new HsmServiceImpl.validateCurrentCertificateChain$validationResult$2();
 
@@ -1434,7 +1440,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
                "invoke"
          }
       )
-      static final class $1 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, HsmDriver<? extends Session>.WithSession> {
+      static final class $1
+         extends Lambda<HsmDriver<? extends Session>.WithSession>
+         implements Function1<HsmDriver<? extends Session>.WithSession, HsmDriver<? extends Session>.WithSession> {
          public static final HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.$1 INSTANCE = new HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.$1();
 
          $1() {

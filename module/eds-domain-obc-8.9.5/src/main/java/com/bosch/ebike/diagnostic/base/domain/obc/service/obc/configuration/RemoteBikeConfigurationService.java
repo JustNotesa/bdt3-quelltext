@@ -837,7 +837,7 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<IbdUploadConfigurationArgs, Either<ErrorResult, String>> {
+   static final class doInit$1 extends Lambda<Either<ErrorResult, String>> implements Function1<IbdUploadConfigurationArgs, Either<ErrorResult, String>> {
       final RemoteBikeConfigurationService this$0;
 
       doInit$1(RemoteBikeConfigurationService $receiver) {
@@ -867,7 +867,9 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$2 extends Lambda implements Function1<String, Either<ErrorResult, OemDownloadConfigurationResult>> {
+   static final class doInit$2
+      extends Lambda<Either<ErrorResult, OemDownloadConfigurationResult>>
+      implements Function1<String, Either<ErrorResult, OemDownloadConfigurationResult>> {
       final RemoteBikeConfigurationService this$0;
 
       doInit$2(RemoteBikeConfigurationService $receiver) {
@@ -899,7 +901,7 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$3 extends Lambda implements Function1<OemUploadConfigurationArgs, Either<ErrorResult, Unit>> {
+   static final class doInit$3 extends Lambda<Either<ErrorResult, Unit>> implements Function1<OemUploadConfigurationArgs, Either<ErrorResult, Unit>> {
       final RemoteBikeConfigurationService this$0;
 
       doInit$3(RemoteBikeConfigurationService $receiver) {
@@ -929,7 +931,7 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$4 extends Lambda implements Function1<OemRejectRequestArgs, Either<ErrorResult, Unit>> {
+   static final class doInit$4 extends Lambda<Either<ErrorResult, Unit>> implements Function1<OemRejectRequestArgs, Either<ErrorResult, Unit>> {
       final RemoteBikeConfigurationService this$0;
 
       doInit$4(RemoteBikeConfigurationService $receiver) {
@@ -959,7 +961,9 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
             "invoke"
       }
    )
-   static final class doInit$5 extends Lambda implements Function1<String, Either<ErrorResult, IbdDownloadConfigurationResult>> {
+   static final class doInit$5
+      extends Lambda<Either<ErrorResult, IbdDownloadConfigurationResult>>
+      implements Function1<String, Either<ErrorResult, IbdDownloadConfigurationResult>> {
       final RemoteBikeConfigurationService this$0;
 
       doInit$5(RemoteBikeConfigurationService $receiver) {

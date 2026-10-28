@@ -378,7 +378,7 @@ public class SystemService extends HttpServiceLegacy {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/obc/ObcStatus;"
       }
    )
-   static final class doInit$1 extends Lambda implements Function1<Unit, ObcStatus> {
+   static final class doInit$1 extends Lambda<ObcStatus> implements Function1<Unit, ObcStatus> {
       final SystemService this$0;
 
       doInit$1(SystemService $receiver) {
@@ -409,7 +409,7 @@ public class SystemService extends HttpServiceLegacy {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$2 extends Lambda implements Function1<Unit, Either<ErrorResult, OffsetDateTime>> {
+   static final class doInit$2 extends Lambda<Either<ErrorResult, OffsetDateTime>> implements Function1<Unit, Either<ErrorResult, OffsetDateTime>> {
       final SystemService this$0;
 
       doInit$2(SystemService $receiver) {

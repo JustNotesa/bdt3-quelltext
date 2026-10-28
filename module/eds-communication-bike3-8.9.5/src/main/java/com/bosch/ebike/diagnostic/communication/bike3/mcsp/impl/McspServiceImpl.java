@@ -503,7 +503,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/impl/McspDataChannelImpl;", "kotlin.jvm.PlatformType", "invoke"}
    )
-   static final class anyChannelHasWriteRequestAndCapacity$1$2 extends Lambda implements Function1<McspDataChannelImpl, CharSequence> {
+   static final class anyChannelHasWriteRequestAndCapacity$1$2 extends Lambda<CharSequence> implements Function1<McspDataChannelImpl, CharSequence> {
       public static final McspServiceImpl.anyChannelHasWriteRequestAndCapacity$1$2 INSTANCE = new McspServiceImpl.anyChannelHasWriteRequestAndCapacity$1$2();
 
       anyChannelHasWriteRequestAndCapacity$1$2() {
@@ -543,7 +543,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       Object L$0;
       final McspServiceImpl this$0;
 
-      initUsbAndListDevices$1(McspServiceImpl $receiver, Continuation<? super McspServiceImpl.initUsbAndListDevices$1> $completion) {
+      initUsbAndListDevices$1(McspServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -573,7 +573,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
       @Nullable
       public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
-         return ((McspServiceImpl.initUsbAndListDevices$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((McspServiceImpl.initUsbAndListDevices$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

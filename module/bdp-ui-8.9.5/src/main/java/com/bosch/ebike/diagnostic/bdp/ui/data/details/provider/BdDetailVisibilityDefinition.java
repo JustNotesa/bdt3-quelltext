@@ -146,7 +146,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.AlwaysVisible.$1 INSTANCE = new BdDetailVisibilityDefinition.AlwaysVisible.$1();
 
          $1() {
@@ -295,7 +295,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.ComponentLockFeatureEnabledVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.ComponentLockFeatureEnabledVisibility.$1();
 
          $1() {
@@ -378,7 +378,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.ConnectModuleReadyVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.ConnectModuleReadyVisibility.$1();
 
          $1() {
@@ -460,7 +460,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.EBikeRecoveryIdentifierVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.EBikeRecoveryIdentifierVisibility.$1();
 
          $1() {
@@ -542,7 +542,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.HighPowerPortFilterVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.HighPowerPortFilterVisibility.$1();
 
          $1() {
@@ -625,7 +625,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.LowHighPowerPortVisibilityOld.$1 INSTANCE = new BdDetailVisibilityDefinition.LowHighPowerPortVisibilityOld.$1();
 
          $1() {
@@ -723,7 +723,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.LowPowerPortFilterVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.LowPowerPortFilterVisibility.$1();
 
          $1() {
@@ -806,7 +806,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.MultiPurposePortVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.MultiPurposePortVisibility.$1();
 
          $1() {
@@ -889,7 +889,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.MultiPurposePortVisibilityOld.$1 INSTANCE = new BdDetailVisibilityDefinition.MultiPurposePortVisibilityOld.$1();
 
          $1() {
@@ -987,7 +987,7 @@ public abstract sealed class BdDetailVisibilityDefinition
                "(Ljava/util/List;ZLcom/bosch/ebike/diagnostic/domain/systemstate/context/Context;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)Ljava/lang/Boolean;"
          }
       )
-      static final class $1 extends Lambda implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
+      static final class $1 extends Lambda<Boolean> implements Function4<List<? extends DiagnosticDetail<?>>, Boolean, Context, Settings, Boolean> {
          public static final BdDetailVisibilityDefinition.WalkAssistanceMaxSpeedVisibility.$1 INSTANCE = new BdDetailVisibilityDefinition.WalkAssistanceMaxSpeedVisibility.$1();
 
          $1() {

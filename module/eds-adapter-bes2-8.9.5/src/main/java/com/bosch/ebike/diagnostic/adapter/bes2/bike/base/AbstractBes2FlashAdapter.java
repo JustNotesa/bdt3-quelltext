@@ -520,7 +520,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    @Nullable
    public final Object requestDownload(@NotNull byte[] address, int size, boolean encrypted, @NotNull Continuation<? super Either<ErrorResult, UShort>> var4) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.requestDownload$1 $continuation;
       label47: {
          if (var4 instanceof AbstractBes2FlashAdapter.requestDownload$1) {
             $continuation = (AbstractBes2FlashAdapter.requestDownload$1)var4;
@@ -530,7 +530,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.requestDownload$1<>(this, var4);
+         $continuation = new AbstractBes2FlashAdapter.requestDownload$1(this, var4);
       }
 
       Either var20;
@@ -621,7 +621,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object transferDataBlock(byte blockSequenceCounter, byte[] data, Continuation<? super Either<ErrorResult, Unit>> var3) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.transferDataBlock$1 $continuation;
       label38: {
          if (var3 instanceof AbstractBes2FlashAdapter.transferDataBlock$1) {
             $continuation = (AbstractBes2FlashAdapter.transferDataBlock$1)var3;
@@ -631,7 +631,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.transferDataBlock$1<>(this, var3);
+         $continuation = new AbstractBes2FlashAdapter.transferDataBlock$1(this, var3);
       }
 
       Object $result = $continuation.result;
@@ -689,7 +689,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       boolean sendTesterPresent,
       @NotNull Continuation<? super Either<ErrorResult, Unit>> var9
    ) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.transferData$1 $continuation;
       label55: {
          if (var9 instanceof AbstractBes2FlashAdapter.transferData$1) {
             $continuation = (AbstractBes2FlashAdapter.transferData$1)var9;
@@ -699,7 +699,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.transferData$1<>(this, var9);
+         $continuation = new AbstractBes2FlashAdapter.transferData$1(this, var9);
       }
 
       Object $result = $continuation.result;
@@ -809,7 +809,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    @Nullable
    public final Object checkMemory(@Nullable byte[] checksum, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.checkMemory$1 $continuation;
       label38: {
          if (var2 instanceof AbstractBes2FlashAdapter.checkMemory$1) {
             $continuation = (AbstractBes2FlashAdapter.checkMemory$1)var2;
@@ -819,7 +819,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.checkMemory$1<>(this, var2);
+         $continuation = new AbstractBes2FlashAdapter.checkMemory$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -958,7 +958,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object checkProgrammingPreconditions(Continuation<? super Either<ErrorResult, Unit>> var1) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.checkProgrammingPreconditions$1 $continuation;
       label53: {
          if (var1 instanceof AbstractBes2FlashAdapter.checkProgrammingPreconditions$1) {
             $continuation = (AbstractBes2FlashAdapter.checkProgrammingPreconditions$1)var1;
@@ -968,7 +968,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.checkProgrammingPreconditions$1<>(this, var1);
+         $continuation = new AbstractBes2FlashAdapter.checkProgrammingPreconditions$1(this, var1);
       }
 
       Object $result = $continuation.result;
@@ -1057,7 +1057,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    @Nullable
    public final Object hardResetWithReconnect(int timeout, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.hardResetWithReconnect$1 $continuation;
       label37: {
          if (var2 instanceof AbstractBes2FlashAdapter.hardResetWithReconnect$1) {
             $continuation = (AbstractBes2FlashAdapter.hardResetWithReconnect$1)var2;
@@ -1067,7 +1067,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.hardResetWithReconnect$1<>(this, var2);
+         $continuation = new AbstractBes2FlashAdapter.hardResetWithReconnect$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -1117,7 +1117,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    @Nullable
    public final Object startSessionAndWaitForReconnect(@NotNull UdsSession session, int timeout, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1 $continuation;
       label37: {
          if (var3 instanceof AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1) {
             $continuation = (AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1)var3;
@@ -1127,7 +1127,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1<>(this, var3);
+         $continuation = new AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1(this, var3);
       }
 
       Object $result = $continuation.result;
@@ -1178,7 +1178,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    protected final Object hardResetWithRetry(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.hardResetWithRetry$1 $continuation;
       label49: {
          if (var1 instanceof AbstractBes2FlashAdapter.hardResetWithRetry$1) {
             $continuation = (AbstractBes2FlashAdapter.hardResetWithRetry$1)var1;
@@ -1188,7 +1188,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.hardResetWithRetry$1<>(this, var1);
+         $continuation = new AbstractBes2FlashAdapter.hardResetWithRetry$1(this, var1);
       }
 
       Object $result = $continuation.result;
@@ -1259,7 +1259,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    protected final Object startSessionWithRetry(@NotNull UdsSession session, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.startSessionWithRetry$1 $continuation;
       label53: {
          if (var2 instanceof AbstractBes2FlashAdapter.startSessionWithRetry$1) {
             $continuation = (AbstractBes2FlashAdapter.startSessionWithRetry$1)var2;
@@ -1269,7 +1269,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.startSessionWithRetry$1<>(this, var2);
+         $continuation = new AbstractBes2FlashAdapter.startSessionWithRetry$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -1348,7 +1348,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
    protected final Object securityAccessWithRetry(
       @NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3
    ) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.securityAccessWithRetry$1 $continuation;
       label53: {
          if (var3 instanceof AbstractBes2FlashAdapter.securityAccessWithRetry$1) {
             $continuation = (AbstractBes2FlashAdapter.securityAccessWithRetry$1)var3;
@@ -1358,7 +1358,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.securityAccessWithRetry$1<>(this, var3);
+         $continuation = new AbstractBes2FlashAdapter.securityAccessWithRetry$1(this, var3);
       }
 
       Object $result = $continuation.result;
@@ -1448,7 +1448,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
    protected final Object securityAccess(
       @NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3
    ) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.securityAccess$1 $continuation;
       label42: {
          if (var3 instanceof AbstractBes2FlashAdapter.securityAccess$1) {
             $continuation = (AbstractBes2FlashAdapter.securityAccess$1)var3;
@@ -1458,7 +1458,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.securityAccess$1<>(this, var3);
+         $continuation = new AbstractBes2FlashAdapter.securityAccess$1(this, var3);
       }
 
       Object $result = $continuation.result;
@@ -1529,7 +1529,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object waitForReconnect(int timeout, Continuation<? super Either<ErrorResult, Unit>> var2) {
-      Continuation $continuation;
+      AbstractBes2FlashAdapter.waitForReconnect$1 $continuation;
       label49: {
          if (var2 instanceof AbstractBes2FlashAdapter.waitForReconnect$1) {
             $continuation = (AbstractBes2FlashAdapter.waitForReconnect$1)var2;
@@ -1539,7 +1539,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         $continuation = new AbstractBes2FlashAdapter.waitForReconnect$1<>(this, var2);
+         $continuation = new AbstractBes2FlashAdapter.waitForReconnect$1(this, var2);
       }
 
       Object $result = $continuation.result;
@@ -1799,7 +1799,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      checkMemory$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.checkMemory$1> $completion) {
+      checkMemory$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1833,9 +1833,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      checkProgrammingPreconditions$1(
-         AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.checkProgrammingPreconditions$1> $completion
-      ) {
+      checkProgrammingPreconditions$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1866,7 +1864,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      hardResetWithReconnect$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.hardResetWithReconnect$1> $completion) {
+      hardResetWithReconnect$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1898,7 +1896,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      hardResetWithRetry$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.hardResetWithRetry$1> $completion) {
+      hardResetWithRetry$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1928,7 +1926,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      prepareProgramming$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.prepareProgramming$1> $completion) {
+      prepareProgramming$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1958,7 +1956,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      requestDownload$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.requestDownload$1> $completion) {
+      requestDownload$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1990,7 +1988,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      securityAccess$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.securityAccess$1> $completion) {
+      securityAccess$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2024,7 +2022,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      securityAccessWithRetry$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.securityAccessWithRetry$1> $completion) {
+      securityAccessWithRetry$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2054,9 +2052,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      startExtendedSessionAndActivateComponent$1(
-         AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.startExtendedSessionAndActivateComponent$1> $completion
-      ) {
+      startExtendedSessionAndActivateComponent$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2086,9 +2082,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      startExtendedSessionAndSilenceComponent$1(
-         AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.startExtendedSessionAndSilenceComponent$1> $completion
-      ) {
+      startExtendedSessionAndSilenceComponent$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2119,9 +2113,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      startSessionAndWaitForReconnect$1(
-         AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.startSessionAndWaitForReconnect$1> $completion
-      ) {
+      startSessionAndWaitForReconnect$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2154,7 +2146,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      startSessionWithRetry$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.startSessionWithRetry$1> $completion) {
+      startSessionWithRetry$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2193,7 +2185,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      transferData$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.transferData$1> $completion) {
+      transferData$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2225,7 +2217,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      transferDataBlock$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.transferDataBlock$1> $completion) {
+      transferDataBlock$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2258,7 +2250,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
       final AbstractBes2FlashAdapter<T> this$0;
       int label;
 
-      waitForReconnect$1(AbstractBes2FlashAdapter<T> this$0, Continuation<? super AbstractBes2FlashAdapter.waitForReconnect$1> $completion) {
+      waitForReconnect$1(AbstractBes2FlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

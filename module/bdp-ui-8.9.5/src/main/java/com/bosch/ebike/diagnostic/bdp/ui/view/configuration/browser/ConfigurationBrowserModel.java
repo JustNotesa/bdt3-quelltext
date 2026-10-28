@@ -714,7 +714,7 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       Object L$0;
       final ConfigurationBrowserModel this$0;
 
-      startSubscriptions$5(ConfigurationBrowserModel $receiver, Continuation<? super ConfigurationBrowserModel.startSubscriptions$5> $completion) {
+      startSubscriptions$5(ConfigurationBrowserModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -747,7 +747,7 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
 
       @Nullable
       public final Object invoke(@Nullable Bes3BikeUpdate p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ConfigurationBrowserModel.startSubscriptions$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ConfigurationBrowserModel.startSubscriptions$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

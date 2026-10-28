@@ -109,7 +109,7 @@ public final class SettingsIntegrationModel extends BdModel {
       boolean Z$0;
       final SettingsIntegrationModel this$0;
 
-      startSubscriptions$1(SettingsIntegrationModel $receiver, Continuation<? super SettingsIntegrationModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(SettingsIntegrationModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -139,7 +139,7 @@ public final class SettingsIntegrationModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SettingsIntegrationModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SettingsIntegrationModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -164,7 +164,7 @@ public final class SettingsIntegrationModel extends BdModel {
       Object L$0;
       final SettingsIntegrationModel this$0;
 
-      startSubscriptions$2(SettingsIntegrationModel $receiver, Continuation<? super SettingsIntegrationModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(SettingsIntegrationModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -194,7 +194,7 @@ public final class SettingsIntegrationModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SettingsIntegrationModel.startSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SettingsIntegrationModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

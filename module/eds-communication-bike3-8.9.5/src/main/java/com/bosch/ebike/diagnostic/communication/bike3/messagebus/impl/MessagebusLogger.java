@@ -364,7 +364,7 @@ public final class MessagebusLogger {
       int label;
       final MessagebusLogger this$0;
 
-      init$1(MessagebusLogger $receiver, Continuation<? super MessagebusLogger.init$1> $completion) {
+      init$1(MessagebusLogger $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -516,7 +516,7 @@ public final class MessagebusLogger {
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((MessagebusLogger.init$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((MessagebusLogger.init$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

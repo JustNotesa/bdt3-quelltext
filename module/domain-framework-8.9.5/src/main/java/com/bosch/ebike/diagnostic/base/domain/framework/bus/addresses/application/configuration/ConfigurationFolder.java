@@ -242,7 +242,9 @@ public final class ConfigurationFolder extends DbChildClientAddressBook<Configur
             "invoke"
       }
    )
-   static final class DataPoints$2 extends Lambda implements Function0<ConfigurationFolder.ConfigurationFolderDataPoints> {
+   static final class DataPoints$2
+      extends Lambda<ConfigurationFolder.ConfigurationFolderDataPoints>
+      implements Function0<ConfigurationFolder.ConfigurationFolderDataPoints> {
       final ConfigurationFolder this$0;
 
       DataPoints$2(ConfigurationFolder $receiver) {

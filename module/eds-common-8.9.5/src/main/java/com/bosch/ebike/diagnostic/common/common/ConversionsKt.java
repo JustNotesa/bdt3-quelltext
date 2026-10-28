@@ -591,7 +591,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\n\u00a2\u0006\u0004\b\u0007\u0010\b",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "idx", "", "acc", "uByte", "Lkotlin/UByte;", "invoke-Cfhl1Gs", "(IIB)I"}
    )
-   static final class bytesUIntBigEndianAccumulator$1 extends Lambda implements Function3<Integer, UInt, UByte, UInt> {
+   static final class bytesUIntBigEndianAccumulator$1 extends Lambda<UInt> implements Function3<Integer, UInt, UByte, UInt> {
       final int $size;
 
       bytesUIntBigEndianAccumulator$1(int $size) {
@@ -614,7 +614,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\n\u00a2\u0006\u0004\b\u0007\u0010\b",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "idx", "", "acc", "uByte", "Lkotlin/UByte;", "invoke-Cfhl1Gs", "(IIB)I"}
    )
-   static final class bytesUIntLittleEndianAccumulator$1 extends Lambda implements Function3<Integer, UInt, UByte, UInt> {
+   static final class bytesUIntLittleEndianAccumulator$1 extends Lambda<UInt> implements Function3<Integer, UInt, UByte, UInt> {
       public static final ConversionsKt.bytesUIntLittleEndianAccumulator$1 INSTANCE = new ConversionsKt.bytesUIntLittleEndianAccumulator$1();
 
       bytesUIntLittleEndianAccumulator$1() {
@@ -633,7 +633,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "it", "", "invoke-OGnWXxg", "(I)I"}
    )
-   static final class intToUInt$1 extends Lambda implements Function1<Integer, UInt> {
+   static final class intToUInt$1 extends Lambda<UInt> implements Function1<Integer, UInt> {
       public static final ConversionsKt.intToUInt$1 INSTANCE = new ConversionsKt.intToUInt$1();
 
       intToUInt$1() {
@@ -652,7 +652,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(I)B"}
    )
-   static final class intToUbyte$1 extends Lambda implements Function1<Integer, UByte> {
+   static final class intToUbyte$1 extends Lambda<UByte> implements Function1<Integer, UByte> {
       public static final ConversionsKt.intToUbyte$1 INSTANCE = new ConversionsKt.intToUbyte$1();
 
       intToUbyte$1() {
@@ -671,7 +671,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UShort;", "it", "", "invoke-BwKQO78", "(I)S"}
    )
-   static final class intToUshort$1 extends Lambda implements Function1<Integer, UShort> {
+   static final class intToUshort$1 extends Lambda<UShort> implements Function1<Integer, UShort> {
       public static final ConversionsKt.intToUshort$1 INSTANCE = new ConversionsKt.intToUshort$1();
 
       intToUshort$1() {
@@ -690,7 +690,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(S)Ljava/lang/Double;"}
    )
-   static final class scaleShortToDouble$1 extends Lambda implements Function1<Short, Double> {
+   static final class scaleShortToDouble$1 extends Lambda<Double> implements Function1<Short, Double> {
       final double $scalingFactor;
 
       scaleShortToDouble$1(double $scalingFactor) {
@@ -711,7 +711,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Double;"}
    )
-   static final class scaleUbyteToDouble$1 extends Lambda implements Function1<UByte, Double> {
+   static final class scaleUbyteToDouble$1 extends Lambda<Double> implements Function1<UByte, Double> {
       final double $scalingFactor;
 
       scaleUbyteToDouble$1(double $scalingFactor) {
@@ -732,7 +732,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Double;"}
    )
-   static final class scaleUshortToDouble$1 extends Lambda implements Function1<UShort, Double> {
+   static final class scaleUshortToDouble$1 extends Lambda<Double> implements Function1<UShort, Double> {
       final double $scalingFactor;
 
       scaleUshortToDouble$1(double $scalingFactor) {
@@ -753,7 +753,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Integer;"}
    )
-   static final class scaleUshortToInt$1 extends Lambda implements Function1<UShort, Integer> {
+   static final class scaleUshortToInt$1 extends Lambda<Integer> implements Function1<UShort, Integer> {
       final double $scalingFactor;
 
       scaleUshortToInt$1(double $scalingFactor) {
@@ -774,7 +774,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(S)Ljava/lang/Integer;"}
    )
-   static final class shortToInt$1 extends Lambda implements Function1<Short, Integer> {
+   static final class shortToInt$1 extends Lambda<Integer> implements Function1<Short, Integer> {
       public static final ConversionsKt.shortToInt$1 INSTANCE = new ConversionsKt.shortToInt$1();
 
       shortToInt$1() {
@@ -794,7 +794,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(S)B"}
    )
-   static final class shortToUByte$1 extends Lambda implements Function1<Short, UByte> {
+   static final class shortToUByte$1 extends Lambda<UByte> implements Function1<Short, UByte> {
       public static final ConversionsKt.shortToUByte$1 INSTANCE = new ConversionsKt.shortToUByte$1();
 
       shortToUByte$1() {
@@ -813,7 +813,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0005\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Byte;"}
    )
-   static final class ubyteToByte$1 extends Lambda implements Function1<UByte, Byte> {
+   static final class ubyteToByte$1 extends Lambda<Byte> implements Function1<UByte, Byte> {
       public static final ConversionsKt.ubyteToByte$1 INSTANCE = new ConversionsKt.ubyteToByte$1();
 
       ubyteToByte$1() {
@@ -833,7 +833,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class ubyteToInt$1 extends Lambda implements Function1<UByte, Integer> {
+   static final class ubyteToInt$1 extends Lambda<Integer> implements Function1<UByte, Integer> {
       public static final ConversionsKt.ubyteToInt$1 INSTANCE = new ConversionsKt.ubyteToInt$1();
 
       ubyteToInt$1() {
@@ -853,7 +853,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Short;"}
    )
-   static final class ubyteToShort$1 extends Lambda implements Function1<UByte, Short> {
+   static final class ubyteToShort$1 extends Lambda<Short> implements Function1<UByte, Short> {
       public static final ConversionsKt.ubyteToShort$1 INSTANCE = new ConversionsKt.ubyteToShort$1();
 
       ubyteToShort$1() {
@@ -873,7 +873,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UInt;", "invoke-WZ4Q5Ns", "(I)Ljava/lang/Integer;"}
    )
-   static final class uintToInt$1 extends Lambda implements Function1<UInt, Integer> {
+   static final class uintToInt$1 extends Lambda<Integer> implements Function1<UInt, Integer> {
       public static final ConversionsKt.uintToInt$1 INSTANCE = new ConversionsKt.uintToInt$1();
 
       uintToInt$1() {
@@ -893,7 +893,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UInt;", "invoke-WZ4Q5Ns", "(I)Ljava/lang/Long;"}
    )
-   static final class uintToLong$1 extends Lambda implements Function1<UInt, Long> {
+   static final class uintToLong$1 extends Lambda<Long> implements Function1<UInt, Long> {
       public static final ConversionsKt.uintToLong$1 INSTANCE = new ConversionsKt.uintToLong$1();
 
       uintToLong$1() {
@@ -913,7 +913,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Integer;"}
    )
-   static final class ushortToInt$1 extends Lambda implements Function1<UShort, Integer> {
+   static final class ushortToInt$1 extends Lambda<Integer> implements Function1<UShort, Integer> {
       public static final ConversionsKt.ushortToInt$1 INSTANCE = new ConversionsKt.ushortToInt$1();
 
       ushortToInt$1() {
@@ -933,7 +933,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Short;"}
    )
-   static final class ushortToShort$1 extends Lambda implements Function1<UShort, Short> {
+   static final class ushortToShort$1 extends Lambda<Short> implements Function1<UShort, Short> {
       public static final ConversionsKt.ushortToShort$1 INSTANCE = new ConversionsKt.ushortToShort$1();
 
       ushortToShort$1() {

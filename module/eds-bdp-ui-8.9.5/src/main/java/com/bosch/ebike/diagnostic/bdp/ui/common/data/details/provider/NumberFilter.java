@@ -44,7 +44,7 @@ public final class NumberFilter {
             "(Ljava/lang/Number;)Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/details/provider/FilterResult;"
       }
    )
-   static final class getNegativeFilter$1<N extends Number> extends Lambda implements Function1<N, FilterResult> {
+   static final class getNegativeFilter$1<N extends Number> extends Lambda<FilterResult> implements Function1<N, FilterResult> {
       public static final NumberFilter.getNegativeFilter$1 INSTANCE = new NumberFilter.getNegativeFilter$1();
 
       getNegativeFilter$1() {

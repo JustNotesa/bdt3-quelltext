@@ -599,7 +599,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                "(Ljava/util/List;)Ljava/lang/Boolean;"
          }
       )
-      static final class isUpdateAvailable$1 extends Lambda implements Function1<List<? extends IbdUpdateReleaseSetInfo>, Boolean> {
+      static final class isUpdateAvailable$1 extends Lambda<Boolean> implements Function1<List<? extends IbdUpdateReleaseSetInfo>, Boolean> {
          final Component $component;
 
          isUpdateAvailable$1(Component $component) {
@@ -666,7 +666,9 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                   "invoke"
             }
          )
-         static final class $1$1 extends Lambda implements Function1<IbdUpdateReleaseSetInfo, Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo>> {
+         static final class $1$1
+            extends Lambda<Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo>>
+            implements Function1<IbdUpdateReleaseSetInfo, Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo>> {
             public static final DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1 INSTANCE = new DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1();
 
             $1$1() {
@@ -698,7 +700,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             }
          )
          static final class $1$2
-            extends Lambda
+            extends Lambda<Either<ErrorResult, ? extends Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>>>
             implements Function1<IbdUpdateReleaseSetInfo, Either<ErrorResult, ? extends Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>>> {
             public static final DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2 INSTANCE = new DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2();
 
@@ -729,7 +731,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                   "(Ljava/util/Map;)Ljava/lang/Boolean;"
             }
          )
-         static final class $1$3 extends Lambda implements Function1<Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>, Boolean> {
+         static final class $1$3 extends Lambda<Boolean> implements Function1<Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>, Boolean> {
             final Component $component;
 
             $1$3(Component $component) {
@@ -764,7 +766,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
    static final class configuredComponents$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
       int label;
 
-      configuredComponents$1$1(Continuation<? super DiagnosticOverviewSourceBes3.configuredComponents$1$1> $completion) {
+      configuredComponents$1$1(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -789,7 +791,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((DiagnosticOverviewSourceBes3.configuredComponents$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DiagnosticOverviewSourceBes3.configuredComponents$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -827,11 +829,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       final List<Diagnosable> $diagnosables;
       final DiagnosticOverviewSourceBes3 this$0;
 
-      configuredComponents$1$2(
-         List<? extends Diagnosable> $diagnosables,
-         DiagnosticOverviewSourceBes3 $receiver,
-         Continuation<? super DiagnosticOverviewSourceBes3.configuredComponents$1$2> $completion
-      ) {
+      configuredComponents$1$2(List $diagnosables, DiagnosticOverviewSourceBes3 $receiver, Continuation $completion) {
          super(3, $completion);
          this.$diagnosables = $diagnosables;
          this.this$0 = $receiver;
@@ -886,7 +884,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
       d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
    )
-   static final class createBleDevice$1 extends Lambda implements Function0<Boolean> {
+   static final class createBleDevice$1 extends Lambda<Boolean> implements Function0<Boolean> {
       final DiagnosticOverviewSourceBes3 this$0;
       final BleDevice $comp;
 
@@ -921,7 +919,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
    static final class getOverviewFlow$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
       int label;
 
-      getOverviewFlow$1(Continuation<? super DiagnosticOverviewSourceBes3.getOverviewFlow$1> $completion) {
+      getOverviewFlow$1(Continuation $completion) {
          super(2, $completion);
       }
 
@@ -946,7 +944,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((DiagnosticOverviewSourceBes3.getOverviewFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DiagnosticOverviewSourceBes3.getOverviewFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -984,11 +982,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       final DiagnosticOverviewSourceBes3 this$0;
       final DiagnosticOverviewComponentIdBes3 $base;
 
-      getOverviewFlow$2(
-         DiagnosticOverviewSourceBes3 $receiver,
-         DiagnosticOverviewComponentIdBes3 $base,
-         Continuation<? super DiagnosticOverviewSourceBes3.getOverviewFlow$2> $completion
-      ) {
+      getOverviewFlow$2(DiagnosticOverviewSourceBes3 $receiver, DiagnosticOverviewComponentIdBes3 $base, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
          this.$base = $base;
@@ -1040,7 +1034,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       int label;
       final DiagnosticOverviewSourceBes3 this$0;
 
-      odometer$1(DiagnosticOverviewSourceBes3 $receiver, Continuation<? super DiagnosticOverviewSourceBes3.odometer$1> $completion) {
+      odometer$1(DiagnosticOverviewSourceBes3 $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1066,7 +1060,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Long> p2) {
-         return ((DiagnosticOverviewSourceBes3.odometer$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DiagnosticOverviewSourceBes3.odometer$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1077,7 +1071,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
       d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
    )
-   static final class toDiagnosticComponent$1 extends Lambda implements Function0<Boolean> {
+   static final class toDiagnosticComponent$1 extends Lambda<Boolean> implements Function0<Boolean> {
       final DiagnosticOverviewSourceBes3 this$0;
 
       toDiagnosticComponent$1(DiagnosticOverviewSourceBes3 $receiver) {
@@ -1098,7 +1092,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
       d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
    )
-   static final class toDiagnosticComponent$2 extends Lambda implements Function0<Boolean> {
+   static final class toDiagnosticComponent$2 extends Lambda<Boolean> implements Function0<Boolean> {
       final DiagnosticOverviewSourceBes3 this$0;
 
       toDiagnosticComponent$2(DiagnosticOverviewSourceBes3 $receiver) {
@@ -1119,7 +1113,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
       d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
    )
-   static final class toDiagnosticComponent$3 extends Lambda implements Function0<Boolean> {
+   static final class toDiagnosticComponent$3 extends Lambda<Boolean> implements Function0<Boolean> {
       final DiagnosticOverviewSourceBes3 this$0;
 
       toDiagnosticComponent$3(DiagnosticOverviewSourceBes3 $receiver) {
@@ -1140,7 +1134,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
       d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
    )
-   static final class toDiagnosticComponent$4 extends Lambda implements Function0<Boolean> {
+   static final class toDiagnosticComponent$4 extends Lambda<Boolean> implements Function0<Boolean> {
       final DiagnosticOverviewSourceBes3 this$0;
       final Diagnosable $comp;
 

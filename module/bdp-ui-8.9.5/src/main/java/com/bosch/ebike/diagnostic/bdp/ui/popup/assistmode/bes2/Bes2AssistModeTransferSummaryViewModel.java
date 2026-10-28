@@ -272,7 +272,7 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class cancelAction$1 extends Lambda implements Function0<Unit> {
+   static final class cancelAction$1 extends Lambda<Unit> implements Function0<Unit> {
       public static final Bes2AssistModeTransferSummaryViewModel.cancelAction$1 INSTANCE = new Bes2AssistModeTransferSummaryViewModel.cancelAction$1();
 
       cancelAction$1() {
@@ -290,7 +290,7 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class transferAction$1 extends Lambda implements Function0<Unit> {
+   static final class transferAction$1 extends Lambda<Unit> implements Function0<Unit> {
       public static final Bes2AssistModeTransferSummaryViewModel.transferAction$1 INSTANCE = new Bes2AssistModeTransferSummaryViewModel.transferAction$1();
 
       transferAction$1() {

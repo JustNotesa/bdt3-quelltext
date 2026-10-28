@@ -1393,7 +1393,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doBasFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1> $completion) {
+      doBasFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1424,7 +1424,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doBbpOneFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1> $completion) {
+      doBbpOneFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1455,7 +1455,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doBbpTwoFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1> $completion) {
+      doBbpTwoFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1487,7 +1487,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doBduApplicationUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1> $completion) {
+      doBduApplicationUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1518,7 +1518,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doBduFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1> $completion) {
+      doBduFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1551,7 +1551,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doComponentFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1> $completion) {
+      doComponentFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1590,9 +1590,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       final int $overallOffset;
 
-      doComponentFirmwareUpdate$job$1(
-         Bes2BikeUpdateServiceImpl $receiver, int $overallOffset, Continuation<? super Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$job$1> $completion
-      ) {
+      doComponentFirmwareUpdate$job$1(Bes2BikeUpdateServiceImpl $receiver, int $overallOffset, Continuation $completion) {
          super(3, $completion);
          this.this$0 = $receiver;
          this.$overallOffset = $overallOffset;
@@ -1670,7 +1668,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      doFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1> $completion) {
+      doFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1701,7 +1699,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      finalizeFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1> $completion) {
+      finalizeFirmwareUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1732,9 +1730,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      prepareBikeForNextComponentUpdate$1(
-         Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1> $completion
-      ) {
+      prepareBikeForNextComponentUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1766,7 +1762,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       final Bes2BikeUpdateServiceImpl this$0;
       int label;
 
-      startUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation<? super Bes2BikeUpdateServiceImpl.startUpdate$1> $completion) {
+      startUpdate$1(Bes2BikeUpdateServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

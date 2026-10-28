@@ -115,7 +115,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$1(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$1> $completion) {
+      doInit$1$1(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -145,7 +145,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable Dongle p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -165,7 +165,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$10 extends Lambda implements Function1<Unit, Either<ErrorResult, Dongle>> {
+   static final class doInit$1$10 extends Lambda<Either<ErrorResult, Dongle>> implements Function1<Unit, Either<ErrorResult, Dongle>> {
       final HsmParticipant this$0;
 
       doInit$1$10(HsmParticipant $receiver) {
@@ -196,7 +196,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$11 extends Lambda implements Function1<Unit, Either<ErrorResult, KnownRoot>> {
+   static final class doInit$1$11 extends Lambda<Either<ErrorResult, KnownRoot>> implements Function1<Unit, Either<ErrorResult, KnownRoot>> {
       final HsmParticipant this$0;
 
       doInit$1$11(HsmParticipant $receiver) {
@@ -227,7 +227,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$12 extends Lambda implements Function1<Unit, Either<ErrorResult, ZonedDateTime>> {
+   static final class doInit$1$12 extends Lambda<Either<ErrorResult, ZonedDateTime>> implements Function1<Unit, Either<ErrorResult, ZonedDateTime>> {
       final HsmParticipant this$0;
 
       doInit$1$12(HsmParticipant $receiver) {
@@ -258,7 +258,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$13 extends Lambda implements Function1<Unit, Either<ErrorResult, byte[]>> {
+   static final class doInit$1$13 extends Lambda<Either<ErrorResult, byte[]>> implements Function1<Unit, Either<ErrorResult, byte[]>> {
       final HsmParticipant this$0;
 
       doInit$1$13(HsmParticipant $receiver) {
@@ -289,7 +289,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$14 extends Lambda implements Function1<Unit, Either<ErrorResult, ZonedDateTime>> {
+   static final class doInit$1$14 extends Lambda<Either<ErrorResult, ZonedDateTime>> implements Function1<Unit, Either<ErrorResult, ZonedDateTime>> {
       final HsmParticipant this$0;
 
       doInit$1$14(HsmParticipant $receiver) {
@@ -320,7 +320,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$15 extends Lambda implements Function1<Unit, Either<ErrorResult, byte[]>> {
+   static final class doInit$1$15 extends Lambda<Either<ErrorResult, byte[]>> implements Function1<Unit, Either<ErrorResult, byte[]>> {
       final HsmParticipant this$0;
 
       doInit$1$15(HsmParticipant $receiver) {
@@ -351,7 +351,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$16 extends Lambda implements Function1<Unit, Either<ErrorResult, String>> {
+   static final class doInit$1$16 extends Lambda<Either<ErrorResult, String>> implements Function1<Unit, Either<ErrorResult, String>> {
       final HsmParticipant this$0;
 
       doInit$1$16(HsmParticipant $receiver) {
@@ -382,7 +382,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$17 extends Lambda implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
+   static final class doInit$1$17 extends Lambda<Either<ErrorResult, ValidationResult>> implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
       final HsmParticipant this$0;
 
       doInit$1$17(HsmParticipant $receiver) {
@@ -418,7 +418,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$2(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$2> $completion) {
+      doInit$1$2(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -448,7 +448,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -473,7 +473,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$3(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$3> $completion) {
+      doInit$1$3(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -503,7 +503,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable ZonedDateTime p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -528,7 +528,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$4(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$4> $completion) {
+      doInit$1$4(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -558,7 +558,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull Dongle p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -583,7 +583,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$5(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$5> $completion) {
+      doInit$1$5(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -613,7 +613,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull Dongle p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -638,7 +638,7 @@ public class HsmParticipant extends LegacyParticipant {
       Object L$0;
       final HsmParticipant this$0;
 
-      doInit$1$6(HsmParticipant $receiver, Continuation<? super HsmParticipant.doInit$1$6> $completion) {
+      doInit$1$6(HsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -668,7 +668,7 @@ public class HsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@NotNull Unit p1, @Nullable Continuation<? super Unit> p2) {
-         return ((HsmParticipant.doInit$1$6)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((HsmParticipant.doInit$1$6)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -689,7 +689,9 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$7 extends Lambda implements Function1<Unit, Either<ErrorResult, List<? extends Dongle>>> {
+   static final class doInit$1$7
+      extends Lambda<Either<ErrorResult, List<? extends Dongle>>>
+      implements Function1<Unit, Either<ErrorResult, List<? extends Dongle>>> {
       final HsmParticipant this$0;
 
       doInit$1$7(HsmParticipant $receiver) {
@@ -720,7 +722,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$8 extends Lambda implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
+   static final class doInit$1$8 extends Lambda<Either<ErrorResult, Bes3Certificate>> implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
       final HsmParticipant this$0;
 
       doInit$1$8(HsmParticipant $receiver) {
@@ -751,7 +753,7 @@ public class HsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$9 extends Lambda implements Function1<Unit, Either<ErrorResult, String>> {
+   static final class doInit$1$9 extends Lambda<Either<ErrorResult, String>> implements Function1<Unit, Either<ErrorResult, String>> {
       final HsmParticipant this$0;
 
       doInit$1$9(HsmParticipant $receiver) {

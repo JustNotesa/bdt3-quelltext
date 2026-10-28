@@ -523,7 +523,7 @@ public final class Bes2CffParser {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "fs", "Ljava/nio/file/FileSystem;", "invoke"}
    )
-   static final class getFlashDataSetWithChecksum$1 extends Lambda implements Function1<FileSystem, byte[]> {
+   static final class getFlashDataSetWithChecksum$1 extends Lambda<byte[]> implements Function1<FileSystem, byte[]> {
       final CffContainer $cff;
       final CffFirmwareInfo $info;
 
@@ -547,7 +547,7 @@ public final class Bes2CffParser {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "fs", "Ljava/nio/file/FileSystem;", "invoke"}
    )
-   static final class getFlashDataSetWithSignature$1 extends Lambda implements Function1<FileSystem, byte[]> {
+   static final class getFlashDataSetWithSignature$1 extends Lambda<byte[]> implements Function1<FileSystem, byte[]> {
       final CffContainer $cff;
       final CffBinaryInfo $info;
 

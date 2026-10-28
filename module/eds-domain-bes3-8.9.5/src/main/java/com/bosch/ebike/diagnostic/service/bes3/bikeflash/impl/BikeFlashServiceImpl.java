@@ -2159,7 +2159,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      applyFirmwaresAction$1(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.applyFirmwaresAction$1> $completion) {
+      applyFirmwaresAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2212,7 +2212,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.applyFirmwaresAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.applyFirmwaresAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final BikeFlashStateMachineEvent invokeSuspend$lambda$0(BikeFlashServiceImpl this$0, InstallSoftwareUpdateReturn successState) {
@@ -2242,7 +2242,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       final byte[] $ccf;
 
-      backupBduConfigAction$1(BikeFlashServiceImpl $receiver, byte[] $ccf, Continuation<? super BikeFlashServiceImpl.backupBduConfigAction$1> $completion) {
+      backupBduConfigAction$1(BikeFlashServiceImpl $receiver, byte[] $ccf, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$ccf = $ccf;
@@ -2281,7 +2281,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.backupBduConfigAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.backupBduConfigAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2305,7 +2305,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      checkPreconditionsAction$1(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.checkPreconditionsAction$1> $completion) {
+      checkPreconditionsAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2398,7 +2398,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.checkPreconditionsAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.checkPreconditionsAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final Boolean invokeSuspend$lambda$0(BikeFlashServiceImpl this$0, Set preconditions) {
@@ -2429,9 +2429,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      delayedShutdownAfterSuccessfulUpdateAction$1(
-         BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1> $completion
-      ) {
+      delayedShutdownAfterSuccessfulUpdateAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2507,7 +2505,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final boolean invokeSuspend$lambda$0(Boolean it) {
@@ -2545,7 +2543,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Object L$0;
       final BikeFlashServiceImpl this$0;
 
-      doInit$1(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.doInit$1> $completion) {
+      doInit$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2575,7 +2573,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2600,7 +2598,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Object L$0;
       final BikeFlashServiceImpl this$0;
 
-      doInit$2(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.doInit$2> $completion) {
+      doInit$2(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2637,7 +2635,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@Nullable Bes3BikeUpdateProgress p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2662,7 +2660,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       boolean Z$0;
       final BikeFlashServiceImpl this$0;
 
-      doInit$3(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.doInit$3> $completion) {
+      doInit$3(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -2695,7 +2693,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.doInit$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.doInit$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2716,9 +2714,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       int label;
 
-      onDownloadConfigurationContainerComplete$1(
-         BikeFlashServiceImpl this$0, Continuation<? super BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1> $completion
-      ) {
+      onDownloadConfigurationContainerComplete$1(BikeFlashServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -2755,9 +2751,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Object L$0;
       final SubscribableProgress $progress;
 
-      onDownloadConfigurationContainerComplete$3$1(
-         SubscribableProgress $progress, Continuation<? super BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1> $completion
-      ) {
+      onDownloadConfigurationContainerComplete$3$1(SubscribableProgress $progress, Continuation $completion) {
          super(2, $completion);
          this.$progress = $progress;
       }
@@ -2801,7 +2795,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@Nullable DownloadStatus p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2826,11 +2820,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final List<Deferred<Either<ErrorResult, Unit>>> $futures;
       final BikeFlashServiceImpl this$0;
 
-      optionallyDeleteIssuesAction$2$1(
-         List<? extends Deferred<? extends Either<ErrorResult, Unit>>> $futures,
-         BikeFlashServiceImpl $receiver,
-         Continuation<? super BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$1> $completion
-      ) {
+      optionallyDeleteIssuesAction$2$1(List $futures, BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.$futures = $futures;
          this.this$0 = $receiver;
@@ -2881,7 +2871,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2914,11 +2904,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final Bes3ComponentAdapter $it;
       final BikeFlashServiceImpl this$0;
 
-      optionallyDeleteIssuesAction$2$futures$1$1(
-         Bes3ComponentAdapter $it,
-         BikeFlashServiceImpl $receiver,
-         Continuation<? super BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1> $completion
-      ) {
+      optionallyDeleteIssuesAction$2$futures$1$1(Bes3ComponentAdapter $it, BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.$it = $it;
          this.this$0 = $receiver;
@@ -2962,7 +2948,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, Unit>> p2) {
-         return ((BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2988,7 +2974,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       int label;
 
-      partitionAndBackupCcf$2(BikeFlashServiceImpl this$0, Continuation<? super BikeFlashServiceImpl.partitionAndBackupCcf$2> $completion) {
+      partitionAndBackupCcf$2(BikeFlashServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -3024,9 +3010,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      refreshSoftwareInstallationComponentInformationAction$1(
-         BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1> $completion
-      ) {
+      refreshSoftwareInstallationComponentInformationAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -3076,7 +3060,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final boolean invokeSuspend$lambda$0(Boolean it) {
@@ -3121,7 +3105,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      resetDownloadsAction$1(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.resetDownloadsAction$1> $completion) {
+      resetDownloadsAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -3226,7 +3210,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.resetDownloadsAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.resetDownloadsAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       private static final boolean invokeSuspend$lambda$0(Boolean it) {
@@ -3271,13 +3255,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       final double $progressPerFile;
 
-      setupLbtpStatusSubscriptions$1$1(
-         Flow<? extends EResourcePullStatus> $it,
-         String $resourceId,
-         BikeFlashServiceImpl $receiver,
-         double $progressPerFile,
-         Continuation<? super BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1> $completion
-      ) {
+      setupLbtpStatusSubscriptions$1$1(Flow $it, String $resourceId, BikeFlashServiceImpl $receiver, double $progressPerFile, Continuation $completion) {
          super(2, $completion);
          this.$it = $it;
          this.$resourceId = $resourceId;
@@ -3319,7 +3297,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -3345,12 +3323,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          final BikeFlashServiceImpl this$0;
          final double $progressPerFile;
 
-         $1(
-            String $resourceId,
-            BikeFlashServiceImpl $receiver,
-            double $progressPerFile,
-            Continuation<? super BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1> $completion
-         ) {
+         $1(String $resourceId, BikeFlashServiceImpl $receiver, double $progressPerFile, Continuation $completion) {
             super(2, $completion);
             this.$resourceId = $resourceId;
             this.this$0 = $receiver;
@@ -3396,7 +3369,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
          @Nullable
          public final Object invoke(@NotNull EResourcePullStatus p1, @Nullable Continuation<? super Boolean> p2) {
-            return ((BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -3423,11 +3396,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       final Set<DownloadStatus> $neutralStates;
 
-      subscribeToUploadStates$1(
-         BikeFlashServiceImpl $receiver,
-         Set<? extends DownloadStatus> $neutralStates,
-         Continuation<? super BikeFlashServiceImpl.subscribeToUploadStates$1> $completion
-      ) {
+      subscribeToUploadStates$1(BikeFlashServiceImpl $receiver, Set $neutralStates, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$neutralStates = $neutralStates;
@@ -3477,7 +3446,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@Nullable DownloadStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.subscribeToUploadStates$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.subscribeToUploadStates$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -3498,7 +3467,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       int label;
 
-      uploadConfigurationContainer$1(BikeFlashServiceImpl this$0, Continuation<? super BikeFlashServiceImpl.uploadConfigurationContainer$1> $completion) {
+      uploadConfigurationContainer$1(BikeFlashServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -3529,7 +3498,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       int label;
 
-      uploadFirmwares$1(BikeFlashServiceImpl this$0, Continuation<? super BikeFlashServiceImpl.uploadFirmwares$1> $completion) {
+      uploadFirmwares$1(BikeFlashServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -3563,7 +3532,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      uploadFirmwaresAction$1(BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.uploadFirmwaresAction$1> $completion) {
+      uploadFirmwaresAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -3604,7 +3573,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.uploadFirmwaresAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.uploadFirmwaresAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -3623,7 +3592,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       final BikeFlashServiceImpl this$0;
       int label;
 
-      uploadManifest$1(BikeFlashServiceImpl this$0, Continuation<? super BikeFlashServiceImpl.uploadManifest$1> $completion) {
+      uploadManifest$1(BikeFlashServiceImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -3658,9 +3627,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       int label;
       final BikeFlashServiceImpl this$0;
 
-      uploadNextConfigurationContainerAction$1(
-         BikeFlashServiceImpl $receiver, Continuation<? super BikeFlashServiceImpl.uploadNextConfigurationContainerAction$1> $completion
-      ) {
+      uploadNextConfigurationContainerAction$1(BikeFlashServiceImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -3738,7 +3705,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BikeFlashServiceImpl.uploadNextConfigurationContainerAction$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BikeFlashServiceImpl.uploadNextConfigurationContainerAction$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

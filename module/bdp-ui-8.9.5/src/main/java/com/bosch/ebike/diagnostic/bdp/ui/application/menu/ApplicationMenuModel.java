@@ -229,7 +229,7 @@ public final class ApplicationMenuModel extends BdModel {
       Object L$0;
       final ApplicationMenuModel this$0;
 
-      startSubscriptions$1(ApplicationMenuModel $receiver, Continuation<? super ApplicationMenuModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(ApplicationMenuModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -259,7 +259,7 @@ public final class ApplicationMenuModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ApplicationMenuModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ApplicationMenuModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

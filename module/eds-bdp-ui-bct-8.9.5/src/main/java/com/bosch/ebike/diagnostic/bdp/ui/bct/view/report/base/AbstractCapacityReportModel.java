@@ -261,15 +261,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       }
 
       this.setLanguageOrUnitChanged(FlowKt.combine(var5, languageFlow, new AbstractCapacityReportModel.startSubscriptions$2(null)));
-      FlowKt.launchIn(
-         FlowKt.onEach(
-            this.getBctStatusFlow(),
-            (Function2<? super BctStatusInfo, ? super Continuation<? super Unit>, ? extends Object>)(
-               new AbstractCapacityReportModel.startSubscriptions$3<>(this, null)
-            )
-         ),
-         this.getScope()
-      );
+      FlowKt.launchIn(FlowKt.onEach(this.getBctStatusFlow(), new AbstractCapacityReportModel.startSubscriptions$3(this, null)), this.getScope());
    }
 
    @Nullable
@@ -354,7 +346,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       int I$0;
       double D$0;
 
-      startSubscriptions$1(Continuation<? super AbstractCapacityReportModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(Continuation $completion) {
          super(5, $completion);
       }
 
@@ -444,7 +436,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
    static final class startSubscriptions$2 extends SuspendLambda implements Function3<UnitSystem, BdLanguage, Continuation<? super Unit>, Object> {
       int label;
 
-      startSubscriptions$2(Continuation<? super AbstractCapacityReportModel.startSubscriptions$2> $completion) {
+      startSubscriptions$2(Continuation $completion) {
          super(3, $completion);
       }
 
@@ -497,7 +489,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       Object L$0;
       final AbstractCapacityReportModel<DATA> this$0;
 
-      startSubscriptions$3(AbstractCapacityReportModel<DATA> $receiver, Continuation<? super AbstractCapacityReportModel.startSubscriptions$3> $completion) {
+      startSubscriptions$3(AbstractCapacityReportModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -511,7 +503,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
                CoroutineContext var10000 = AbstractCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractCapacityReportModel.startSubscriptions$3.$1<>(this.this$0, it, null);
+               Function2 var10001 = new AbstractCapacityReportModel.startSubscriptions$3.$1(this.this$0, it, null);
                Continuation var10002 = this;
                this.label = 1;
                if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
@@ -531,14 +523,14 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractCapacityReportModel.startSubscriptions$3 var3 = new AbstractCapacityReportModel.startSubscriptions$3<>(this.this$0, $completion);
+         AbstractCapacityReportModel.startSubscriptions$3 var3 = new AbstractCapacityReportModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable BctStatusInfo p1, @Nullable Continuation<? super Unit> p2) {
-         return ((AbstractCapacityReportModel.startSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((AbstractCapacityReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -570,11 +562,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
          final AbstractCapacityReportModel<DATA> this$0;
          final BctStatusInfo $it;
 
-         $1(
-            AbstractCapacityReportModel<DATA> $receiver,
-            BctStatusInfo $it,
-            Continuation<? super AbstractCapacityReportModel.startSubscriptions$3.$1> $completion
-         ) {
+         $1(AbstractCapacityReportModel $receiver, BctStatusInfo $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -597,12 +585,12 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new AbstractCapacityReportModel.startSubscriptions$3.$1<>(this.this$0, this.$it, $completion);
+            return new AbstractCapacityReportModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((AbstractCapacityReportModel.startSubscriptions$3.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((AbstractCapacityReportModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

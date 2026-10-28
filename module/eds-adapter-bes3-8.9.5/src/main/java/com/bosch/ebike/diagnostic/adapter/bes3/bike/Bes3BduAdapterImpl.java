@@ -809,7 +809,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0012\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0018\u00010\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
       d2 = {"<anonymous>", "", "", "kotlin.jvm.PlatformType", "it", "Lcom/bosch/ebike/bes3/messagebus/ArrayOf4ActiveAssistModeIdentifier;", "invoke"}
    )
-   static final class activeAssistModes$1 extends Lambda implements Function1<ArrayOf4ActiveAssistModeIdentifier, List<? extends String>> {
+   static final class activeAssistModes$1
+      extends Lambda<List<? extends String>>
+      implements Function1<ArrayOf4ActiveAssistModeIdentifier, List<? extends String>> {
       public static final Bes3BduAdapterImpl.activeAssistModes$1 INSTANCE = new Bes3BduAdapterImpl.activeAssistModes$1();
 
       activeAssistModes$1() {
@@ -845,7 +847,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class addingAssistModesLocked$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class addingAssistModesLocked$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.addingAssistModesLocked$1 INSTANCE = new Bes3BduAdapterImpl.addingAssistModesLocked$1();
 
       addingAssistModesLocked$1() {
@@ -873,7 +875,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class availableAssistModesLower$1 extends Lambda implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
+   static final class availableAssistModesLower$1
+      extends Lambda<List<? extends ApplicationIdentifier>>
+      implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
       public static final Bes3BduAdapterImpl.availableAssistModesLower$1 INSTANCE = new Bes3BduAdapterImpl.availableAssistModesLower$1();
 
       availableAssistModesLower$1() {
@@ -902,7 +906,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class availableAssistModesUpper$1 extends Lambda implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
+   static final class availableAssistModesUpper$1
+      extends Lambda<List<? extends ApplicationIdentifier>>
+      implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
       public static final Bes3BduAdapterImpl.availableAssistModesUpper$1 INSTANCE = new Bes3BduAdapterImpl.availableAssistModesUpper$1();
 
       availableAssistModesUpper$1() {
@@ -929,7 +935,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class bikeCategory$1 extends Lambda implements Function1<BikeCategoryEnumMessage, Bes3BikeCategory> {
+   static final class bikeCategory$1 extends Lambda<Bes3BikeCategory> implements Function1<BikeCategoryEnumMessage, Bes3BikeCategory> {
       public static final Bes3BduAdapterImpl.bikeCategory$1 INSTANCE = new Bes3BduAdapterImpl.bikeCategory$1();
 
       bikeCategory$1() {
@@ -953,7 +959,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class bikeLightAvailable$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class bikeLightAvailable$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.bikeLightAvailable$1 INSTANCE = new Bes3BduAdapterImpl.bikeLightAvailable$1();
 
       bikeLightAvailable$1() {
@@ -979,7 +985,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class bikeLightConfiguration$1 extends Lambda implements Function1<BikeLightConfigurationEnumMessage, Bes3BikeLightConfigurationEnum> {
+   static final class bikeLightConfiguration$1
+      extends Lambda<Bes3BikeLightConfigurationEnum>
+      implements Function1<BikeLightConfigurationEnumMessage, Bes3BikeLightConfigurationEnum> {
       public static final Bes3BduAdapterImpl.bikeLightConfiguration$1 INSTANCE = new Bes3BduAdapterImpl.bikeLightConfiguration$1();
 
       bikeLightConfiguration$1() {
@@ -1009,7 +1017,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class bikeLightConfigurationOem$1 extends Lambda implements Function1<BikeLightConfigurationOem, Bes3OemBikeLightConfiguration> {
+   static final class bikeLightConfigurationOem$1
+      extends Lambda<Bes3OemBikeLightConfiguration>
+      implements Function1<BikeLightConfigurationOem, Bes3OemBikeLightConfiguration> {
       public static final Bes3BduAdapterImpl.bikeLightConfigurationOem$1 INSTANCE = new Bes3BduAdapterImpl.bikeLightConfigurationOem$1();
 
       bikeLightConfigurationOem$1() {
@@ -1040,7 +1050,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/Uint8NormFactor10Message;)Ljava/lang/Double;"
       }
    )
-   static final class bikeLightPower$1 extends Lambda implements Function1<Uint8NormFactor10Message, Double> {
+   static final class bikeLightPower$1 extends Lambda<Double> implements Function1<Uint8NormFactor10Message, Double> {
       public static final Bes3BduAdapterImpl.bikeLightPower$1 INSTANCE = new Bes3BduAdapterImpl.bikeLightPower$1();
 
       bikeLightPower$1() {
@@ -1061,7 +1071,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class connectModuleReady$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class connectModuleReady$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.connectModuleReady$1 INSTANCE = new Bes3BduAdapterImpl.connectModuleReady$1();
 
       connectModuleReady$1() {
@@ -1081,7 +1091,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class frontAntiLockBrakeSystemConfigured$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class frontAntiLockBrakeSystemConfigured$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.frontAntiLockBrakeSystemConfigured$1 INSTANCE = new Bes3BduAdapterImpl.frontAntiLockBrakeSystemConfigured$1();
 
       frontAntiLockBrakeSystemConfigured$1() {
@@ -1107,7 +1117,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class gearshiftApplicationAvailable$1 extends Lambda implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
+   static final class gearshiftApplicationAvailable$1
+      extends Lambda<BduApplicationWithName>
+      implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
       public static final Bes3BduAdapterImpl.gearshiftApplicationAvailable$1 INSTANCE = new Bes3BduAdapterImpl.gearshiftApplicationAvailable$1();
 
       gearshiftApplicationAvailable$1() {
@@ -1136,7 +1148,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       final Bes3BduAdapterImpl this$0;
       int label;
 
-      getAssistModeInformation$1(Bes3BduAdapterImpl this$0, Continuation<? super Bes3BduAdapterImpl.getAssistModeInformation$1> $completion) {
+      getAssistModeInformation$1(Bes3BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1165,7 +1177,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       final Bes3BduAdapterImpl this$0;
       int label;
 
-      getAssistModeStrength$1(Bes3BduAdapterImpl this$0, Continuation<? super Bes3BduAdapterImpl.getAssistModeStrength$1> $completion) {
+      getAssistModeStrength$1(Bes3BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1186,7 +1198,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class highPowerPortActive$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class highPowerPortActive$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.highPowerPortActive$1 INSTANCE = new Bes3BduAdapterImpl.highPowerPortActive$1();
 
       highPowerPortActive$1() {
@@ -1206,7 +1218,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class lowPowerPortActive$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class lowPowerPortActive$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.lowPowerPortActive$1 INSTANCE = new Bes3BduAdapterImpl.lowPowerPortActive$1();
 
       lowPowerPortActive$1() {
@@ -1233,7 +1245,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/Uint16NormFactor100Message;)Ljava/lang/Double;"
       }
    )
-   static final class maximumGearRatio$1 extends Lambda implements Function1<Uint16NormFactor100Message, Double> {
+   static final class maximumGearRatio$1 extends Lambda<Double> implements Function1<Uint16NormFactor100Message, Double> {
       public static final Bes3BduAdapterImpl.maximumGearRatio$1 INSTANCE = new Bes3BduAdapterImpl.maximumGearRatio$1();
 
       maximumGearRatio$1() {
@@ -1261,7 +1273,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/OemMultiPurposePortConfiguration;)Ljava/lang/Boolean;"
       }
    )
-   static final class multiPurposePortConfigurableIbd$1 extends Lambda implements Function1<OemMultiPurposePortConfiguration, Boolean> {
+   static final class multiPurposePortConfigurableIbd$1 extends Lambda<Boolean> implements Function1<OemMultiPurposePortConfiguration, Boolean> {
       public static final Bes3BduAdapterImpl.multiPurposePortConfigurableIbd$1 INSTANCE = new Bes3BduAdapterImpl.multiPurposePortConfigurableIbd$1();
 
       multiPurposePortConfigurableIbd$1() {
@@ -1288,7 +1300,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class multiPurposePortStatus$1 extends Lambda implements Function1<MultiPurposePortConfigurationEnumMessage, MultiPurposePortStatus> {
+   static final class multiPurposePortStatus$1
+      extends Lambda<MultiPurposePortStatus>
+      implements Function1<MultiPurposePortConfigurationEnumMessage, MultiPurposePortStatus> {
       public static final Bes3BduAdapterImpl.multiPurposePortStatus$1 INSTANCE = new Bes3BduAdapterImpl.multiPurposePortStatus$1();
 
       multiPurposePortStatus$1() {
@@ -1309,7 +1323,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/String30Message;", "invoke"}
    )
-   static final class oemBrandIdentifier$1 extends Lambda implements Function1<String30Message, String> {
+   static final class oemBrandIdentifier$1 extends Lambda<String> implements Function1<String30Message, String> {
       public static final Bes3BduAdapterImpl.oemBrandIdentifier$1 INSTANCE = new Bes3BduAdapterImpl.oemBrandIdentifier$1();
 
       oemBrandIdentifier$1() {
@@ -1330,7 +1344,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/String30Message;", "invoke"}
    )
-   static final class oemBrandName$1 extends Lambda implements Function1<String30Message, String> {
+   static final class oemBrandName$1 extends Lambda<String> implements Function1<String30Message, String> {
       public static final Bes3BduAdapterImpl.oemBrandName$1 INSTANCE = new Bes3BduAdapterImpl.oemBrandName$1();
 
       oemBrandName$1() {
@@ -1351,7 +1365,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/String30Message;", "invoke"}
    )
-   static final class oemManufacturingLocation$1 extends Lambda implements Function1<String30Message, String> {
+   static final class oemManufacturingLocation$1 extends Lambda<String> implements Function1<String30Message, String> {
       public static final Bes3BduAdapterImpl.oemManufacturingLocation$1 INSTANCE = new Bes3BduAdapterImpl.oemManufacturingLocation$1();
 
       oemManufacturingLocation$1() {
@@ -1379,7 +1393,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       }
    )
    static final class oemSpeedSourceConfiguration$1
-      extends Lambda
+      extends Lambda<OemSpeedSourceConfiguration>
       implements Function1<com.bosch.ebike.bes3.messagebus.OemSpeedSourceConfiguration, OemSpeedSourceConfiguration> {
       public static final Bes3BduAdapterImpl.oemSpeedSourceConfiguration$1 INSTANCE = new Bes3BduAdapterImpl.oemSpeedSourceConfiguration$1();
 
@@ -1407,7 +1421,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class powerPortsConfigurable$1 extends Lambda implements Function1<OemPortConfiguration, PowerPortsConfigurable> {
+   static final class powerPortsConfigurable$1 extends Lambda<PowerPortsConfigurable> implements Function1<OemPortConfiguration, PowerPortsConfigurable> {
       public static final Bes3BduAdapterImpl.powerPortsConfigurable$1 INSTANCE = new Bes3BduAdapterImpl.powerPortsConfigurable$1();
 
       powerPortsConfigurable$1() {
@@ -1434,7 +1448,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class productApplicationAvailable$1 extends Lambda implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
+   static final class productApplicationAvailable$1
+      extends Lambda<BduApplicationWithName>
+      implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
       public static final Bes3BduAdapterImpl.productApplicationAvailable$1 INSTANCE = new Bes3BduAdapterImpl.productApplicationAvailable$1();
 
       productApplicationAvailable$1() {
@@ -1455,7 +1471,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class rangeExtenderReady$1 extends Lambda implements Function1<Boolean, Boolean> {
+   static final class rangeExtenderReady$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
       public static final Bes3BduAdapterImpl.rangeExtenderReady$1 INSTANCE = new Bes3BduAdapterImpl.rangeExtenderReady$1();
 
       rangeExtenderReady$1() {
@@ -1482,7 +1498,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/SafeUint16NormFactor10;)Ljava/lang/Double;"
       }
    )
-   static final class rearWheelCircumferenceOem$1 extends Lambda implements Function1<SafeUint16NormFactor10, Double> {
+   static final class rearWheelCircumferenceOem$1 extends Lambda<Double> implements Function1<SafeUint16NormFactor10, Double> {
       public static final Bes3BduAdapterImpl.rearWheelCircumferenceOem$1 INSTANCE = new Bes3BduAdapterImpl.rearWheelCircumferenceOem$1();
 
       rearWheelCircumferenceOem$1() {
@@ -1509,7 +1525,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class regioSpeedApplicationAvailable$1 extends Lambda implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
+   static final class regioSpeedApplicationAvailable$1
+      extends Lambda<BduApplicationWithName>
+      implements Function1<IdentifierAvailableApplication, BduApplicationWithName> {
       public static final Bes3BduAdapterImpl.regioSpeedApplicationAvailable$1 INSTANCE = new Bes3BduAdapterImpl.regioSpeedApplicationAvailable$1();
 
       regioSpeedApplicationAvailable$1() {
@@ -1538,7 +1556,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class requiredAssistModesLower$1 extends Lambda implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
+   static final class requiredAssistModesLower$1
+      extends Lambda<List<? extends ApplicationIdentifier>>
+      implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
       public static final Bes3BduAdapterImpl.requiredAssistModesLower$1 INSTANCE = new Bes3BduAdapterImpl.requiredAssistModesLower$1();
 
       requiredAssistModesLower$1() {
@@ -1567,7 +1587,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "invoke"
       }
    )
-   static final class requiredAssistModesUpper$1 extends Lambda implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
+   static final class requiredAssistModesUpper$1
+      extends Lambda<List<? extends ApplicationIdentifier>>
+      implements Function1<ArrayOf8AssistModeIdentifier, List<? extends ApplicationIdentifier>> {
       public static final Bes3BduAdapterImpl.requiredAssistModesUpper$1 INSTANCE = new Bes3BduAdapterImpl.requiredAssistModesUpper$1();
 
       requiredAssistModesUpper$1() {
@@ -1597,7 +1619,7 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       final Bes3BduAdapterImpl this$0;
       int label;
 
-      updateAssistModes$1(Bes3BduAdapterImpl this$0, Continuation<? super Bes3BduAdapterImpl.updateAssistModes$1> $completion) {
+      updateAssistModes$1(Bes3BduAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

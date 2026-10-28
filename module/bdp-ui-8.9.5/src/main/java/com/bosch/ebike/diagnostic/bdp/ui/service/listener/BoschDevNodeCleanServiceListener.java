@@ -134,7 +134,7 @@ public final class BoschDevNodeCleanServiceListener extends AbstractUiService {
       Object L$0;
       final BoschDevNodeCleanServiceListener this$0;
 
-      doInit$1(BoschDevNodeCleanServiceListener $receiver, Continuation<? super BoschDevNodeCleanServiceListener.doInit$1> $completion) {
+      doInit$1(BoschDevNodeCleanServiceListener $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -164,7 +164,7 @@ public final class BoschDevNodeCleanServiceListener extends AbstractUiService {
 
       @Nullable
       public final Object invoke(@NotNull BoschDevNodeCleanStatus p1, @Nullable Continuation<? super Unit> p2) {
-         return ((BoschDevNodeCleanServiceListener.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((BoschDevNodeCleanServiceListener.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

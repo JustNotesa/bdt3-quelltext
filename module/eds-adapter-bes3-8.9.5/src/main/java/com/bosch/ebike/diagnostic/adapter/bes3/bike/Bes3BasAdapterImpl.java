@@ -258,7 +258,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/SafeShortString;", "invoke"}
    )
-   static final class absCalibration$1 extends Lambda implements Function1<SafeShortString, String> {
+   static final class absCalibration$1 extends Lambda<String> implements Function1<SafeShortString, String> {
       public static final Bes3BasAdapterImpl.absCalibration$1 INSTANCE = new Bes3BasAdapterImpl.absCalibration$1();
 
       absCalibration$1() {
@@ -286,7 +286,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/SafeUint16;)Ljava/lang/Integer;"
       }
    )
-   static final class brakeHoseLengthFromFrontAbsToCaliper$1 extends Lambda implements Function1<SafeUint16, Integer> {
+   static final class brakeHoseLengthFromFrontAbsToCaliper$1 extends Lambda<Integer> implements Function1<SafeUint16, Integer> {
       public static final Bes3BasAdapterImpl.brakeHoseLengthFromFrontAbsToCaliper$1 INSTANCE = new Bes3BasAdapterImpl.brakeHoseLengthFromFrontAbsToCaliper$1();
 
       brakeHoseLengthFromFrontAbsToCaliper$1() {
@@ -314,7 +314,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/SafeUint16;)Ljava/lang/Integer;"
       }
    )
-   static final class brakeHoseLengthFromMasterCylinderToFrontAbs$1 extends Lambda implements Function1<SafeUint16, Integer> {
+   static final class brakeHoseLengthFromMasterCylinderToFrontAbs$1 extends Lambda<Integer> implements Function1<SafeUint16, Integer> {
       public static final Bes3BasAdapterImpl.brakeHoseLengthFromMasterCylinderToFrontAbs$1 INSTANCE = new Bes3BasAdapterImpl.brakeHoseLengthFromMasterCylinderToFrontAbs$1();
 
       brakeHoseLengthFromMasterCylinderToFrontAbs$1() {
@@ -349,7 +349,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       boolean Z$0;
       final Bes3BasAdapterImpl this$0;
 
-      doInit$1(Bes3BasAdapterImpl $receiver, Continuation<? super Bes3BasAdapterImpl.doInit$1> $completion) {
+      doInit$1(Bes3BasAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -379,7 +379,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes3BasAdapterImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes3BasAdapterImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -397,7 +397,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/SafeUint16;)Ljava/lang/Integer;"
       }
    )
-   static final class frontBrakeDiscDiameter$1 extends Lambda implements Function1<SafeUint16, Integer> {
+   static final class frontBrakeDiscDiameter$1 extends Lambda<Integer> implements Function1<SafeUint16, Integer> {
       public static final Bes3BasAdapterImpl.frontBrakeDiscDiameter$1 INSTANCE = new Bes3BasAdapterImpl.frontBrakeDiscDiameter$1();
 
       frontBrakeDiscDiameter$1() {
@@ -418,7 +418,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/bes3/messagebus/SafeShortString;", "invoke"}
    )
-   static final class frontBrakeFoundation$1 extends Lambda implements Function1<SafeShortString, String> {
+   static final class frontBrakeFoundation$1 extends Lambda<String> implements Function1<SafeShortString, String> {
       public static final Bes3BasAdapterImpl.frontBrakeFoundation$1 INSTANCE = new Bes3BasAdapterImpl.frontBrakeFoundation$1();
 
       frontBrakeFoundation$1() {
@@ -446,7 +446,7 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
             "(Lcom/bosch/ebike/bes3/messagebus/SafeUint16NormFactor10;)Ljava/lang/Double;"
       }
    )
-   static final class frontWheelCircumference$1 extends Lambda implements Function1<SafeUint16NormFactor10, Double> {
+   static final class frontWheelCircumference$1 extends Lambda<Double> implements Function1<SafeUint16NormFactor10, Double> {
       public static final Bes3BasAdapterImpl.frontWheelCircumference$1 INSTANCE = new Bes3BasAdapterImpl.frontWheelCircumference$1();
 
       frontWheelCircumference$1() {

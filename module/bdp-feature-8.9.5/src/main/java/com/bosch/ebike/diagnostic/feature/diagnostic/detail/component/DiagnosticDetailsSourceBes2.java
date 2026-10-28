@@ -582,7 +582,7 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       Object L$0;
       boolean Z$0;
 
-      getDetailsFlow$1(Continuation<? super DiagnosticDetailsSourceBes2.getDetailsFlow$1> $completion) {
+      getDetailsFlow$1(Continuation $completion) {
          super(3, $completion);
       }
 

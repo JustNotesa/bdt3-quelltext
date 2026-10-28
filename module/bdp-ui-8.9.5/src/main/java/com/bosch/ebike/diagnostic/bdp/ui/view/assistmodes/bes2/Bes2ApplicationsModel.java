@@ -463,7 +463,7 @@ public final class Bes2ApplicationsModel extends BdModel {
       Object L$0;
       final Bes2ApplicationsModel this$0;
 
-      startSubscriptions$1(Bes2ApplicationsModel $receiver, Continuation<? super Bes2ApplicationsModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(Bes2ApplicationsModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -494,7 +494,7 @@ public final class Bes2ApplicationsModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2ApplicationsModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2ApplicationsModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -520,11 +520,7 @@ public final class Bes2ApplicationsModel extends BdModel {
       final Bes2ApplicationsModel this$0;
       final SubscribableProgress $updateProgress;
 
-      subscribeUpdateProgress$1(
-         Bes2ApplicationsModel $receiver,
-         SubscribableProgress $updateProgress,
-         Continuation<? super Bes2ApplicationsModel.subscribeUpdateProgress$1> $completion
-      ) {
+      subscribeUpdateProgress$1(Bes2ApplicationsModel $receiver, SubscribableProgress $updateProgress, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$updateProgress = $updateProgress;
@@ -571,7 +567,7 @@ public final class Bes2ApplicationsModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull BikeUpdateProgress p1, @Nullable Continuation<? super Boolean> p2) {
-         return ((Bes2ApplicationsModel.subscribeUpdateProgress$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2ApplicationsModel.subscribeUpdateProgress$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

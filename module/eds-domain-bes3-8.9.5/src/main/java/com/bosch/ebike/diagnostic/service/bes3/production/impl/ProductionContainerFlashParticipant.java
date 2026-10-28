@@ -87,7 +87,9 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
             "invoke"
       }
    )
-   static final class doInit$1$1 extends Lambda implements Function1<BikeProductionData, Either<ErrorResult, SubscribableProgress>> {
+   static final class doInit$1$1
+      extends Lambda<Either<ErrorResult, SubscribableProgress>>
+      implements Function1<BikeProductionData, Either<ErrorResult, SubscribableProgress>> {
       final ProductionContainerFlashParticipant this$0;
 
       doInit$1$1(ProductionContainerFlashParticipant $receiver) {
@@ -120,7 +122,7 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       }
    )
    static final class doInit$1$2
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Set<? extends WithResource<? extends HasPath>>>>
       implements Function1<CollectFilesForTransferArgs, Either<ErrorResult, Set<? extends WithResource<? extends HasPath>>>> {
       final ProductionContainerFlashParticipant this$0;
 
@@ -154,7 +156,7 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
       }
    )
    static final class doInit$1$3
-      extends Lambda
+      extends Lambda<Either<ErrorResult, List<? extends ErrorResult>>>
       implements Function1<Pair<? extends Long, ? extends IdentificationData>, Either<ErrorResult, List<? extends ErrorResult>>> {
       final ProductionContainerFlashParticipant this$0;
 

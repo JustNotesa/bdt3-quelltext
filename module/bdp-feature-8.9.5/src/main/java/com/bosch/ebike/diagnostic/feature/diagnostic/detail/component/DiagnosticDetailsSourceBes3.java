@@ -602,11 +602,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       final DiagnosticDetailsSourceBes3 this$0;
       final Bes3DiagnosticOverviewComponent $base;
 
-      getDetailsFlow$1(
-         DiagnosticDetailsSourceBes3 $receiver,
-         Bes3DiagnosticOverviewComponent $base,
-         Continuation<? super DiagnosticDetailsSourceBes3.getDetailsFlow$1> $completion
-      ) {
+      getDetailsFlow$1(DiagnosticDetailsSourceBes3 $receiver, Bes3DiagnosticOverviewComponent $base, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$base = $base;
@@ -633,7 +629,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super DiagnosticDetails> p2) {
-         return ((DiagnosticDetailsSourceBes3.getDetailsFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((DiagnosticDetailsSourceBes3.getDetailsFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

@@ -2450,7 +2450,7 @@ public final class Configuration extends DbChildClientAddressBook<ConfigurationD
             "invoke"
       }
    )
-   static final class DataPoints$2 extends Lambda implements Function0<Configuration.ConfigurationDataPoints> {
+   static final class DataPoints$2 extends Lambda<Configuration.ConfigurationDataPoints> implements Function0<Configuration.ConfigurationDataPoints> {
       final Configuration this$0;
 
       DataPoints$2(Configuration $receiver) {
@@ -2475,7 +2475,7 @@ public final class Configuration extends DbChildClientAddressBook<ConfigurationD
             "invoke"
       }
    )
-   static final class Methods$2 extends Lambda implements Function0<Configuration.ConfigurationMethods> {
+   static final class Methods$2 extends Lambda<Configuration.ConfigurationMethods> implements Function0<Configuration.ConfigurationMethods> {
       final Configuration this$0;
 
       Methods$2(Configuration $receiver) {

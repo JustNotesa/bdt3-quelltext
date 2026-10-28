@@ -127,7 +127,7 @@ public abstract class PermissionSource extends AbstractService {
       Object L$0;
       final PermissionSource this$0;
 
-      setupPermissionsState$2(PermissionSource $receiver, Continuation<? super PermissionSource.setupPermissionsState$2> $completion) {
+      setupPermissionsState$2(PermissionSource $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -157,7 +157,7 @@ public abstract class PermissionSource extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull Permissions p1, @Nullable Continuation<? super Unit> p2) {
-         return ((PermissionSource.setupPermissionsState$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((PermissionSource.setupPermissionsState$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

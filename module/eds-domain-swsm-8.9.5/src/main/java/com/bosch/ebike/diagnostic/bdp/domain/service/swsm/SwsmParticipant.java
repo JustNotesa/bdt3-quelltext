@@ -99,7 +99,7 @@ public class SwsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$1 extends Lambda implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
+   static final class doInit$1$1 extends Lambda<Either<ErrorResult, ValidationResult>> implements Function1<Unit, Either<ErrorResult, ValidationResult>> {
       final SwsmParticipant this$0;
 
       doInit$1$1(SwsmParticipant $receiver) {
@@ -130,7 +130,7 @@ public class SwsmParticipant extends LegacyParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class doInit$1$2 extends Lambda implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
+   static final class doInit$1$2 extends Lambda<Either<ErrorResult, Bes3Certificate>> implements Function1<Unit, Either<ErrorResult, Bes3Certificate>> {
       final SwsmParticipant this$0;
 
       doInit$1$2(SwsmParticipant $receiver) {
@@ -166,7 +166,7 @@ public class SwsmParticipant extends LegacyParticipant {
       Object L$0;
       final SwsmParticipant this$0;
 
-      doInit$1$3(SwsmParticipant $receiver, Continuation<? super SwsmParticipant.doInit$1$3> $completion) {
+      doInit$1$3(SwsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -196,7 +196,7 @@ public class SwsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable SwsmRole p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SwsmParticipant.doInit$1$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SwsmParticipant.doInit$1$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -221,7 +221,7 @@ public class SwsmParticipant extends LegacyParticipant {
       Object L$0;
       final SwsmParticipant this$0;
 
-      doInit$1$4(SwsmParticipant $receiver, Continuation<? super SwsmParticipant.doInit$1$4> $completion) {
+      doInit$1$4(SwsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -251,7 +251,7 @@ public class SwsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SwsmParticipant.doInit$1$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SwsmParticipant.doInit$1$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -276,7 +276,7 @@ public class SwsmParticipant extends LegacyParticipant {
       Object L$0;
       final SwsmParticipant this$0;
 
-      doInit$1$5(SwsmParticipant $receiver, Continuation<? super SwsmParticipant.doInit$1$5> $completion) {
+      doInit$1$5(SwsmParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -306,7 +306,7 @@ public class SwsmParticipant extends LegacyParticipant {
 
       @Nullable
       public final Object invoke(@Nullable ZonedDateTime p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SwsmParticipant.doInit$1$5)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SwsmParticipant.doInit$1$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

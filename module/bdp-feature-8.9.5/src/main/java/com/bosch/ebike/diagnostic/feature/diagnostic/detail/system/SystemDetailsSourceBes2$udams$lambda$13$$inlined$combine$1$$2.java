@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
    d2 = {"<anonymous>", "", "T", "R", "invoke", "()[Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__ZipKt$combine$5$1"}
 )
 public final class SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$2
-   extends Lambda
+   extends Lambda<AssistModeChartData.ActualAssistModeChartData[]>
    implements Function0<AssistModeChartData.ActualAssistModeChartData[]> {
    final Flow[] $flows;
 

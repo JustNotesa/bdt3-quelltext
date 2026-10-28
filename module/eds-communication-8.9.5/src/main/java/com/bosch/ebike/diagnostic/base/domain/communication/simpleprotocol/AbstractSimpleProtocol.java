@@ -70,12 +70,12 @@ public abstract class AbstractSimpleProtocol<Q extends BulkMessage, R extends Bu
             "(Lcom/bosch/ebike/diagnostic/base/domain/communication/simpleprotocol/BulkMessage;)Lcom/bosch/ebike/diagnostic/base/domain/communication/simpleprotocol/BulkMessage;"
       }
    )
-   static final class $1<Q extends BulkMessage, R extends BulkMessage> extends Lambda implements Function1<Q, R> {
+   static final class $1<Q extends BulkMessage, R extends BulkMessage> extends Lambda<R> implements Function1<Q, R> {
       final Function1<byte[], R> $responseMapper;
       final SimpleProtocolTransport $transport;
       final Function1<Q, byte[]> $queryMapper;
 
-      $1(Function1<byte[], ? extends R> $responseMapper, SimpleProtocolTransport $transport, Function1<? super Q, byte[]> $queryMapper) {
+      $1(Function1 $responseMapper, SimpleProtocolTransport $transport, Function1 $queryMapper) {
          super(1);
          this.$responseMapper = $responseMapper;
          this.$transport = $transport;

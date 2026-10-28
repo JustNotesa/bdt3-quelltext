@@ -230,7 +230,7 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
       int label;
       final SubscribableProgressWithTimeout this$0;
 
-      init$1(SubscribableProgressWithTimeout $receiver, Continuation<? super SubscribableProgressWithTimeout.init$1> $completion) {
+      init$1(SubscribableProgressWithTimeout $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -271,7 +271,7 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SubscribableProgressWithTimeout.init$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SubscribableProgressWithTimeout.init$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

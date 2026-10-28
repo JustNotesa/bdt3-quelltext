@@ -107,7 +107,7 @@ public final class FlowAdapter<T> {
       Object L$0;
       final Consumer<T> $consumer;
 
-      onEach$1(Consumer<T> $consumer, Continuation<? super FlowAdapter.onEach$1> $completion) {
+      onEach$1(Consumer $consumer, Continuation $completion) {
          super(2, $completion);
          this.$consumer = $consumer;
       }
@@ -130,14 +130,14 @@ public final class FlowAdapter<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         FlowAdapter.onEach$1 var3 = new FlowAdapter.onEach$1<>(this.$consumer, $completion);
+         FlowAdapter.onEach$1 var3 = new FlowAdapter.onEach$1(this.$consumer, $completion);
          var3.L$0 = value;
          return var3;
       }
 
       @Nullable
       public final Object invoke(T p1, @Nullable Continuation<? super Unit> p2) {
-         return ((FlowAdapter.onEach$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((FlowAdapter.onEach$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

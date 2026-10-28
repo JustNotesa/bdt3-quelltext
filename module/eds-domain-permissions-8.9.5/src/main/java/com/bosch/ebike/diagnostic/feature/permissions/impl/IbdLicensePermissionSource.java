@@ -171,7 +171,7 @@ public final class IbdLicensePermissionSource extends PermissionSource {
    static final class flowOfDependencies$1 extends SuspendLambda implements Function3<LicenseState, Context, Continuation<? super Unit>, Object> {
       int label;
 
-      flowOfDependencies$1(Continuation<? super IbdLicensePermissionSource.flowOfDependencies$1> $completion) {
+      flowOfDependencies$1(Continuation $completion) {
          super(3, $completion);
       }
 

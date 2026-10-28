@@ -44,7 +44,7 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
       Intrinsics.checkNotNullParameter(callback, "callback");
       callback.setJob$MessageBus(
          KotlinBruecke.BuildersKt_launch$default(
-            this.getAppGateway().getScope$MessageBus(), null, null, new SubscribableDataPoint.subscribeWithCallback$1<>(this, callback, null), 3, null
+            this.getAppGateway().getScope$MessageBus(), null, null, new SubscribableDataPoint.subscribeWithCallback$1(this, callback, null), 3, null
          )
       );
    }
@@ -70,9 +70,7 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
       final SubscribableDataPoint<T> this$0;
       final SubscribeCallback<T> $callback;
 
-      subscribeWithCallback$1(
-         SubscribableDataPoint<T> $receiver, SubscribeCallback<T> $callback, Continuation<? super SubscribableDataPoint.subscribeWithCallback$1> $completion
-      ) {
+      subscribeWithCallback$1(SubscribableDataPoint $receiver, SubscribeCallback $callback, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$callback = $callback;
@@ -86,7 +84,7 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
             case 0:
                ResultKt.throwOnFailure($result);
                Flow var10000 = this.this$0.subscribe();
-               FlowCollector var10001 = new SubscribableDataPoint.subscribeWithCallback$1.$1<>(this.$callback);
+               FlowCollector var10001 = new SubscribableDataPoint.subscribeWithCallback$1.$1(this.$callback);
                Continuation var10002 = this;
                this.label = 1;
                if (var10000.collect(var10001, var10002) == var2) {
@@ -106,12 +104,12 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SubscribableDataPoint.subscribeWithCallback$1<>(this.this$0, this.$callback, $completion);
+         return new SubscribableDataPoint.subscribeWithCallback$1(this.this$0, this.$callback, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SubscribableDataPoint.subscribeWithCallback$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SubscribableDataPoint.subscribeWithCallback$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @Metadata(
@@ -124,7 +122,7 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
       static final class $1<T> implements FlowCollector {
          final SubscribeCallback<T> $callback;
 
-         $1(SubscribeCallback<T> $callback) {
+         $1(SubscribeCallback $callback) {
             this.$callback = $callback;
          }
 

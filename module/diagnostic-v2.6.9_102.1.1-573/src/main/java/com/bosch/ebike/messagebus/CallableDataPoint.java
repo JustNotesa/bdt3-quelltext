@@ -82,7 +82,7 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
    @NotNull
    default CompletableFuture<R> callFuture(A value) throws ExecutionException {
       return KotlinBruecke.FutureKt_future$default(
-         this.getAppGateway().getScope$MessageBus(), null, null, new CallableDataPoint.callFuture$1<>(this, (A)value, null), 3, null
+         this.getAppGateway().getScope$MessageBus(), null, null, new CallableDataPoint.callFuture$1(this, value, null), 3, null
       );
    }
 
@@ -99,7 +99,7 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
       final CallableDataPoint<A, R> this$0;
       final A $value;
 
-      callFuture$1(CallableDataPoint<A, R> $receiver, A $value, Continuation<? super CallableDataPoint.callFuture$1> $completion) {
+      callFuture$1(CallableDataPoint $receiver, Object $value, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$value = (A)$value;
@@ -143,12 +143,12 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new CallableDataPoint.callFuture$1<>(this.this$0, this.$value, $completion);
+         return new CallableDataPoint.callFuture$1(this.this$0, this.$value, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super R> p2) {
-         return ((CallableDataPoint.callFuture$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((CallableDataPoint.callFuture$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 }

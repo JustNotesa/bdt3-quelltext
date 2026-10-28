@@ -97,7 +97,7 @@ public final class SystemDetailsModel extends BdModel {
       Object L$0;
       final SystemDetailsModel this$0;
 
-      startSubscriptions$1(SystemDetailsModel $receiver, Continuation<? super SystemDetailsModel.startSubscriptions$1> $completion) {
+      startSubscriptions$1(SystemDetailsModel $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -138,7 +138,7 @@ public final class SystemDetailsModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull List<? extends DiagnosticDetail<?>> p1, @Nullable Continuation<? super Unit> p2) {
-         return ((SystemDetailsModel.startSubscriptions$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((SystemDetailsModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -162,7 +162,7 @@ public final class SystemDetailsModel extends BdModel {
          final SystemDetailsModel this$0;
          final List<DiagnosticDetail<?>> $it;
 
-         $1(SystemDetailsModel $receiver, List<? extends DiagnosticDetail<?>> $it, Continuation<? super SystemDetailsModel.startSubscriptions$1.$1> $completion) {
+         $1(SystemDetailsModel $receiver, List $it, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
             this.$it = $it;
@@ -191,7 +191,7 @@ public final class SystemDetailsModel extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-            return ((SystemDetailsModel.startSubscriptions$1.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((SystemDetailsModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
    }

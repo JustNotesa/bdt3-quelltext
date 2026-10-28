@@ -839,7 +839,9 @@ public final class MigrationScripts {
             "invoke"
       }
    )
-   static final class get19to20Script$1 extends Lambda implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
+   static final class get19to20Script$1
+      extends Lambda<Unit>
+      implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
       final DdlTypeRegistry $ddlTypeRegistry;
 
       get19to20Script$1(DdlTypeRegistry $ddlTypeRegistry) {
@@ -1054,7 +1056,9 @@ public final class MigrationScripts {
             "invoke"
       }
    )
-   static final class get4to5Script$1 extends Lambda implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
+   static final class get4to5Script$1
+      extends Lambda<Unit>
+      implements Function3<Function1<? super String, ? extends PreparedStatement>, Statement, Dialect, Unit> {
       public static final MigrationScripts.get4to5Script$1 INSTANCE = new MigrationScripts.get4to5Script$1();
 
       get4to5Script$1() {

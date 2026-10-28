@@ -470,7 +470,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       private Object L$0;
       final Bes2BikeAdapterImpl this$0;
 
-      doInit$2(Bes2BikeAdapterImpl $receiver, Continuation<? super Bes2BikeAdapterImpl.doInit$2> $completion) {
+      doInit$2(Bes2BikeAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -531,7 +531,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeAdapterImpl.doInit$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeAdapterImpl.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(
@@ -555,7 +555,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          Object L$0;
          final Bes2BikeAdapterImpl this$0;
 
-         $1(Bes2BikeAdapterImpl $receiver, Continuation<? super Bes2BikeAdapterImpl.doInit$2.$1> $completion) {
+         $1(Bes2BikeAdapterImpl $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -585,7 +585,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
          @Nullable
          public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Bes2BikeAdapterImpl.doInit$2.$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Bes2BikeAdapterImpl.doInit$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -610,7 +610,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          Object L$0;
          final Bes2BikeAdapterImpl this$0;
 
-         $2(Bes2BikeAdapterImpl $receiver, Continuation<? super Bes2BikeAdapterImpl.doInit$2.$2> $completion) {
+         $2(Bes2BikeAdapterImpl $receiver, Continuation $completion) {
             super(2, $completion);
             this.this$0 = $receiver;
          }
@@ -664,7 +664,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
          @Nullable
          public final Object invoke(@Nullable Short p1, @Nullable Continuation<? super Unit> p2) {
-            return ((Bes2BikeAdapterImpl.doInit$2.$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+            return ((Bes2BikeAdapterImpl.doInit$2.$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
 
          private static final void invokeSuspend$lambda$0(Bes2BikeAdapterImpl this$0, Short $pid, Unit it) {
@@ -695,7 +695,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          Object L$0;
          boolean Z$0;
 
-         pidFlow$1(Continuation<? super Bes2BikeAdapterImpl.doInit$2.pidFlow$1> $completion) {
+         pidFlow$1(Continuation $completion) {
             super(3, $completion);
          }
 
@@ -744,7 +744,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          Object L$0;
          boolean Z$0;
 
-         pidFlow$2(Continuation<? super Bes2BikeAdapterImpl.doInit$2.pidFlow$2> $completion) {
+         pidFlow$2(Continuation $completion) {
             super(3, $completion);
          }
 
@@ -801,7 +801,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          private Object L$0;
          Object L$1;
 
-         pidFlow$3(Continuation<? super Bes2BikeAdapterImpl.doInit$2.pidFlow$3> $completion) {
+         pidFlow$3(Continuation $completion) {
             super(4, $completion);
          }
 
@@ -874,7 +874,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       private Object L$0;
       final Bes2BikeAdapterImpl this$0;
 
-      startFunctionalTpJob$1(Bes2BikeAdapterImpl $receiver, Continuation<? super Bes2BikeAdapterImpl.startFunctionalTpJob$1> $completion) {
+      startFunctionalTpJob$1(Bes2BikeAdapterImpl $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -924,7 +924,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeAdapterImpl.startFunctionalTpJob$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeAdapterImpl.startFunctionalTpJob$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -950,9 +950,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       final Bes2BikeAdapterImpl this$0;
       final Bes2UdsComponent $udsComponent;
 
-      subscribeConnected$1(
-         Bes2BikeAdapterImpl $receiver, Bes2UdsComponent $udsComponent, Continuation<? super Bes2BikeAdapterImpl.subscribeConnected$1> $completion
-      ) {
+      subscribeConnected$1(Bes2BikeAdapterImpl $receiver, Bes2UdsComponent $udsComponent, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
          this.$udsComponent = $udsComponent;
@@ -1010,7 +1008,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
-         return ((Bes2BikeAdapterImpl.subscribeConnected$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((Bes2BikeAdapterImpl.subscribeConnected$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1032,7 +1030,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       final Bes2BikeAdapterImpl this$0;
       int label;
 
-      tryConnect$1(Bes2BikeAdapterImpl this$0, Continuation<? super Bes2BikeAdapterImpl.tryConnect$1> $completion) {
+      tryConnect$1(Bes2BikeAdapterImpl this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -1061,7 +1059,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             "invoke"
       }
    )
-   static final class tryConnect$2 extends Lambda implements Function0<Supplier<Either<ErrorResult, Unit>>> {
+   static final class tryConnect$2 extends Lambda<Supplier<Either<ErrorResult, Unit>>> implements Function0<Supplier<Either<ErrorResult, Unit>>> {
       final Bes2BikeAdapterImpl this$0;
       final short $pid;
 

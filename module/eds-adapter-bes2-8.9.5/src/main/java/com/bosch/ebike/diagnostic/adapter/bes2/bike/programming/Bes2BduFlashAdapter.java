@@ -295,7 +295,7 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
       final Bes2BduFlashAdapter this$0;
       int label;
 
-      readComponentType$1(Bes2BduFlashAdapter this$0, Continuation<? super Bes2BduFlashAdapter.readComponentType$1> $completion) {
+      readComponentType$1(Bes2BduFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }
@@ -326,7 +326,7 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
       final Bes2BduFlashAdapter this$0;
       int label;
 
-      writeApplicationId$1(Bes2BduFlashAdapter this$0, Continuation<? super Bes2BduFlashAdapter.writeApplicationId$1> $completion) {
+      writeApplicationId$1(Bes2BduFlashAdapter this$0, Continuation $completion) {
          super($completion);
          this.this$0 = this$0;
       }

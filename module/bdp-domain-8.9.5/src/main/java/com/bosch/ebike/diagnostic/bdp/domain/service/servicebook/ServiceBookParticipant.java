@@ -800,7 +800,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\u0012\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
       d2 = {"<anonymous>", "", "Lcom/bosch/ebike/diagnostic/bdp/domain/service/servicebook/ServiceBookEntry;", "it", "Ljava/util/UUID;", "invoke"}
    )
-   static final class registerMethods$1 extends Lambda implements Function1<UUID, List<? extends ServiceBookEntry>> {
+   static final class registerMethods$1 extends Lambda<List<? extends ServiceBookEntry>> implements Function1<UUID, List<? extends ServiceBookEntry>> {
       final ServiceBookParticipant this$0;
 
       registerMethods$1(ServiceBookParticipant $receiver) {
@@ -822,7 +822,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class registerMethods$10 extends Lambda implements Function1<Unit, Unit> {
+   static final class registerMethods$10 extends Lambda<Unit> implements Function1<Unit, Unit> {
       final ServiceBookParticipant this$0;
 
       registerMethods$10(ServiceBookParticipant $receiver) {
@@ -843,7 +843,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class registerMethods$2 extends Lambda implements Function1<Unit, Unit> {
+   static final class registerMethods$2 extends Lambda<Unit> implements Function1<Unit, Unit> {
       final ServiceBookParticipant this$0;
 
       registerMethods$2(ServiceBookParticipant $receiver) {
@@ -864,7 +864,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Ljava/util/UUID;", "invoke", "(Ljava/util/UUID;)Ljava/lang/Boolean;"}
    )
-   static final class registerMethods$3 extends Lambda implements Function1<UUID, Boolean> {
+   static final class registerMethods$3 extends Lambda<Boolean> implements Function1<UUID, Boolean> {
       final ServiceBookParticipant this$0;
 
       registerMethods$3(ServiceBookParticipant $receiver) {
@@ -893,7 +893,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class registerMethods$4 extends Lambda implements Function1<List<? extends ServiceBookEntry>, SubscribableProgress> {
+   static final class registerMethods$4 extends Lambda<SubscribableProgress> implements Function1<List<? extends ServiceBookEntry>, SubscribableProgress> {
       final ServiceBookParticipant this$0;
 
       registerMethods$4(ServiceBookParticipant $receiver) {
@@ -923,7 +923,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class registerMethods$5 extends Lambda implements Function1<Unit, Either<ErrorResult, Unit>> {
+   static final class registerMethods$5 extends Lambda<Either<ErrorResult, Unit>> implements Function1<Unit, Either<ErrorResult, Unit>> {
       final ServiceBookParticipant this$0;
 
       registerMethods$5(ServiceBookParticipant $receiver) {
@@ -954,7 +954,9 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class registerMethods$6 extends Lambda implements Function1<List<? extends ServiceBookEntry>, Either<ErrorResult, Unit>> {
+   static final class registerMethods$6
+      extends Lambda<Either<ErrorResult, Unit>>
+      implements Function1<List<? extends ServiceBookEntry>, Either<ErrorResult, Unit>> {
       final ServiceBookParticipant this$0;
 
       registerMethods$6(ServiceBookParticipant $receiver) {
@@ -984,7 +986,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class registerMethods$7 extends Lambda implements Function1<ServiceBookEntry, Either<ErrorResult, Unit>> {
+   static final class registerMethods$7 extends Lambda<Either<ErrorResult, Unit>> implements Function1<ServiceBookEntry, Either<ErrorResult, Unit>> {
       final ServiceBookParticipant this$0;
 
       registerMethods$7(ServiceBookParticipant $receiver) {
@@ -1014,7 +1016,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;"
       }
    )
-   static final class registerMethods$8 extends Lambda implements Function1<Unit, Either<ErrorResult, Unit>> {
+   static final class registerMethods$8 extends Lambda<Either<ErrorResult, Unit>> implements Function1<Unit, Either<ErrorResult, Unit>> {
       final ServiceBookParticipant this$0;
 
       registerMethods$8(ServiceBookParticipant $receiver) {
@@ -1047,7 +1049,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       }
    )
    static final class registerMethods$9
-      extends Lambda
+      extends Lambda<Either<ErrorResult, Unit>>
       implements Function1<Pair<? extends EntryDetail.CustomerReportDetails, ? extends DealerInformation>, Either<ErrorResult, Unit>> {
       final ServiceBookParticipant this$0;
 
@@ -1072,7 +1074,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class registerServiceCallback$1 extends Lambda implements Function0<Unit> {
+   static final class registerServiceCallback$1 extends Lambda<Unit> implements Function0<Unit> {
       final ServiceBookParticipant this$0;
 
       registerServiceCallback$1(ServiceBookParticipant $receiver) {
@@ -1106,7 +1108,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       Object L$0;
       final ServiceBookParticipant this$0;
 
-      registerSubscriptions$2(ServiceBookParticipant $receiver, Continuation<? super ServiceBookParticipant.registerSubscriptions$2> $completion) {
+      registerSubscriptions$2(ServiceBookParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1136,7 +1138,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
 
       @Nullable
       public final Object invoke(@Nullable ServiceInspectionResult p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceBookParticipant.registerSubscriptions$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceBookParticipant.registerSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1161,7 +1163,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       Object L$0;
       final ServiceBookParticipant this$0;
 
-      registerSubscriptions$3(ServiceBookParticipant $receiver, Continuation<? super ServiceBookParticipant.registerSubscriptions$3> $completion) {
+      registerSubscriptions$3(ServiceBookParticipant $receiver, Continuation $completion) {
          super(2, $completion);
          this.this$0 = $receiver;
       }
@@ -1203,7 +1205,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
 
       @Nullable
       public final Object invoke(@NotNull BikeSession p1, @Nullable Continuation<? super Unit> p2) {
-         return ((ServiceBookParticipant.registerSubscriptions$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+         return ((ServiceBookParticipant.registerSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1214,7 +1216,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(Lkotlin/Unit;)Ljava/lang/Object;"}
    )
-   static final class registerSubscriptions$5 extends Lambda implements Function1<Unit, Object> {
+   static final class registerSubscriptions$5 extends Lambda<Object> implements Function1<Unit, Object> {
       final ServiceBookParticipant this$0;
 
       registerSubscriptions$5(ServiceBookParticipant $receiver) {
