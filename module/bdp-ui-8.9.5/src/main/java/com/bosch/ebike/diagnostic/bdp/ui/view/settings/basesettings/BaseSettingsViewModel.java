@@ -34,8 +34,10 @@ import com.bosch.ebike.diagnostic.bdp.ui.data.configuration.CertificateRenewalRe
 import com.bosch.ebike.diagnostic.bdp.ui.data.details.provider.BdDetailInfoList;
 import com.bosch.ebike.diagnostic.bdp.ui.view.settings.SubSettingsViewModel;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
 import com.bosch.ebike.diagnostic.common.common.concurrent.TaskFactory;
 import com.bosch.ebike.diagnostic.common.common.data.RoleType;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.bosch.ebike.diagnostic.common.common.language.BdLanguage;
 import com.bosch.ebike.diagnostic.common.common.settings.Setting;
@@ -66,6 +68,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ListProperty;
@@ -221,7 +224,7 @@ public class BaseSettingsViewModel extends SubSettingsViewModel {
       this.performConnectionTest();
       this.getParticipant()
          .getBus()
-         .rpcAsync(GetCurrentBdpVersion.INSTANCE, Unit.INSTANCE, v -> this.versionNameProperty.setValue(v.mapRight(Objects::toString).orElse("?.?.?")));
+         .rpcAsync(GetCurrentBdpVersion.INSTANCE, Unit.INSTANCE, (Consumer<Either<ErrorResult, Semver>>) v -> this.versionNameProperty.setValue(v.mapRight(Objects::toString).orElse("?.?.?")));
       this.bindRecommendToolRestartPanelVisibleProperty();
       this.registerLanguageSettingsUpdates();
       this.initUpdateToolButtonProperty();
@@ -267,7 +270,7 @@ public class BaseSettingsViewModel extends SubSettingsViewModel {
    public void load() {
       super.load();
       this.baseSettingsModel.startSubscriptions();
-      this.getParticipant().subscribe(IssuesVersionUpdated.INSTANCE, this::updateIssueFileVersion);
+      this.getParticipant().subscribe(IssuesVersionUpdated.INSTANCE, (Consumer<Semver>) this::updateIssueFileVersion);
       this.getParticipant().subscribeToDataPointAndRead(CurrentRole.INSTANCE, this::handleRoleChange);
       this.getParticipant().subscribeToDataPointAndReadFromUi(IsLoggedIn.INSTANCE, value -> this.authenticatedProperty.set(Boolean.TRUE.equals(value)));
       this.baseSettingsModel.getMayRenewCertificate().addListener(this.mayRenewCertificateListener);
@@ -591,7 +594,7 @@ public class BaseSettingsViewModel extends SubSettingsViewModel {
 
    public void performConnectionTest() {
       this.updateTestResultAndTimestamp(BaseSettingsViewModel.ConnectionTestResult.TEST_IN_PROGRESS);
-      this.bus.rpcAsync(GetObcStatus.INSTANCE, Unit.INSTANCE, result -> this.uiExecutor.execute(() -> result.handle(err -> {
+      this.bus.rpcAsync(GetObcStatus.INSTANCE, Unit.INSTANCE, (Consumer<Either<ErrorResult, ObcStatus>>) result -> this.uiExecutor.execute(() -> result.handle(err -> {
          LOGGER.warn("Could not determine online state: {}", err);
          this.updateTestResultAndTimestamp(BaseSettingsViewModel.ConnectionTestResult.ERROR);
       }, this::handleObcState)));

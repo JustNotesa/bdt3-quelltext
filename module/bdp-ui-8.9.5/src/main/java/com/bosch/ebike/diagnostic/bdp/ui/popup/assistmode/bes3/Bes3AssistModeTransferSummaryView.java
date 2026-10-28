@@ -11,6 +11,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.popup.assistmode.AssistModeAction;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.ReadOnlyDoubleProperty;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.input.MouseEvent;
@@ -61,7 +62,8 @@ public class Bes3AssistModeTransferSummaryView extends BdView<Bes3AssistModeTran
       this.tblModes.getColumns().add(this.columnTwo);
       this.tblModes.getColumns().add(this.columnThree);
       Bindings.bindContent(this.tblModes.getItems(), this.viewModel.getAssistModeList());
-      this.viewModel.getAssistModeList().addListener(change -> this.tblModes.refreshLater());
+      // Bytecode: ObservableList.addListener(ListChangeListener)
+      this.viewModel.getAssistModeList().addListener((ListChangeListener<Bes3AssistModeTransfer>) change -> this.tblModes.refreshLater());
       this.tblModes.setDisableSelection(true);
       this.tblModes.setAutoRowHeight(true);
       this.tblModes.setMaxHeight(320.0);

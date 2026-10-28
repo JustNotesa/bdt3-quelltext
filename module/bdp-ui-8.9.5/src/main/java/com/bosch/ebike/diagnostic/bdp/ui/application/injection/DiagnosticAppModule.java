@@ -118,10 +118,16 @@ import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import sun.net.spi.DefaultProxySelector;
 
 public class DiagnosticAppModule extends AbstractModule {
    private static final Logger LOGGER = LoggerFactory.getLogger(DiagnosticAppModule.class);
+   /**
+    * Das Original band sun.net.spi.DefaultProxySelector (in java.base nicht exportiert, daher nicht
+    * direkt referenzierbar). java.net.ProxySelector legt beim Klassenstart genau eine Instanz dieser
+    * Klasse an; DefaultProxySelector ist zustandslos, eine gemeinsam genutzte Instanz verhält sich
+    * wie eine frisch erzeugte.
+    */
+   private static final ProxySelector DEFAULT_PROXY_SELECTOR = ProxySelector.getDefault();
    protected final Application application;
    protected final Stage stage;
    protected final List<OverridableModule> submodules;
@@ -183,7 +189,7 @@ public class DiagnosticAppModule extends AbstractModule {
       bindings.put(ServiceBookCloudFacade.class, b -> b.bind(ServiceBookCloudFacade.class).to(ServiceBookCloudFacadeImpl.class));
       bindings.put(BdDetailManager.class, b -> b.bind(BdDetailManager.class).to(BdDetailManagerImpl.class));
       bindings.put(
-         ProxySelector.class, b -> b.bind(ProxySelector.class).annotatedWith(Names.named("defaultProxySelector")).toProvider(DefaultProxySelector::new)
+         ProxySelector.class, b -> b.bind(ProxySelector.class).annotatedWith(Names.named("defaultProxySelector")).toProvider(() -> DEFAULT_PROXY_SELECTOR)
       );
       bindings.put(Bes3IbdUpdateFacade.class, b -> b.bind(Bes3IbdUpdateFacade.class).to(Bes3IbdUpdateFacadeImpl.class));
       bindings.put(BdPopupProvider.class, b -> b.bind(BdPopupProvider.class).to(BdPopupProviderImpl.class));

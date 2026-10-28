@@ -47,6 +47,7 @@ import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -371,7 +372,8 @@ public class ConfigurationBrowserView extends BdView<ConfigurationBrowserViewMod
          this.tblConfiguration.itemsProperty().get().setAll(this.viewModel.filteredConfigurationsProperty());
          this.selectConfigsById(selectedConfigIds);
       }).readAndSubscribe();
-      this.tblConfiguration.getSelectionModel().getSelectedItems().addListener(c -> {
+      // Bytecode: ObservableList.addListener(ListChangeListener)
+      this.tblConfiguration.getSelectionModel().getSelectedItems().addListener((ListChangeListener<ProductionConfiguration>) c -> {
          ObservableList<ProductionConfiguration> selectedItems = this.tblConfiguration.getSelectionModel().getSelectedItems();
          this.getViewModel().selectedConfigurationsProperty().set(selectedItems);
       });

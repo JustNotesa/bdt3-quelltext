@@ -6,6 +6,7 @@ import com.bosch.ebike.diagnostic.common.bus.Bus;
 import com.bosch.ebike.diagnostic.common.common.ErrorResult;
 import com.bosch.ebike.diagnostic.common.common.ErrorResult.ErrorMessage;
 import com.bosch.ebike.diagnostic.common.common.concurrent.TaskFactory;
+import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
 import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.settings.Setting;
 import com.bosch.ebike.diagnostic.common.common.settings.Settings;
@@ -118,7 +119,7 @@ public final class RideStatisticsService {
 
       var10000.rpcSync(DriveUnit.INSTANCE.getMethods().getResetRideStatistics())
          .guard(RideStatisticsService::resetBes3Statistics$lambda$0, RideStatisticsService::resetBes3Statistics$lambda$1)
-         .andThen(RideStatisticsService::resetBes3Statistics$lambda$2);
+         .andThen(it -> RideStatisticsService.resetBes3Statistics$lambda$2(this, it));
    }
 
    private final void updateBes3Statistics() {
@@ -204,6 +205,21 @@ public final class RideStatisticsService {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[BikeGeneration.values().length];
+         var0[BikeGeneration.BES2.ordinal()] = 1;
+         var0[BikeGeneration.BES3.ordinal()] = 2;
+         var0[BikeGeneration.AMBIGUOUS.ordinal()] = 3;
+         var0[BikeGeneration.NONE.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

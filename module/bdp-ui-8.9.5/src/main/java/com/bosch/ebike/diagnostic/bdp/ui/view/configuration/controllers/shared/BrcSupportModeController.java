@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javafx.beans.InvalidationListener;
 import javafx.beans.Observable;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
@@ -60,7 +61,8 @@ public class BrcSupportModeController<M extends HasDirty, W extends Wrapper<M>> 
    public void initBindings() {
       super.initBindings();
       this.reBindValidity();
-      this.compatibleAssistModes.addListener(c -> this.reBindValidity());
+      // Bytecode: ObservableList.addListener(InvalidationListener)
+      this.compatibleAssistModes.addListener((InvalidationListener) c -> this.reBindValidity());
    }
 
    private void reBindValidity() {

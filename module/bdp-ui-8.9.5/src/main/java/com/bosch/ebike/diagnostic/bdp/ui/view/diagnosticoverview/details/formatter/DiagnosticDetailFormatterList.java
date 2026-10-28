@@ -885,12 +885,12 @@ public final class DiagnosticDetailFormatterList {
       }
 
       Diagnosable var2 = var3;
-      var3 = var2 instanceof Component ? (Component)var2 : null;
-      if ((var2 instanceof Component ? (Component)var2 : null) == null) {
-         var3 = this.dummyComponent;
+      Component var10000 = var2 instanceof Component ? (Component)var2 : null;
+      if (var10000 == null) {
+         var10000 = this.dummyComponent;
       }
 
-      return var3;
+      return var10000;
    }
 
    private final BleDevice getBleDevice(DiagnosticOverviewComponent base) {

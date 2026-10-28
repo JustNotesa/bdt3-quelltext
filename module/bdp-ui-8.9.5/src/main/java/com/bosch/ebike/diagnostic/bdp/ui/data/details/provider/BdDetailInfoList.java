@@ -92,6 +92,7 @@ import kotlin.UByte;
 import kotlin.UShort;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
 import kotlin.math.MathKt;
@@ -1121,7 +1122,8 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       BdDetailInfoBuilder var55 = var54.setConverter(var258);
       BdDetailsIdSuffix var259 = BdDetailsIdSuffix.LOCK_NONCE_VALUE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.LOCK_NONCE_VALUE, "LOCK_NONCE_VALUE");
-      this.componentLockNonceBdu = var55.setIdSuffix(var259).setVisibility(BdDetailInfoList::componentLockNonceBdu$lambda$5, SetsKt.emptySet()).build();
+      java.util.function.Predicate<ComponentLockConfiguration> var260 = BdDetailInfoList::componentLockNonceBdu$lambda$5;
+      this.componentLockNonceBdu = var55.setIdSuffix(var259).setVisibility(var260, SetsKt.emptySet()).build();
       Companion var56 = BdDetailInfoBuilder.Companion;
       var10002 = this.bdDetailsSharedSystemDetailsTexts.oemBikeID();
       Intrinsics.checkNotNullExpressionValue(var10002, "bdDetailsSharedSystemDetailsTexts.oemBikeID()");
@@ -2309,7 +2311,8 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       BdDetailInfoBuilder var3 = var10000.create(var10001, this.bduDps.getConnectModuleReady());
       Function1 var4 = BooleanTranslator.booleanToYesNo();
       Intrinsics.checkNotNullExpressionValue(var4, "booleanToYesNo()");
-      return var3.setConverter(var4).setVisibility(BdDetailInfoList::getConnectModuleReady$lambda$7, SetsKt.emptySet()).build();
+      java.util.function.Predicate<Boolean> varVisibility = x -> getConnectModuleReady$lambda$7(isCustomerReport, isIbd, x);
+      return var3.setConverter(var4).setVisibility(varVisibility, SetsKt.emptySet()).build();
    }
 
    @NotNull
@@ -2932,9 +2935,11 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-7apg3OU(byte)" erzeugt (UByte ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
-         public final String invoke$7apg3OU(byte it) {
-            byte[] var2 = new byte[]{it};
+         public final String invoke(@NotNull UByte it) {
+            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
             String var10000 = Hex.encodeHexString(var2);
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
             var10000 = var10000.toUpperCase(Locale.ROOT);
@@ -2980,9 +2985,11 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-7apg3OU(byte)" erzeugt (UByte ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
-         public final String invoke$7apg3OU(byte it) {
-            byte[] var2 = new byte[]{it};
+         public final String invoke(@NotNull UByte it) {
+            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
             String var10000 = Hex.encodeHexString(var2);
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
             var10000 = var10000.toUpperCase(Locale.ROOT);
@@ -3231,6 +3238,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final Double invoke(int value) {
          return value / 1000.0;
       }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(int)" und die Brücke "invoke(Object)"
+      // (checkcast Number + intValue); in Java ist die Brücke die automatisch erzeugte für invoke(Integer).
+      @NotNull
+      public final Double invoke(@NotNull Integer value) {
+         return this.invoke(value.intValue());
+      }
    }
 
    @Metadata(
@@ -3260,6 +3274,24 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final BdDetailInfoBuilder<Bes2BikeCategory, String> invoke(@NotNull BdDetailInfoBuilder<Bes2BikeCategory, Bes2BikeCategory> $this$create) {
          Intrinsics.checkNotNullParameter($this$create, "$this$create");
          return $this$create.setConverterBinding(new BdDetailInfoList.bes2BikeCategory$1.$1(BdDetailInfoList.access$getConfigurationDetailsI18n$p(this.this$0)));
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz configurationDetailsI18n::translate
+      static final class $1 extends FunctionReferenceImpl implements Function1 {
+         $1(Object receiver) {
+            super(1, receiver, ConfigurationDetailsI18n.class, "translate", "translate(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2BikeCategory;)Ljavafx/beans/binding/StringBinding;", 0);
+         }
+
+         @NotNull
+         public final StringBinding invoke(@NotNull Bes2BikeCategory p0) {
+            return ((ConfigurationDetailsI18n) this.receiver).translate(p0);
+         }
+
+         // Brücke wie im Original-Bytecode
+         @Override
+         public Object invoke(Object p0) {
+            return this.invoke((Bes2BikeCategory) p0);
+         }
       }
    }
 
@@ -3747,6 +3779,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final Double invoke(double it) {
          return it / 1000.0;
       }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(double)" und die Brücke "invoke(Object)"
+      // (checkcast Number + doubleValue); in Java ist die Brücke die automatisch erzeugte für invoke(Double).
+      @NotNull
+      public final Double invoke(@NotNull Double it) {
+         return this.invoke(it.doubleValue());
+      }
    }
 
    @Metadata(
@@ -3894,6 +3933,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final Double invoke(long value) {
          return value / 1000.0;
       }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(long)" und die Brücke "invoke(Object)"
+      // (checkcast Number + longValue); in Java ist die Brücke die automatisch erzeugte für invoke(Long).
+      @NotNull
+      public final Double invoke(@NotNull Long value) {
+         return this.invoke(value.longValue());
+      }
    }
 
    @Metadata(
@@ -3914,6 +3960,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final Long invoke(long value) {
          return value / 60;
       }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(long)" und die Brücke "invoke(Object)"
+      // (checkcast Number + longValue); in Java ist die Brücke die automatisch erzeugte für invoke(Long).
+      @NotNull
+      public final Long invoke(@NotNull Long value) {
+         return this.invoke(value.longValue());
+      }
    }
 
    @Metadata(
@@ -3933,6 +3986,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       @NotNull
       public final Integer invoke(double obj) {
          return (int)obj;
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(double)" und die Brücke "invoke(Object)"
+      // (checkcast Number + doubleValue); in Java ist die Brücke die automatisch erzeugte für invoke(Double).
+      @NotNull
+      public final Integer invoke(@NotNull Double obj) {
+         return this.invoke(obj.doubleValue());
       }
    }
 
@@ -4007,6 +4067,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       @NotNull
       public final Double invoke(int it) {
          return it / 1000.0;
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(int)" und die Brücke "invoke(Object)"
+      // (checkcast Number + intValue); in Java ist die Brücke die automatisch erzeugte für invoke(Integer).
+      @NotNull
+      public final Double invoke(@NotNull Integer it) {
+         return this.invoke(it.intValue());
       }
    }
 
@@ -4224,6 +4291,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       public final Integer invoke(double it) {
          return (int)it;
       }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(double)" und die Brücke "invoke(Object)"
+      // (checkcast Number + doubleValue); in Java ist die Brücke die automatisch erzeugte für invoke(Double).
+      @NotNull
+      public final Integer invoke(@NotNull Double it) {
+         return this.invoke(it.doubleValue());
+      }
    }
 
    @Metadata(
@@ -4243,6 +4317,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       @NotNull
       public final Integer invoke(double it) {
          return (int)it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(double)" und die Brücke "invoke(Object)"
+      // (checkcast Number + doubleValue); in Java ist die Brücke die automatisch erzeugte für invoke(Double).
+      @NotNull
+      public final Integer invoke(@NotNull Double it) {
+         return this.invoke(it.doubleValue());
       }
    }
 
@@ -4291,6 +4372,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
       @NotNull
       public final Long invoke(double a) {
          return MathKt.roundToLong(a);
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin erzeugt "invoke(double)" und die Brücke "invoke(Object)"
+      // (checkcast Number + doubleValue); in Java ist die Brücke die automatisch erzeugte für invoke(Double).
+      @NotNull
+      public final Long invoke(@NotNull Double a) {
+         return this.invoke(a.doubleValue());
       }
    }
 
@@ -4582,9 +4670,11 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
             super(1);
          }
 
+         // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-xj2QHRw(short)" erzeugt (UShort ist Inline-Klasse);
+         // die Brücke invoke(Object) macht im Original checkcast kotlin/UShort + unbox-impl.
          @NotNull
-         public final String invoke$xj2QHRw(short it) {
-            String var10000 = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(it).array());
+         public final String invoke(@NotNull UShort it) {
+            String var10000 = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(KotlinBruecke.UShort_unbox$impl(it)).array());
             Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(ByteBuff\u2026rt(it.toShort()).array())");
             var10000 = var10000.toUpperCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
@@ -4869,10 +4959,13 @@ public final class BdDetailInfoList extends BdDetailInfoListBase {
          super(1);
       }
 
+      // REKONSTRUIERT aus Bytecode: Kotlin hat "invoke-LRDsOJo(long)" erzeugt (Duration ist Inline-Klasse);
+      // die Brücke invoke(Object) macht im Original checkcast kotlin/time/Duration + unbox-impl.
       @NotNull
-      public final String invoke$LRDsOJo(long it) {
-         long hour = KotlinBruecke.Duration_getInWholeHours$impl(it);
-         long minute = KotlinBruecke.Duration_getInWholeMinutes$impl(it) - KotlinBruecke.Duration_getInWholeHours$impl(it) * 60;
+      public final String invoke(@NotNull Duration it) {
+         long it$raw = KotlinBruecke.Duration_unbox$impl(it);
+         long hour = KotlinBruecke.Duration_getInWholeHours$impl(it$raw);
+         long minute = KotlinBruecke.Duration_getInWholeMinutes$impl(it$raw) - KotlinBruecke.Duration_getInWholeHours$impl(it$raw) * 60;
          String var7 = "%02d:%02d";
          Object[] var8 = new Object[]{hour, minute};
          var8 = var8;

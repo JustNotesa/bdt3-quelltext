@@ -14,6 +14,7 @@ import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE;
 import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT;
 import com.google.inject.Inject;
 import java.util.Objects;
+import java.util.function.Consumer;
 import javafx.beans.binding.StringBinding;
 
 public class ActuatorTestAlsViewModel extends ActuatorTestBasicViewModel<ActuatorAlsTable, ThreeColumnsIconTextCheckboxTableRow> {
@@ -38,7 +39,7 @@ public class ActuatorTestAlsViewModel extends ActuatorTestBasicViewModel<Actuato
    private void subscribeSiLaState() {
       this.participantMixin
          .subscribeToDataPointAndRead(
-            RemoteControl.INSTANCE.getDataPoints().getSiLaLedEnabled(), isSiLaEnabled -> this.forceDisableProperty().set(Boolean.TRUE.equals(isSiLaEnabled))
+            RemoteControl.INSTANCE.getDataPoints().getSiLaLedEnabled(), (Consumer<Boolean>) isSiLaEnabled -> this.forceDisableProperty().set(Boolean.TRUE.equals(isSiLaEnabled))
          );
    }
 

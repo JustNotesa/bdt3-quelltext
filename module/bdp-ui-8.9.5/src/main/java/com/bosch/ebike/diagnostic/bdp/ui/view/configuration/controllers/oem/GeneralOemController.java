@@ -61,6 +61,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import kotlin.jvm.functions.Function3;
 import org.apache.commons.lang3.StringUtils;
@@ -592,7 +593,7 @@ public class GeneralOemController extends ConfigurationDetailsController {
    }
 
    private void bindItemNumbers() {
-      this.model.getItemNumbers().addListener(c -> {
+      this.model.getItemNumbers().addListener((ListChangeListener<ItemNumber>)(c) -> {
          if (!this.updatingItemNumbers) {
             this.updatingItemNumbers = true;
 
@@ -606,7 +607,7 @@ public class GeneralOemController extends ConfigurationDetailsController {
             this.updatingItemNumbers = false;
          }
       });
-      this.itemNumbers.addListener(observable -> {
+      this.itemNumbers.addListener((InvalidationListener)(observable) -> {
          if (!this.updatingItemNumbers) {
             this.updatingItemNumbers = true;
             this.updateItemNumbersInModel();

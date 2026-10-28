@@ -226,37 +226,37 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
                ResultKt.throwOnFailure($result);
                BikeGeneration generation = (BikeGeneration)this.L$0;
                BikeGeneration var3 = generation;
-               switch (SystemGenerationBrandingService.doInit$1.WhenMappings.$EnumSwitchMapping$0[var3.ordinal()]) {
-                  case 1:
-                     CoroutineContext var5 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
-                     Function2 var6 = new SystemGenerationBrandingService.doInit$1.$1(this.this$0, null);
-                     Continuation var7 = this;
-                     this.label = 1;
-                     if (BuildersKt.withContext(var5, var6, var7) == var4) {
-                        return var4;
-                     }
+               // REKONSTRUIERT aus Bytecode: doInit$1$WhenMappings.$EnumSwitchMapping$0 (BikeGeneration) -> BES2=1, BES3=2
+               if (var3 == BikeGeneration.BES2) {
+                  CoroutineContext var5 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
+                  Function2 var6 = new SystemGenerationBrandingService.doInit$1.$1(this.this$0, null);
+                  Continuation var7 = this;
+                  this.label = 1;
+                  if (BuildersKt.withContext(var5, var6, var7) == var4) {
+                     return var4;
+                  }
 
-                     return Unit.INSTANCE;
-                  case 2:
-                     CoroutineContext var10000 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
-                     Function2 var10001 = new SystemGenerationBrandingService.doInit$1.$2(this.this$0, null);
-                     Continuation var10002 = this;
-                     this.label = 2;
-                     if (BuildersKt.withContext(var10000, var10001, var10002) == var4) {
-                        return var4;
-                     }
+                  return Unit.INSTANCE;
+               } else if (var3 == BikeGeneration.BES3) {
+                  CoroutineContext var10000 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
+                  Function2 var10001 = new SystemGenerationBrandingService.doInit$1.$2(this.this$0, null);
+                  Continuation var10002 = this;
+                  this.label = 2;
+                  if (BuildersKt.withContext(var10000, var10001, var10002) == var4) {
+                     return var4;
+                  }
 
-                     return Unit.INSTANCE;
-                  default:
-                     KotlinBruecke.BuildersKt_launch$default(
-                        SystemGenerationBrandingService.access$getScope(this.this$0),
-                        SystemGenerationBrandingService.access$getJavaFx(this.this$0),
-                        null,
-                        new SystemGenerationBrandingService.doInit$1.$3(this.this$0, null),
-                        2,
-                        null
-                     );
-                     return Unit.INSTANCE;
+                  return Unit.INSTANCE;
+               } else {
+                  KotlinBruecke.BuildersKt_launch$default(
+                     SystemGenerationBrandingService.access$getScope(this.this$0),
+                     SystemGenerationBrandingService.access$getJavaFx(this.this$0),
+                     null,
+                     new SystemGenerationBrandingService.doInit$1.$3(this.this$0, null),
+                     2,
+                     null
+                  );
+                  return Unit.INSTANCE;
                }
             case 1:
                ResultKt.throwOnFailure($result);
@@ -276,7 +276,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SystemGenerationBrandingService.doInit$1 var3 = new SystemGenerationBrandingService.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -343,7 +343,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new SystemGenerationBrandingService.doInit$1.$1(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)new SystemGenerationBrandingService.doInit$1.$1(this.this$0, $completion);
          }
 
          @Nullable
@@ -411,7 +411,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new SystemGenerationBrandingService.doInit$1.$2(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)new SystemGenerationBrandingService.doInit$1.$2(this.this$0, $completion);
          }
 
          @Nullable
@@ -464,7 +464,7 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new SystemGenerationBrandingService.doInit$1.$3(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)new SystemGenerationBrandingService.doInit$1.$3(this.this$0, $completion);
          }
 
          @Nullable

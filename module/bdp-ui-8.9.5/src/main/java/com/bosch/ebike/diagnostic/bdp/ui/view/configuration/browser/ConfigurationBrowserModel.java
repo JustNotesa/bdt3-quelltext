@@ -269,7 +269,7 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       this.bikeConnectedProperty = new SimpleBooleanProperty();
       this.useRemoteDatabaseProperty = new SimpleBooleanProperty();
       this.brcClockStateProperty = new SimpleObjectProperty<>();
-      this.dbUseOwnServerListener = ConfigurationBrowserModel::dbUseOwnServerListener$lambda$0;
+      this.dbUseOwnServerListener = (value) -> ConfigurationBrowserModel.dbUseOwnServerListener$lambda$0(this, value);
       this.forceFlashModeProperty = new SimpleObjectProperty<>(ForceFlashMode.NONE);
       this.bikeConnectedAndReadOut = new SimpleBooleanProperty();
       this.isCacheInitializedProgress = new SubscribableProgress();
@@ -289,21 +289,30 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       if (SetsKt.setOf(var1).contains(this.browserMode.get())) {
          this.getParticipant()
             .subscribeToDataPointAndReadFromUi(
-               RemoteControl.INSTANCE.getDataPoints().getConnectedState(), ConfigurationBrowserModel::startSubscriptions$lambda$1
+               RemoteControl.INSTANCE.getDataPoints().getConnectedState(),
+               (connected) -> ConfigurationBrowserModel.startSubscriptions$lambda$1(this, connected)
             );
          this.getParticipant()
             .subscribeToDataPointAndReadFromUi(
-               Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut(), ConfigurationBrowserModel::startSubscriptions$lambda$2
+               Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut(),
+               (it) -> ConfigurationBrowserModel.startSubscriptions$lambda$2(this, it)
             );
-         this.getParticipant().subscribeToDataPointAndReadFromUi(BrcTimeState.INSTANCE, ConfigurationBrowserModel::startSubscriptions$lambda$3);
+         this.getParticipant()
+            .subscribeToDataPointAndReadFromUi(
+               BrcTimeState.INSTANCE, (value) -> ConfigurationBrowserModel.startSubscriptions$lambda$3(this, value)
+            );
       } else if (this.browserMode.get() == ConfigurationBrowserMode.REMOTE_CONFIG_CHANGE) {
-         this.uiExecutor.execute(ConfigurationBrowserModel::startSubscriptions$lambda$4);
+         this.uiExecutor.execute(() -> ConfigurationBrowserModel.startSubscriptions$lambda$4(this));
       }
 
       this.settings.readAndSubscribe(Setting.DatabaseUseOwnServer, this.dbUseOwnServerListener);
       this.setForceFlashMode(ForceFlashMode.NONE);
       FlowKt.onEach(this.bikeFlashService.getCurrentProgress(), new ConfigurationBrowserModel.startSubscriptions$5(this, null));
-      this.getParticipant().subscribeToDataPointAndRead(IsCacheInitialized.INSTANCE, ConfigurationBrowserModel::startSubscriptions$lambda$5);
+      this.getParticipant()
+         .subscribeToDataPointAndRead(
+            IsCacheInitialized.INSTANCE,
+            (Consumer<Boolean>)(isCacheInitialized) -> ConfigurationBrowserModel.startSubscriptions$lambda$5(this, isCacheInitialized)
+         );
    }
 
    @Override
@@ -373,7 +382,9 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       ArticleNumberMappingProvider.ArticleNumberToConfigurationIdMapper var10000 = this.articleNumberMappingProvider
          .getArticleNumberToConfigurationIdMapper(
             this.getBus(),
-            availableConfigurations.stream().map(ConfigurationBrowserModel::getArticleNumberToConfigurationIdMapper$lambda$6).collect(Collectors.toList())
+            availableConfigurations.stream()
+               .map((productionConfiguration) -> ConfigurationBrowserModel.getArticleNumberToConfigurationIdMapper$lambda$6(this, productionConfiguration))
+               .collect(Collectors.toList())
          );
       Intrinsics.checkNotNullExpressionValue(var10000, "articleNumberMappingProv\u2026ect(Collectors.toList()))");
       return var10000;
@@ -609,7 +620,8 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       return Companion.doVersionsMatch(bikeInformationService, bus, productionContainerId);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$ConfigurationBrowserModel() {
       return LOGGER;
    }
 
@@ -645,9 +657,9 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
          Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
          Intrinsics.checkNotNullParameter(bus, "bus");
          Object var10000 = bus.rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication())
-            .andThen(ConfigurationBrowserModel.Companion::doVersionsMatch$lambda$2)
-            .observeLeft(EitherUtils.log(ConfigurationBrowserModel.access$getLOGGER$cp(), "incompatible version"))
-            .mapRight(ConfigurationBrowserModel.Companion::doVersionsMatch$lambda$4)
+            .andThen((cs) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$2(bikeInformationService, bus, productionContainerId, (List)cs))
+            .observeLeft(EitherUtils.log(ConfigurationBrowserModel.access$getLOGGER$cp$ConfigurationBrowserModel(), "incompatible version"))
+            .mapRight((issueLists) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$4((Stream)issueLists))
             .orElse(false);
          Intrinsics.checkNotNullExpressionValue(var10000, "bus\n        .rpcSync(Met\u2026 }\n        .orElse(false)");
          return (Boolean)var10000;
@@ -666,7 +678,8 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
          Intrinsics.checkNotNullParameter($bus, "$bus");
          Intrinsics.checkNotNullParameter(c, "c");
          Bes3ComponentAdapter adapter = $bikeInformationService.getComponentAdapter(c);
-         return adapter.getIdentificationData().andThen(ConfigurationBrowserModel.Companion::doVersionsMatch$lambda$2$lambda$1$lambda$0);
+         return adapter.getIdentificationData()
+            .andThen((v) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$2$lambda$1$lambda$0($bus, $productionContainerId, v));
       }
 
       private static final Either doVersionsMatch$lambda$2(
@@ -675,7 +688,13 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
          Intrinsics.checkNotNullParameter($bikeInformationService, "$bikeInformationService");
          Intrinsics.checkNotNullParameter($bus, "$bus");
          Intrinsics.checkNotNullParameter(cs, "cs");
-         return cs.stream().map(ConfigurationBrowserModel.Companion::doVersionsMatch$lambda$2$lambda$1).collect(EitherUtils.streamCollectDirect());
+         return ((List<Component>)cs).stream()
+            .map(
+               (c) -> (Either<ErrorResult, Object>)ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$2$lambda$1(
+                  $bikeInformationService, $bus, $productionContainerId, c
+               )
+            )
+            .collect(EitherUtils.<ErrorResult, Object>streamCollectDirect());
       }
 
       private static final boolean doVersionsMatch$lambda$4$lambda$3(List obj) {
@@ -685,7 +704,7 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
 
       private static final Boolean doVersionsMatch$lambda$4(Stream issueLists) {
          Intrinsics.checkNotNullParameter(issueLists, "issueLists");
-         return issueLists.allMatch(ConfigurationBrowserModel.Companion::doVersionsMatch$lambda$4$lambda$3);
+         return issueLists.allMatch((obj) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$4$lambda$3((List)obj));
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -742,7 +761,7 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ConfigurationBrowserModel.startSubscriptions$5 var3 = new ConfigurationBrowserModel.startSubscriptions$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

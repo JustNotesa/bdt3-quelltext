@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import javafx.application.HostServices;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
@@ -93,7 +94,7 @@ public class ProductionDataView extends BdView<ProductionDataViewModel> {
    }
 
    private void bindFilesLogic() {
-      this.drdContainer.fileList().addListener(c -> {
+      this.drdContainer.fileList().addListener((ListChangeListener<File>) c -> {
          c.getList().removeIf(value -> !this.viewModel.isCsvFile(value));
          this.drdContainer.updateDragDropChildren();
          this.viewModel.fileList().setAll(c.getList());

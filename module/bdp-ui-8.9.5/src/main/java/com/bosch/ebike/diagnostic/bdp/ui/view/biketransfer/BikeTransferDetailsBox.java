@@ -5,12 +5,10 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.biketransfer.data.BikeTransferDeta
 import com.bosch.ebike.diagnostic.bdp.ui.view.biketransfer.data.BikeTransferDetails;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
 import javafx.scene.layout.VBox;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,7 +50,8 @@ public final class BikeTransferDetailsBox extends VBox {
    private static final Logger LOGGER = LoggerFactory.getLogger(BikeTransferDetailsBox.class);
 
    public BikeTransferDetailsBox() {
-      this.bikeTransferDetailsProperty.addListener(BikeTransferDetailsBox::_init_$lambda$0);
+      // Bytecode: ObjectProperty.addListener(ChangeListener) -> updateDetails(newValue)
+      this.bikeTransferDetailsProperty.addListener((obs, oldValue, newValue) -> this.updateDetails(newValue));
    }
 
    @NotNull
@@ -86,11 +85,6 @@ public final class BikeTransferDetailsBox extends VBox {
             this.getChildren().add(value);
          }
       }
-   }
-
-   private static final void _init_$lambda$0(BikeTransferDetailsBox this$0, ObservableValue var1, BikeTransferDetails var2, BikeTransferDetails newValue) {
-      Intrinsics.checkNotNullParameter(this$0, "this$0");
-      this$0.updateDetails(newValue);
    }
 
    @Metadata(

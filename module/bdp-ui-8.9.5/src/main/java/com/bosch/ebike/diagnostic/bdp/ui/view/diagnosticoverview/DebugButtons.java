@@ -36,6 +36,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 import javafx.event.ActionEvent;
 import javafx.stage.FileChooser.ExtensionFilter;
 import kotlin.Unit;
@@ -226,7 +227,7 @@ public class DebugButtons {
          .rpcAsync(
             RemoteControl.INSTANCE.getMethods().getEnterBootloader(),
             Unit.INSTANCE,
-            r -> r.handle(EitherUtils.log(LOGGER, "Entering bootloader failed"), done -> LOGGER.info("Entered bootloader."))
+            (Consumer<Either<ErrorResult, Unit>>) r -> r.handle(EitherUtils.log(LOGGER, "Entering bootloader failed"), done -> LOGGER.info("Entered bootloader."))
          );
    }
 

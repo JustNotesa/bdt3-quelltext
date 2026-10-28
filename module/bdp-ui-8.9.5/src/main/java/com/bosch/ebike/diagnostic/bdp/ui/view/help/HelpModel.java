@@ -163,16 +163,14 @@ public final class HelpModel extends BdModuleModel {
    /**
     * Der Bytecode enthält hier zwei Methoden mit demselben Namen und unterschiedlichen
     * Deskriptoren: die geerbte {@code BdModuleModel.isLoggedInProperty()} liefert
-    * {@code ReadOnlyObjectProperty<Boolean>}, die eigene {@code BooleanProperty}. Als
-    * public-Feldmethode wäre das in Java ein unzulässiges Überschreiben (anderer
-    * Rückgabetyp). Paket-private Sichtbarkeit genügt: {@code HelpModel} liegt in einem
-    * anderen Paket als {@code BdModuleModel}, daher wird die geerbte Methode nicht
-    * überschrieben, sondern nur verdeckt. Name, Parameter und Deskriptor
-    * ({@code ()Ljavafx/beans/property/BooleanProperty;}) bleiben unverändert, und alle
-    * Aufrufer liegen in diesem Paket ({@code HelpViewModel}, {@code HelpView}).
+    * {@code ReadOnlyObjectProperty<Boolean>}, die eigene {@code BooleanProperty}. Da
+    * {@code BooleanProperty} ein {@code ReadOnlyObjectProperty<Boolean>} ist, ist das in
+    * Java eine kovariante Rückgabe-Überschreibung – die Sichtbarkeit muss daher wie im
+    * Original-Bytecode {@code public} bleiben. Name, Parameter und Deskriptor
+    * ({@code ()Ljavafx/beans/property/BooleanProperty;}) bleiben unverändert.
     */
    @NotNull
-   final BooleanProperty isLoggedInProperty() {
+   public final BooleanProperty isLoggedInProperty() {
       return this.isLoggedInProperty;
    }
 

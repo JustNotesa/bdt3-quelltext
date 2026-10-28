@@ -17,10 +17,12 @@ import com.bosch.ebike.diagnostic.feature.permissions.api.PermissionsService;
 import com.bosch.ebike.diagnostic.feature.permissions.api.data.Permission;
 import java.net.URI;
 import java.util.List;
+import java.util.function.Consumer;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import kotlin.Unit;
 
 @Singleton
 public class ToolUpdateManagerStarter extends LegacyParticipant {
@@ -45,11 +47,11 @@ public class ToolUpdateManagerStarter extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.subscribe(DownloadComplete.INSTANCE, u -> this.onDownloadComplete());
+      this.subscribe(DownloadComplete.INSTANCE, (Consumer<Unit>) u -> this.onDownloadComplete());
       this.subscribeToDataPointAndRead(AvailableUpdateInfo.INSTANCE, this::onInfoChanged);
       this.subscribeToDataPointAndRead(UpdateManagerState.INSTANCE, this::updateStateChanged);
       this.afterInitialization(this.application, this::onStart);
-      this.subscribeToDataPointAndRead(CurrentRole.INSTANCE, it -> this.isIbdLoggedInProperty.set(RoleType.IBD.equals(it)));
+      this.subscribeToDataPointAndRead(CurrentRole.INSTANCE, (Consumer<RoleType>) it -> this.isIbdLoggedInProperty.set(RoleType.IBD.equals(it)));
    }
 
    @Override

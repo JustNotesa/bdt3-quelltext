@@ -13,6 +13,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.legacynavigationtile.Le
 import de.saxsys.mvvmfx.FluentViewLoader;
 import de.saxsys.mvvmfx.ViewTuple;
 import de.saxsys.mvvmfx.utils.commands.Action;
+import javafx.beans.InvalidationListener;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.layout.VBox;
@@ -38,7 +39,8 @@ public class TestNavigationView extends BdView<TestNavigationViewModel> {
    @Override
    protected void doInitialize() {
       this.statusAreaViewHelper.init(this.tileContainer, this.lstTestNavigationView);
-      this.viewModel.getComponentTestsModel().componentTestListProperty().get().addListener(c -> this.renderTiles());
+      // Bytecode: ObservableList.addListener(InvalidationListener)
+      this.viewModel.getComponentTestsModel().componentTestListProperty().get().addListener((InvalidationListener) c -> this.renderTiles());
       this.viewModel.getBackButtonProperty().assign(this.btnBack);
       this.renderTiles();
    }

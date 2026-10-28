@@ -24,6 +24,7 @@ import de.saxsys.mvvmfx.utils.commands.Action;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Map;
+import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -215,7 +216,7 @@ public abstract class BaseServiceCaseAction extends Action {
    public final void handleCreateServiceCasePopupResult(@NotNull Pair<Boolean, String> result) {
       Intrinsics.checkNotNullParameter(result, "result");
       if (Intrinsics.areEqual(Boolean.TRUE, result.getFirst())) {
-         this.uiExecutor.execute(BaseServiceCaseAction::handleCreateServiceCasePopupResult$lambda$0);
+         this.uiExecutor.execute(() -> handleCreateServiceCasePopupResult$lambda$0(this));
       }
    }
 
@@ -224,7 +225,9 @@ public abstract class BaseServiceCaseAction extends Action {
       LOGGER.debug("Continue action for service case triggered");
       this.cancellingUpload = false;
       BdPopupControl popup = this.popupProvider
-         .getSubmittingAttachment(this.zipFileNameProperty.getValue(), BaseServiceCaseAction::createAndShowSubmittingAttachmentPopup$lambda$1);
+         .getSubmittingAttachment(
+            this.zipFileNameProperty.getValue(), (Consumer<Boolean>)(it) -> createAndShowSubmittingAttachmentPopup$lambda$1(this, it)
+         );
       popup.show();
       Intrinsics.checkNotNullExpressionValue(popup, "popup");
       return popup;
@@ -269,7 +272,7 @@ public abstract class BaseServiceCaseAction extends Action {
          EmbeddedBrowserParams browserParams = new EmbeddedBrowserParams(
             uri.toURL(), "bdp/" + bdpVersion, token != null ? token.encodedForm() : null, BaseServiceCaseAction::handleServiceCaseUri$lambda$2
          );
-         this.uiExecutor.execute(BaseServiceCaseAction::handleServiceCaseUri$lambda$3);
+         this.uiExecutor.execute(() -> handleServiceCaseUri$lambda$3(this, browserParams));
       } else {
          this.browserStarter.browseTo(uri);
       }
@@ -326,10 +329,12 @@ public abstract class BaseServiceCaseAction extends Action {
       var3.subscribeAndReadProgress(BaseServiceCaseAction::manageSubscribableProgress$lambda$4);
       var3 = this.subscribableProgress;
       Intrinsics.checkNotNull(this.subscribableProgress);
-      var3.subscribeAndReadCompleted(BaseServiceCaseAction::manageSubscribableProgress$lambda$5);
+      var3.subscribeAndReadCompleted(
+         (Consumer<Boolean>)(isCompleted) -> manageSubscribableProgress$lambda$5(this, submittingPopup, uriForBrowser, isCompleted)
+      );
       var3 = this.subscribableProgress;
       Intrinsics.checkNotNull(this.subscribableProgress);
-      var3.subscribeAndReadAborted(BaseServiceCaseAction::manageSubscribableProgress$lambda$6);
+      var3.subscribeAndReadAborted((Consumer<ErrorResult>)(aborted) -> manageSubscribableProgress$lambda$6(this, submittingPopup, aborted));
    }
 
    private final void abortedCase(BdPopupControl<Boolean> submittingPopup) {
@@ -350,12 +355,14 @@ public abstract class BaseServiceCaseAction extends Action {
    }
 
    private final ObjectProperty<Runnable> getLinkActionProperty(URI uriForBrowser) {
-      return new SimpleObjectProperty<>(BaseServiceCaseAction::getLinkActionProperty$lambda$8);
+      return new SimpleObjectProperty<Runnable>((Runnable)() -> getLinkActionProperty$lambda$8(uriForBrowser, this));
    }
 
    public final void createAndShowSubmitAttachmentFailedPopup$bdp_ui() {
       this.popupProvider
-         .getSubmitAttachmentFailed(this.zipFileNameProperty.getValue(), BaseServiceCaseAction::createAndShowSubmitAttachmentFailedPopup$lambda$9)
+         .getSubmitAttachmentFailed(
+            this.zipFileNameProperty.getValue(), (Consumer<Boolean>)(it) -> createAndShowSubmitAttachmentFailedPopup$lambda$9(this, it)
+         )
          .show();
    }
 
@@ -502,9 +509,13 @@ public abstract class BaseServiceCaseAction extends Action {
          this.$submittingPopup = $submittingPopup;
       }
 
-      public final void invoke(@NotNull Either<ErrorResult, Pair<SubscribableProgress, URI>> either) {
+      // Kotlin: void invoke(Either) + Bruecke Object invoke(Object); in Java zusammengefasst
+      @NotNull
+      @Override
+      public final Unit invoke(@NotNull Either<ErrorResult, Pair<? extends SubscribableProgress, ? extends URI>> either) {
          Intrinsics.checkNotNullParameter(either, "either");
-         this.this$0.handleInitiateServiceCaseResult(this.$submittingPopup, either);
+         this.this$0.handleInitiateServiceCaseResult(this.$submittingPopup, (Either)either);
+         return Unit.INSTANCE;
       }
    }
 }

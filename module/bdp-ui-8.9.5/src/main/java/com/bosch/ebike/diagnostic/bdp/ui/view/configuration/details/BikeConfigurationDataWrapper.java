@@ -15,6 +15,8 @@ import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.bike.data.IbdA
 import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.controllers.base.Wrapper;
 import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.controllers.shared.Light;
 import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.controllers.shared.System;
+import de.saxsys.mvvmfx.utils.mapping.accessorfunctions.ObjectGetter;
+import de.saxsys.mvvmfx.utils.mapping.accessorfunctions.ObjectSetter;
 import java.util.Set;
 import java.util.UUID;
 import javafx.beans.property.BooleanProperty;
@@ -83,12 +85,17 @@ public class BikeConfigurationDataWrapper extends Wrapper<BikeConfigurationData>
       .field(BikeConfigurationData::getMinAdjustedWheelCircumference, BikeConfigurationData::setMinAdjustedWheelCircumference, null);
    private final ObjectProperty<Double> maxAdjustedWheelCircumference = this.modelWrapper
       .field(BikeConfigurationData::getMaxAdjustedWheelCircumference, BikeConfigurationData::setMaxAdjustedWheelCircumference, null);
-   private final ObjectProperty<Set<IbdAssistModeMut>> assistModes = this.modelWrapper.field(BikeConfigurationData::getAssistModes, (model, value) -> {
-      if (model.getAssistModes() != value) {
-         model.getAssistModes().clear();
-         model.getAssistModes().addAll(value);
-      }
-   });
+   // Bytecode: ModelWrapper.field(ObjectGetter, ObjectSetter)
+   private final ObjectProperty<Set<IbdAssistModeMut>> assistModes = this.modelWrapper
+      .field(
+         (ObjectGetter<BikeConfigurationData, Set<IbdAssistModeMut>>) BikeConfigurationData::getAssistModes,
+         (ObjectSetter<BikeConfigurationData, Set<IbdAssistModeMut>>) (model, value) -> {
+            if (model.getAssistModes() != value) {
+               model.getAssistModes().clear();
+               model.getAssistModes().addAll(value);
+            }
+         }
+      );
    private final ObjectProperty<StartAssistModePositionEnum> startupAssistMode = this.modelWrapper
       .field(BikeConfigurationData::getStartupAssistMode, BikeConfigurationData::setStartupAssistMode, null);
    private final ObjectProperty<Boolean> startupAssistModeConfigurable = this.modelWrapper

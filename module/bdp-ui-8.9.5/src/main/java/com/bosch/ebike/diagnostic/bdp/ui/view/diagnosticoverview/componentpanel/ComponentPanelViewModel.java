@@ -30,6 +30,7 @@ import com.google.inject.assistedinject.Assisted;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Consumer;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
@@ -96,7 +97,7 @@ public class ComponentPanelViewModel implements BdViewModel {
          this.panIdConflictVisibility.bind(this.conflictViewModel.conflictPresentProperty());
       }
 
-      this.participantMixin.subscribeToDataPointAndRead(CurrentRole.INSTANCE, role -> this.conflictViewModel.isIbdProperty().set(RoleType.IBD.equals(role)));
+      this.participantMixin.subscribeToDataPointAndRead(CurrentRole.INSTANCE, (Consumer<RoleType>) role -> this.conflictViewModel.isIbdProperty().set(RoleType.IBD.equals(role)));
       ListenerHandle.createReadableFor(this.model.getDiagnosticOverviewComponent(), this::updateTileProperty).readAndSubscribe();
       ListenerHandle.<ComponentStateWrapper>createReadableFor(this.componentTileViewModel.tileProperty().tileStates(), () -> {
          this.stateInfos().clear();

@@ -24,6 +24,7 @@ import com.bosch.ebike.diagnostic.feature.bikeupdate.api.IbdBikeUpdateService;
 import com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateProgress;
 import com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult;
 import com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason;
+import com.bosch.ebike.diagnostic.feature.releaseset.IbdUpdateComponentId;
 import com.bosch.ebike.diagnostic.feature.releaseset.IbdUpdateReleaseSetInfoBes2;
 import com.bosch.ebike.diagnostic.feature.releaseset.api.ReleaseSetServiceBes2;
 import com.bosch.ebike.diagnostic.service.bes2.Bes2MotorInformationService;
@@ -241,13 +242,13 @@ public final class Bes2ApplicationsModel extends BdModel {
 
    private final Bes2DuApplication getInstalledApplication(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> releaseSetResponse) {
       ObjectRef application = new ObjectRef();
-      application.element = (T)this.duInfoService.getApplicationId().getValue();
+      application.element = (String)this.duInfoService.getApplicationId().getValue();
       Bes2DuApplication var5;
       if ((String)application.element != null) {
          int $i$a$$let$Bes2ApplicationsModel$getInstalledApplication$1 = 0;
          Optional var10000 = this.getAvailableApplications(releaseSetResponse)
             .stream()
-            .filter(Bes2ApplicationsModel::getInstalledApplication$lambda$9$lambda$8)
+            .filter((Bes2DuApplication it) -> Bes2ApplicationsModel.getInstalledApplication$lambda$9$lambda$8(application, it))
             .findFirst();
          Intrinsics.checkNotNullExpressionValue(var10000, "getAvailableApplications\u2026on }\n        .findFirst()");
          String var10003 = (String)application.element;
@@ -278,38 +279,33 @@ public final class Bes2ApplicationsModel extends BdModel {
 
       IbdUpdateComponentIdBes2 component = new IbdUpdateComponentIdBes2(Motor.INSTANCE);
       IbdVersionInfo[] result = new IbdVersionInfo[]{application, flashDriver};
-      List versionInfos = CollectionsKt.listOf(result);
-      Map resultx = this.ibdUpdateService.downloadComponentArtefacts(MapsKt.mapOf(new Pair<>(component, versionInfos)));
-      List var10000 = (List)resultx.get(component);
+      List<IbdVersionInfo> versionInfos = CollectionsKt.listOf(result);
+      Map<IbdUpdateComponentId, List<DownloadProgress>> resultx =
+         this.ibdUpdateService.downloadComponentArtefacts(MapsKt.mapOf(new Pair<>(component, versionInfos)));
+      List<DownloadProgress> var10000 = resultx.get(component);
+      List<DownloadArtifact> artifacts = CollectionsKt.emptyList();
       if (var10000 != null) {
          Iterable $this$map$iv = var10000;
          int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
-         var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+         List<DownloadArtifact> destination$iv$iv = new ArrayList<>(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
          int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             DownloadProgress it = (DownloadProgress)item$iv$iv;
-            Collection var17 = destination$iv$iv;
+            Collection<DownloadArtifact> var17 = destination$iv$iv;
             int $i$a$$map$Bes2ApplicationsModel$downloadApplication$artifacts$1 = 0;
             var17.add(it.getArtifact());
          }
 
-         var10000 = (List)destination$iv$iv;
-      } else {
-         var10000 = null;
+         artifacts = destination$iv$iv;
       }
 
-      if (var10000 == null) {
-         var10000 = CollectionsKt.emptyList();
-      }
-
-      List artifacts = var10000;
       if (artifacts.isEmpty()) {
          return MapsKt.mapOf(new Pair<>(SubscribableProgress.failed(new ErrorMessage("No download artifacts found")), CollectionsKt.emptyList()));
       }
 
-      SubscribableProgress progress = new DownloadTracker().trackDownloadPercentages((List<DownloadProgress>)resultx.get(component), true);
+      SubscribableProgress progress = new DownloadTracker().trackDownloadPercentages(resultx.get(component), true);
       return MapsKt.mapOf(new Pair<>(progress, artifacts));
    }
 
@@ -319,7 +315,7 @@ public final class Bes2ApplicationsModel extends BdModel {
       AbstractService.Companion.getLOGGER().info("BES2 application update - Update");
       SubscribableProgress progress = this.updateService
          .startTransfer(artifacts, CollectionsKt.listOf(new IbdUpdateComponentIdBes2(Motor.INSTANCE)), false, true)
-         .mapRight(Bes2ApplicationsModel::updateApplication$lambda$11)
+         .mapRight(it -> Bes2ApplicationsModel.updateApplication$lambda$11(this, it))
          .orElseGet(Bes2ApplicationsModel::updateApplication$lambda$12);
       Intrinsics.checkNotNullExpressionValue(progress, "progress");
       return progress;
@@ -458,7 +454,7 @@ public final class Bes2ApplicationsModel extends BdModel {
    )
    static final class startSubscriptions$1
       extends SuspendLambda
-      implements Function2<Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
+      implements Function2<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
       int label;
       Object L$0;
       final Bes2ApplicationsModel this$0;
@@ -489,7 +485,7 @@ public final class Bes2ApplicationsModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2ApplicationsModel.startSubscriptions$1 var3 = new Bes2ApplicationsModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -562,7 +558,7 @@ public final class Bes2ApplicationsModel extends BdModel {
             this.this$0, this.$updateProgress, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

@@ -15,6 +15,7 @@ import com.bosch.ebike.diagnostic.common.common.util.SubscribableProgress;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
@@ -118,14 +119,14 @@ public final class FileDownloadViewModel implements BdViewModel {
 
       var10000.bind(var10001.downloadHint());
       this.coInfoTextProperty.typeProperty().set(CalloutType.INFO);
-      this.btnToolbarCloseProperty.onActionProperty().set(FileDownloadViewModel::init$lambda$0);
+      this.btnToolbarCloseProperty.onActionProperty().set((EventHandler<ActionEvent>)(event -> FileDownloadViewModel.init$lambda$0(this, event)));
    }
 
    public final void subscribeProgressBar(@NotNull SubscribableProgress progress) {
       Intrinsics.checkNotNullParameter(progress, "progress");
-      progress.subscribeAndReadProgress(FileDownloadViewModel::subscribeProgressBar$lambda$1);
-      progress.subscribeAndReadCompleted(FileDownloadViewModel::subscribeProgressBar$lambda$2);
-      progress.subscribeAndReadAborted(FileDownloadViewModel::subscribeProgressBar$lambda$3);
+      progress.subscribeAndReadProgress(value -> FileDownloadViewModel.subscribeProgressBar$lambda$1(this, value));
+      progress.subscribeAndReadCompleted(completed -> FileDownloadViewModel.subscribeProgressBar$lambda$2(progress, this, completed));
+      progress.subscribeAndReadAborted(error -> FileDownloadViewModel.subscribeProgressBar$lambda$3(this, error));
    }
 
    @NotNull
@@ -230,7 +231,9 @@ public final class FileDownloadViewModel implements BdViewModel {
          super(0);
       }
 
-      public final void invoke() {
+      // Original: void invoke() + Brücke Object invoke() -> Unit; in Java eine Methode
+      public final Unit invoke() {
+         return Unit.INSTANCE;
       }
    }
 }

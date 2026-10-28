@@ -146,7 +146,8 @@ public final class ComponentUpdateCheckModel extends BdModel {
       return $this.getJavaFx();
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$ComponentUpdateCheckModel() {
       return LOGGER;
    }
 
@@ -219,7 +220,8 @@ public final class ComponentUpdateCheckModel extends BdModel {
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
                it.handle(
-                  ComponentUpdateCheckModel.startSubscriptions$1::invokeSuspend$lambda$0, new ComponentUpdateCheckModel.startSubscriptions$1.$2(this.this$0)
+                  (Consumer<ComponentUpdateCheckStatus>) status -> ComponentUpdateCheckModel.startSubscriptions$1.invokeSuspend$lambda$0(this.this$0, status),
+                  new ComponentUpdateCheckModel.startSubscriptions$1.$2(this.this$0)
                );
                return Unit.INSTANCE;
             default:
@@ -232,7 +234,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ComponentUpdateCheckModel.startSubscriptions$1 var3 = new ComponentUpdateCheckModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object) var3;
       }
 
       @Nullable
@@ -251,7 +253,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
             2,
             null
          );
-         ComponentUpdateCheckModel.access$getLOGGER$cp().info("Update check status: {}", it);
+         ComponentUpdateCheckModel.access$getLOGGER$cp$ComponentUpdateCheckModel().info("Update check status: {}", it);
       }
 
       @DebugMetadata(
@@ -299,7 +301,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ComponentUpdateCheckModel.startSubscriptions$1.$1$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object) new ComponentUpdateCheckModel.startSubscriptions$1.$1$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -331,7 +333,12 @@ public final class ComponentUpdateCheckModel extends BdModel {
                2,
                null
             );
-            ComponentUpdateCheckModel.access$getLOGGER$cp().info("Update check status: UPDATE_CHECK_FINISHED");
+            ComponentUpdateCheckModel.access$getLOGGER$cp$ComponentUpdateCheckModel().info("Update check status: UPDATE_CHECK_FINISHED");
+         }
+
+         // Original: Brücke Object accept(Object) -> List; in Java eine zweite Überladung
+         public void accept(Object it) {
+            this.accept((List<? extends IbdUpdateReleaseSetInfo>)it);
          }
 
          @DebugMetadata(
@@ -379,7 +386,7 @@ public final class ComponentUpdateCheckModel extends BdModel {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new ComponentUpdateCheckModel.startSubscriptions$1.$2.$1(this.this$0, this.$it, $completion);
+               return (Continuation<Unit>)(Object) new ComponentUpdateCheckModel.startSubscriptions$1.$2.$1(this.this$0, this.$it, $completion);
             }
 
             @Nullable

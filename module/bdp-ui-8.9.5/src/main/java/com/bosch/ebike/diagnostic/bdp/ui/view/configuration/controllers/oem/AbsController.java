@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
+import javafx.beans.InvalidationListener;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.BooleanExpression;
@@ -42,6 +43,7 @@ import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -403,8 +405,8 @@ public class AbsController extends ConfigurationDetailsController {
       this.getWrapper().rearWheelCircumferenceOemProperty().addListener((observable, oldValue, newValue) -> this.recomputeAvailableFrontWheelSizes());
       this.absConfigDataProperty().addListener((observable, oldValue, newValue) -> this.recomputeAvailableFrontWheelSizes());
       this.getWrapper().bikeCategoryProperty().addListener((observable, oldValue, newValue) -> this.recomputeAvailableFrontWheelSizes());
-      this.availableFrontWheelSizes.addListener(c -> this.recomputeAvailableCalibrations());
-      this.availableFrontWheelSizes.addListener(c -> this.evaluateAbsMayBeBuiltIn());
+      this.availableFrontWheelSizes.addListener((InvalidationListener)c -> this.recomputeAvailableCalibrations());
+      this.availableFrontWheelSizes.addListener((ListChangeListener<WheelCircumferenceFrontRange>)c -> this.evaluateAbsMayBeBuiltIn());
       this.productionContainerProperty().addListener((obs, ov, nv) -> this.evaluateAbsMayBeBuiltIn());
       this.getWrapper().bikeCategoryProperty().addListener((obs, ov, nv) -> this.evaluateAbsMayBeBuiltIn());
       this.getWrapper().absBuiltInProperty().addListener((obs, ov, nv) -> this.evaluateAbsMayBeBuiltIn());
@@ -420,7 +422,7 @@ public class AbsController extends ConfigurationDetailsController {
             this.model.absCalibrationDropDownProperty().valueProperty(), calibrationTypeName -> this.recomputeBrakeHoseLengthRanges()
          )
          .readAndSubscribe();
-      this.availableCalibrations.addListener(c -> this.recomputeBrakeHoseLengthRanges());
+      this.availableCalibrations.addListener((ListChangeListener<CalibrationType>)c -> this.recomputeBrakeHoseLengthRanges());
       this.addListenerForFilteredItems(this.availableCalibrations, this.model.absCalibrationDropDownProperty(), CalibrationType::getValue);
    }
 
@@ -478,7 +480,7 @@ public class AbsController extends ConfigurationDetailsController {
    }
 
    public void bindAbsBrakeBaseFront() {
-      this.availableCalibrations.addListener(observable -> this.recomputeAvailableFrontBrakeDiskCalipers());
+      this.availableCalibrations.addListener((InvalidationListener)observable -> this.recomputeAvailableFrontBrakeDiskCalipers());
       this.model
          .absCalibrationDropDownProperty()
          .valueProperty()
@@ -489,7 +491,7 @@ public class AbsController extends ConfigurationDetailsController {
    }
 
    public void bindAbsDiscSizeFront() {
-      this.availableFrontBrakeDiskCalipers.addListener(observable -> this.recomputeAvailableBrakeDiskSizes());
+      this.availableFrontBrakeDiskCalipers.addListener((InvalidationListener)observable -> this.recomputeAvailableBrakeDiskSizes());
       this.model.absBreakBaseFrontDropDownProperty().valueProperty().addListener((observable, oldValue, newValue) -> this.recomputeAvailableBrakeDiskSizes());
       Bindings.bindBidirectional(this.getModel().absBreakDiscSizeFrontDropDownProperty().valueProperty(), this.getWrapper().frontBrakeDiscDiameterProperty());
       this.addListenerForFilteredItems(

@@ -87,7 +87,7 @@ public class ServiceBookTable extends BdExpandableTable<ServiceBookEntry> {
    protected static <T extends Comparable<T>> Comparator<ServiceBookEntry> composeComparator(
       @NotNull Function<ServiceBookEntry, T> valueGetter, boolean reverseOrder
    ) {
-      return Comparator.comparing(valueGetter, Comparator.nullsLast(reverseOrder ? Comparator.reverseOrder() : Comparator.naturalOrder()));
+      return Comparator.comparing(valueGetter, Comparator.nullsLast(reverseOrder ? Comparator.<T>reverseOrder() : Comparator.<T>naturalOrder()));
    }
 
    protected <T extends Comparable<T>> boolean tryHandleSortingFor(

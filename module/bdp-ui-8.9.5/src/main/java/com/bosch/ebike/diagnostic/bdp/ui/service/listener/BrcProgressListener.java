@@ -147,7 +147,7 @@ public final class BrcProgressListener extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcProgressListener.doInit$1 var3 = new BrcProgressListener.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -201,7 +201,7 @@ public final class BrcProgressListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BrcProgressListener.updateProgress$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new BrcProgressListener.updateProgress$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -256,7 +256,7 @@ public final class BrcProgressListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BrcProgressListener.updateProgress$2(this.this$0, this.$update, $completion);
+         return (Continuation<Unit>)(Object)new BrcProgressListener.updateProgress$2(this.this$0, this.$update, $completion);
       }
 
       @Nullable

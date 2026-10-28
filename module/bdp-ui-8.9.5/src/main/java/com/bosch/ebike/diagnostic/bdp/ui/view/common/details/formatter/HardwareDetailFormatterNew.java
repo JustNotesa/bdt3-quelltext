@@ -2,6 +2,7 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.common.details.formatter;
 
 import com.bosch.ebike.diagnostic.base.ui.i18n.BdPropertiesFactory;
 import com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText;
+import com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.FilterResult;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.translation.SharedProperties.TxtProperties;
 import com.bosch.ebike.diagnostic.bdp.ui.data.ConfigurationDetailsI18n;
 import com.bosch.ebike.diagnostic.bdp.ui.data.details.provider.BdDetailInfoNew;
@@ -107,18 +108,17 @@ public final class HardwareDetailFormatterNew {
    private final <T, S> String translateValue(
       BdDetailInfoNew<T, S> bdDetailInfo, T rawValue, List<? extends DiagnosticDetail<?>> bdDetailList, List<? extends DiagnosticDetail<?>> dependencies
    ) {
-      switch (HardwareDetailFormatterNew.WhenMappings.$EnumSwitchMapping$0[this.detailFormatterFilter
-         .filterDetail(bdDetailInfo, bdDetailList, dependencies)
-         .ordinal()]) {
-         case 1:
+      // Kotlin-Enum-when (WhenMappings.$EnumSwitchMapping$0): NOT_AVAILABLE->1, NOT_APPLICABLE->2, PASSED->3, sonst 'default'
+      switch (this.detailFormatterFilter.filterDetail(bdDetailInfo, bdDetailList, dependencies)) {
+         case NOT_AVAILABLE:
             String var9 = this.sharedPropertiesTexts.notAvailable().get();
             Intrinsics.checkNotNullExpressionValue(var9, "sharedPropertiesTexts.notAvailable().get()");
             return var9;
-         case 2:
+         case NOT_APPLICABLE:
             String var8 = this.configurationDetailsI18n.getTranslation().defaultValue().get();
             Intrinsics.checkNotNullExpressionValue(var8, "configurationDetailsI18n\u2026tion.defaultValue().get()");
             return var8;
-         case 3:
+         case PASSED:
          default:
             if (rawValue == null) {
                String var7 = this.sharedPropertiesTexts.notAvailable().get();

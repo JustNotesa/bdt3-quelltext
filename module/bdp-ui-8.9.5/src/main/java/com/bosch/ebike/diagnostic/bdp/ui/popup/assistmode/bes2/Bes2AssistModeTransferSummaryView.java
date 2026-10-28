@@ -15,6 +15,7 @@ import javafx.beans.binding.StringExpression;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ListChangeListener.Change;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
@@ -122,7 +123,7 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
          var2 = null;
       }
 
-      var2.addEventHandler(MouseEvent.MOUSE_CLICKED, Bes2AssistModeTransferSummaryView::doInitialize$lambda$0);
+      var2.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> Bes2AssistModeTransferSummaryView.doInitialize$lambda$0(this, event));
       BdText var3 = this.txtTitle;
       if (this.txtTitle == null) {
          Intrinsics.throwUninitializedPropertyAccessException("txtTitle");
@@ -152,7 +153,7 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
       this.initializeLabelColumn(this.columnOne, this.viewModel.firstColumTitle(), 1);
       this.initializeLabelColumn(this.columnTwo, this.viewModel.secondColumnTitle(), 1);
       this.initializeLabelColumn(this.columnThree, this.viewModel.thirdColumnTitle(), 3);
-      this.columnOne.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$1);
+      this.columnOne.setCellValueFactory(cellData -> Bes2AssistModeTransferSummaryView.initTable$lambda$1(this, cellData));
       this.columnTwo.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$2);
       this.columnThree.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$3);
       TableColumn[] $this$forEach$iv = new TableColumn[]{this.columnOne, this.columnTwo, this.columnThree};
@@ -179,7 +180,7 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
       }
 
       var8.setItems(this.viewModel.getAssistModeTransferList());
-      this.viewModel.getAssistModeTransferList().addListener(Bes2AssistModeTransferSummaryView::initTable$lambda$5);
+      this.viewModel.getAssistModeTransferList().addListener((ListChangeListener<Bes2AssistModeTransfer>) change -> Bes2AssistModeTransferSummaryView.initTable$lambda$5(this, change));
       var8 = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
@@ -212,7 +213,7 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
 
    private final void initializeLabelColumn(TableColumn<Bes2AssistModeTransfer, String> column, StringExpression columnHeaderStringExpression, int maxLines) {
       BdTable.getHeaderLabel(column).textProperty().bind(columnHeaderStringExpression);
-      column.setCellFactory(BdTable.createLabelCellFactory(Bes2AssistModeTransferSummaryView::initializeLabelColumn$lambda$6));
+      column.setCellFactory(BdTable.createLabelCellFactory(label -> Bes2AssistModeTransferSummaryView.initializeLabelColumn$lambda$6(maxLines, label)));
       column.setReorderable(false);
       column.setSortable(false);
       DoubleProperty var10000 = column.minWidthProperty();

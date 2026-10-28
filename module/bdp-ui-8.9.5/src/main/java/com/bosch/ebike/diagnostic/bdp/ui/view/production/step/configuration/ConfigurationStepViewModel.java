@@ -37,6 +37,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Consumer;
+import java.util.stream.Stream;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -108,7 +110,11 @@ public class ConfigurationStepViewModel extends ProductionStepViewModel {
    public void load() {
       super.load();
       this.participantMixin.subscribe(BrandAdded.INSTANCE, this::addBrand);
-      this.bus.rpcAsync(GetAllBrands.INSTANCE, Unit.INSTANCE, it -> it.handle(EitherUtils.log(LOGGER), brands -> brands.forEach(this::addBrand)));
+      this.bus.rpcAsync(
+         GetAllBrands.INSTANCE,
+         Unit.INSTANCE,
+         (Consumer<Either<ErrorResult, Stream<Brand>>>) it -> it.handle(EitherUtils.log(LOGGER), brands -> brands.forEach(this::addBrand))
+      );
       if (this.selectedConfiguration.get() != null) {
          this.owner.stepDone(ProductionStepProperty.ProductionStep.CONFIGURATION);
       }
@@ -142,8 +148,11 @@ public class ConfigurationStepViewModel extends ProductionStepViewModel {
       Either<ProductionConfiguration, ConfigurationItem> configOrItem = this.selectedConfiguration.get();
       if (configOrItem != null) {
          Either<ErrorResult, ProductionConfiguration> configOrError = Either.fromEither(
-            configOrItem.mapLeft(Either::right)
-               .mapRight(configItem -> this.productionConfigurationHelper.fromConfiguration(ConfigurationKt.GetConfiguration(configItem.getId())))
+            configOrItem
+               .<Either<ErrorResult, ProductionConfiguration>>mapLeft(Either::right)
+               .<Either<ErrorResult, ProductionConfiguration>>mapRight(
+                  configItem -> this.productionConfigurationHelper.fromConfiguration(ConfigurationKt.GetConfiguration(configItem.getId()))
+               )
          );
          return configOrError.isLeft() ? null : configOrError.getRight();
       } else {

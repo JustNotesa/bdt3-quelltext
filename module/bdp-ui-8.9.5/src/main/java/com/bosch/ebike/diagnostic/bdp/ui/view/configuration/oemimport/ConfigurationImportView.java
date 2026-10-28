@@ -9,9 +9,12 @@ import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane;
 import com.bosch.ebike.diagnostic.base.ui.control.filecell.BdFileCell;
 import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIcon;
 import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView;
+import com.bosch.ebike.diagnostic.base.ui.property.BdFileCellProperty;
 import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop;
 import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop.BdDragDropMode;
+import java.io.File;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -76,12 +79,12 @@ public class ConfigurationImportView extends BdView<ConfigurationImportViewModel
    @Override
    protected void doInitialize() {
       this.drdConfiguration.dragDropModeProperty().setValue(BdDragDropMode.IMPORT);
-      this.drdConfiguration.fileList().addListener(c -> this.viewModel.getContainerFiles().setAll(c.getList()));
+      this.drdConfiguration.fileList().addListener((ListChangeListener<File>)c -> this.viewModel.getContainerFiles().setAll(c.getList()));
       this.filesContainer.managedProperty().bind(this.filesContainer.visibleProperty());
       this.drdConfiguration.managedProperty().bind(this.drdConfiguration.visibleProperty());
       this.filesContainer.visibleProperty().setValue(false);
       this.dragDropContent.prefWidthProperty().bind(this.filesContainer.widthProperty().add(-122));
-      this.viewModel.containerFilesProperty().addListener(cellProperties -> {
+      this.viewModel.containerFilesProperty().addListener((ListChangeListener<BdFileCellProperty>)cellProperties -> {
          this.droppedFileCells.clear();
          this.droppedFileCells.addAll(cellProperties.getList().stream().map(this.viewModel.getCellFactory()::call).toList());
          this.dragDropContent.getChildren().clear();

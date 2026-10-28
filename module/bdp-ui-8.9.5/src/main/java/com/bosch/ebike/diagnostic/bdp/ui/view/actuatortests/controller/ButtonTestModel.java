@@ -157,7 +157,7 @@ public final class ButtonTestModel extends BdModel {
       if (deviceIdentifier instanceof BleDeviceIdentifier) {
          Object var3 = this.uiParticipantMixin
             .getBus()
-            .rpcSync(RemoteControl.INSTANCE.getMethods().getBleIdentifierForDevice(), deviceIdentifier)
+            .rpcSync(RemoteControl.INSTANCE.getMethods().getBleIdentifierForDevice(), (BleDeviceIdentifier)deviceIdentifier)
             .orElse(DEFAULT_DEVICE_ID);
          Intrinsics.checkNotNullExpressionValue(var3, "uiParticipantMixin.bus\n \u2026orElse(DEFAULT_DEVICE_ID)");
          deviceId = ((Number)var3).intValue();
@@ -166,7 +166,8 @@ public final class ButtonTestModel extends BdModel {
       return deviceId;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   public static final Logger access$getLOGGER$cp$ButtonTestModel() {
       return LOGGER;
    }
 
@@ -212,7 +213,7 @@ public final class ButtonTestModel extends BdModel {
       }
 
       public final Logger getLOGGER() {
-         return ButtonTestModel.access$getLOGGER$cp();
+         return ButtonTestModel.access$getLOGGER$cp$ButtonTestModel();
       }
 
       public final long getRPC_UPDATE_DATA_PERIOD_TIME_MS() {
@@ -328,7 +329,7 @@ public final class ButtonTestModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1(this.this$0, this.$deviceId, $completion);
+            return (Continuation<Unit>)(Object)new ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1(this.this$0, this.$deviceId, $completion);
          }
 
          @Nullable
@@ -490,11 +491,11 @@ public final class ButtonTestModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ButtonTestModel.startPolling$1 var3 = new ButtonTestModel.startPolling$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object) var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull FlowCollector<? super List<Button>> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull FlowCollector<? super List<? extends Button>> p1, @Nullable Continuation<? super Unit> p2) {
          return ((ButtonTestModel.startPolling$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
@@ -546,7 +547,7 @@ public final class ButtonTestModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ButtonTestModel.startPolling$3 var3 = new ButtonTestModel.startPolling$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object) var3;
       }
 
       @Nullable

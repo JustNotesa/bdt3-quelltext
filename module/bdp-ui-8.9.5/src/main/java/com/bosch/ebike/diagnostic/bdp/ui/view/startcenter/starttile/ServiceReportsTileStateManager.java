@@ -170,7 +170,7 @@ public final class ServiceReportsTileStateManager extends AbstractBikeGeneration
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ServiceReportsTileStateManager.doInit$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new ServiceReportsTileStateManager.doInit$1(this.this$0, $completion);
       }
 
       @Nullable

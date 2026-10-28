@@ -10,8 +10,11 @@ import com.bosch.ebike.diagnostic.bdp.ui.common.popup.simplepopup.BdSimplePopup;
 import com.bosch.ebike.diagnostic.bdp.ui.common.popup.simplepopup.BdSimplePopupViewModel;
 import com.bosch.ebike.diagnostic.bdp.ui.view.startuppopups.StartUpPopupTexts;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.google.inject.Inject;
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,7 +52,7 @@ public class IBDPleaseProvideDonglePopup {
          .rpcAsync(
             Logout.INSTANCE,
             new LogoutParameters(true, this.browserStarter::browseTo),
-            result -> result.handleLeft(EitherUtils.log(LOGGER, "Error in logging out"))
+            (Consumer<Either<ErrorResult, Boolean>>)result -> result.handleLeft(EitherUtils.log(LOGGER, "Error in logging out"))
          );
    }
 }

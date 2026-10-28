@@ -78,13 +78,13 @@ public final class EditServiceCaseAction extends BaseServiceCaseAction {
       Intrinsics.checkNotNullParameter(uiExecutor, "uiExecutor");
       Intrinsics.checkNotNullParameter(browserPopupProvider, "browserPopupProvider");
       Intrinsics.checkNotNullParameter(settings, "settings");
-      this.serviceCaseMethod = UpdateCase.INSTANCE;
+      this.serviceCaseMethod = (Methods<CaseParameters, Pair<SubscribableProgress, URI>>)(Object)UpdateCase.INSTANCE;
    }
 
    @Override
    public void action() {
       BdPopupControl popup = this.getPopupProvider()
-         .getServiceCaseCreate(this.getZipFileNameProperty().getValue(), UseCase.IBD_UPDATE, EditServiceCaseAction::action$lambda$0);
+         .getServiceCaseCreate(this.getZipFileNameProperty().getValue(), UseCase.IBD_UPDATE, it -> EditServiceCaseAction.action$lambda$0(this, it));
       popup.show();
    }
 

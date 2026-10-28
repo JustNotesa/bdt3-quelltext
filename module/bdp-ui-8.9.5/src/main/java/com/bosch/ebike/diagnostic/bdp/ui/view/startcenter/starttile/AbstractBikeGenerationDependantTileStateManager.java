@@ -129,27 +129,23 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
 
    @Override
    protected void updateTileContent(@Nullable TileState tileState) {
-      switch (tileState == null ? -1 : AbstractBikeGenerationDependantTileStateManager.WhenMappings.$EnumSwitchMapping$0[tileState.ordinal()]) {
-         case 1:
-         case 2:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonBes2NotLoggedIn());
-            break;
-         case 3:
-            this.getDoDeactivate().set(false);
-            this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNotLoggedIn());
-            break;
-         case 4:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNoEbikeConnected());
-            break;
-         case 5:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNoInternetConnection());
-            break;
-         default:
-            this.getDoDeactivate().set(false);
-            this.getStartTileProperty().descriptionProperty().bind(this.getTileDescription());
+      // REKONSTRUIERT aus Bytecode: WhenMappings.$EnumSwitchMapping$0 (TileState) ->
+      // LOGIN_BES2=1, LOGIN_BES2_DISABLED=2, LOGIN=3, ANALYZE_CONNECTION_PROBLEM=4, INTERNET_CONNECTION_PROBLEM=5
+      if (tileState == TileState.LOGIN_BES2 || tileState == TileState.LOGIN_BES2_DISABLED) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonBes2NotLoggedIn());
+      } else if (tileState == TileState.LOGIN) {
+         this.getDoDeactivate().set(false);
+         this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNotLoggedIn());
+      } else if (tileState == TileState.ANALYZE_CONNECTION_PROBLEM) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNoEbikeConnected());
+      } else if (tileState == TileState.INTERNET_CONNECTION_PROBLEM) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.bikeGenerationStartTileTexts.disabledReasonDiagnosticNoInternetConnection());
+      } else {
+         this.getDoDeactivate().set(false);
+         this.getStartTileProperty().descriptionProperty().bind(this.getTileDescription());
       }
    }
 
@@ -157,12 +153,30 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    public final TileState getTileState(@NotNull BikeGeneration bikeGeneration, @Nullable States state) {
       Intrinsics.checkNotNullParameter(bikeGeneration, "bikeGeneration");
 
-      return switch (state == null ? -1 : AbstractBikeGenerationDependantTileStateManager.WhenMappings.$EnumSwitchMapping$1[state.ordinal()]) {
-         case 1, 2, 3, 4 -> this.handleIbdState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
-         case 5, 6, 7, 8, 9, 10, 11 -> this.handleOemAdminAndSpState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
-         case 12, 13, 14 -> this.handleOemWorkerState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
-         default -> TileState.INVISIBLE;
-      };
+      // REKONSTRUIERT aus Bytecode: WhenMappings.$EnumSwitchMapping$1 (States) ->
+      // LOGGED_IN_IBD=1, LOGGED_OUT_IBD=2, LOGIN_FAILED_IBD=3, OFFLINE_MODE_IBD=4, LOGGED_IN_OEM=5, LOGGED_OUT_OEM=6,
+      // LOGIN_FAILED_OEM=7, OFFLINE_MODE_OEM=8, LOGGED_IN_SP=9, LOGGED_OUT_SP=10, LOGIN_FAILED_SP=11,
+      // ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE=12, OFFLINE_MODE_WORKER=13, LOGGED_IN_OEM_WORKER=14
+      if (state == States.LOGGED_IN_IBD
+         || state == States.LOGGED_OUT_IBD
+         || state == States.LOGIN_FAILED_IBD
+         || state == States.OFFLINE_MODE_IBD) {
+         return this.handleIbdState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
+      } else if (state == States.LOGGED_IN_OEM
+         || state == States.LOGGED_OUT_OEM
+         || state == States.LOGIN_FAILED_OEM
+         || state == States.OFFLINE_MODE_OEM
+         || state == States.LOGGED_IN_SP
+         || state == States.LOGGED_OUT_SP
+         || state == States.LOGIN_FAILED_SP) {
+         return this.handleOemAdminAndSpState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
+      } else if (state == States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE
+         || state == States.OFFLINE_MODE_WORKER
+         || state == States.LOGGED_IN_OEM_WORKER) {
+         return this.handleOemWorkerState(state, this.getBikeGenerationFilteredByFeatureFlag(bikeGeneration));
+      } else {
+         return TileState.INVISIBLE;
+      }
    }
 
    private final TileState handleIbdState(States states, BikeGeneration bikeGeneration) {
@@ -370,7 +384,8 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    private final BikeGeneration getBikeGenerationFilteredByFeatureFlag(BikeGeneration bikeGeneration) {
-      return AbstractBikeGenerationDependantTileStateManager.WhenMappings.$EnumSwitchMapping$2[bikeGeneration.ordinal()] == 1
+      // REKONSTRUIERT aus Bytecode: WhenMappings.$EnumSwitchMapping$2 (BikeGeneration) -> BES2=1
+      return bikeGeneration == BikeGeneration.BES2
          ? (this.settings.get(Setting.NativeBes2Diagnosis) ? BikeGeneration.BES2 : BikeGeneration.NONE)
          : bikeGeneration;
    }
@@ -515,7 +530,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AbstractBikeGenerationDependantTileStateManager.doInit$1 var3 = new AbstractBikeGenerationDependantTileStateManager.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -580,7 +595,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AbstractBikeGenerationDependantTileStateManager.doInit$2 var3 = new AbstractBikeGenerationDependantTileStateManager.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

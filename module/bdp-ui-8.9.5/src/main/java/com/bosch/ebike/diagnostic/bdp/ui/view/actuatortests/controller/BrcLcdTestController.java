@@ -98,14 +98,25 @@ public final class BrcLcdTestController {
    private final LcdTestModeEnum switchColor() {
       LcdTestModeEnum testMode = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getLcdTestMode());
 
-      return switch (testMode == null ? -1 : BrcLcdTestController.WhenMappings.$EnumSwitchMapping$0[testMode.ordinal()]) {
-         case 1 -> LcdTestModeEnum.LCD_TEST_RED;
-         case 2 -> LcdTestModeEnum.LCD_TEST_GREEN;
-         case 3 -> LcdTestModeEnum.LCD_TEST_BLUE;
-         case 4 -> LcdTestModeEnum.LCD_TEST_WHITE;
-         case 5 -> LcdTestModeEnum.LCD_TEST_RED;
-         default -> LcdTestModeEnum.LCD_TEST_OFF;
-      };
+      // Kotlin-Enum-when (WhenMappings.$EnumSwitchMapping$0): Ordinal-Mapping 1..5, sonst 'default'
+      if (testMode == null) {
+         return LcdTestModeEnum.LCD_TEST_OFF;
+      }
+
+      switch (testMode) {
+         case LCD_TEST_OFF:
+            return LcdTestModeEnum.LCD_TEST_RED;
+         case LCD_TEST_RED:
+            return LcdTestModeEnum.LCD_TEST_GREEN;
+         case LCD_TEST_GREEN:
+            return LcdTestModeEnum.LCD_TEST_BLUE;
+         case LCD_TEST_BLUE:
+            return LcdTestModeEnum.LCD_TEST_WHITE;
+         case LCD_TEST_WHITE:
+            return LcdTestModeEnum.LCD_TEST_RED;
+         default:
+            return LcdTestModeEnum.LCD_TEST_OFF;
+      }
    }
 
    private final void setLcdTestMode() {
@@ -186,7 +197,7 @@ public final class BrcLcdTestController {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BrcLcdTestController.startTest$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new BrcLcdTestController.startTest$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -271,7 +282,7 @@ public final class BrcLcdTestController {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcLcdTestController.timerFlow$1 var3 = new BrcLcdTestController.timerFlow$1($completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

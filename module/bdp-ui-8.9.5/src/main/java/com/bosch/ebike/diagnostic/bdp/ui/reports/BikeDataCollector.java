@@ -7,6 +7,7 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import com.google.inject.name.Named;
 import java.util.UUID;
+import java.util.function.Consumer;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -123,7 +124,8 @@ public final class BikeDataCollector {
    private final void subscribeToBes3DriveUnitConnection() {
       this.mixin
          .subscribeToDataPointAndRead(
-            DriveUnit.INSTANCE.getDataPoints().getComponentConnectedAndFullyReadOut(), BikeDataCollector::subscribeToBes3DriveUnitConnection$lambda$0
+            DriveUnit.INSTANCE.getDataPoints().getComponentConnectedAndFullyReadOut(),
+            (Consumer<Boolean>) isConnected -> BikeDataCollector.subscribeToBes3DriveUnitConnection$lambda$0(this, isConnected)
          );
    }
 
@@ -199,12 +201,18 @@ public final class BikeDataCollector {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeDataCollector.$1 var3 = new BikeDataCollector.$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((BikeDataCollector.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
    }
 }

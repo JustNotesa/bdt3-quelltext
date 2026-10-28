@@ -19,6 +19,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import kotlin.Pair;
 
@@ -53,7 +54,7 @@ public class IbdAssistModeController extends WorkshopConfigurationController {
    }
 
    private void initCheckboxHandling() {
-      this.compatibleAssistModes.addListener(change -> {
+      this.compatibleAssistModes.addListener((ListChangeListener<Pair<AssistModeDetails, Boolean>>)change -> {
          while (change.next()) {
             change.getRemoved().forEach(this.brcSupportModeController::onRemoved);
             change.getAddedSubList().forEach(assistModeAndDefault -> {

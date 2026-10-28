@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.view.report.generator;
 
+import com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType;
 import com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookEntry;
 import com.bosch.ebike.diagnostic.bdp.ui.reports.collectors.BikeIdChangeReportDataCollector;
 import com.bosch.ebike.diagnostic.bdp.ui.reports.collectors.ComponentTestReportDataCollector;
@@ -86,5 +87,21 @@ public final class ServiceBookEntryJsonReportGenerator {
          case 5 -> this.bikeIdChangeReportDataCollector.generateJson(entry);
          default -> throw new NoWhenBranchMatchedException();
       };
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[EntryType.values().length];
+         var0[EntryType.COMPONENT_TEST.ordinal()] = 1;
+         var0[EntryType.SERVICE_INSPECTION.ordinal()] = 2;
+         var0[EntryType.SOFTWARE_UPDATE.ordinal()] = 3;
+         var0[EntryType.CUSTOMER_REPORT.ordinal()] = 4;
+         var0[EntryType.BIKE_ID_CHANGE.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
+      }
    }
 }

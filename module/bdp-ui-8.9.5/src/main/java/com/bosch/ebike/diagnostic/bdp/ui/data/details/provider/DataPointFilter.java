@@ -215,7 +215,7 @@ public final class DataPointFilter {
 
    @NotNull
    public final <T> Predicate<T> getLowHighPowerPortFilterOld() {
-      return DataPointFilter::getLowHighPowerPortFilterOld$lambda$0;
+      return it -> DataPointFilter.getLowHighPowerPortFilterOld$lambda$0(this, it);
    }
 
    @NotNull
@@ -230,7 +230,7 @@ public final class DataPointFilter {
 
    @NotNull
    public final <T> Predicate<T> getMultiPurposePortFilterOld() {
-      return DataPointFilter::getMultiPurposePortFilterOld$lambda$2;
+      return it -> DataPointFilter.getMultiPurposePortFilterOld$lambda$2(this, it);
    }
 
    @NotNull

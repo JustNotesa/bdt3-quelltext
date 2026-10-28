@@ -211,7 +211,7 @@ public final class ComponentPanelModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ComponentPanelModel.startSubscriptions$1 var3 = new ComponentPanelModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -263,7 +263,7 @@ public final class ComponentPanelModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ComponentPanelModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new ComponentPanelModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -330,11 +330,11 @@ public final class ComponentPanelModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ComponentPanelModel.startSubscriptions$2 var3 = new ComponentPanelModel.startSubscriptions$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ComponentPanelModel.startSubscriptions$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -382,7 +382,7 @@ public final class ComponentPanelModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ComponentPanelModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new ComponentPanelModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

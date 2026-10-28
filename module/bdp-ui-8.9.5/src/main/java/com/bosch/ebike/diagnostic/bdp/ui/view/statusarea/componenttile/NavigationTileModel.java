@@ -140,7 +140,7 @@ public final class NavigationTileModel extends BdModel {
       this.latestComponentInfoProperty = new SimpleObjectProperty<>();
       this.icoStatusProperty = new BdIconViewProperty();
       this.componentFlow = this.diagnosticOverviewService.getOverviewFlow(base);
-      ProductNameService var10001 = this.diagnosableProductNameProvider.get(this.componentFlow);
+      ProductNameService var10001 = this.diagnosableProductNameProvider.get((Flow<DiagnosticOverviewComponent>)(Object)this.componentFlow);
       Intrinsics.checkNotNullExpressionValue(var10001, "diagnosableProductNameProvider.get(componentFlow)");
       this.productNameService = var10001;
       this.isIbdAndLoggedInFlow = FlowKt.combine(
@@ -358,7 +358,7 @@ public final class NavigationTileModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          NavigationTileModel.startSubscriptions$1 var3 = new NavigationTileModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object) var3;
       }
 
       @Nullable
@@ -410,7 +410,7 @@ public final class NavigationTileModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new NavigationTileModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object) new NavigationTileModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -486,6 +486,11 @@ public final class NavigationTileModel extends BdModel {
          return var4.invokeSuspend(Unit.INSTANCE);
       }
 
+      // Original: Brücke Object invoke(Object,Object,Object) -> boolean; in Java eine zweite Überladung
+      public final Object invoke(@Nullable Boolean p1, @NotNull DiagnosticOverviewComponent p2, @Nullable Continuation<? super Unit> p3) {
+         return this.invoke(p1.booleanValue(), p2, p3);
+      }
+
       @DebugMetadata(
          f = "NavigationTileModel.kt",
          l = {},
@@ -548,7 +553,7 @@ public final class NavigationTileModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new NavigationTileModel.startSubscriptions$2.$1(
+            return (Continuation<Unit>)(Object) new NavigationTileModel.startSubscriptions$2.$1(
                this.this$0, this.$worstComponentState, this.$worstIssueSeverity, this.$isIbdAndLoggedIn, this.$componentInfo, $completion
             );
          }
@@ -557,6 +562,24 @@ public final class NavigationTileModel extends BdModel {
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
             return ((NavigationTileModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[Severity.values().length];
+         var0[Severity.CRITICAL_ERROR.ordinal()] = 1;
+         var0[Severity.ERROR.ordinal()] = 2;
+         var0[Severity.WARNING.ordinal()] = 3;
+         var0[Severity.INFO.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

@@ -7,9 +7,12 @@ import com.bosch.ebike.diagnostic.bdp.ui.common.contract.popup.BdPopupControl;
 import com.bosch.ebike.diagnostic.bdp.ui.contract.popup.BdPopupProvider;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
 import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import java.util.function.Consumer;
+import kotlin.Unit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,7 +31,7 @@ public class TeamViewerServiceClient {
    }
 
    public void runTeamViewer() {
-      this.bus.rpcAsync(IsToolInstalled.INSTANCE, null, either -> either.handle(this::onIsToolInstalledServiceFailure, this::onIsToolInstalledServiceSuccess));
+      this.bus.rpcAsync(IsToolInstalled.INSTANCE, null, (Consumer<Either<ErrorResult, Boolean>>) either -> either.handle(this::onIsToolInstalledServiceFailure, this::onIsToolInstalledServiceSuccess));
    }
 
    private void onIsToolInstalledServiceFailure(ErrorResult error) {
@@ -51,7 +54,7 @@ public class TeamViewerServiceClient {
    }
 
    private void onTeamViewerInstalled() {
-      this.bus.rpcAsync(StartTool.INSTANCE, null, either -> either.handle(this::onStartToolServiceFailure, unit -> this.onStartToolServiceSuccess()));
+      this.bus.rpcAsync(StartTool.INSTANCE, null, (Consumer<Either<ErrorResult, Unit>>) either -> either.handle(this::onStartToolServiceFailure, unit -> this.onStartToolServiceSuccess()));
    }
 
    private void onStartToolServiceFailure(ErrorResult error) {

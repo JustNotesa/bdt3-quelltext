@@ -65,8 +65,11 @@ public final class FileDownloadPopup extends BdViewPopup<FileDownloadView, FileD
          this.this$0 = $receiver;
       }
 
-      public final void invoke() {
+      // REKONSTRUIERT aus Bytecode: Original hat "void invoke()" plus Brücke "Object invoke()";
+      // Java kann beide nicht gleichzeitig führen -> Unit-Variante (Brücke und Verhalten identisch)
+      public final Unit invoke() {
          this.this$0.close(null);
+         return Unit.INSTANCE;
       }
    }
 

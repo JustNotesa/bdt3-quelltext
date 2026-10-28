@@ -115,12 +115,18 @@ public final class ProductionSettingsModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProductionSettingsModel.startSubscriptions$1 var3 = new ProductionSettingsModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ProductionSettingsModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
    }
 }

@@ -16,7 +16,11 @@ import com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookAddr
 import com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookAddress.Methods.DeleteAllEntriesOfCurrentBikeFromCloud;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.UiParticipantMixin;
 import com.bosch.ebike.diagnostic.bdp.ui.view.servicebook.ServiceBookRequestPopupHandler;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.google.inject.Inject;
+import java.util.List;
+import java.util.function.Consumer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringBinding;
@@ -81,7 +85,7 @@ public class SavedServicesViewModel implements BdViewModel {
    @Override
    public void load() {
       this.model.startSubscriptions();
-      this.mixin.subscribeToDataPointAndReadFromUi(SavedEntriesOfCurrentBike.INSTANCE, this.savedServiceBookItems::setAll);
+      this.mixin.subscribeToDataPointAndReadFromUi(SavedEntriesOfCurrentBike.INSTANCE, (Consumer<List<? extends ServiceBookEntry>>) this.savedServiceBookItems::setAll);
       this.mixin.subscribeToDataPointAndReadFromUi(SavedEntriesOfCurrentBikeLoadingState.INSTANCE, this::updateCoSavedServicesState);
       this.configureDeleteAllServicesButton();
       this.initCoSavedServicesState();
@@ -111,7 +115,9 @@ public class SavedServicesViewModel implements BdViewModel {
       this.mixin
          .getBus()
          .rpcAsync(
-            DeleteAllEntriesOfCurrentBikeFromCloud.INSTANCE, Unit.INSTANCE, result -> result.observeLeft(this.serviceBookRequestHandler::onRequestFailure)
+            DeleteAllEntriesOfCurrentBikeFromCloud.INSTANCE,
+            Unit.INSTANCE,
+            (Consumer<Either<ErrorResult, Either<ErrorResult, Unit>>>) result -> result.observeLeft(this.serviceBookRequestHandler::onRequestFailure)
          );
    }
 

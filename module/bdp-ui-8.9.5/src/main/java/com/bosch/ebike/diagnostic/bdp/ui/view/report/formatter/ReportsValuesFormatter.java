@@ -224,9 +224,9 @@ public final class ReportsValuesFormatter {
       List<? extends DiagnosticDetail<?>> details, List<? extends DiagnosticDetail<?>> dependencies, boolean isCustomerReport, Context context
    ) {
       List var10000 = details.stream()
-         .filter(ReportsValuesFormatter::formatDetailList$lambda$2)
-         .map(ReportsValuesFormatter::formatDetailList$lambda$3)
-         .map(ReportsValuesFormatter::formatDetailList$lambda$4)
+         .filter(it -> formatDetailList$lambda$2(details, isCustomerReport, context, this, it))
+         .map(it -> formatDetailList$lambda$3(this, it))
+         .map(it -> formatDetailList$lambda$4(this, details, dependencies, it))
          .toList();
       Intrinsics.checkNotNullExpressionValue(var10000, "details\n      .stream()\n\u2026encies) }\n      .toList()");
       return var10000;

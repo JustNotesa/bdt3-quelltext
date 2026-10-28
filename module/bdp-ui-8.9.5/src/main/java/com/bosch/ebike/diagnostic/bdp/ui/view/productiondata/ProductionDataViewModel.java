@@ -27,6 +27,8 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
+import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
 import javax.inject.Inject;
@@ -82,14 +84,14 @@ public class ProductionDataViewModel implements BdViewModel {
       this.successProperty.setValue(false);
       this.failedProperty.setValue(false);
       this.acceptButtonDisabled.setValue(true);
-      this.activeUploadingFilesMap.addListener(change -> {
+      this.activeUploadingFilesMap.addListener((MapChangeListener<String, CompletableFuture<Unit>>) change -> {
          if (this.activeUploadingFilesMap.isEmpty()) {
             LOGGER.info("Uploading is done with success state: '{}'", !this.hasFailureOccurredDuringThisUploadRun);
             this.successProperty.set(!this.hasFailureOccurredDuringThisUploadRun);
             this.failedProperty.set(this.hasFailureOccurredDuringThisUploadRun);
          }
       });
-      this.fileList.addListener(change -> {
+      this.fileList.addListener((ListChangeListener<File>) change -> {
          this.finishedUploadProgressBinding.setValue(false);
          this.acceptButtonDisabled.setValue(true);
          if (!change.getList().isEmpty()) {

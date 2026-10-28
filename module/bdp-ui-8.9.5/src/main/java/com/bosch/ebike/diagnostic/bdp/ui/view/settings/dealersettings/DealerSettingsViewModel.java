@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.view.settings.dealersettings;
 
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.IbdLicense;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.IbdLicense.DataPoints.SystemAliasFromCloud;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.IbdLicense.Methods.GetCurrentSystemAliasFromCloud;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.IbdLicense.Methods.UpdateSystemAlias;
@@ -13,6 +14,8 @@ import com.bosch.ebike.diagnostic.base.ui.listener.ListenerHandle;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.UiThreadDispatcher;
 import com.bosch.ebike.diagnostic.bdp.ui.util.ExternalSystemUrlResolver;
 import com.bosch.ebike.diagnostic.bdp.ui.view.settings.SubSettingsViewModel;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.google.common.base.Strings;
 import javafx.beans.binding.BooleanExpression;
@@ -22,6 +25,7 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
+import java.util.function.Consumer;
 import javax.inject.Inject;
 import kotlin.Unit;
 import org.slf4j.Logger;
@@ -126,13 +130,13 @@ public class DealerSettingsViewModel extends SubSettingsViewModel {
             .rpcAsync(
                GetCurrentSystemAliasFromCloud.INSTANCE,
                Unit.INSTANCE,
-               result -> result.handle(EitherUtils.log(LOGGER, "Could not determine system alias from cloud"), this.deviceNameSetter::callOnThread)
+               (Consumer<Either<ErrorResult, String>>) result -> result.handle(EitherUtils.log(LOGGER, "Could not determine system alias from cloud"), this.deviceNameSetter::callOnThread)
             );
       }
    }
 
    void sendDeviceNameToDealerPortal(String newDeviceName) {
-      this.getParticipant().getBus().rpcAsync(UpdateSystemAlias.INSTANCE, newDeviceName, result -> result.handle(error -> {
+      this.getParticipant().getBus().rpcAsync(UpdateSystemAlias.INSTANCE, newDeviceName, (Consumer<Either<ErrorResult, IbdLicense.UpdateSystemAlias>>) result -> result.handle(error -> {
          LOGGER.error("Could not update system alias: {}", error);
          this.clearVerification();
          this.deviceNameLabelTextProperty.errorTextProperty().bind(this.textProperties.deviceNameError());

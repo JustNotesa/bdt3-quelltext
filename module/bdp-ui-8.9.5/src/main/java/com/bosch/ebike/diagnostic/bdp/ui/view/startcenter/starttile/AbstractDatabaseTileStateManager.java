@@ -107,7 +107,9 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
          ),
          this.getScope()
       );
-      ListenerHandle.createReadableFor(this.getModel().getHasValidCertificate(), AbstractDatabaseTileStateManager::doInit$lambda$0).readAndSubscribe();
+      ListenerHandle.createReadableFor(
+         this.getModel().getHasValidCertificate(), value -> AbstractDatabaseTileStateManager.doInit$lambda$0(this, value)
+      ).readAndSubscribe();
    }
 
    private final Object doUpdateTileState(Continuation<? super Unit> $completion) {
@@ -167,23 +169,20 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
 
    @Override
    protected void updateTileContent(@Nullable TileState tileState) {
-      switch (tileState == null ? -1 : AbstractDatabaseTileStateManager.WhenMappings.$EnumSwitchMapping$0[tileState.ordinal()]) {
-         case 1:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.databaseTileTexts.disabledReasonDatabaseIsInitializing());
-            break;
-         case 2:
-         case 3:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.databaseTileTexts.disabledReasonDatabaseError());
-            break;
-         case 4:
-            this.getDoDeactivate().set(true);
-            this.getStartTileProperty().descriptionProperty().bind(this.startTileTextProperties.disabledReasonProductionNoDongleConnected());
-            break;
-         default:
-            this.getDoDeactivate().set(false);
-            this.getStartTileProperty().descriptionProperty().bind(this.getTileDescription());
+      // REKONSTRUIERT aus Bytecode: WhenMappings.$EnumSwitchMapping$0 (TileState) ->
+      // DATABASE_INITIALIZING=1, DATABASE_GENERAL_INITIALIZATION_ERROR=2, DATABASE_MIGRATION_NEEDED=3, MISSING_HSM=4
+      if (tileState == TileState.DATABASE_INITIALIZING) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.databaseTileTexts.disabledReasonDatabaseIsInitializing());
+      } else if (tileState == TileState.DATABASE_GENERAL_INITIALIZATION_ERROR || tileState == TileState.DATABASE_MIGRATION_NEEDED) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.databaseTileTexts.disabledReasonDatabaseError());
+      } else if (tileState == TileState.MISSING_HSM) {
+         this.getDoDeactivate().set(true);
+         this.getStartTileProperty().descriptionProperty().bind(this.startTileTextProperties.disabledReasonProductionNoDongleConnected());
+      } else {
+         this.getDoDeactivate().set(false);
+         this.getStartTileProperty().descriptionProperty().bind(this.getTileDescription());
       }
    }
 
@@ -271,7 +270,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractDatabaseTileStateManager.doInit$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new AbstractDatabaseTileStateManager.doInit$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -332,7 +331,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractDatabaseTileStateManager.doInit$2(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new AbstractDatabaseTileStateManager.doInit$2(this.this$0, $completion);
       }
 
       @Nullable
@@ -393,7 +392,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractDatabaseTileStateManager.doInit$3$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new AbstractDatabaseTileStateManager.doInit$3$1(this.this$0, $completion);
       }
 
       @Nullable

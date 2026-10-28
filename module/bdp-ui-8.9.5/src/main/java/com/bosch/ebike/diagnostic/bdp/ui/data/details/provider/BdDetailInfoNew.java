@@ -91,7 +91,8 @@ public final class BdDetailInfoNew<T, S> {
       this.detailId = detailId;
       this.label = label;
       this.value = (T)value;
-      this.converter = converter;
+      // Kotlin: Function1<in T, out S> ist in Java Function1<? super T, ? extends S> - Zuweisung per Cast
+      this.converter = (Function1<T, S>)(Object)converter;
       this.unitHint = unitHint;
       this.id = id;
       this.idSuffix = idSuffix;

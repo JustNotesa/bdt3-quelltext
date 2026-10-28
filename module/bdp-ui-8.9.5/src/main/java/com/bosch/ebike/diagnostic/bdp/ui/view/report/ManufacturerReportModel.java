@@ -198,12 +198,18 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ManufacturerReportModel.startSubscriptions$1 var3 = new ManufacturerReportModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ManufacturerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -250,7 +256,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ManufacturerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new ManufacturerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -321,7 +327,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
          @NotNull BdLanguage p2,
          @NotNull UnitSystem p3,
          @NotNull Context p4,
-         @Nullable Continuation<? super Triple<ReportData, ? extends BdLanguage, ? extends Context>> p5
+         @Nullable Continuation<? super Triple<? extends ReportData, ? extends BdLanguage, ? extends Context>> p5
       ) {
          ManufacturerReportModel.startSubscriptions$2 var6 = new ManufacturerReportModel.startSubscriptions$2(p5);
          var6.L$0 = p1;
@@ -400,11 +406,13 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ManufacturerReportModel.startSubscriptions$3 var3 = new ManufacturerReportModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Triple<ReportData, ? extends BdLanguage, ? extends Context> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(
+         @NotNull Triple<? extends ReportData, ? extends BdLanguage, ? extends Context> p1, @Nullable Continuation<? super Unit> p2
+      ) {
          return ((ManufacturerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -452,7 +460,7 @@ public final class ManufacturerReportModel extends AbstractReportModel<DealerRep
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ManufacturerReportModel.startSubscriptions$3.$1(this.this$0, this.$data, $completion);
+            return (Continuation<Unit>)(Object)new ManufacturerReportModel.startSubscriptions$3.$1(this.this$0, this.$data, $completion);
          }
 
          @Nullable

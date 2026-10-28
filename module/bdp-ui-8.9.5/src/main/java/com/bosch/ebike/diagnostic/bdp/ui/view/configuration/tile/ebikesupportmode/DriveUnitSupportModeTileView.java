@@ -9,6 +9,7 @@ import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckboxProperty;
 import com.bosch.ebike.diagnostic.base.ui.control.container.BdFlowPane;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -48,7 +49,7 @@ public class DriveUnitSupportModeTileView extends BdView<DriveUnitSupportModeTil
    }
 
    private void bindSupportModes(ObservableList<AssistModeCheckboxProperty> supportModesList) {
-      supportModesList.addListener(change -> {
+      supportModesList.addListener((ListChangeListener<AssistModeCheckboxProperty>)change -> {
          while (change.next()) {
             change.getAddedSubList().forEach(property -> {
                BdCheckbox node = new BdCheckbox();

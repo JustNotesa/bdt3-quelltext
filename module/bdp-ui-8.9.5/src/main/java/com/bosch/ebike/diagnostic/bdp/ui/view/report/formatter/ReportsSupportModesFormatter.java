@@ -252,7 +252,7 @@ public final class ReportsSupportModesFormatter {
    @NotNull
    public final HtmlChartData createSupportModeWrapperChartData(@NotNull ReportData data) {
       Intrinsics.checkNotNullParameter(data, "data");
-      Object var10000 = this.uiSupplierExecutor.runSupplierAndWait(ReportsSupportModesFormatter::createSupportModeWrapperChartData$lambda$5);
+      Object var10000 = this.uiSupplierExecutor.runSupplierAndWait(() -> ReportsSupportModesFormatter.createSupportModeWrapperChartData$lambda$5(this, data));
       Intrinsics.checkNotNullExpressionValue(var10000, "uiSupplierExecutor.runSu\u2026pportModeChart, 10)\n    }");
       return (HtmlChartData)var10000;
    }
@@ -304,6 +304,7 @@ public final class ReportsSupportModesFormatter {
          Intrinsics.checkNotNullExpressionValue(var9, "textProperties.enabled()");
       }
 
+      DealerReportData var10 = report;
       String var14;
       label32: {
          StringBinding canBeChanged = var9;

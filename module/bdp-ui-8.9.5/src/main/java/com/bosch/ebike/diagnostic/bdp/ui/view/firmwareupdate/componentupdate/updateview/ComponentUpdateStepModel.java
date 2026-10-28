@@ -31,10 +31,12 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinbruecke.KotlinBruecke;
 import kotlinx.coroutines.CompletableJob;
@@ -346,7 +348,7 @@ public final class ComponentUpdateStepModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ComponentUpdateStepModel.reportInstallationResult$1(this.this$0, this.$report, $completion);
+         return (Continuation<Unit>)(Object)new ComponentUpdateStepModel.reportInstallationResult$1(this.this$0, this.$report, $completion);
       }
 
       @Nullable
@@ -426,7 +428,7 @@ public final class ComponentUpdateStepModel extends BdModel {
             this.this$0, this.$odometer, this.$samegradeAllowed, this.$updateSet, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -493,7 +495,7 @@ public final class ComponentUpdateStepModel extends BdModel {
             this.this$0, this.$component, this.$callback, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -510,6 +512,32 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       public static final Object access$invokeSuspend$suspendConversion0(Function1 $receiver, BikeUpdateComponentInfo p0, Continuation $completion) {
          return invokeSuspend$suspendConversion0($receiver, p0, $completion);
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz auf invokeSuspend$suspendConversion0
+      // (Original: ComponentUpdateStepModel$subscribeToComponentInfos$1$$1)
+      static final class $1 extends FunctionReferenceImpl implements Function2, SuspendFunction {
+         $1(Object $receiver) {
+            super(
+               2,
+               $receiver,
+               Intrinsics.Kotlin.class,
+               "suspendConversion0",
+               "invokeSuspend$suspendConversion0(Lkotlin/jvm/functions/Function1;Lcom/bosch/ebike/diagnostic/data/softwareupdate/BikeUpdateComponentInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+               0
+            );
+         }
+
+         @Nullable
+         public final Object invoke(@NotNull BikeUpdateComponentInfo p1, @Nullable Continuation<? super Unit> p2) {
+            return ComponentUpdateStepModel.subscribeToComponentInfos$1.access$invokeSuspend$suspendConversion0((Function1)this.receiver, p1, p2);
+         }
+
+         // Brücke wie im Original-Bytecode (invoke(Object,Object))
+         @Override
+         public Object invoke(Object p1, Object p2) {
+            return this.invoke((BikeUpdateComponentInfo)p1, (Continuation<? super Unit>)p2);
+         }
       }
    }
 
@@ -571,7 +599,7 @@ public final class ComponentUpdateStepModel extends BdModel {
             this.this$0, this.$forGeneration, this.$callback, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -588,6 +616,50 @@ public final class ComponentUpdateStepModel extends BdModel {
 
       public static final Object access$invokeSuspend$suspendConversion0(Function1 $receiver, BikeUpdateProgress p0, Continuation $completion) {
          return invokeSuspend$suspendConversion0($receiver, p0, $completion);
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz auf invokeSuspend$suspendConversion0
+      // (Original: ComponentUpdateStepModel$subscribeToUpdateState$1$$1)
+      static final class $1 extends FunctionReferenceImpl implements Function2, SuspendFunction {
+         $1(Object $receiver) {
+            super(
+               2,
+               $receiver,
+               Intrinsics.Kotlin.class,
+               "suspendConversion0",
+               "invokeSuspend$suspendConversion0(Lkotlin/jvm/functions/Function1;Lcom/bosch/ebike/diagnostic/feature/bikeupdate/data/BikeUpdateProgress;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+               0
+            );
+         }
+
+         @Nullable
+         public final Object invoke(@NotNull BikeUpdateProgress p1, @Nullable Continuation<? super Unit> p2) {
+            return ComponentUpdateStepModel.subscribeToUpdateState$1.access$invokeSuspend$suspendConversion0((Function1)this.receiver, p1, p2);
+         }
+
+         // Brücke wie im Original-Bytecode (invoke(Object,Object))
+         @Override
+         public Object invoke(Object p1, Object p2) {
+            return this.invoke((BikeUpdateProgress)p1, (Continuation<? super Unit>)p2);
+         }
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         var0[BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

@@ -92,7 +92,8 @@ public class ActuatorTableView extends BdView<ActuatorTableViewModel> {
       ReadOnlyDoubleProperty columnErrorHintPrefWidthProperty = this.tblTests.evaluatedColumnPrefWidthProperty(this.columnErrorHint);
       this.columnPrefWidthManager.setTargetPrefWidthProperty(this.columnErrorHint, columnErrorHintPrefWidthProperty);
       this.columnErrorHint.maxWidthProperty().bind(columnErrorHintPrefWidthProperty);
-      ObservableList<ActuatorBasicTableRow> rows = table.tableRows();
+      // table ist ActuatorBasicTable<? extends ActuatorBasicTableRow> -> ObservableList<CAP#1>; die Liste selbst ist dieselbe
+      ObservableList<ActuatorBasicTableRow> rows = (ObservableList<ActuatorBasicTableRow>)(ObservableList<?>)table.tableRows();
       this.tblTests.setItems(rows);
       this.setupColumns();
       this.tblTests.setDisableSelection(true);

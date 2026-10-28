@@ -17,6 +17,7 @@ import com.google.inject.Inject;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Consumer;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import kotlin.Metadata;
@@ -99,8 +100,8 @@ public final class ApplicationMenuModel extends BdModel {
       FlowKt.launchIn(
          FlowKt.onEach(this.releaseSetService.getAvailableReleaseSets(), new ApplicationMenuModel.startSubscriptions$1(this, null)), this.getScope()
       );
-      this.mixin.subscribeToDataPointAndRead(AvailableReleaseSets.INSTANCE, ApplicationMenuModel::startSubscriptions$lambda$0);
-      this.mixin.subscribeToDataPointAndRead(SelectedReleaseSet.INSTANCE, ApplicationMenuModel::startSubscriptions$lambda$1);
+      this.mixin.subscribeToDataPointAndRead(AvailableReleaseSets.INSTANCE, (Consumer<ComponentUpdateCheck>)(it -> ApplicationMenuModel.startSubscriptions$lambda$0(this, it)));
+      this.mixin.subscribeToDataPointAndRead(SelectedReleaseSet.INSTANCE, (Consumer<IbdUpdateReleaseSetBes3>)(it -> ApplicationMenuModel.startSubscriptions$lambda$1(this, it)));
    }
 
    @Override
@@ -150,7 +151,7 @@ public final class ApplicationMenuModel extends BdModel {
          availableAssistModes.addAll(it.getDuAssistModes());
       }
 
-      Collection installableAssistModes = this.mixin.getBus().rpcSync(GetInstallableAssistModes.INSTANCE, availableAssistModes).orElse(new ArrayList<>());
+      Collection installableAssistModes = (Collection)this.mixin.getBus().rpcSync(GetInstallableAssistModes.INSTANCE, availableAssistModes).orElse(new ArrayList<>());
       this.numberOfAvailableApplications.setValue(installableAssistModes.size());
    }
 
@@ -224,7 +225,7 @@ public final class ApplicationMenuModel extends BdModel {
    )
    static final class startSubscriptions$1
       extends SuspendLambda
-      implements Function2<Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
+      implements Function2<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
       int label;
       Object L$0;
       final ApplicationMenuModel this$0;
@@ -254,7 +255,7 @@ public final class ApplicationMenuModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ApplicationMenuModel.startSubscriptions$1 var3 = new ApplicationMenuModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object) var3;
       }
 
       @Nullable

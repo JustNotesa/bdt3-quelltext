@@ -127,7 +127,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       this.languageWrapper = languageWrapper;
       this.settings = settings;
       this.bus = bus;
-      this.unitSystemListener = AbstractReportModel::unitSystemListener$lambda$0;
+      this.unitSystemListener = (UnitSystem it) -> AbstractReportModel.unitSystemListener$lambda$0(this, it);
       this.hasIdConflictProperty = new SimpleBooleanProperty(false);
       this.profileProperty = new SimpleObjectProperty<>();
       this.reportData = new SimpleObjectProperty<>();
@@ -152,7 +152,7 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
    @NotNull
    public final Flow<BdLanguage> getLanguageFlow() {
       if (this.languageFlow != null) {
-         return this.languageFlow;
+         return (Flow<BdLanguage>)(Object)this.languageFlow;
       }
 
       Intrinsics.throwUninitializedPropertyAccessException("languageFlow");
@@ -197,14 +197,14 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
    @Override
    public void startSubscriptions() {
       super.startSubscriptions();
-      UiFlowUtils var10001 = this.settings.get(Setting.UnitSystem);
+      UnitSystem var10001 = this.settings.get(Setting.UnitSystem);
       Intrinsics.checkNotNullExpressionValue(var10001, "settings[Setting.UnitSystem]");
       this.setUnitFlow(StateFlowKt.MutableStateFlow(var10001));
       this.settings.subscribe(Setting.UnitSystem, this.unitSystemListener);
-      var10001 = UiFlowUtils.INSTANCE;
-      ObjectProperty var10002 = this.languageWrapper.selectedLanguageProperty();
+      UiFlowUtils var10003 = UiFlowUtils.INSTANCE;
+      ObjectProperty<BdLanguage> var10002 = this.languageWrapper.selectedLanguageProperty();
       Intrinsics.checkNotNullExpressionValue(var10002, "languageWrapper.selectedLanguageProperty()");
-      this.setLanguageFlow(var10001.asFlow(var10002));
+      this.setLanguageFlow(var10003.asFlow(var10002));
       Flow idConflictFlow = BusFlowKt.busFlow(this.bus, IdConflict.INSTANCE);
       Flow profileFlow = BusFlowKt.busFlow(this.bus, Profile.INSTANCE);
       FlowKt.launchIn(FlowKt.onEach(idConflictFlow, new AbstractReportModel.startSubscriptions$1(this, null)), this.getScope());

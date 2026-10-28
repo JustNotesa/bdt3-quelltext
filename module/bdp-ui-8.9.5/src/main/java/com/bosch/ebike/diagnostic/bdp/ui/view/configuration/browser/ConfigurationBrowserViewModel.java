@@ -118,6 +118,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableBooleanValue;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.MultipleSelectionModel;
@@ -232,7 +233,8 @@ public class ConfigurationBrowserViewModel extends BdModuleViewModel implements 
       this.filteredConfigurationUpdater.setCallback(this.filteredConfigurations::setAll);
       this.translation = this.propertiesFactory.createTextProperties(ConfigurationBrowserViewTexts.class);
       ListenerHandle.createReadableFor(this.selectedConfigurationTreeItem, this::handleSelectedConfigurationTreeItemChange).subscribe();
-      ListenerHandle.createReadableFor(this.availableConfigurations, this::updateFilteredConfigurations).subscribe();
+      // Bytecode: ListenerHandle.createReadableFor(ObservableValue, Runnable)
+      ListenerHandle.createReadableFor((ObservableValue<ObservableList<ProductionConfiguration>>) this.availableConfigurations, this::updateFilteredConfigurations).subscribe();
       this.nameFilterProperty.cancelButtonProperty().noTraversableFocus().set(true);
       ListenerHandle.createReadableFor(this.nameFilterProperty.textProperty(), this::updateFilteredConfigurations).subscribe();
       ListenerHandle.createReadableFor(this.compatibleOnly.selectedProperty(), this::updateFilteredConfigurations).subscribe();

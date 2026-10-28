@@ -23,6 +23,7 @@ import com.google.inject.Inject;
 import de.saxsys.mvvmfx.ViewTuple;
 import java.util.List;
 import java.util.stream.Collectors;
+import javafx.collections.ListChangeListener;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.image.ImageView;
@@ -139,7 +140,7 @@ public class BdSystemView extends BdView<BdSystemViewModel> {
       this.supportModeTableWrapper.managedProperty().bind(this.viewModel.getBikeGeneration().isNotEqualTo(BikeGeneration.BES2));
       this.txtSupportModeHeading.textProperty().bind(this.tblAssistModes.getHeaderText());
       this.swInactiveModes.selectedProperty().addListener((observable, oldValue, newValue) -> this.updateSupportModeTable());
-      this.viewModel.getAllAssistModes().addListener(c -> this.updateSupportModeTable());
+      this.viewModel.getAllAssistModes().addListener((ListChangeListener<IbdAssistMode>)c -> this.updateSupportModeTable());
       this.txtInactiveModes.textProperty().bind(this.viewModel.supportModeSwitchLabel());
       this.updateSupportModeTable();
       this.txtSupportModeModified.textProperty().bind(this.viewModel.getSharedTexts().supportModeModified());

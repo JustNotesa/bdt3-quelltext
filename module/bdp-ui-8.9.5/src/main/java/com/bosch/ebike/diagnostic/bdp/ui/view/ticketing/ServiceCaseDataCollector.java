@@ -686,7 +686,7 @@ public final class ServiceCaseDataCollector extends BdModel {
             $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -722,6 +722,80 @@ public final class ServiceCaseDataCollector extends BdModel {
          Continuation $completion
       ) {
          return invokeSuspend$lambda$1(p0, p1, p2, $completion);
+      }
+
+      // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz (Triple-Konstruktor)
+      static final class $2 extends kotlin.jvm.internal.AdaptedFunctionReference
+         // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+         // Function4 waere kotlin.Function<Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+         implements kotlin.jvm.functions.Function4,
+         kotlin.coroutines.jvm.internal.SuspendFunction {
+         public static final ServiceCaseDataCollector.startSubscriptions$1.$2 INSTANCE = new ServiceCaseDataCollector.startSubscriptions$1.$2();
+
+         $2() {
+            super(4, kotlin.Triple.class, "<init>", "<init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V", 4);
+         }
+
+         public final Object invoke(
+            com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails p0,
+            BctStatusInfo p1,
+            List<? extends BctIssue> p2,
+            Continuation<
+               ? super Triple<
+                  ? extends com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails,
+                  ? extends BctStatusInfo,
+                  ? extends List<? extends BctIssue>>> $completion
+         ) {
+            return ServiceCaseDataCollector.startSubscriptions$1.access$invokeSuspend$lambda$0(p0, p1, p2, $completion);
+         }
+
+         // Bruecke wie im Bytecode
+         @Override
+         public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+            return this.invoke(
+               (com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails)p0,
+               (BctStatusInfo)p1,
+               (List)p2,
+               (Continuation)p3
+            );
+         }
+      }
+
+      // REKONSTRUIERT aus Bytecode: von Vineflower ausgelassene Kotlin-Funktionsreferenz (Triple-Konstruktor)
+      static final class $4 extends kotlin.jvm.internal.AdaptedFunctionReference
+         // Function4 roh: AdaptedFunctionReference erbt kotlin.Function bereits roh - mit parameterisiertem
+         // Function4 waere kotlin.Function<Object> und kotlin.Function<> gleichzeitig geerbt (JLS 8.1.5).
+         implements kotlin.jvm.functions.Function4,
+         kotlin.coroutines.jvm.internal.SuspendFunction {
+         public static final ServiceCaseDataCollector.startSubscriptions$1.$4 INSTANCE = new ServiceCaseDataCollector.startSubscriptions$1.$4();
+
+         $4() {
+            super(4, kotlin.Triple.class, "<init>", "<init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V", 4);
+         }
+
+         public final Object invoke(
+            int p0,
+            com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails p1,
+            com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken p2,
+            Continuation<
+               ? super Triple<
+                  ? extends Integer,
+                  ? extends com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails,
+                  ? extends com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken>> $completion
+         ) {
+            return ServiceCaseDataCollector.startSubscriptions$1.access$invokeSuspend$lambda$1(p0, p1, p2, $completion);
+         }
+
+         // Bruecke wie im Bytecode
+         @Override
+         public Object invoke(Object p0, Object p1, Object p2, Object p3) {
+            return this.invoke(
+               ((Number)p0).intValue(),
+               (com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails)p1,
+               (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken)p2,
+               (Continuation)p3
+            );
+         }
       }
 
       @DebugMetadata(
@@ -799,8 +873,14 @@ public final class ServiceCaseDataCollector extends BdModel {
 
          @Nullable
          public final Object invoke(
-            @NotNull Triple<com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails, BctStatusInfo, ? extends List<BctIssue>> p1,
-            @NotNull Triple<Integer, com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails, ? extends com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken> p2,
+            @NotNull Triple<
+               ? extends com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails,
+               ? extends BctStatusInfo,
+               ? extends List<? extends BctIssue>> p1,
+            @NotNull Triple<
+               ? extends Integer,
+               ? extends com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails,
+               ? extends com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken> p2,
             @Nullable Continuation<? super Pair<? extends Map<String, ? extends Object>, ? extends Map<String, ? extends Object>>> p3
          ) {
             ServiceCaseDataCollector.startSubscriptions$1.$5 var4 = new ServiceCaseDataCollector.startSubscriptions$1.$5(this.this$0, p3);
@@ -859,7 +939,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             ServiceCaseDataCollector.startSubscriptions$1.$6 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$6(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -918,7 +998,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             ServiceCaseDataCollector.startSubscriptions$1.$7 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$7(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -1034,7 +1114,7 @@ public final class ServiceCaseDataCollector extends BdModel {
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             ServiceCaseDataCollector.startSubscriptions$1.$9 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$9(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable

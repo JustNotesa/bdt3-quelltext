@@ -172,4 +172,24 @@ public final class InspectionCategoryModelFactory {
          this();
       }
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[InspectionCategoryType.values().length];
+         var0[InspectionCategoryType.HEAD_UNIT.ordinal()] = 1;
+         var0[InspectionCategoryType.BATTERY.ordinal()] = 2;
+         var0[InspectionCategoryType.DRIVE_UNIT.ordinal()] = 3;
+         var0[InspectionCategoryType.ABS.ordinal()] = 4;
+         var0[InspectionCategoryType.BCM.ordinal()] = 5;
+         var0[InspectionCategoryType.MISC.ordinal()] = 6;
+         var0[InspectionCategoryType.REMOTE.ordinal()] = 7;
+         var0[InspectionCategoryType.REMOTE_BLE.ordinal()] = 8;
+         var0[InspectionCategoryType.HEAD_UNIT_BLE.ordinal()] = 9;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

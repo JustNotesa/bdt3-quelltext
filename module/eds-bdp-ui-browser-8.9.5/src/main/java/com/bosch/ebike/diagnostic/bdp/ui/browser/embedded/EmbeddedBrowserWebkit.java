@@ -7,6 +7,7 @@ import com.google.inject.name.Named;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -238,7 +239,8 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       Intrinsics.checkNotNullParameter(fileName, "fileName");
       InputStream var10000 = this.getClass().getClassLoader().getResourceAsStream("web/" + fileName);
       if (var10000 == null) {
-         throw new IOException("Could not open html resource: " + fileName);
+         // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+         throw EmbeddedBrowserWebkit.<RuntimeException>sneakyThrow(new IOException("Could not open html resource: " + fileName));
       }
 
       InputStream stream = var10000;
@@ -322,7 +324,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
    private static final void configureWebview$lambda$6(EmbeddedBrowserWebkit this$0, ObservableValue var1, String var2, String newVal) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      if (!Intrinsics.areEqual(newVal, "") && !Companion.isWhitelisted(new URL(newVal), this$0.whitelistedHosts)) {
+      if (!Intrinsics.areEqual(newVal, "") && !Companion.isWhitelisted(newUrl(newVal), this$0.whitelistedHosts)) {
          LOGGER.warn("Prevented user from navigating to " + newVal);
          this$0.showErrorPage();
       }
@@ -416,6 +418,20 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
    public static final Logger access$getLOGGER$cp() {
       return LOGGER;
+   }
+
+   private static URL newUrl(String spec) {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         return new URL(spec);
+      } catch (MalformedURLException e) {
+         throw EmbeddedBrowserWebkit.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    @Metadata(

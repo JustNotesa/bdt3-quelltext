@@ -19,6 +19,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.profile.site.SiteViewModel;
 import de.saxsys.mvvmfx.utils.commands.Command;
 import java.util.EnumMap;
 import java.util.Map;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Separator;
@@ -54,7 +55,7 @@ public class ProfileView extends BdView<ProfileViewModel> {
 
    private void bindLstEmbeddedViewsToViewModel() {
       this.onDisplayedViewsChange();
-      this.viewModel.displayedViews().addListener(c -> this.onDisplayedViewsChange());
+      this.viewModel.displayedViews().addListener((ListChangeListener<ProfileViewModel.EmbeddedViews>)c -> this.onDisplayedViewsChange());
    }
 
    private void onDisplayedViewsChange() {

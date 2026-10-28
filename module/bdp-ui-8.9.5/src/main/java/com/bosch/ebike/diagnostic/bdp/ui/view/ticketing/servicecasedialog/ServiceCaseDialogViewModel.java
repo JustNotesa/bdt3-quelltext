@@ -18,8 +18,11 @@ import com.bosch.ebike.diagnostic.bdp.ui.common.popup.simplepopup.BdSimplePopupV
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.translation.SharedProperties.TxtProperties;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
 import com.bosch.ebike.diagnostic.common.bus.ParticipantMixin;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.google.inject.Inject;
+import java.util.function.Consumer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringBinding;
@@ -27,6 +30,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import kotlin.Unit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -148,7 +152,7 @@ public class ServiceCaseDialogViewModel extends BdSimplePopupViewModelBase {
             .rpcAsync(
                Bike.INSTANCE.getMethods().getSetMainUseCaseAndWait(),
                MainUseCase.DIAGNOSIS,
-               e -> e.handle(
+               (Consumer<Either<ErrorResult, Unit>>) e -> e.handle(
                   EitherUtils.log(LOGGER, "Could not read out bike for service case."), u -> LOGGER.info("Successfully read out bike for service case.")
                )
             );

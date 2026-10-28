@@ -16,6 +16,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -61,7 +62,8 @@ public class Bes2ApplicationsTable extends BdTable<Bes2DuApplication> {
       this.getColumns().add(this.createModelColumn());
       this.getColumns().add(this.createDescriptionColumn());
       this.getColumns().add(this.createSelectColumn());
-      this.getItems().addListener(c -> this.selectedApplication.set(null));
+      // Bytecode: ObservableList.addListener(ListChangeListener)
+      this.getItems().addListener((ListChangeListener<Bes2DuApplication>) c -> this.selectedApplication.set(null));
    }
 
    private Node createPLaceHolder(StringBinding textProperty) {

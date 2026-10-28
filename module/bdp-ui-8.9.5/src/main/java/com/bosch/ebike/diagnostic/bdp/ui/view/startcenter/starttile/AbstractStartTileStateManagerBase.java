@@ -140,7 +140,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       this.startTileTextProperties = this.bdPropertiesFactory.createTextProperties(StartTileTextProperties.class);
       this.startTileProperty = new StartTileProperty();
       this.doDeactivate = new SimpleBooleanProperty(false);
-      ListenerHandle.createReadableFor(this.doDeactivate, AbstractStartTileStateManagerBase::_init_$lambda$0).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.doDeactivate, (isDeactivated) -> AbstractStartTileStateManagerBase._init_$lambda$0(this, isDeactivated)).readAndSubscribe();
    }
 
    @NotNull
@@ -192,7 +192,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
          ),
          this.getScope()
       );
-      ListenerHandle.createReadableFor(this.isVisible(), AbstractStartTileStateManagerBase::doInit$lambda$1).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.isVisible(), (var1) -> AbstractStartTileStateManagerBase.doInit$lambda$1(this, var1)).readAndSubscribe();
    }
 
    @Nullable
@@ -228,7 +228,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
                var15,
                BdIcon.MY_BRAND_FRAME,
                TileState.LOGIN_BES2_DISABLED == tileState,
-               AbstractStartTileStateManagerBase::updateDisabledButton$lambda$2,
+               (event) -> AbstractStartTileStateManagerBase.updateDisabledButton$lambda$2(this, event),
                $completion
             );
             if (var9 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
@@ -451,7 +451,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AbstractStartTileStateManagerBase.doInit$1 var3 = new AbstractStartTileStateManagerBase.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -518,7 +518,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AbstractStartTileStateManagerBase.doInit$2 var3 = new AbstractStartTileStateManagerBase.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -582,7 +582,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.doInit$3$1(this.this$0, this.$state, $completion);
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.doInit$3$1(this.this$0, this.$state, $completion));
       }
 
       @Nullable
@@ -653,9 +653,9 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.doUpdateDisabledButton$2(
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.doUpdateDisabledButton$2(
             this.this$0, this.$buttonLabelText, this.$disabledButtonIcon, this.$isButtonDisabled, this.$disabledActionButtonEvent, $completion
-         );
+         ));
       }
 
       @Nullable
@@ -716,7 +716,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.handleLogin$2(this.this$0, this.$event, $completion);
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.handleLogin$2(this.this$0, this.$event, $completion));
       }
 
       @Nullable
@@ -780,7 +780,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.updateDisabledButton$2$1(this.this$0, this.$event, $completion);
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.updateDisabledButton$2$1(this.this$0, this.$event, $completion));
       }
 
       @Nullable
@@ -832,7 +832,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.updateDisabledButton$3(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.updateDisabledButton$3(this.this$0, $completion));
       }
 
       @Nullable
@@ -885,12 +885,33 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new AbstractStartTileStateManagerBase.updateTileState$2(this.this$0, this.$tileState, $completion);
+         return (Continuation<Unit>)(Object)(new AbstractStartTileStateManagerBase.updateTileState$2(this.this$0, this.$tileState, $completion));
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
          return ((AbstractStartTileStateManagerBase.updateTileState$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (AbstractStartTileStateManagerBase$WhenMappings)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[TileState.values().length];
+         var0[TileState.LOGIN.ordinal()] = 1;
+         var0[TileState.LOGIN_BES2.ordinal()] = 2;
+         var0[TileState.LOGIN_BES2_DISABLED.ordinal()] = 3;
+         var0[TileState.ANALYZE_CONNECTION_PROBLEM.ordinal()] = 4;
+         var0[TileState.INTERNET_CONNECTION_PROBLEM.ordinal()] = 5;
+         var0[TileState.DATABASE_INITIALIZING.ordinal()] = 6;
+         var0[TileState.DATABASE_GENERAL_INITIALIZATION_ERROR.ordinal()] = 7;
+         var0[TileState.DATABASE_MIGRATION_NEEDED.ordinal()] = 8;
+         var0[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 9;
+         var0[TileState.MISSING_HSM.ordinal()] = 10;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

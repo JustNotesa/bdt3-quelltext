@@ -37,6 +37,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.ReadOnlyStringProperty;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -140,7 +141,7 @@ public class ProductionView extends BdModuleView<ProductionViewModel> {
       this.initialFocusCatcher.focusTraversableProperty().set(true);
       this.initialFocusCatcher.focusedProperty().addListener(this::initialFocusCatcher);
       this.initializeConfigDropDownPopup();
-      this.viewModel.stepPropertyListProperty().addListener(change -> this.onStepOrderChanged());
+      this.viewModel.stepPropertyListProperty().addListener((ListChangeListener<ProductionStepProperty>)change -> this.onStepOrderChanged());
       this.onStepOrderChanged();
       this.mainBox.sceneProperty().addListener((o, ov, nv) -> {
          if (ov == null && nv != null) {

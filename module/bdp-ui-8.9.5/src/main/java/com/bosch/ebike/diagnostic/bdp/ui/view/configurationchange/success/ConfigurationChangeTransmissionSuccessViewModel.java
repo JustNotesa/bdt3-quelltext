@@ -3,6 +3,7 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.configurationchange.success;
 import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdViewModel;
 import com.bosch.ebike.diagnostic.base.ui.control.button.BdButtonProperty;
 import com.bosch.ebike.diagnostic.base.ui.i18n.BdPropertiesFactory;
+import javafx.beans.InvalidationListener;
 import javafx.beans.property.ListProperty;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -35,7 +36,8 @@ public class ConfigurationChangeTransmissionSuccessViewModel implements BdViewMo
       this.btnCloseProperty.labelTextProperty().bind(this.textProperties.closeButton());
       this.btnCloseProperty.setOnAction(event -> this.onCloseButtonClicked());
       this.btnCopyProperty.infoTextProperty().bind(this.textProperties.copyTransactionId());
-      this.emailAddresses.addListener(obs -> this.eMailAddressTextProperty().set(String.join("\n", this.emailAddresses)));
+      // Bytecode: ListProperty.addListener(InvalidationListener)
+      this.emailAddresses.addListener((InvalidationListener) obs -> this.eMailAddressTextProperty().set(String.join("\n", this.emailAddresses)));
    }
 
    public ConfigurationChangeTransmissionSuccessViewTexts getTextProperties() {

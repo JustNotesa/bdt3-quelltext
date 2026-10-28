@@ -29,6 +29,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.system.SystemTi
 import com.google.inject.Inject;
 import de.saxsys.mvvmfx.ViewTuple;
 import java.util.stream.Collectors;
+import javafx.beans.InvalidationListener;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.ListProperty;
@@ -99,8 +100,9 @@ public class TileOverviewView extends BdView<TileOverviewViewModel> {
       bdCallout.visibleProperty().bind(calloutVisible);
       bdCallout.managedProperty().bind(calloutVisible);
       uiThreadDispatcher.setCallback(it -> bdCallout.labelTextProperty().set(it));
+      // Bytecode: ListProperty.addListener(InvalidationListener)
       listProperty.addListener(
-         observable -> uiThreadDispatcher.callOnThread(listProperty.stream().map(StringExpression::getValue).collect(Collectors.joining("\n")))
+         (InvalidationListener) observable -> uiThreadDispatcher.callOnThread(listProperty.stream().map(StringExpression::getValue).collect(Collectors.joining("\n")))
       );
    }
 

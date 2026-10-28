@@ -86,6 +86,7 @@ public abstract class ActuatorTestBasicViewModel<TABLE extends ActuatorBasicTabl
       this.componentTestStateProperty = new SimpleObjectProperty<>(ActuatorTestModel.ComponentTestState.NOT_YET_TESTED);
       this.textAreaProperty.textProperty().set("");
       ListChangeListener<ActuatorBasicTableRow> changeListener = c -> this.tableRowsChangedUpdate(c);
+      // (ListChangeListener.onChanged liefert Change<? extends ActuatorBasicTableRow>)
       this.tableViewModel.tableProperty().get().tableRows().addListener(changeListener);
       this.testResultChangeListener = (observable, oldValue, newValue) -> this.updateComponentTestStateProperty();
       this.isTestActive().addListener((observable, oldValue, newValue) -> this.updateComponentTestStateProperty());
@@ -109,7 +110,7 @@ public abstract class ActuatorTestBasicViewModel<TABLE extends ActuatorBasicTabl
 
    public abstract ActuatorTestBasicViewModelTexts getBasicTexts();
 
-   private void tableRowsChangedUpdate(Change<ActuatorBasicTableRow> c) {
+   private void tableRowsChangedUpdate(Change<? extends ActuatorBasicTableRow> c) {
       while (c.next()) {
          if (c.wasRemoved()) {
             c.getRemoved().forEach(row -> row.testResultProperty().removeListener(this.testResultChangeListener));

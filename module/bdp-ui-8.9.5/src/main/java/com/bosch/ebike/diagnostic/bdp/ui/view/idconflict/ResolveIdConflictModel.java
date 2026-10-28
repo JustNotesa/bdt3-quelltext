@@ -111,7 +111,7 @@ public final class ResolveIdConflictModel extends BdModel {
    }
 
    private final void atLeastOneServiceBookEntryExists(UUID brcBikeId, UUID bduBikeId, Function1<? super Boolean, Unit> onEntryChecksDone) {
-      CompletableFuture var10000;
+      CompletableFuture<Either<ErrorResult, Boolean>> var10000;
       if (brcBikeId != null) {
          var10000 = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, brcBikeId);
       } else {
@@ -119,7 +119,7 @@ public final class ResolveIdConflictModel extends BdModel {
          Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(\n      Either.right(false))");
       }
 
-      CompletableFuture brcEntriesExistFuture = var10000;
+      CompletableFuture<Either<ErrorResult, Boolean>> brcEntriesExistFuture = var10000;
       if (bduBikeId != null) {
          var10000 = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, bduBikeId);
       } else {
@@ -127,11 +127,20 @@ public final class ResolveIdConflictModel extends BdModel {
          Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(\n      Either.right(false))");
       }
 
-      CompletableFuture bduEntriesExistFuture = var10000;
-      brcEntriesExistFuture.thenAcceptBoth(bduEntriesExistFuture, ResolveIdConflictModel::atLeastOneServiceBookEntryExists$lambda$0);
+      CompletableFuture<Either<ErrorResult, Boolean>> bduEntriesExistFuture = var10000;
+      // Kotlin-Methodenreferenz mit eingefangenem onEntryChecksDone: im Bytecode ein invokedynamic
+      // accept:(Lkotlin/jvm/functions/Function1;)Ljava/util/function/BiConsumer; -> hier als Lambda.
+      brcEntriesExistFuture.thenAcceptBoth(
+         bduEntriesExistFuture,
+         (brcEntriesExistResult, bduEntriesExistResult) -> ResolveIdConflictModel.atLeastOneServiceBookEntryExists$lambda$0(
+            onEntryChecksDone, brcEntriesExistResult, bduEntriesExistResult
+         )
+      );
    }
 
-   private static final void atLeastOneServiceBookEntryExists$lambda$0(Function1 $onEntryChecksDone, Either brcEntriesExistResult, Either bduEntriesExistResult) {
+   private static final void atLeastOneServiceBookEntryExists$lambda$0(
+      Function1 $onEntryChecksDone, Either<ErrorResult, Boolean> brcEntriesExistResult, Either<ErrorResult, Boolean> bduEntriesExistResult
+   ) {
       boolean var10001;
       label12: {
          Intrinsics.checkNotNullParameter($onEntryChecksDone, "$onEntryChecksDone");
@@ -156,7 +165,8 @@ public final class ResolveIdConflictModel extends BdModel {
       return $this.isEmptyId(id);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$ResolveIdConflictModel() {
       return LOGGER;
    }
 
@@ -221,6 +231,13 @@ public final class ResolveIdConflictModel extends BdModel {
          this.this$0.getServiceBookWillBeDeactivated().setValue(entriesExist && !brcOrBduIsNew);
          this.this$0.getServiceBookWillBeTransferred().setValue(entriesExist && brcOrBduIsNew);
       }
+
+      // Brücke wie im Original-Bytecode: void invoke(boolean) + Object invoke(Object) -> Unit
+      @Override
+      public final Unit invoke(Boolean entriesExist) {
+         this.invoke(entriesExist.booleanValue());
+         return Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -244,17 +261,19 @@ public final class ResolveIdConflictModel extends BdModel {
          super(1);
       }
 
-      public final void invoke(@NotNull Either<ErrorResult, Unit> it) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@NotNull Either<ErrorResult, Unit> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          it.handle(ResolveIdConflictModel.updateSystemIdInCloud$1::invoke$lambda$0, ResolveIdConflictModel.updateSystemIdInCloud$1::invoke$lambda$1);
+         return Unit.INSTANCE;
       }
 
       private static final void invoke$lambda$0(ErrorResult it) {
-         ResolveIdConflictModel.access$getLOGGER$cp().error("Error on Informing OBC about bikeId change.");
+         ResolveIdConflictModel.access$getLOGGER$cp$ResolveIdConflictModel().error("Error on Informing OBC about bikeId change.");
       }
 
       private static final void invoke$lambda$1(Unit it) {
-         ResolveIdConflictModel.access$getLOGGER$cp().info("Successfully informed OBC about bikeId change.");
+         ResolveIdConflictModel.access$getLOGGER$cp$ResolveIdConflictModel().info("Successfully informed OBC about bikeId change.");
       }
    }
 }

@@ -12,9 +12,11 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinbruecke.KotlinBruecke;
 import kotlinx.coroutines.CompletableJob;
@@ -151,7 +153,7 @@ public final class ComponentUpdateStatusTileModel extends BdModel {
             this.this$0, this.$component, this.$callback, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -168,6 +170,32 @@ public final class ComponentUpdateStatusTileModel extends BdModel {
 
       public static final Object access$invokeSuspend$suspendConversion0(Function1 $receiver, BikeUpdateComponentInfo p0, Continuation $completion) {
          return invokeSuspend$suspendConversion0($receiver, p0, $completion);
+      }
+
+      // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz auf invokeSuspend$suspendConversion0
+      // (Original: ComponentUpdateStatusTileModel$subscribeToComponentChanges$1$$1)
+      static final class $1 extends FunctionReferenceImpl implements Function2, SuspendFunction {
+         $1(Object $receiver) {
+            super(
+               2,
+               $receiver,
+               Intrinsics.Kotlin.class,
+               "suspendConversion0",
+               "invokeSuspend$suspendConversion0(Lkotlin/jvm/functions/Function1;Lcom/bosch/ebike/diagnostic/data/softwareupdate/BikeUpdateComponentInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+               0
+            );
+         }
+
+         @Nullable
+         public final Object invoke(@NotNull BikeUpdateComponentInfo p1, @Nullable Continuation<? super Unit> p2) {
+            return ComponentUpdateStatusTileModel.subscribeToComponentChanges$1.access$invokeSuspend$suspendConversion0((Function1)this.receiver, p1, p2);
+         }
+
+         // Brücke wie im Original-Bytecode (invoke(Object,Object))
+         @Override
+         public Object invoke(Object p1, Object p2) {
+            return this.invoke((BikeUpdateComponentInfo)p1, (Continuation<? super Unit>)p2);
+         }
       }
    }
 }

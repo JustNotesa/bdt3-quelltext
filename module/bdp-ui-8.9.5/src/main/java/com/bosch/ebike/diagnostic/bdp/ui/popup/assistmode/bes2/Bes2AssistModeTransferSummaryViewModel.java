@@ -141,7 +141,7 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
 
    @Override
    public void init() {
-      this.btnCancelProperty.setOnAction(Bes2AssistModeTransferSummaryViewModel::init$lambda$0);
+      this.btnCancelProperty.setOnAction(event -> init$lambda$0(this, event));
       StringProperty var10000 = this.btnCancelProperty.labelTextProperty();
       AssistModeTransferSummaryTexts.SharedTexts var10001 = this.sharedTexts;
       if (this.sharedTexts == null) {
@@ -151,7 +151,7 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
 
       var10000.bind(var10001.cancel());
       this.btnCancelProperty.typeProperty().set(ButtonType.SECONDARY);
-      this.btnStartTransferProperty.setOnAction(Bes2AssistModeTransferSummaryViewModel::init$lambda$1);
+      this.btnStartTransferProperty.setOnAction(event -> init$lambda$1(this, event));
       var10000 = this.btnStartTransferProperty.labelTextProperty();
       AssistModeTransferSummaryTexts.TransferTexts var2 = this.transferViewTexts;
       if (this.transferViewTexts == null) {
@@ -279,7 +279,9 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
          super(0);
       }
 
-      public final void invoke() {
+      // Kotlin: void invoke() + Bruecke Object invoke(); in Java zusammengefasst
+      public final Unit invoke() {
+         return Unit.INSTANCE;
       }
    }
 
@@ -297,7 +299,9 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
          super(0);
       }
 
-      public final void invoke() {
+      // Kotlin: void invoke() + Bruecke Object invoke(); in Java zusammengefasst
+      public final Unit invoke() {
+         return Unit.INSTANCE;
       }
    }
 }

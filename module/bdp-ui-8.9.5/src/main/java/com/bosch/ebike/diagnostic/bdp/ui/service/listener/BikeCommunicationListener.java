@@ -252,12 +252,16 @@ public final class BikeCommunicationListener extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeCommunicationListener.doInit$1 var3 = new BikeCommunicationListener.doInit$1(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((BikeCommunicationListener.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      public final Object invoke(Integer p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.intValue(), p2);
       }
    }
 
@@ -328,11 +332,11 @@ public final class BikeCommunicationListener extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeCommunicationListener.doInit$2 var3 = new BikeCommunicationListener.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Pair<CommunicationState, Boolean> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Pair<? extends CommunicationState, ? extends Boolean> p1, @Nullable Continuation<? super Unit> p2) {
          return ((BikeCommunicationListener.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
@@ -363,7 +367,7 @@ public final class BikeCommunicationListener extends AbstractUiService {
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<CommunicationState, Boolean> var1, @NotNull Pair<CommunicationState, Boolean> var2) {
+      public final Boolean invoke(@NotNull Pair<? extends CommunicationState, ? extends Boolean> var1, @NotNull Pair<? extends CommunicationState, ? extends Boolean> var2) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          Intrinsics.checkNotNullParameter(var2, "<name for destructuring parameter 1>");
          boolean showPopup1 = (Boolean)var1.component2();

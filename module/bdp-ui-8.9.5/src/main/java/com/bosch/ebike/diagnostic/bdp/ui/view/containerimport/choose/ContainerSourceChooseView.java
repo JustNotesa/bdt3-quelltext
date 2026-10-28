@@ -10,7 +10,9 @@ import com.bosch.ebike.diagnostic.base.ui.listener.ListenerHandle;
 import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop;
 import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop.BdDragDropMode;
 import com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.ReleaseSetOemResponse;
+import java.io.File;
 import java.util.List;
+import javafx.collections.ListChangeListener;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.layout.AnchorPane;
@@ -113,7 +115,8 @@ public class ContainerSourceChooseView extends BdView<ContainerSourceChooseViewM
    private void initDragDrop() {
       this.drdContainer.dragDropModeProperty().setValue(BdDragDropMode.IMPORT);
       this.drdContainer.addFilesFailedProperty().bind(this.viewModel.dragDropErrorStateProperty());
-      this.drdContainer.fileList().addListener(c -> this.viewModel.onFilesAddedViaDragDrop(this.drdContainer.fileList()));
+      // Bytecode: ObservableList.addListener(ListChangeListener)
+      this.drdContainer.fileList().addListener((ListChangeListener<File>) c -> this.viewModel.onFilesAddedViaDragDrop(this.drdContainer.fileList()));
       this.drdContainer
          .fileChooserFactoryProperty()
          .get()

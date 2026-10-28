@@ -29,9 +29,12 @@ import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.SetChangeListener;
+import javafx.css.PseudoClass;
 import javafx.scene.Node;
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import kotlin.Unit;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -173,13 +176,14 @@ public class ApplicationMenuViewModel implements BdViewModel, Menu {
    }
 
    private void manageBikeReconnects() {
-      this.mixin.subscribe(BikeReconnectedWithExistingUnsavedEntries.INSTANCE, ignore -> this.updateServiceBookBadgeSuppression());
+      // Bytecode: subscribe:(Event, java.util.function.Consumer) – daher der Cast auf Consumer
+      this.mixin.subscribe(BikeReconnectedWithExistingUnsavedEntries.INSTANCE, (Consumer<Unit>)ignore -> this.updateServiceBookBadgeSuppression());
    }
 
    void manageMinimizedNavigationItemBadge() {
       ListenerHandle.<BdMenuButton>createReadableFor(this.minimizedNavigationItem, item -> {
          if (item != null) {
-            item.getPseudoClassStates().addListener(change -> {
+            item.getPseudoClassStates().addListener((SetChangeListener<PseudoClass>)change -> {
                if (change.wasAdded() && change.getElementAdded().equals(BdMenuButton.DROPDOWN_SHOWING_PSEUDO_CLASS)) {
                   item.getBadge().labelTextProperty().unbind();
                   item.getBadge().setLabelText(null);

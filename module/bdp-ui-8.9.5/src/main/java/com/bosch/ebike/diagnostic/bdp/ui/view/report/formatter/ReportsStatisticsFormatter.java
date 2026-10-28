@@ -197,7 +197,7 @@ public final class ReportsStatisticsFormatter {
    public final void addEBikeStatistics(@NotNull ReportData data, @NotNull DealerReportData report) {
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(report, "report");
-      DealerReportData var10000 = this.sharedProperties.getTextProperty().notAvailable().get();
+      String var10000 = this.sharedProperties.getTextProperty().notAvailable().get();
       Intrinsics.checkNotNullExpressionValue(var10000, "sharedProperties.textProperty.notAvailable().get()");
       String notAvailable = var10000;
       report.setNotAvailableText(notAvailable);
@@ -232,7 +232,6 @@ public final class ReportsStatisticsFormatter {
          report.setTotalDistance(odometerValue.get());
          report.setPowerOnTimeLabel(this.generalStatisticsTexts.powerOnTime().get());
          hoursUnit = this.unitTranslations.hours().get();
-         var10000 = report;
          GeneralStatisticsData var20 = data.getGeneralStatistics();
          if (var20 != null) {
             Integer var21 = var20.getPowerOnTime();
@@ -241,7 +240,6 @@ public final class ReportsStatisticsFormatter {
                DealerReportData var11 = report;
                int $i$a$$let$ReportsStatisticsFormatter$addEBikeStatistics$1 = 0;
                var22 = it + " " + hoursUnit;
-               var10000 = var11;
                if (var22 != null) {
                   break label52;
                }
@@ -252,9 +250,8 @@ public final class ReportsStatisticsFormatter {
       }
 
       label46: {
-         var10000.setPowerOnTime(var22);
+         report.setPowerOnTime(var22);
          report.setPowerOnTimeWithDriveUnitLabel(this.generalStatisticsTexts.powerOnTimeWithDriveUnit().get());
-         var10000 = report;
          GeneralStatisticsData var23 = data.getGeneralStatistics();
          if (var23 != null) {
             Integer var24 = var23.getPowerOnTimeWithMotorSupport();
@@ -263,7 +260,6 @@ public final class ReportsStatisticsFormatter {
                DealerReportData var14 = report;
                int $i$a$$let$ReportsStatisticsFormatter$addEBikeStatistics$2 = 0;
                var22 = var12 + " " + hoursUnit;
-               var10000 = var14;
                if (var22 != null) {
                   break label46;
                }
@@ -273,7 +269,7 @@ public final class ReportsStatisticsFormatter {
          var22 = notAvailable;
       }
 
-      var10000.setPowerOnTimeWithDriveUnit(var22);
+      report.setPowerOnTimeWithDriveUnit(var22);
    }
 
    private final String createLastResetDateText(Instant lastResetDate) {

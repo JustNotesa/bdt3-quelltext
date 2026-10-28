@@ -214,5 +214,18 @@ public final class StatusAreaModel extends BdModuleModel {
          var4.L$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+
+      /**
+       * Die Klasse implementiert {@code Function3<Boolean, …>}; Java verlangt daher genau
+       * {@code invoke(Boolean, …)}. Der Original-Bytecode von Kotlin führt die eigentliche
+       * Implementierung mit dem primitiven {@code boolean} und erzeugt die Boxing-Bridge
+       * {@code invoke(Object, Object, Object)} selbst – diese wird hier von javac erzeugt.
+       */
+      @Nullable
+      public final Object invoke(
+         @Nullable Boolean p1, @NotNull List<? extends ViewTuple<NavigationTileView, NavigationTileViewModel>> p2, @Nullable Continuation<? super Boolean> p3
+      ) {
+         return this.invoke(p1.booleanValue(), p2, p3);
+      }
    }
 }

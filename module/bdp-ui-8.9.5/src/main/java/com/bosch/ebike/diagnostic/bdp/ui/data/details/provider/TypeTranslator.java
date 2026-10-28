@@ -86,6 +86,7 @@ public class TypeTranslator {
    }
 
    public <C extends Comparable<C>> Function1<C, Object> getUpperBoundTranslator(C max) {
-      return value -> Comparator.naturalOrder().compare(value, max) > 0 ? this.sharedProperties.getTextProperty().max().get() : value;
+      // Typargument explizit: ohne inferredType verletzt der Aufruf die Schranke von Comparator.naturalOrder()
+      return value -> Comparator.<C>naturalOrder().compare(value, max) > 0 ? this.sharedProperties.getTextProperty().max().get() : value;
    }
 }

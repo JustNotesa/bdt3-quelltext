@@ -24,6 +24,7 @@ import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.BooleanProperty;
@@ -202,7 +203,7 @@ public class LicensePopUpViewModel extends BdModuleViewModel {
          .rpcAsync(
             Logout.INSTANCE,
             new LogoutParameters(true, this.browserStarter::browseTo),
-            result -> result.handle(EitherUtils.log(LOGGER), aBoolean -> LOGGER.info("Logout successfull"))
+            (Consumer<Either<ErrorResult, Boolean>>) result -> result.handle(EitherUtils.log(LOGGER), aBoolean -> LOGGER.info("Logout successfull"))
          );
    }
 

@@ -232,7 +232,7 @@ public final class BdDetailInfoBuilderNew<T, S> {
       public final <T> BdDetailInfoNew<T, T> simple(@NotNull DiagnosticDetailId<?> detailId, @NotNull StringBinding label, @Nullable T value) {
          Intrinsics.checkNotNullParameter(detailId, "detailId");
          Intrinsics.checkNotNullParameter(label, "label");
-         return new BdDetailInfoBuilderNew<T, T>(detailId, label, value, BdDetailInfoBuilderNew.Companion.simple$1.INSTANCE, null).build();
+         return new BdDetailInfoBuilderNew<T, T>(detailId, label, value, simple$1.INSTANCE, null).build();
       }
 
       @JvmStatic
@@ -240,7 +240,7 @@ public final class BdDetailInfoBuilderNew<T, S> {
       public final <T> BdDetailInfoBuilderNew<T, T> create(@NotNull DiagnosticDetailId<?> detailId, @NotNull StringBinding label, @Nullable T value) {
          Intrinsics.checkNotNullParameter(detailId, "detailId");
          Intrinsics.checkNotNullParameter(label, "label");
-         return new BdDetailInfoBuilderNew<>(detailId, label, value, BdDetailInfoBuilderNew.Companion.create$1.INSTANCE, null);
+         return new BdDetailInfoBuilderNew<>(detailId, label, value, create$1.INSTANCE, null);
       }
 
       @NotNull

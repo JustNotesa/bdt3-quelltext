@@ -10,6 +10,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.common.event.type.MenuItem;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.UiThreadDispatcherArgumentless;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.translation.SharedProperties;
 import com.bosch.ebike.diagnostic.bdp.ui.common.view.statusarea.StatusAreaViewHelper;
+import com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.componenttile.NavigationTileView;
 import com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.componenttile.NavigationTileViewModel;
 import com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.legacynavigationtile.LegacyNavigationTileView;
 import com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.legacynavigationtile.LegacyNavigationTileViewModel;
@@ -19,6 +20,7 @@ import de.saxsys.mvvmfx.utils.commands.Action;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javax.inject.Inject;
@@ -58,7 +60,7 @@ public class StatusAreaView extends BdView<StatusAreaViewModel> {
    @Override
    protected void doInitialize() {
       this.statusAreaViewHelper.init(this.wrapper, this.statusAreaBox);
-      this.viewModel.getConnectedComponentsList().addListener(c -> {
+      this.viewModel.getConnectedComponentsList().addListener((ListChangeListener<ViewTuple<NavigationTileView, NavigationTileViewModel>>)c -> {
          LOGGER.trace("bike connection state has changed");
          this.updateNavigationTiles();
       });

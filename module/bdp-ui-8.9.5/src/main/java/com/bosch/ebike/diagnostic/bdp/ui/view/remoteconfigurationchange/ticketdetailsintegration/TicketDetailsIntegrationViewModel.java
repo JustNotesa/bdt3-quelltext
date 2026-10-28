@@ -502,7 +502,7 @@ public class TicketDetailsIntegrationViewModel extends BdModuleViewModel {
       return KEitherUtils.flatten(result);
    }
 
-   private Either<ErrorResult, Triple<? extends Pair<List<Resource>, List<Resource>>, byte[], ? extends UUID>> collectFilesAndCreateBackup(
+   private Either<ErrorResult, Triple<? extends Pair<List<Resource>, List<Resource>>, ? extends byte[], ? extends UUID>> collectFilesAndCreateBackup(
       IbdToOemPayload oldPayload, BikeProductionData bikeProductionData, Long containerId
    ) {
       List<Pair<Component, IdentificationData>> componentIdentificationMap = oldPayload.getComponentIdentifications()

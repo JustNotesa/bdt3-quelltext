@@ -11,6 +11,7 @@ import de.saxsys.mvvmfx.ViewTuple;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Platform;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -32,7 +33,8 @@ public class ActionAreaView implements FxmlView<ActionAreaViewModel> {
    protected void initialize() {
       this.actionContent.prefWidthProperty().bind(this.actionScrollPane.widthProperty());
       this.redraw();
-      this.viewModel.actionTileProperties().addListener(c -> {
+      // Bytecode: ObservableList.addListener(ListChangeListener)
+      this.viewModel.actionTileProperties().addListener((ListChangeListener<ActionTileProperty>) c -> {
          logger.debug("action tile properties have changed");
          if (Platform.isFxApplicationThread()) {
             this.redraw();

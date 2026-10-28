@@ -10,6 +10,7 @@ import com.bosch.ebike.diagnostic.common.bus.ParticipantMixin;
 import com.bosch.ebike.diagnostic.communication.obc.partner.modelPackage.IbdUserProfileDto;
 import com.bosch.ebike.diagnostic.communication.obc.partner.modelPackage.IbdUserProfileShopDto;
 import com.google.inject.Inject;
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,7 +36,7 @@ public class SiteViewModel implements BdViewModel {
    @Override
    public void init() {
       this.bindStaticTexts();
-      this.participantMixin.subscribeToDataPointAndRead(Profile.INSTANCE, profileDto -> this.uIExecutor.execute(() -> this.updateDataFields(profileDto)));
+      this.participantMixin.subscribeToDataPointAndRead(Profile.INSTANCE, (Consumer<UserProfileData>) profileDto -> this.uIExecutor.execute(() -> this.updateDataFields(profileDto)));
    }
 
    private void bindStaticTexts() {

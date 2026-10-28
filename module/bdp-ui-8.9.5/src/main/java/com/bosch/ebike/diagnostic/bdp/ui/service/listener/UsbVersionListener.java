@@ -81,8 +81,7 @@ public final class UsbVersionListener extends AbstractService {
 
    @Inject
    private UsbVersionListener(BdPopupProvider popupProvider, Bes3BikeAdapter bike, UIExecutor uiExecutor, ApplicationService application) {
-      IService[] var5 = new IService[]{bike, application};
-      super(CollectionsKt.listOf(var5));
+      super(CollectionsKt.listOf(new IService[]{bike, application}));
       this.popupProvider = popupProvider;
       this.bike = bike;
       this.uiExecutor = uiExecutor;
@@ -185,7 +184,8 @@ public final class UsbVersionListener extends AbstractService {
             case 0:
                ResultKt.throwOnFailure($result);
                Integer version = (Integer)this.L$0;
-               UsbVersionListener.access$getUiExecutor$p(this.this$0).execute(UsbVersionListener.doInit$1::invokeSuspend$lambda$0);
+               UsbVersionListener.access$getUiExecutor$p(this.this$0)
+                  .execute(() -> UsbVersionListener.doInit$1.invokeSuspend$lambda$0(this.this$0, version));
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -197,7 +197,7 @@ public final class UsbVersionListener extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UsbVersionListener.doInit$1 var3 = new UsbVersionListener.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

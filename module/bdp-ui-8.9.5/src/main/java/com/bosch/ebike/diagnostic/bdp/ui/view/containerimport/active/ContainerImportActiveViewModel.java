@@ -21,6 +21,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -121,7 +122,7 @@ public class ContainerImportActiveViewModel implements BdViewModel {
    }
 
    private void registerContainerImportListChangeEvents() {
-      this.containerImportList.addListener(change -> {
+      this.containerImportList.addListener((ListChangeListener<ImportContainer>)change -> {
          while (change.next()) {
             change.getRemoved().forEach(this::onContainerRemoved);
             change.getAddedSubList().forEach(this::onContainerAdded);

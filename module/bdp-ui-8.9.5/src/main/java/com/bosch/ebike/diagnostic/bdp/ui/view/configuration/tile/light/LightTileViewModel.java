@@ -56,8 +56,9 @@ public class LightTileViewModel extends MultiUserGroupConfigurationTileViewModel
       double min = 1.0;
       double max = 18.0;
       if (constraint instanceof Range) {
-         min = ((Range)constraint).getLowerLimit();
-         max = ((Range)constraint).getUpperLimit();
+         // Bytecode: checkcast java/lang/Double vor doubleValue()
+         min = ((Double)((Range)constraint).getLowerLimit()).doubleValue();
+         max = ((Double)((Range)constraint).getUpperLimit()).doubleValue();
       }
 
       return new DoubleSpinnerValueFactory(min, max, min, 0.1, this.language);

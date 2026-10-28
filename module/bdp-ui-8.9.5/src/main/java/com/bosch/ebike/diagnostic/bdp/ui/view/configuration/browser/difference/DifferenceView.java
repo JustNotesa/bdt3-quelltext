@@ -9,6 +9,7 @@ import com.bosch.ebike.diagnostic.base.ui.i18n.Bundle;
 import com.bosch.ebike.diagnostic.base.ui.i18n.TextProperties;
 import com.bosch.ebike.diagnostic.bdp.ui.data.configuration.DataComparer;
 import com.google.inject.Inject;
+import javafx.beans.InvalidationListener;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
 import javafx.fxml.FXML;
@@ -49,10 +50,14 @@ public class DifferenceView extends BdView<DifferenceViewModel> {
       this.discardOwnButton.labelTextProperty().bind(discardOwn);
       this.getViewModel()
          .ownChangesProperty()
-         .addListener(c -> DataComparer.addChangeEntriesToParentBox(this.getViewModel().getOwnChanges(), this.ownChangesBox, Pos.TOP_LEFT));
+         .addListener(
+            (InvalidationListener)c -> DataComparer.addChangeEntriesToParentBox(this.getViewModel().getOwnChanges(), this.ownChangesBox, Pos.TOP_LEFT)
+         );
       this.getViewModel()
          .newChangesProperty()
-         .addListener(c -> DataComparer.addChangeEntriesToParentBox(this.getViewModel().getNewChanges(), this.newChangesBox, Pos.TOP_RIGHT));
+         .addListener(
+            (InvalidationListener)c -> DataComparer.addChangeEntriesToParentBox(this.getViewModel().getNewChanges(), this.newChangesBox, Pos.TOP_RIGHT)
+         );
    }
 
    public VBox getNewChangesBox() {

@@ -37,6 +37,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.value.ChangeListener;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -395,17 +396,21 @@ public class ComponentTestView extends BdModuleView<ComponentTestViewModel> impl
    }
 
    private void addListeners() {
-      this.getViewModel().getRemoteTileProperties().addListener(obs -> this.initBdTiles(this.remoteTilesPane, this.viewModel.getRemoteTileProperties()));
+      this.getViewModel()
+         .getRemoteTileProperties()
+         .addListener((ListChangeListener<ComponentTileViewModel>)obs -> this.initBdTiles(this.remoteTilesPane, this.viewModel.getRemoteTileProperties()));
       this.getViewModel()
          .getDriveUnitTileProperties()
-         .addListener(obs -> this.initBdTiles(this.driveUnitTilesPane, this.viewModel.getDriveUnitTileProperties()));
+         .addListener((ListChangeListener<ComponentTileViewModel>)obs -> this.initBdTiles(this.driveUnitTilesPane, this.viewModel.getDriveUnitTileProperties()));
       this.getViewModel()
          .getBatteryPack1TileProperties()
-         .addListener(obs -> this.initBdTiles(this.batteryPack1TilesPane, this.viewModel.getBatteryPack1TileProperties()));
+         .addListener((ListChangeListener<ComponentTileViewModel>)obs -> this.initBdTiles(this.batteryPack1TilesPane, this.viewModel.getBatteryPack1TileProperties()));
       this.getViewModel()
          .getBatteryPack2TileProperties()
-         .addListener(obs -> this.initBdTiles(this.batteryPack2TilesPane, this.viewModel.getBatteryPack2TileProperties()));
-      this.getViewModel().getAbsTileProperties().addListener(obs -> this.initBdTiles(this.absTilesPane, this.viewModel.getAbsTileProperties()));
+         .addListener((ListChangeListener<ComponentTileViewModel>)obs -> this.initBdTiles(this.batteryPack2TilesPane, this.viewModel.getBatteryPack2TileProperties()));
+      this.getViewModel()
+         .getAbsTileProperties()
+         .addListener((ListChangeListener<ComponentTileViewModel>)obs -> this.initBdTiles(this.absTilesPane, this.viewModel.getAbsTileProperties()));
       this.initBindingsForBdTiles(this.lstRemote, this.remoteTilesPane, this.txtHeaderRemote);
       this.initBindingsForBdTiles(this.lstDriveUnit, this.driveUnitTilesPane, this.txtHeaderDriveUnit);
       this.initBindingsForBdTiles(this.lstBatteryPack1, this.batteryPack1TilesPane, this.txtHeaderBatteryPack1);

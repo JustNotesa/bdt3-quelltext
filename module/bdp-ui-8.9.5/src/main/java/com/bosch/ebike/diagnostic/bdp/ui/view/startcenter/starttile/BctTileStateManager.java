@@ -244,12 +244,24 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctTileStateManager.doInit$1 var3 = new BctTileStateManager.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable Integer p1, @Nullable Continuation<? super Unit> p2) {
          return ((BctTileStateManager.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (BctTileStateManager$WhenMappings)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[TileState.values().length];
+         var0[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

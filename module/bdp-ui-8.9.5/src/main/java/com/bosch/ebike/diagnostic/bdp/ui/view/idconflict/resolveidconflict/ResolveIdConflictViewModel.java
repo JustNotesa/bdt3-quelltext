@@ -114,7 +114,7 @@ public class ResolveIdConflictViewModel implements BdViewModel {
          .rpcAsync(
             CreateBrcContainer.INSTANCE,
             Unit.INSTANCE,
-            either -> either.handle(
+            (Consumer<Either<ErrorResult, Resource>>) either -> either.handle(
                e -> this.onContainerDownloadFailed(e, overallStateUpdater), resource -> this.onContainerDownloadSuccess(resource, overallStateUpdater)
             )
          );

@@ -293,10 +293,10 @@ public final class ActuatorTestModel {
             List batteries = CollectionsKt.listOf($i$f$filter);
             Iterable destination$iv$iv = batteries;
             Iterator $i$f$filterTo = destination$iv$iv.iterator();
+            Battery result = null;
 
             while (true) {
                if (!$i$f$filterTo.hasNext()) {
-                  var23 = null;
                   break;
                }
 
@@ -304,12 +304,11 @@ public final class ActuatorTestModel {
                Battery it = (Battery)var10;
                int $i$a$$find$ActuatorTestModel$getDiagnosableDevice$result$1 = 0;
                if (Intrinsics.areEqual(this.deviceIdentifierFactory.createDeviceIdentifier(it), deviceId)) {
-                  var23 = (Battery)var10;
+                  result = (Battery)var10;
                   break;
                }
             }
 
-            Battery result = var23;
             if (result == null) {
                LOGGER.error("No battery matches device {}", deviceId);
             }
@@ -383,7 +382,7 @@ public final class ActuatorTestModel {
          this.isComponentConnectedProperty.set(false);
       }
 
-      this.productNameObservable.addListener(ActuatorTestModel::startSubscriptions$lambda$2);
+      this.productNameObservable.addListener((observable, oldValue, newValue) -> startSubscriptions$lambda$2(this, observable, oldValue, newValue));
       if (this.productNameService != null) {
          this.productNameService.startSubscriptions();
          this.productNameObservable
@@ -528,8 +527,10 @@ public final class ActuatorTestModel {
          this.this$0 = $receiver;
       }
 
-      public final void invoke(@Nullable BleConnectionStateEnum bleConnectedState) {
+      // Kotlin: void invoke() + Bruecke Object invoke(); in Java zusammengefasst
+      public final Unit invoke(@Nullable BleConnectionStateEnum bleConnectedState) {
          this.this$0.isComponentConnectedProperty().set(BleConnectionStateEnum.BLE_CONNECTED == bleConnectedState);
+         return Unit.INSTANCE;
       }
    }
 
@@ -550,7 +551,8 @@ public final class ActuatorTestModel {
          this.$component = $component;
       }
 
-      public final void invoke(@Nullable Boolean connectedAndReadOut) {
+      // Kotlin: void invoke() + Bruecke Object invoke(); in Java zusammengefasst
+      public final Unit invoke(@Nullable Boolean connectedAndReadOut) {
          if (!Intrinsics.areEqual(connectedAndReadOut, true)) {
             this.this$0.isComponentConnectedProperty().set(false);
          } else {
@@ -564,6 +566,8 @@ public final class ActuatorTestModel {
                this.this$0.isComponentConnectedProperty().set(true);
             }
          }
+
+         return Unit.INSTANCE;
       }
    }
 }

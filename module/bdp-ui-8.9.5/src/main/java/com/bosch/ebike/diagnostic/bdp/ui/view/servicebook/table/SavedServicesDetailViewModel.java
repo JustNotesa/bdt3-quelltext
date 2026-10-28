@@ -29,6 +29,7 @@ import java.text.MessageFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -36,6 +37,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.stage.FileChooser.ExtensionFilter;
+import kotlin.Unit;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -133,7 +135,11 @@ public class SavedServicesDetailViewModel implements BdViewModel {
       if (this.entry != null) {
          this.mixin
             .getBus()
-            .rpcAsync(DeleteEntryFromCloud.INSTANCE, this.entry, result -> result.observeLeft(this.serviceBookRequestHandler::onRequestFailure));
+            .rpcAsync(
+               DeleteEntryFromCloud.INSTANCE,
+               this.entry,
+               (Consumer<Either<ErrorResult, Unit>>)result -> result.observeLeft(this.serviceBookRequestHandler::onRequestFailure)
+            );
       }
    }
 

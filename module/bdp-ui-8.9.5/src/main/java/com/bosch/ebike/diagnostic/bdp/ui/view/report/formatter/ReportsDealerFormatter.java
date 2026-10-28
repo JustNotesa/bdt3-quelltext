@@ -21,7 +21,6 @@ import kotlin.Pair;
 import kotlin.Unit;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.reflect.KProperty1;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -170,9 +169,8 @@ public final class ReportsDealerFormatter {
       return (Boolean)var5.getSecond();
    }
 
-   private static final Boolean isUpdateAvailable$lambda$0(KProperty1 $tmp0, LatestBdpVersionInfo p0) {
-      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
-      return (Boolean)$tmp0.invoke(p0);
+   private static final Boolean isUpdateAvailable$lambda$0(LatestBdpVersionInfo p0) {
+      return p0.getUpdateAvailable();
    }
 
    @Metadata(

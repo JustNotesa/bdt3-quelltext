@@ -895,7 +895,8 @@ public class ConfigurationTreeView extends TreeView<ConfigurationTreeItem> {
       return folder instanceof FolderItem && parentItem instanceof FolderItem
          ? this.getModel()
             .getOrCreateFolder((FolderItem)parentItem, newName)
-            .mapRight(
+            // Typargument wie im Kotlin-Original: gemeinsamer Supertyp von SubscribableProgressChain und SubscribableProgress
+            .<SubscribableProgress>mapRight(
                newFolder -> {
                   newFolder.setExpanded(folderItem.isExpanded());
                   TreeItem<ConfigurationTreeItem> treeItem = createTreeItem(newFolder);

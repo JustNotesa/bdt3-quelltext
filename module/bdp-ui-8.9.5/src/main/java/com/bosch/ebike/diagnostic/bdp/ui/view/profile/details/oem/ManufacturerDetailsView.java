@@ -6,6 +6,7 @@ import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdView;
 import com.bosch.ebike.diagnostic.bdp.ui.view.profile.details.oem.oemdetails.OemDetailsView;
 import com.bosch.ebike.diagnostic.bdp.ui.view.profile.details.oem.oemdetails.OemDetailsViewModel;
 import de.saxsys.mvvmfx.ViewTuple;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import javax.inject.Inject;
@@ -34,7 +35,7 @@ public class ManufacturerDetailsView extends BdView<ManufacturerDetailsViewModel
 
    private void loadOemViews() {
       this.onDisplayedViewsChange();
-      this.viewModel.displayedOemsList().addListener(c -> this.onDisplayedViewsChange());
+      this.viewModel.displayedOemsList().addListener((ListChangeListener<OemDetailsViewModel>)c -> this.onDisplayedViewsChange());
    }
 
    private void onDisplayedViewsChange() {

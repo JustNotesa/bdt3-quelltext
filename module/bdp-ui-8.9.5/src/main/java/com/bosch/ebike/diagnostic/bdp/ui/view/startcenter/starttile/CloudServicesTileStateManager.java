@@ -136,4 +136,26 @@ public final class CloudServicesTileStateManager extends AbstractStartTileStateM
       @NotNull
       StringBinding disabledReasonCloudServicesNotLoggedIn();
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings (CloudServicesTileStateManager$WhenMappings)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[TileState.values().length];
+         var0[TileState.LOGIN.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[States.values().length];
+         var1[States.LOGGED_IN_OEM.ordinal()] = 1;
+         var1[States.LOGGED_IN_SP.ordinal()] = 2;
+         var1[States.LOGGED_OUT_OEM.ordinal()] = 3;
+         var1[States.LOGIN_FAILED_OEM.ordinal()] = 4;
+         var1[States.OFFLINE_MODE_OEM.ordinal()] = 5;
+         var1[States.LOGGED_OUT_SP.ordinal()] = 6;
+         var1[States.LOGIN_FAILED_SP.ordinal()] = 7;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
 }

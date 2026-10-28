@@ -13,6 +13,7 @@ import com.google.inject.Inject;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -53,7 +54,7 @@ public class RemoteSupportModeTileView extends BdView<RemoteSupportModeTileViewM
    }
 
    private void bindSupportModes(ObservableList<BdCheckboxProperty> supportModesList) {
-      supportModesList.addListener(change -> {
+      supportModesList.addListener((ListChangeListener<BdCheckboxProperty>)change -> {
          while (change.next()) {
             change.getAddedSubList().forEach(property -> {
                BdCheckbox node = new BdCheckbox();

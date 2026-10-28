@@ -28,6 +28,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.system.SystemTi
 import com.bosch.ebike.diagnostic.bdp.ui.view.remoteconfigurationchange.ticketinformation.RequestDetailsTileView;
 import com.bosch.ebike.diagnostic.bdp.ui.view.remoteconfigurationchange.ticketinformation.RequestDetailsTileViewModel;
 import de.saxsys.mvvmfx.ViewTuple;
+import javafx.beans.InvalidationListener;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.StringBinding;
@@ -107,7 +108,7 @@ public class TicketDetailsIntegrationView extends BdModuleView<TicketDetailsInte
       callout.visibleProperty().bind(calloutVisible);
       callout.managedProperty().bind(calloutVisible);
       StringBinding newline = Bindings.createStringBinding(() -> "\n");
-      issuesProperty.get().addListener(observable -> {
+      issuesProperty.get().addListener((InvalidationListener)observable -> {
          StringExpression concat = Bindings.concat(CollectionUtils.intercalate(issuesProperty.get(), newline).toArray(StringExpression[]::new));
          this.lastIssueText = concat;
          callout.labelTextProperty().bind(concat);

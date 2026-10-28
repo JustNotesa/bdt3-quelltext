@@ -32,6 +32,7 @@ import com.google.common.base.Strings;
 import java.io.File;
 import java.nio.file.Files;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.binding.BooleanExpression;
@@ -145,17 +146,17 @@ public class ConfigurationChangeRequestViewModel implements BdViewModel {
       this.mixin
          .subscribeToDataPointAndRead(
             DriveUnit.INSTANCE.getDataPoints().getConnectedState(),
-            bduConnectedState -> this.driveUnitInApplicationMode.set(bduConnectedState == EConnectedState.APPLICATION)
+            (Consumer<EConnectedState>)(bduConnectedState) -> this.driveUnitInApplicationMode.set(bduConnectedState == EConnectedState.APPLICATION)
          );
       this.mixin
          .subscribeToDataPointAndRead(
             AntiLockBrakeSystem.INSTANCE.getDataPoints().getConnectedState(),
-            absConnectedState -> this.absInApplicationMode.set(absConnectedState == EConnectedState.APPLICATION)
+            (Consumer<EConnectedState>)(absConnectedState) -> this.absInApplicationMode.set(absConnectedState == EConnectedState.APPLICATION)
          );
       this.mixin
          .subscribeToDataPointAndRead(
             DriveUnit.INSTANCE.getDataPoints().getFrontAntiLockBrakeSystemAssembled(),
-            absConfiguredNewValue -> this.absConfigured.set(Boolean.TRUE.equals(absConfiguredNewValue))
+            (Consumer<Boolean>)(absConfiguredNewValue) -> this.absConfigured.set(Boolean.TRUE.equals(absConfiguredNewValue))
          );
    }
 

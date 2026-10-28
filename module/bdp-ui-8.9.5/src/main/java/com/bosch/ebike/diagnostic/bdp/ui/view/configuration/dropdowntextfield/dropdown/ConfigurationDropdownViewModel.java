@@ -21,6 +21,7 @@ import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
@@ -213,7 +214,10 @@ public class ConfigurationDropdownViewModel implements BdViewModel {
          this.setSearchMatches.callOnThread(sortedMatches);
       };
       ListenerHandle.createReadableFor(this.searchTextProperty, updateSearchMatches).subscribe();
-      ListenerHandle.createReadableFor(this.availableConfigurations, updateSearchMatches).subscribe();
+      // availableConfigurations (ListProperty) ist zugleich ObservableValue und ObservableList ->
+      // Bytecode nutzt die ObservableValue-Überladung
+      ObservableValue<ObservableList<ConfigurationItem>> availableConfigurationsValue = this.availableConfigurations;
+      ListenerHandle.createReadableFor(availableConfigurationsValue, updateSearchMatches).subscribe();
    }
 
    private void initTopSearchHeader() {
@@ -284,7 +288,7 @@ public class ConfigurationDropdownViewModel implements BdViewModel {
       }
 
       return Stream.of(matchesPriority1.stream().sorted(), matchesPriority2.stream().sorted(), matchesPriority3.stream().sorted())
-         .flatMap(s -> (Stream<? extends ConfigurationDropdownViewModel.SearchMatch>)s)
+         .flatMap(s -> s)
          .toList();
    }
 

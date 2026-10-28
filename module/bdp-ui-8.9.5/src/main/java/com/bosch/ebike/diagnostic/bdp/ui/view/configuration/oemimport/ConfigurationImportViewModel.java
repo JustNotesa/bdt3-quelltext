@@ -18,6 +18,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javax.inject.Inject;
 
@@ -57,7 +58,7 @@ public class ConfigurationImportViewModel implements BdViewModel {
       this.initTextBinding();
       this.initDefaultActions();
       this.bindFilesWithFileCells();
-      this.containerFiles.addListener(c -> {
+      this.containerFiles.addListener((ListChangeListener<File>) c -> {
          this.bindFilesWithFileCells();
          this.startButtonVisibility.setValue(!c.getList().isEmpty());
          this.cancelButtonVisibility.setValue(!c.getList().isEmpty());

@@ -196,12 +196,18 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DealerReportModel.startSubscriptions$1 var3 = new DealerReportModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((DealerReportModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (invoke(Object,Object))
+      @Override
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -248,7 +254,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DealerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new DealerReportModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -317,7 +323,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
          @NotNull BdLanguage p2,
          @NotNull UnitSystem p3,
          @NotNull Context p4,
-         @Nullable Continuation<? super Pair<ReportData, ? extends Context>> p5
+         @Nullable Continuation<? super Pair<? extends ReportData, ? extends Context>> p5
       ) {
          DealerReportModel.startSubscriptions$2 var6 = new DealerReportModel.startSubscriptions$2(p5);
          var6.L$0 = p1;
@@ -394,11 +400,11 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          DealerReportModel.startSubscriptions$3 var3 = new DealerReportModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Pair<ReportData, ? extends Context> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Pair<? extends ReportData, ? extends Context> p1, @Nullable Continuation<? super Unit> p2) {
          return ((DealerReportModel.startSubscriptions$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
@@ -446,7 +452,7 @@ public final class DealerReportModel extends AbstractReportModel<DealerReportDat
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new DealerReportModel.startSubscriptions$3.$1(this.this$0, this.$data, $completion);
+            return (Continuation<Unit>)(Object)new DealerReportModel.startSubscriptions$3.$1(this.this$0, this.$data, $completion);
          }
 
          @Nullable

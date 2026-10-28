@@ -34,6 +34,7 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import kotlin.Pair;
 import org.jetbrains.annotations.NotNull;
@@ -157,7 +158,7 @@ public class DriveUnitSupportModesController extends ConfigurationDetailsControl
    }
 
    private void registerCompatibleAssistModesListener(ObservableList<AssistModeCheckboxProperty> checkboxProperties) {
-      this.compatibleAssistModes.addListener(change -> {
+      this.compatibleAssistModes.addListener((ListChangeListener<Pair<AssistModeDetails, Boolean>>)change -> {
          while (change.next()) {
             change.getRemoved().stream().forEach(this::onRemoved);
             change.getAddedSubList().stream().forEach(this::onAdded);

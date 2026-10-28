@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyDoubleProperty;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
@@ -56,7 +57,7 @@ public class DiagnosticOverviewView extends BdModuleView<DiagnosticOverviewViewM
 
    @Override
    protected void doInitialize() {
-      this.getViewModel().getComponentTileViewModelList().addListener(obs -> this.createComponentTiles());
+      this.getViewModel().getComponentTileViewModelList().addListener((ListChangeListener<ComponentTile2ViewModel>)obs -> this.createComponentTiles());
       this.getViewModel().enableModuleSwitchProperty().set(true);
       this.getViewModel().statusAreaManagedProperty().set(true);
       this.getViewModel().statusAreaVisibleProperty().set(false);

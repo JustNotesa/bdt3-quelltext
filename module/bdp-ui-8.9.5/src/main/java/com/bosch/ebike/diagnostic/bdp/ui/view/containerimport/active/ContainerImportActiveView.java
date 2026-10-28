@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javafx.application.Platform;
 import javafx.beans.binding.StringBinding;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -96,7 +97,7 @@ public class ContainerImportActiveView extends BdView<ContainerImportActiveViewM
    }
 
    private void registerForListUpdates() {
-      this.viewModel.getContainerImportList().addListener(change -> {
+      this.viewModel.getContainerImportList().addListener((ListChangeListener<ImportContainer>)change -> {
          while (change.next()) {
             change.getRemoved().forEach(this::removeElement);
             change.getAddedSubList().forEach(this::addContainer);

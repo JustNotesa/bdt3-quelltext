@@ -2,6 +2,7 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.settings.productionsettings;
 
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.session.UserAddress.DataPoints.CurrentRole;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.UiParticipantMixin;
+import com.bosch.ebike.diagnostic.common.common.data.RoleType;
 import com.bosch.ebike.diagnostic.common.common.settings.Setting;
 import com.bosch.ebike.diagnostic.common.common.settings.Settings;
 import com.bosch.ebike.diagnostic.common.common.settings.data.ConfigureSource;
@@ -17,6 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javafx.beans.property.ObjectProperty;
@@ -58,7 +60,7 @@ public class ProductionArticleNumberToConfigurationMapping {
       settings.subscribe(Setting.ConfigureSource, it -> this.readCsvIfConditionsMet());
       settings.subscribe(Setting.ConfigurationDbExcelFile, it -> this.readCsvIfConditionsMet());
       settings.subscribe(Setting.ExpandConfigurationSearchByArticleNumber, it -> this.readCsvIfConditionsMet());
-      participantMixin.subscribeToDataPointAndRead(CurrentRole.INSTANCE, roleType -> this.readCsvIfConditionsMet());
+      participantMixin.subscribeToDataPointAndRead(CurrentRole.INSTANCE, (Consumer<RoleType>) roleType -> this.readCsvIfConditionsMet());
       participantMixin.subscribeToDataPointAndRead(CurrentRole.INSTANCE, role -> {
          if (Objects.nonNull(role) && role.isIbd()) {
             this.clearParsingState();

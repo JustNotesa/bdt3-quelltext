@@ -182,7 +182,9 @@ public class LoginViewModel implements BdViewModel {
       this.uiParticipantMixin
          .getBus()
          .rpcAsync(
-            GetObcStatus.INSTANCE, Unit.INSTANCE, result -> result.handle(e -> LOGGER.error("Could not retrieve OBC's status: {}", e), obcStatusConsumer)
+            GetObcStatus.INSTANCE,
+            Unit.INSTANCE,
+            (Consumer<Either<ErrorResult, ObcStatus>>) result -> result.handle(e -> LOGGER.error("Could not retrieve OBC's status: {}", e), obcStatusConsumer)
          );
    }
 

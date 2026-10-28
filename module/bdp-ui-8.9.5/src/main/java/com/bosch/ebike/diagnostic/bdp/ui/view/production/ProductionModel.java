@@ -252,7 +252,8 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ProductionModel.setMainUseCaseToProduction$1(this.this$0, $completion);
+         ProductionModel.setMainUseCaseToProduction$1 var3 = new ProductionModel.setMainUseCaseToProduction$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -321,7 +322,7 @@ public final class ProductionModel extends BdModel {
             this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -370,7 +371,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1(this.this$0, $completion);
+            ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1 var3 = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -454,7 +456,7 @@ public final class ProductionModel extends BdModel {
                this.this$0, $completion
             );
             var3.L$0 = value;
-            return var3;
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -521,12 +523,17 @@ public final class ProductionModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProductionModel.startSubscriptions$1 var3 = new ProductionModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ProductionModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -573,7 +580,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductionModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            ProductionModel.startSubscriptions$1.$1 var3 = new ProductionModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -640,7 +648,7 @@ public final class ProductionModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProductionModel.startSubscriptions$2 var3 = new ProductionModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -692,7 +700,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            ProductionModel.startSubscriptions$2.$1 var3 = new ProductionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -745,7 +754,8 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ProductionModel.startSubscriptions$3(this.this$0, $completion);
+         ProductionModel.startSubscriptions$3 var3 = new ProductionModel.startSubscriptions$3(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -811,12 +821,17 @@ public final class ProductionModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProductionModel.startSubscriptions$4 var3 = new ProductionModel.startSubscriptions$4(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ProductionModel.startSubscriptions$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(@Nullable Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -863,7 +878,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductionModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            ProductionModel.startSubscriptions$4.$1 var3 = new ProductionModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -930,7 +946,7 @@ public final class ProductionModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProductionModel.startSubscriptions$5 var3 = new ProductionModel.startSubscriptions$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -982,7 +998,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductionModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            ProductionModel.startSubscriptions$5.$1 var3 = new ProductionModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable

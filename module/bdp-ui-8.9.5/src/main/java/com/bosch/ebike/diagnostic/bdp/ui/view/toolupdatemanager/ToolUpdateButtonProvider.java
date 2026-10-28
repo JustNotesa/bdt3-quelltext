@@ -17,6 +17,7 @@ import com.bosch.ebike.diagnostic.feature.permissions.api.PermissionsService;
 import com.bosch.ebike.diagnostic.feature.permissions.api.data.Permission;
 import com.google.inject.Inject;
 import de.saxsys.mvvmfx.ViewTuple;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -105,13 +106,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       @NotNull PermissionsService permissionsService,
       @NotNull SystemStateService systemStateService
    ) {
-      Intrinsics.checkNotNullParameter(menuButtonFactory, "menuButtonFactory");
-      Intrinsics.checkNotNullParameter(menu, "menu");
-      Intrinsics.checkNotNullParameter(viewLoader, "viewLoader");
-      Intrinsics.checkNotNullParameter(permissionsService, "permissionsService");
-      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
-      IService[] var6 = new IService[]{permissionsService, systemStateService};
-      super(CollectionsKt.listOf(var6));
+      super(CollectionsKt.listOf(checkConstructorParameters(menuButtonFactory, menu, viewLoader, permissionsService, systemStateService)));
       this.menuButtonFactory = menuButtonFactory;
       this.menu = menu;
       this.viewLoader = viewLoader;
@@ -120,6 +115,27 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       this.TOOL_UPDATE_META_BUTTON_SORT_ORDER = 5;
       this.mayUpdateBdp = new SimpleBooleanProperty(true);
       this.isLoggedIn = new SimpleBooleanProperty(true);
+   }
+
+   /**
+    * Die null-Prüfungen der Konstruktor-Parameter stehen im Bytecode vor dem Aufruf
+    * des Super-Konstruktors, in Java muss der super()-Aufruf aber die erste Anweisung
+    * sein. Der Hilfsaufruf wird deshalb als super()-Argument ausgewertet und hält so
+    * die Reihenfolge (Prüfen, Array anlegen, listOf, super) bei.
+    */
+   private static IService[] checkConstructorParameters(
+      BdMenuButtonFactory menuButtonFactory,
+      Menu menu,
+      BdFluentViewLoader viewLoader,
+      PermissionsService permissionsService,
+      SystemStateService systemStateService
+   ) {
+      Intrinsics.checkNotNullParameter(menuButtonFactory, "menuButtonFactory");
+      Intrinsics.checkNotNullParameter(menu, "menu");
+      Intrinsics.checkNotNullParameter(viewLoader, "viewLoader");
+      Intrinsics.checkNotNullParameter(permissionsService, "permissionsService");
+      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
+      return new IService[]{permissionsService, systemStateService};
    }
 
    public final int getTOOL_UPDATE_META_BUTTON_SORT_ORDER() {
@@ -144,7 +160,8 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       BdMenuButton updateButton = this.menuButtonFactory
          .createButton(MenuItem.TOOL_UPDATE, this.TOOL_UPDATE_META_BUTTON_SORT_ORDER, "btnToolUpdate", null, null, visibilityBinding);
       updateButton.graphicProperty().setValue(viewTuple.getView());
-      ListenerHandle.createReadableFor(this.isLoggedIn, ToolUpdateButtonProvider::createUpdateButton$lambda$0).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.isLoggedIn, (Consumer<Boolean>)(loggedIn) -> createUpdateButton$lambda$0(updateButton, this, loggedIn))
+         .readAndSubscribe();
       this.menu.addMetaNavigationItem(updateButton);
    }
 
@@ -234,12 +251,18 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ToolUpdateButtonProvider.doInit$1 var3 = new ToolUpdateButtonProvider.doInit$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ToolUpdateButtonProvider.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -286,7 +309,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ToolUpdateButtonProvider.doInit$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new ToolUpdateButtonProvider.doInit$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -353,12 +376,18 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ToolUpdateButtonProvider.doInit$2 var3 = new ToolUpdateButtonProvider.doInit$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ToolUpdateButtonProvider.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -405,7 +434,7 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ToolUpdateButtonProvider.doInit$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new ToolUpdateButtonProvider.doInit$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

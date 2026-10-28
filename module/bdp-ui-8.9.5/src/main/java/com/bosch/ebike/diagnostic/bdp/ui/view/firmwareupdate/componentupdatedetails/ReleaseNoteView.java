@@ -3,6 +3,7 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdatedet
 import com.bosch.ebike.diagnostic.base.ui.control.BdLabel;
 import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdView;
 import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -22,7 +23,7 @@ public class ReleaseNoteView extends BdView<ReleaseNoteViewModel> {
    @Override
    protected void doInitialize() {
       this.viewModel.updateVersionProperty().assign(this.txtUpdateVersionLabel);
-      this.viewModel.releaseNotesEntries().addListener(c -> {
+      this.viewModel.releaseNotesEntries().addListener((ListChangeListener<ReleaseNoteViewModel.ReleaseNote>) c -> {
          while (c.next()) {
             c.getAddedSubList().forEach(this::createReleaseNoteItem);
          }

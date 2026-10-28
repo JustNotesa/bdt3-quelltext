@@ -27,8 +27,10 @@ import com.bosch.ebike.diagnostic.service.bes3.Bes3BusBikeInformationService;
 import com.bosch.ebike.diagnostic.service.bes3.bikeflash.api.Bes3BikeUpdate;
 import com.bosch.ebike.diagnostic.service.bes3.bikeflash.api.BikeFlashService;
 import com.bosch.ebike.diagnostic.service.bes3.bikeflash.api.BikeFlashUploadArgs.ConfigurationContainers;
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javax.inject.Inject;
@@ -113,7 +115,7 @@ public class TimeDateSyncStarter implements Initializable {
             .rpcAsync(
                ReadCloudDateTime.INSTANCE,
                Unit.INSTANCE,
-               result -> result.observeLeft(EitherUtils.log(LOGGER, "Could not get dateTime container"))
+               (Consumer<Either<ErrorResult, OffsetDateTime>>)result -> result.observeLeft(EitherUtils.log(LOGGER, "Could not get dateTime container"))
                   .andThen(
                      systemTime -> {
                         Long lastStoredTimeResetNonce = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getLastStoredTimeResetNonce());

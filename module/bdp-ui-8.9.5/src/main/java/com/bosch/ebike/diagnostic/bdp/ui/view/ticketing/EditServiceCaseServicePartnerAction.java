@@ -97,7 +97,7 @@ public final class EditServiceCaseServicePartnerAction extends BaseServiceCaseAc
    @Override
    public void action() {
       BdPopupControl popup = this.getPopupProvider()
-         .getServiceCaseCreate(this.getZipFileNameProperty().getValue(), UseCase.SP_UPDATE, EditServiceCaseServicePartnerAction::action$lambda$0);
+         .getServiceCaseCreate(this.getZipFileNameProperty().getValue(), UseCase.SP_UPDATE, it -> EditServiceCaseServicePartnerAction.action$lambda$0(this, it));
       popup.show();
    }
 
@@ -157,9 +157,13 @@ public final class EditServiceCaseServicePartnerAction extends BaseServiceCaseAc
          this.$submittingAttachmentPopup = $submittingAttachmentPopup;
       }
 
-      public final void invoke(@NotNull Either<ErrorResult, Pair<SubscribableProgress, URI>> either) {
+      // Kotlin: void invoke(Either) + Bruecke Object invoke(Object); in Java zusammengefasst
+      @NotNull
+      @Override
+      public final Unit invoke(@NotNull Either<ErrorResult, Pair<? extends SubscribableProgress, ? extends URI>> either) {
          Intrinsics.checkNotNullParameter(either, "either");
-         this.this$0.handleInitiateServiceCaseResult(this.$submittingAttachmentPopup, either);
+         this.this$0.handleInitiateServiceCaseResult(this.$submittingAttachmentPopup, (Either)either);
+         return Unit.INSTANCE;
       }
    }
 }
