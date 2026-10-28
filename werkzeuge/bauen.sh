@@ -9,7 +9,7 @@ set -e
 HIER="$(cd "$(dirname "$0")" && pwd)"
 PROJEKT="$(cd "$HIER/.." && pwd)"
 LIB="$(cd "$PROJEKT/../../entpackt/app/lib" && pwd)"
-# JDK suchen: Java 17 bevorzugt, sonst ein neueres (übersetzt wird ohnehin mit --release 17)
+# JDK suchen: Java 17 bevorzugt, sonst ein neueres (übersetzt wird ohnehin mit --release 17 --enable-preview)
 JDK=""
 for k in /opt/homebrew/opt/openjdk@17/bin "$(/usr/libexec/java_home -v 17 2>/dev/null)/bin" \
          "$(/usr/libexec/java_home -v 21 2>/dev/null)/bin" /opt/homebrew/opt/openjdk/bin; do
@@ -17,7 +17,7 @@ for k in /opt/homebrew/opt/openjdk@17/bin "$(/usr/libexec/java_home -v 17 2>/dev
 done
 [ -n "$JDK" ] || { echo "FEHLER: kein javac gefunden (Java 17 oder neuer nötig)" >&2; exit 2; }
 NIEDRIG="$HOME/.claude/tools/niedrig.sh"; [ -x "$NIEDRIG" ] || NIEDRIG=""
-JAVAC_OPT=(-J-Duser.language=en -J-Duser.country=US -nowarn -encoding UTF-8 -proc:none -parameters -g -Xmaxerrs 100000 --release 17)
+JAVAC_OPT=(-J-Duser.language=en -J-Duser.country=US -nowarn -encoding UTF-8 -proc:none -parameters -g -Xmaxerrs 100000 --release 17 --enable-preview)
 
 # Fremdbibliotheken (ohne Bosch-Jars, ohne leere JavaFX-Platzhalter)
 FREMD=""
