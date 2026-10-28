@@ -253,9 +253,9 @@ public final class BikeSessionService extends AbstractService {
       this.brcBikeId = this.sessionMixin.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBikeId());
       this.bduBikeId = this.sessionMixin.getBus().read(DriveUnit.INSTANCE.getDataPoints().getBikeId());
       this.update();
-      this.sessionMixin.subscribeToDataPoint(Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut(), BikeSessionService::doInit$lambda$1);
-      this.sessionMixin.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getBikeId(), BikeSessionService::doInit$lambda$2);
-      this.sessionMixin.subscribeToDataPoint(DriveUnit.INSTANCE.getDataPoints().getBikeId(), BikeSessionService::doInit$lambda$3);
+      this.sessionMixin.subscribeToDataPoint(Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut(), lp$0 -> BikeSessionService.doInit$lambda$1(this, (Boolean)lp$0));
+      this.sessionMixin.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getBikeId(), lp$0 -> BikeSessionService.doInit$lambda$2(this, (java.util.UUID)lp$0));
+      this.sessionMixin.subscribeToDataPoint(DriveUnit.INSTANCE.getDataPoints().getBikeId(), lp$0 -> BikeSessionService.doInit$lambda$3(this, (java.util.UUID)lp$0));
    }
 
    @Override

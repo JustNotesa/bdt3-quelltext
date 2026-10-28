@@ -25,6 +25,11 @@ public final class RemoteControlProductCodeTypeVariantMapper extends AbstractPro
    public static final RemoteControlProductCodeTypeVariantMapper INSTANCE = new RemoteControlProductCodeTypeVariantMapper();
 
    private RemoteControlProductCodeTypeVariantMapper() {
+      super(init$args$0(), TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0() {
       Pair[] var1 = new Pair[]{
          TuplesKt.to("BRC3600", TYPE_VARIANT.REMOTE_CONTROL_BRC3600),
          TuplesKt.to("BRC3100", TYPE_VARIANT.REMOTE_CONTROL_BRC3100),
@@ -32,6 +37,6 @@ public final class RemoteControlProductCodeTypeVariantMapper extends AbstractPro
       };
       Stream var10001 = Stream.of(var1);
       Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BRC3600\" to TYPE_VA\u2026.REMOTE_CONTROL_BRC3800))");
-      super(var10001, TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN);
+      return (T)(var10001);
    }
 }

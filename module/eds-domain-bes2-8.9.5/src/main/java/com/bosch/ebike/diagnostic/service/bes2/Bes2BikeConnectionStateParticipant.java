@@ -45,11 +45,12 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
 
    @Inject
    private Bes2BikeConnectionStateParticipant(Bes2BikeConnectionStateService delegate) {
-      AddressBook var10001 = Bes2BikeConnectionState.INSTANCE;
-      Bes2BikeConnectionState.DataPoints[] var2 = new Bes2BikeConnectionState.DataPoints[]{
-         Bes2BikeConnectionState.DataPoints.Bes2Bike.INSTANCE, Bes2BikeConnectionState.DataPoints.Bes2Pid.INSTANCE
-      };
-      super(var10001, CollectionsKt.listOf(var2));
+      super(
+         Bes2BikeConnectionState.INSTANCE,
+         (java.util.List)CollectionsKt.listOf(
+            new Bes2BikeConnectionState.DataPoints[]{Bes2BikeConnectionState.DataPoints.Bes2Bike.INSTANCE, Bes2BikeConnectionState.DataPoints.Bes2Pid.INSTANCE}
+         )
+      );
       this.delegate = delegate;
    }
 
@@ -60,7 +61,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, Bes2BikeConnectionStateParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> Bes2BikeConnectionStateParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(Bes2BikeConnectionStateParticipant this$0) {
@@ -120,7 +121,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeConnectionStateParticipant.doInit$1$1 var3 = new Bes2BikeConnectionStateParticipant.doInit$1$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -146,6 +147,12 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       d2 = {"<anonymous>", "", "it", ""}
    )
    static final class doInit$1$2 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Boolean p1, Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
+      }
+
       int label;
       boolean Z$0;
       final Bes2BikeConnectionStateParticipant this$0;
@@ -175,7 +182,7 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeConnectionStateParticipant.doInit$1$2 var3 = new Bes2BikeConnectionStateParticipant.doInit$1$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

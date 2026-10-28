@@ -624,7 +624,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new DiagnosticDetailsSourceBes3.getDetailsFlow$1(this.this$0, this.$base, $completion);
+         return (Continuation<Unit>)(Object)new DiagnosticDetailsSourceBes3.getDetailsFlow$1(this.this$0, this.$base, $completion);
       }
 
       @Nullable

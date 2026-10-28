@@ -197,7 +197,7 @@ public final class BctOverviewModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BctOverviewModel.createServiceCase$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new BctOverviewModel.createServiceCase$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -263,7 +263,7 @@ public final class BctOverviewModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOverviewModel.startSubscriptions$1 var3 = new BctOverviewModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -315,7 +315,7 @@ public final class BctOverviewModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOverviewModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOverviewModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -323,6 +323,12 @@ public final class BctOverviewModel extends BdModel {
             return ((BctOverviewModel.startSubscriptions$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
+      // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
+      @Override
+      public Object invoke(Boolean p1, Continuation<? super Unit> p2) {
+         return this.invoke((boolean)p1, p2);
+      }
+
    }
 
    @DebugMetadata(
@@ -382,7 +388,7 @@ public final class BctOverviewModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOverviewModel.startSubscriptions$2 var3 = new BctOverviewModel.startSubscriptions$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -434,7 +440,7 @@ public final class BctOverviewModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOverviewModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOverviewModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -442,6 +448,12 @@ public final class BctOverviewModel extends BdModel {
             return ((BctOverviewModel.startSubscriptions$2.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
+      // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
+      @Override
+      public Object invoke(Boolean p1, Continuation<? super Unit> p2) {
+         return this.invoke((boolean)p1, p2);
+      }
+
    }
 
    @DebugMetadata(
@@ -501,7 +513,7 @@ public final class BctOverviewModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOverviewModel.startSubscriptions$3 var3 = new BctOverviewModel.startSubscriptions$3(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -553,7 +565,7 @@ public final class BctOverviewModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOverviewModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOverviewModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -561,6 +573,12 @@ public final class BctOverviewModel extends BdModel {
             return ((BctOverviewModel.startSubscriptions$3.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
+      // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
+      @Override
+      public Object invoke(Boolean p1, Continuation<? super Unit> p2) {
+         return this.invoke((boolean)p1, p2);
+      }
+
    }
 
    @DebugMetadata(
@@ -620,7 +638,7 @@ public final class BctOverviewModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOverviewModel.startSubscriptions$4 var3 = new BctOverviewModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -673,7 +691,7 @@ public final class BctOverviewModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOverviewModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOverviewModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -725,7 +743,7 @@ public final class BctOverviewModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BctOverviewModel.updateServiceCase$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new BctOverviewModel.updateServiceCase$1(this.this$0, $completion);
       }
 
       @Nullable

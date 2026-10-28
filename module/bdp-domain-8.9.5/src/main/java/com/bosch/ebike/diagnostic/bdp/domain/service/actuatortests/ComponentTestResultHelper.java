@@ -302,6 +302,23 @@ public final class ComponentTestResultHelper {
          return createComponentTestResultList$default(this, componentTestList, null, 2, null);
       }
 
+      // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz Companion::createComponentTestResult (fehlte im Decompilat)
+      static final class createComponentTestResultList$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+         createComponentTestResultList$1(Object p0) {
+            super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTestResultHelper.Companion.class, "createComponentTestResult", "createComponentTestResult(Lcom/bosch/ebike/diagnostic/bdp/domain/service/actuatortests/ComponentTest;)Lcom/bosch/ebike/diagnostic/bdp/domain/service/actuatortests/ComponentTestResult;", 0);
+         }
+
+         public final com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTestResult invoke(com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTest p0) {
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+            return ((com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTestResultHelper.Companion)this.receiver).createComponentTestResult(p0);
+         }
+
+         // Brückenmethode wie im Kotlin-Bytecode
+         public Object invoke(Object p1) {
+            return this.invoke((com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTest)p1);
+         }
+      }
+
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
       }

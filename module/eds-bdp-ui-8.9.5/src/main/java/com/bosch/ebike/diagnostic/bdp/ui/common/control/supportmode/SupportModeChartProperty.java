@@ -19,7 +19,7 @@ public class SupportModeChartProperty {
    private final IntegerProperty biggestValue = new SimpleIntegerProperty(0);
 
    public SupportModeChartProperty() {
-      this.items.addListener(c -> this.updateBiggestValueProperty());
+      this.items.addListener((javafx.collections.ListChangeListener<Object>) c -> this.updateBiggestValueProperty());
    }
 
    private void updateBiggestValueProperty() {

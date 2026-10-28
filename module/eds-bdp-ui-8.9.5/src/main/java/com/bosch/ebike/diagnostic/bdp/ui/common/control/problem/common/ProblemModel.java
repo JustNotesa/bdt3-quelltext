@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.common.control.problem.common;
 
+import java.util.function.Consumer;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.Diagnosable;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Component;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BikeComponentIssue;
@@ -174,7 +175,7 @@ public final class ProblemModel extends BdModel {
          UiParticipantMixin var10000 = this.mixin;
          Component var10001 = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);
-         var10000.subscribeToDataPointAndReadFromUi(var10001.getDataPoints().getIssues(), ProblemModel::startSubscriptions$lambda$1$lambda$0);
+         var10000.subscribeToDataPointAndReadFromUi(var10001.getDataPoints().getIssues(), (Consumer<List<BikeComponentIssue>>)issues -> startSubscriptions$lambda$1$lambda$0(this, issues));
       }
 
       if (this.bes2Component != null) {
@@ -251,7 +252,7 @@ public final class ProblemModel extends BdModel {
          Bes2BikeInformationService var10000 = this.bes2BikeInformationService;
          Bes2Component var10001 = this.bes2Component;
          Intrinsics.checkNotNull(this.bes2Component);
-         var10000.getInformationService(var10001).clearErrorMemory().handle(ProblemModel::deleteIssues$lambda$6, ProblemModel::deleteIssues$lambda$7);
+         var10000.getInformationService(var10001).clearErrorMemory().handle(it -> deleteIssues$lambda$6(onError, it), it -> deleteIssues$lambda$7(onSuccess, it));
       } else {
          onError.run();
       }
@@ -354,12 +355,18 @@ public final class ProblemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProblemModel.startSubscriptions$1 var3 = new ProblemModel.startSubscriptions$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((ProblemModel.startSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
    }
 
@@ -379,7 +386,7 @@ public final class ProblemModel extends BdModel {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", "", "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/common/BikeComponentIssue;"}
    )
-   static final class startSubscriptions$3$1 extends SuspendLambda implements Function2<List<? extends BikeComponentIssue>, Continuation<? super Unit>, Object> {
+   static final class startSubscriptions$3$1 extends SuspendLambda implements Function2<List<BikeComponentIssue>, Continuation<? super Unit>, Object> {
       int label;
       Object L$0;
       final ProblemModel this$0;
@@ -409,7 +416,7 @@ public final class ProblemModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ProblemModel.startSubscriptions$3$1 var3 = new ProblemModel.startSubscriptions$3$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

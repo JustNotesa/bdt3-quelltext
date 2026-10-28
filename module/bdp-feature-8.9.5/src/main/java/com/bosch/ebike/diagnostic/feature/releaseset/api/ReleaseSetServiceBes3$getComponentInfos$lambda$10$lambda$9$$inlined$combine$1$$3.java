@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super Sequence<? extends Pair<? extends Component, ? extends IdentificationData>>>, Pair<? extends Component, ? extends IdentificationData>[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super Sequence<? extends Pair<? extends Component, ? extends IdentificationData>>>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

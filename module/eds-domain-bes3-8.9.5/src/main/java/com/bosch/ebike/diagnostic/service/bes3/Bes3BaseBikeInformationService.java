@@ -161,9 +161,7 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       Intrinsics.checkNotNullParameter(bas, "bas");
       Intrinsics.checkNotNullParameter(bhu, "bhu");
       Intrinsics.checkNotNullParameter(bcm, "bcm");
-      Collection var10001 = additionalDependencies;
-      Object[] var11 = new IService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bas, bhu, bcm};
-      super(CollectionsKt.plus(var10001, CollectionsKt.listOf(var11)));
+      super(CollectionsKt.plus(additionalDependencies, CollectionsKt.listOf(new IService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bas, bhu, bcm})));
       this.bike = bike;
       this.brc = brc;
       this.bdu = bdu;

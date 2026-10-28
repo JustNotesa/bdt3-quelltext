@@ -111,6 +111,7 @@ public final class CffParserImpl implements CffParser {
       var3 = var3;
       Either var9;
       if (Files.isRegularFile(var2, Arrays.copyOf(var3, var3.length))) {
+         Either var7;
          try {
             String var10000 = PathsKt.getExtension(filePath).toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
@@ -133,21 +134,21 @@ public final class CffParserImpl implements CffParser {
       return var9;
    }
 
-   private final CffContainer parseCff2(Path filePath) {
-      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, CffParserImpl::parseCff2$lambda$0);
+   private final CffContainer parseCff2(Path filePath) throws Exception {
+      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff2$lambda$0(this, (java.nio.file.FileSystem)lp$0));
       Ebike metaData = (Ebike)var2.component1();
       Map absInfoData = (Map)var2.component2();
       return new Cff2Container(this.zipFileHelper, filePath, metaData, absInfoData);
    }
 
-   private final CffContainer parseCff3(Path filePath) {
-      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, CffParserImpl::parseCff3$lambda$1);
+   private final CffContainer parseCff3(Path filePath) throws Exception {
+      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff3$lambda$1(this, (java.nio.file.FileSystem)lp$0));
       com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike metaData = (com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike)var2.component1();
       Map absInfoData = (Map)var2.component2();
       return new Cff3Container(this.zipFileHelper, filePath, metaData, absInfoData);
    }
 
-   private final BasVariantInfo parseAbsData(FileSystem $this$parseAbsData, AbsMetaInfo metaInfo) {
+   private final BasVariantInfo parseAbsData(FileSystem $this$parseAbsData, AbsMetaInfo metaInfo) throws Exception {
       byte[] encryptedBytes = Files.readAllBytes($this$parseAbsData.getPath(metaInfo.getFileName()));
       CffCrypto var10000 = CffCrypto.INSTANCE;
       Intrinsics.checkNotNullExpressionValue(encryptedBytes, "encryptedBytes");
@@ -161,7 +162,7 @@ public final class CffParserImpl implements CffParser {
       return (BasVariantInfo)var7;
    }
 
-   private final Map<AbsMetaInfo, BasVariantInfo> getAllAbsVariantInfo(List<AbsMetaInfo> metaInfos, FileSystem fs) {
+   private final Map<AbsMetaInfo, BasVariantInfo> getAllAbsVariantInfo(List<AbsMetaInfo> metaInfos, FileSystem fs) throws Exception {
       Iterable $this$groupBy$iv = metaInfos;
       int $i$f$groupBy = 0;
       Iterable $this$flatMapTo$iv$iv = $this$groupBy$iv;
@@ -239,7 +240,7 @@ public final class CffParserImpl implements CffParser {
       return MapsKt.toMap(destination$iv$ivx);
    }
 
-   private static final Pair parseCff2$lambda$0(CffParserImpl this$0, FileSystem fs) {
+   private static final Pair parseCff2$lambda$0(CffParserImpl this$0, FileSystem fs) throws Exception {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Path metaFilePath = fs.getPath(META_XML);
       Object var10000 = cff2Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
@@ -251,7 +252,7 @@ public final class CffParserImpl implements CffParser {
       return TuplesKt.to(data, absInfo);
    }
 
-   private static final Pair parseCff3$lambda$1(CffParserImpl this$0, FileSystem fs) {
+   private static final Pair parseCff3$lambda$1(CffParserImpl this$0, FileSystem fs) throws Exception {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Path metaFilePath = fs.getPath(META_XML);
       Object var10000 = cff3Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
@@ -263,7 +264,14 @@ public final class CffParserImpl implements CffParser {
       return TuplesKt.to(data, absInfo);
    }
 
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    static {
+      // Kotlin: geprüfte Ausnahmen unverändert weiterwerfen (wie im Bytecode, ohne Umhüllung)
+      try {
       Class[] schemaFactory = new Class[]{Ebike.class};
       cff2Unmarshaller = JAXBContext.newInstance(schemaFactory).createUnmarshaller();
       schemaFactory = new Class[]{com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike.class};
@@ -277,6 +285,9 @@ public final class CffParserImpl implements CffParser {
       cff2Unmarshaller.setSchema(cff2Schema);
       cff3Unmarshaller.setSchema(cff3Schema);
       basVariantUnmarshaller.setSchema(basVariantSchema);
+      } catch (Throwable $t) {
+         throw CffParserImpl.<RuntimeException>sneakyThrow($t);
+      }
    }
 
    @Metadata(

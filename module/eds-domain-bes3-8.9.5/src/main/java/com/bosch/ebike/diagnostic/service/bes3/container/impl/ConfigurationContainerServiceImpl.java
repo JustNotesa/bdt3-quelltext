@@ -335,7 +335,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       try {
          int $i$a$$safe$ConfigurationContainerServiceImpl$buildConfigurationContainerForBackup$1 = 0;
          Either var12 = this.createPayload(component, config)
-            .mapRight(ConfigurationContainerServiceImpl::buildConfigurationContainerForBackup$lambda$1$lambda$0);
+            .mapRight(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainerForBackup$lambda$1$lambda$0(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026es\n      totalBytes\n    }");
          return var12;
       } catch (InterruptedException e$iv) {
@@ -366,7 +366,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Either var6;
       try {
          int $i$a$$safe$ConfigurationContainerServiceImpl$buildConfigurationContainer$1 = 0;
-         Either var12 = this.createPayload(component, config).andThen(ConfigurationContainerServiceImpl::buildConfigurationContainer$lambda$7$lambda$6);
+         Either var12 = this.createPayload(component, config).andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026)\n        }\n      }\n    }");
          return var12;
       } catch (InterruptedException e$iv) {
@@ -675,7 +675,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          .filter(ConfigurationContainerServiceImpl::addDuDataPoints$lambda$10)
          .limit(4L);
       var11 = c.getActiveAssistModes();
-      Stream var20 = brcAssistModes.map(ConfigurationContainerServiceImpl::addDuDataPoints$lambda$11);
+      Stream var20 = brcAssistModes.map(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPoints$lambda$11((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.AssistModeData)lp$0));
       Intrinsics.checkNotNullExpressionValue(var20, "brcAssistModes.map { obj\u2026idInProductionContainer }");
       this.addDataPoint(dataPoints, var11, DriveUnit.createPaddedAssistModeIdentifierArray(var20));
       Semver targetDuSwVersion = this.getTargetDuSwVersion(componentVersions, config.getProductionContainer());
@@ -778,11 +778,11 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          .collect(Collectors.toList());
       com.bosch.ebike.bes3.messagebus.ArrayOf8AssistModeIdentifier.Builder assistModesLowerBuilder = ArrayOf8AssistModeIdentifier.newBuilder();
       Stream assistModesLower = bduAssistModes.stream().limit(8L);
-      assistModesLower.forEach(ConfigurationContainerServiceImpl::addDuDataPointsWithoutProductionContainer$lambda$15);
+      assistModesLower.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithoutProductionContainer$lambda$15(assistModesLowerBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
       this.addDataPoint(dataPoints, c.getRequiredAssistModesLower(), assistModesLowerBuilder.build());
       com.bosch.ebike.bes3.messagebus.ArrayOf8AssistModeIdentifier.Builder assistModesHigherBuilder = ArrayOf8AssistModeIdentifier.newBuilder();
       Stream assistModesHigher = bduAssistModes.stream().skip(8L);
-      assistModesHigher.forEach(ConfigurationContainerServiceImpl::addDuDataPointsWithoutProductionContainer$lambda$16);
+      assistModesHigher.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithoutProductionContainer$lambda$16(assistModesHigherBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
       this.addDataPoint(dataPoints, c.getOemBrandIdentifier(), String30Message.newBuilder().setValue(brandIdentifier).build());
       this.addDataPoint(dataPoints, c.getOemBrandName(), String30Message.newBuilder().setValue(brandName).build());
       EConnectModuleReadiness var10000 = config.getConfiguration().getConnectModuleReadiness();
@@ -883,16 +883,16 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             .getAssistModes()
             .stream()
             .filter(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$18)
-            .flatMap(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$19)
-            .map(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$20)
+            .flatMap(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$19(productionContainer, lp$0))
+            .map(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$20((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.AssistMode)lp$0))
             .collect(Collectors.toList());
          com.bosch.ebike.bes3.messagebus.ArrayOf8AssistModeIdentifier.Builder assistModesLowerBuilder = ArrayOf8AssistModeIdentifier.newBuilder();
          Stream assistModesLower = bduAssistModes.stream().limit(8L);
-         assistModesLower.forEach(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$21);
+         assistModesLower.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$21(assistModesLowerBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
          this.addDataPoint(dataPoints, c.getRequiredAssistModesLower(), assistModesLowerBuilder.build());
          com.bosch.ebike.bes3.messagebus.ArrayOf8AssistModeIdentifier.Builder assistModesHigherBuilder = ArrayOf8AssistModeIdentifier.newBuilder();
          Stream assistModesHigher = bduAssistModes.stream().skip(8L);
-         assistModesHigher.forEach(ConfigurationContainerServiceImpl::addDuDataPointsWithProductionContainer$lambda$22);
+         assistModesHigher.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$22(assistModesHigherBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
          this.addDataPoint(dataPoints, c.getOemBrandIdentifier(), String30Message.newBuilder().setValue(productionContainer.getContainerBrandId()).build());
          this.addDataPoint(dataPoints, c.getOemBrandName(), String30Message.newBuilder().setValue(productionContainer.getContainerBrandName()).build());
          EConnectModuleReadiness var10000 = config.getConfiguration().getConnectModuleReadiness();
@@ -938,7 +938,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       }
 
       Either targetDuFirmware = var6;
-      var6 = targetDuFirmware.mapRight(ConfigurationContainerServiceImpl::getTargetDuSwVersion$lambda$24).orElse(duVersions.getSoftwareVersion());
+      var6 = targetDuFirmware.mapRight(lp$0 -> ConfigurationContainerServiceImpl.getTargetDuSwVersion$lambda$24((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0)).orElse(duVersions.getSoftwareVersion());
       Intrinsics.checkNotNullExpressionValue(var6, "targetDuFirmware.mapRigh\u2026Versions.softwareVersion)");
       return var6;
    }
@@ -1015,11 +1015,11 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       if (messageData != null) {
          LOGGER.info(
             "{} = {}",
-            ByteUtils.lazyString(ConfigurationContainerServiceImpl::logDataPointInfo$lambda$25),
-            ByteUtils.lazyString(ConfigurationContainerServiceImpl::logDataPointInfo$lambda$26)
+            ByteUtils.lazyString(() -> ConfigurationContainerServiceImpl.logDataPointInfo$lambda$25(dataPoint)),
+            ByteUtils.lazyString(() -> ConfigurationContainerServiceImpl.logDataPointInfo$lambda$26(messageData))
          );
       } else {
-         LOGGER.info("{}", ByteUtils.lazyString(ConfigurationContainerServiceImpl::logDataPointInfo$lambda$27));
+         LOGGER.info("{}", ByteUtils.lazyString(() -> ConfigurationContainerServiceImpl.logDataPointInfo$lambda$27(dataPoint)));
       }
    }
 
@@ -1077,7 +1077,7 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       byte[] certificateChain = (byte[])var3.component2();
       Intrinsics.checkNotNullExpressionValue($payloadBytes, "payloadBytes");
       return this$0.buildOverallContainer($headerBytes, $payloadBytes, signatureBytes, certificateChain)
-         .andThen(ConfigurationContainerServiceImpl::buildConfigurationContainer$lambda$7$lambda$6$lambda$5$lambda$4);
+         .andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6$lambda$5$lambda$4(this$0, lp$0));
    }
 
    private static final Either buildConfigurationContainer$lambda$7$lambda$6(ConfigurationContainerServiceImpl this$0, byte[] payloadBytes) {
@@ -1086,8 +1086,8 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       byte[] headerBytes = this$0.createHeader(payloadBytes);
       return this$0.securityModuleDriverProvider
          .get()
-         .andThen(ConfigurationContainerServiceImpl::buildConfigurationContainer$lambda$7$lambda$6$lambda$3)
-         .andThen(ConfigurationContainerServiceImpl::buildConfigurationContainer$lambda$7$lambda$6$lambda$5);
+         .andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6$lambda$3(this$0, headerBytes, payloadBytes, lp$0))
+         .andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6$lambda$5(this$0, headerBytes, payloadBytes, (kotlin.Pair)lp$0));
    }
 
    private static final boolean calculateChecksum$lambda$8(byte[] signature) {

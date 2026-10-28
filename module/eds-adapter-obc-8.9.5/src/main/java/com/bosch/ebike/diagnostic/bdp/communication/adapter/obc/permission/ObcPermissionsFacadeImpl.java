@@ -105,6 +105,7 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
             var28 = null;
          }
 
+         Set var32;
          label38: {
             BdpPermissionsDto var29 = var28.getPermissionsForGroups();
             if (var29 != null) {
@@ -131,7 +132,7 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
                      }
                   }
 
-                  var32 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                  var32 = CollectionsKt.toSet((Iterable)destination$iv$iv);
                   if (var32 != null) {
                      break label38;
                   }
@@ -145,19 +146,21 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
          Either var33 = Either.right(new Permissions(var23));
          Intrinsics.checkNotNullExpressionValue(var33, "right(actual())");
          var22 = var33;
-      } catch (InterruptedException e$iv$iv) {
+      } catch (Throwable e$iv$iv) {
+ if (e$iv$iv instanceof InterruptedException) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
          Either var27 = Either.left(new Interrupted(msg$iv$iv));
          Intrinsics.checkNotNullExpressionValue(var27, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
          var22 = var27;
-      } catch (Throwable e$iv$iv) {
+      } else {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
          Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
          var22 = var10000;
       }
+}
 
       return var22;
    }

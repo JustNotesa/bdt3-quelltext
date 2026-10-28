@@ -67,10 +67,16 @@ public final class ComponentTestResult {
    }
 
    public ComponentTestResult(@NotNull ComponentTestResult componentTestResult) {
+      this(init$check(componentTestResult).component, init$args(componentTestResult));
+   }
+
+   private static ComponentTestResult init$check(ComponentTestResult componentTestResult) {
       Intrinsics.checkNotNullParameter(componentTestResult, "componentTestResult");
+      return componentTestResult;
+   }
+
+   private static List init$args(ComponentTestResult componentTestResult) {
       Iterable $this$map$iv = componentTestResult.actuatorTestResults;
-      Component var12 = componentTestResult.component;
-      ComponentTestResult var11 = this;
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -83,8 +89,7 @@ public final class ComponentTestResult {
          var13.add(it.getDeepCopy());
       }
 
-      List var14 = (List)destination$iv$iv;
-      var11./* $VF: Unable to resugar constructor */<init>(var12, var14);
+      return (List)destination$iv$iv;
    }
 
    @Nullable

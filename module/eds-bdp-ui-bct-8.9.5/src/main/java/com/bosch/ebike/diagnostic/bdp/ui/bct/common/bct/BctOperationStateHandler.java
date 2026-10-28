@@ -109,6 +109,18 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class BctOperationStateHandler extends AbstractUiService implements UserActionListener {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_MEMORY_FAULT.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_WATCHDOG_RESET.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final BctOperationStateHandler.Companion Companion = new BctOperationStateHandler.Companion(null);
    @NotNull
@@ -218,8 +230,8 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          this.getScope()
       );
       this.eventPublisher.registerForUserActionEvents(this);
-      this.operationStatus.addListener(BctOperationStateHandler::doInit$lambda$1);
-      this.bctProtocolError.addListener(BctOperationStateHandler::doInit$lambda$2);
+      this.operationStatus.addListener((var1, oldStatus, newStatus) -> BctOperationStateHandler.doInit$lambda$1(this, var1, oldStatus, newStatus));
+      this.bctProtocolError.addListener((var1, var2, newError) -> BctOperationStateHandler.doInit$lambda$2(this, var1, var2, newError));
    }
 
    private final void doNecessaryNavigationJumps(MenuItem jumpToItem, BctDomainElement bctDomainElement) {
@@ -531,7 +543,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOperationStateHandler.doInit$1 var3 = new BctOperationStateHandler.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -583,7 +595,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOperationStateHandler.doInit$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOperationStateHandler.doInit$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -650,7 +662,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctOperationStateHandler.doInit$3 var3 = new BctOperationStateHandler.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -702,7 +714,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctOperationStateHandler.doInit$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctOperationStateHandler.doInit$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

@@ -160,8 +160,8 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
       Intrinsics.checkNotNullParameter(component, "component");
       Bes2ComponentInformationService informationService = this.getInformationService(component.getBase());
       BikeUpdateComponentInfoBes2 var10000;
-      EConnectedState var10002 = informationService.getConnectedState().getValue();
-      TYPE_VARIANT var10003 = informationService.getTypeVariant().getValue();
+      EConnectedState var10002 = (EConnectedState)informationService.getConnectedState().getValue();
+      TYPE_VARIANT var10003 = (TYPE_VARIANT)informationService.getTypeVariant().getValue();
       if (var10003 == null) {
          var10003 = this.getFallbackTypeVariant(component.getBase());
       }

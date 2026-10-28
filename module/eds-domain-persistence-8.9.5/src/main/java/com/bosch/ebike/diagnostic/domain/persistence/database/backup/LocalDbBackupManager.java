@@ -311,7 +311,7 @@ public final class LocalDbBackupManager {
          var10000 = Stream.of();
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Stream.of()\n    }");
       } else {
-         var10000 = Files.list(backupPath).filter(LocalDbBackupManager::getBackups$lambda$6);
+         var10000 = Files.list(backupPath).filter(x$0 -> LocalDbBackupManager.getBackups$lambda$6(this, (Path)x$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Files.list(backu\u2026eName.toString()) }\n    }");
       }
 

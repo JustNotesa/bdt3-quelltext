@@ -47,21 +47,20 @@ public class ContainerDeleteViewModel implements BdViewModel {
       this.titleText.unbind();
       this.confirmText.unbind();
       this.exportButtonProperty.labelTextProperty().unbind();
-      switch ((ConfigurationTreeItem)this.itemToDelete.get()) {
-         case BrandItem ignored:
+      ConfigurationTreeItem $sw50 = (ConfigurationTreeItem)this.itemToDelete.get();
+      java.util.Objects.requireNonNull($sw50);
+      if ($sw50 instanceof BrandItem ignored) {
             this.titleText.bind(this.textProperties.deleteBrand());
             this.confirmText.bind(this.textProperties.confirmBrand());
             this.brandItemBooleanProperty.set(true);
             this.exportButtonProperty.visibleProperty().set(false);
-            break;
-         case ReleaseSetItem ignored:
+      } else if ($sw50 instanceof ReleaseSetItem ignored) {
             this.titleText.bind(this.textProperties.deleteContainer());
             this.confirmText.bind(this.textProperties.confirmContainer());
             this.brandItemBooleanProperty.set(false);
             this.exportButtonProperty.visibleProperty().set(true);
             this.exportButtonProperty.labelTextProperty().bind(this.textProperties.exportContainer());
-            break;
-         default:
+      } else {
             this.titleText.bind(this.textProperties.deleteFolder());
             this.confirmText.bind(this.textProperties.confirmFolder());
             this.brandItemBooleanProperty.set(false);

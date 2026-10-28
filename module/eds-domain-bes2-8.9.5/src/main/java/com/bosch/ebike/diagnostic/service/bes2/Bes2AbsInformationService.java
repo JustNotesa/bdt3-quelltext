@@ -280,7 +280,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2AbsInformationService.doInit$1 var3 = new Bes2AbsInformationService.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -403,7 +403,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2AbsInformationService.doInit$3 var3 = new Bes2AbsInformationService.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -461,7 +461,7 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2AbsInformationService.doInit$4 var3 = new Bes2AbsInformationService.doInit$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -517,12 +517,24 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2AbsInformationService.doInit$5 var3 = new Bes2AbsInformationService.doInit$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable Bes2AbsWssTestData p1, @Nullable Continuation<? super Unit> p2) {
          return ((Bes2AbsInformationService.doInit$5)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBA100.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

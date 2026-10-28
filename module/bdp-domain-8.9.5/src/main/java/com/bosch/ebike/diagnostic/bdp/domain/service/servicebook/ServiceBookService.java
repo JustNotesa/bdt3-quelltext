@@ -266,7 +266,7 @@ public final class ServiceBookService {
       Object var10000 = this.unsavedEntriesMap
          .entrySet()
          .stream()
-         .filter(ServiceBookService::evaluateIdsOfMissingSystemsWithUnsavedEntries$lambda$1)
+         .filter(x$0 -> ServiceBookService.evaluateIdsOfMissingSystemsWithUnsavedEntries$lambda$1(this, (Entry)x$0))
          .map(ServiceBookService::evaluateIdsOfMissingSystemsWithUnsavedEntries$lambda$2)
          .collect(Collectors.toCollection(LinkedList::new));
       Intrinsics.checkNotNullExpressionValue(var10000, "unsavedEntriesMap.entrie\u2026Collection(::LinkedList))");
@@ -355,7 +355,7 @@ public final class ServiceBookService {
    public final Either<ErrorResult, Unit> removeUnsavedEntries(@NotNull List<ServiceBookEntry> entriesToBeRemoved) {
       Intrinsics.checkNotNullParameter(entriesToBeRemoved, "entriesToBeRemoved");
       List removedEntries = new ArrayList();
-      Runnable fireChangeIfNeeded = ServiceBookService::removeUnsavedEntries$lambda$4;
+      Runnable fireChangeIfNeeded = () -> ServiceBookService.removeUnsavedEntries$lambda$4(removedEntries, this);
 
       for (ServiceBookEntry entryToBeRemoved : entriesToBeRemoved) {
          Either entrySystemIdResult = Companion.extractSystemId(entryToBeRemoved);
@@ -442,7 +442,7 @@ public final class ServiceBookService {
       SubscribableProgress subscribableProgress = new SubscribableProgress();
       double percentagePerItem = entries.isEmpty() ? 0.0 : 1.0 / entries.size();
       ThrowingRunnable uploadTask = this.createUploadTask(entries, subscribableProgress, percentagePerItem);
-      this.taskFactory.create().background(uploadTask).onDone(ServiceBookService::uploadEntriesToCloud$lambda$5).execute();
+      this.taskFactory.create().background(uploadTask).onDone(() -> ServiceBookService.uploadEntriesToCloud$lambda$5(subscribableProgress, entries, this)).execute();
       return subscribableProgress;
    }
 
@@ -462,7 +462,7 @@ public final class ServiceBookService {
    }
 
    private final ThrowingRunnable createUploadTask(List<ServiceBookEntry> entries, SubscribableProgress subscribableProgress, double percentagePerItem) {
-      return ServiceBookService::createUploadTask$lambda$6;
+      return () -> ServiceBookService.createUploadTask$lambda$6(entries, this, subscribableProgress, percentagePerItem);
    }
 
    @NotNull
@@ -509,7 +509,7 @@ public final class ServiceBookService {
    }
 
    public final void fetchEntriesForCurrentBikeFromCloudAsync() {
-      ThrowingRunnable fetchEntriesTask = ServiceBookService::fetchEntriesForCurrentBikeFromCloudAsync$lambda$7;
+      ThrowingRunnable fetchEntriesTask = () -> ServiceBookService.fetchEntriesForCurrentBikeFromCloudAsync$lambda$7(this);
       this.taskFactory.create().background(fetchEntriesTask).onDone(ServiceBookService::fetchEntriesForCurrentBikeFromCloudAsync$lambda$8).execute();
    }
 
@@ -828,14 +828,16 @@ public final class ServiceBookService {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class participantCallback$1 extends Lambda<Unit> implements Function0<Unit> {
+   static final class participantCallback$1 extends Lambda implements Function0 {
       public static final ServiceBookService.participantCallback$1 INSTANCE = new ServiceBookService.participantCallback$1();
 
       participantCallback$1() {
          super(0);
       }
 
-      public final void invoke() {
+      // Kotlin: 'void invoke()' + Brücke 'Object invoke()'; Java erlaubt nur eine -> Brücke mit Rumpf von invoke()V
+      public final Object invoke() {
+         return Unit.INSTANCE;
       }
    }
 }

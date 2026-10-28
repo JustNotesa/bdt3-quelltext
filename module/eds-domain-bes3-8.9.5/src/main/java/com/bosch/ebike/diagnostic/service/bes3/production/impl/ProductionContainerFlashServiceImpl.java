@@ -238,8 +238,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       SecurityModuleService securityModuleService,
       LbtpAdapter lbtpAdapter
    ) {
-      IService[] var8 = new IService[]{bikeFlashService, bes3Bike, securityModuleService, lbtpAdapter};
-      super(CollectionsKt.listOf(var8));
+      super(CollectionsKt.listOf(new IService[]{bikeFlashService, bes3Bike, securityModuleService, lbtpAdapter}));
       this.manufactureLogEntryFactory = manufactureLogEntryFactory;
       this.settings = settings;
       this.bus = bus;
@@ -261,7 +260,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       IdentificationData versionInfo = (IdentificationData)pair.component2();
       Either var10000 = this.bus
          .rpcSync(GetResourcesForComponent.INSTANCE, new Pair<>(productionContainerId, versionInfo))
-         .mapRight(ProductionContainerFlashServiceImpl::checkCompatibility$lambda$0);
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.checkCompatibility$lambda$0(this, versionInfo, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(Produ\u2026.orElse(listOf())\n      }");
       return var10000;
    }
@@ -285,9 +284,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          .map(AssistModeData::getIdInProductionContainer)
          .collect(Collectors.toSet());
       Either var10000 = ((Either)identificationDatas.stream()
-            .map(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$5)
+            .map(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$5(this, productionContainerId, forceFlashMode, blacklistedComponentsConfiguration, assistModeIds, configData, lp$0))
             .collect(EitherUtils.streamCollectDirect()))
-         .mapRight(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$8);
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$8((java.util.stream.Stream)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "identificationDatas.stre\u2026 -> pair.second }))\n    }");
       return var10000;
    }
@@ -466,7 +465,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Either var10000;
       if (!blacklistedComponentsConfiguration.contains(Bes3Component.Motor.INSTANCE)) {
          var10000 = Either.right(
-            applications.stream().filter(ProductionContainerFlashServiceImpl::getApplicationsForComponent$lambda$10).collect(Collectors.toSet())
+            applications.stream().filter(lp$0 -> ProductionContainerFlashServiceImpl.getApplicationsForComponent$lambda$10(this, assistModeIds, configData, lp$0)).collect(Collectors.toSet())
          );
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(app\u2026ollectors.toSet()))\n    }");
       } else {
@@ -550,7 +549,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private final Either<ErrorResult, CompleteConfiguration> getCompleteConfiguration(BikeProductionData configData, long containerId) {
       Either var10000 = Either.<ErrorResult, Builder>right(CompleteConfiguration.Companion.newBuilder().configurationContainer(configData))
-         .mapRight(ProductionContainerFlashServiceImpl::getCompleteConfiguration$lambda$11)
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getCompleteConfiguration$lambda$11(this, configData, lp$0))
          .and(this.bus.rpcSync(GetProductionContainerData.INSTANCE, containerId))
          .mapRight(ProductionContainerFlashServiceImpl::getCompleteConfiguration$lambda$12)
          .mapRight(Builder::build);
@@ -618,7 +617,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       ConfigurationData var10003 = productionData.getConfigurationData();
       Intrinsics.checkNotNullExpressionValue(var10003, "productionData.configurationData");
       Either var4 = var16.getThingsToUpload(var17, var10002, var10003, SetsKt.emptySet(), ForceFlashMode.BOOTLOADER)
-         .mapRight(ProductionContainerFlashServiceImpl::collectFilesForTransfer$lambda$15);
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.collectFilesForTransfer$lambda$15((java.util.Map)lp$0));
       Intrinsics.checkNotNullExpressionValue(var4, "getThingsToUpload(\n     \u2026s.flatten().toSet()\n    }");
       return var4;
    }
@@ -640,7 +639,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             return var8;
          } else {
             String smSerialNumber = var6;
-            Either var7 = this.getComponentInformations(SetsKt.emptySet()).andThen(ProductionContainerFlashServiceImpl::startTransfer$lambda$17);
+            Either var7 = this.getComponentInformations(SetsKt.emptySet()).andThen(lp$0 -> ProductionContainerFlashServiceImpl.startTransfer$lambda$17(this, smSerialNumber, configuration, productionData, lp$0));
             Intrinsics.checkNotNullExpressionValue(var7, "getComponentInformations\u2026With { setOf() })\n      }");
             return var7;
          }
@@ -653,7 +652,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             return var5;
          } else {
             Either var10000 = this.getFirmwaresAndConfiguration(productionData, containerId)
-               .andThen(ProductionContainerFlashServiceImpl::startTransfer$lambda$19)
+               .andThen(lp$0 -> ProductionContainerFlashServiceImpl.startTransfer$lambda$19(this, productionData, lp$0))
                .observeLeft(EitherUtils.log(LOGGER));
             Intrinsics.checkNotNullExpressionValue(var10000, "getFirmwaresAndConfigura\u2026(EitherUtils.log(LOGGER))");
             return var10000;
@@ -768,7 +767,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                new BikeFlashFlags(true, forceFlash, this.settings.get(Setting.OemFlashSuccessBikeShutdownWaitMs).longValue())
             )
          )
-         .mapRight(ProductionContainerFlashServiceImpl::uploadEverythingAndCreateLogEntry$lambda$25);
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.uploadEverythingAndCreateLogEntry$lambda$25(this, logEntry, configuration, (com.bosch.ebike.diagnostic.service.bes3.bikeflash.api.Bes3BikeUpdate)lp$0));
       Intrinsics.checkNotNullExpressionValue(var68, "bikeFlashService\n      .\u2026figuration, p.progress) }");
       return var68;
    }
@@ -916,8 +915,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final SubscribableProgress postProcessUploadProgress(LogEntry logEntry, CompleteConfiguration configuration, SubscribableProgress progress) {
-      progress.subscribeAndReadCompleted(ProductionContainerFlashServiceImpl::postProcessUploadProgress$lambda$29);
-      progress.subscribeAndReadAborted(ProductionContainerFlashServiceImpl::postProcessUploadProgress$lambda$30);
+      progress.subscribeAndReadCompleted(lp$0 -> ProductionContainerFlashServiceImpl.postProcessUploadProgress$lambda$29(this, configuration, logEntry, lp$0));
+      progress.subscribeAndReadAborted(lp$0 -> ProductionContainerFlashServiceImpl.postProcessUploadProgress$lambda$30(this, configuration, logEntry, lp$0));
       return progress;
    }
 
@@ -940,7 +939,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Set var10002 = configData.getBlacklistedComponentsFlash();
       Intrinsics.checkNotNullExpressionValue(var10002, "configData.blacklistedComponentsFlash");
       Either versionInfos = this.getComponentInformations(CollectionsKt.toSet(this.toBes3Components(var10002)));
-      Either var10000 = versionInfos.andThen(ProductionContainerFlashServiceImpl::getFirmwaresAndConfiguration$lambda$31);
+      Either var10000 = versionInfos.andThen(lp$0 -> ProductionContainerFlashServiceImpl.getFirmwaresAndConfiguration$lambda$31(this, containerId, configData, (java.util.Set)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "versionInfos.andThen { c\u2026Data, containerId))\n    }");
       return var10000;
    }
@@ -964,13 +963,13 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private final Either<ErrorResult, Set<Pair<Bes3Component, IdentificationData>>> getComponentInformations(Set<? extends Bes3Component> blacklistedComponents) {
       Either connectedComponents = this.getConnectedComponents(blacklistedComponents);
-      Either versionInfos = connectedComponents.andThen(ProductionContainerFlashServiceImpl::getComponentInformations$lambda$35);
+      Either versionInfos = connectedComponents.andThen(lp$0 -> ProductionContainerFlashServiceImpl.getComponentInformations$lambda$35(this, (java.util.Set)lp$0));
       Intrinsics.checkNotNullExpressionValue(versionInfos, "versionInfos");
       return versionInfos;
    }
 
    private final Either<ErrorResult, Set<Bes3Component>> getConnectedComponents(Set<? extends Bes3Component> componentBlacklist) {
-      Either var10000 = this.bes3Bike.getMessageBusComponentsConnected().mapRight(ProductionContainerFlashServiceImpl::getConnectedComponents$lambda$37);
+      Either var10000 = this.bes3Bike.getMessageBusComponentsConnected().mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getConnectedComponents$lambda$37(componentBlacklist, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "bes3Bike.getMessageBusCo\u2026Collectors.toSet())\n    }");
       return var10000;
    }
@@ -1050,9 +1049,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter($configData, "$configData");
       return this$0.bus
          .rpcSync(GetResourcesForComponent.INSTANCE, new Pair<>($productionContainerId, (IdentificationData)versionInfo.getSecond()))
-         .andThen(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$5$lambda$2)
-         .mapRight(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$5$lambda$3)
-         .mapRight(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$5$lambda$4);
+         .andThen(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$5$lambda$2(this$0, versionInfo, $forceFlashMode, $blacklistedComponentsConfiguration, $assistModeIds, $configData, lp$0))
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$5$lambda$3((kotlin.Pair)lp$0))
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$5$lambda$4(versionInfo, (java.util.Set)lp$0));
    }
 
    private static final Pair getThingsToUpload$lambda$8$lambda$6(Pair pair) {
@@ -1066,7 +1065,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    private static final Map getThingsToUpload$lambda$8(Stream results) {
       return results.collect(
          Collectors.toMap(
-            ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$8$lambda$6, ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$8$lambda$7
+            lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$8$lambda$6((kotlin.Pair)lp$0), lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$8$lambda$7((kotlin.Pair)lp$0)
          )
       );
    }
@@ -1236,13 +1235,13 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullExpressionValue(c, "c");
       return var10000.getAdapter(c)
          .getIdentificationData()
-         .mapRight(ProductionContainerFlashServiceImpl::getComponentInformations$lambda$35$lambda$34$lambda$33);
+         .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getComponentInformations$lambda$35$lambda$34$lambda$33(c, lp$0));
    }
 
    private static final Either getComponentInformations$lambda$35(ProductionContainerFlashServiceImpl this$0, Set cs) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(cs, "cs");
-      return cs.stream().map(ProductionContainerFlashServiceImpl::getComponentInformations$lambda$35$lambda$34).collect(EitherUtils.setCollectDirect());
+      return cs.stream().map(lp$0 -> ProductionContainerFlashServiceImpl.getComponentInformations$lambda$35$lambda$34(this$0, (com.bosch.ebike.diagnostic.service.bes3.bike.data.Bes3Component)lp$0)).collect(EitherUtils.setCollectDirect());
    }
 
    private static final boolean getConnectedComponents$lambda$37$lambda$36(Set $componentBlacklist, Bes3Component c) {
@@ -1252,7 +1251,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private static final Set getConnectedComponents$lambda$37(Set $componentBlacklist, List components) {
       Intrinsics.checkNotNullParameter($componentBlacklist, "$componentBlacklist");
-      return components.stream().filter(ProductionContainerFlashServiceImpl::getConnectedComponents$lambda$37$lambda$36).collect(Collectors.toSet());
+      return components.stream().filter(lp$0 -> ProductionContainerFlashServiceImpl.getConnectedComponents$lambda$37$lambda$36($componentBlacklist, (com.bosch.ebike.diagnostic.service.bes3.bike.data.Bes3Component)lp$0)).collect(Collectors.toSet());
    }
 
    public static final Logger access$getLOGGER$cp() {
@@ -1335,6 +1334,18 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       private static final void invoke$lambda$0(Unit it) {
          ProductionContainerFlashServiceImpl.access$getLOGGER$cp().info("Creating manufacture log entry was successful.");
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.SHORTEN.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

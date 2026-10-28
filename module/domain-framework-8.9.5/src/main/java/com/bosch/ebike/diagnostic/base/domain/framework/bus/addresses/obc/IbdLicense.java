@@ -39,7 +39,7 @@ public final class IbdLicense extends AddressBook {
    @NotNull
    public static final IbdLicense INSTANCE = new IbdLicense();
    @NotNull
-   private static final URI address = new URI("/License/");
+   private static final URI address = uri$init("/License/");
 
    private IbdLicense() {
    }
@@ -660,5 +660,19 @@ public final class IbdLicense extends AddressBook {
       private static final IbdLicense.UpdateSystemAlias[] $values() {
          return new IbdLicense.UpdateSystemAlias[]{SYSTEM_ALIAS_UPDATED, SYSTEM_ALIAS_CONFLICT};
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

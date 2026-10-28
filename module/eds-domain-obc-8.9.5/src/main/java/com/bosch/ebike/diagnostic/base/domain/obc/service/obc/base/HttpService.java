@@ -208,9 +208,9 @@ public abstract class HttpService extends AbstractService {
       Intrinsics.checkNotNullParameter(setBasePathFunction, "setBasePathFunction");
       Object var10000 = this.urlProviderService
          .getUrlObject(externalSystemUrl, urlFileLookupMode)
-         .andThen(HttpService::setBasePathGetParameters$lambda$2)
-         .observeLeft(HttpService::setBasePathGetParameters$lambda$3)
-         .mapRight(HttpService::setBasePathGetParameters$lambda$4)
+         .andThen(x$0 -> HttpService.setBasePathGetParameters$lambda$2(externalSystemUrl, (ExternalSystemUrlFromJson)x$0))
+         .observeLeft(x$0 -> HttpService.setBasePathGetParameters$lambda$3(setBasePathFunction, (ErrorResult)x$0))
+         .mapRight(x$0 -> HttpService.setBasePathGetParameters$lambda$4(setBasePathFunction, (Pair)x$0))
          .orElse(MapsKt.emptyMap());
       Intrinsics.checkNotNullExpressionValue(var10000, "urlProviderService.getUr\u2026f()\n    }.orElse(mapOf())");
       return (Map<String, String>)var10000;

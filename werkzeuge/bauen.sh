@@ -24,6 +24,8 @@ done
 FREMD=${FREMD#:}
 
 bruecke() {
+  quelle="$PROJEKT/module/kotlin-bruecke/src/main/java/kotlinbruecke/KotlinBruecke.java"
+  [ "$PROJEKT/bau/bruecke/kotlinbruecke/KotlinBruecke.class" -nt "$quelle" ] && return 0  # aktuell
   mkdir -p "$PROJEKT/bau/bruecke"
   $JDK/javac "${JAVAC_OPT[@]}" -cp "$FREMD" -d "$PROJEKT/bau/bruecke" \
     $(find "$PROJEKT/module/kotlin-bruecke/src/main/java" -name '*.java')

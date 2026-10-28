@@ -28,7 +28,12 @@ import kotlin.collections.CollectionsKt;
 public final class SystemStateServicesInitializer extends ServicesInitializer {
    @Inject
    private SystemStateServicesInitializer(ContextService contextService, SystemStateService systemStateService) {
+      super(init$args$0(contextService, systemStateService));
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(ContextService contextService, SystemStateService systemStateService) {
       IService[] var3 = new IService[]{contextService, systemStateService};
-      super(CollectionsKt.listOf(var3));
+      return (T)(CollectionsKt.listOf(var3));
    }
 }

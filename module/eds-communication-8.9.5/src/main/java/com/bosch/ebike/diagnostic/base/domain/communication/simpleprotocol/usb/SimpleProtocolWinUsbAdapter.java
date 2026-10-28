@@ -188,7 +188,16 @@ public final class SimpleProtocolWinUsbAdapter implements SimpleProtocolTranspor
       }
 
       this.deviceData.read();
-      Thread.sleep(10L);
+      try {
+         Thread.sleep(10L);
+      } catch (InterruptedException e) {
+         throw SimpleProtocolWinUsbAdapter.<RuntimeException>$sneakyThrow(e); // Kotlin: ungeprüfte Ausnahme unverändert weiterwerfen
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t;
    }
 
    public final void closeUsbDevice() {

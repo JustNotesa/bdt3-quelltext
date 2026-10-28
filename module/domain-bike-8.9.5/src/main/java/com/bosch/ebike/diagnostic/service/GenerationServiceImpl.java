@@ -61,13 +61,18 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
 
    @Inject
    public GenerationServiceImpl(@Named("Bes2") @NotNull BikeInformationService bes2Bike, @Named("Bes3") @NotNull BikeInformationService bes3Bike) {
-      Intrinsics.checkNotNullParameter(bes2Bike, "bes2Bike");
-      Intrinsics.checkNotNullParameter(bes3Bike, "bes3Bike");
-      BikeInformationService[] var3 = new BikeInformationService[]{bes2Bike, bes3Bike};
-      super(CollectionsKt.listOf(var3));
+      super(init$args$0(bes2Bike, bes3Bike));
       this.bes2Bike = bes2Bike;
       this.bes3Bike = bes3Bike;
       this._generation = AbstractService.Companion.state(BikeGeneration.NONE);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(BikeInformationService bes2Bike, BikeInformationService bes3Bike) {
+      Intrinsics.checkNotNullParameter(bes2Bike, "bes2Bike");
+      Intrinsics.checkNotNullParameter(bes3Bike, "bes3Bike");
+      BikeInformationService[] var3 = new BikeInformationService[]{bes2Bike, bes3Bike};
+      return (T)(CollectionsKt.listOf(var3));
    }
 
    @NotNull
@@ -149,7 +154,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          GenerationServiceImpl.doInit$1 var3 = new GenerationServiceImpl.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -204,6 +209,11 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
             var4.Z$1 = p2;
             return var4.invokeSuspend(Unit.INSTANCE);
          }
+
+         // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+         public Object invoke(Boolean p1, Boolean p2, Continuation<? super BikeGeneration> p3) {
+            return this.invoke(p1.booleanValue(), p2.booleanValue(), p3);
+         }
       }
 
       @DebugMetadata(
@@ -252,7 +262,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             GenerationServiceImpl.doInit$1.$2 var3 = new GenerationServiceImpl.doInit$1.$2(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation)var3;
          }
 
          @Nullable

@@ -119,8 +119,8 @@ public abstract class Constraint<T> {
          super();
          Intrinsics.checkNotNullParameter(left, "left");
          Intrinsics.checkNotNullParameter(right, "right");
-         this.left = left;
-         this.right = right;
+         this.left = (Constraint)(Object)left;
+         this.right = (Constraint)(Object)right;
       }
 
       @NotNull
@@ -261,7 +261,7 @@ public abstract class Constraint<T> {
          Intrinsics.checkNotNullParameter(otherConstraint, "otherConstraint");
          this.bus = bus;
          this.otherDataPoint = otherDataPoint;
-         this.otherConstraint = otherConstraint;
+         this.otherConstraint = (Constraint)(Object)otherConstraint;
       }
 
       @NotNull
@@ -416,7 +416,7 @@ public abstract class Constraint<T> {
             var1 = var0.limit;
          }
 
-         return var0.copy((T)var1);
+         return var0.copy((Number)var1);
       }
 
       @NotNull
@@ -503,7 +503,7 @@ public abstract class Constraint<T> {
             var1 = var0.limit;
          }
 
-         return var0.copy((T)var1);
+         return var0.copy((Number)var1);
       }
 
       @NotNull
@@ -724,7 +724,7 @@ public abstract class Constraint<T> {
             var1 = var0.limit;
          }
 
-         return var0.copy((T)var1);
+         return var0.copy((Number)var1);
       }
 
       @NotNull
@@ -811,7 +811,7 @@ public abstract class Constraint<T> {
             var1 = var0.limit;
          }
 
-         return var0.copy((T)var1);
+         return var0.copy((Number)var1);
       }
 
       @NotNull
@@ -879,8 +879,8 @@ public abstract class Constraint<T> {
          super();
          Intrinsics.checkNotNullParameter(left, "left");
          Intrinsics.checkNotNullParameter(right, "right");
-         this.left = left;
-         this.right = right;
+         this.left = (Constraint)(Object)left;
+         this.right = (Constraint)(Object)right;
       }
 
       @NotNull
@@ -1053,7 +1053,7 @@ public abstract class Constraint<T> {
             var2 = var0.upperLimit;
          }
 
-         return var0.copy((T)var1, (T)var2);
+         return var0.copy((Number)var1, (Number)var2);
       }
 
       @NotNull

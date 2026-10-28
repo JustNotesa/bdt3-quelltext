@@ -285,7 +285,8 @@ public final class MessageBusProviders {
       public static final class MessageBusAntiLockBrakeSystemProvider implements Provider<AntiLockBrakeSystem> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public AntiLockBrakeSystem get() {
@@ -314,7 +315,8 @@ public final class MessageBusProviders {
       public static final class MessageBusBattery0Provider implements Provider<Battery> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public Battery get() {
@@ -343,7 +345,8 @@ public final class MessageBusProviders {
       public static final class MessageBusBattery1Provider implements Provider<Battery2> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public Battery2 get() {
@@ -372,7 +375,8 @@ public final class MessageBusProviders {
       public static final class MessageBusConnectModuleProvider implements Provider<ConnectModule> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public ConnectModule get() {
@@ -401,7 +405,8 @@ public final class MessageBusProviders {
       public static final class MessageBusDriveUnitProvider implements Provider<DriveUnit> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public DriveUnit get() {
@@ -430,7 +435,8 @@ public final class MessageBusProviders {
       public static final class MessageBusHeadUnitProvider implements Provider<HeadUnit> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public HeadUnit get() {
@@ -459,7 +465,8 @@ public final class MessageBusProviders {
       public static final class MessageBusRemoteControlProvider implements Provider<RemoteControl> {
          @Inject
          @Nullable
-         private final MessageBus messageBus;
+         // final entfernt: Kotlin setzt das Feld nie (Guice injiziert per Reflexion); javac verlangt sonst eine Zuweisung
+         private MessageBus messageBus;
 
          @NotNull
          public RemoteControl get() {

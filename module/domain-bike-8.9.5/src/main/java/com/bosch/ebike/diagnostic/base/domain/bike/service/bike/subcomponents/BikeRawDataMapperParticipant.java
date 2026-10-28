@@ -203,7 +203,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
                SequencesKt.mapNotNull(
                   SequencesKt.map(
                      CollectionsKt.asSequence(accessors),
-                     (Function1<? super KProperty1<T, ?>, ? extends Pair<? extends String, ? extends Object>>)(
+                     (Function1<? super KProperty1<T, ?>, ? extends Pair<? extends String, ? extends Object>>)(Object)(
                         new BikeRawDataMapperParticipant.readByAccessors$1<>(dps)
                      )
                   ),
@@ -261,7 +261,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       List issues = var10000;
-      var10000 = issues.stream().map(BikeRawDataMapperParticipant::getIssuesForComponent$lambda$0).collect(Collectors.toList());
+      var10000 = (List)issues.stream().map(x$0 -> BikeRawDataMapperParticipant.getIssuesForComponent$lambda$0((BikeComponentIssue)x$0)).collect(Collectors.toList());
       Intrinsics.checkNotNullExpressionValue(var10000, "issues.stream().map { ob\u2026lect(Collectors.toList())");
       return var10000;
    }
@@ -269,11 +269,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    private final List<BikeComponentIssue> getIssuesFromBikeLiveBlocking(Component component) {
       CompletableFuture issuesFuture = this.getBus()
          .rpcAsyncNative(component.getMethods().getGetIssuesForRole(), IssueRole.BOSCH)
-         .thenCompose(BikeRawDataMapperParticipant::getIssuesFromBikeLiveBlocking$lambda$2);
+         .thenCompose(x$0 -> BikeRawDataMapperParticipant.getIssuesFromBikeLiveBlocking$lambda$2(this, component, (Either)x$0));
 
       List var3;
       try {
-         Object var10000 = ((Either)issuesFuture.get(10000L, TimeUnit.MILLISECONDS))
+         Object var10000 = ((Either)get$sneaky(issuesFuture, 10000L, TimeUnit.MILLISECONDS))
             .observeLeft(EitherUtils.log(LOGGER, "Error getting issues"))
             .orElse(CollectionsKt.emptyList());
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      issuesFuture\n   \u2026  .orElse(listOf())\n    }");
@@ -285,6 +285,20 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       return var3;
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: ExecutionException/TimeoutException laufen unverändert durch (wie im Bytecode)
+   private static Object get$sneaky(CompletableFuture future, long timeout, TimeUnit unit) throws InterruptedException {
+      try {
+         return future.get(timeout, unit);
+      } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException e) {
+         throw BikeRawDataMapperParticipant.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    private final Map<String, Map<String, Integer>> getAssistModeStatistics() {
@@ -325,7 +339,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    private static final CompletionStage getIssuesFromBikeLiveBlocking$lambda$2(BikeRawDataMapperParticipant this$0, Component $component, Either it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($component, "$component");
-      return it.orElseTryAsync(BikeRawDataMapperParticipant::getIssuesFromBikeLiveBlocking$lambda$2$lambda$1);
+      return it.orElseTryAsync(x$0 -> BikeRawDataMapperParticipant.getIssuesFromBikeLiveBlocking$lambda$2$lambda$1(this$0, $component, (ErrorResult)x$0));
    }
 
    public static final Map access$getMapOfDataPointsForComponent(BikeRawDataMapperParticipant $this, Component component) {
@@ -443,7 +457,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    )
    static final class doInit$1
       extends Lambda<Either<ErrorResult, Map<String, ? extends Object>>>
-      implements Function1<Unit, Either<ErrorResult, Map<String, ? extends Object>>> {
+      implements Function1<Object, Either<ErrorResult, Map<String, ? extends Object>>> {
       final BikeRawDataMapperParticipant this$0;
 
       doInit$1(BikeRawDataMapperParticipant $receiver) {
@@ -455,6 +469,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       public final Either<ErrorResult, Map<String, Object>> invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return this.this$0.getBikeRawDataMap();
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Either<ErrorResult, Map<String, ? extends Object>> invoke(Object p1) {
+         return (Either<ErrorResult, Map<String, ? extends Object>>)(Object)this.invoke((Unit)p1);
       }
    }
 
@@ -501,7 +520,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       @NotNull
       public final Set<Entry<String, Map<String, Object>>> invoke(@NotNull Map<String, ? extends Map<String, ? extends Object>> m) {
          Intrinsics.checkNotNullParameter(m, "m");
-         return m.entrySet();
+         return (Set)m.entrySet();
       }
    }
 
@@ -514,7 +533,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    )
    static final class getBikeRawDataMap$bikeRawDataMap$3
       extends Lambda<Pair<? extends String, ? extends Map<String, ? extends Object>>>
-      implements Function1<Entry<? extends String, ? extends Map<String, ? extends Object>>, Pair<? extends String, ? extends Map<String, ? extends Object>>> {
+      implements Function1<Object, Pair<? extends String, ? extends Map<String, ? extends Object>>> {
       public static final BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$3 INSTANCE = new BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$3();
 
       getBikeRawDataMap$bikeRawDataMap$3() {
@@ -525,6 +544,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       public final Pair<String, Map<String, Object>> invoke(@NotNull Entry<String, ? extends Map<String, ? extends Object>> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return TuplesKt.to((String)it.getKey(), (Map<String, Object>)it.getValue());
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Pair<? extends String, ? extends Map<String, ? extends Object>> invoke(Object p1) {
+         return (Pair<? extends String, ? extends Map<String, ? extends Object>>)(Object)this.invoke((Entry<String, ? extends Map<String, ? extends Object>>)p1);
       }
    }
 
@@ -647,7 +671,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    )
    static final class getMapOfDataPointsForComponent$dataPointsMap$2
       extends Lambda<Boolean>
-      implements Function1<Pair<? extends String, ? extends Object>, Boolean> {
+      implements Function1<Object, Boolean> {
       public static final BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$2 INSTANCE = new BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$2();
 
       getMapOfDataPointsForComponent$dataPointsMap$2() {
@@ -660,6 +684,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
          String first = (String)var1.component1();
          CharSequence var3 = first;
          return var3 != null && !StringsKt.isBlank(var3);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Boolean invoke(Object p1) {
+         return (Boolean)(Object)this.invoke((Pair<String, ? extends Object>)p1);
       }
    }
 
@@ -696,7 +725,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    )
    static final class readByAccessors$2
       extends Lambda<Pair<? extends String, ? extends DataPoint<?>>>
-      implements Function1<Pair<? extends String, ? extends Object>, Pair<? extends String, ? extends DataPoint<?>>> {
+      implements Function1<Object, Pair<? extends String, ? extends DataPoint<?>>> {
       public static final BikeRawDataMapperParticipant.readByAccessors$2 INSTANCE = new BikeRawDataMapperParticipant.readByAccessors$2();
 
       readByAccessors$2() {
@@ -718,6 +747,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
 
          return var10000;
       }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Pair<? extends String, ? extends DataPoint<?>> invoke(Object p1) {
+         return (Pair<? extends String, ? extends DataPoint<?>>)(Object)this.invoke((Pair<String, ? extends Object>)p1);
+      }
    }
 
    @Metadata(
@@ -737,7 +771,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
             "(Lkotlin/Pair;)Ljava/lang/Boolean;"
       }
    )
-   static final class readByAccessors$3 extends Lambda<Boolean> implements Function1<Pair<? extends String, ? extends DataPoint<?>>, Boolean> {
+   static final class readByAccessors$3 extends Lambda<Boolean> implements Function1<Object, Boolean> {
       final Function1<DataPoint<?>, Boolean> $dpFilter;
 
       readByAccessors$3(Function1 $dpFilter) {
@@ -751,6 +785,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
          DataPoint dp = (DataPoint)var1.component2();
          return this.$dpFilter.invoke(dp);
       }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Boolean invoke(Object p1) {
+         return (Boolean)(Object)this.invoke((Pair<String, ? extends DataPoint<?>>)p1);
+      }
    }
 
    @Metadata(
@@ -762,7 +801,7 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    )
    static final class readByAccessors$4
       extends Lambda<Pair<? extends String, ? extends Object>>
-      implements Function1<Pair<? extends String, ? extends DataPoint<?>>, Pair<? extends String, ? extends Object>> {
+      implements Function1<Object, Pair<? extends String, ? extends Object>> {
       final BikeRawDataMapperParticipant this$0;
 
       readByAccessors$4(BikeRawDataMapperParticipant $receiver) {
@@ -776,6 +815,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
          String name = (String)var1.component1();
          DataPoint dp = (DataPoint)var1.component2();
          return TuplesKt.to(name, this.this$0.getBus().read(dp));
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Pair<? extends String, ? extends Object> invoke(Object p1) {
+         return (Pair<? extends String, ? extends Object>)(Object)this.invoke((Pair<String, ? extends DataPoint<?>>)p1);
       }
    }
 }

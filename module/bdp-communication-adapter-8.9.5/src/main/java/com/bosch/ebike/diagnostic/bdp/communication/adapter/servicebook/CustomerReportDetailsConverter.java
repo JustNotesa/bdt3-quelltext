@@ -454,6 +454,7 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          return null;
       }
 
+      Object var24;
       RideStatistics var26;
       label62: {
          List var10000 = customerReportStatistics.getDatapointValues();
@@ -498,6 +499,8 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       }
 
       RideStatistics rideStats;
+      Object var28;
+      Short var29;
       label50: {
          rideStats = var26;
          List var4 = customerReportStatistics.getDatapointValues();
@@ -830,7 +833,7 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
    }
 
    private final <T> DiagnosticDetail<?> detailConvert(DiagnosticDetailId<T> id, Object value) {
-      return value != null && id.getType().getRawType().isInstance(value) ? new DiagnosticDetail<>(id, value) : (DiagnosticDetail)null;
+      return value != null && id.getType().getRawType().isInstance(value) ? new DiagnosticDetail(id, value) : (DiagnosticDetail)null;
    }
 
    private final DiagnosticDetail<?> diagnosticDetail(CustomerReportDataPointValue it) {

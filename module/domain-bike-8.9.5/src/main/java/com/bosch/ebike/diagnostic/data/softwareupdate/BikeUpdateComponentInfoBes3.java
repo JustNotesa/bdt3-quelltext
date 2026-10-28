@@ -66,19 +66,7 @@ public final class BikeUpdateComponentInfoBes3 extends BikeUpdateComponentInfo {
    }
 
    public BikeUpdateComponentInfoBes3(EConnectedState var1, TYPE_VARIANT var2, String var3, Semver var4, Semver var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var6 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = null;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
    }
 
    @Nullable

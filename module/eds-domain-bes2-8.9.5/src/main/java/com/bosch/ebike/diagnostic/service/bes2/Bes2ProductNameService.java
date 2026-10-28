@@ -95,9 +95,9 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
    public ProductName getProductNameNow(@NotNull Bes2Component comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
       Bes2ComponentInformationService service = this.getInformationService(comp);
-      String var10000 = service.getProductName().getValue();
+      String var10000 = (String)service.getProductName().getValue();
       if (var10000 == null) {
-         var10000 = service.getProductCode().getValue();
+         var10000 = (String)service.getProductCode().getValue();
       }
 
       ProductName var5;

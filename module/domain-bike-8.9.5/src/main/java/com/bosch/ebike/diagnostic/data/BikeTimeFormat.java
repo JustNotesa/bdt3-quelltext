@@ -72,7 +72,7 @@ public enum BikeTimeFormat {
       public final BikeTimeFormat ofMessageBus(@NotNull TimeFormatEnum it) {
          Intrinsics.checkNotNullParameter(it, "it");
 
-         return switch (BikeTimeFormat.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case 1 -> BikeTimeFormat.HOUR12;
             case 2 -> BikeTimeFormat.HOUR24;
             case 3 -> BikeTimeFormat.UNRECOGNIZED;
@@ -82,6 +82,34 @@ public enum BikeTimeFormat {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR12.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR24.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.UNRECOGNIZED.ordinal()] = 3;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.data.BikeTimeFormat.values().length];
+         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR12.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR24.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

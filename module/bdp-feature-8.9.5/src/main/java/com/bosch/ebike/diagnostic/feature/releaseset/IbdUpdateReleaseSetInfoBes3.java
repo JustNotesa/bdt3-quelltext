@@ -138,9 +138,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
       Intrinsics.checkNotNullParameter(bikeInformation, "bikeInformation");
       Intrinsics.checkNotNullParameter(productNames, "productNames");
       this.releaseSet = releaseSet;
-      this.artifacts = artifacts;
+      this.artifacts = (List)artifacts;
       this.bikeInformation = bikeInformation;
-      this.productNames = productNames;
+      this.productNames = (Map)productNames;
       this.generation = BikeGenerationStatic.BES3;
    }
 
@@ -151,7 +151,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
 
    @NotNull
    @Override
-   public List<IbdVersionInfoBes3> getArtifacts() {
+   public List getArtifacts() {
       return this.artifacts;
    }
 
@@ -391,7 +391,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @ExperimentalUnsignedTypes
    @NotNull
    @Override
-   public Either<ErrorResult, Map<IbdUpdateComponentId, List<IbdVersionInfoBes3>>> getComponentClassification(boolean withSamegradeOrInBootloader) {
+   public Either getComponentClassification(boolean withSamegradeOrInBootloader) {
       Map componentVersionInfos = new LinkedHashMap();
 
       for (Entry entry : this.bikeInformation.getIdentificationData().entrySet()) {
@@ -456,7 +456,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @NotNull
    @Override
    public Set<String> getPkiStrings() {
-      Object var10000 = this.getArtifacts().stream().map(IbdUpdateReleaseSetInfoBes3::getPkiStrings$lambda$1).collect(Collectors.toSet());
+      Object var10000 = this.getArtifacts().stream().map(($a0) -> getPkiStrings$lambda$1(tmp0, (IbdVersionInfoBes3)$a0)).collect(Collectors.toSet());
       Intrinsics.checkNotNullExpressionValue(var10000, "artifacts.stream().map(I\u2026llect(Collectors.toSet())");
       return (Set<String>)var10000;
    }
@@ -512,7 +512,7 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          List versionInfoList = new ArrayList();
          versionInfoList.addAll(releaseInformation.getFirmwares());
          versionInfoList.addAll(releaseInformation.getBootloaders());
-         Consumer addIfNotNull = IbdUpdateReleaseSetInfoBes3.Companion::fromReleaseInformation$lambda$0;
+         Consumer addIfNotNull = ($a0) -> fromReleaseInformation$lambda$0(versionInfoList, (IbdVersionInfoBes3)$a0);
          addIfNotNull.accept(releaseInformation.getDuProduct());
          addIfNotNull.accept(releaseInformation.getDuGearshift());
          addIfNotNull.accept(releaseInformation.getDuSpeedRegion());

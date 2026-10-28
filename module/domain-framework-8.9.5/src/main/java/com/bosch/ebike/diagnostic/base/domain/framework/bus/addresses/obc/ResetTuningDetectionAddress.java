@@ -30,7 +30,7 @@ public final class ResetTuningDetectionAddress extends AddressBook {
    @NotNull
    public static final ResetTuningDetectionAddress INSTANCE = new ResetTuningDetectionAddress();
    @NotNull
-   private static final URI address = new URI("/ResetTuningDetection/");
+   private static final URI address = uri$init("/ResetTuningDetection/");
 
    private ResetTuningDetectionAddress() {
    }
@@ -99,5 +99,19 @@ public final class ResetTuningDetectionAddress extends AddressBook {
             super(null);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

@@ -182,7 +182,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(addressBook, "addressBook");
       Intrinsics.checkNotNullParameter(dataPoints, "dataPoints");
       this.addressBook = addressBook;
-      this.dataPoints = dataPoints;
+      this.dataPoints = (List)(Object)dataPoints;
       this.dataPointValues = new LinkedHashMap<>();
       this.methodHandlers = new LinkedHashMap<>();
       this.regexHandlers = new LinkedHashMap<>();
@@ -314,8 +314,8 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       synchronized (d) {
          int $i$a$$synchronized$AbstractParticipant$modify$1 = 0;
          Object oldValue = this.readOwn(d);
-         Object newValue = f.invoke(oldValue);
-         this.update(d, newValue);
+         Object newValue = f.invoke((T)oldValue);
+         this.update(d, (T)newValue);
          return TuplesKt.to((T)oldValue, (T)newValue);
       }
    }
@@ -382,7 +382,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       this.dataPointValues.put(d, initialValue);
       this.registerMethodWrapped(
          (Method<Unit, Constraint<? super T>>)(new GetDataPointConstraint<>(d)),
-         (Function1<? super Unit, ? extends Constraint<? super T>>)(new AbstractParticipant.registerDataPoint$1<>(this))
+         (Function1)(new AbstractParticipant.registerDataPoint$1<T>(this))
       );
    }
 
@@ -395,7 +395,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    @NotNull
    protected <T> Constraint<T> getDefaultConstraint(@NotNull Unit unit) {
       Intrinsics.checkNotNullParameter(unit, "unit");
-      return Constraint.Tautology.INSTANCE;
+      return (Constraint<T>)(Object)Constraint.Tautology.INSTANCE;
    }
 
    protected <T> void registerDataPointConstraint(@NotNull DataPoint<T> d, @NotNull Constraint<? super T> c) {
@@ -426,7 +426,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    protected <ArgType, ReturnType> void registerThrowingMethodWrapped(@NotNull Method<ArgType, ReturnType> m, @NotNull ThrowingFunction<ArgType, ReturnType> f) {
       Intrinsics.checkNotNullParameter(m, "m");
       Intrinsics.checkNotNullParameter(f, "f");
-      this.registerMethodWrapped(m, new AbstractParticipant.registerThrowingMethodWrapped$1<>(f));
+      this.registerMethodWrapped(m, (Function1)new AbstractParticipant.registerThrowingMethodWrapped$1<ArgType, ReturnType>(f));
    }
 
    protected <PayloadType> void subscribe(@NotNull Event<PayloadType> e, @NotNull Consumer<PayloadType> f) {
@@ -438,7 +438,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    protected <PayloadType> void subscribe(@NotNull Event<PayloadType> e, @NotNull Function1<? super PayloadType, ? extends Object> f) {
       Intrinsics.checkNotNullParameter(e, "e");
       Intrinsics.checkNotNullParameter(f, "f");
-      this.getSubscriptionCallbacks(e).add(f);
+      this.getSubscriptionCallbacks(e).add((Function1<PayloadType, ?>)(Object)f);
       if (!this.getBus().isSubscribed(e, this)) {
          this.getBus().subscribe(e, this);
       }
@@ -454,7 +454,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(dp, "dp");
       Intrinsics.checkNotNullParameter(f, "f");
       NewValue e = new NewValue(dp);
-      this.getSubscriptionCallbacks(e).add(f);
+      this.getSubscriptionCallbacks(e).add((Function1<PayloadType, ?>)(Object)f);
       if (!this.getBus().isSubscribed(e, this)) {
          this.getBus().subscribe(e, this);
       }
@@ -470,7 +470,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(dp, "dp");
       Intrinsics.checkNotNullParameter(f, "f");
       NewValue e = new NewValue(dp);
-      this.getSubscriptionCallbacks(e).add(f);
+      this.getSubscriptionCallbacks(e).add((Function1<PayloadType, ?>)(Object)f);
       if (!this.getBus().isSubscribed(e, this)) {
          this.getBus().subscribeToDataPoint(dp, this);
       }
@@ -697,13 +697,15 @@ public abstract class AbstractParticipant implements Participant, Initializable 
          this.$then = $then;
       }
 
-      public final void invoke(@Nullable Boolean initDone) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@Nullable Boolean initDone) {
          if (Intrinsics.areEqual(initDone, true)) {
             AbstractParticipant.access$getUninitializedDependencies$p(this.this$0).remove(this.$service);
             this.this$0.unsubscribeAllFromDataPoint(new InitDone(this.$service));
             this.$then.run();
             this.this$0.checkInitDone();
          }
+         return Unit.INSTANCE;
       }
    }
 
@@ -792,8 +794,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
          this.$f = $f;
       }
 
-      public final void invoke(@Nullable PayloadType it) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@Nullable PayloadType it) {
          this.$f.accept((PayloadType)it);
+         return Unit.INSTANCE;
       }
    }
 
@@ -812,8 +816,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
          this.$f = $f;
       }
 
-      public final void invoke(@Nullable PayloadType it) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@Nullable PayloadType it) {
          this.$f.accept((PayloadType)it);
+         return Unit.INSTANCE;
       }
    }
 
@@ -832,8 +838,50 @@ public abstract class AbstractParticipant implements Participant, Initializable 
          this.$f = $f;
       }
 
-      public final void invoke(@Nullable PayloadType it) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@Nullable PayloadType it) {
          this.$f.accept((PayloadType)it);
+         return Unit.INSTANCE;
       }
+   }
+
+   // REKONSTRUIERT aus Bytecode (AbstractParticipant$registerDataPoint$1: gebundene Funktionsreferenz this::getDefaultConstraint)
+   static final class registerDataPoint$1<T> extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      registerDataPoint$1(Object receiver) {
+         super(1, receiver, AbstractParticipant.class, "getDefaultConstraint", "getDefaultConstraint(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/bus/Constraint;", 0);
+      }
+
+      @NotNull
+      public final Constraint<T> invoke(@NotNull Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((AbstractParticipant)this.receiver).getDefaultConstraint(p0);
+      }
+
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke((Unit)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (AbstractParticipant$registerThrowingMethodWrapped$1: gebundene Funktionsreferenz f::apply)
+   static final class registerThrowingMethodWrapped$1<ArgType, ReturnType> extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      registerThrowingMethodWrapped$1(Object receiver) {
+         super(1, receiver, ThrowingFunction.class, "apply", "apply(Ljava/lang/Object;)Ljava/lang/Object;", 0);
+      }
+
+      // Original: einzige Methode invoke(ArgType) (Erasure invoke(Object)), ruft apply ohne Ausnahmebehandlung
+      @Override
+      public final Object invoke(Object p0) {
+         try {
+            return ((ThrowingFunction)this.receiver).apply(p0);
+         } catch (Exception $e) {
+            throw AbstractParticipant.<RuntimeException>$sneakyThrow($e);
+         }
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

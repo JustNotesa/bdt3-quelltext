@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.common.control.callout;
 
+import java.util.function.Consumer;
 import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCalloutProperty;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.PkiWarningProvider;
 import com.bosch.ebike.diagnostic.bdp.ui.common.util.UiParticipantMixin;
@@ -109,7 +110,7 @@ public final class BdApplicationCalloutModel extends BdModel {
 
    public final void startPkiWarningSubscription(@NotNull BdCalloutProperty pkiWarningCalloutProperty) {
       Intrinsics.checkNotNullParameter(pkiWarningCalloutProperty, "pkiWarningCalloutProperty");
-      this.mixin.subscribeToDataPointAndReadFromUi(InconsistentPkiDetected.INSTANCE, BdApplicationCalloutModel::startPkiWarningSubscription$lambda$0);
+      this.mixin.subscribeToDataPointAndReadFromUi(InconsistentPkiDetected.INSTANCE, (Consumer<Boolean>)isInconsistent -> startPkiWarningSubscription$lambda$0(this, pkiWarningCalloutProperty, isInconsistent));
    }
 
    private static final void startPkiWarningSubscription$lambda$0(
@@ -183,12 +184,18 @@ public final class BdApplicationCalloutModel extends BdModel {
             this.this$0, $completion
          );
          var3.Z$0 = (Boolean)value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((BdApplicationCalloutModel.startBatteryBootloaderSubscription$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Nullable
+      @Override
+      public final Object invoke(Boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return this.invoke(p1.booleanValue(), p2);
       }
 
       @DebugMetadata(
@@ -235,7 +242,7 @@ public final class BdApplicationCalloutModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BdApplicationCalloutModel.startBatteryBootloaderSubscription$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BdApplicationCalloutModel.startBatteryBootloaderSubscription$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

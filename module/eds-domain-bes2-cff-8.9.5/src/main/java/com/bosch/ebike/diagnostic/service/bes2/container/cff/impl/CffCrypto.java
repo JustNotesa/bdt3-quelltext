@@ -51,11 +51,21 @@ public final class CffCrypto {
    }
 
    private final byte[] decryptStandardAes(byte[] keyIv, byte[] encrypted) {
-      Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-      cipher.init(2, skey, new IvParameterSpec(keyIv));
-      byte[] var10000 = cipher.doFinal(encrypted);
-      Intrinsics.checkNotNullExpressionValue(var10000, "cipher.doFinal(encrypted)");
-      return var10000;
+      // Kotlin: geprüfte Ausnahmen unverändert weiterwerfen
+      try {
+         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+         cipher.init(2, skey, new IvParameterSpec(keyIv));
+         byte[] var10000 = cipher.doFinal(encrypted);
+         Intrinsics.checkNotNullExpressionValue(var10000, "cipher.doFinal(encrypted)");
+         return var10000;
+      } catch (Throwable $t) {
+         throw CffCrypto.<RuntimeException>sneakyThrow($t);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    static {

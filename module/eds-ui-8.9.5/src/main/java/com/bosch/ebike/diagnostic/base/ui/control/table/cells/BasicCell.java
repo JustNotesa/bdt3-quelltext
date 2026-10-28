@@ -13,7 +13,7 @@ abstract class BasicCell<T, CELL_PROPERTY extends BasicCellProperties> extends T
    private BasicCellProperties lastItem;
 
    protected void updateItem(CELL_PROPERTY item, boolean empty) {
-      super.updateItem((T)item, empty);
+      super.updateItem(item, empty);
       if (Objects.nonNull(this.lastItem)) {
          this.lastItem.tooltipVisible().removeListener(this.tooltipVisibleChangeListener);
       }

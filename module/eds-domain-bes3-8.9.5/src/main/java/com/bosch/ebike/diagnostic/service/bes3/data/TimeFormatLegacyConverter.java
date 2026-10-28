@@ -39,4 +39,17 @@ public final class TimeFormatLegacyConverter {
          case 2 -> TimeFormatEnum.HOUR12;
       };
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.HOUR24.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.HOUR12.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

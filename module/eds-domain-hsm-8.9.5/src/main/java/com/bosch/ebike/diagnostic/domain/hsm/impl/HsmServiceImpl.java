@@ -281,7 +281,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, Dongle> getDongleType() {
-      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getDongleType$lambda$0);
+      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$0(this, (String)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026ng -> getDongleType(sn) }");
       return var10000;
    }
@@ -289,7 +289,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, KnownRoot> getDongleRoot() {
-      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getDongleRoot$lambda$1).andThen(HsmServiceImpl::getDongleRoot$lambda$2);
+      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$1(this, (String)x$0)).andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$2(this, (List)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026certificateChain)\n      }");
       return var10000;
    }
@@ -297,7 +297,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, ZonedDateTime> getDongleExpirationDate() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleExpirationDate$lambda$3);
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleExpirationDate$lambda$3(this, (Bes3Certificate)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
       return var10000;
    }
@@ -305,7 +305,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getCertificateSerialNumber() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getCertificateSerialNumber$lambda$4);
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getCertificateSerialNumber$lambda$4(this, (Bes3Certificate)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026Number(certificate)\n    }");
       return var10000;
    }
@@ -313,7 +313,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, ZonedDateTime> getDongleCreationDate() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleCreationDate$lambda$5);
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleCreationDate$lambda$5(this, (Bes3Certificate)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
       return var10000;
    }
@@ -321,7 +321,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getDonglePermissionList() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDonglePermissionList$lambda$6);
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDonglePermissionList$lambda$6(this, (Bes3Certificate)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026e) ?: byteArrayOf()\n    }");
       return var10000;
    }
@@ -329,7 +329,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, String> getDongleOwnerId() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleOwnerId$lambda$7);
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleOwnerId$lambda$7(this, (Bes3Certificate)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026wnerId(certificate)\n    }");
       return var10000;
    }
@@ -373,7 +373,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, List<Dongle>> getDongles() {
-      Either var10000 = this.usb.getUsbSerialNumbers((short)4176, (short)48).andThen(HsmServiceImpl::getDongles$lambda$10);
+      Either var10000 = this.usb.getUsbSerialNumbers((short)4176, (short)48).andThen(x$0 -> HsmServiceImpl.getDongles$lambda$10(this, (Stream)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "usb.getUsbSerialNumbers(\u2026istCollectDirect())\n    }");
       return var10000;
    }
@@ -381,7 +381,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, UpdateableSecurityModule> getUpdateableSm() {
-      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getUpdateableSm$lambda$12);
+      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getUpdateableSm$lambda$12(this, (String)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026teSession))\n      }\n    }");
       return var10000;
    }
@@ -429,12 +429,12 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    }
 
    private final synchronized ValidationResult validateCurrentCertificateChain() {
-      Either chain = this.getSingularDongle().andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$15);
+      Either chain = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$15(this, (String)x$0));
       Either deviceCert = chain.mapRight(HsmServiceImpl::validateCurrentCertificateChain$lambda$16);
-      Either validationResult = chain.andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$17)
+      Either validationResult = chain.andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$17(this, (List)x$0))
          .and(
             deviceCert.and(this.driverProvider.get(null).andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$18))
-               .andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$20)
+               .andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$20(this, (Pair)x$0))
          );
       ValidationResult var10000;
       if (validationResult.isRight()) {
@@ -535,12 +535,12 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
    private final void updateDataPoints() {
       Either dongle = this.getSingularDongle();
-      Dongle role = (Dongle)dongle.andThen(HsmServiceImpl::updateDataPoints$lambda$21).orElse(null);
+      Dongle role = (Dongle)dongle.andThen(x$0 -> HsmServiceImpl.updateDataPoints$lambda$21(this, (String)x$0)).orElse(null);
       this._role.setValue(role);
       this._isAvailable.setValue(role != null);
       String serialNumber = this.getSerialNumber1().orElse(null);
       this._serialNumber.setValue(serialNumber);
-      ZonedDateTime expirationDate = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::updateDataPoints$lambda$22).orElse(null);
+      ZonedDateTime expirationDate = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.updateDataPoints$lambda$22(this, (Bes3Certificate)x$0)).orElse(null);
       this._expirationDate.setValue(expirationDate);
    }
 
@@ -548,7 +548,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @Override
    public Either<ErrorResult, Bes3Certificate> getCurrentDongleCertificate() {
       Either var10000 = this.getSingularDongle()
-         .andThen(HsmServiceImpl::getCurrentDongleCertificate$lambda$23)
+         .andThen(x$0 -> HsmServiceImpl.getCurrentDongleCertificate$lambda$23(this, (String)x$0))
          .mapRight(HsmServiceImpl::getCurrentDongleCertificate$lambda$24);
       Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026e> -> cvc[cvc.size - 1] }");
       return var10000;
@@ -559,7 +559,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    }
 
    private final Either<ErrorResult, Dongle> getDongleType(String sn) {
-      Either var10000 = this.getCertificateChain(sn).andThen(HsmServiceImpl::getDongleType$lambda$25);
+      Either var10000 = this.getCertificateChain(sn).andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$25(this, (List)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCertificateChain(sn).\u2026n(certificateChain)\n    }");
       return var10000;
    }
@@ -574,8 +574,8 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          Either liveResult = this.driverProvider
             .get(sn)
             .andThen(HsmServiceImpl::getCertificateChain$lambda$26)
-            .mapRight(HsmServiceImpl::getCertificateChain$lambda$27);
-         liveResult.handle(EitherUtils.log(LOGGER, "Error fetching certificate chain from HSM"), HsmServiceImpl::getCertificateChain$lambda$28);
+            .mapRight(x$0 -> HsmServiceImpl.getCertificateChain$lambda$27(this, (byte[])x$0));
+         liveResult.handle(EitherUtils.log(LOGGER, "Error fetching certificate chain from HSM"), x$0 -> HsmServiceImpl.getCertificateChain$lambda$28(this, sn, (List)x$0));
          Intrinsics.checkNotNullExpressionValue(liveResult, "liveResult");
          return liveResult;
       }
@@ -589,7 +589,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          Intrinsics.checkNotNullExpressionValue(var6, "left(Hsm.Errors.InvalidCertificate)");
          return var6;
       } else {
-         LOGGER.info("Certificate expires at: {}", ByteUtils.lazyString(HsmServiceImpl::dongleFromCertificateChain$lambda$29));
+         LOGGER.info("Certificate expires at: {}", ByteUtils.lazyString(() -> HsmServiceImpl.dongleFromCertificateChain$lambda$29(this, oemCertificate)));
          if (ownerId[0] == (byte)79) {
             Either var5 = Either.right(Dongle.OEM);
             Intrinsics.checkNotNullExpressionValue(var5, "right(Dongle.OEM)");
@@ -675,7 +675,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    private static final Either getDongles$lambda$10(HsmServiceImpl this$0, Stream result) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(result, "result");
-      return result.map(HsmServiceImpl::getDongles$lambda$10$lambda$9).collect(EitherUtils.listCollectDirect());
+      return result.map(x$0 -> HsmServiceImpl.getDongles$lambda$10$lambda$9(this$0, (String)x$0)).collect(EitherUtils.listCollectDirect());
    }
 
    private static final UpdateableSecurityModule getUpdateableSm$lambda$12$lambda$11(Function1 $tmp0, Object p0) {

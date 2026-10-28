@@ -62,10 +62,10 @@ public final class BikeServiceCaseData implements ServiceCaseData {
       Intrinsics.checkNotNullParameter(bdpData, "bdpData");
       Intrinsics.checkNotNullParameter(bikeData, "bikeData");
       Intrinsics.checkNotNullParameter(componentTestData, "componentTestData");
-      this.metaData = metaData;
-      this.bdpData = bdpData;
-      this.bikeData = bikeData;
-      this.componentTestData = componentTestData;
+      this.metaData = (Map)metaData;
+      this.bdpData = (Map)bdpData;
+      this.bikeData = (Map)bikeData;
+      this.componentTestData = (Map)componentTestData;
    }
 
    @NotNull

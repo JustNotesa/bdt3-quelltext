@@ -31,6 +31,19 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class ProblemViewModelLazyProvider implements Function1<BctDomainElement, AbstractProblemViewModel> {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Provider<BctProblemViewModel> bctProblemViewModelProvider;
    @NotNull

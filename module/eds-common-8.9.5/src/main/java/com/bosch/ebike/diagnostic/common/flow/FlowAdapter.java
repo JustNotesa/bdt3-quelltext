@@ -59,7 +59,7 @@ public final class FlowAdapter<T> {
       super();
       Intrinsics.checkNotNullParameter(flow, "flow");
       Intrinsics.checkNotNullParameter(scope, "scope");
-      this.flow = flow;
+      this.flow = (Flow)(Object)flow;
       this.scope = scope;
    }
 
@@ -129,7 +129,7 @@ public final class FlowAdapter<T> {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          FlowAdapter.onEach$1 var3 = new FlowAdapter.onEach$1(this.$consumer, $completion);
          var3.L$0 = value;
          return var3;

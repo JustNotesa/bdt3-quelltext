@@ -120,7 +120,7 @@ public final class UpdatePlanMut {
    public final void update(@NotNull IbdUpdateComponentId c, @Nullable BikeUpdateComponentInfo info) {
       Intrinsics.checkNotNullParameter(c, "c");
       if (info != null) {
-         this.latestInfos.compute(c, UpdatePlanMut::update$lambda$2);
+         this.latestInfos.compute(c, ($a0, $a1) -> update$lambda$2(info, (IbdUpdateComponentId)$a0, (BikeUpdateComponentInfo)$a1));
       }
    }
 

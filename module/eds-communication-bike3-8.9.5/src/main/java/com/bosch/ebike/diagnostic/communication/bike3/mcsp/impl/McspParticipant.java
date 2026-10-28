@@ -60,7 +60,7 @@ public final class McspParticipant extends LegacyParticipant {
    @Override
    protected void doInit() {
       this.registerDataPoint(Mcsp.DataPoints.Connected.INSTANCE, false);
-      this.afterInitialization(this.delegate, McspParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> McspParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(McspParticipant this$0) {
@@ -90,7 +90,7 @@ public final class McspParticipant extends LegacyParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1$1 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class doInit$1$1 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       boolean Z$0;
       final McspParticipant this$0;
@@ -117,7 +117,7 @@ public final class McspParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          McspParticipant.doInit$1$1 var3 = new McspParticipant.doInit$1$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
          return var3;
@@ -126,6 +126,12 @@ public final class McspParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((McspParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -172,7 +178,7 @@ public final class McspParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          McspParticipant.doInit$1$2 var3 = new McspParticipant.doInit$1$2(this.this$0, $completion);
          var3.L$0 = value;
          return var3;

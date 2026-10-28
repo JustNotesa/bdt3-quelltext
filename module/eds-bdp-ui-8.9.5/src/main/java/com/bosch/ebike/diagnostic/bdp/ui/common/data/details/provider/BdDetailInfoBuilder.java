@@ -343,7 +343,7 @@ public final class BdDetailInfoBuilder<T, S> {
       public final <T> BdDetailInfo<T, T> simple(@NotNull StringBinding label, @NotNull DataPoint<T> dataPoint) {
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(dataPoint, "dataPoint");
-         return new BdDetailInfoBuilder<T, T>(label, this.getId(dataPoint), dataPoint, BdDetailInfoBuilder.Companion.simple$1.INSTANCE, null).build();
+         return new BdDetailInfoBuilder<T, T>(label, this.getId(dataPoint), dataPoint, simple$1.INSTANCE, null).build();
       }
 
       @JvmStatic
@@ -364,7 +364,7 @@ public final class BdDetailInfoBuilder<T, S> {
             var10003 = "";
          }
 
-         var10000 = new BdDetailInfoBuilder(label, var10003, dataPoint, BdDetailInfoBuilder.Companion.create$1.INSTANCE, null);
+         var10000 = new BdDetailInfoBuilder(label, var10003, dataPoint, create$1.INSTANCE, null);
          return var10000;
       }
 

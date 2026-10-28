@@ -70,7 +70,7 @@ public class BdTilesPane extends Pane {
       this.minColWidthProperty().addListener((obs, prev, curr) -> this.requestLayout());
       this.maxColWidthProperty().addListener((obs, prev, curr) -> this.requestLayout());
       this.minRowHeightProperty().addListener((obs, prev, curr) -> this.requestLayout());
-      this.getChildren().addListener(change -> {
+      this.getChildren().addListener((javafx.collections.ListChangeListener<Node>) change -> {
          while (change.next()) {
             for (Node addedNode : change.getAddedSubList()) {
                if (Orientation.VERTICAL == addedNode.getContentBias()) {

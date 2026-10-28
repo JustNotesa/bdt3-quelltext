@@ -79,7 +79,7 @@ public final class ActuatorTest {
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(stepIds, "stepIds");
       this.id = id;
-      this.stepIds = stepIds;
+      this.stepIds = (List)stepIds;
       this.typeVariant = typeVariant;
       this.deviceId = deviceId;
       Iterable $this$map$iv = this.stepIds;
@@ -100,19 +100,7 @@ public final class ActuatorTest {
    }
 
    public ActuatorTest(ActuatorTestId var1, List var2, TYPE_VARIANT var3, DeviceIdentifier var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 2) != 0) {
-         var2 = CollectionsKt.emptyList();
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = new IdentityDeviceIdentifier();
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, ((var5 & 2) != 0 ? CollectionsKt.emptyList() : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? new IdentityDeviceIdentifier() : var4));
    }
 
    @NotNull

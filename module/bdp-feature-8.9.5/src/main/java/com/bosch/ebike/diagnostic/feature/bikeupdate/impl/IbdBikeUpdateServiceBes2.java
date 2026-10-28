@@ -109,6 +109,23 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final IbdBikeUpdateServiceBes2.Companion Companion = new IbdBikeUpdateServiceBes2.Companion(null);
    @NotNull
@@ -130,8 +147,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       ReleaseSetServiceBes2 releaseSetService,
       Bes2IbdUpdateFacade ibdUpdateFacade
    ) {
-      IService[] var9 = new IService[]{bike, releaseSetService, ibdUpdateFacade};
-      super(CollectionsKt.listOf(var9), display, motor, battery1, battery2, abs);
+      super(CollectionsKt.listOf(new IService[]{bike, releaseSetService, ibdUpdateFacade}), display, motor, battery1, battery2, abs);
       this.bike = bike;
       this.releaseSetService = releaseSetService;
       this.ibdUpdateFacade = ibdUpdateFacade;
@@ -229,14 +245,14 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                      case 0:
                         ResultKt.throwOnFailure($result);
                         AbstractService this_$iv = this;
-                        int $i$f$safeWrap = 0;
-                        int $i$f$safe = 0;
+                        int $i$f$safeWrap$1 = 0;
+                        int $i$f$safe$2 = 0;
 
                         label118: {
                            label119: {
                               try {
-                                 int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-                                 int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2 = 0;
+                                 int $i$a$$safe$AbstractService$safeWrap$1$iv$3 = 0;
+                                 int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2$4 = 0;
                                  switch (IbdBikeUpdateServiceBes2.WhenMappings.$EnumSwitchMapping$0[overallState.getReason().ordinal()]) {
                                     case 1:
                                        var10 = softwareUpdateStatus;
@@ -353,10 +369,10 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                         }
                         break;
                      case 1:
-                        int $i$f$safeWrap = 0;
-                        int $i$f$safe = 0;
-                        int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2 = 0;
+                        int $i$f$safeWrap$5 = 0;
+                        int $i$f$safe$6 = 0;
+                        int $i$a$$safe$AbstractService$safeWrap$1$iv$7 = 0;
+                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2$8 = 0;
                         var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
                         var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
                         var10 = (BikeUpdateProgress)$continuation.L$1;
@@ -383,10 +399,10 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
 
                         return var126;
                      case 2:
-                        int $i$f$safeWrap = 0;
-                        int $i$f$safe = 0;
-                        int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2 = 0;
+                        int $i$f$safeWrap$9 = 0;
+                        int $i$f$safe$10 = 0;
+                        int $i$a$$safe$AbstractService$safeWrap$1$iv$11 = 0;
+                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2$12 = 0;
                         msg = (String)$continuation.L$4;
                         var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
                         var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
@@ -414,10 +430,10 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
 
                         return var125;
                      case 3:
-                        int $i$f$safeWrap = 0;
-                        int $i$f$safe = 0;
-                        int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2 = 0;
+                        int $i$f$safeWrap$13 = 0;
+                        int $i$f$safe$14 = 0;
+                        int $i$a$$safe$AbstractService$safeWrap$1$iv$15 = 0;
+                        int $i$a$$safeWrap$IbdBikeUpdateServiceBes2$reportInstallationResult$2$16 = 0;
                         msg = (String)$continuation.L$4;
                         var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
                         var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
@@ -587,7 +603,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
          Entry it = (Entry)element$iv$iv;
-         int $i$a$$filter$IbdBikeUpdateServiceBes2$getFailedComponent$1 = 0;
+         int $i$a$$filter$IbdBikeUpdateServiceBes2$getFailedComponent$1$17 = 0;
          BikeUpdateComponentProgress itx = (BikeUpdateComponentProgress)it.getValue();
          if (itx.getState() == BikeUpdateComponentStatus.FINISHED_ERROR) {
             destination$iv$iv.add(element$iv$iv);
@@ -603,7 +619,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Entry var34 = (Entry)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$IbdBikeUpdateServiceBes2$getFailedComponent$2 = 0;
+         int $i$a$$map$IbdBikeUpdateServiceBes2$getFailedComponent$2$18 = 0;
          IbdUpdateComponentId it = (IbdUpdateComponentId)var34.getKey();
          var12.add(it);
       }
@@ -629,7 +645,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdUpdateComponentIdBes2 var35 = (IbdUpdateComponentIdBes2)item$iv$iv;
          Collection var40 = destination$iv$iv;
-         int $i$a$$map$IbdBikeUpdateServiceBes2$getFailedComponent$3 = 0;
+         int $i$a$$map$IbdBikeUpdateServiceBes2$getFailedComponent$3$19 = 0;
          Bes2Component var39 = var35.getBase();
          Bes2IbdUpdateInstallationResultStatus var10000;
          if (Intrinsics.areEqual(var39, ABS.INSTANCE)) {
@@ -788,7 +804,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                );
                Continuation var10001 = this;
                this.label = 1;
-               var10000 = (Flow)FlowKt.firstOrNull(var10000, var10001);
+               var10000 = FlowKt.firstOrNull((Flow)var10000, var10001);
                if (var10000 == var2) {
                   return var2;
                }
@@ -807,7 +823,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new IbdBikeUpdateServiceBes2.waitForBikeData$result$1(this.this$0, this.$expectedComponents, $completion);
+         return (Continuation<Unit>)(Object)new IbdBikeUpdateServiceBes2.waitForBikeData$result$1(this.this$0, this.$expectedComponents, $completion);
       }
 
       @Nullable

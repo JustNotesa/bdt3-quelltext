@@ -48,7 +48,7 @@ public final class DiagnosticDetailsGroup {
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(details, "details");
       this.type = type;
-      this.details = details;
+      this.details = (List)details;
    }
 
    @NotNull

@@ -240,7 +240,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    @NotNull
    @Override
    public CompletableFuture<T> writeFuture(T value) {
-      return ReadableWritableDataPoint.super.writeFuture((T)value);
+      // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
+      try {
+         return ReadableWritableDataPoint.super.writeFuture((T)value);
+      } catch (java.util.concurrent.ExecutionException e) {
+         throw sneakyThrow(e);
+      }
    }
 
    @Nullable
@@ -257,10 +262,15 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    }
 
    public final void setValueSync(@Nullable T t) {
-      Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
-      Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-      CoroutineScope scope = (CoroutineScope)var10000;
-      BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1(this, t, null));
+      // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
+      try {
+         Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
+         Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+         CoroutineScope scope = (CoroutineScope)var10000;
+         BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1(this, t, null));
+      } catch (IllegalAccessException | InterruptedException e) {
+         throw sneakyThrow(e);
+      }
    }
 
    public final void setValueSyncForTestJava(@Nullable T t) {
@@ -305,10 +315,10 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
             $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2 = $this$forEach$iv.iterator();
             break;
          case 1:
-            int $i$f$forEach = 0;
+            $i$f$forEach = 0;
             int $i$a$$forEach$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$3 = 0;
             $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2 = (Iterator)$continuation.L$1;
-            t = $continuation.L$0;
+            t = (T)$continuation.L$0;
             ResultKt.throwOnFailure($result);
             break;
          default:
@@ -331,10 +341,15 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    }
 
    public final void notifySync(T t) {
-      Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
-      Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-      CoroutineScope scope = (CoroutineScope)var10000;
-      BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1(this, t, null));
+      // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
+      try {
+         Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
+         Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+         CoroutineScope scope = (CoroutineScope)var10000;
+         BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1(this, t, null));
+      } catch (IllegalAccessException | InterruptedException e) {
+         throw sneakyThrow(e);
+      }
    }
 
    @Nullable
@@ -362,11 +377,11 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    @Override
    public CompletableFuture<T> readFuture() {
       if (this.lastValue != null) {
-         CompletableFuture var3 = this.lastValue;
+         Object var3 = this.lastValue;
          Intrinsics.checkNotNull(this.lastValue);
-         var3 = CompletableFuture.completedFuture(var3);
-         Intrinsics.checkNotNullExpressionValue(var3, "completedFuture(lastValue!!)");
-         return var3;
+         CompletableFuture var4 = CompletableFuture.completedFuture(var3);
+         Intrinsics.checkNotNullExpressionValue(var4, "completedFuture(lastValue!!)");
+         return var4;
       } else {
          CompletableFuture result = new CompletableFuture();
          LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1 callback = new LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1(
@@ -374,7 +389,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          );
          this.subscribeWithCallback(callback);
          CompletableFuture var10000 = result.orTimeout(this.settings.get(Setting.TimeoutReadMockMs).longValue(), TimeUnit.MILLISECONDS)
-            .whenComplete(LocallyProvidedReadableWritableSubscribableDataPointMock::readFuture$lambda$3);
+            .whenComplete((x$0, x$1) -> LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$lambda$3(callback, x$0, (Throwable)x$1));
          Intrinsics.checkNotNullExpressionValue(var10000, "result.orTimeout(setting\u2026ancelSubscription()\n    }");
          return var10000;
       }
@@ -384,7 +399,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    @Override
    public Flow<T> subscribe() {
       return FlowKt.callbackFlow(
-         (Function2<? super ProducerScope<? super T>, ? super Continuation<? super Unit>, ? extends Object>)(
+         (Function2<? super ProducerScope<? super T>, ? super Continuation<? super Unit>, ? extends Object>)(Object)(
             new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1<>(this, null)
          )
       );
@@ -777,7 +792,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2<T> extends Lambda<Unit> implements Function0<Unit> {
+      static final class $2<T> extends Lambda implements Function0 {
          final LocallyProvidedReadableWritableSubscribableDataPointMock<T> this$0;
          final Function2<T, Continuation<? super Unit>, Object> $callback;
 
@@ -788,7 +803,9 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          }
 
          // $VF: Extended synchronized range to monitorexit
-         public final void invoke() {
+         // Kotlin: 'void invoke()' + Brücke 'Object invoke()' -> in Java nur eine Methode möglich (gleiche Parameter),
+         // daher hier die Brücke mit dem Rumpf von invoke()V (wird nur über Function0 aufgerufen)
+         public final Object invoke() {
             Set var1 = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
             LocallyProvidedReadableWritableSubscribableDataPointMock var2 = this.this$0;
             Function2 var3 = this.$callback;
@@ -797,6 +814,8 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
                LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(var2).remove(var3);
                Unit var7 = Unit.INSTANCE;
             }
+
+            return Unit.INSTANCE;
          }
       }
 
@@ -896,5 +915,10 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          this.label |= Integer.MIN_VALUE;
          return LocallyProvidedReadableWritableSubscribableDataPointMock.write$WPwdCS8$suspendImpl(this.this$0, null, 0L, 0, false, this);
       }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

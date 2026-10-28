@@ -181,7 +181,7 @@ public final class KmsService extends HttpServiceLegacy {
       this.registerMethod(Bes2ChallengeL0.INSTANCE, new KmsService.doInit$5(this));
       this.registerMethod(Bes2ChallengeL1.INSTANCE, new KmsService.doInit$6(this));
       this.registerMethod(Bes2ChallengeL2.INSTANCE, new KmsService.doInit$7(this));
-      this.afterInitialization(Urls.INSTANCE, KmsService::doInit$lambda$0);
+      this.afterInitialization(Urls.INSTANCE, () -> KmsService.doInit$lambda$0(this));
    }
 
    @NotNull
@@ -241,8 +241,8 @@ public final class KmsService extends HttpServiceLegacy {
 
    public final void updateUrls(@NotNull UrlFileLookupMode urlFileLookupMode) {
       Intrinsics.checkNotNullParameter(urlFileLookupMode, "urlFileLookupMode");
-      this.setBasePathGetParameters(ExternalSystemUrl.KMS_BASEPATH, urlFileLookupMode, KmsService::updateUrls$lambda$1);
-      this.setBasePathGetParameters(ExternalSystemUrl.OBC_BASEPATH, urlFileLookupMode, KmsService::updateUrls$lambda$2);
+      this.setBasePathGetParameters(ExternalSystemUrl.KMS_BASEPATH, urlFileLookupMode, x$0 -> KmsService.updateUrls$lambda$1(this, (String)x$0));
+      this.setBasePathGetParameters(ExternalSystemUrl.OBC_BASEPATH, urlFileLookupMode, x$0 -> KmsService.updateUrls$lambda$2(this, (String)x$0));
    }
 
    @NotNull
@@ -254,7 +254,7 @@ public final class KmsService extends HttpServiceLegacy {
       Intrinsics.checkNotNullParameter(calculateSignature, "calculateSignature");
       Either ownerId = this.createOwnerId(roleType, serialNumberHsm);
       LOGGER.info("OwnerId: {}", ownerId);
-      Either var10000 = ownerId.mapRight(KmsService::createCsr$lambda$3);
+      Either var10000 = ownerId.mapRight(x$0 -> KmsService.createCsr$lambda$3(publicKey, calculateSignature, (String)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "ownerId.mapRight {\n     \u2026calculateSignature)\n    }");
       return var10000;
    }
@@ -314,7 +314,7 @@ public final class KmsService extends HttpServiceLegacy {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
       Either var10000 = this.createCsr(currentRole, parameters.getPublicKeyFromHsm(), parameters.getSerialNumberHsm(), parameters.getCalculateSignature())
-         .andThen(KmsService::renewCertificate$lambda$5);
+         .andThen(x$0 -> KmsService.renewCertificate$lambda$5(parameters, this, (String)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "createCsr(currentRole, p\u2026tatusCode))\n      }\n    }");
       return var10000;
    }
@@ -332,7 +332,7 @@ public final class KmsService extends HttpServiceLegacy {
          Either var3 = this.createCsr(
                parameters.getTargetRole(), parameters.getPublicKeyFromHsm(), parameters.getSerialNumberHsm(), parameters.getCalculateSignature()
             )
-            .andThen(KmsService::issueCertificate$lambda$6);
+            .andThen(x$0 -> KmsService.issueCertificate$lambda$6(parameters, this, typeOfCertificate, (String)x$0));
          Intrinsics.checkNotNullExpressionValue(var3, "createCsr(parameters.tar\u2026e.message))\n      }\n    }");
          return var3;
       }

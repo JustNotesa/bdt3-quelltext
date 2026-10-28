@@ -48,7 +48,7 @@ public final class Permissions {
    public Permissions(@NotNull Set<? extends Permission> granted) {
       super();
       Intrinsics.checkNotNullParameter(granted, "granted");
-      this.granted = granted;
+      this.granted = (Set)granted;
    }
 
    @NotNull

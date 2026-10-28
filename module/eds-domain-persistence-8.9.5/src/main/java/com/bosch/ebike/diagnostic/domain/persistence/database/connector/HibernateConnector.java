@@ -115,7 +115,7 @@ public final class HibernateConnector implements Initializable {
       this.settings = settings;
       this.dbConf = dbConf;
       this.creds = creds;
-      this.dbClasses = dbClasses;
+      this.dbClasses = (Set)dbClasses;
       Configuration var10001 = new Configuration().configure();
       Intrinsics.checkNotNullExpressionValue(var10001, "Configuration().configure()");
       this.configuration = var10001;
@@ -207,10 +207,10 @@ public final class HibernateConnector implements Initializable {
          var10000.setProperty("hibernate.connection.password", new String(sources));
       }
 
-      this.dbConf.getDialect().getParent().getAdditionalConfiguration().forEach(HibernateConnector::connectToDatabase$lambda$1);
+      this.dbConf.getDialect().getParent().getAdditionalConfiguration().forEach(x$0 -> HibernateConnector.connectToDatabase$lambda$1(this, (Pair)x$0));
       this.serviceRegistry = new StandardServiceRegistryBuilder().configure().applySettings(this.configuration.getProperties()).build();
       MetadataSources sources = new MetadataSources(this.serviceRegistry);
-      this.dbClasses.forEach(HibernateConnector::connectToDatabase$lambda$2);
+      this.dbClasses.forEach(x$0 -> HibernateConnector.connectToDatabase$lambda$2(sources, (Class)x$0));
       this.sessionFactory = sources.buildMetadata().buildSessionFactory();
    }
 

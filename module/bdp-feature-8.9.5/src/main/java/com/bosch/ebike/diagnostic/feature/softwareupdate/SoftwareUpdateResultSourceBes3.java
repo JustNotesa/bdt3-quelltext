@@ -133,7 +133,7 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
+      return (Flow)new SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull

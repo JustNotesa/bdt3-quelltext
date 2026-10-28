@@ -1359,7 +1359,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = ((Either)var10000).observeLeft(Bes2Bui330FlashAdapter::startMassStorageMode$lambda$15);
+      Either result = ((Either)var10000).observeLeft(lp$0 -> Bes2Bui330FlashAdapter.startMassStorageMode$lambda$15((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0));
       if (result.isLeft() && result.getLeft() instanceof TransmissionTimeout) {
          Either var7 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var7, "right(Unit)");
@@ -1462,13 +1462,19 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
    private final Either<ErrorResult, File> formatMassStorageDrive(File drive) {
       LOGGER.info("BUI330 update: Format mass storage drive {}", drive);
-      Either var10000 = ControlProcess.formatDrive(drive.getAbsolutePath()).mapRight(Bes2Bui330FlashAdapter::formatMassStorageDrive$lambda$16);
+      Either var10000 = ControlProcess.formatDrive(drive.getAbsolutePath()).mapRight(lp$0 -> Bes2Bui330FlashAdapter.formatMassStorageDrive$lambda$16(drive, (kotlin.Unit)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "formatDrive(drive.absolutePath).mapRight { drive }");
       return var10000;
    }
 
    private final Either<ErrorResult, File> copyFirmware(Bes2FlashData data, File drive) {
-      File source = Files.createTempFile("bui330", "tar").toFile();
+      File source;
+      try {
+         source = Files.createTempFile("bui330", "tar").toFile();
+      } catch (java.io.IOException e) {
+         // Kotlin kennt keine geprüften Ausnahmen: IOException unverändert weiterwerfen
+         throw Bes2Bui330FlashAdapter.<RuntimeException>sneakyThrow$(e);
+      }
       Intrinsics.checkNotNullExpressionValue(source, "source");
       FilesKt.writeBytes(source, data.getAppData().getBlocks().get(0).getData());
       File target = new File(drive.getAbsolutePath() + File.separator + "firmware.tar");
@@ -1790,7 +1796,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either versionResult = ((Either)var10000).mapRight(Bes2Bui330FlashAdapter::checkFirmwareVersion$lambda$20);
+      Either versionResult = ((Either)var10000).mapRight(lp$0 -> Bes2Bui330FlashAdapter.checkFirmwareVersion$lambda$20((com.vdurmont.semver4j.Semver)lp$0));
       Either var10;
       if (versionResult.isRight() && ((Semver)versionResult.getRight()).isEqualTo(expected)) {
          var10 = Either.right(Unit.INSTANCE);
@@ -2805,7 +2811,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2Bui330FlashAdapter.waitForDevice$result$1(this.this$0, this.$device, $completion);
+         return (Continuation)new Bes2Bui330FlashAdapter.waitForDevice$result$1(this.this$0, this.$device, $completion);
       }
 
       @Nullable
@@ -2970,7 +2976,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1(this.this$0, this.$progressRange, $completion);
+         return (Continuation)new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1(this.this$0, this.$progressRange, $completion);
       }
 
       @Nullable
@@ -3093,12 +3099,33 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1(this.this$0, $completion);
+         return (Continuation)new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1(this.this$0, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
          return ((Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow$(Throwable e) throws E {
+      throw (E)e;
    }
 }

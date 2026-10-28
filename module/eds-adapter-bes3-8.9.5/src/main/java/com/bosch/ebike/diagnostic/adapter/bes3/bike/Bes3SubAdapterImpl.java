@@ -99,11 +99,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
       int var7,
       DefaultConstructorMarker var8
    ) {
-      if ((var7 & 32) != 0) {
-         var6 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? CollectionsKt.emptyList() : var6);
    }
 
    @Override
@@ -199,7 +195,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
 
                   udsData = (Either)var10000;
                   BikeStateImpl var8 = $this.getProductCode();
-                  Either var10001 = udsData.mapRight(Bes3SubAdapterImpl::readBootloaderState$lambda$0);
+                  Either var10001 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$0((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
                   Intrinsics.checkNotNullExpressionValue(var10001, "udsData.mapRight { it.productCode }");
                   $continuation.L$0 = $this;
                   $continuation.L$1 = udsData;
@@ -210,7 +206,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
                }
 
                BikeStateImpl var9 = $this.getSerialNumber();
-               Either var13 = udsData.mapRight(Bes3SubAdapterImpl::readBootloaderState$lambda$1);
+               Either var13 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$1((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
                Intrinsics.checkNotNullExpressionValue(var13, "udsData.mapRight { it.serialNumber }");
                $continuation.L$0 = $this;
                $continuation.L$1 = udsData;
@@ -221,7 +217,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
             }
 
             BikeStateImpl var10 = $this.getSoftwareVersion();
-            Either var14 = udsData.mapRight(Bes3SubAdapterImpl::readBootloaderState$lambda$2);
+            Either var14 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$2((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
             Intrinsics.checkNotNullExpressionValue(var14, "udsData.mapRight { it.softwareVersion }");
             $continuation.L$0 = $this;
             $continuation.L$1 = udsData;
@@ -232,7 +228,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
          }
 
          BikeStateImpl var11 = $this.getBootloaderVersion();
-         Either var15 = udsData.mapRight(Bes3SubAdapterImpl::readBootloaderState$lambda$3);
+         Either var15 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$3((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
          Intrinsics.checkNotNullExpressionValue(var15, "udsData.mapRight { it.bootloaderSoftwareVersion }");
          $continuation.L$0 = $this;
          $continuation.L$1 = udsData;
@@ -243,7 +239,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
       }
 
       BikeStateImpl var12 = $this.getHardwareSoftwareVersion();
-      Either var3 = udsData.mapRight(Bes3SubAdapterImpl::readBootloaderState$lambda$4);
+      Either var3 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$4((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
       Intrinsics.checkNotNullExpressionValue(var3, "udsData.mapRight { it.hardwareSoftwareVersion }");
       $continuation.L$0 = null;
       $continuation.L$1 = null;

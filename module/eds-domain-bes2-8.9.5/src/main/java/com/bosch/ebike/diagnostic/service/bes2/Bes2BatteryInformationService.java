@@ -449,6 +449,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
    static final class doInit$10 extends Lambda<Double> implements Function1<Double, Double> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Double invoke(Double p1) {
+         return this.invoke(p1.doubleValue());
+      }
+
       public static final Bes2BatteryInformationService.doInit$10 INSTANCE = new Bes2BatteryInformationService.doInit$10();
 
       doInit$10() {
@@ -546,7 +552,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BatteryInformationService.doInit$4 var3 = new Bes2BatteryInformationService.doInit$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -601,7 +607,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BatteryInformationService.doInit$6 var3 = new Bes2BatteryInformationService.doInit$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -618,6 +624,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d2 = {"<anonymous>", "", "c1", "c2", "invoke", "(DD)Ljava/lang/Double;"}
    )
    static final class doInit$7 extends Lambda<Double> implements Function2<Double, Double, Double> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Double invoke(Double p1, Double p2) {
+         return this.invoke(p1.doubleValue(), p2.doubleValue());
+      }
+
       public static final Bes2BatteryInformationService.doInit$7 INSTANCE = new Bes2BatteryInformationService.doInit$7();
 
       doInit$7() {
@@ -638,6 +650,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
    static final class doInit$8 extends Lambda<Double> implements Function1<Double, Double> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Double invoke(Double p1) {
+         return this.invoke(p1.doubleValue());
+      }
+
       public static final Bes2BatteryInformationService.doInit$8 INSTANCE = new Bes2BatteryInformationService.doInit$8();
 
       doInit$8() {
@@ -658,6 +676,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       d2 = {"<anonymous>", "", "it", "invoke", "(D)Ljava/lang/Double;"}
    )
    static final class doInit$9 extends Lambda<Double> implements Function1<Double, Double> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Double invoke(Double p1) {
+         return this.invoke(p1.doubleValue());
+      }
+
       public static final Bes2BatteryInformationService.doInit$9 INSTANCE = new Bes2BatteryInformationService.doInit$9();
 
       doInit$9() {
@@ -698,6 +722,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
    static final class initTypeVariantAndProductNameCalculation$1
       extends SuspendLambda
       implements Function4<Bes2ComponentType, EConnectedState, UShort, Continuation<? super String>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke$4XFHN7s
+      @Override
+      public Object invoke(Bes2ComponentType p1, EConnectedState p2, UShort p3, Continuation<? super String> p4) {
+         return this.invoke$4XFHN7s(p1, p2, p3, p4);
+      }
+
       int label;
       Object L$0;
       Object L$1;
@@ -789,7 +819,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
             this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -910,12 +940,31 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
             this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
       public final Object invoke(@Nullable TYPE_VARIANT p1, @Nullable Continuation<? super Unit> p2) {
          return ((Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP200.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP210.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP280.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP281.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP290.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP291.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP100.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP250.ordinal()] = 8;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

@@ -131,12 +131,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       @Named("BBP1") @NotNull Bes2BbpAdapterImpl bbp1,
       @Named("BBP2") @NotNull Bes2BbpAdapterImpl bbp2
    ) {
-      Intrinsics.checkNotNullParameter(settings, "settings");
-      Intrinsics.checkNotNullParameter(gateway, "gateway");
-      Intrinsics.checkNotNullParameter(bbp1, "bbp1");
-      Intrinsics.checkNotNullParameter(bbp2, "bbp2");
-      Bes2BbpAdapterImpl[] var5 = new Bes2BbpAdapterImpl[]{bbp1, bbp2};
-      super(CollectionsKt.listOf(var5));
+      super($superArg$0(settings, gateway, bbp1, bbp2));
       this.settings = settings;
       this.gateway = gateway;
       this.bbp1 = bbp1;
@@ -187,7 +182,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       boolean bbp1Change;
       Object var56;
       switch ($continuation.label) {
-         case 0:
+         case 0: {
             ResultKt.throwOnFailure($result);
             if (!CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
                return Unit.INSTANCE;
@@ -204,9 +199,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var22 = ((Either)var83)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean var22 = (Boolean)((Either)var83)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var84 = this.gateway;
             var119 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -220,9 +215,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var30 = ((Either)var85)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean var30 = (Boolean)((Either)var85)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(var22, "bbp1Connected");
             boolean var121 = var22;
@@ -254,13 +249,14 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 1:
+         }
+         case 1: {
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Boolean var21 = ((Either)$result)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean var21 = (Boolean)((Either)$result)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var79 = this.gateway;
             Bes2UdsDataPoint.ICallable var116 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -274,9 +270,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var29 = ((Either)var80)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean var29 = (Boolean)((Either)var80)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(var21, "bbp1Connected");
             boolean var117 = var21;
@@ -308,14 +304,15 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 2:
+         }
+         case 2: {
             Boolean bbp1Connected = (Boolean)$continuation.L$2;
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Boolean var28 = ((Either)$result)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean var28 = (Boolean)((Either)$result)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
             boolean var114 = bbp1Connected;
@@ -347,7 +344,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 3:
+         }
+         case 3: {
             Boolean bbp2Connected = (Boolean)$continuation.L$2;
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
@@ -369,7 +367,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 4:
+         }
+         case 4: {
             bbp1Change = $continuation.Z$0;
             bbp1Context = (Bes2ComponentContext)$continuation.L$2;
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
@@ -377,7 +376,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             ResultKt.throwOnFailure($result);
             var56 = $result;
             break;
-         case 5:
+         }
+         case 5: {
             boolean bbp2Change = $continuation.Z$1;
             bbp1Change = $continuation.Z$0;
             Bes2ComponentContext bbp2Context = (Bes2ComponentContext)$continuation.L$3;
@@ -446,9 +446,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean bbp1Connected = ((Either)var74)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean bbp1Connected = (Boolean)((Either)var74)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var75 = this.gateway;
             Bes2UdsDataPoint.ICallable var110 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -462,9 +462,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean bbp2Connectedx = ((Either)var76)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean bbp2Connectedx = (Boolean)((Either)var76)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
             var108 = bbp1Connected;
@@ -496,7 +496,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 6:
+         }
+         case 6: {
             boolean bbp2Change = $continuation.Z$0;
             Bes2ComponentContext bbp2Context = (Bes2ComponentContext)$continuation.L$2;
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
@@ -539,9 +540,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var18 = ((Either)var66)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean var18 = (Boolean)((Either)var66)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var67 = this.gateway;
             var104 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -555,9 +556,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var25 = ((Either)var68)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean var25 = (Boolean)((Either)var68)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(var18, "bbp1Connected");
             boolean var106 = var18;
@@ -589,7 +590,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 7:
+         }
+         case 7: {
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
@@ -618,9 +620,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var17 = ((Either)var59)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean var17 = (Boolean)((Either)var59)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var60 = this.gateway;
             var100 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -634,9 +636,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean var24 = ((Either)var61)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean var24 = (Boolean)((Either)var61)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(var17, "bbp1Connected");
             boolean var102 = var17;
@@ -668,7 +670,8 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         case 8:
+         }
+         case 8: {
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
@@ -687,9 +690,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean bbp1Connected = ((Either)var52)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+            Boolean bbp1Connected = (Boolean)((Either)var52)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Bes2GatewaySharedView var53 = this.gateway;
             var10001 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -703,9 +706,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
 
-            Boolean bbp2Connectedx = ((Either)var54)
-               .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-               .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+            Boolean bbp2Connectedx = (Boolean)((Either)var54)
+               .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+               .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
             boolean var98 = bbp1Connected;
@@ -737,8 +740,10 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return var16;
             }
             break;
-         default:
+         }
+         default: {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
       }
 
       do {
@@ -853,9 +858,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             return var16;
          }
 
-         Boolean var23 = ((Either)var93)
-            .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$1)
-            .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$2)
+         Boolean var23 = (Boolean)((Either)var93)
+            .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+            .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
             .orElse(Boxing.boxBoolean(false));
          Bes2GatewaySharedView var94 = this.gateway;
          var125 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
@@ -869,9 +874,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             return var16;
          }
 
-         Boolean var31 = ((Either)var95)
-            .observeLeft(BbpManagerImpl::doOnBes2BikeConnected$lambda$3)
-            .mapRight(BbpManagerImpl::doOnBes2BikeConnected$lambda$4)
+         Boolean var31 = (Boolean)((Either)var95)
+            .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+            .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
             .orElse(Boxing.boxBoolean(false));
          Intrinsics.checkNotNullExpressionValue(var23, "bbp1Connected");
          boolean var127 = var23;
@@ -950,7 +955,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Bes2ComponentContext context = ((Either)var10000)
+      Bes2ComponentContext context = (Bes2ComponentContext)((Either)var10000)
          .observeLeft(EitherUtils.log(LOGGER, "Error reading context, assuming application"))
          .orElse(Bes2ComponentContext.APPLICATION);
       return TuplesKt.to(context, Boxing.boxBoolean(true));
@@ -1057,7 +1062,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       }
 
       Either pingCounterResponse = (Either)var10000;
-      pingCounterResponse.handle(EitherUtils.log(LOGGER, "Error getting ping count"), BbpManagerImpl::getBatteryFblPingCounter_162jBTc$lambda$5);
+      pingCounterResponse.handle(EitherUtils.log(LOGGER, "Error getting ping count"), lp$0 -> BbpManagerImpl.getBatteryFblPingCounter_162jBTc$lambda$5((kotlin.UShort)lp$0));
       Bes2GatewaySharedView var10 = this.gateway;
       Bes2UdsDataPoint.ICallable var13 = Bes2Uds.BBP1.INSTANCE.getEnterSession();
       UdsSession var15 = UdsSession.EXTENDED_SESSION;
@@ -1340,12 +1345,39 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpManagerImpl.onBes2BikeConnected$1$1 var3 = new BbpManagerImpl.onBes2BikeConnected$1$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
          return ((BbpManagerImpl.onBes2BikeConnected$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
+   }
+
+   // REKONSTRUIERT aus Bytecode: fehlende Kotlin-Property-Referenz BbpManagerImpl::testerPresentComponentDetectionJob (MutablePropertyReference0Impl)
+   static final class onBes2BikeDisconnected$1 extends kotlin.jvm.internal.MutablePropertyReference0Impl {
+      onBes2BikeDisconnected$1(Object receiver) {
+         super(receiver, BbpManagerImpl.class, "testerPresentComponentDetectionJob", "getTesterPresentComponentDetectionJob()Lkotlinx/coroutines/CompletableJob;", 0);
+      }
+
+      @org.jetbrains.annotations.Nullable
+      @Override
+      public Object get() {
+         return BbpManagerImpl.access$getTesterPresentComponentDetectionJob$p((BbpManagerImpl)this.receiver);
+      }
+
+      @Override
+      public void set(@org.jetbrains.annotations.Nullable Object value) {
+         BbpManagerImpl.access$setTesterPresentComponentDetectionJob$p((BbpManagerImpl)this.receiver, (kotlinx.coroutines.CompletableJob)value);
+      }
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf; in Java über diese Hilfsmethode (gleiche Reihenfolge)
+   private static java.util.List $superArg$0(Settings settings, Bes2GatewaySharedView gateway, Bes2BbpAdapterImpl bbp1, Bes2BbpAdapterImpl bbp2) {
+      Intrinsics.checkNotNullParameter(settings, "settings");
+      Intrinsics.checkNotNullParameter(gateway, "gateway");
+      Intrinsics.checkNotNullParameter(bbp1, "bbp1");
+      Intrinsics.checkNotNullParameter(bbp2, "bbp2");
+      return CollectionsKt.listOf(new Bes2BbpAdapterImpl[]{bbp1, bbp2});
    }
 }

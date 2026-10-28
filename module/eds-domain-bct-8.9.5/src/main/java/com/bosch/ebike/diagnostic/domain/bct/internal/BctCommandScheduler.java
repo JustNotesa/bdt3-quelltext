@@ -142,7 +142,7 @@ public final class BctCommandScheduler {
       Intrinsics.checkNotNullParameter(bct, "bct");
       this.stopPolling();
       this.batteryQueryCancelled = false;
-      CompletableFuture var10000 = new CompletableFuture<Either>().completeAsync(BctCommandScheduler::pollUntilBatteryQueryFinished$lambda$0);
+      CompletableFuture var10000 = new CompletableFuture<Either>().completeAsync(() -> BctCommandScheduler.pollUntilBatteryQueryFinished$lambda$0(bct, statusCallback, this));
       Intrinsics.checkNotNullExpressionValue(var10000, "CompletableFuture<Either\u2026or(status))\n      }\n    }");
       return var10000;
    }
@@ -160,7 +160,7 @@ public final class BctCommandScheduler {
       Function1<? super Integer, Unit> disconnectTimeoutCallback,
       BctInterface bct
    ) {
-      return BctCommandScheduler::createBctActionPollingTask$lambda$1;
+      return () -> BctCommandScheduler.createBctActionPollingTask$lambda$1(bct, statusCallback, this, remainingRuntimeCallback, totalRuntimeCallback, disconnectTimeoutCallback);
    }
 
    private final void updateBctActionTime(
@@ -172,20 +172,20 @@ public final class BctCommandScheduler {
          if (((Number)var10000).intValue() >= 0) {
             Either remainingRuntime = bctAction == BctAction.CAPACITY_TEST ? bct.getRemainingRuntimeMeasurement() : bct.getRemainingRuntimeDischarge();
             LOGGER.debug("Update remaining time: {}", remainingRuntime);
-            remainingRuntime.handle(BctCommandScheduler::updateBctActionTime$lambda$4, BctCommandScheduler::updateBctActionTime$lambda$5);
+            remainingRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$4(this, (BctError)x$0), BctCommandScheduler::updateBctActionTime$lambda$5);
             return;
          }
       }
 
       this.lastTotalRuntime = bctAction == BctAction.CAPACITY_TEST ? bct.getTotalRuntimeMeasurement() : bct.getTotalRuntimeDischarge();
-      this.lastTotalRuntime.handle(BctCommandScheduler::updateBctActionTime$lambda$2, BctCommandScheduler::updateBctActionTime$lambda$3);
+      this.lastTotalRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$2(this, (BctError)x$0), BctCommandScheduler::updateBctActionTime$lambda$3);
       LOGGER.debug("Update total time: {}", this.lastTotalRuntime);
    }
 
    private final void updateDisconnectTimeout(BctInterface bct, Function1<? super Integer, Unit> disconnectTimeoutCallback) {
       Either disconnectTimeout = bct.getDisconnectTimeout();
       LOGGER.debug("Updated disconnect timeout: {}", disconnectTimeout);
-      disconnectTimeout.handle(BctCommandScheduler::updateDisconnectTimeout$lambda$6, BctCommandScheduler::updateDisconnectTimeout$lambda$7);
+      disconnectTimeout.handle(x$0 -> BctCommandScheduler.updateDisconnectTimeout$lambda$6(this, (BctError)x$0), BctCommandScheduler::updateDisconnectTimeout$lambda$7);
    }
 
    private final void logError(BctError it) {

@@ -371,7 +371,7 @@ public class ObcFirmwareParticipant extends AbstractParticipant {
       UpdateSetsResponseAttributesSoftwareBootloader bootloader
    ) {
       return this.getComponent(forComponents, bootloader)
-         .map(
+         .<Either<ErrorResult, Unit>>map(
             c -> {
                Semver componentVersion = this.bus.read(c.getDataPoints().getBootloaderSoftwareVersion());
                if (componentVersion == null) {
@@ -442,9 +442,9 @@ public class ObcFirmwareParticipant extends AbstractParticipant {
          .getSoftware()
          .getFirmware()
          .stream()
-         .map(
+         .<Either<ErrorResult, Unit>>map(
             firmware -> this.getComponent(forComponents, firmware)
-               .map(
+               .<Either<ErrorResult, Unit>>map(
                   c -> {
                      Semver componentVersion = this.bus.read(c.getDataPoints().getSoftwareVersion());
                      if (componentVersion == null) {

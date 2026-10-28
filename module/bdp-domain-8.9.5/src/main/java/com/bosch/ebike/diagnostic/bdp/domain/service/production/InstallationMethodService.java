@@ -58,6 +58,17 @@ import org.slf4j.LoggerFactory;
 )
 @ExperimentalUnsignedTypes
 public final class InstallationMethodService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final InstallationMethodService.Companion Companion = new InstallationMethodService.Companion(null);
    @NotNull

@@ -16,7 +16,7 @@ public class UpdateStyleClassChangeListener<T> implements ChangeListener<T> {
 
    public static <E extends Enum<?>> ChangeListener<E> enumStyleClassChangeListener(ObservableList<String> styleClassList, String prefix) {
       String styleClassPrefix = prefix == null ? "" : prefix;
-      return (ChangeListener<E>)(new UpdateStyleClassChangeListener<>(
+      return (new UpdateStyleClassChangeListener<E>(
          styleClassList, value -> value == null ? null : styleClassPrefix + value.name().toLowerCase()
       ));
    }

@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ServiceInspectionSourceBes3$_get_connectedComponents_$lambda$2$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends InspectionCategory>>, InspectionCategory[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends InspectionCategory>>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

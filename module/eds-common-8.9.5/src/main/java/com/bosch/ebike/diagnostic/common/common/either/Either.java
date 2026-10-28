@@ -59,7 +59,7 @@ public abstract class Either<LEFT, RIGHT> {
    public abstract <R> Either<LEFT, R> andThen(Function<RIGHT, Either<LEFT, R>> var1);
 
    public <R> CompletableFuture<Either<LEFT, R>> andThenAsync(Function<RIGHT, CompletableFuture<Either<LEFT, R>>> f) {
-      return (CompletableFuture<Either<LEFT, R>>)KEitherUtils.flatten(this.mapRight((Function<RIGHT, CompletableFuture<Either<LEFT, RIGHT>>>)f));
+      return (CompletableFuture<Either<LEFT, R>>)(CompletableFuture)KEitherUtils.flatten((Either)this.mapRight((Function)f));
    }
 
    public abstract <R> Either<LEFT, RIGHT> also(Function<RIGHT, Either<LEFT, R>> var1);

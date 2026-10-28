@@ -58,17 +58,6 @@ public final class BikeUpdateServices extends ServicesInitializer {
       BikeUpdateBikeInformationServiceBes2 bikeUpdateBikeInformationServiceBes2,
       BikeUpdateBikeInformationServiceBes3 bikeUpdateBikeInformationServiceBes3
    ) {
-      AbstractService[] var10 = new AbstractService[]{
-         bikeUpdateService,
-         bikeUpdateServiceBes2,
-         bikeUpdateServiceBes3,
-         ibdBikeUpdateService,
-         ibdBikeUpdateServiceBes2,
-         ibdBikeUpdateServiceBes3,
-         bikeUpdateBikeInformationService,
-         bikeUpdateBikeInformationServiceBes2,
-         bikeUpdateBikeInformationServiceBes3
-      };
-      super(CollectionsKt.listOf(var10));
+      super(CollectionsKt.listOf(new AbstractService[]{ bikeUpdateService, bikeUpdateServiceBes2, bikeUpdateServiceBes3, ibdBikeUpdateService, ibdBikeUpdateServiceBes2, ibdBikeUpdateServiceBes3, bikeUpdateBikeInformationService, bikeUpdateBikeInformationServiceBes2, bikeUpdateBikeInformationServiceBes3 }));
    }
 }

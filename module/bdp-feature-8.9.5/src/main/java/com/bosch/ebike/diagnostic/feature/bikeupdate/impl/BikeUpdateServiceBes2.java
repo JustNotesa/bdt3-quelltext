@@ -172,6 +172,36 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class BikeUpdateServiceBes2 extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+      public static final int[] $EnumSwitchMapping$2;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.PENDING.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.RUNNING.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.SUCCESS.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.FAILED.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
+         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
+         $EnumSwitchMapping$1 = var1;
+         int[] var2 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
+         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
+         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
+         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
+         $EnumSwitchMapping$2 = var2;
+      }
+   }
+
    @NotNull
    public static final BikeUpdateServiceBes2.Companion Companion = new BikeUpdateServiceBes2.Companion(null);
    @NotNull
@@ -267,7 +297,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
                   : this.toIbdUpdateComponentStatus(stepProgress)
             );
          int componentProgress = this.calculateComponentProgress(updateStep, stepProgress);
-         BikeUpdateComponentProgress var10000 = componentProgresses.put(component, new BikeUpdateComponentProgress(componentProgress, componentStatus));
+         BikeUpdateComponentProgress var10000 = (BikeUpdateComponentProgress)componentProgresses.put(component, new BikeUpdateComponentProgress(componentProgress, componentStatus));
       }
 
       return new BikeUpdateProgress(overallProgress / 100.0, status, componentProgresses);
@@ -336,7 +366,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       }
 
       Either updatePackages = var6;
-      var6 = updatePackages.andThen(BikeUpdateServiceBes2::startTransfer$lambda$1);
+      var6 = updatePackages.andThen(($a0) -> startTransfer$lambda$1(updatePackages, this, components, allowApplicationChange, (List)$a0));
       Intrinsics.checkNotNullExpressionValue(var6, "updatePackages.andThen {\u2026 Either.right(Unit)\n    }");
       return var6;
    }
@@ -344,11 +374,11 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    private final Either<ErrorResult, List<Bes2UpdatePackage>> getUpdatePackages(List<Bes2UpdateDownloadArtifact> artifacts, boolean forceFlash) {
       List updatePackages = new ArrayList();
       Either var10000 = this.getFirmwareUpdateStepData(artifacts, Bes2UpdateStep.BUI_FIRMWARE, false, forceFlash)
-         .andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$3)
-         .andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$5)
-         .andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$7)
-         .andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$9)
-         .andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$13);
+         .andThen(($a0) -> getUpdatePackages$lambda$3(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
+         .andThen(($a0) -> getUpdatePackages$lambda$5(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
+         .andThen(($a0) -> getUpdatePackages$lambda$7(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
+         .andThen(($a0) -> getUpdatePackages$lambda$9(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
+         .andThen(($a0) -> getUpdatePackages$lambda$13(this, artifacts, updatePackages, (Bes2UpdatePackage)$a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getFirmwareUpdateStepDat\u2026tePackages)\n      }\n    }");
       return var10000;
    }
@@ -379,7 +409,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
             Intrinsics.checkNotNullExpressionValue(var10000, "left(driver.left)");
             return var10000;
          } else {
-            var10000 = firmware.andThen(BikeUpdateServiceBes2::getFirmwareUpdateStepData$lambda$15);
+            var10000 = firmware.andThen(($a0) -> getFirmwareUpdateStepData$lambda$15(firmwareArtifact, step, driver, firmware, (Bes2FlashDataSet)$a0));
             Intrinsics.checkNotNullExpressionValue(var10000, "firmware.andThen {\n     \u2026, firmware.right)))\n    }");
             return var10000;
          }
@@ -411,7 +441,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
             Intrinsics.checkNotNullExpressionValue(var10000, "left(driver.left)");
             return var10000;
          } else {
-            var10000 = application.andThen(BikeUpdateServiceBes2::getApplicationUpdateStepData$lambda$17);
+            var10000 = application.andThen(($a0) -> getApplicationUpdateStepData$lambda$17(applicationArtifact, step, this, driver, application, (Bes2FlashDataSet)$a0));
             Intrinsics.checkNotNullExpressionValue(var10000, "application.andThen {\n  \u2026ctLine, info.name))\n    }");
             return var10000;
          }
@@ -478,6 +508,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
          return false;
       }
 
+      EConnectedState var11;
       label46: {
          Bes2ComponentInformationService var9 = this.getComponentInformationService(step);
          if (var9 != null) {
@@ -624,7 +655,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       }
 
       Either flashBlocks = var4;
-      var4 = flashBlocks.andThen(BikeUpdateServiceBes2::getFlashDataSet$lambda$19);
+      var4 = flashBlocks.andThen(($a0) -> getFlashDataSet$lambda$19(artifact, this, encrypted, (List)$a0));
       Intrinsics.checkNotNullExpressionValue(var4, "flashBlocks.andThen {\n  \u2026ture(), encrypted))\n    }");
       return var4;
    }
@@ -756,7 +787,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
          $updatePackages.add(itx);
       }
 
-      return this$0.getApplicationUpdateStepData($artifacts).andThen(BikeUpdateServiceBes2::getUpdatePackages$lambda$13$lambda$12);
+      return this$0.getApplicationUpdateStepData($artifacts).andThen(($a0) -> getUpdatePackages$lambda$13$lambda$12($updatePackages, (Bes2UpdatePackage)$a0));
    }
 
    private static final Either getFirmwareUpdateStepData$lambda$15(
@@ -936,7 +967,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BikeUpdateServiceBes2.startTransfer$1$1(this.this$0, this.$updatePackages, this.$components, this.$allowApplicationChange, $completion);
+         return (Continuation<Unit>)(Object)new BikeUpdateServiceBes2.startTransfer$1$1(this.this$0, this.$updatePackages, this.$components, this.$allowApplicationChange, $completion);
       }
 
       @Nullable
@@ -1026,6 +1057,11 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
          var7.L$2 = p5;
          return var7.invokeSuspend(Unit.INSTANCE);
       }
+
+      @Override
+      public final Object invoke(Bes2UpdateState p1, Integer p2, Bes2UpdateStep p3, Integer p4, Bes2ComponentUpdateState p5, Continuation<? super BikeUpdateProgress> p6) {
+         return this.invoke(p1, p2.intValue(), p3, p4.intValue(), p5, p6);
+      }
    }
 
    @DebugMetadata(
@@ -1074,7 +1110,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2 var3 = new BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

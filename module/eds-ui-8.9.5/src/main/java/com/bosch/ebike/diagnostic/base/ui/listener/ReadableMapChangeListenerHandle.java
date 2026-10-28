@@ -41,7 +41,7 @@ public class ReadableMapChangeListenerHandle<T, U> extends ListenerHandle {
    public ReadableMapChangeListenerHandle<T, U> read() {
       this.observable
          .entrySet()
-         .forEach(entry -> this.onChanged.onChanged(new AddMapEntryChange<>(this.observable, (Entry<? extends T, ? extends U>)entry), true));
+         .forEach(entry -> this.onChanged.onChanged(new AddMapEntryChange(this.observable, (Entry)entry), true));
       if (0 == this.observable.entrySet().size()) {
          this.onChanged.runOnEntriesChanged();
       }

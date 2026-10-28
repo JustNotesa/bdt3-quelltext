@@ -31,7 +31,21 @@ public final class ReleaseSetAddress extends AddressBook {
    @NotNull
    public static final ReleaseSetAddress INSTANCE = new ReleaseSetAddress();
    @NotNull
-   private static final URI address = new URI("/ReleaseSet/");
+   private static final URI address = newUri$sneaky("/ReleaseSet/");
+
+   // Kotlin kennt keine geprüften Ausnahmen: URISyntaxException wird unverändert weitergeworfen (wie im Bytecode)
+   private static URI newUri$sneaky(String s) {
+      try {
+         return new URI(s);
+      } catch (java.net.URISyntaxException e) {
+         throw ReleaseSetAddress.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private ReleaseSetAddress() {
    }

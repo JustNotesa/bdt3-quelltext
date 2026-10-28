@@ -1173,11 +1173,8 @@ public final class SubscriptionRetrier {
       }
 
       public SubscriptionRequest(SubscribeMessage var1, int var2, int var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = 0;
-         }
-
-         this(var1, var2, var3);
+         // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+         this(var1, var2, ((var4 & 4) != 0 ? 0 : var3));
       }
 
       @NotNull

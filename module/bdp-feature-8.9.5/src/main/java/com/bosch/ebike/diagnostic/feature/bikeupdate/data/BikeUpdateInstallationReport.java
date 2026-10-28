@@ -119,7 +119,7 @@ public sealed interface BikeUpdateInstallationReport
          this.updateSet = updateSet;
          this.status = status;
          this.processStatus = processStatus;
-         this.bikeAfterInstallation = bikeAfterInstallation;
+         this.bikeAfterInstallation = (List)bikeAfterInstallation;
          this.installedApplication = installedApplication;
          this.msg = msg;
       }

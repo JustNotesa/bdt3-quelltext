@@ -132,7 +132,7 @@ public class ControlNodeProperty implements ControlNode, ControlProperty<Node> {
 
    @Override
    public <T extends Event> void addEventHandler(EventType<T> eventType, EventHandler<? super T> eventHandler) {
-      ControlNodeProperty.EventHandlers<Event> listEntry = new ControlNodeProperty.EventHandlers<>(eventType, eventHandler);
+      ControlNodeProperty.EventHandlers listEntry = new ControlNodeProperty.EventHandlers(eventType, eventHandler);
       this.eventHandlers.add(listEntry);
       if (this.controlProperty.get() != null) {
          this.controlProperty.get().addEventHandler(eventType, eventHandler);

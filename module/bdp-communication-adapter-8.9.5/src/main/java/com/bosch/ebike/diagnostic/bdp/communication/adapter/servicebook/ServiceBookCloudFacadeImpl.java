@@ -324,7 +324,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       Integer var9;
       DeactivatedServiceBookEntries var10003;
       label33: {
-         List var4 = var6.stream().map(ServiceBookCloudFacadeImpl::fetchEntriesFromCloudAndConvert$lambda$0).collect(Collectors.toList());
+         List var4 = (List)var6.stream().map(it -> ServiceBookCloudFacadeImpl.fetchEntriesFromCloudAndConvert$lambda$0(this, (ServiceRecordResponseItem)it)).collect(Collectors.toList());
          serviceBookEntries = var4 == null ? Util.immutableListOf() : var4;
 
 
@@ -355,7 +355,7 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       }
 
       var10003 = new DeactivatedServiceBookEntries(var9, var11);
-      var7 = new ServiceBookEntries(serviceBookEntries, var10003);
+      ServiceBookEntries var7 = new ServiceBookEntries(serviceBookEntries, var10003);
       return var7;
    }
 

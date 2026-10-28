@@ -440,13 +440,13 @@ public class CloudServiceCaseFacade extends HttpServiceLegacy {
       this.setBasePathGetParameters(
          ExternalSystemUrl.SERVICE_CASE_ADD_ATTACHMENT,
          UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS,
-         CloudServiceCaseFacade::refreshAttachmentApiBasePath$lambda$0
+         x$0 -> CloudServiceCaseFacade.refreshAttachmentApiBasePath$lambda$0(this, (String)x$0)
       );
    }
 
    private final void refreshCaseApiBasePath() {
       this.setBasePathGetParameters(
-         ExternalSystemUrl.SERVICE_CASE_SP, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS, CloudServiceCaseFacade::refreshCaseApiBasePath$lambda$1
+         ExternalSystemUrl.SERVICE_CASE_SP, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS, x$0 -> CloudServiceCaseFacade.refreshCaseApiBasePath$lambda$1(this, (String)x$0)
       );
    }
 

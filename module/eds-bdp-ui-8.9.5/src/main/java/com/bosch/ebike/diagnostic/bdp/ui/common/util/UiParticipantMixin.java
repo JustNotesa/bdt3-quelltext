@@ -22,11 +22,11 @@ public class UiParticipantMixin extends ParticipantMixin {
    }
 
    public <PayloadType> void subscribeFromUi(@NotNull Event<PayloadType> event, @NotNull Runnable action) {
-      super.subscribe(event, ignore -> this.uiExecutor.execute(action));
+      super.subscribe(event, (Consumer<PayloadType>) ignore -> this.uiExecutor.execute(action));
    }
 
    public <PayloadType> void subscribeFromUi(@NotNull Event<PayloadType> event, @NotNull Consumer<PayloadType> consumer) {
-      super.subscribe(event, value -> this.uiExecutor.execute(() -> {
+      super.subscribe(event, (Consumer<PayloadType>) value -> this.uiExecutor.execute(() -> {
          try {
             consumer.accept((PayloadType)value);
          } catch (Exception ex) {
@@ -36,15 +36,15 @@ public class UiParticipantMixin extends ParticipantMixin {
    }
 
    public <PayloadType> void subscribeToDataPointFromUi(@NotNull DataPoint<PayloadType> dataPoint, @NotNull Runnable action) {
-      super.subscribeToDataPoint(dataPoint, ignore -> this.uiExecutor.execute(action));
+      super.subscribeToDataPoint(dataPoint, (Consumer<PayloadType>) ignore -> this.uiExecutor.execute(action));
    }
 
    public <PayloadType> void subscribeToDataPointAndReadFromUi(@NotNull DataPoint<PayloadType> dataPoint, @NotNull Runnable action) {
-      super.subscribeToDataPointAndRead(dataPoint, ignore -> this.uiExecutor.execute(action));
+      super.subscribeToDataPointAndRead(dataPoint, (Consumer<PayloadType>) ignore -> this.uiExecutor.execute(action));
    }
 
    public <PayloadType> void subscribeToDataPointFromUi(@NotNull DataPoint<PayloadType> dataPoint, @NotNull Consumer<PayloadType> consumer) {
-      super.subscribeToDataPoint(dataPoint, value -> this.uiExecutor.execute(() -> {
+      super.subscribeToDataPoint(dataPoint, (Consumer<PayloadType>) value -> this.uiExecutor.execute(() -> {
          try {
             consumer.accept((PayloadType)value);
          } catch (Exception ex) {
@@ -54,7 +54,7 @@ public class UiParticipantMixin extends ParticipantMixin {
    }
 
    public <PayloadType> void subscribeToDataPointAndReadFromUi(@NotNull DataPoint<PayloadType> dataPoint, @NotNull Consumer<PayloadType> consumer) {
-      super.subscribeToDataPointAndRead(dataPoint, value -> this.uiExecutor.execute(() -> {
+      super.subscribeToDataPointAndRead(dataPoint, (Consumer<PayloadType>) value -> this.uiExecutor.execute(() -> {
          try {
             consumer.accept((PayloadType)value);
          } catch (Exception ex) {

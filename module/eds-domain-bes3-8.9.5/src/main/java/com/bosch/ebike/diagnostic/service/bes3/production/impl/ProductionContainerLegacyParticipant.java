@@ -116,7 +116,7 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       this.registerMethod(ExportConfigurations.INSTANCE, new ProductionContainerLegacyParticipant.doInit$11(this));
       this.registerMethod(DeleteProductionContainer.INSTANCE, new ProductionContainerLegacyParticipant.doInit$12(this.productionContainerService));
       this.registerMethodWrapped(LoadProductionContainer.INSTANCE, new ProductionContainerLegacyParticipant.doInit$13(this.productionContainerService));
-      this.afterInitialization(Database.INSTANCE, ProductionContainerLegacyParticipant::doInit$lambda$1);
+      this.afterInitialization(Database.INSTANCE, () -> ProductionContainerLegacyParticipant.doInit$lambda$1(this));
    }
 
    private static final void doInit$lambda$1$lambda$0(ProductionContainerLegacyParticipant this$0, List productionContainers) {
@@ -137,7 +137,7 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       this$0.getBus()
          .rpcSync((Method<Unit, List<ProductionContainerData>>)(new GetAll<>(ProductionContainerData.class)))
-         .handle(EitherUtils.log(LOGGER), ProductionContainerLegacyParticipant::doInit$lambda$1$lambda$0);
+         .handle(EitherUtils.log(LOGGER), lp$0 -> ProductionContainerLegacyParticipant.doInit$lambda$1$lambda$0(this$0, lp$0));
    }
 
    @Metadata(

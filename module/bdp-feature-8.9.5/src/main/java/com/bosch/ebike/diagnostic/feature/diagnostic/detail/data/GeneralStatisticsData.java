@@ -176,10 +176,7 @@ public final class GeneralStatisticsData {
    public int hashCode() {
       int result = this.manipulationDetectionCount == null ? 0 : this.manipulationDetectionCount.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.isManipulated;
-      if (this.isManipulated) {
-         var10001 = 1;
-      }
+      byte var10001 = (byte)(this.isManipulated ? 1 : 0);
 
       result = var10000 + var10001;
       result = result * 31 + (this.totalDistanceDriven == null ? 0 : this.totalDistanceDriven.hashCode());

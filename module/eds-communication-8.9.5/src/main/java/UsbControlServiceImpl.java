@@ -120,6 +120,20 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class UsbControlServiceImpl extends AbstractService implements UsbControlService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BRC.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BCT.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.HID.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.YUBI.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final UsbControlServiceImpl.Companion Companion = new UsbControlServiceImpl.Companion(null);
    @NotNull
@@ -189,6 +203,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       Either var9;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$UsbControlServiceImpl$getUsbSerialNumbers$1 = 0;
          List var14 = this.winUsb.listConnectedDevices("{D1D3C87E-0574-4E38-8346-A56439234528}");
@@ -233,6 +248,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       Either var9;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$UsbControlServiceImpl$getUsbDevices$1 = 0;
          String var14 = this.getGuid(deviceType);
@@ -329,7 +345,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
    private final void createDeviceConnectionStateListener(String guid) {
       Preconditions.checkState(!this.usbListeners.containsKey(guid), "Duplicate usb listener creation for GUID %s", guid);
-      WinUsbJna.UsbDeviceConnectionStateListener l = UsbControlServiceImpl::createDeviceConnectionStateListener$lambda$3;
+      WinUsbJna.UsbDeviceConnectionStateListener l = (connected, path) -> createDeviceConnectionStateListener$lambda$3(this, guid, connected, path);
       this.usbListeners.put(guid, l);
       this.winUsb.addUsbConnectionStateListener(l, guid);
    }
@@ -507,7 +523,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$1(this.this$0, this.$usbData, $completion);
       }
 
@@ -571,7 +587,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$2(this.this$0, this.$usbData, $completion);
       }
 
@@ -651,7 +667,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
+      public final Boolean invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          WinUsbJna.UsbDeviceInfo info = (WinUsbJna.UsbDeviceInfo)var1.component2();
          return UsbControlServiceImpl.access$lookupDeviceType(this.this$0, this.$guid, info.PID) == this.$deviceType;
@@ -682,7 +698,7 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       }
 
       @NotNull
-      public final UsbDevice invoke(@NotNull Pair<String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
+      public final UsbDevice invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          String path = (String)var1.component1();
          WinUsbJna.UsbDeviceInfo deviceInfo = (WinUsbJna.UsbDeviceInfo)var1.component2();

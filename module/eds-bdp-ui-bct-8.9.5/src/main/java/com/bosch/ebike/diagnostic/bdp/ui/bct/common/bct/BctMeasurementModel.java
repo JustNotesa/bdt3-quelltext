@@ -265,6 +265,12 @@ public final class BctMeasurementModel extends BdModel {
          var4.L$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+      // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
+      @Override
+      public Object invoke(Integer p1, Integer p2, Continuation<? super Double> p3) {
+         return this.invoke((int)p1, p2, p3);
+      }
+
    }
 
    @DebugMetadata(
@@ -377,7 +383,7 @@ public final class BctMeasurementModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctMeasurementModel.startSubscriptions$1.$1(this.this$0, this.$measCap, this.$nomCap, $completion);
+            return (Continuation<Unit>)(Object)new BctMeasurementModel.startSubscriptions$1.$1(this.this$0, this.$measCap, this.$nomCap, $completion);
          }
 
          @Nullable
@@ -444,7 +450,7 @@ public final class BctMeasurementModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctMeasurementModel.startSubscriptions$2 var3 = new BctMeasurementModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -496,7 +502,7 @@ public final class BctMeasurementModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctMeasurementModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctMeasurementModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

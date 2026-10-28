@@ -100,6 +100,7 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
       @NotNull Bes2AbsInformationService abs,
       @NotNull Bes2ProductNameService productNameService
    ) {
+      super(CollectionsKt.listOf(new Bes2CombiningBikeService[]{bikeInformationService, productNameService}), display, motor, battery1, battery2, abs);
       Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
       Intrinsics.checkNotNullParameter(display, "display");
       Intrinsics.checkNotNullParameter(motor, "motor");
@@ -107,8 +108,6 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
       Intrinsics.checkNotNullParameter(battery2, "battery2");
       Intrinsics.checkNotNullParameter(abs, "abs");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
-      Bes2CombiningBikeService[] var8 = new Bes2CombiningBikeService[]{bikeInformationService, productNameService};
-      super(CollectionsKt.listOf(var8), display, motor, battery1, battery2, abs);
       this.bikeInformationService = bikeInformationService;
       this.productNameService = productNameService;
    }
@@ -309,6 +308,11 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
          var4.Z$0 = p1;
          var4.L$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(Boolean p1, ProductName p2, Continuation<? super InspectionCategory> p3) {
+         return this.invoke(p1.booleanValue(), p2, p3);
       }
    }
 }

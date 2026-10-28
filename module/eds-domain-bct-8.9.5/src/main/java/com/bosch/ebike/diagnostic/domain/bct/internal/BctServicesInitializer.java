@@ -30,7 +30,12 @@ import kotlin.collections.CollectionsKt;
 public final class BctServicesInitializer extends ServicesInitializer {
    @Inject
    private BctServicesInitializer(BctService bctService, BctParticipant bctParticipant, BctDataMiningService bctDataMiningService) {
+      super(init$args$0(bctService, bctParticipant, bctDataMiningService));
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(BctService bctService, BctParticipant bctParticipant, BctDataMiningService bctDataMiningService) {
       Initializable[] var4 = new Initializable[]{bctService, bctParticipant, bctDataMiningService};
-      super(CollectionsKt.listOf(var4));
+      return (T)(CollectionsKt.listOf(var4));
    }
 }

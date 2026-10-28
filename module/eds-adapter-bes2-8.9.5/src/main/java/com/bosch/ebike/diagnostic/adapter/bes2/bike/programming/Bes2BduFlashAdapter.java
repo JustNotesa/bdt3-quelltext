@@ -207,7 +207,7 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
          }
       }
 
-      Bes2DuProductLine productLine = (Bes2DuProductLine)((Either)var10000).mapRight(Bes2BduFlashAdapter::readComponentType$lambda$1).orElse(null);
+      Bes2DuProductLine productLine = (Bes2DuProductLine)((Either)var10000).mapRight(lp$0 -> Bes2BduFlashAdapter.readComponentType$lambda$1((com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine)lp$0)).orElse(null);
 
       Bes2ComponentType type = switch (productLine == null ? -1 : Bes2BduFlashAdapter.WhenMappings.$EnumSwitchMapping$0[productLine.ordinal()]) {
          case 1 -> Bes2ComponentType.COMP_BDU250;
@@ -337,6 +337,28 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return this.this$0.writeApplicationId(null, this);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE40_GEN3.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE50_GEN3.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_GEN4_LINE.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN4_LINE.ordinal()] = 8;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

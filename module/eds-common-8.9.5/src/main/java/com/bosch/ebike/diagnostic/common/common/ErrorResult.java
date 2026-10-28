@@ -59,7 +59,7 @@ public class ErrorResult {
       public Composed(@NotNull List<? extends ErrorResult> errors) {
          super();
          Intrinsics.checkNotNullParameter(errors, "errors");
-         this.errors = errors;
+         this.errors = (List<ErrorResult>)errors;
       }
 
       @NotNull

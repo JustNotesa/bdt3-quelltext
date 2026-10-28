@@ -47,7 +47,7 @@ public final class WinterStorageTileController {
       Intrinsics.checkNotNullParameter(viewModel, "viewModel");
       this.viewModel = viewModel;
       this.viewModel.getComponentStateVisibilityProperty().set(true);
-      ListenerHandle.createReadableFor(this.viewModel.getOperationState(), WinterStorageTileController::_init_$lambda$0).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.viewModel.getOperationState(), var1 -> WinterStorageTileController._init_$lambda$0(this, var1)).readAndSubscribe();
    }
 
    @NotNull
@@ -68,7 +68,7 @@ public final class WinterStorageTileController {
 
    private static final void _init_$lambda$0(WinterStorageTileController this$0, Pair var1) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      BctOperationStatus status = var1.component1();
+      BctOperationStatus status = (BctOperationStatus)var1.component1();
       Intrinsics.checkNotNullExpressionValue(status, "status");
       this$0.updateTileState(status);
    }

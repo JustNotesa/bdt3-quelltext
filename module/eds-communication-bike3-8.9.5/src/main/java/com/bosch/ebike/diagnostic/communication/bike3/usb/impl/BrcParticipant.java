@@ -47,14 +47,17 @@ public final class BrcParticipant extends LegacyParticipant {
 
    @Inject
    private BrcParticipant(BrcService delegate) {
-      AddressBook var10001 = Brc.INSTANCE;
-      Brc.DataPoints[] var2 = new Brc.DataPoints[]{
-         Brc.DataPoints.BrcCount.INSTANCE,
-         Brc.DataPoints.BrcCountApplication.INSTANCE,
-         Brc.DataPoints.BrcCountBootloader.INSTANCE,
-         Brc.DataPoints.BrcBootloaders.INSTANCE
-      };
-      super(var10001, CollectionsKt.listOf(var2));
+      super(
+         Brc.INSTANCE,
+         CollectionsKt.listOf(
+            new Brc.DataPoints[]{
+               Brc.DataPoints.BrcCount.INSTANCE,
+               Brc.DataPoints.BrcCountApplication.INSTANCE,
+               Brc.DataPoints.BrcCountBootloader.INSTANCE,
+               Brc.DataPoints.BrcBootloaders.INSTANCE
+            }
+         )
+      );
       this.delegate = delegate;
    }
 
@@ -69,7 +72,7 @@ public final class BrcParticipant extends LegacyParticipant {
       this.update(Brc.DataPoints.BrcCountApplication.INSTANCE, 0);
       this.update(Brc.DataPoints.BrcCountBootloader.INSTANCE, 0);
       this.update(Brc.DataPoints.BrcBootloaders.INSTANCE, new ArrayList<>());
-      this.afterInitialization(this.delegate, BrcParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> BrcParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(BrcParticipant this$0) {
@@ -101,7 +104,7 @@ public final class BrcParticipant extends LegacyParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1$1 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+   static final class doInit$1$1 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       int I$0;
       final BrcParticipant this$0;
@@ -128,7 +131,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcParticipant.doInit$1$1 var3 = new BrcParticipant.doInit$1$1(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
          return var3;
@@ -137,6 +140,12 @@ public final class BrcParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((BrcParticipant.doInit$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -156,7 +165,7 @@ public final class BrcParticipant extends LegacyParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1$2 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+   static final class doInit$1$2 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       int I$0;
       final BrcParticipant this$0;
@@ -183,7 +192,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcParticipant.doInit$1$2 var3 = new BrcParticipant.doInit$1$2(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
          return var3;
@@ -192,6 +201,12 @@ public final class BrcParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((BrcParticipant.doInit$1$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -211,7 +226,7 @@ public final class BrcParticipant extends LegacyParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1$3 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+   static final class doInit$1$3 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       int I$0;
       final BrcParticipant this$0;
@@ -238,7 +253,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcParticipant.doInit$1$3 var3 = new BrcParticipant.doInit$1$3(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
          return var3;
@@ -247,6 +262,12 @@ public final class BrcParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((BrcParticipant.doInit$1$3)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -266,7 +287,7 @@ public final class BrcParticipant extends LegacyParticipant {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", "", ""}
    )
-   static final class doInit$1$4 extends SuspendLambda implements Function2<List<? extends Integer>, Continuation<? super Unit>, Object> {
+   static final class doInit$1$4 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       Object L$0;
       final BrcParticipant this$0;
@@ -293,7 +314,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcParticipant.doInit$1$4 var3 = new BrcParticipant.doInit$1$4(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -302,6 +323,12 @@ public final class BrcParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(@NotNull List<Integer> p1, @Nullable Continuation<? super Unit> p2) {
          return ((BrcParticipant.doInit$1$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.util.List)p1), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -348,7 +375,7 @@ public final class BrcParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcParticipant.doInit$1$5 var3 = new BrcParticipant.doInit$1$5(this.this$0, $completion);
          var3.L$0 = value;
          return var3;

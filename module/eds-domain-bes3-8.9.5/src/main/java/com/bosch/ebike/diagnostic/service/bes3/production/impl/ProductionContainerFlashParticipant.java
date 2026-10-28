@@ -62,7 +62,7 @@ public final class ProductionContainerFlashParticipant extends LegacyParticipant
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, ProductionContainerFlashParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> ProductionContainerFlashParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(ProductionContainerFlashParticipant this$0) {

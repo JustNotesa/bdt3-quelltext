@@ -431,10 +431,10 @@ public class BleDeviceParticipant extends AbstractParticipant {
       this.addDataPointToBulkReadQueue(methods.getBleCentralGetBatteryService());
       this.getBus()
          .rpcAsyncNative(methods.getBleCentralGetDeviceInformationService().getNativeAsync(), this.getBleIdentifier())
-         .whenCompleteAsync(BleDeviceParticipant::readInfoForConnectedBleDevice$lambda$2, this.executorService);
+         .whenCompleteAsync((lp$0, lp$1) -> BleDeviceParticipant.readInfoForConnectedBleDevice$lambda$2(this, methods, lp$0, lp$1), this.executorService);
       this.getBus()
          .rpcAsyncNative(methods.getBleCentralGetBatteryService().getNativeAsync(), this.getBleIdentifier())
-         .whenCompleteAsync(BleDeviceParticipant::readInfoForConnectedBleDevice$lambda$4, this.executorService);
+         .whenCompleteAsync((lp$0, lp$1) -> BleDeviceParticipant.readInfoForConnectedBleDevice$lambda$4(this, methods, lp$0, lp$1), this.executorService);
    }
 
    // $VF: Extended synchronized range to monitorexit
@@ -474,7 +474,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       TYPE_VARIANT type = this.getBus().read(this.getBase().getDataPoints().getTypeVariant());
       Either var10000 = this.getBus()
          .rpcSync(RemoteControl.INSTANCE.getMethods().getBleCentralUnbookmark(), this.getBleIdentifier())
-         .andThen(BleDeviceParticipant::unbookmark$lambda$7);
+         .andThen(lp$0 -> BleDeviceParticipant.unbookmark$lambda$7(type, this, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(Components.R\u2026 Either.right(Unit)\n    }");
       return var10000;
    }
@@ -489,7 +489,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($methods, "$methods");
       LOGGER.debug("getDeviceInformationService done: {} ({})", r, this$0.getBase().getId());
-      r.handle(EitherUtils.log(LOGGER, ""), BleDeviceParticipant::readInfoForConnectedBleDevice$lambda$2$lambda$1);
+      r.handle(EitherUtils.log(LOGGER, ""), lp$0 -> BleDeviceParticipant.readInfoForConnectedBleDevice$lambda$2$lambda$1(this$0, (com.bosch.ebike.bes3.messagebus.BleDeviceInformationServiceNullable)lp$0));
       this$0.removeDataPointFromBulkReadQueue($methods.getBleCentralGetDeviceInformationService());
    }
 
@@ -503,7 +503,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($methods, "$methods");
       LOGGER.debug("getBatteryService done: {} ({})", r, this$0.getBase().getId());
-      r.handle(EitherUtils.log(LOGGER, ""), BleDeviceParticipant::readInfoForConnectedBleDevice$lambda$4$lambda$3);
+      r.handle(EitherUtils.log(LOGGER, ""), lp$0 -> BleDeviceParticipant.readInfoForConnectedBleDevice$lambda$4$lambda$3(this$0, (com.bosch.ebike.bes3.messagebus.BleBatteryServiceNullable)lp$0));
       this$0.removeDataPointFromBulkReadQueue($methods.getBleCentralGetBatteryService());
    }
 

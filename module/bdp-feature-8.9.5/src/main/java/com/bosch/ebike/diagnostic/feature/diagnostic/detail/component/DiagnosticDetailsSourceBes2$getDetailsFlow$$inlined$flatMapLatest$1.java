@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super DiagnosticDetails>, Boolean, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super DiagnosticDetails>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;
@@ -59,7 +59,7 @@ public final class DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLa
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
-            (Boolean)it;
+            ((Boolean)it).booleanValue();
             int $i$a$$flatMapLatest$DiagnosticDetailsSourceBes2$getDetailsFlow$2 = 0;
             Flow var10001 = FlowKt.flowOf(DiagnosticDetailsSourceBes2.access$getDetails(this.this$0, this.$base$inlined));
             Continuation var10002 = this;

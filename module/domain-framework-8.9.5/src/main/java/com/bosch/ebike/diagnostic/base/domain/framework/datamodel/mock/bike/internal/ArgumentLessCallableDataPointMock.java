@@ -156,7 +156,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
                Intrinsics.checkNotNullExpressionValue(var10000, "toJavaDuration-LRDsOJo");
                Function2 var10001 = new ArgumentLessCallableDataPointMock.invoke$result$1($this, null);
                $continuation.label = 1;
-               var10000 = (Duration)TimeKt.withTimeout(var10000, var10001, $continuation);
+               var10000 = TimeKt.withTimeout((Duration)var10000, var10001, $continuation);
             } catch (TimeoutCancellationException var16) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
@@ -168,7 +168,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
          case 1:
             try {
                ResultKt.throwOnFailure($result);
-               var10000 = (Duration)$result;
+               var10000 = $result;
                break;
             } catch (TimeoutCancellationException var15) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
@@ -192,7 +192,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0018\u0010\u0003\u001a\u0014\u0012\u0004\u0012\u00020\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u00050\u0004H\n\u00a2\u0006\u0002\b\u0006",
       d2 = {"<anonymous>", "", "R", "it", "Lkotlin/Function1;", "Ljava/util/concurrent/CompletableFuture;", "invoke"}
    )
-   static final class callFuture$2$1<R> extends Lambda<Unit> implements Function1<Function1<? super Unit, ? extends CompletableFuture<R>>, Unit> {
+   static final class callFuture$2$1<R> extends Lambda implements Function1 {
       final CompletableFuture<R> $f;
 
       callFuture$2$1(CompletableFuture $f) {
@@ -202,12 +202,18 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
 
       public final void invoke(@NotNull Function1<? super Unit, ? extends CompletableFuture<R>> it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         ((CompletableFuture)it.invoke(Unit.INSTANCE)).thenAccept(ArgumentLessCallableDataPointMock.callFuture$2$1::invoke$lambda$0);
+         ((CompletableFuture)it.invoke(Unit.INSTANCE)).thenAccept(x$0 -> ArgumentLessCallableDataPointMock.callFuture$2$1.invoke$lambda$0(this.$f, x$0));
       }
 
       private static final void invoke$lambda$0(CompletableFuture $f, Object r) {
          Intrinsics.checkNotNullParameter($f, "$f");
          $f.complete(r);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((Function1)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -273,7 +279,12 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
          switch (this.label) {
             case 0: {
                ResultKt.throwOnFailure($result);
-               var10000 = FieldUtils.readField(this.this$0.getAppGateway(), "scope", true);
+               // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
+               try {
+                  var10000 = FieldUtils.readField(this.this$0.getAppGateway(), "scope", true);
+               } catch (IllegalAccessException e) {
+                  throw sneakyThrow(e);
+               }
                Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
                CoroutineScope scope = (CoroutineScope)var10000;
                ArgumentLessCallableDataPointMock var4 = this.this$0;
@@ -281,7 +292,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
                CompletableFuture future = var4.callFuture();
                var10000 = future;
                this.label = 1;
-               var10000 = (CompletionStage)FutureKt.await(var10000, this);
+               var10000 = FutureKt.await((CompletionStage)var10000, this);
                if (var10000 == var7) {
                   return var7;
                }
@@ -290,7 +301,7 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
             case 1: {
                int $i$a$$run$ArgumentLessCallableDataPointMock$invoke$result$1$1 = 0;
                ResultKt.throwOnFailure($result);
-               var10000 = (CompletionStage)$result;
+               var10000 = $result;
                break;
             }
             default:
@@ -332,5 +343,10 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
          Intrinsics.checkNotNullParameter(it, "it");
          return this.$it.invoke();
       }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

@@ -67,23 +67,7 @@ public final class BdpUpdateResponseV2Issues {
    public BdpUpdateResponseV2Issues(
       String var1, String var2, BdpUpdateResponseV2IssuesTexts var3, BdpUpdateResponseV2IssuesPdfs var4, int var5, DefaultConstructorMarker var6
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = null;
-      }
-
-      if ((var5 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
    }
 
    @Nullable

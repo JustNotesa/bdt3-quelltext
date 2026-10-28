@@ -124,15 +124,8 @@ public final class AppBrokerImpl implements Broker {
    }
 
    public AppBrokerImpl(Address var1, Address var2, SequenceNumberStore var3, Logger var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 4) != 0) {
-         var3 = new SequenceNumberStore();
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = new PrintLogger();
-      }
-
-      this(var1, var2, var3, var4);
+      // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+      this(var1, var2, ((var5 & 4) != 0 ? new SequenceNumberStore() : var3), ((var5 & 8) != 0 ? new PrintLogger() : var4));
    }
 
    @NotNull

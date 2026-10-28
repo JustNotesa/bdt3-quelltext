@@ -48,15 +48,7 @@ public final class BctIssueMetaData extends IssueMetaData {
    }
 
    public BctIssueMetaData(String var1, int var2, Object[] var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 2) != 0) {
-         var2 = 1;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = new Object[0];
-      }
-
-      this(var1, var2, var3);
+      this(var1, ((var4 & 2) != 0 ? 1 : var2), ((var4 & 4) != 0 ? new Object[0] : var3));
    }
 
    @NotNull

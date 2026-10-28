@@ -59,15 +59,11 @@ public final class UdsDataPointMapping<T> {
       Intrinsics.checkNotNullParameter(supportedComponentTypes, "supportedComponentTypes");
       this.serviceDp = serviceDp;
       this.udsDefinition = udsDefinition;
-      this.supportedComponentTypes = supportedComponentTypes;
+      this.supportedComponentTypes = (Set)supportedComponentTypes;
    }
 
    public UdsDataPointMapping(MutableStateFlow var1, Bes2UdsDataPoint.IReadable var2, Set var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 4) != 0) {
-         var3 = SetsKt.emptySet();
-      }
-
-      this(var1, var2, var3);
+      this(var1, var2, (var4 & 4) != 0 ? SetsKt.emptySet() : var3);
    }
 
    @NotNull

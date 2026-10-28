@@ -63,7 +63,7 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
    @Override
    protected void doInit() {
       this.update(CustomUrlsAreBeingUsed.INSTANCE, false);
-      this.afterInitialization(this.service, UrlProviderServiceLegacy::doInit$lambda$0);
+      this.afterInitialization(this.service, () -> UrlProviderServiceLegacy.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(UrlProviderServiceLegacy this$0) {

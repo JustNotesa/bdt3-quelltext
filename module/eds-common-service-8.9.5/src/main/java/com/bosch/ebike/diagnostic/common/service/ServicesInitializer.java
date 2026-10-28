@@ -64,7 +64,7 @@ public abstract class ServicesInitializer extends AbstractService {
    public ServicesInitializer(@NotNull List<? extends Initializable> collectedDependencies) {
       super(CollectionsKt.emptyList());
       Intrinsics.checkNotNullParameter(collectedDependencies, "collectedDependencies");
-      this.collectedDependencies = collectedDependencies;
+      this.collectedDependencies = (List<Initializable>)collectedDependencies;
       this._allServicesInitialized = AbstractService.Companion.state(false);
    }
 
@@ -200,7 +200,7 @@ public abstract class ServicesInitializer extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ServicesInitializer.doInit$1 var3 = new ServicesInitializer.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -209,6 +209,21 @@ public abstract class ServicesInitializer extends AbstractService {
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
          return ((ServicesInitializer.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode (ServicesInitializer$doInit$1$$1: Kotlin-Eigenschaftsreferenz IService::initializationErrors, fehlte im Decompilat)
+      static final class $1 extends kotlin.jvm.internal.PropertyReference1Impl {
+         public static final ServicesInitializer.doInit$1.$1 INSTANCE = new ServicesInitializer.doInit$1.$1();
+
+         $1() {
+            super(IService.class, "initializationErrors", "getInitializationErrors()Lkotlinx/coroutines/flow/StateFlow;", 0);
+         }
+
+         @Nullable
+         @Override
+         public Object get(@Nullable Object receiver) {
+            return ((IService)receiver).getInitializationErrors();
+         }
       }
 
       @DebugMetadata(
@@ -254,7 +269,7 @@ public abstract class ServicesInitializer extends AbstractService {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             ServicesInitializer.doInit$1.$3 var3 = new ServicesInitializer.doInit$1.$3(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
@@ -348,8 +363,8 @@ public abstract class ServicesInitializer extends AbstractService {
          Intrinsics.checkNotNullParameter(it, "it");
          Initializable var2 = it;
          return var2 instanceof ServicesInitializer
-            ? CollectionsKt.plus(CollectionsKt.listOf(it), ((ServicesInitializer)it).getUninitialized())
-            : (var2 instanceof IService ? CollectionsKt.listOf(it) : CollectionsKt.emptyList());
+            ? (List<IService>)CollectionsKt.plus((Collection)CollectionsKt.listOf(it), (Iterable)((ServicesInitializer)it).getUninitialized())
+            : (var2 instanceof IService ? (List<IService>)(Object)CollectionsKt.listOf(it) : CollectionsKt.<IService>emptyList());
       }
    }
 }

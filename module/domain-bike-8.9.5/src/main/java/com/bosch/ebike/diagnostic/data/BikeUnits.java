@@ -72,7 +72,7 @@ public enum BikeUnits {
       public final BikeUnits ofMessageBus(@NotNull UnitEnum it) {
          Intrinsics.checkNotNullParameter(it, "it");
 
-         return switch (BikeUnits.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case 1 -> BikeUnits.METRIC;
             case 2 -> BikeUnits.IMPERIAL;
             case 3 -> BikeUnits.UNRECOGNIZED;
@@ -82,6 +82,34 @@ public enum BikeUnits {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.METRIC.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.IMPERIAL.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.UNRECOGNIZED.ordinal()] = 3;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.data.BikeUnits.values().length];
+         var0[com.bosch.ebike.diagnostic.data.BikeUnits.METRIC.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.data.BikeUnits.IMPERIAL.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.data.BikeUnits.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

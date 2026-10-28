@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends AssistModeChartData.ActualAssistModeChartData>>, AssistModeChartData.ActualAssistModeChartData[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends AssistModeChartData.ActualAssistModeChartData>>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

@@ -123,7 +123,7 @@ public class BindingUtils {
    }
 
    public static <T, R> ObservableValue<R> createMappedBinding(ObservableValue<T> observableValue, Function<T, R> mapper) {
-      return Bindings.createObjectBinding(() -> (T)mapper.apply(observableValue.getValue()), observableValue);
+      return Bindings.createObjectBinding(() -> mapper.apply(observableValue.getValue()), observableValue);
    }
 
    public static StringBinding format(ObservableValue<String> format, Object... args) {

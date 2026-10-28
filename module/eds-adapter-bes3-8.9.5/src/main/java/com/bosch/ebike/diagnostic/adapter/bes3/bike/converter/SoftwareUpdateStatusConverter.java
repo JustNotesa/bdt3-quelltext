@@ -171,4 +171,40 @@ public final class SoftwareUpdateStatusConverter {
                : (String)null
          );
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+      public static final int[] $EnumSwitchMapping$2;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.values().length];
+         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_NOT_RUNNING.ordinal()] = 1;
+         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_RUNNING.ordinal()] = 2;
+         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 3;
+         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 4;
+         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.UNRECOGNIZED.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
+         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$1 = var1;
+         int[] var2 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.values().length];
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNKNOWN_UPDATE_STEP.ordinal()] = 1;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.START_PROGRAMMING_SESSION.ordinal()] = 2;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.ERASE_MEMORY.ordinal()] = 3;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.PROGRAM.ordinal()] = 4;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.VERIFY.ordinal()] = 5;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.CONFIGURE.ordinal()] = 6;
+         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$2 = var2;
+      }
+   }
 }

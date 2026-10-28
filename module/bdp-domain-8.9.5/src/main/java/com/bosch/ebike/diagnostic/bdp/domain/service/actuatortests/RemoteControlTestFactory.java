@@ -49,6 +49,22 @@ import org.jetbrains.annotations.Nullable;
 )
 @ExperimentalUnsignedTypes
 public final class RemoteControlTestFactory extends DiagnosableTestFactory {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3600.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3100.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3800.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 6;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Bus bus;
 

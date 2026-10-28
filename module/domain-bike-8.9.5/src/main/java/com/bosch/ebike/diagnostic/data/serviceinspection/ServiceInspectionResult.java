@@ -45,19 +45,11 @@ public final class ServiceInspectionResult {
       Intrinsics.checkNotNullParameter(note, "note");
       Intrinsics.checkNotNullParameter(inspections, "inspections");
       this.note = note;
-      this.inspections = inspections;
+      this.inspections = (Map)inspections;
    }
 
    public ServiceInspectionResult(String var1, Map var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = "";
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = new LinkedHashMap();
-      }
-
-      this(var1, var2);
+      this(((var3 & 1) != 0 ? "" : var1), ((var3 & 2) != 0 ? new LinkedHashMap() : var2));
    }
 
    @NotNull

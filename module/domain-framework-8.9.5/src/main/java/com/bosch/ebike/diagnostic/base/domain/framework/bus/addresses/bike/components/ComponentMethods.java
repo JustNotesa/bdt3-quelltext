@@ -70,11 +70,11 @@ public class ComponentMethods extends ProductMethods {
    public ComponentMethods(@NotNull Component c) {
       super(c);
       Intrinsics.checkNotNullParameter(c, "c");
-      this.DeleteIssues = new ComponentMethods.DeleteIssues$1(c);
+      this.DeleteIssues = (Method)(new ComponentMethods.DeleteIssues$1(c));
       this.DeleteAllIssues = new ComponentMethods.DeleteAllIssues$1(c);
       this.GetIdentificationData = new ComponentMethods.GetIdentificationData$1(c);
-      this.GetAllDatapoints = new ComponentMethods.GetAllDatapoints$1(c);
-      this.GetIssuesForRole = new ComponentMethods.GetIssuesForRole$1(c);
+      this.GetAllDatapoints = (Method)(new ComponentMethods.GetAllDatapoints$1(c));
+      this.GetIssuesForRole = (Method)(new ComponentMethods.GetIssuesForRole$1(c));
    }
 
    @NotNull

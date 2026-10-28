@@ -24,6 +24,9 @@ import com.google.inject.Singleton;
 import java.util.HexFormat;
 import javax.inject.Inject;
 import kotlin.Metadata;
+import com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.utils.IsoTpUtils;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
@@ -161,364 +164,161 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
       return var10000;
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor). Kotlin-Quelle sinngemäß:
+   //   requestMutex.withLock {
+   //      yield()
+   //      LOGGER.debug("UDS message: 0x{} >>> 0x{}", ...)
+   //      val response = if (IsoTpUtils.isHidDevice(receiver)) usbIsoTpLayer.sendRequestWithoutIsoTp(...) else usbIsoTpLayer.sendRequest(...)
+   //      if (response.isNotEmpty()) { LOGGER.debug("<<<"); checkResponse(response) }
+   //      else { if (data[0] == 0x3E) debug("Tester present no response") else warn("UDS transmission failed"); left(TransmissionTimeout(udsRequest)) }
+   //   }
+   // Exception-Table: unlock+rethrow (finally) nur ab erfolgreichem lock und ohne die Suspendierungs-Rücksprünge;
+   // bei Suspendierung bleibt die Sperre gehalten (wie im Original).
    @Nullable
    @Override
-   public Object sendRequest(@NotNull UdsRequest param1, @NotNull Continuation<? super Either<ErrorResult, byte[]>> param2) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-      //   at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
-      //   at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
-      //   at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
-      //   at java.base/java.util.Objects.checkIndex(Objects.java:365)
-      //   at java.base/java.util.ArrayList.remove(ArrayList.java:552)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.removeExceptionInstructionsEx(FinallyProcessor.java:1065)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.verifyFinallyEx(FinallyProcessor.java:566)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.iterateGraph(FinallyProcessor.java:90)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:185)
-      //
-      // Bytecode:
-      // 000: aload 2
-      // 001: instanceof com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1
-      // 004: ifeq 027
-      // 007: aload 2
-      // 008: checkcast com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1
-      // 00b: astore 12
-      // 00d: aload 12
-      // 00f: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 012: ldc -2147483648
-      // 014: iand
-      // 015: ifeq 027
-      // 018: aload 12
-      // 01a: dup
-      // 01b: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 01e: ldc -2147483648
-      // 020: isub
-      // 021: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 024: goto 032
-      // 027: new com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1
-      // 02a: dup
-      // 02b: aload 0
-      // 02c: aload 2
-      // 02d: invokespecial com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.<init> (Lcom/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl;Lkotlin/coroutines/Continuation;)V
-      // 030: astore 12
-      // 032: aload 12
-      // 034: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.result Ljava/lang/Object;
-      // 037: astore 11
-      // 039: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 03c: astore 13
-      // 03e: aload 12
-      // 040: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 043: tableswitch 663 0 4 33 93 176 316 422
-      // 064: aload 11
-      // 066: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 069: aload 0
-      // 06a: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.requestMutex Lkotlinx/coroutines/sync/Mutex;
-      // 06d: astore 3
-      // 06e: aconst_null
-      // 06f: astore 4
-      // 071: bipush 0
-      // 072: istore 5
-      // 074: nop
-      // 075: aload 3
-      // 076: aload 4
-      // 078: aload 12
-      // 07a: aload 12
-      // 07c: aload 0
-      // 07d: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 080: aload 12
-      // 082: aload 1
-      // 083: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 086: aload 12
-      // 088: aload 3
-      // 089: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 08c: aload 12
-      // 08e: bipush 1
-      // 08f: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 092: invokeinterface kotlinx/coroutines/sync/Mutex.lock (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 3
-      // 097: dup
-      // 098: aload 13
-      // 09a: if_acmpne 0c8
-      // 09d: aload 13
-      // 09f: areturn
-      // 0a0: bipush 0
-      // 0a1: istore 5
-      // 0a3: aconst_null
-      // 0a4: astore 4
-      // 0a6: aload 12
-      // 0a8: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 0ab: checkcast kotlinx/coroutines/sync/Mutex
-      // 0ae: astore 3
-      // 0af: aload 12
-      // 0b1: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 0b4: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest
-      // 0b7: astore 1
-      // 0b8: aload 12
-      // 0ba: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 0bd: checkcast com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl
-      // 0c0: astore 0
-      // 0c1: aload 11
-      // 0c3: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 0c6: aload 11
-      // 0c8: pop
-      // 0c9: nop
-      // 0ca: bipush 0
-      // 0cb: istore 7
-      // 0cd: aload 12
-      // 0cf: aload 12
-      // 0d1: aload 0
-      // 0d2: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 0d5: aload 12
-      // 0d7: aload 1
-      // 0d8: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 0db: aload 12
-      // 0dd: aload 3
-      // 0de: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 0e1: aload 12
-      // 0e3: bipush 2
-      // 0e4: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 0e7: invokestatic kotlinbruecke/KotlinBruecke.YieldKt_yield_ (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 0ea: dup
-      // 0eb: aload 13
-      // 0ed: if_acmpne 11f
-      // 0f0: aload 13
-      // 0f2: areturn
-      // 0f3: bipush 0
-      // 0f4: istore 5
-      // 0f6: bipush 0
-      // 0f7: istore 7
-      // 0f9: aconst_null
-      // 0fa: astore 4
-      // 0fc: aload 12
-      // 0fe: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 101: checkcast kotlinx/coroutines/sync/Mutex
-      // 104: astore 3
-      // 105: aload 12
-      // 107: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 10a: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest
-      // 10d: astore 1
-      // 10e: aload 12
-      // 110: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 113: checkcast com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl
-      // 116: astore 0
-      // 117: nop
-      // 118: aload 11
-      // 11a: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 11d: aload 11
-      // 11f: pop
-      // 120: getstatic com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 123: ldc_w "UDS message: 0x{} >>> 0x{}"
-      // 126: aload 1
-      // 127: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 12a: invokestatic java/lang/Integer.toHexString (I)Ljava/lang/String;
-      // 12d: aload 0
-      // 12e: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.hexFormatter Ljava/util/HexFormat;
-      // 131: aload 1
-      // 132: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getData ()[B
-      // 135: invokevirtual java/util/HexFormat.formatHex ([B)Ljava/lang/String;
-      // 138: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V 4
-      // 13d: aload 1
-      // 13e: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 141: invokestatic com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/utils/IsoTpUtils.isHidDevice (S)Z
-      // 144: ifeq 1b1
-      // 147: aload 0
-      // 148: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.usbIsoTpLayer Lcom/bosch/ebike/diagnostic/adapter/bes2/communication/uds/UsbIsoTpLayer;
-      // 14b: aload 1
-      // 14c: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 14f: aload 1
-      // 150: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getSender ()S
-      // 153: aload 1
-      // 154: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getData ()[B
-      // 157: aload 12
-      // 159: aload 12
-      // 15b: aload 0
-      // 15c: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 15f: aload 12
-      // 161: aload 1
-      // 162: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 165: aload 12
-      // 167: aload 3
-      // 168: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 16b: aload 12
-      // 16d: bipush 3
-      // 16e: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 171: invokeinterface com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/UsbIsoTpLayer.sendRequestWithoutIsoTp (SS[BLkotlin/coroutines/Continuation;)Ljava/lang/Object; 5
-      // 176: dup
-      // 177: aload 13
-      // 179: if_acmpne 1ab
-      // 17c: aload 13
-      // 17e: areturn
-      // 17f: bipush 0
-      // 180: istore 5
-      // 182: bipush 0
-      // 183: istore 7
-      // 185: aconst_null
-      // 186: astore 4
-      // 188: aload 12
-      // 18a: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 18d: checkcast kotlinx/coroutines/sync/Mutex
-      // 190: astore 3
-      // 191: aload 12
-      // 193: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 196: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest
-      // 199: astore 1
-      // 19a: aload 12
-      // 19c: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 19f: checkcast com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl
-      // 1a2: astore 0
-      // 1a3: nop
-      // 1a4: aload 11
-      // 1a6: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 1a9: aload 11
-      // 1ab: checkcast [B
-      // 1ae: goto 218
-      // 1b1: aload 0
-      // 1b2: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.usbIsoTpLayer Lcom/bosch/ebike/diagnostic/adapter/bes2/communication/uds/UsbIsoTpLayer;
-      // 1b5: aload 1
-      // 1b6: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 1b9: aload 1
-      // 1ba: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getSender ()S
-      // 1bd: aload 1
-      // 1be: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getData ()[B
-      // 1c1: aload 12
-      // 1c3: aload 12
-      // 1c5: aload 0
-      // 1c6: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 1c9: aload 12
-      // 1cb: aload 1
-      // 1cc: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 1cf: aload 12
-      // 1d1: aload 3
-      // 1d2: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 1d5: aload 12
-      // 1d7: bipush 4
-      // 1d8: putfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.label I
-      // 1db: invokeinterface com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/UsbIsoTpLayer.sendRequest (SS[BLkotlin/coroutines/Continuation;)Ljava/lang/Object; 5
-      // 1e0: dup
-      // 1e1: aload 13
-      // 1e3: if_acmpne 215
-      // 1e6: aload 13
-      // 1e8: areturn
-      // 1e9: bipush 0
-      // 1ea: istore 5
-      // 1ec: bipush 0
-      // 1ed: istore 7
-      // 1ef: aconst_null
-      // 1f0: astore 4
-      // 1f2: aload 12
-      // 1f4: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$2 Ljava/lang/Object;
-      // 1f7: checkcast kotlinx/coroutines/sync/Mutex
-      // 1fa: astore 3
-      // 1fb: aload 12
-      // 1fd: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$1 Ljava/lang/Object;
-      // 200: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest
-      // 203: astore 1
-      // 204: aload 12
-      // 206: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl$sendRequest$1.L$0 Ljava/lang/Object;
-      // 209: checkcast com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl
-      // 20c: astore 0
-      // 20d: nop
-      // 20e: aload 11
-      // 210: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 213: aload 11
-      // 215: checkcast [B
-      // 218: astore 8
-      // 21a: aload 8
-      // 21c: arraylength
-      // 21d: ifne 224
-      // 220: bipush 1
-      // 221: goto 225
-      // 224: bipush 0
-      // 225: ifne 22c
-      // 228: bipush 1
-      // 229: goto 22d
-      // 22c: bipush 0
-      // 22d: ifeq 254
-      // 230: getstatic com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 233: ldc_w "UDS message: 0x{} <<< 0x{}"
-      // 236: aload 1
-      // 237: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getSender ()S
-      // 23a: invokestatic java/lang/Integer.toHexString (I)Ljava/lang/String;
-      // 23d: aload 0
-      // 23e: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.hexFormatter Ljava/util/HexFormat;
-      // 241: aload 8
-      // 243: invokevirtual java/util/HexFormat.formatHex ([B)Ljava/lang/String;
-      // 246: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V 4
-      // 24b: aload 0
-      // 24c: aload 8
-      // 24e: invokespecial com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.checkResponse ([B)Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 251: goto 2c0
-      // 254: aload 1
-      // 255: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getData ()[B
-      // 258: bipush 0
-      // 259: baload
-      // 25a: bipush 62
-      // 25c: if_icmpne 274
-      // 25f: getstatic com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 262: ldc_w "Tester present no response from 0x{}"
-      // 265: aload 1
-      // 266: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 269: invokestatic java/lang/Integer.toHexString (I)Ljava/lang/String;
-      // 26c: invokeinterface org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;)V 3
-      // 271: goto 2ae
-      // 274: getstatic com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 277: ldc_w "UDS transmission failed: 0x{}, 0x{}, 0x{}."
-      // 27a: bipush 3
-      // 27b: anewarray 4
-      // 27e: astore 9
-      // 280: aload 9
-      // 282: bipush 0
-      // 283: aload 1
-      // 284: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getReceiver ()S
-      // 287: invokestatic java/lang/Integer.toHexString (I)Ljava/lang/String;
-      // 28a: aastore
-      // 28b: aload 9
-      // 28d: bipush 1
-      // 28e: aload 0
-      // 28f: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.hexFormatter Ljava/util/HexFormat;
-      // 292: aload 1
-      // 293: invokevirtual com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest.getData ()[B
-      // 296: invokevirtual java/util/HexFormat.formatHex ([B)Ljava/lang/String;
-      // 299: aastore
-      // 29a: aload 9
-      // 29c: bipush 2
-      // 29d: aload 0
-      // 29e: getfield com/bosch/ebike/diagnostic/adapter/bes2/communication/uds/Bes2UdsAdapterImpl.hexFormatter Ljava/util/HexFormat;
-      // 2a1: aload 8
-      // 2a3: invokevirtual java/util/HexFormat.formatHex ([B)Ljava/lang/String;
-      // 2a6: aastore
-      // 2a7: aload 9
-      // 2a9: invokeinterface org/slf4j/Logger.warn (Ljava/lang/String;[Ljava/lang/Object;)V 3
-      // 2ae: new com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UsbUds$Errors$TransmissionTimeout
-      // 2b1: dup
-      // 2b2: aload 1
-      // 2b3: invokespecial com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UsbUds$Errors$TransmissionTimeout.<init> (Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/communication/uds/UdsRequest;)V
-      // 2b6: invokestatic com/bosch/ebike/diagnostic/common/common/either/Either.left (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 2b9: dup
-      // 2ba: ldc_w "{\n        if (udsRequest…eout(udsRequest))\n      }"
-      // 2bd: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-      // 2c0: astore 10
-      // 2c2: aload 3
-      // 2c3: aload 4
-      // 2c5: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 2ca: aload 10
-      // 2cc: areturn
-      // 2cd: astore 6
-      // 2cf: aload 3
-      // 2d0: aload 4
-      // 2d2: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 2d7: aload 6
-      // 2d9: athrow
-      // 2da: new java/lang/IllegalStateException
-      // 2dd: dup
-      // 2de: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 2e1: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 2e4: athrow
-      // try (83 -> 100): 325 null
-      // try (123 -> 165): 325 null
-      // try (188 -> 216): 325 null
-      // try (239 -> 320): 325 null
-      // try (325 -> 326): 325 null
+   public Object sendRequest(@NotNull UdsRequest udsRequest, @NotNull Continuation<? super Either<ErrorResult, byte[]>> var2) {
+      Bes2UdsAdapterImpl.sendRequest$1 $continuation;
+      label20: {
+         if ((Object)var2 instanceof Bes2UdsAdapterImpl.sendRequest$1) {
+            $continuation = (Bes2UdsAdapterImpl.sendRequest$1)(Object)var2;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new Bes2UdsAdapterImpl.sendRequest$1(this, (Continuation)var2);
+      }
+
+      Object $result = $continuation.result;
+      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Bes2UdsAdapterImpl $this = this;
+      Mutex $this$withLock_u24default$iv;
+      Object owner$iv;
+      // Einstiegspunkt nach dem switch: 0 = nach lock (yield folgt), 1 = nach yield, 2 = nach sendRequestWithoutIsoTp, 3 = nach sendRequest
+      int step;
+      switch ($continuation.label) {
+         case 0: {
+            ResultKt.throwOnFailure($result);
+            $this$withLock_u24default$iv = $this.requestMutex;
+            owner$iv = null;
+            int $i$f$withLock = 0;
+            $continuation.L$0 = $this;
+            $continuation.L$1 = udsRequest;
+            $continuation.L$2 = $this$withLock_u24default$iv;
+            $continuation.label = 1;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var13) {
+               return var13;
+            }
+
+            step = 0;
+            break;
+         }
+         case 1: {
+            int $i$f$withLock = 0;
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            udsRequest = (UdsRequest)$continuation.L$1;
+            $this = (Bes2UdsAdapterImpl)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            step = 0;
+            break;
+         }
+         case 2:
+         case 3:
+         case 4: {
+            int $i$f$withLock = 0;
+            int $i$a$$withLock$default$Bes2UdsAdapterImpl$sendRequest$2 = 0;
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            udsRequest = (UdsRequest)$continuation.L$1;
+            $this = (Bes2UdsAdapterImpl)$continuation.L$0;
+            step = $continuation.label - 1;
+            break;
+         }
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either var10;
+      try {
+         byte[] response;
+         if (step == 0) {
+            int $i$a$$withLock$default$Bes2UdsAdapterImpl$sendRequest$2 = 0;
+            $continuation.L$0 = $this;
+            $continuation.L$1 = udsRequest;
+            $continuation.L$2 = $this$withLock_u24default$iv;
+            $continuation.label = 2;
+            if (KotlinBruecke.YieldKt_yield_($continuation) == var13) {
+               return var13;
+            }
+         }
+
+         if (step == 0 || step == 1) {
+            if (step == 1) {
+               ResultKt.throwOnFailure($result);
+            }
+
+            LOGGER.debug("UDS message: 0x{} >>> 0x{}", Integer.toHexString(udsRequest.getReceiver()), $this.hexFormatter.formatHex(udsRequest.getData()));
+            Object var10000;
+            if (IsoTpUtils.isHidDevice(udsRequest.getReceiver())) {
+               UsbIsoTpLayer var14 = $this.usbIsoTpLayer;
+               short var15 = udsRequest.getReceiver();
+               short var16 = udsRequest.getSender();
+               byte[] var17 = udsRequest.getData();
+               $continuation.L$0 = $this;
+               $continuation.L$1 = udsRequest;
+               $continuation.L$2 = $this$withLock_u24default$iv;
+               $continuation.label = 3;
+               var10000 = var14.sendRequestWithoutIsoTp(var15, var16, var17, (Continuation)$continuation);
+               if (var10000 == var13) {
+                  return var13;
+               }
+            } else {
+               UsbIsoTpLayer var14 = $this.usbIsoTpLayer;
+               short var15 = udsRequest.getReceiver();
+               short var16 = udsRequest.getSender();
+               byte[] var17 = udsRequest.getData();
+               $continuation.L$0 = $this;
+               $continuation.L$1 = udsRequest;
+               $continuation.L$2 = $this$withLock_u24default$iv;
+               $continuation.label = 4;
+               var10000 = var14.sendRequest(var15, var16, var17, (Continuation)$continuation);
+               if (var10000 == var13) {
+                  return var13;
+               }
+            }
+
+            response = (byte[])var10000;
+         } else {
+            ResultKt.throwOnFailure($result);
+            response = (byte[])$result;
+         }
+
+         if (!(response.length == 0)) {
+            LOGGER.debug("UDS message: 0x{} <<< 0x{}", Integer.toHexString(udsRequest.getSender()), $this.hexFormatter.formatHex(response));
+            var10 = $this.checkResponse(response);
+         } else {
+            if (udsRequest.getData()[0] == 62) {
+               LOGGER.debug("Tester present no response from 0x{}", Integer.toHexString(udsRequest.getReceiver()));
+            } else {
+               Object[] var9 = new Object[]{
+                  Integer.toHexString(udsRequest.getReceiver()), $this.hexFormatter.formatHex(udsRequest.getData()), $this.hexFormatter.formatHex(response)
+               };
+               LOGGER.warn("UDS transmission failed: 0x{}, 0x{}, 0x{}.", var9);
+            }
+
+            Either var18 = Either.left(new com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.UsbUds.Errors.TransmissionTimeout(udsRequest));
+            Intrinsics.checkNotNullExpressionValue(var18, "{\n        if (udsRequest\u2026eout(udsRequest))\n      }");
+            var10 = var18;
+         }
+      } catch (Throwable var6) {
+         $this$withLock_u24default$iv.unlock(owner$iv);
+         throw var6;
+      }
+
+      $this$withLock_u24default$iv.unlock(owner$iv);
+      return var10;
    }
 
    @NotNull

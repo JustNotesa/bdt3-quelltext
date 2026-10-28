@@ -144,11 +144,11 @@ public final class BctParticipant extends LegacyParticipant {
       this.registerMethod(BctAddress.Methods.DeleteAllIssues.INSTANCE, new BctParticipant.doInit$2(this));
       this.registerMethod(BctAddress.Methods.LoadIssues.INSTANCE, new BctParticipant.doInit$3(this));
       this.registerMethod(BctAddress.Methods.MapStatusToBctActionIssues.INSTANCE, new BctParticipant.doInit$4(this));
-      this.settings.subscribe(Setting.Language, BctParticipant::doInit$lambda$1);
+      this.settings.subscribe(Setting.Language, x$0 -> BctParticipant.doInit$lambda$1(this, (BdLanguage)x$0));
       this.registerMethod(BctAddress.Methods.StartBctAction.INSTANCE, new BctParticipant.doInit$6(this));
       this.registerMethod(BctAddress.Methods.ReinitBattery.INSTANCE, new BctParticipant.doInit$7(this));
       this.registerMethod(BctAddress.Methods.StopBctAction.INSTANCE, new BctParticipant.doInit$8(this));
-      this.afterInitialization(this.bctService, BctParticipant::doInit$lambda$2);
+      this.afterInitialization(this.bctService, () -> BctParticipant.doInit$lambda$2(this));
    }
 
    private final void startBctServiceSubscriptions() {
@@ -165,7 +165,7 @@ public final class BctParticipant extends LegacyParticipant {
    }
 
    private final Either<ErrorResult, BctStatusInfo> deleteAllIssues(Unit unit) {
-      Either var10000 = this.bctService.deleteAllIssues().observeRight(BctParticipant::deleteAllIssues$lambda$3);
+      Either var10000 = this.bctService.deleteAllIssues().observeRight(x$0 -> BctParticipant.deleteAllIssues$lambda$3(this, (BctStatusInfo)x$0));
       Intrinsics.checkNotNull(
          var10000,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.common.common.either.Either<com.bosch.ebike.diagnostic.common.common.ErrorResult, com.bosch.ebike.diagnostic.domain.bct.api.communication.BctStatusInfo>"
@@ -185,7 +185,7 @@ public final class BctParticipant extends LegacyParticipant {
       Integer measuredCapacityDpValue = this.readOwn(BctAddress.DataPoints.MeasuredCapacity.INSTANCE);
       if (BctOperationStatus.Companion.getMEASUREMENT_FINISHED_OR_ERROR_STATES().contains(status.getOperationStatus())) {
          if (measuredCapacityDpValue == null) {
-            this.bctService.getMeasuredCapacity().handle(BctParticipant::loadMeasuredCapacityIfNeeded$lambda$4, this::loadMeasuredCapacity);
+            this.bctService.getMeasuredCapacity().handle(x$0 -> BctParticipant.loadMeasuredCapacityIfNeeded$lambda$4(this, (BctError)x$0), this::loadMeasuredCapacity);
          }
       } else if (measuredCapacityDpValue != null) {
          this.loadMeasuredCapacity(null);
@@ -197,7 +197,7 @@ public final class BctParticipant extends LegacyParticipant {
       Either var3;
       if (bctAction == BctAction.WINTER_STORAGE) {
          CompletableFuture future = this.connectBattery(Unit.INSTANCE);
-         var3 = future.thenApply(BctParticipant::startBctAction$lambda$5).get();
+         var3 = future.thenApply(x$0 -> BctParticipant.startBctAction$lambda$5(this, bctAction, (Either)x$0)).get();
          Intrinsics.checkNotNullExpressionValue(var3, "{\n      val future = con\u2026    }\n      }.get()\n    }");
          var3 = var3;
       } else {
@@ -262,13 +262,13 @@ public final class BctParticipant extends LegacyParticipant {
 
    private final CompletableFuture<Either<BctError, BctStatusInfo>> connectBattery(Unit unused) {
       CompletableFuture future = this.bctService.connectBattery(new BctParticipant.connectBattery$future$1(this));
-      CompletableFuture var10000 = future.thenApply(BctParticipant::connectBattery$lambda$8);
+      CompletableFuture var10000 = future.thenApply(x$0 -> BctParticipant.connectBattery$lambda$8(this, (Either)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "future.thenApply {\n     \u2026        })\n      it\n    }");
       return var10000;
    }
 
    private final Either<ErrorResult, Unit> reinitBattery(Unit unused) {
-      Either var2 = this.bctService.reinitBattery().observeLeft(BctParticipant::reinitBattery$lambda$9).observeRight(BctParticipant::reinitBattery$lambda$10);
+      Either var2 = this.bctService.reinitBattery().observeLeft(BctParticipant::reinitBattery$lambda$9).observeRight(x$0 -> BctParticipant.reinitBattery$lambda$10(this, (Unit)x$0));
       Intrinsics.checkNotNull(
          var2,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.common.common.either.Either<com.bosch.ebike.diagnostic.common.common.ErrorResult, kotlin.Unit>"
@@ -323,7 +323,7 @@ public final class BctParticipant extends LegacyParticipant {
 
    private final Either<ErrorResult, List<BctIssue>> loadIssues(BctStatusInfo status) {
       Either response = this.bctService.getIssues(status);
-      response.handleRight(BctParticipant::loadIssues$lambda$11);
+      response.handleRight(x$0 -> BctParticipant.loadIssues$lambda$11(this, (List)x$0));
       Intrinsics.checkNotNull(
          response,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.common.common.either.Either<com.bosch.ebike.diagnostic.common.common.ErrorResult, kotlin.collections.List<com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BctIssue>>"
@@ -430,7 +430,7 @@ public final class BctParticipant extends LegacyParticipant {
 
    private static final Either connectBattery$lambda$8(BctParticipant this$0, Either it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      it.handle(BctParticipant::connectBattery$lambda$8$lambda$6, BctParticipant::connectBattery$lambda$8$lambda$7);
+      it.handle(x$0 -> BctParticipant.connectBattery$lambda$8$lambda$6(this$0, (BctError)x$0), x$0 -> BctParticipant.connectBattery$lambda$8$lambda$7(this$0, (BctStatusInfo)x$0));
       return it;
    }
 

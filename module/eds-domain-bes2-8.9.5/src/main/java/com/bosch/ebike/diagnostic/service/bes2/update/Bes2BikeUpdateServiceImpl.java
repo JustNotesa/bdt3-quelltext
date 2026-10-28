@@ -19,6 +19,8 @@ import javax.inject.Inject;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
+import kotlinx.coroutines.DelayKt;
+import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
@@ -248,248 +250,143 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       return FlowKt.asStateFlow(this._stepState);
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor). Kotlin-Vorlage:
+   //   updatePackages = updatePackages.toList(); connectedComponents = …; prepareUpdate()
+   //   val result = gateway.lockExclusive().andThenKt { stamp ->
+   //      try { val r = doFirmwareUpdate(allowApplicationChange); finalizeFirmwareUpdate(); r }
+   //      finally { gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking …")) } }
+   //   delay(1000); result.handle(…lambda$1, …lambda$2); return result
+   // Das finally ist (wie im Bytecode) als catch-any + explizites Entsperren im Normalpfad geschrieben, damit beim
+   // Suspendieren (return COROUTINE_SUSPENDED) NICHT entsperrt wird – genau wie die Exception-Tabelle des Originals.
    @Nullable
    @Override
    public Object startUpdate(
-      @NotNull List<Bes2UpdatePackage> param1,
-      @NotNull List<? extends Bes2Component> param2,
-      boolean param3,
-      @NotNull Continuation<? super Either<ErrorResult, Unit>> param4
+      @NotNull List<Bes2UpdatePackage> updatePackages,
+      @NotNull List<? extends Bes2Component> connectedComponents,
+      boolean allowApplicationChange,
+      @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion
    ) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-      //   at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
-      //   at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
-      //   at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
-      //   at java.base/java.util.Objects.checkIndex(Objects.java:365)
-      //   at java.base/java.util.ArrayList.remove(ArrayList.java:552)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.removeExceptionInstructionsEx(FinallyProcessor.java:1065)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.verifyFinallyEx(FinallyProcessor.java:566)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.iterateGraph(FinallyProcessor.java:90)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:185)
-      //
-      // Bytecode:
-      // 000: aload 4
-      // 002: instanceof com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1
-      // 005: ifeq 02b
-      // 008: aload 4
-      // 00a: checkcast com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1
-      // 00d: astore 13
-      // 00f: aload 13
-      // 011: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 014: ldc_w -2147483648
-      // 017: iand
-      // 018: ifeq 02b
-      // 01b: aload 13
-      // 01d: dup
-      // 01e: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 021: ldc_w -2147483648
-      // 024: isub
-      // 025: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 028: goto 037
-      // 02b: new com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1
-      // 02e: dup
-      // 02f: aload 0
-      // 030: aload 4
-      // 032: invokespecial com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.<init> (Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl;Lkotlin/coroutines/Continuation;)V
-      // 035: astore 13
-      // 037: aload 13
-      // 039: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.result Ljava/lang/Object;
-      // 03c: astore 12
-      // 03e: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 041: astore 14
-      // 043: aload 13
-      // 045: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 048: tableswitch 420 0 3 32 148 224 371
-      // 068: aload 12
-      // 06a: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 06d: aload 0
-      // 06e: aload 1
-      // 06f: checkcast java/lang/Iterable
-      // 072: invokestatic kotlin/collections/CollectionsKt.toList (Ljava/lang/Iterable;)Ljava/util/List;
-      // 075: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.updatePackages Ljava/util/List;
-      // 078: aload 0
-      // 079: aload 2
-      // 07a: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.connectedComponents Ljava/util/List;
-      // 07d: aload 0
-      // 07e: invokespecial com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.prepareUpdate ()V
-      // 081: aload 0
-      // 082: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.gateway Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource;
-      // 085: invokeinterface com/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource.lockExclusive ()Lcom/bosch/ebike/diagnostic/common/common/either/Either; 1
-      // 08a: astore 6
-      // 08c: bipush 0
-      // 08d: istore 7
-      // 08f: aload 6
-      // 091: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.isLeft ()Z
-      // 094: ifeq 0a6
-      // 097: aload 6
-      // 099: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.coerceLeft ()Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 09c: dup
-      // 09d: ldc_w "{\n    this.coerceLeft()\n  }"
-      // 0a0: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-      // 0a3: goto 18e
-      // 0a6: aload 6
-      // 0a8: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.getRight ()Ljava/lang/Object;
-      // 0ab: astore 8
-      // 0ad: bipush 0
-      // 0ae: istore 9
-      // 0b0: nop
-      // 0b1: aload 0
-      // 0b2: iload 3
-      // 0b3: ifeq 0ba
-      // 0b6: bipush 1
-      // 0b7: goto 0bb
-      // 0ba: bipush 0
-      // 0bb: aload 13
-      // 0bd: aload 13
-      // 0bf: aload 0
-      // 0c0: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 0c3: aload 13
-      // 0c5: aload 8
-      // 0c7: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 0ca: aload 13
-      // 0cc: bipush 1
-      // 0cd: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 0d0: invokespecial com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.doFirmwareUpdate (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 0d3: dup
-      // 0d4: aload 14
-      // 0d6: if_acmpne 0fa
-      // 0d9: aload 14
-      // 0db: areturn
-      // 0dc: bipush 0
-      // 0dd: istore 7
-      // 0df: bipush 0
-      // 0e0: istore 9
-      // 0e2: aload 13
-      // 0e4: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 0e7: astore 8
-      // 0e9: aload 13
-      // 0eb: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 0ee: checkcast com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl
-      // 0f1: astore 0
-      // 0f2: nop
-      // 0f3: aload 12
-      // 0f5: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 0f8: aload 12
-      // 0fa: checkcast com/bosch/ebike/diagnostic/common/common/either/Either
-      // 0fd: astore 10
-      // 0ff: aload 0
-      // 100: aload 13
-      // 102: aload 13
-      // 104: aload 0
-      // 105: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 108: aload 13
-      // 10a: aload 8
-      // 10c: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 10f: aload 13
-      // 111: aload 10
-      // 113: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$2 Ljava/lang/Object;
-      // 116: aload 13
-      // 118: bipush 2
-      // 119: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 11c: invokespecial com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 11f: dup
-      // 120: aload 14
-      // 122: if_acmpne 150
-      // 125: aload 14
-      // 127: areturn
-      // 128: bipush 0
-      // 129: istore 7
-      // 12b: bipush 0
-      // 12c: istore 9
-      // 12e: aload 13
-      // 130: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$2 Ljava/lang/Object;
-      // 133: checkcast com/bosch/ebike/diagnostic/common/common/either/Either
-      // 136: astore 10
-      // 138: aload 13
-      // 13a: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 13d: astore 8
-      // 13f: aload 13
-      // 141: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 144: checkcast com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl
-      // 147: astore 0
-      // 148: nop
-      // 149: aload 12
-      // 14b: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 14e: aload 12
-      // 150: pop
-      // 151: aload 10
-      // 153: astore 10
-      // 155: aload 0
-      // 156: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.gateway Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource;
-      // 159: aload 8
-      // 15b: invokeinterface com/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource.unlockExclusive (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either; 2
-      // 160: getstatic com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.LOGGER Lorg/slf4j/Logger;
-      // 163: ldc_w "Error unlocking after update, this should never happen!"
-      // 166: invokestatic com/bosch/ebike/diagnostic/common/common/either/EitherUtils.log (Lorg/slf4j/Logger;Ljava/lang/String;)Ljava/util/function/Consumer;
-      // 169: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.handleLeft (Ljava/util/function/Consumer;)V
-      // 16c: goto 18b
-      // 16f: astore 11
-      // 171: aload 0
-      // 172: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.gateway Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource;
-      // 175: aload 8
-      // 177: invokeinterface com/bosch/ebike/diagnostic/service/bes2/update/Bes2GatewayResource.unlockExclusive (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either; 2
-      // 17c: getstatic com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.LOGGER Lorg/slf4j/Logger;
-      // 17f: ldc_w "Error unlocking after update, this should never happen!"
-      // 182: invokestatic com/bosch/ebike/diagnostic/common/common/either/EitherUtils.log (Lorg/slf4j/Logger;Ljava/lang/String;)Ljava/util/function/Consumer;
-      // 185: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.handleLeft (Ljava/util/function/Consumer;)V
-      // 188: aload 11
-      // 18a: athrow
-      // 18b: aload 10
-      // 18d: nop
-      // 18e: nop
-      // 18f: astore 5
-      // 191: ldc2_w 1000
-      // 194: aload 13
-      // 196: aload 13
-      // 198: aload 0
-      // 199: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 19c: aload 13
-      // 19e: aload 5
-      // 1a0: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 1a3: aload 13
-      // 1a5: aconst_null
-      // 1a6: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$2 Ljava/lang/Object;
-      // 1a9: aload 13
-      // 1ab: bipush 3
-      // 1ac: putfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.label I
-      // 1af: invokestatic kotlinx/coroutines/DelayKt.delay (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 1b2: dup
-      // 1b3: aload 14
-      // 1b5: if_acmpne 1d5
-      // 1b8: aload 14
-      // 1ba: areturn
-      // 1bb: aload 13
-      // 1bd: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$1 Ljava/lang/Object;
-      // 1c0: checkcast com/bosch/ebike/diagnostic/common/common/either/Either
-      // 1c3: astore 5
-      // 1c5: aload 13
-      // 1c7: getfield com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl$startUpdate$1.L$0 Ljava/lang/Object;
-      // 1ca: checkcast com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl
-      // 1cd: astore 0
-      // 1ce: aload 12
-      // 1d0: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 1d3: aload 12
-      // 1d5: pop
-      // 1d6: aload 5
-      // 1d8: aload 5
-      // 1da: aload 0
-      // 1db: invokedynamic accept (Lcom/bosch/ebike/diagnostic/common/common/either/Either;Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl;)Ljava/util/function/Consumer; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)V, com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.startUpdate$lambda$1 (Lcom/bosch/ebike/diagnostic/common/common/either/Either;Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl;Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;)V, (Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;)V ]
-      // 1e0: aload 0
-      // 1e1: invokedynamic accept (Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl;)Ljava/util/function/Consumer; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)V, com/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl.startUpdate$lambda$2 (Lcom/bosch/ebike/diagnostic/service/bes2/update/Bes2BikeUpdateServiceImpl;Lkotlin/Unit;)V, (Lkotlin/Unit;)V ]
-      // 1e6: invokevirtual com/bosch/ebike/diagnostic/common/common/either/Either.handle (Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V
-      // 1e9: aload 5
-      // 1eb: areturn
-      // 1ec: new java/lang/IllegalStateException
-      // 1ef: dup
-      // 1f0: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 1f3: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 1f6: athrow
-      // try (64 -> 82): 155 null
-      // try (98 -> 119): 155 null
-      // try (139 -> 146): 155 null
-      // try (155 -> 156): 155 null
+      Bes2BikeUpdateServiceImpl.startUpdate$1 $continuation;
+      label_cont: {
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.startUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.startUpdate$1)$completion;
+            if (($continuation.label & Integer.MIN_VALUE) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label_cont;
+            }
+         }
+
+         $continuation = new Bes2BikeUpdateServiceImpl.startUpdate$1(this, $completion);
+      }
+
+      Object $result = $continuation.result;
+      Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Bes2BikeUpdateServiceImpl self = this;
+      Either result;
+      label_delayed: {
+         label_andThen: {
+            Object stamp;
+            Either fwResult;
+            label_finalized: {
+               Object var10000;
+               switch ($continuation.label) {
+                  case 0:
+                     ResultKt.throwOnFailure($result);
+                     self.updatePackages = CollectionsKt.toList((Iterable)updatePackages);
+                     self.connectedComponents = connectedComponents;
+                     self.prepareUpdate();
+                     Either $this$andThenKt$iv = self.gateway.lockExclusive();
+                     int $i$f$andThenKt = 0;
+                     if ($this$andThenKt$iv.isLeft()) {
+                        Either var15 = $this$andThenKt$iv.coerceLeft();
+                        Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
+                        result = var15;
+                        break label_andThen;
+                     }
+
+                     stamp = $this$andThenKt$iv.getRight();
+                     int $i$a$$andThenKt$Bes2BikeUpdateServiceImpl$startUpdate$result$1 = 0;
+                     try {
+                        $continuation.L$0 = self;
+                        $continuation.L$1 = stamp;
+                        $continuation.label = 1;
+                        var10000 = self.doFirmwareUpdate(allowApplicationChange, $continuation);
+                     } catch (Throwable var11) {
+                        self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
+                        throw var11;
+                     }
+
+                     if (var10000 == var14) {
+                        return var14;
+                     }
+                     break;
+                  case 1:
+                     stamp = $continuation.L$1;
+                     self = (Bes2BikeUpdateServiceImpl)$continuation.L$0;
+                     try {
+                        ResultKt.throwOnFailure($result);
+                     } catch (Throwable var11) {
+                        self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
+                        throw var11;
+                     }
+
+                     var10000 = $result;
+                     break;
+                  case 2:
+                     fwResult = (Either)$continuation.L$2;
+                     stamp = $continuation.L$1;
+                     self = (Bes2BikeUpdateServiceImpl)$continuation.L$0;
+                     try {
+                        ResultKt.throwOnFailure($result);
+                     } catch (Throwable var11) {
+                        self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
+                        throw var11;
+                     }
+                     break label_finalized;
+                  case 3:
+                     result = (Either)$continuation.L$1;
+                     self = (Bes2BikeUpdateServiceImpl)$continuation.L$0;
+                     ResultKt.throwOnFailure($result);
+                     break label_delayed;
+                  default:
+                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+               }
+
+               Object var16;
+               try {
+                  fwResult = (Either)var10000;
+                  $continuation.L$0 = self;
+                  $continuation.L$1 = stamp;
+                  $continuation.L$2 = fwResult;
+                  $continuation.label = 2;
+                  var16 = self.finalizeFirmwareUpdate($continuation);
+               } catch (Throwable var11) {
+                  self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
+                  throw var11;
+               }
+
+               if (var16 == var14) {
+                  return var14;
+               }
+            }
+
+            self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
+            result = fwResult;
+         }
+
+         $continuation.L$0 = self;
+         $continuation.L$1 = result;
+         $continuation.L$2 = null;
+         $continuation.label = 3;
+         if (DelayKt.delay(1000L, $continuation) == var14) {
+            return var14;
+         }
+      }
+
+      Bes2BikeUpdateServiceImpl var17 = self;
+      Either var18 = result;
+      result.handle(it -> startUpdate$lambda$1(var18, var17, (ErrorResult)it), it -> startUpdate$lambda$2(var17, (Unit)it));
+      return result;
    }
 
    private final void prepareUpdate() {
@@ -1338,7 +1235,9 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       return $this.updatePackages;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // umbenannt: gleichnamige static final Methode in AbstractService (Java verbietet Verdecken); nur klassenintern benutzt
+
+   public static final Logger access$getLOGGER$cp$Bes2BikeUpdateServiceImpl() {
       return LOGGER;
    }
 
@@ -1584,6 +1483,12 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
    static final class doComponentFirmwareUpdate$job$1
       extends SuspendLambda
       implements Function3<Integer, Bes2ComponentUpdateState, Continuation<? super Unit>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Integer p1, Bes2ComponentUpdateState p2, Continuation<? super Unit> p3) {
+         return this.invoke(p1.intValue(), p2, p3);
+      }
+
       int label;
       int I$0;
       Object L$0;
@@ -1615,7 +1520,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                               / Bes2BikeUpdateServiceImpl.access$getUpdatePackages$p(this.this$0).size()
                      )
                   );
-               Logger var10000 = Bes2BikeUpdateServiceImpl.access$getLOGGER$cp();
+               Logger var10000 = Bes2BikeUpdateServiceImpl.access$getLOGGER$cp$Bes2BikeUpdateServiceImpl();
                Object[] var4 = new Object[]{
                   this.this$0.getOverallProgress().getValue(), this.this$0.getStepProgress().getValue(), this.this$0.getStepUpdating().getValue()
                };
@@ -1773,6 +1678,29 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return this.this$0.startUpdate(null, null, false, this);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         var1[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+         $EnumSwitchMapping$1 = var1;
       }
    }
 }

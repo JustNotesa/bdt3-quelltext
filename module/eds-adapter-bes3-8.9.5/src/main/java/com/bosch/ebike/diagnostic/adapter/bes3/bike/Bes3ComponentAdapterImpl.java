@@ -45,6 +45,7 @@ import java.util.Set;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
+import kotlin.jvm.internal.Reflection;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
@@ -315,11 +316,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       int var6,
       DefaultConstructorMarker var7
    ) {
-      if ((var6 & 16) != 0) {
-         var5 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, var3, var4, (var6 & 16) != 0 ? CollectionsKt.emptyList() : var5);
    }
 
    @NotNull
@@ -462,6 +459,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Either var18;
       label31: {
          Bes3ComponentAdapterImpl var6;
+         Object var10000;
          label40: {
             Object $result = $continuation.result;
             Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -593,513 +591,241 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       return this.callInfoManager(rpcParam, withRole, $completion);
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor).
+   // Kotlin-Absicht:
+   //   LOGGER.info("new connected state for ${this::class.simpleName}: $newConnected")
+   //   val connectedInApplication = newConnected == APPLICATION
+   //   _connectedState.value = newConnected
+   //   cacheMutex.withLock {
+   //      dataPointCacheManager.connectedEvent(connectedInApplication)
+   //      if (newConnected == BOOTLOADER) readBootloaderState()
+   //      onUseCaseChanged(newConnected, currentUseCase)
+   //   }
+   // Zustände/Felder (L$0..L$2, I$0, label 0..4) und try-Bereiche (unlock nur bei Ausnahme bzw. nach Ende,
+   // nicht beim Suspendieren) wie im Bytecode.
    @Nullable
-   public final Object setConnected$eds_adapter_bes3(@NotNull EConnectedState param1, @NotNull Continuation<? super Unit> param2) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-      //   at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
-      //   at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
-      //   at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
-      //   at java.base/java.util.Objects.checkIndex(Objects.java:365)
-      //   at java.base/java.util.ArrayList.remove(ArrayList.java:552)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.removeExceptionInstructionsEx(FinallyProcessor.java:1065)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.verifyFinallyEx(FinallyProcessor.java:566)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.iterateGraph(FinallyProcessor.java:90)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:185)
-      //
-      // Bytecode:
-      // 000: aload 2
-      // 001: instanceof com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1
-      // 004: ifeq 029
-      // 007: aload 2
-      // 008: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1
-      // 00b: astore 10
-      // 00d: aload 10
-      // 00f: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 012: ldc_w -2147483648
-      // 015: iand
-      // 016: ifeq 029
-      // 019: aload 10
-      // 01b: dup
-      // 01c: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 01f: ldc_w -2147483648
-      // 022: isub
-      // 023: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 026: goto 034
-      // 029: new com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1
-      // 02c: dup
-      // 02d: aload 0
-      // 02e: aload 2
-      // 02f: invokespecial com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.<init> (Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl;Lkotlin/coroutines/Continuation;)V
-      // 032: astore 10
-      // 034: aload 10
-      // 036: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.result Ljava/lang/Object;
-      // 039: astore 9
-      // 03b: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 03e: astore 11
-      // 040: aload 10
-      // 042: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 045: tableswitch 506 0 4 35 153 259 352 443
-      // 068: aload 9
-      // 06a: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 06d: getstatic com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 070: aload 0
-      // 071: invokevirtual java/lang/Object.getClass ()Ljava/lang/Class;
-      // 074: invokestatic kotlin/jvm/internal/Reflection.getOrCreateKotlinClass (Ljava/lang/Class;)Lkotlin/reflect/KClass;
-      // 077: invokeinterface kotlin/reflect/KClass.getSimpleName ()Ljava/lang/String; 1
-      // 07c: aload 1
-      // 07d: invokedynamic makeConcatWithConstants (Ljava/lang/String;Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "new connected state for \u0001: \u0001" ]
-      // 082: invokeinterface org/slf4j/Logger.info (Ljava/lang/String;)V 2
-      // 087: aload 1
-      // 088: getstatic com/bosch/ebike/diagnostic/common/common/data/EConnectedState.APPLICATION Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;
-      // 08b: if_acmpne 092
-      // 08e: bipush 1
-      // 08f: goto 093
-      // 092: bipush 0
-      // 093: istore 3
-      // 094: aload 0
-      // 095: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl._connectedState Lkotlinx/coroutines/flow/MutableStateFlow;
-      // 098: aload 1
-      // 099: invokeinterface kotlinx/coroutines/flow/MutableStateFlow.setValue (Ljava/lang/Object;)V 2
-      // 09e: aload 0
-      // 09f: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.cacheMutex Lkotlinx/coroutines/sync/Mutex;
-      // 0a2: astore 4
-      // 0a4: aconst_null
-      // 0a5: astore 5
-      // 0a7: bipush 0
-      // 0a8: istore 6
-      // 0aa: nop
-      // 0ab: aload 4
-      // 0ad: aload 5
-      // 0af: aload 10
-      // 0b1: aload 10
-      // 0b3: aload 0
-      // 0b4: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 0b7: aload 10
-      // 0b9: aload 1
-      // 0ba: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 0bd: aload 10
-      // 0bf: aload 4
-      // 0c1: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 0c4: aload 10
-      // 0c6: iload 3
-      // 0c7: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.I$0 I
-      // 0ca: aload 10
-      // 0cc: bipush 1
-      // 0cd: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 0d0: invokeinterface kotlinx/coroutines/sync/Mutex.lock (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 3
-      // 0d5: dup
-      // 0d6: aload 11
-      // 0d8: if_acmpne 10d
-      // 0db: aload 11
-      // 0dd: areturn
-      // 0de: bipush 0
-      // 0df: istore 6
-      // 0e1: aload 10
-      // 0e3: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.I$0 I
-      // 0e6: istore 3
-      // 0e7: aconst_null
-      // 0e8: astore 5
-      // 0ea: aload 10
-      // 0ec: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 0ef: checkcast kotlinx/coroutines/sync/Mutex
-      // 0f2: astore 4
-      // 0f4: aload 10
-      // 0f6: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 0f9: checkcast com/bosch/ebike/diagnostic/common/common/data/EConnectedState
-      // 0fc: astore 1
-      // 0fd: aload 10
-      // 0ff: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 102: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl
-      // 105: astore 0
-      // 106: aload 9
-      // 108: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 10b: aload 9
-      // 10d: pop
-      // 10e: nop
-      // 10f: bipush 0
-      // 110: istore 8
-      // 112: aload 0
-      // 113: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.dataPointCacheManager Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/DataPointCacheManager;
-      // 116: iload 3
-      // 117: ifeq 11e
-      // 11a: bipush 1
-      // 11b: goto 11f
-      // 11e: bipush 0
-      // 11f: aload 10
-      // 121: aload 10
-      // 123: aload 0
-      // 124: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 127: aload 10
-      // 129: aload 1
-      // 12a: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 12d: aload 10
-      // 12f: aload 4
-      // 131: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 134: aload 10
-      // 136: bipush 2
-      // 137: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 13a: invokeinterface com/bosch/ebike/diagnostic/adapter/bes3/bike/DataPointCacheManager.connectedEvent (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object; 3
-      // 13f: dup
-      // 140: aload 11
-      // 142: if_acmpne 175
-      // 145: aload 11
-      // 147: areturn
-      // 148: bipush 0
-      // 149: istore 6
-      // 14b: bipush 0
-      // 14c: istore 8
-      // 14e: aconst_null
-      // 14f: astore 5
-      // 151: aload 10
-      // 153: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 156: checkcast kotlinx/coroutines/sync/Mutex
-      // 159: astore 4
-      // 15b: aload 10
-      // 15d: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 160: checkcast com/bosch/ebike/diagnostic/common/common/data/EConnectedState
-      // 163: astore 1
-      // 164: aload 10
-      // 166: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 169: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl
-      // 16c: astore 0
-      // 16d: nop
-      // 16e: aload 9
-      // 170: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 173: aload 9
-      // 175: pop
-      // 176: aload 1
-      // 177: getstatic com/bosch/ebike/diagnostic/common/common/data/EConnectedState.BOOTLOADER Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;
-      // 17a: if_acmpne 1d3
-      // 17d: aload 0
-      // 17e: aload 10
-      // 180: aload 10
-      // 182: aload 0
-      // 183: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 186: aload 10
-      // 188: aload 1
-      // 189: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 18c: aload 10
-      // 18e: aload 4
-      // 190: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 193: aload 10
-      // 195: bipush 3
-      // 196: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 199: invokevirtual com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.readBootloaderState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 19c: dup
-      // 19d: aload 11
-      // 19f: if_acmpne 1d2
-      // 1a2: aload 11
-      // 1a4: areturn
-      // 1a5: bipush 0
-      // 1a6: istore 6
-      // 1a8: bipush 0
-      // 1a9: istore 8
-      // 1ab: aconst_null
-      // 1ac: astore 5
-      // 1ae: aload 10
-      // 1b0: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 1b3: checkcast kotlinx/coroutines/sync/Mutex
-      // 1b6: astore 4
-      // 1b8: aload 10
-      // 1ba: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 1bd: checkcast com/bosch/ebike/diagnostic/common/common/data/EConnectedState
-      // 1c0: astore 1
-      // 1c1: aload 10
-      // 1c3: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 1c6: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl
-      // 1c9: astore 0
-      // 1ca: nop
-      // 1cb: aload 9
-      // 1cd: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 1d0: aload 9
-      // 1d2: pop
-      // 1d3: aload 0
-      // 1d4: aload 1
-      // 1d5: aload 0
-      // 1d6: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.currentUseCase Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;
-      // 1d9: aload 10
-      // 1db: aload 10
-      // 1dd: aload 4
-      // 1df: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 1e2: aload 10
-      // 1e4: aconst_null
-      // 1e5: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$1 Ljava/lang/Object;
-      // 1e8: aload 10
-      // 1ea: aconst_null
-      // 1eb: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$2 Ljava/lang/Object;
-      // 1ee: aload 10
-      // 1f0: bipush 4
-      // 1f1: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.label I
-      // 1f4: invokevirtual com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.onUseCaseChanged (Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 1f7: dup
-      // 1f8: aload 11
-      // 1fa: if_acmpne 21b
-      // 1fd: aload 11
-      // 1ff: areturn
-      // 200: bipush 0
-      // 201: istore 6
-      // 203: bipush 0
-      // 204: istore 8
-      // 206: aconst_null
-      // 207: astore 5
-      // 209: aload 10
-      // 20b: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$setConnected$1.L$0 Ljava/lang/Object;
-      // 20e: checkcast kotlinx/coroutines/sync/Mutex
-      // 211: astore 4
-      // 213: nop
-      // 214: aload 9
-      // 216: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 219: aload 9
-      // 21b: pop
-      // 21c: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-      // 21f: astore 7
-      // 221: aload 4
-      // 223: aload 5
-      // 225: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 22a: goto 23b
-      // 22d: astore 7
-      // 22f: aload 4
-      // 231: aload 5
-      // 233: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 238: aload 7
-      // 23a: athrow
-      // 23b: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-      // 23e: areturn
-      // 23f: new java/lang/IllegalStateException
-      // 242: dup
-      // 243: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 246: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 249: athrow
-      // try (108 -> 132): 250 null
-      // try (155 -> 178): 250 null
-      // try (201 -> 224): 250 null
-      // try (239 -> 246): 250 null
-      // try (250 -> 251): 250 null
+   public final Object setConnected$eds_adapter_bes3(@NotNull EConnectedState newConnected, @NotNull Continuation<? super Unit> $completion) {
+      Bes3ComponentAdapterImpl.setConnected$1 $continuation;
+      label20: {
+         if ($completion instanceof Bes3ComponentAdapterImpl.setConnected$1) {
+            $continuation = (Bes3ComponentAdapterImpl.setConnected$1)$completion;
+            if (($continuation.label & Integer.MIN_VALUE) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new Bes3ComponentAdapterImpl.setConnected$1(this, $completion);
+      }
+
+      Object $result = $continuation.result;
+      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Bes3ComponentAdapterImpl $this = this;
+      boolean connectedInApplication = false;
+      Mutex $this$withLock_u24default$iv;
+      Object owner$iv;
+      int step;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            LOGGER.info("new connected state for " + Reflection.getOrCreateKotlinClass($this.getClass()).getSimpleName() + ": " + newConnected);
+            connectedInApplication = newConnected == EConnectedState.APPLICATION;
+            $this._connectedState.setValue(newConnected);
+            $this$withLock_u24default$iv = $this.cacheMutex;
+            owner$iv = null;
+            $continuation.L$0 = $this;
+            $continuation.L$1 = newConnected;
+            $continuation.L$2 = $this$withLock_u24default$iv;
+            $continuation.I$0 = connectedInApplication ? 1 : 0;
+            $continuation.label = 1;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var11) {
+               return var11;
+            }
+
+            step = 1;
+            break;
+         case 1:
+            connectedInApplication = $continuation.I$0 != 0;
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            newConnected = (EConnectedState)$continuation.L$1;
+            $this = (Bes3ComponentAdapterImpl)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            step = 1;
+            break;
+         case 2:
+         case 3:
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            newConnected = (EConnectedState)$continuation.L$1;
+            $this = (Bes3ComponentAdapterImpl)$continuation.L$0;
+            step = $continuation.label;
+            break;
+         case 4:
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$0;
+            step = 4;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      try {
+         if (step == 1 || step == 2) {
+            if (step == 1) {
+               DataPointCacheManager var12 = $this.dataPointCacheManager;
+               $continuation.L$0 = $this;
+               $continuation.L$1 = newConnected;
+               $continuation.L$2 = $this$withLock_u24default$iv;
+               $continuation.label = 2;
+               if (var12.connectedEvent(connectedInApplication, $continuation) == var11) {
+                  return var11;
+               }
+            } else {
+               ResultKt.throwOnFailure($result);
+            }
+
+            if (newConnected == EConnectedState.BOOTLOADER) {
+               $continuation.L$0 = $this;
+               $continuation.L$1 = newConnected;
+               $continuation.L$2 = $this$withLock_u24default$iv;
+               $continuation.label = 3;
+               if ($this.readBootloaderState($continuation) == var11) {
+                  return var11;
+               }
+            }
+         } else if (step == 3) {
+            ResultKt.throwOnFailure($result);
+         }
+
+         if (step != 4) {
+            MainUseCase var13 = $this.currentUseCase;
+            $continuation.L$0 = $this$withLock_u24default$iv;
+            $continuation.L$1 = null;
+            $continuation.L$2 = null;
+            $continuation.label = 4;
+            if ($this.onUseCaseChanged(newConnected, var13, $continuation) == var11) {
+               return var11;
+            }
+         } else {
+            ResultKt.throwOnFailure($result);
+         }
+
+         Unit var7 = Unit.INSTANCE;
+      } catch (Throwable var14) {
+         $this$withLock_u24default$iv.unlock(owner$iv);
+         throw var14;
+      }
+
+      $this$withLock_u24default$iv.unlock(owner$iv);
+      return Unit.INSTANCE;
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor).
+   // Kotlin-Absicht:
+   //   LOGGER.info("new use case for ${this::class.simpleName}: $newUseCase")
+   //   cacheMutex.withLock {
+   //      currentUseCase = newUseCase
+   //      dataPointCacheManager.mainUseCaseEvent(newUseCase)
+   //      onUseCaseChanged(connectedState.value, newUseCase)
+   //   }
    @Nullable
-   public final Object useCaseChanged$eds_adapter_bes3(@NotNull MainUseCase param1, @NotNull Continuation<? super Unit> param2) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
-      //   at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
-      //   at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
-      //   at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
-      //   at java.base/java.util.Objects.checkIndex(Objects.java:365)
-      //   at java.base/java.util.ArrayList.remove(ArrayList.java:552)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.removeExceptionInstructionsEx(FinallyProcessor.java:1065)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.verifyFinallyEx(FinallyProcessor.java:566)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.FinallyProcessor.iterateGraph(FinallyProcessor.java:90)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:185)
-      //
-      // Bytecode:
-      // 000: aload 2
-      // 001: instanceof com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1
-      // 004: ifeq 029
-      // 007: aload 2
-      // 008: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1
-      // 00b: astore 9
-      // 00d: aload 9
-      // 00f: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 012: ldc_w -2147483648
-      // 015: iand
-      // 016: ifeq 029
-      // 019: aload 9
-      // 01b: dup
-      // 01c: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 01f: ldc_w -2147483648
-      // 022: isub
-      // 023: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 026: goto 034
-      // 029: new com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1
-      // 02c: dup
-      // 02d: aload 0
-      // 02e: aload 2
-      // 02f: invokespecial com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.<init> (Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl;Lkotlin/coroutines/Continuation;)V
-      // 032: astore 9
-      // 034: aload 9
-      // 036: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.result Ljava/lang/Object;
-      // 039: astore 8
-      // 03b: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 03e: astore 10
-      // 040: aload 9
-      // 042: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 045: tableswitch 369 0 3 31 117 212 309
-      // 064: aload 8
-      // 066: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 069: getstatic com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.LOGGER Lorg/slf4j/Logger;
-      // 06c: aload 0
-      // 06d: invokevirtual java/lang/Object.getClass ()Ljava/lang/Class;
-      // 070: invokestatic kotlin/jvm/internal/Reflection.getOrCreateKotlinClass (Ljava/lang/Class;)Lkotlin/reflect/KClass;
-      // 073: invokeinterface kotlin/reflect/KClass.getSimpleName ()Ljava/lang/String; 1
-      // 078: aload 1
-      // 079: invokedynamic makeConcatWithConstants (Ljava/lang/String;Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "new use case for \u0001: \u0001" ]
-      // 07e: invokeinterface org/slf4j/Logger.info (Ljava/lang/String;)V 2
-      // 083: aload 0
-      // 084: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.cacheMutex Lkotlinx/coroutines/sync/Mutex;
-      // 087: astore 3
-      // 088: aconst_null
-      // 089: astore 4
-      // 08b: bipush 0
-      // 08c: istore 5
-      // 08e: nop
-      // 08f: aload 3
-      // 090: aload 4
-      // 092: aload 9
-      // 094: aload 9
-      // 096: aload 0
-      // 097: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 09a: aload 9
-      // 09c: aload 1
-      // 09d: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$1 Ljava/lang/Object;
-      // 0a0: aload 9
-      // 0a2: aload 3
-      // 0a3: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$2 Ljava/lang/Object;
-      // 0a6: aload 9
-      // 0a8: bipush 1
-      // 0a9: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 0ac: invokeinterface kotlinx/coroutines/sync/Mutex.lock (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 3
-      // 0b1: dup
-      // 0b2: aload 10
-      // 0b4: if_acmpne 0e2
-      // 0b7: aload 10
-      // 0b9: areturn
-      // 0ba: bipush 0
-      // 0bb: istore 5
-      // 0bd: aconst_null
-      // 0be: astore 4
-      // 0c0: aload 9
-      // 0c2: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$2 Ljava/lang/Object;
-      // 0c5: checkcast kotlinx/coroutines/sync/Mutex
-      // 0c8: astore 3
-      // 0c9: aload 9
-      // 0cb: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$1 Ljava/lang/Object;
-      // 0ce: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase
-      // 0d1: astore 1
-      // 0d2: aload 9
-      // 0d4: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 0d7: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl
-      // 0da: astore 0
-      // 0db: aload 8
-      // 0dd: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 0e0: aload 8
-      // 0e2: pop
-      // 0e3: nop
-      // 0e4: bipush 0
-      // 0e5: istore 7
-      // 0e7: aload 0
-      // 0e8: aload 1
-      // 0e9: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.currentUseCase Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;
-      // 0ec: aload 0
-      // 0ed: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.dataPointCacheManager Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/DataPointCacheManager;
-      // 0f0: aload 1
-      // 0f1: aload 9
-      // 0f3: aload 9
-      // 0f5: aload 0
-      // 0f6: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 0f9: aload 9
-      // 0fb: aload 1
-      // 0fc: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$1 Ljava/lang/Object;
-      // 0ff: aload 9
-      // 101: aload 3
-      // 102: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$2 Ljava/lang/Object;
-      // 105: aload 9
-      // 107: bipush 2
-      // 108: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 10b: invokeinterface com/bosch/ebike/diagnostic/adapter/bes3/bike/DataPointCacheManager.mainUseCaseEvent (Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;Lkotlin/coroutines/Continuation;)Ljava/lang/Object; 3
-      // 110: dup
-      // 111: aload 10
-      // 113: if_acmpne 145
-      // 116: aload 10
-      // 118: areturn
-      // 119: bipush 0
-      // 11a: istore 5
-      // 11c: bipush 0
-      // 11d: istore 7
-      // 11f: aconst_null
-      // 120: astore 4
-      // 122: aload 9
-      // 124: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$2 Ljava/lang/Object;
-      // 127: checkcast kotlinx/coroutines/sync/Mutex
-      // 12a: astore 3
-      // 12b: aload 9
-      // 12d: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$1 Ljava/lang/Object;
-      // 130: checkcast com/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase
-      // 133: astore 1
-      // 134: aload 9
-      // 136: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 139: checkcast com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl
-      // 13c: astore 0
-      // 13d: nop
-      // 13e: aload 8
-      // 140: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 143: aload 8
-      // 145: pop
-      // 146: aload 0
-      // 147: aload 0
-      // 148: invokevirtual com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.getConnectedState ()Lkotlinx/coroutines/flow/StateFlow;
-      // 14b: invokeinterface kotlinx/coroutines/flow/StateFlow.getValue ()Ljava/lang/Object; 1
-      // 150: checkcast com/bosch/ebike/diagnostic/common/common/data/EConnectedState
-      // 153: aload 1
-      // 154: aload 9
-      // 156: aload 9
-      // 158: aload 3
-      // 159: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 15c: aload 9
-      // 15e: aconst_null
-      // 15f: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$1 Ljava/lang/Object;
-      // 162: aload 9
-      // 164: aconst_null
-      // 165: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$2 Ljava/lang/Object;
-      // 168: aload 9
-      // 16a: bipush 3
-      // 16b: putfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.label I
-      // 16e: invokevirtual com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl.onUseCaseChanged (Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/MainUseCase;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-      // 171: dup
-      // 172: aload 10
-      // 174: if_acmpne 194
-      // 177: aload 10
-      // 179: areturn
-      // 17a: bipush 0
-      // 17b: istore 5
-      // 17d: bipush 0
-      // 17e: istore 7
-      // 180: aconst_null
-      // 181: astore 4
-      // 183: aload 9
-      // 185: getfield com/bosch/ebike/diagnostic/adapter/bes3/bike/Bes3ComponentAdapterImpl$useCaseChanged$1.L$0 Ljava/lang/Object;
-      // 188: checkcast kotlinx/coroutines/sync/Mutex
-      // 18b: astore 3
-      // 18c: nop
-      // 18d: aload 8
-      // 18f: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 192: aload 8
-      // 194: pop
-      // 195: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-      // 198: astore 6
-      // 19a: aload 3
-      // 19b: aload 4
-      // 19d: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 1a2: goto 1b2
-      // 1a5: astore 6
-      // 1a7: aload 3
-      // 1a8: aload 4
-      // 1aa: invokeinterface kotlinx/coroutines/sync/Mutex.unlock (Ljava/lang/Object;)V 2
-      // 1af: aload 6
-      // 1b1: athrow
-      // 1b2: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
-      // 1b5: areturn
-      // 1b6: new java/lang/IllegalStateException
-      // 1b9: dup
-      // 1ba: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 1bd: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 1c0: athrow
-      // try (91 -> 114): 188 null
-      // try (137 -> 162): 188 null
-      // try (177 -> 184): 188 null
-      // try (188 -> 189): 188 null
+   public final Object useCaseChanged$eds_adapter_bes3(@NotNull MainUseCase newUseCase, @NotNull Continuation<? super Unit> $completion) {
+      Bes3ComponentAdapterImpl.useCaseChanged$1 $continuation;
+      label20: {
+         if ($completion instanceof Bes3ComponentAdapterImpl.useCaseChanged$1) {
+            $continuation = (Bes3ComponentAdapterImpl.useCaseChanged$1)$completion;
+            if (($continuation.label & Integer.MIN_VALUE) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new Bes3ComponentAdapterImpl.useCaseChanged$1(this, $completion);
+      }
+
+      Object $result = $continuation.result;
+      Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Bes3ComponentAdapterImpl $this = this;
+      Mutex $this$withLock_u24default$iv;
+      Object owner$iv;
+      int step;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            LOGGER.info("new use case for " + Reflection.getOrCreateKotlinClass($this.getClass()).getSimpleName() + ": " + newUseCase);
+            $this$withLock_u24default$iv = $this.cacheMutex;
+            owner$iv = null;
+            $continuation.L$0 = $this;
+            $continuation.L$1 = newUseCase;
+            $continuation.L$2 = $this$withLock_u24default$iv;
+            $continuation.label = 1;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var10) {
+               return var10;
+            }
+
+            step = 1;
+            break;
+         case 1:
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            newUseCase = (MainUseCase)$continuation.L$1;
+            $this = (Bes3ComponentAdapterImpl)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            step = 1;
+            break;
+         case 2:
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
+            newUseCase = (MainUseCase)$continuation.L$1;
+            $this = (Bes3ComponentAdapterImpl)$continuation.L$0;
+            step = 2;
+            break;
+         case 3:
+            owner$iv = null;
+            $this$withLock_u24default$iv = (Mutex)$continuation.L$0;
+            step = 3;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      try {
+         if (step == 1) {
+            $this.currentUseCase = newUseCase;
+            DataPointCacheManager var11 = $this.dataPointCacheManager;
+            $continuation.L$0 = $this;
+            $continuation.L$1 = newUseCase;
+            $continuation.L$2 = $this$withLock_u24default$iv;
+            $continuation.label = 2;
+            if (var11.mainUseCaseEvent(newUseCase, $continuation) == var10) {
+               return var10;
+            }
+         } else if (step == 2) {
+            ResultKt.throwOnFailure($result);
+         }
+
+         if (step != 3) {
+            EConnectedState var12 = (EConnectedState)$this.getConnectedState().getValue();
+            $continuation.L$0 = $this$withLock_u24default$iv;
+            $continuation.L$1 = null;
+            $continuation.L$2 = null;
+            $continuation.label = 3;
+            if ($this.onUseCaseChanged(var12, newUseCase, $continuation) == var10) {
+               return var10;
+            }
+         } else {
+            ResultKt.throwOnFailure($result);
+         }
+
+         Unit var6 = Unit.INSTANCE;
+      } catch (Throwable var13) {
+         $this$withLock_u24default$iv.unlock(owner$iv);
+         throw var13;
+      }
+
+      $this$withLock_u24default$iv.unlock(owner$iv);
+      return Unit.INSTANCE;
    }
 
    @Nullable
@@ -1262,7 +988,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
                   inForeground,
                   dp,
                   arg,
-                  (Function2<? super Either<ErrorResult, T>, ? super Continuation<? super Unit>, ? extends Object>)(
+                  (Function2)(
                      new Bes3ComponentAdapterImpl.callMessageBusRpc$2$1<>(cont, null)
                   )
                )
@@ -1796,6 +1522,21 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return this.this$0.useCaseChanged$eds_adapter_bes3(null, this);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

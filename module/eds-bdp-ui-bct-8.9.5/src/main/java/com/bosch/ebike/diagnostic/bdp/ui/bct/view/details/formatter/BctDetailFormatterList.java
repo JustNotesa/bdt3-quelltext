@@ -141,4 +141,22 @@ public final class BctDetailFormatterList {
       );
       return result;
    }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz Double::toInt (von Vineflower ausgelassen)
+   static final class bbpNumberOfFullChargeCycles$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final BctDetailFormatterList.bbpNumberOfFullChargeCycles$1 INSTANCE = new BctDetailFormatterList.bbpNumberOfFullChargeCycles$1();
+
+      bbpNumberOfFullChargeCycles$1() {
+         super(1, Double.TYPE, "toInt", "intValue()I", 0);
+      }
+
+      public final Integer invoke(double p0) {
+         return (int)p0;
+      }
+
+      @Override
+      public Object invoke(Object p0) {
+         return this.invoke(((Number)p0).doubleValue());
+      }
+   }
 }

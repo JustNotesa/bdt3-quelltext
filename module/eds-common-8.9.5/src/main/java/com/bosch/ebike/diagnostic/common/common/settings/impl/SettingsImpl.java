@@ -287,7 +287,7 @@ public final class SettingsImpl implements Settings {
    }
 
    private static final <T extends Enum<T>> T getEnum$helper(SettingBase.SettingEnum<T> key) {
-      Enum var10000 = SettingsPropertiesWrapper.getEnum(key.getBase(), key.getType(), (Enum)key.getDefaultValue());
+      Enum var10000 = SettingsPropertiesWrapper.getEnum(key.getBase(), (Class)key.getType(), (Enum)key.getDefaultValue());
       Intrinsics.checkNotNullExpressionValue(var10000, "getEnum(key.base, key.type, key.defaultValue)");
       return (T)var10000;
    }

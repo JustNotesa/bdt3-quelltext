@@ -58,7 +58,7 @@ public class UsbControlParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, UsbControlParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> UsbControlParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(UsbControlParticipant this$0) {
@@ -134,7 +134,7 @@ public class UsbControlParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Stream<String>> invoke(@NotNull Pair<Short, Short> var1) {
+      public final Either<ErrorResult, Stream<String>> invoke(@NotNull Pair<? extends Short, ? extends Short> var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          short vid = ((Number)var1.component1()).shortValue();
          short pid = ((Number)var1.component2()).shortValue();
@@ -214,7 +214,7 @@ public class UsbControlParticipant extends LegacyParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UsbControlParticipant.doInit$1$4 var3 = new UsbControlParticipant.doInit$1$4(this.this$0, $completion);
          var3.L$0 = value;
          return var3;

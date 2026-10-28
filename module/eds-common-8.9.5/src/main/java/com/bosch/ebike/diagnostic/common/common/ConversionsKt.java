@@ -591,7 +591,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\n\u00a2\u0006\u0004\b\u0007\u0010\b",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "idx", "", "acc", "uByte", "Lkotlin/UByte;", "invoke-Cfhl1Gs", "(IIB)I"}
    )
-   static final class bytesUIntBigEndianAccumulator$1 extends Lambda<UInt> implements Function3<Integer, UInt, UByte, UInt> {
+   static final class bytesUIntBigEndianAccumulator$1 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       final int $size;
 
       bytesUIntBigEndianAccumulator$1(int $size) {
@@ -605,6 +605,12 @@ public final class ConversionsKt {
                .invoke(this.$size - idx - 1, KotlinBruecke.UInt_box$impl(acc), KotlinBruecke.UByte_box$impl(uByte))
          );
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         return kotlinbruecke.KotlinBruecke.UInt_box$impl(this.invoke$Cfhl1Gs(((java.lang.Number)p1).intValue(), kotlinbruecke.KotlinBruecke.UInt_unbox$impl(((kotlin.UInt)p2)), kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p3))));
+      }
    }
 
    @Metadata(
@@ -614,7 +620,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\n\u00a2\u0006\u0004\b\u0007\u0010\b",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "idx", "", "acc", "uByte", "Lkotlin/UByte;", "invoke-Cfhl1Gs", "(IIB)I"}
    )
-   static final class bytesUIntLittleEndianAccumulator$1 extends Lambda<UInt> implements Function3<Integer, UInt, UByte, UInt> {
+   static final class bytesUIntLittleEndianAccumulator$1 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.bytesUIntLittleEndianAccumulator$1 INSTANCE = new ConversionsKt.bytesUIntLittleEndianAccumulator$1();
 
       bytesUIntLittleEndianAccumulator$1() {
@@ -623,6 +629,12 @@ public final class ConversionsKt {
 
       public final int invoke$Cfhl1Gs(int idx, int acc, byte uByte) {
          return KotlinBruecke.UInt_constructor$impl(acc + UnsignedKt.doubleToUInt((uByte & 0xFF) * Math.pow(2.0, idx * 8)));
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         return kotlinbruecke.KotlinBruecke.UInt_box$impl(this.invoke$Cfhl1Gs(((java.lang.Number)p1).intValue(), kotlinbruecke.KotlinBruecke.UInt_unbox$impl(((kotlin.UInt)p2)), kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p3))));
       }
    }
 
@@ -633,7 +645,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UInt;", "it", "", "invoke-OGnWXxg", "(I)I"}
    )
-   static final class intToUInt$1 extends Lambda<UInt> implements Function1<Integer, UInt> {
+   static final class intToUInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.intToUInt$1 INSTANCE = new ConversionsKt.intToUInt$1();
 
       intToUInt$1() {
@@ -642,6 +654,12 @@ public final class ConversionsKt {
 
       public final int invoke$OGnWXxg(int it) {
          return KotlinBruecke.UInt_constructor$impl(it);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return kotlinbruecke.KotlinBruecke.UInt_box$impl(this.invoke$OGnWXxg(((java.lang.Number)p1).intValue()));
       }
    }
 
@@ -652,7 +670,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(I)B"}
    )
-   static final class intToUbyte$1 extends Lambda<UByte> implements Function1<Integer, UByte> {
+   static final class intToUbyte$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.intToUbyte$1 INSTANCE = new ConversionsKt.intToUbyte$1();
 
       intToUbyte$1() {
@@ -661,6 +679,12 @@ public final class ConversionsKt {
 
       public final byte invoke$Wa3L5BU(int it) {
          return KotlinBruecke.UByte_constructor$impl((byte)it);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return kotlinbruecke.KotlinBruecke.UByte_box$impl(this.invoke$Wa3L5BU(((java.lang.Number)p1).intValue()));
       }
    }
 
@@ -671,7 +695,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UShort;", "it", "", "invoke-BwKQO78", "(I)S"}
    )
-   static final class intToUshort$1 extends Lambda<UShort> implements Function1<Integer, UShort> {
+   static final class intToUshort$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.intToUshort$1 INSTANCE = new ConversionsKt.intToUshort$1();
 
       intToUshort$1() {
@@ -680,6 +704,12 @@ public final class ConversionsKt {
 
       public final short invoke$BwKQO78(int it) {
          return KotlinBruecke.UShort_constructor$impl((short)it);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return kotlinbruecke.KotlinBruecke.UShort_box$impl(this.invoke$BwKQO78(((java.lang.Number)p1).intValue()));
       }
    }
 
@@ -690,7 +720,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(S)Ljava/lang/Double;"}
    )
-   static final class scaleShortToDouble$1 extends Lambda<Double> implements Function1<Short, Double> {
+   static final class scaleShortToDouble$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final double $scalingFactor;
 
       scaleShortToDouble$1(double $scalingFactor) {
@@ -702,6 +732,12 @@ public final class ConversionsKt {
       public final Double invoke(short it) {
          return it * this.$scalingFactor;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke(((java.lang.Number)p1).shortValue());
+      }
    }
 
    @Metadata(
@@ -711,7 +747,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Double;"}
    )
-   static final class scaleUbyteToDouble$1 extends Lambda<Double> implements Function1<UByte, Double> {
+   static final class scaleUbyteToDouble$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final double $scalingFactor;
 
       scaleUbyteToDouble$1(double $scalingFactor) {
@@ -723,6 +759,12 @@ public final class ConversionsKt {
       public final Double invoke$7apg3OU(byte it) {
          return (it & 0xFF) * this.$scalingFactor;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -732,7 +774,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Double;"}
    )
-   static final class scaleUshortToDouble$1 extends Lambda<Double> implements Function1<UShort, Double> {
+   static final class scaleUshortToDouble$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final double $scalingFactor;
 
       scaleUshortToDouble$1(double $scalingFactor) {
@@ -744,6 +786,12 @@ public final class ConversionsKt {
       public final Double invoke$xj2QHRw(short it) {
          return (it & 65535) * this.$scalingFactor;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$xj2QHRw(kotlinbruecke.KotlinBruecke.UShort_unbox$impl(((kotlin.UShort)p1)));
+      }
    }
 
    @Metadata(
@@ -753,7 +801,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Integer;"}
    )
-   static final class scaleUshortToInt$1 extends Lambda<Integer> implements Function1<UShort, Integer> {
+   static final class scaleUshortToInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final double $scalingFactor;
 
       scaleUshortToInt$1(double $scalingFactor) {
@@ -765,6 +813,12 @@ public final class ConversionsKt {
       public final Integer invoke$xj2QHRw(short it) {
          return (int)((it & 65535) * this.$scalingFactor);
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$xj2QHRw(kotlinbruecke.KotlinBruecke.UShort_unbox$impl(((kotlin.UShort)p1)));
+      }
    }
 
    @Metadata(
@@ -774,7 +828,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "", "invoke", "(S)Ljava/lang/Integer;"}
    )
-   static final class shortToInt$1 extends Lambda<Integer> implements Function1<Short, Integer> {
+   static final class shortToInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.shortToInt$1 INSTANCE = new ConversionsKt.shortToInt$1();
 
       shortToInt$1() {
@@ -785,6 +839,12 @@ public final class ConversionsKt {
       public final Integer invoke(short it) {
          return Integer.valueOf(it);
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke(((java.lang.Number)p1).shortValue());
+      }
    }
 
    @Metadata(
@@ -794,7 +854,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\n\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(S)B"}
    )
-   static final class shortToUByte$1 extends Lambda<UByte> implements Function1<Short, UByte> {
+   static final class shortToUByte$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.shortToUByte$1 INSTANCE = new ConversionsKt.shortToUByte$1();
 
       shortToUByte$1() {
@@ -803,6 +863,12 @@ public final class ConversionsKt {
 
       public final byte invoke$Wa3L5BU(short it) {
          return KotlinBruecke.UByte_constructor$impl((byte)it);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return kotlinbruecke.KotlinBruecke.UByte_box$impl(this.invoke$Wa3L5BU(((java.lang.Number)p1).shortValue()));
       }
    }
 
@@ -813,7 +879,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0005\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Byte;"}
    )
-   static final class ubyteToByte$1 extends Lambda<Byte> implements Function1<UByte, Byte> {
+   static final class ubyteToByte$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.ubyteToByte$1 INSTANCE = new ConversionsKt.ubyteToByte$1();
 
       ubyteToByte$1() {
@@ -824,6 +890,12 @@ public final class ConversionsKt {
       public final Byte invoke$7apg3OU(byte it) {
          return it;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -833,7 +905,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class ubyteToInt$1 extends Lambda<Integer> implements Function1<UByte, Integer> {
+   static final class ubyteToInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.ubyteToInt$1 INSTANCE = new ConversionsKt.ubyteToInt$1();
 
       ubyteToInt$1() {
@@ -844,6 +916,12 @@ public final class ConversionsKt {
       public final Integer invoke$7apg3OU(byte it) {
          return it & 0xFF;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -853,7 +931,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Short;"}
    )
-   static final class ubyteToShort$1 extends Lambda<Short> implements Function1<UByte, Short> {
+   static final class ubyteToShort$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.ubyteToShort$1 INSTANCE = new ConversionsKt.ubyteToShort$1();
 
       ubyteToShort$1() {
@@ -864,6 +942,12 @@ public final class ConversionsKt {
       public final Short invoke$7apg3OU(byte it) {
          return (short)(it & 0xFF);
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -873,7 +957,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UInt;", "invoke-WZ4Q5Ns", "(I)Ljava/lang/Integer;"}
    )
-   static final class uintToInt$1 extends Lambda<Integer> implements Function1<UInt, Integer> {
+   static final class uintToInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.uintToInt$1 INSTANCE = new ConversionsKt.uintToInt$1();
 
       uintToInt$1() {
@@ -884,6 +968,12 @@ public final class ConversionsKt {
       public final Integer invoke$WZ4Q5Ns(int it) {
          return it;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$WZ4Q5Ns(kotlinbruecke.KotlinBruecke.UInt_unbox$impl(((kotlin.UInt)p1)));
+      }
    }
 
    @Metadata(
@@ -893,7 +983,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UInt;", "invoke-WZ4Q5Ns", "(I)Ljava/lang/Long;"}
    )
-   static final class uintToLong$1 extends Lambda<Long> implements Function1<UInt, Long> {
+   static final class uintToLong$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.uintToLong$1 INSTANCE = new ConversionsKt.uintToLong$1();
 
       uintToLong$1() {
@@ -904,6 +994,12 @@ public final class ConversionsKt {
       public final Long invoke$WZ4Q5Ns(int it) {
          return it & 4294967295L;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$WZ4Q5Ns(kotlinbruecke.KotlinBruecke.UInt_unbox$impl(((kotlin.UInt)p1)));
+      }
    }
 
    @Metadata(
@@ -913,7 +1009,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Integer;"}
    )
-   static final class ushortToInt$1 extends Lambda<Integer> implements Function1<UShort, Integer> {
+   static final class ushortToInt$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.ushortToInt$1 INSTANCE = new ConversionsKt.ushortToInt$1();
 
       ushortToInt$1() {
@@ -924,6 +1020,12 @@ public final class ConversionsKt {
       public final Integer invoke$xj2QHRw(short it) {
          return it & 65535;
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$xj2QHRw(kotlinbruecke.KotlinBruecke.UShort_unbox$impl(((kotlin.UShort)p1)));
+      }
    }
 
    @Metadata(
@@ -933,7 +1035,7 @@ public final class ConversionsKt {
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UShort;", "invoke-xj2QHRw", "(S)Ljava/lang/Short;"}
    )
-   static final class ushortToShort$1 extends Lambda<Short> implements Function1<UShort, Short> {
+   static final class ushortToShort$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       public static final ConversionsKt.ushortToShort$1 INSTANCE = new ConversionsKt.ushortToShort$1();
 
       ushortToShort$1() {
@@ -943,6 +1045,12 @@ public final class ConversionsKt {
       @NotNull
       public final Short invoke$xj2QHRw(short it) {
          return it;
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke$xj2QHRw(kotlinbruecke.KotlinBruecke.UShort_unbox$impl(((kotlin.UShort)p1)));
       }
    }
 }

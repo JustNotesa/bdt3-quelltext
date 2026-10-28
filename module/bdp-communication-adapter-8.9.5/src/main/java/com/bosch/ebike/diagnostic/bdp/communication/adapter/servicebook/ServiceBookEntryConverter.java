@@ -70,6 +70,29 @@ import org.jetbrains.annotations.NotNull;
 )
 @ExperimentalUnsignedTypes
 public final class ServiceBookEntryConverter {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.values().length];
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SERVICE_INSPECTION.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.COMPONENT_TEST.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SOFTWARE_UPDATE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.CUSTOMER_REPORT.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.BIKE_ID_CHANGE.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.values().length];
+         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.inspection.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.actuatorMinusTest.ordinal()] = 2;
+         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.softwareMinusUpdate.ordinal()] = 3;
+         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.customerMinusReport.ordinal()] = 4;
+         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.bikeMinusIdMinusChange.ordinal()] = 5;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
+
    @NotNull
    public static final ServiceBookEntryConverter.Companion Companion = new ServiceBookEntryConverter.Companion(null);
    @NotNull

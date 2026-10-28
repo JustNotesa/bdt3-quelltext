@@ -84,7 +84,7 @@ public final class SecurityApiImpl implements SecurityApi {
             Bus var5 = this.bus;
             Method var6 = Bes2ChallengeL0.INSTANCE;
             Object var7 = this.getHardwareSm(seed)
-               .mapRight(SecurityApiImpl::getKeyForSeed$lambda$0)
+               .mapRight(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$0(obcDevice, seed, (kotlin.Pair)lp$0))
                .orElse(new Bes2ChallengeArgs(obcDevice, seed, null, null, 12, null));
             Intrinsics.checkNotNullExpressionValue(var7, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
             var10000 = var5.rpcSync(var6, var7);
@@ -93,13 +93,13 @@ public final class SecurityApiImpl implements SecurityApi {
             Bus var4 = this.bus;
             Method var10001 = Bes2ChallengeL1.INSTANCE;
             Object var10002 = this.getHardwareSm(seed)
-               .mapRight(SecurityApiImpl::getKeyForSeed$lambda$1)
+               .mapRight(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$1(obcDevice, seed, (kotlin.Pair)lp$0))
                .orElse(new Bes2ChallengeArgs(obcDevice, seed, null, null, 12, null));
             Intrinsics.checkNotNullExpressionValue(var10002, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
             var10000 = var4.rpcSync(var10001, var10002);
             break;
          case 3:
-            var10000 = this.getHardwareSm(seed).andThen(SecurityApiImpl::getKeyForSeed$lambda$2);
+            var10000 = this.getHardwareSm(seed).andThen(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$2(this, obcDevice, seed, (kotlin.Pair)lp$0));
             Intrinsics.checkNotNullExpressionValue(var10000, "{\n        getHardwareSm(\u2026econd))\n        }\n      }");
             break;
          default:
@@ -113,7 +113,7 @@ public final class SecurityApiImpl implements SecurityApi {
    private final Either<ErrorResult, Pair<String, List<String>>> getHardwareSm(byte[] seed) {
       synchronized (this) {
          int $i$a$$synchronized$SecurityApiImpl$getHardwareSm$1 = 0;
-         return this.smDriverProvider.get().andThen(SecurityApiImpl::getHardwareSm$lambda$5$lambda$4);
+         return this.smDriverProvider.get().andThen(lp$0 -> SecurityApiImpl.getHardwareSm$lambda$5$lambda$4(this, seed, (com.bosch.ebike.diagnostic.domain.crypto.SecurityModuleDriver)lp$0));
       }
    }
 
@@ -153,6 +153,20 @@ public final class SecurityApiImpl implements SecurityApi {
          throw var9;
       } finally {
          AutoCloseableKt.closeFinally(var3, var4);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL0.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL1.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL2.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

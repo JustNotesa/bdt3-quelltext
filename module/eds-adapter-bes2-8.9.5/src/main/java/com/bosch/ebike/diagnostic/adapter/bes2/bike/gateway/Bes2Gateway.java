@@ -185,19 +185,21 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
          Either var13 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
          var8 = var13;
-      } catch (InterruptedException e$iv$iv) {
+      } catch (Throwable e$iv$iv) {
+ if (e$iv$iv instanceof InterruptedException) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
          Either var12 = Either.left(new Interrupted(msg$iv$iv));
          Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
          var8 = var12;
-      } catch (Throwable e$iv$iv) {
+      } else {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
          Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
          var8 = var10000;
       }
+}
 
       return var8;
    }
@@ -268,9 +270,11 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
+final var dp$f271 = dp;
 
-      Either result = ((Either)var10000).andThen(Bes2Gateway::readPriority$lambda$2);
-      result.handle(Bes2Gateway::readPriority$lambda$3, Bes2Gateway::readPriority$lambda$4);
+      Either result = ((Either)var10000).andThen(lp$0 -> Bes2Gateway.readPriority$lambda$2(this, dp$f271, (byte[])lp$0));
+      final var dp$f273 = dp;
+      result.handle(lp$0 -> Bes2Gateway.readPriority$lambda$3(this, dp$f273, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.readPriority$lambda$4(this, dp$f273, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return result;
    }
@@ -324,7 +328,8 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       }
 
       Either result = ((Either)var10000).discard();
-      result.handle(Bes2Gateway::writePriority$lambda$5, Bes2Gateway::writePriority$lambda$6);
+      final var dp$f327 = dp;
+      result.handle(lp$0 -> Bes2Gateway.writePriority$lambda$5(this, dp$f327, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.writePriority$lambda$6(this, dp$f327, (kotlin.Unit)lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return result;
    }
@@ -376,180 +381,122 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
+final var dp$f379 = dp;
 
-      Either result = ((Either)var10000).andThen(Bes2Gateway::callPriority$lambda$7);
-      result.handle(Bes2Gateway::callPriority$lambda$8, Bes2Gateway::callPriority$lambda$9);
+      Either result = ((Either)var10000).andThen(lp$0 -> Bes2Gateway.callPriority$lambda$7(this, dp$f379, (byte[])lp$0));
+      final var dp$f381 = dp;
+      result.handle(lp$0 -> Bes2Gateway.callPriority$lambda$8(this, dp$f381, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.callPriority$lambda$9(this, dp$f381, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return result;
    }
 
+   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled"). Kotlin-Quelle sinngemäß:
+   //   safeWrap { val stamp = mutex.tryReadLock(); if (stamp == 0L) return left(ExclusivelyLocked)
+   //              try { block() } finally { mutex.unlockRead(stamp) } }
+   // Exception-Table: finally (any) um block.invoke bzw. throwOnFailure beim Fortsetzen; InterruptedException/Throwable
+   // (safeWrap) um alles ab tryReadLock inkl. unlockRead. Bei Suspendierung wird die Sperre NICHT freigegeben (wie Original).
    private final <T> Object withLock(
-      Function1<? super Continuation<? super Either<ErrorResult, T>>, ? extends Object> param1, Continuation<? super Either<ErrorResult, T>> param2
+      Function1<? super Continuation<? super Either<ErrorResult, T>>, ? extends Object> block, Continuation<? super Either<ErrorResult, T>> var2
    ) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.RuntimeException: parsing failure!
-      //   at org.jetbrains.java.decompiler.modules.decompiler.decompose.DomHelper.parseGraph(DomHelper.java:211)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:174)
-      //
-      // Bytecode:
-      // 000: aload 2
-      // 001: instanceof com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1
-      // 004: ifeq 029
-      // 007: aload 2
-      // 008: checkcast com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1
-      // 00b: astore 12
-      // 00d: aload 12
-      // 00f: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.label I
-      // 012: ldc_w -2147483648
-      // 015: iand
-      // 016: ifeq 029
-      // 019: aload 12
-      // 01b: dup
-      // 01c: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.label I
-      // 01f: ldc_w -2147483648
-      // 022: isub
-      // 023: putfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.label I
-      // 026: goto 034
-      // 029: new com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1
-      // 02c: dup
-      // 02d: aload 0
-      // 02e: aload 2
-      // 02f: invokespecial com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.<init> (Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway;Lkotlin/coroutines/Continuation;)V
-      // 032: astore 12
-      // 034: aload 12
-      // 036: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.result Ljava/lang/Object;
-      // 039: astore 11
-      // 03b: invokestatic kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED ()Ljava/lang/Object;
-      // 03e: astore 13
-      // 040: aload 12
-      // 042: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.label I
-      // 045: tableswitch 265 0 1 23 106
-      // 05c: aload 11
-      // 05e: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 061: aload 0
-      // 062: checkcast com/bosch/ebike/diagnostic/common/service/AbstractService
-      // 065: pop
-      // 066: bipush 0
-      // 067: istore 3
-      // 068: nop
-      // 069: bipush 0
-      // 06a: istore 4
-      // 06c: aload 0
-      // 06d: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway.mutex Ljava/util/concurrent/locks/StampedLock;
-      // 070: invokevirtual java/util/concurrent/locks/StampedLock.tryReadLock ()J
-      // 073: lstore 5
-      // 075: lload 5
-      // 077: lconst_0
-      // 078: lcmp
-      // 079: ifne 08a
-      // 07c: getstatic com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$ExclusivelyLocked.INSTANCE Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$ExclusivelyLocked;
-      // 07f: invokestatic com/bosch/ebike/diagnostic/common/common/either/Either.left (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 082: dup
-      // 083: ldc_w "left(ExclusivelyLocked)"
-      // 086: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-      // 089: areturn
-      // 08a: nop
-      // 08b: aload 1
-      // 08c: aload 12
-      // 08e: aload 12
-      // 090: aload 0
-      // 091: putfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.L$0 Ljava/lang/Object;
-      // 094: aload 12
-      // 096: lload 5
-      // 098: putfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.J$0 J
-      // 09b: aload 12
-      // 09d: bipush 1
-      // 09e: putfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.label I
-      // 0a1: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
-      // 0a6: dup
-      // 0a7: aload 13
-      // 0a9: if_acmpne 0cc
-      // 0ac: aload 13
-      // 0ae: areturn
-      // 0af: bipush 0
-      // 0b0: istore 3
-      // 0b1: bipush 0
-      // 0b2: istore 4
-      // 0b4: aload 12
-      // 0b6: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.J$0 J
-      // 0b9: lstore 5
-      // 0bb: aload 12
-      // 0bd: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway$withLock$1.L$0 Ljava/lang/Object;
-      // 0c0: checkcast com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway
-      // 0c3: astore 0
-      // 0c4: nop
-      // 0c5: aload 11
-      // 0c7: invokestatic kotlin/ResultKt.throwOnFailure (Ljava/lang/Object;)V
-      // 0ca: aload 11
-      // 0cc: astore 7
-      // 0ce: aload 0
-      // 0cf: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway.mutex Ljava/util/concurrent/locks/StampedLock;
-      // 0d2: lload 5
-      // 0d4: invokevirtual java/util/concurrent/locks/StampedLock.unlockRead (J)V
-      // 0d7: aload 7
-      // 0d9: areturn
-      // 0da: astore 8
-      // 0dc: aload 0
-      // 0dd: getfield com/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2Gateway.mutex Ljava/util/concurrent/locks/StampedLock;
-      // 0e0: lload 5
-      // 0e2: invokevirtual java/util/concurrent/locks/StampedLock.unlockRead (J)V
-      // 0e5: aload 8
-      // 0e7: athrow
-      // 0e8: astore 10
-      // 0ea: invokestatic java/lang/Thread.currentThread ()Ljava/lang/Thread;
-      // 0ed: invokevirtual java/lang/Thread.interrupt ()V
-      // 0f0: ldc "call was interrupted"
-      // 0f2: astore 4
-      // 0f4: getstatic com/bosch/ebike/diagnostic/common/service/AbstractService.Companion Lcom/bosch/ebike/diagnostic/common/service/AbstractService$Companion;
-      // 0f7: invokevirtual com/bosch/ebike/diagnostic/common/service/AbstractService$Companion.getLOGGER ()Lorg/slf4j/Logger;
-      // 0fa: aload 4
-      // 0fc: aload 10
-      // 0fe: checkcast java/lang/Throwable
-      // 101: invokeinterface org/slf4j/Logger.warn (Ljava/lang/String;Ljava/lang/Throwable;)V 3
-      // 106: new com/bosch/ebike/diagnostic/common/common/ErrorResult$Interrupted
-      // 109: dup
-      // 10a: aload 4
-      // 10c: invokespecial com/bosch/ebike/diagnostic/common/common/ErrorResult$Interrupted.<init> (Ljava/lang/String;)V
-      // 10f: invokestatic com/bosch/ebike/diagnostic/common/common/either/Either.left (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 112: dup
-      // 113: ldc "{\n    Thread.currentThre…ult.Interrupted(msg))\n  }"
-      // 115: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-      // 118: astore 9
-      // 11a: goto 14a
-      // 11d: astore 10
-      // 11f: getstatic com/bosch/ebike/diagnostic/common/service/AbstractService.Companion Lcom/bosch/ebike/diagnostic/common/service/AbstractService$Companion;
-      // 122: invokevirtual com/bosch/ebike/diagnostic/common/service/AbstractService$Companion.getLOGGER ()Lorg/slf4j/Logger;
-      // 125: ldc "call threw {}"
-      // 127: aload 10
-      // 129: invokevirtual java/lang/Object.getClass ()Ljava/lang/Class;
-      // 12c: invokevirtual java/lang/Class.getSimpleName ()Ljava/lang/String;
-      // 12f: aload 10
-      // 131: invokeinterface org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V 4
-      // 136: new com/bosch/ebike/diagnostic/common/common/ErrorResult$ExceptionThrown
-      // 139: dup
-      // 13a: aload 10
-      // 13c: invokespecial com/bosch/ebike/diagnostic/common/common/ErrorResult$ExceptionThrown.<init> (Ljava/lang/Throwable;)V
-      // 13f: invokestatic com/bosch/ebike/diagnostic/common/common/either/Either.left (Ljava/lang/Object;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;
-      // 142: dup
-      // 143: ldc "{\n    LOGGER.error(\"call…t.ExceptionThrown(e))\n  }"
-      // 145: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
-      // 148: astore 9
-      // 14a: aload 9
-      // 14c: nop
-      // 14d: areturn
-      // 14e: new java/lang/IllegalStateException
-      // 151: dup
-      // 152: ldc_w "call to 'resume' before 'invoke' with coroutine"
-      // 155: invokespecial java/lang/IllegalStateException.<init> (Ljava/lang/String;)V
-      // 158: athrow
-      // try (56 -> 69): 96 null
-      // try (85 -> 90): 96 null
-      // try (96 -> 97): 96 null
-      // try (39 -> 69): 103 java/lang/InterruptedException
-      // try (85 -> 103): 103 java/lang/InterruptedException
-      // try (39 -> 69): 124 java/lang/Throwable
-      // try (85 -> 103): 124 java/lang/Throwable
+      Bes2Gateway.withLock$1 $continuation;
+      label20: {
+         if ((Object)var2 instanceof Bes2Gateway.withLock$1) {
+            $continuation = (Bes2Gateway.withLock$1)(Object)var2;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new Bes2Gateway.withLock$1(this, (Continuation)var2);
+      }
+
+      Object $result = $continuation.result;
+      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Bes2Gateway $this = this;
+      Either var9;
+      switch ($continuation.label) {
+         case 0: {
+            ResultKt.throwOnFailure($result);
+            AbstractService this_$iv = (AbstractService)this;
+            int $i$f$safeWrap = 0;
+
+            try {
+               int $i$f$safe = 0;
+               long stamp = $this.mutex.tryReadLock();
+               if (stamp == 0L) {
+                  Either var10000 = Either.left(Bes2Gateway.ExclusivelyLocked.INSTANCE);
+                  Intrinsics.checkNotNullExpressionValue(var10000, "left(ExclusivelyLocked)");
+                  return var10000;
+               }
+
+               Object var7;
+               try {
+                  $continuation.L$0 = $this;
+                  $continuation.J$0 = stamp;
+                  $continuation.label = 1;
+                  var7 = ((Function1)block).invoke($continuation);
+               } catch (Throwable var8) {
+                  $this.mutex.unlockRead(stamp);
+                  throw var8;
+               }
+
+               if (var7 == var13) {
+                  return var13;
+               }
+
+               $this.mutex.unlockRead(stamp);
+               return var7;
+            } catch (Throwable var10) {
+               var9 = withLock$handle(var10);
+            }
+            break;
+         }
+         case 1: {
+            int $i$f$safeWrap = 0;
+            int $i$f$safe = 0;
+            long stamp = $continuation.J$0;
+            $this = (Bes2Gateway)$continuation.L$0;
+
+            try {
+               Object var7;
+               try {
+                  ResultKt.throwOnFailure($result);
+                  var7 = $result;
+               } catch (Throwable var8) {
+                  $this.mutex.unlockRead(stamp);
+                  throw var8;
+               }
+
+               $this.mutex.unlockRead(stamp);
+               return var7;
+            } catch (Throwable var10) {
+               var9 = withLock$handle(var10);
+            }
+            break;
+         }
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      return var9;
+   }
+
+   // Handler aus AbstractService.safeWrap (inline), wie im Bytecode von withLock (0xe8 InterruptedException, 0x11d Throwable)
+   private static Either withLock$handle(Throwable var10) {
+      if (var10 instanceof InterruptedException) {
+         Thread.currentThread().interrupt();
+         String msg$iv$iv = "call was interrupted";
+         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, var10);
+         Either var12 = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         return var12;
+      } else {
+         AbstractService.Companion.getLOGGER().error("call threw {}", var10.getClass().getSimpleName(), var10);
+         Either var11 = Either.left(new ExceptionThrown(var10));
+         Intrinsics.checkNotNullExpressionValue(var11, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         return var11;
+      }
    }
 
    private final UdsRequest toUdsRequest(Bes2UdsDataPoint.IReadable<?> $this$toUdsRequest) {
@@ -754,7 +701,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
                Object var10002 = this.$arg;
                Continuation var10003 = this;
                this.label = 1;
-               var10000 = (Bes2Gateway)var10000.callPriority(var10001, var10002, var10003);
+               var10000 = ((Bes2Gateway)var10000).callPriority(var10001, var10002, var10003);
                if (var10000 == var2) {
                   return var2;
                }
@@ -852,7 +799,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
                Bes2UdsDataPoint.IReadable var10001 = this.$dp;
                Continuation var10002 = this;
                this.label = 1;
-               var10000 = (Bes2Gateway)var10000.readPriority(var10001, var10002);
+               var10000 = ((Bes2Gateway)var10000).readPriority(var10001, var10002);
                if (var10000 == var2) {
                   return var2;
                }
@@ -984,7 +931,7 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
                Object var10002 = this.$value;
                Continuation var10003 = this;
                this.label = 1;
-               var10000 = (Bes2Gateway)var10000.writePriority(var10001, var10002, var10003);
+               var10000 = ((Bes2Gateway)var10000).writePriority(var10001, var10002, var10003);
                if (var10000 == var2) {
                   return var2;
                }

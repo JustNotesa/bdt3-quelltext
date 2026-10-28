@@ -229,6 +229,15 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       @NotNull AbstractProductCodeTypeVariantMapper productCodeTypeVariantMapper,
       @NotNull ComponentAddresses componentAddresses
    ) {
+      super(baseAddress, init$args$0(baseAddress, additionalDataPointTypes, productCodeTypeVariantMapper, componentAddresses), componentAddresses);
+      this.productCodeTypeVariantMapper = productCodeTypeVariantMapper;
+      this.defaultTypeVariant = this.productCodeTypeVariantMapper.getDefaultTypeVariant();
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <A extends Component, T> T init$args$0(
+      A baseAddress, List<? extends DataPoint<?>> additionalDataPointTypes, AbstractProductCodeTypeVariantMapper productCodeTypeVariantMapper, ComponentAddresses componentAddresses
+   ) {
       Intrinsics.checkNotNullParameter(baseAddress, "baseAddress");
       Intrinsics.checkNotNullParameter(additionalDataPointTypes, "additionalDataPointTypes");
       Intrinsics.checkNotNullParameter(productCodeTypeVariantMapper, "productCodeTypeVariantMapper");
@@ -243,9 +252,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       };
       Object var10002 = Stream.concat(Stream.of(var5), additionalDataPointTypes.stream()).collect(Collectors.toList());
       Intrinsics.checkNotNullExpressionValue(var10002, "concat(Stream.of(\n    ba\u2026lect(Collectors.toList())");
-      super((A)var10001, (List<? extends DataPoint<?>>)var10002, componentAddresses);
-      this.productCodeTypeVariantMapper = productCodeTypeVariantMapper;
-      this.defaultTypeVariant = this.productCodeTypeVariantMapper.getDefaultTypeVariant();
+      return (T)((List<? extends DataPoint<?>>)var10002);
    }
 
    @Override
@@ -317,7 +324,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
    private final void setupIssueSubscriptions() {
       this.subscribeToDataPoint(CurrentRole.INSTANCE, new ComponentParticipant.setupIssueSubscriptions$1(this));
-      this.getSettings().subscribe(Setting.Language, ComponentParticipant::setupIssueSubscriptions$lambda$0);
+      this.getSettings().subscribe(Setting.Language, x$0 -> ComponentParticipant.setupIssueSubscriptions$lambda$0(this, (BdLanguage)x$0));
    }
 
    protected void determineTypeVariant() {
@@ -367,7 +374,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
             this.getBus()
                .rpcAsyncNative(udsIdentificationDataDataPoint.getForceUpdate().getNativeAsync(), false)
-               .whenComplete(ComponentParticipant::updateConnectedState$lambda$2);
+               .whenComplete((x$0, x$1) -> ComponentParticipant.updateConnectedState$lambda$2(this, (Either)x$0, (Throwable)x$1));
          } else {
             this.update(this.getBaseAddressBook().getDataPoints().getComponentConnectedAndFullyReadOut(), true);
          }
@@ -483,9 +490,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       CompletableFuture blockingFuture = this.createBlockReportingFuture(role);
       Function0 issueCountFuture = new ComponentParticipant.getIssuesForRole$issueCountFuture$1(this, role);
       LOGGER.debug("Performing requests: block reporting, then get number of issues...");
-      CompletableFuture var10000 = blockingFuture.thenCompose(ComponentParticipant::getIssuesForRole$lambda$3)
-         .thenCompose(ComponentParticipant::getIssuesForRole$lambda$6)
-         .whenComplete(ComponentParticipant::getIssuesForRole$lambda$7);
+      CompletableFuture var10000 = blockingFuture.thenCompose(x$0 -> ComponentParticipant.getIssuesForRole$lambda$3(issueCountFuture, (Either)x$0))
+         .thenCompose(x$0 -> ComponentParticipant.getIssuesForRole$lambda$6(this, role, (Either)x$0))
+         .whenComplete((x$0, x$1) -> ComponentParticipant.getIssuesForRole$lambda$7(this, (Either)x$0, (Throwable)x$1));
       Intrinsics.checkNotNullExpressionValue(var10000, "blockingFuture.thenCompo\u2026.DataPoints.Issues)\n    }");
       return var10000;
    }
@@ -497,7 +504,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          this.update(this.getBaseAddressBook().getDataPoints().getIssuesReadOut(), false);
          RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
          CompletableFuture issuesFuture = this.getIssuesForRole(IssueRole.Companion.fromRoleType(currentRole));
-         issuesFuture.whenComplete(ComponentParticipant::startReadOutOfComponentIssues$lambda$9);
+         issuesFuture.whenComplete((x$0, x$1) -> ComponentParticipant.startReadOutOfComponentIssues$lambda$9(this, (Either)x$0, (Throwable)x$1));
       }
    }
 
@@ -586,7 +593,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          return var4;
       } else {
          CompletableFuture resultFuture = this.fetchIssuesByIndexRaw(role, noOfIssues);
-         CompletableFuture var10000 = resultFuture.thenApply(ComponentParticipant::fetchIssuesByIndex$lambda$10);
+         CompletableFuture var10000 = resultFuture.thenApply(x$0 -> ComponentParticipant.fetchIssuesByIndex$lambda$10(this, role, (List)x$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "resultFuture.thenApply {\u2026rNotNull().toList()\n    }");
          return var10000;
       }
@@ -597,7 +604,8 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
       for (int issueIdx = 0; issueIdx < noOfIssues; issueIdx++) {
          CompletableFuture currentResult = result;
-         result = currentResult.thenCompose(ComponentParticipant::fetchIssuesByIndexRaw$lambda$15);
+         int issueIdx$captured = issueIdx; // Wert wird beim Erzeugen des Lambdas eingefangen (wie im Bytecode)
+         result = currentResult.thenCompose(x$0 -> ComponentParticipant.fetchIssuesByIndexRaw$lambda$15(this, role, issueIdx$captured, (List)x$0));
       }
 
       Intrinsics.checkNotNullExpressionValue(result, "result");
@@ -675,8 +683,8 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
       CompletableFuture blockingFuture = this.createBlockReportingFuture(IssueRole.Companion.fromRoleType(currentRole));
       Function0 deleteFuture = new ComponentParticipant.deleteAllIssues$deleteFuture$1(this);
-      CompletableFuture overallFuture = blockingFuture.thenCompose(ComponentParticipant::deleteAllIssues$lambda$16);
-      CompletableFuture var10000 = overallFuture.thenApply(ComponentParticipant::deleteAllIssues$lambda$18);
+      CompletableFuture overallFuture = blockingFuture.thenCompose(x$0 -> ComponentParticipant.deleteAllIssues$lambda$16(deleteFuture, (Either)x$0));
+      CompletableFuture var10000 = overallFuture.thenApply(x$0 -> ComponentParticipant.deleteAllIssues$lambda$18((Either)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "overallFuture.thenApply \u2026turnValue))\n      }\n    }");
       return var10000;
    }
@@ -702,10 +710,10 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          Collection $this$toTypedArray$iv = futures;
          int $i$f$toTypedArray = 0;
          Collection thisCollection$iv = $this$toTypedArray$iv;
-         CompletableFuture[] var6 = thisCollection$iv.toArray(new CompletableFuture[0]);
+         CompletableFuture[] var6 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
          CompletableFuture.allOf(Arrays.copyOf(var6, var6.length))
-            .thenApply(ComponentParticipant::deleteIssues$lambda$20)
-            .whenComplete(ComponentParticipant::deleteIssues$lambda$23);
+            .thenApply(x$0 -> ComponentParticipant.deleteIssues$lambda$20(futures, (Void)x$0))
+            .whenComplete((x$0, x$1) -> ComponentParticipant.deleteIssues$lambda$23(this, onError, issueIds, onSuccess, (List)x$0, (Throwable)x$1));
          Either var10 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
          return var10;
@@ -740,7 +748,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       List updatedIssues = this.getBus().read(this.getBaseAddressBook().getDataPoints().getIssues());
       if (updatedIssues != null) {
          updatedIssues = new ArrayList(updatedIssues);
-         ((ArrayList)updatedIssues).removeIf(ComponentParticipant::handleDeleteIssuesReturnValues$lambda$24);
+         ((ArrayList)updatedIssues).removeIf(x$0 -> ComponentParticipant.handleDeleteIssuesReturnValues$lambda$24(idsSuccessfullyRemoved, (BikeComponentIssue)x$0));
       }
 
       this.update(this.getBaseAddressBook().getDataPoints().getIssues(), updatedIssues);
@@ -766,7 +774,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
          CompletableFuture blockingFuture = this.createBlockReportingFuture(IssueRole.Companion.fromRoleType(currentRole));
          Function0 deleteFuture = new ComponentParticipant.getCompletableFuturesForDeletingIssues$deleteFuture$1(this, issueId);
-         CompletableFuture blockAndDeleteFuture = blockingFuture.thenCompose(ComponentParticipant::getCompletableFuturesForDeletingIssues$lambda$25);
+         CompletableFuture blockAndDeleteFuture = blockingFuture.thenCompose(x$0 -> ComponentParticipant.getCompletableFuturesForDeletingIssues$lambda$25(deleteFuture, (Either)x$0));
          Intrinsics.checkNotNullExpressionValue(blockAndDeleteFuture, "blockAndDeleteFuture");
          futures.add(blockAndDeleteFuture);
       }
@@ -859,7 +867,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
    private static final void updateConnectedState$lambda$2(ComponentParticipant this$0, Either result, Throwable var2) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      result.handle(EitherUtils.log(LOGGER), ComponentParticipant::updateConnectedState$lambda$2$lambda$1);
+      result.handle(EitherUtils.log(LOGGER), x$0 -> ComponentParticipant.updateConnectedState$lambda$2$lambda$1(this$0, (UdsIdentificationData)x$0));
    }
 
    private static final CompletionStage getIssuesForRole$lambda$3(Function0 $issueCountFuture, Either it) {
@@ -883,14 +891,14 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       } else {
          int numberOfIssues = issueCountRpcResult.getEntryCount();
          LOGGER.info("Found {} issues for component.", numberOfIssues);
-         return this$0.fetchIssuesByIndex($role, numberOfIssues).thenApply(ComponentParticipant::getIssuesForRole$lambda$6$lambda$5$lambda$4);
+         return this$0.fetchIssuesByIndex($role, numberOfIssues).thenApply(x$0 -> ComponentParticipant.getIssuesForRole$lambda$6$lambda$5$lambda$4((List)x$0));
       }
    }
 
    private static final CompletionStage getIssuesForRole$lambda$6(ComponentParticipant this$0, IssueRole $role, Either issueCountResult) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($role, "$role");
-      return issueCountResult.andThenAsync(ComponentParticipant::getIssuesForRole$lambda$6$lambda$5);
+      return issueCountResult.andThenAsync(x$0 -> ComponentParticipant.getIssuesForRole$lambda$6$lambda$5(this$0, $role, (ExecuteInformationManagerCommandReturn)x$0));
    }
 
    private static final void getIssuesForRole$lambda$7(ComponentParticipant this$0, Either var1, Throwable var2) {
@@ -908,7 +916,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       if (e != null) {
          LOGGER.error("Exception during read of issues!", e);
       } else {
-         r.handle(EitherUtils.log(LOGGER, "Error reading issues"), ComponentParticipant::startReadOutOfComponentIssues$lambda$9$lambda$8);
+         r.handle(EitherUtils.log(LOGGER, "Error reading issues"), x$0 -> ComponentParticipant.startReadOutOfComponentIssues$lambda$9$lambda$8(this$0, (List)x$0));
       }
 
       this$0.update(((Component)this$0.getBaseAddressBook()).getDataPoints().getIssuesReadOut(), true);
@@ -947,9 +955,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
    private static final List fetchIssuesByIndexRaw$lambda$15$lambda$14(List $l1, int $issueIdx, Either issueResult) {
       Intrinsics.checkNotNullParameter(issueResult, "issueResult");
-      Either eitherOfLists = issueResult.mapRight(ComponentParticipant::fetchIssuesByIndexRaw$lambda$15$lambda$14$lambda$12)
-         .mapLeft(ComponentParticipant::fetchIssuesByIndexRaw$lambda$15$lambda$14$lambda$13);
-      return Either.fromEither(eitherOfLists);
+      Either eitherOfLists = issueResult.mapRight(x$0 -> ComponentParticipant.fetchIssuesByIndexRaw$lambda$15$lambda$14$lambda$12($l1, (ExecuteInformationManagerCommandReturn)x$0))
+         .mapLeft(x$0 -> ComponentParticipant.fetchIssuesByIndexRaw$lambda$15$lambda$14$lambda$13($issueIdx, $l1, (ErrorResult)x$0));
+      return (List)Either.fromEither(eitherOfLists);
    }
 
    private static final CompletionStage fetchIssuesByIndexRaw$lambda$15(ComponentParticipant this$0, IssueRole $role, int $issueIdx, List l1) {
@@ -957,8 +965,8 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter($role, "$role");
       CompletableFuture blockingFuture = this$0.createBlockReportingFuture($role);
       Function0 readIssueFuture = new ComponentParticipant.fetchIssuesByIndexRaw$1$readIssueFuture$1(this$0, $issueIdx, $role);
-      CompletableFuture blockAndReadFuture = blockingFuture.thenCompose(ComponentParticipant::fetchIssuesByIndexRaw$lambda$15$lambda$11);
-      return blockAndReadFuture.thenApply(ComponentParticipant::fetchIssuesByIndexRaw$lambda$15$lambda$14);
+      CompletableFuture blockAndReadFuture = blockingFuture.thenCompose(x$0 -> ComponentParticipant.fetchIssuesByIndexRaw$lambda$15$lambda$11(readIssueFuture, (Either)x$0));
+      return blockAndReadFuture.thenApply(x$0 -> ComponentParticipant.fetchIssuesByIndexRaw$lambda$15$lambda$14(l1, $issueIdx, (Either)x$0));
    }
 
    private static final CompletionStage deleteAllIssues$lambda$16(Function0 $deleteFuture, Either s) {
@@ -980,7 +988,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
    private static final Either deleteAllIssues$lambda$18(Either it) {
       Intrinsics.checkNotNullParameter(it, "it");
-      return it.andThen(ComponentParticipant::deleteAllIssues$lambda$18$lambda$17);
+      return it.andThen(x$0 -> ComponentParticipant.deleteAllIssues$lambda$18$lambda$17((ExecuteInformationManagerCommandReturn)x$0));
    }
 
    private static final Either deleteIssues$lambda$20$lambda$19(CompletableFuture obj) {
@@ -990,7 +998,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
    private static final List deleteIssues$lambda$20(List $futures, Void it) {
       Intrinsics.checkNotNullParameter($futures, "$futures");
-      return $futures.stream().map(ComponentParticipant::deleteIssues$lambda$20$lambda$19).collect(Collectors.toList());
+      return (List)$futures.stream().map(x$0 -> ComponentParticipant.deleteIssues$lambda$20$lambda$19((CompletableFuture)x$0)).collect(Collectors.toList());
    }
 
    private static final void deleteIssues$lambda$23$lambda$21(ComponentParticipant this$0, Runnable $onError, ErrorResult e) {
@@ -1032,7 +1040,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter(ret, "ret");
       ArrayList idsSuccessfullyRemoved = new ArrayList();
       ArrayList idsNotRemoved = new ArrayList();
-      KEitherUtilsKt.flattenAsList(ret).handle(ComponentParticipant::deleteIssues$lambda$23$lambda$21, ComponentParticipant::deleteIssues$lambda$23$lambda$22);
+      KEitherUtilsKt.flattenAsList(ret).handle(x$0 -> ComponentParticipant.deleteIssues$lambda$23$lambda$21(this$0, $onError, (ErrorResult)x$0), x$0 -> ComponentParticipant.deleteIssues$lambda$23$lambda$22(this$0, $issueIds, $onSuccess, $onError, idsSuccessfullyRemoved, idsNotRemoved, (List)x$0));
    }
 
    private static final boolean handleDeleteIssuesReturnValues$lambda$24(ArrayList $idsSuccessfullyRemoved, BikeComponentIssue i) {
@@ -1151,7 +1159,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          Intrinsics.checkNotNullParameter(first, "first");
          Intrinsics.checkNotNullParameter(then, "then");
          Intrinsics.checkNotNullParameter(combiner, "combiner");
-         CompletableFuture var10000 = first.andThenAsync(ComponentParticipant.Companion::compose$lambda$2);
+         CompletableFuture var10000 = first.andThenAsync(x$0 -> ComponentParticipant.Companion.compose$lambda$2(then, combiner, first, x$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "first.andThenAsync {\n   \u2026      }\n        }\n      }");
          return var10000;
       }
@@ -1163,7 +1171,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       ) {
          Intrinsics.checkNotNullParameter(first, "first");
          Intrinsics.checkNotNullParameter(then, "then");
-         return ComponentParticipant.compose(first, then, ComponentParticipant.Companion.compose$2.INSTANCE);
+         return ComponentParticipant.compose(first, then, compose$2.INSTANCE);
       }
 
       private static final Object compose$lambda$2$lambda$1$lambda$0(Function2 $combiner, Either $first, Object t2) {
@@ -1176,14 +1184,14 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          Intrinsics.checkNotNullParameter($combiner, "$combiner");
          Intrinsics.checkNotNullParameter($first, "$first");
          Intrinsics.checkNotNullParameter(errorOrT2, "errorOrT2");
-         return errorOrT2.mapRight(ComponentParticipant.Companion::compose$lambda$2$lambda$1$lambda$0);
+         return errorOrT2.mapRight(x$0 -> ComponentParticipant.Companion.compose$lambda$2$lambda$1$lambda$0($combiner, $first, x$0));
       }
 
       private static final CompletableFuture compose$lambda$2(Function0 $then, Function2 $combiner, Either $first, Object it) {
          Intrinsics.checkNotNullParameter($then, "$then");
          Intrinsics.checkNotNullParameter($combiner, "$combiner");
          Intrinsics.checkNotNullParameter($first, "$first");
-         return ((CompletableFuture)$then.invoke()).thenApply(ComponentParticipant.Companion::compose$lambda$2$lambda$1);
+         return ((CompletableFuture)$then.invoke()).thenApply(x$0 -> ComponentParticipant.Companion.compose$lambda$2$lambda$1($combiner, $first, (Either)x$0));
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -1208,7 +1216,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
                "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
          }
       )
-      static final class compose$2<T> extends Lambda<T> implements Function2<?, T, T> {
+      static final class compose$2<T> extends Lambda<T> implements Function2<Object, T, T> {
          public static final ComponentParticipant.Companion.compose$2 INSTANCE = new ComponentParticipant.Companion.compose$2();
 
          compose$2() {
@@ -1261,7 +1269,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n\u00a2\u0006\u0002\b\u0006",
       d2 = {"<anonymous>", "", "A", "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Component;", "productCode", "", "invoke"}
    )
-   static final class determineTypeVariant$1<A extends Component> extends Lambda<Unit> implements Function1<String, Unit> {
+   static final class determineTypeVariant$1<A extends Component> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ComponentParticipant<A> this$0;
 
       determineTypeVariant$1(ComponentParticipant $receiver) {
@@ -1278,6 +1286,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
                this.this$0, this.this$0.getBaseAddressBook().getDataPoints().getTypeVariant(), ComponentParticipant.access$getDefaultTypeVariant$p(this.this$0)
             );
          }
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((String)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1331,7 +1345,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    )
    static final class doInit$10<A extends Component>
       extends Lambda<CompletableFuture<Either<ErrorResult, List<? extends BikeComponentIssue>>>>
-      implements Function1<IssueRole, CompletableFuture<Either<ErrorResult, List<? extends BikeComponentIssue>>>> {
+      implements Function1<Object, CompletableFuture<Either<ErrorResult, List<? extends BikeComponentIssue>>>> {
       final ComponentParticipant<A> this$0;
 
       doInit$10(ComponentParticipant $receiver) {
@@ -1343,6 +1357,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       public final CompletableFuture<Either<ErrorResult, List<BikeComponentIssue>>> invoke(@NotNull IssueRole role) {
          Intrinsics.checkNotNullParameter(role, "role");
          return ComponentParticipant.access$getIssuesForRole(this.this$0, role);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public CompletableFuture<Either<ErrorResult, List<? extends BikeComponentIssue>>> invoke(Object p1) {
+         return (CompletableFuture<Either<ErrorResult, List<? extends BikeComponentIssue>>>)(Object)this.invoke((IssueRole)p1);
       }
    }
 
@@ -1448,7 +1467,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
             "invoke"
       }
    )
-   static final class doInit$5<A extends Component> extends Lambda<Unit> implements Function1<Semver, Unit> {
+   static final class doInit$5<A extends Component> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ComponentParticipant<A> this$0;
       final ComponentDataPoints $dps;
 
@@ -1460,6 +1479,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
 
       public final void invoke(@Nullable Semver it) {
          ComponentParticipant.access$update(this.this$0, this.$dps.getSoftwareUpdateAvailable(), null);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((Semver)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1485,7 +1510,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    )
    static final class doInit$6<A extends Component>
       extends Lambda<Either<ErrorResult, Unit>>
-      implements Function1<Triple<? extends List<? extends String>, ? extends Runnable, ? extends Runnable>, Either<ErrorResult, Unit>> {
+      implements Function1<Object, Either<ErrorResult, Unit>> {
       final ComponentParticipant<A> this$0;
 
       doInit$6(ComponentParticipant $receiver) {
@@ -1500,6 +1525,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          Runnable onSuccess = (Runnable)var1.component2();
          Runnable onError = (Runnable)var1.component3();
          return this.this$0.deleteIssues(issueIds, onSuccess, onError);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Either<ErrorResult, Unit> invoke(Object p1) {
+         return (Either<ErrorResult, Unit>)(Object)this.invoke((Triple<? extends List<String>, ? extends Runnable, ? extends Runnable>)p1);
       }
    }
 
@@ -1594,7 +1624,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    )
    static final class doInit$9<A extends Component>
       extends Lambda<Either<ErrorResult, Set<? extends DataPoint<?>>>>
-      implements Function1<Unit, Either<ErrorResult, Set<? extends DataPoint<?>>>> {
+      implements Function1<Object, Either<ErrorResult, Set<? extends DataPoint<?>>>> {
       final ComponentParticipant<A> this$0;
 
       doInit$9(ComponentParticipant $receiver) {
@@ -1606,6 +1636,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       public final Either<ErrorResult, Set<DataPoint<?>>> invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return ComponentParticipant.access$getAllDatapoints(this.this$0);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Either<ErrorResult, Set<? extends DataPoint<?>>> invoke(Object p1) {
+         return (Either<ErrorResult, Set<? extends DataPoint<?>>>)(Object)this.invoke((Unit)p1);
       }
    }
 
@@ -1799,7 +1834,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
             "invoke"
       }
    )
-   static final class setupIssueSubscriptions$1<A extends Component> extends Lambda<Unit> implements Function1<RoleType, Unit> {
+   static final class setupIssueSubscriptions$1<A extends Component> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ComponentParticipant<A> this$0;
 
       setupIssueSubscriptions$1(ComponentParticipant $receiver) {
@@ -1811,6 +1846,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          if (this.this$0.readOwn(this.this$0.getBaseAddressBook().getDataPoints().getConnectedState()) == EConnectedState.APPLICATION) {
             this.this$0.startReadOutOfComponentIssues();
          }
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((RoleType)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1830,7 +1871,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
             "(Ljava/lang/Boolean;)V"
       }
    )
-   static final class subscribeComponentRuntimeState$1<A extends Component> extends Lambda<Unit> implements Function1<Boolean, Unit> {
+   static final class subscribeComponentRuntimeState$1<A extends Component> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ComponentParticipant<A> this$0;
 
       subscribeComponentRuntimeState$1(ComponentParticipant $receiver) {
@@ -1842,6 +1883,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          if (Intrinsics.areEqual(true, allReadOut)) {
             this.this$0.updateComponentRuntimeState();
          }
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((Boolean)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1860,7 +1907,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
             "invoke"
       }
    )
-   static final class subscribeComponentRuntimeState$2<A extends Component> extends Lambda<Unit> implements Function1<EConnectedState, Unit> {
+   static final class subscribeComponentRuntimeState$2<A extends Component> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ComponentParticipant<A> this$0;
 
       subscribeComponentRuntimeState$2(ComponentParticipant $receiver) {
@@ -1872,6 +1919,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          if (connectedInBootloader == EConnectedState.BOOTLOADER) {
             this.this$0.updateComponentRuntimeState();
          }
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((EConnectedState)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1936,6 +1989,26 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable Continuation<? super Unit> p2) {
          return ((ComponentParticipant.subscribeConnectedState$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+         var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
+         $EnumSwitchMapping$1 = var0;
       }
    }
 }

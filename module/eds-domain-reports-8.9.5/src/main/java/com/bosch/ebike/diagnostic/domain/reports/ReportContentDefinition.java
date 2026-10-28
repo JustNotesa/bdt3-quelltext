@@ -214,19 +214,19 @@ public abstract sealed class ReportContentDefinition
       boolean hasRideStatistics,
       boolean hasAssistModeConfiguration
    ) {
-      this.systemContentIds = systemContentIds;
-      this.bduContentList = bduContentList;
-      this.bhuContentList = bhuContentList;
-      this.bbpContentList = bbpContentList;
-      this.brcContentList = brcContentList;
-      this.basContentList = basContentList;
-      this.bcmContentList = bcmContentList;
-      this.bleContentList = bleContentList;
-      this.eShiftContentList = eShiftContentList;
-      this.bes2DisplayContentList = bes2DisplayContentList;
-      this.bes2MotorContentList = bes2MotorContentList;
-      this.bes2BatteryContentList = bes2BatteryContentList;
-      this.bes2AntilockContentList = bes2AntilockContentList;
+      this.systemContentIds = (Set)systemContentIds;
+      this.bduContentList = (Set)bduContentList;
+      this.bhuContentList = (Set)bhuContentList;
+      this.bbpContentList = (Set)bbpContentList;
+      this.brcContentList = (Set)brcContentList;
+      this.basContentList = (Set)basContentList;
+      this.bcmContentList = (Set)bcmContentList;
+      this.bleContentList = (Set)bleContentList;
+      this.eShiftContentList = (Set)eShiftContentList;
+      this.bes2DisplayContentList = (Set)bes2DisplayContentList;
+      this.bes2MotorContentList = (Set)bes2MotorContentList;
+      this.bes2BatteryContentList = (Set)bes2BatteryContentList;
+      this.bes2AntilockContentList = (Set)bes2AntilockContentList;
       this.hasGeneralStatistics = hasGeneralStatistics;
       this.hasRideStatistics = hasRideStatistics;
       this.hasAssistModeConfiguration = hasAssistModeConfiguration;
@@ -382,6 +382,34 @@ public abstract sealed class ReportContentDefinition
       public static final ReportContentDefinition.CustomerReportDefinition INSTANCE = new ReportContentDefinition.CustomerReportDefinition();
 
       private CustomerReportDefinition() {
+         this(CustomerReportDefinition.init$args());
+      }
+
+      private CustomerReportDefinition(Set[] args) {
+         super(
+            args[0],
+            args[1],
+            args[2],
+            args[3],
+            args[4],
+            args[5],
+            args[6],
+            args[7],
+            args[8],
+            args[9],
+            args[10],
+            args[11],
+            args[12],
+            true,
+            true,
+            false,
+            null
+         );
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
+      // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
+      private static Set[] init$args() {
          DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
@@ -445,7 +473,7 @@ public abstract sealed class ReportContentDefinition
             BleMacAddress.INSTANCE,
             BleBatteryCharge.INSTANCE
          };
-         super(
+         return new Set[]{
             var10001,
             var10002,
             var10003,
@@ -458,12 +486,8 @@ public abstract sealed class ReportContentDefinition
             ReportContentDefinition.Companion.getBasicHardwareIds(),
             SetsKt.emptySet(),
             SetsKt.emptySet(),
-            SetsKt.emptySet(),
-            true,
-            true,
-            false,
-            null
-         );
+            SetsKt.emptySet()
+         };
       }
    }
 
@@ -484,6 +508,34 @@ public abstract sealed class ReportContentDefinition
       public static final ReportContentDefinition.DealerReportDefinition INSTANCE = new ReportContentDefinition.DealerReportDefinition();
 
       private DealerReportDefinition() {
+         this(DealerReportDefinition.init$args());
+      }
+
+      private DealerReportDefinition(Set[] args) {
+         super(
+            args[0],
+            args[1],
+            args[2],
+            args[3],
+            args[4],
+            args[5],
+            args[6],
+            args[7],
+            args[8],
+            args[9],
+            args[10],
+            args[11],
+            args[12],
+            true,
+            true,
+            true,
+            null
+         );
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
+      // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
+      private static Set[] init$args() {
          DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
@@ -607,7 +659,7 @@ public abstract sealed class ReportContentDefinition
             PurionBatteryChargeState.INSTANCE,
             NyonBatteryChargeValue.INSTANCE
          };
-         super(
+         return new Set[]{
             var10001,
             var10002,
             var10003,
@@ -620,12 +672,8 @@ public abstract sealed class ReportContentDefinition
             SetsKt.plus(var10010, SetsKt.setOf(var1)),
             SetsKt.emptySet(),
             SetsKt.emptySet(),
-            SetsKt.emptySet(),
-            true,
-            true,
-            true,
-            null
-         );
+            SetsKt.emptySet()
+         };
       }
    }
 
@@ -646,6 +694,34 @@ public abstract sealed class ReportContentDefinition
       public static final ReportContentDefinition.ManufacturerReportDefinition INSTANCE = new ReportContentDefinition.ManufacturerReportDefinition();
 
       private ManufacturerReportDefinition() {
+         this(ManufacturerReportDefinition.init$args());
+      }
+
+      private ManufacturerReportDefinition(Set[] args) {
+         super(
+            args[0],
+            args[1],
+            args[2],
+            args[3],
+            args[4],
+            args[5],
+            args[6],
+            args[7],
+            args[8],
+            args[9],
+            args[10],
+            args[11],
+            args[12],
+            true,
+            true,
+            true,
+            null
+         );
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
+      // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
+      private static Set[] init$args() {
          DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
@@ -782,7 +858,7 @@ public abstract sealed class ReportContentDefinition
             ManufacturingDateUnformatted.INSTANCE,
             ComponentType.INSTANCE
          };
-         super(
+         return new Set[]{
             var10001,
             var10002,
             var10003,
@@ -795,12 +871,8 @@ public abstract sealed class ReportContentDefinition
             SetsKt.plus(var10010, SetsKt.setOf(var1)),
             SetsKt.emptySet(),
             SetsKt.emptySet(),
-            SetsKt.emptySet(),
-            true,
-            true,
-            true,
-            null
-         );
+            SetsKt.emptySet()
+         };
       }
    }
 }

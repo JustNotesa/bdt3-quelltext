@@ -61,7 +61,7 @@ public class ParticipantMixin extends AbstractParticipant {
 
    @Inject
    public ParticipantMixin(@NotNull Bus bus) {
-      super(new AdHocAddressBook(new URI("/ParticipantMixin" + nextInstanceId.incrementAndGet() + "/")), CollectionsKt.emptyList());
+      super(new AdHocAddressBook($uri("/ParticipantMixin" + nextInstanceId.incrementAndGet() + "/")), CollectionsKt.emptyList());
       Intrinsics.checkNotNullParameter(bus, "bus");
       this.bus = bus;
    }
@@ -175,5 +175,19 @@ public class ParticipantMixin extends AbstractParticipant {
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
       }
+   }
+
+   // Kotlin: new URI(..) ohne Ausnahmebehandlung; geprüfte Ausnahme unverändert weiterwerfen
+   private static URI $uri(String s) {
+      try {
+         return new URI(s);
+      } catch (java.net.URISyntaxException e) {
+         throw ParticipantMixin.<RuntimeException>$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t;
    }
 }

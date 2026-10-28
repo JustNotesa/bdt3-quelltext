@@ -55,9 +55,9 @@ public class TableColumnSizeProperties {
                   this.evaluatedCellWidthProperties.remove(evaluatedCellWidthProperty);
                   this.update.run();
                });
-               WeakReference<<unrepresentable>> weakThis = new WeakReference<>(this);
+               var weakThis = new WeakReference<>(this);
                BdListenerUtils.onceObjectRemoved(this.relevantRows, row, removedRow -> {
-                  var thisRef = (<unrepresentable>)weakThis.get();
+                  var thisRef = weakThis.get();
                   if (thisRef != null) {
                      Runnable cleanupAction = thisRef.rowCleanup.remove(removedRow);
                      if (cleanupAction != null) {

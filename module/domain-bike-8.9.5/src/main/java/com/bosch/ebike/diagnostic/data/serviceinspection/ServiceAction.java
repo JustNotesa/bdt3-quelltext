@@ -214,7 +214,7 @@ public enum ServiceAction {
       @NotNull
       public final List<ServiceAction> getActionsForType(@NotNull InspectionCategoryType inspectionCategoryType) {
          Intrinsics.checkNotNullParameter(inspectionCategoryType, "inspectionCategoryType");
-         Object var10000 = Arrays.stream(ServiceAction.values()).filter(ServiceAction.Companion::getActionsForType$lambda$0).collect(Collectors.toList());
+         Object var10000 = Arrays.stream(ServiceAction.values()).filter(x$0 -> ServiceAction.Companion.getActionsForType$lambda$0(inspectionCategoryType, (ServiceAction)x$0)).collect(Collectors.toList());
          Intrinsics.checkNotNullExpressionValue(var10000, "stream(values())\n       \u2026lect(Collectors.toList())");
          return (List<ServiceAction>)var10000;
       }

@@ -86,6 +86,20 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class ServiceInspectionService extends AbstractService implements IServiceInspectionService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final GenerationService generation;
    @NotNull
@@ -105,11 +119,10 @@ public final class ServiceInspectionService extends AbstractService implements I
    public ServiceInspectionService(
       @NotNull GenerationService generation, @NotNull ServiceInspectionSourceBes2 bes2Source, @NotNull ServiceInspectionSourceBes3 bes3Source
    ) {
+      super(CollectionsKt.listOf(new IService[]{generation, bes2Source, bes3Source}));
       Intrinsics.checkNotNullParameter(generation, "generation");
       Intrinsics.checkNotNullParameter(bes2Source, "bes2Source");
       Intrinsics.checkNotNullParameter(bes3Source, "bes3Source");
-      IService[] var4 = new IService[]{generation, bes2Source, bes3Source};
-      super(CollectionsKt.listOf(var4));
       this.generation = generation;
       this.bes2Source = bes2Source;
       this.bes3Source = bes3Source;
@@ -271,7 +284,7 @@ public final class ServiceInspectionService extends AbstractService implements I
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ServiceInspectionService.doInit$1 var3 = new ServiceInspectionService.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -329,7 +342,7 @@ public final class ServiceInspectionService extends AbstractService implements I
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ServiceInspectionService.doInit$3 var3 = new ServiceInspectionService.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

@@ -157,7 +157,10 @@ public abstract class DatabaseObject {
          if (values == null) {
             gen.writeNull();
          } else {
-            if (!(values instanceof SortedSet<T> sortedSet)) {
+            SortedSet<T> sortedSet;
+            if (values instanceof SortedSet) {
+               sortedSet = (SortedSet<T>)values;
+            } else {
                if (values.isEmpty()) {
                   sortedSet = Collections.emptySortedSet();
                } else {

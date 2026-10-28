@@ -157,7 +157,7 @@ public class BdTextArea extends StackPane implements BdTextAreaBase, ControlTool
 
    public final void setMaxAllowedCharacters(Integer maxAllowedCharacters) {
       this.maxAllowedCharacters.set(maxAllowedCharacters);
-      this.textArea.setTextFormatter(new TextFormatter(change -> change.getControlNewText().length() <= maxAllowedCharacters ? change : null));
+      this.textArea.setTextFormatter(new TextFormatter((java.util.function.UnaryOperator<TextFormatter.Change>) change -> change.getControlNewText().length() <= maxAllowedCharacters ? change : null));
    }
 
    public final Integer getMaxAllowedCharacters() {

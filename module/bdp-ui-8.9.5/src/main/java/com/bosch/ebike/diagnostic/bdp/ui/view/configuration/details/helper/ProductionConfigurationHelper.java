@@ -804,44 +804,42 @@ public class ProductionConfigurationHelper {
       StringExpression namedProductCode,
       com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.ProductionContainerFlash.Errors e
    ) {
-      switch (e) {
-         case BlMissing blMissing: {
+      if (e instanceof BlMissing blMissing) { {
             Semver minimumRequiredBlVersion = blMissing.getMinimumRequiredBlVersion();
             return new CompatibilityIssue(
                CompatibilityIssue.Severity.ERROR,
                Bindings.format(this.translation.errorBootloaderRequiredButMissing().get(), namedProductCode, minimumRequiredBlVersion, bootloaderVersionBike)
             );
          }
-         case BlDowngrade blDowngrade: {
+      } else if (e instanceof BlDowngrade blDowngrade) { {
             Semver targetVersion = blDowngrade.getTargetSwVersion();
             return new CompatibilityIssue(
                CompatibilityIssue.Severity.ERROR,
                Bindings.format(this.translation.errorIncompatibleBootloaderSoftwareVersion().get(), namedProductCode, targetVersion, bootloaderVersionBike)
             );
          }
-         case BlIncompatibleBlOutdated blIncompatibleBlOutdated: {
+      } else if (e instanceof BlIncompatibleBlOutdated blIncompatibleBlOutdated) { {
             Semver minimumRequiredBlVersion = blIncompatibleBlOutdated.getMinimumRequiredBlVersion();
             return new CompatibilityIssue(
                CompatibilityIssue.Severity.ERROR,
                Bindings.format(this.translation.errorIncompatibleBootloaderVersion().get(), namedProductCode, minimumRequiredBlVersion, bootloaderVersionBike)
             );
          }
-         case SwIncompatibleBlOutdated swIncompatibleBlOutdated: {
+      } else if (e instanceof SwIncompatibleBlOutdated swIncompatibleBlOutdated) { {
             Semver minimumRequiredBlVersion = swIncompatibleBlOutdated.getMinimumRequiredBlVersion();
             return new CompatibilityIssue(
                CompatibilityIssue.Severity.ERROR,
                Bindings.format(this.translation.errorIncompatibleBootloaderVersion().get(), namedProductCode, minimumRequiredBlVersion, bootloaderVersionBike)
             );
          }
-         case SwDowngrade swDowngrade: {
+      } else if (e instanceof SwDowngrade swDowngrade) { {
             Semver targetVersion = swDowngrade.getTargetSwVersion();
             return new CompatibilityIssue(
                CompatibilityIssue.Severity.ERROR,
                Bindings.format(this.translation.errorIncompatibleSoftwareVersion().get(), namedProductCode, targetVersion, softwareVersionBike)
             );
          }
-         case null:
-         default:
+      } else {
             return new CompatibilityIssue(CompatibilityIssue.Severity.ERROR, this.translation.errorIncompatibleConfiguration());
       }
    }

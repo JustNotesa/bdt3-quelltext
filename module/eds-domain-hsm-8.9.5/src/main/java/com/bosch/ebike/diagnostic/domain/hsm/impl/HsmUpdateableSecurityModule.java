@@ -94,7 +94,7 @@ public final class HsmUpdateableSecurityModule implements UpdateableSecurityModu
    @Override
    public Either<ErrorResult, Unit> putOrUpdateCertificateChain(@NotNull byte[] chainBytes) {
       Intrinsics.checkNotNullParameter(chainBytes, "chainBytes");
-      Either var10000 = this.updateSession.putOrUpdateCertificateChain(chainBytes).andThen(HsmUpdateableSecurityModule::putOrUpdateCertificateChain$lambda$1);
+      Either var10000 = this.updateSession.putOrUpdateCertificateChain(chainBytes).andThen(x$0 -> HsmUpdateableSecurityModule.putOrUpdateCertificateChain$lambda$1(this, chainBytes, (Unit)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "updateSession.putOrUpdat\u2026erialNumber, chain)\n    }");
       return var10000;
    }

@@ -183,7 +183,7 @@ public final class UrlProviderService extends AbstractService {
 
    private final void refreshDealerPortalUrlsCacheSync() {
       this.getUrl(ExternalSystemUrl.DEALER_PORTAL_URLS)
-         .handle(EitherUtils.log(LOGGER, "Couldn't resolve URL to update dealer portal urls"), UrlProviderService::refreshDealerPortalUrlsCacheSync$lambda$0);
+         .handle(EitherUtils.log(LOGGER, "Couldn't resolve URL to update dealer portal urls"), x$0 -> UrlProviderService.refreshDealerPortalUrlsCacheSync$lambda$0(this, (URL)x$0));
    }
 
    @NotNull
@@ -195,7 +195,7 @@ public final class UrlProviderService extends AbstractService {
       Either var5;
       try {
          int $i$a$$safe$UrlProviderService$getUrl$1 = 0;
-         Either var11 = this.getUrlObject(system, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS).andThen(UrlProviderService::getUrl$lambda$3$lambda$2);
+         Either var11 = this.getUrlObject(system, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS).andThen(x$0 -> UrlProviderService.getUrl$lambda$3$lambda$2(this, (ExternalSystemUrlFromJson)x$0));
          Intrinsics.checkNotNullExpressionValue(var11, "getUrlObject(system, Url\u2026ect.toUrl()\n      }\n    }");
          var5 = var11;
       } catch (InterruptedException e$iv) {

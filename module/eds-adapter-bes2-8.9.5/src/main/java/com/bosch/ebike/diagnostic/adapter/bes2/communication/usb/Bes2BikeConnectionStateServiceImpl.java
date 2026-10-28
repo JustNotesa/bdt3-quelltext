@@ -104,7 +104,7 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
    @Override
    protected void doInit() {
       FlowKt.launchIn(FlowKt.onEach(this.usbControl.getUsbEvent(), new Bes2BikeConnectionStateServiceImpl.doInit$1(this, null)), this.getScope());
-      this.usbControl.getUsbDevices(DeviceType.HID).handle(EitherUtils.log(LOGGER), Bes2BikeConnectionStateServiceImpl::doInit$lambda$3);
+      this.usbControl.getUsbDevices(DeviceType.HID).handle(EitherUtils.log(LOGGER), lp$0 -> Bes2BikeConnectionStateServiceImpl.doInit$lambda$3(this, (java.util.stream.Stream)lp$0));
    }
 
    private static final boolean doInit$lambda$3$lambda$0(Bes2BikeConnectionStateServiceImpl this$0, UsbDevice usbDevice) {
@@ -128,14 +128,13 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
    private static final void doInit$lambda$3(Bes2BikeConnectionStateServiceImpl this$0, Stream usbDevices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(usbDevices, "usbDevices");
-      usbDevices.filter(Bes2BikeConnectionStateServiceImpl::doInit$lambda$3$lambda$0)
+      usbDevices.filter(lp$0 -> Bes2BikeConnectionStateServiceImpl.doInit$lambda$3$lambda$0(this$0, (com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice)lp$0))
          .findFirst()
-         .ifPresentOrElse(Bes2BikeConnectionStateServiceImpl::doInit$lambda$3$lambda$1, Bes2BikeConnectionStateServiceImpl::doInit$lambda$3$lambda$2);
+         .ifPresentOrElse(lp$0 -> Bes2BikeConnectionStateServiceImpl.doInit$lambda$3$lambda$1(this$0, (com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice)lp$0), () -> Bes2BikeConnectionStateServiceImpl.doInit$lambda$3$lambda$2(this$0));
    }
 
-   public static final Logger access$getLOGGER$cp() {
-      return LOGGER;
-   }
+   // Kotlin-Accessor access$getLOGGER$cp() entfernt: in Java nicht übersetzbar, weil AbstractService.access$getLOGGER$cp()
+   // static final ist (Verbergen verboten). Aufrufer in dieser Klasse greifen direkt auf LOGGER zu (gleiches Objekt).
 
    public static final boolean access$isBes2Bike(Bes2BikeConnectionStateServiceImpl $this, UsbDevice usbDevice) {
       return $this.isBes2Bike(usbDevice);
@@ -207,13 +206,13 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
             case 0:
                ResultKt.throwOnFailure($result);
                UsbEventData event = (UsbEventData)this.L$0;
-               Bes2BikeConnectionStateServiceImpl.access$getLOGGER$cp().info("Received USB event: '{}'", event);
+               Bes2BikeConnectionStateServiceImpl.LOGGER.info("Received USB event: '{}'", event);
                boolean isConnected = event.getEventType() == UsbEventType.CONNECTED;
                Bes2BikeConnectionStateServiceImpl var10000 = this.this$0;
                UsbDevice var10001 = event.getUsbDevice();
                Intrinsics.checkNotNullExpressionValue(var10001, "event.usbDevice");
                if (Bes2BikeConnectionStateServiceImpl.access$isBes2Bike(var10000, var10001)) {
-                  Bes2BikeConnectionStateServiceImpl.access$getLOGGER$cp().info("BES2 bike detected with connect state: '{}'", Boxing.boxBoolean(isConnected));
+                  Bes2BikeConnectionStateServiceImpl.LOGGER.info("BES2 bike detected with connect state: '{}'", Boxing.boxBoolean(isConnected));
                   Bes2BikeConnectionStateServiceImpl.access$get_bes2Pid$p(this.this$0)
                      .setValue(isConnected ? Boxing.boxShort(event.getUsbDevice().getPid()) : null);
                   Bes2BikeConnectionStateServiceImpl.access$get_bes2Bike$p(this.this$0).setValue(Boxing.boxBoolean(isConnected));
@@ -230,7 +229,7 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeConnectionStateServiceImpl.doInit$1 var3 = new Bes2BikeConnectionStateServiceImpl.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable

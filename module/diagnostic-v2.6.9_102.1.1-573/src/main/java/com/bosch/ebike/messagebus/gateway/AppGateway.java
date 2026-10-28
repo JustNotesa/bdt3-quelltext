@@ -242,23 +242,8 @@ public final class AppGateway implements Gateway {
       int var8,
       DefaultConstructorMarker var9
    ) {
-      if ((var8 & 8) != 0) {
-         var4 = new SequenceNumberStore();
-      }
-
-      if ((var8 & 16) != 0) {
-         var5 = new PrintLogger();
-      }
-
-      if ((var8 & 32) != 0) {
-         var6 = new NoOpRequestTracker();
-      }
-
-      if ((var8 & 64) != 0) {
-         var7 = new NoOpRequestTracker();
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7);
+      // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+      this(var1, var2, var3, ((var8 & 8) != 0 ? new SequenceNumberStore() : var4), ((var8 & 16) != 0 ? new PrintLogger() : var5), ((var8 & 32) != 0 ? new NoOpRequestTracker() : var6), ((var8 & 64) != 0 ? new NoOpRequestTracker() : var7));
    }
 
    @NotNull
@@ -1445,7 +1430,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new AppGateway.registerProvider$2(this.$provider, this.$dataPoint, this.this$0, $completion);
       }
 
@@ -1629,7 +1614,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new AppGateway.sendReadRequest$2(this.this$0, this.$dataPoint, this.$timeout, this.$maxAttempts, $completion);
       }
 
@@ -1645,7 +1630,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -1714,7 +1699,7 @@ public final class AppGateway implements Gateway {
 
             @NotNull
             @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                return new AppGateway.sendReadRequest$2.response$1.$1(this.this$0, this.$it, $completion);
             }
 
@@ -1722,6 +1707,13 @@ public final class AppGateway implements Gateway {
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
                return ((AppGateway.sendReadRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1) {
+            this.invoke(((com.bosch.ebike.messagebus.message.RequestMessage)p1));
+            return kotlin.Unit.INSTANCE;
          }
       }
    }
@@ -1876,7 +1868,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new AppGateway.sendRpcRequest$2(this.this$0, this.$dataPoint, this.$argument, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
       }
 
@@ -1892,7 +1884,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
          d2 = {"<anonymous>", "", "A", "R", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -1961,7 +1953,7 @@ public final class AppGateway implements Gateway {
 
             @NotNull
             @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                return new AppGateway.sendRpcRequest$2.response$1.$1(this.this$0, this.$it, $completion);
             }
 
@@ -1969,6 +1961,13 @@ public final class AppGateway implements Gateway {
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
                return ((AppGateway.sendRpcRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1) {
+            this.invoke(((com.bosch.ebike.messagebus.message.RequestMessage)p1));
+            return kotlin.Unit.INSTANCE;
          }
       }
    }
@@ -2047,7 +2046,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AppGateway.sendSubscribeRequest$1 var3 = new AppGateway.sendSubscribeRequest$1(this.this$0, this.$dataPoint, $completion);
          var3.L$0 = value;
          return var3;
@@ -2174,7 +2173,7 @@ public final class AppGateway implements Gateway {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             return new AppGateway.sendSubscribeRequest$1.$1(this.this$0, this.$callback, this.$dataPoint, $completion);
          }
 
@@ -2259,7 +2258,7 @@ public final class AppGateway implements Gateway {
 
                @NotNull
                @Override
-               public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+               public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                   return new AppGateway.sendSubscribeRequest$1.$1.$1.$1(this.this$0, this.$it, $completion);
                }
 
@@ -2278,7 +2277,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n\u00a2\u0006\u0002\b\u0003",
          d2 = {"<anonymous>", "", "T", "invoke"}
       )
-      static final class $2 extends Lambda<Unit> implements Function0<Unit> {
+      static final class $2 extends Lambda implements Function0 {  // Typargumente angepasst (Original generisch)
          final AppGateway this$0;
          final Function2<NotifyMessage<?>, Continuation<? super Unit>, Object> $callback;
 
@@ -2290,6 +2289,13 @@ public final class AppGateway implements Gateway {
 
          public final void invoke() {
             AppGateway.access$getNotificationCallbacks$p(this.this$0).remove(this.$callback);
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke() {
+            this.invoke();
+            return kotlin.Unit.INSTANCE;
          }
       }
 
@@ -2365,7 +2371,7 @@ public final class AppGateway implements Gateway {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             AppGateway.sendSubscribeRequest$1.callback$1 var3 = new AppGateway.sendSubscribeRequest$1.callback$1(this.$$this$callbackFlow, $completion);
             var3.L$0 = value;
             return var3;
@@ -2494,7 +2500,7 @@ public final class AppGateway implements Gateway {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             return new AppGateway.sendSubscribeRequest$2.$1(this.this$0, this.$dataPoint, $completion);
          }
 
@@ -2557,7 +2563,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          AppGateway.sendSubscribeRequest$4 var3 = new AppGateway.sendSubscribeRequest$4(this.this$0, this.$dataPoint, $completion);
          var3.L$0 = value;
          return var3;
@@ -2744,7 +2750,7 @@ public final class AppGateway implements Gateway {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new AppGateway.sendWriteRequest$2(this.this$0, this.$dataPoint, this.$value, this.$autoRetry, this.$timeout, this.$maxAttempts, $completion);
       }
 
@@ -2760,7 +2766,7 @@ public final class AppGateway implements Gateway {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "T", "it", "Lcom/bosch/ebike/messagebus/message/RequestMessage;", "invoke"}
       )
-      static final class response$1 extends Lambda<Unit> implements Function1<RequestMessage, Unit> {
+      static final class response$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
          final AppGateway this$0;
 
          response$1(AppGateway $receiver) {
@@ -2829,7 +2835,7 @@ public final class AppGateway implements Gateway {
 
             @NotNull
             @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                return new AppGateway.sendWriteRequest$2.response$1.$1(this.this$0, this.$it, $completion);
             }
 
@@ -2837,6 +2843,13 @@ public final class AppGateway implements Gateway {
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
                return ((AppGateway.sendWriteRequest$2.response$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1) {
+            this.invoke(((com.bosch.ebike.messagebus.message.RequestMessage)p1));
+            return kotlin.Unit.INSTANCE;
          }
       }
    }

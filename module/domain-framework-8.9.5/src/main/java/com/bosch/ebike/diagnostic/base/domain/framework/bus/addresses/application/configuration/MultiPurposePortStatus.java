@@ -77,13 +77,27 @@ public enum MultiPurposePortStatus implements Translated {
       }
    )
    public static final class Companion {
+      // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum.UNUSED.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum.THIRD_PARTY.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum.LIGHT.ordinal()] = 3;
+            var0[com.bosch.ebike.bes3.messagebus.MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum.UNRECOGNIZED.ordinal()] = 4;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
+
       private Companion() {
       }
 
       @JvmStatic
       @NotNull
       public final MultiPurposePortStatus of(@Nullable MultiPurposePortConfigurationEnum it) {
-         return switch (it == null ? -1 : MultiPurposePortStatus.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (it == null ? -1 : WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case -1, 4 -> MultiPurposePortStatus.DEACTIVATED;
             default -> throw new NoWhenBranchMatchedException();
             case 1 -> MultiPurposePortStatus.DEACTIVATED;

@@ -152,7 +152,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
    @NotNull
    @Override
-   public StateFlow<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>>> getAvailableReleaseSets() {
+   public StateFlow getAvailableReleaseSets() {
       return FlowKt.asStateFlow(this._availableReleaseSets);
    }
 
@@ -336,7 +336,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
          int $i$f$unsafeTransform = 0;
          int $i$f$unsafeFlow = 0;
-         return new ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1<>($this$unsafeTransform$iv$iv);
+         return (Flow)new ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1($this$unsafeTransform$iv$iv);
       }
 
       public static final Flow access$ensureAllNotNull(ReleaseSetServiceBes3.Companion $this, Flow $receiver) {
@@ -438,7 +438,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       ) {
          super();
          Intrinsics.checkNotNullParameter(idPair, "idPair");
-         this.components = components;
+         this.components = (Map)components;
          this.applications = applications;
          this.brandId = brandId;
          this.idPair = idPair;
@@ -605,7 +605,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
    )
    static final class doInit$1
       extends SuspendLambda
-      implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>>>, BikeInformation, Continuation<? super Unit>, Object> {
+      implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>>>, BikeInformation, Continuation<? super Unit>, Object> {
       int label;
       private Object L$0;
       Object L$1;
@@ -666,8 +666,8 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          ReleaseSetServiceBes3.access$getLOGGER$cp().info("Getting new release sets for bike {}", request);
          Either result = ReleaseSetServiceBes3.access$getBus$p(this.this$0).rpcSync(GetAvailableReleaseSets.INSTANCE, request);
          Either var6 = result.observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp(), "Error fetching release sets"))
-            .mapLeft(ReleaseSetServiceBes3.doInit$1::invokeSuspend$lambda$0)
-            .mapRight(ReleaseSetServiceBes3.doInit$1::invokeSuspend$lambda$3);
+            .mapLeft(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0))
+            .mapRight(($a0) -> invokeSuspend$lambda$3(request, this, (Set)$a0));
          Continuation var8 = this;
          this.L$0 = null;
          this.L$1 = null;
@@ -765,7 +765,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
    )
    static final class doInit$2
       extends SuspendLambda
-      implements Function2<Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>>, Continuation<? super Unit>, Object> {
+      implements Function2<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>>, Continuation<? super Unit>, Object> {
       int label;
       Object L$0;
       final ReleaseSetServiceBes3 this$0;
@@ -783,7 +783,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
             case 0:
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
-               it.observeRight(ReleaseSetServiceBes3.doInit$2::invokeSuspend$lambda$0);
+               it.observeRight(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0));
                MutableStateFlow var10000 = ReleaseSetServiceBes3.access$get_availableReleaseSets$p(this.this$0);
                Intrinsics.checkNotNullExpressionValue(it, "it");
                var10000.setValue(it);
@@ -798,7 +798,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ReleaseSetServiceBes3.doInit$2 var3 = new ReleaseSetServiceBes3.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -883,7 +883,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
    )
    static final class doInit$idPairFlow$1
       extends SuspendLambda
-      implements Function3<UUID, String, Continuation<? super Pair<? extends UUID, ? extends String>>, Object> {
+      implements Function3<UUID, String, Continuation<? super Pair<UUID, String>>, Object> {
       int label;
       Object L$0;
       Object L$1;
@@ -964,7 +964,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new ReleaseSetServiceBes3.doInit$isUpdateCheckPossible$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1022,6 +1022,11 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          var4.L$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+
+      @Override
+      public final Object invoke(Boolean p1, BikeInformation p2, Continuation<? super BikeInformation> p3) {
+         return this.invoke(p1.booleanValue(), p2, p3);
+      }
    }
 
    @DebugMetadata(
@@ -1074,6 +1079,11 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
          var4.L$0 = p1;
          var4.Z$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(List<? extends Component> p1, Boolean p2, Continuation<? super List<? extends Component>> p3) {
+         return this.invoke(p1, p2.booleanValue(), p3);
       }
    }
 }

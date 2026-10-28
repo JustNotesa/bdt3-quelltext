@@ -25,6 +25,11 @@ public final class BatteryProductCodeTypeVariantMapper extends AbstractProductCo
    public static final BatteryProductCodeTypeVariantMapper INSTANCE = new BatteryProductCodeTypeVariantMapper();
 
    private BatteryProductCodeTypeVariantMapper() {
+      super(init$args$0(), TYPE_VARIANT.BATTERY_UNKNOWN);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0() {
       Pair[] var1 = new Pair[]{
          TuplesKt.to("BBP377x", TYPE_VARIANT.BATTERY_POWER_TUBE_750_BBP377X),
          TuplesKt.to("BBP324x", TYPE_VARIANT.BATTERY_COMPACT_TUBE_400_BBP324X),
@@ -46,6 +51,6 @@ public final class BatteryProductCodeTypeVariantMapper extends AbstractProductCo
       };
       Stream var10001 = Stream.of(var1);
       Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BBP377x\" to TYPE_VA\u2026TERY_POWER_TUBE_UNKNOWN))");
-      super(var10001, TYPE_VARIANT.BATTERY_UNKNOWN);
+      return (T)(var10001);
    }
 }

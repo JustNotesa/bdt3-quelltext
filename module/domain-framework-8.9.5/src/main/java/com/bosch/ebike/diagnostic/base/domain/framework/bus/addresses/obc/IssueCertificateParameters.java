@@ -192,7 +192,7 @@ public final class IssueCertificateParameters {
       result = result * 31 + this.serialNumberHsm.hashCode();
       result = result * 31 + this.calculateSignature.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.isTestCertificate;
+      byte var10001 = (byte)(this.isTestCertificate ? 1 : 0);
       if (this.isTestCertificate) {
          var10001 = 1;
       }

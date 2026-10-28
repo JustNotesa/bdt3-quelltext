@@ -178,7 +178,7 @@ public final class BctComponentDetailsModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctComponentDetailsModel.startSubscriptions$1 var3 = new BctComponentDetailsModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -230,7 +230,7 @@ public final class BctComponentDetailsModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctComponentDetailsModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctComponentDetailsModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

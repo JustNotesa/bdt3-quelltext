@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class DiagnosticOverviewService$special$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends DiagnosticOverviewComponent>>, BikeGeneration, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends DiagnosticOverviewComponent>>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

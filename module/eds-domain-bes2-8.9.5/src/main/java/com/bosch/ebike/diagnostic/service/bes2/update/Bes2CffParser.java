@@ -100,7 +100,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(Bes2CffParser::getBuiFirmware$lambda$1);
+      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBuiFirmware$lambda$1(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
       return var10000;
    }
@@ -112,7 +112,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(Bes2CffParser::getBasFirmware$lambda$3);
+      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBasFirmware$lambda$3(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
       return var10000;
    }
@@ -124,7 +124,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(Bes2CffParser::getFirmwareWithFlashDriver$lambda$6);
+      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6(this, cff, swVersion, allowSameVersion, type, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
       return var10000;
    }
@@ -143,7 +143,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
       Intrinsics.checkNotNullParameter(productLine, "productLine");
       Intrinsics.checkNotNullParameter(parameterId, "parameterId");
-      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(Bes2CffParser::getApplicationWithFlashDriver$lambda$9);
+      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9(this, cff, swVersion, allowSameVersion, productLine, parameterId, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
       return var10000;
    }
@@ -153,8 +153,8 @@ public final class Bes2CffParser {
    ) {
       if (this.isVersionApplicable(info.getSoftwareVersion(), swVersion, allowSameVersion)) {
          Either var5 = cff.openContainer(new Bes2CffParser.getFlashDataSetWithChecksum$1(cff, info))
-            .andThen(Bes2CffParser::getFlashDataSetWithChecksum$lambda$10)
-            .andThen(Bes2CffParser::getFlashDataSetWithChecksum$lambda$11);
+            .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithChecksum$lambda$10(this, info, (byte[])lp$0))
+            .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithChecksum$lambda$11(info, (java.util.List)lp$0));
          Intrinsics.checkNotNullExpressionValue(var5, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
          return var5;
       } else {
@@ -170,8 +170,8 @@ public final class Bes2CffParser {
    ) {
       if (this.isVersionApplicable(info.getSoftwareVersion(), swVersion, allowSameVersion)) {
          Either var5 = cff.openContainer(new Bes2CffParser.getFlashDataSetWithSignature$1(cff, info))
-            .andThen(Bes2CffParser::getFlashDataSetWithSignature$lambda$12)
-            .andThen(Bes2CffParser::getFlashDataSetWithSignature$lambda$13);
+            .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithSignature$lambda$12(this, info, (byte[])lp$0))
+            .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithSignature$lambda$13(info, (java.util.List)lp$0));
          Intrinsics.checkNotNullExpressionValue(var5, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
          return var5;
       } else {
@@ -304,7 +304,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($cff, "$cff");
       Intrinsics.checkNotNullParameter($type, "$type");
       Intrinsics.checkNotNullParameter($swVersion, "$swVersion");
-      Either appData = this$0.getCompatibleFirmware($cff, $type).andThen(Bes2CffParser::getFirmwareWithFlashDriver$lambda$6$lambda$5$lambda$4);
+      Either appData = this$0.getCompatibleFirmware($cff, $type).andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6$lambda$5$lambda$4(this$0, $cff, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
       Either var10000;
       if (appData.isRight()) {
          Object var10003 = appData.getRight();
@@ -326,7 +326,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($type, "$type");
       Intrinsics.checkNotNullExpressionValue(fblInfo, "fblInfo");
       return this$0.getFlashDataSetWithSignature($cff, fblInfo, $swVersion, $allowSameVersion)
-         .andThen(Bes2CffParser::getFirmwareWithFlashDriver$lambda$6$lambda$5);
+         .andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6$lambda$5(this$0, $cff, $type, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashDataSet)lp$0));
    }
 
    private static final Either getApplicationWithFlashDriver$lambda$9$lambda$8$lambda$7(
@@ -354,7 +354,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($parameterId, "$parameterId");
       Intrinsics.checkNotNullParameter($swVersion, "$swVersion");
       Either appData = this$0.getCompatibleApplication($cff, $productLine, $parameterId)
-         .andThen(Bes2CffParser::getApplicationWithFlashDriver$lambda$9$lambda$8$lambda$7);
+         .andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9$lambda$8$lambda$7(this$0, $cff, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffApplicationInfo)lp$0));
       Either var10000;
       if (appData.isRight()) {
          Object var10003 = appData.getRight();
@@ -383,7 +383,7 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($parameterId, "$parameterId");
       Intrinsics.checkNotNullExpressionValue(fblInfo, "fblInfo");
       return this$0.getFlashDataSetWithSignature($cff, fblInfo, $swVersion, $allowSameVersion)
-         .andThen(Bes2CffParser::getApplicationWithFlashDriver$lambda$9$lambda$8);
+         .andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9$lambda$8(this$0, $cff, $productLine, $parameterId, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashDataSet)lp$0));
    }
 
    private static final Either getFlashDataSetWithChecksum$lambda$10(Bes2CffParser this$0, CffFirmwareInfo $info, byte[] bin) {

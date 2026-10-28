@@ -42,4 +42,19 @@ public final class DownloadRequestReturnConverter {
          default -> throw new NoWhenBranchMatchedException();
       };
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.values().length];
+         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ACCEPTED.ordinal()] = 1;
+         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.NOT_ACCEPTED.ordinal()] = 2;
+         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ALREADY_AVAILABLE.ordinal()] = 3;
+         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.UNRECOGNIZED.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

@@ -39,7 +39,7 @@ public final class ServiceCaseServiceAddress extends AddressBook {
    @NotNull
    public static final ServiceCaseServiceAddress INSTANCE = new ServiceCaseServiceAddress();
    @NotNull
-   private static final URI address = new URI("/CrmService/");
+   private static final URI address = uri$init("/CrmService/");
 
    private ServiceCaseServiceAddress() {
    }
@@ -107,8 +107,8 @@ public final class ServiceCaseServiceAddress extends AddressBook {
          super();
          Intrinsics.checkNotNullParameter(browseTo, "browseTo");
          this.dealerReportJson = dealerReportJson;
-         this.bctBbpData = bctBbpData;
-         this.metaData = metaData;
+         this.bctBbpData = (Map)bctBbpData;
+         this.metaData = (Map)metaData;
          this.browseTo = browseTo;
       }
 
@@ -731,8 +731,8 @@ public final class ServiceCaseServiceAddress extends AddressBook {
          Intrinsics.checkNotNullParameter(browseTo, "browseTo");
          this.id = id;
          this.dealerReportJson = dealerReportJson;
-         this.bctBbpData = bctBbpData;
-         this.metaData = metaData;
+         this.bctBbpData = (Map)bctBbpData;
+         this.metaData = (Map)metaData;
          this.browseTo = browseTo;
       }
 
@@ -866,5 +866,19 @@ public final class ServiceCaseServiceAddress extends AddressBook {
             return !Intrinsics.areEqual(this.metaData, var2.metaData) ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

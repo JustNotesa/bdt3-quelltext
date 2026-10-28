@@ -125,7 +125,8 @@ public final class KEitherUtilsKt {
       Sequence $this$forEach$iv = $this$flattenAsList;
       int $i$f$forEach = 0;
 
-      for (Object element$iv : $this$forEach$iv) {
+      for (java.util.Iterator element$iv$it = $this$forEach$iv.iterator(); element$iv$it.hasNext(); ) {
+         Object element$iv = (Object)element$iv$it.next();
          Either entry = (Either)element$iv;
          int $i$a$$forEach$KEitherUtilsKt$flattenAsList$2 = 0;
          Either $this$handleKt$iv = entry;
@@ -185,7 +186,8 @@ public final class KEitherUtilsKt {
       Sequence $this$forEach$iv = $this$flattenAsSet;
       int $i$f$forEach = 0;
 
-      for (Object element$iv : $this$forEach$iv) {
+      for (java.util.Iterator element$iv$it = $this$forEach$iv.iterator(); element$iv$it.hasNext(); ) {
+         Object element$iv = (Object)element$iv$it.next();
          Either entry = (Either)element$iv;
          int $i$a$$forEach$KEitherUtilsKt$flattenAsSet$2 = 0;
          Either $this$handleKt$iv = entry;

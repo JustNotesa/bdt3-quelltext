@@ -93,7 +93,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       this.singleThreadedScheduler = singleThreadedScheduler;
       this.messageBusScheduler = messageBusScheduler;
       this.dp = dp;
-      this.writeTransformer = writeTransformer;
+      this.writeTransformer = (Function1)writeTransformer;
    }
 
    @NotNull
@@ -125,7 +125,7 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
                inForeground,
                this.dp,
                (K)bikeValue,
-               (Function2<? super Either<ErrorResult, K>, ? super Continuation<? super Unit>, ? extends Object>)(
+               (Function2)(
                   new BikeStateWriterImpl.write$2$1<>(this, cont, null)
                )
             )
@@ -320,6 +320,12 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       public final void accept(ErrorResult e) {
          EitherUtils.log(BikeStateWriterImpl.access$getLOGGER$cp(), e, "Error submitting request");
          this.$cont.resumeWith(KotlinBruecke.Result_constructor$impl(Either.left(e)));
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public void accept(java.lang.Object p1) {
+         this.accept(((com.bosch.ebike.diagnostic.common.common.ErrorResult)p1));
+         return;
       }
    }
 }

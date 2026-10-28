@@ -143,6 +143,19 @@ import org.slf4j.LoggerFactory;
    }
 )
 public class ServiceCaseService extends AbstractParticipant {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.values().length];
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_CREATE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_UPDATE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.SP_UPDATE.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final ServiceCaseService.Companion Companion = new ServiceCaseService.Companion(null);
    @NotNull
@@ -342,12 +355,12 @@ public class ServiceCaseService extends AbstractParticipant {
             } else {
                SubscribableProgress updateCaseProgress = new SubscribableProgress();
                Supplier[] overallProgress = new Supplier[]{
-                  ServiceCaseService::updateCaseServicePartner$lambda$2, ServiceCaseService::updateCaseServicePartner$lambda$3
+                  () -> ServiceCaseService.updateCaseServicePartner$lambda$2(uploadProgress), () -> ServiceCaseService.updateCaseServicePartner$lambda$3(updateCaseProgress)
                };
                List progresses = CollectionsKt.listOf(overallProgress);
                SubscribableProgress overallProgressx = SubscribableProgress.chain(progresses);
-               uploadProgress.subscribeAndReadCompleted(ServiceCaseService::updateCaseServicePartner$lambda$4);
-               uploadProgress.subscribeAndReadAborted(ServiceCaseService::updateCaseServicePartner$lambda$5);
+               uploadProgress.subscribeAndReadCompleted(x$0 -> ServiceCaseService.updateCaseServicePartner$lambda$4(updateCaseProgress, this, id, attachmentId, x$0));
+               uploadProgress.subscribeAndReadAborted(x$0 -> ServiceCaseService.updateCaseServicePartner$lambda$5(updateCaseProgress, (ErrorResult)x$0));
                LOGGER.info("Successfully updated service case with id {}", id);
                Pair pair = new Pair<>(overallProgressx, (URI)null);
                Either var10000 = Either.right(pair);
@@ -382,7 +395,7 @@ public class ServiceCaseService extends AbstractParticipant {
          return var29;
       }
 
-      File zipFile = this.attachmentGenerator.createBikeDataAndLogsZip(dealerReportJson, bctBbpData, metaData);
+      File zipFile = this.attachmentGenerator.createBikeDataAndLogsZip(dealerReportJson, (Map)bctBbpData, metaData);
       if (zipFile == null) {
          LOGGER.error("Zip file was null");
          Either var27 = Either.left(new ErrorMessage("Failed to create zip file to attach!"));
@@ -426,8 +439,8 @@ public class ServiceCaseService extends AbstractParticipant {
       } else {
          String uploadUrlx = var23;
          SubscribableProgress subscribableProgress = this.uploadFile(uploadUrlx, zipFile);
-         subscribableProgress.subscribeAndReadCompleted(ServiceCaseService::uploadAttachmentAndOpenBrowser$lambda$7);
-         subscribableProgress.subscribeAndReadAborted(ServiceCaseService::uploadAttachmentAndOpenBrowser$lambda$8);
+         subscribableProgress.subscribeAndReadCompleted(x$0 -> ServiceCaseService.uploadAttachmentAndOpenBrowser$lambda$7(this, zipFile, browseToCreateCaseUri, browseTo, x$0));
+         subscribableProgress.subscribeAndReadAborted(x$0 -> ServiceCaseService.uploadAttachmentAndOpenBrowser$lambda$8(this, zipFile, (ErrorResult)x$0));
          UUID attachmentId = response.getAttachmentId();
          Triple result = new Triple<>(subscribableProgress, browseToCreateCaseUri, attachmentId);
          Either var24 = Either.right(result);
@@ -517,7 +530,7 @@ public class ServiceCaseService extends AbstractParticipant {
       String var13 = this.buildServiceCaseUrl(externalSystemUrl, params).toString();
       Intrinsics.checkNotNullExpressionValue(var13, "buildServiceCaseUrl(exte\u2026emUrl, params).toString()");
       String uriStringx = var13;
-      return new URI(uriStringx);
+      return uri$init(uriStringx);
    }
 
    private final ExternalSystemUrl getExternalSystemUrl(ServiceCaseService.UseCase useCase, boolean useEmbeddedBrowser) {
@@ -744,6 +757,88 @@ public class ServiceCaseService extends AbstractParticipant {
 
       private static final ServiceCaseService.UseCase[] $values() {
          return new ServiceCaseService.UseCase[]{IBD_CREATE, IBD_UPDATE, SP_UPDATE};
+      }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz ServiceCaseService::updateCase (fehlte im Decompilat)
+   static final class registerMethods$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      registerMethods$1(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.class, "updateCase", "updateCase(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/crm/ServiceCaseServiceAddress$CaseParameters;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.CaseParameters p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService)this.receiver).updateCase(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.CaseParameters)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz ServiceCaseService::createCase (fehlte im Decompilat)
+   static final class registerMethods$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      registerMethods$2(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.class, "createCase", "createCase(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/crm/ServiceCaseServiceAddress$CaseParameters;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.CaseParameters p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService)this.receiver).createCase(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.CaseParameters)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz ServiceCaseService::updateCaseServicePartner (fehlte im Decompilat)
+   static final class registerMethods$3 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      registerMethods$3(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.class, "updateCaseServicePartner", "updateCaseServicePartner(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/crm/ServiceCaseServiceAddress$UpdateCaseSpParameters;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.UpdateCaseSpParameters p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService)this.receiver).updateCaseServicePartner(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.crm.ServiceCaseServiceAddress.UpdateCaseSpParameters)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz ServiceCaseService::caseExists (fehlte im Decompilat)
+   static final class registerMethods$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      registerMethods$4(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.class, "caseExists", "caseExists(Ljava/lang/String;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(String p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService)this.receiver).caseExists(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((String)p1);
       }
    }
 }

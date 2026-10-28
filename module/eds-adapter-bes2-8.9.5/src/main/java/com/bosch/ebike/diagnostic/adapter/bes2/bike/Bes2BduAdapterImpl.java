@@ -1130,9 +1130,9 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                         Object nextValue$iv;
                         do {
                            prevValue$iv = $this$update$iv.getValue();
-                           nextValue$iv = ((Number)prevValue$iv).intValue();
+                           int it$iv = ((Number)prevValue$iv).intValue();
                            int $i$a$$update$Bes2BduAdapterImpl$doFblIdentificationReading$2 = 0;
-                           nextValue$iv = Boxing.boxInt(nextValue$iv + 6);
+                           nextValue$iv = Boxing.boxInt(it$iv + 6);
                         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                         UdsDataPointMapping var10002 = this.getFblComponentTypeMapping();
@@ -1396,9 +1396,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
    private final void fallbackForCorruptComponentType() {
       if (this.getComponentType().getValue() == null || this.getComponentType().getValue() == Bes2ComponentType.COMP_UNSPECIFIED) {
          LOGGER.warn("Drive unit component type could not be read, try mapping via product line");
-         <unknown> var10000;
-
-         Bes2DuProductLine var3 = this.getProductLine().getValue();
+         Bes2DuProductLine var10000 = (Bes2DuProductLine)this.getProductLine().getValue();
          Bes2ComponentType type = switch (var10000 == null ? -1 : Bes2BduAdapterImpl.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
             case 1 -> Bes2ComponentType.COMP_BDU250;
             case 2 -> Bes2ComponentType.COMP_BDU250;
@@ -1436,9 +1434,8 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       return $this.readGearBoxProperties($completion);
    }
 
-   public static final Logger access$getLOGGER$cp() {
-      return LOGGER;
-   }
+   // Kotlin-Accessor access$getLOGGER$cp() entfernt: in Java nicht übersetzbar, weil AbstractService.access$getLOGGER$cp()
+   // static final ist (Verbergen verboten). Aufrufer in dieser Klasse greifen direkt auf LOGGER zu (gleiches Objekt).
 
    public static final Bes2GatewaySharedView access$getGateway(Bes2BduAdapterImpl $this) {
       return $this.getGateway();
@@ -1670,7 +1667,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2BduAdapterImpl.readRideStatistics$1(this.this$0, $completion);
+         return (Continuation)new Bes2BduAdapterImpl.readRideStatistics$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1733,7 +1730,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2BduAdapterImpl.resetRideStatistics$1(this.this$0, $completion);
+         return (Continuation)new Bes2BduAdapterImpl.resetRideStatistics$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1773,77 +1770,72 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         label46: {
-            Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            switch (this.label) {
-               case 0:
+         // REKONSTRUIERT aus Bytecode: Zustandsmaschine neu geordnet (Vineflower hatte long/Object-Variable vermischt);
+         // try-Bereiche wie im Exception-Table (93-139, 148-171, 180-187 -> TimeoutCancellationException).
+         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0: {
+               ResultKt.throwOnFailure($result);
+               CoroutineScope $this$launch = (CoroutineScope)this.L$0;
+               Deferred deferredGearBoxPropertiesReceived = KotlinBruecke.BuildersKt_async$default(
+                  $this$launch,
+                  Bes2BduAdapterImpl.access$getCurrentReadContext(this.this$0).plus(Bes2BduAdapterImpl.access$getIo(this.this$0)),
+                  null,
+                  new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1(this.this$0, null),
+                  2,
+                  null
+               );
+
+               Object var11;
+               try {
+                  long var12 = this.this$0.getSettings().get(Setting.Bes2GearBoxPropertiesTimeoutMs).longValue();
+                  Function2 var10001 = new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1(deferredGearBoxPropertiesReceived, null);
+                  Continuation var10002 = this;
+                  this.label = 1;
+                  var11 = TimeoutKt.withTimeout(var12, var10001, var10002);
+               } catch (TimeoutCancellationException var8) {
+                  Bes2BduAdapterImpl.LOGGER.warn("Timeout waiting for gear box information.");
+                  return Unit.INSTANCE;
+               }
+
+               if (var11 == var5) {
+                  return var5;
+               }
+               break;
+            }
+            case 1:
+               try {
                   ResultKt.throwOnFailure($result);
-                  CoroutineScope $this$launch = (CoroutineScope)this.L$0;
-                  Deferred deferredGearBoxPropertiesReceived = KotlinBruecke.BuildersKt_async$default(
-                     $this$launch,
-                     Bes2BduAdapterImpl.access$getCurrentReadContext(this.this$0).plus(Bes2BduAdapterImpl.access$getIo(this.this$0)),
-                     null,
-                     new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1(this.this$0, null),
-                     2,
-                     null
-                  );
-
-                  long var11;
-                  try {
-                     var11 = this.this$0.getSettings().get(Setting.Bes2GearBoxPropertiesTimeoutMs).longValue();
-                     Function2 var10001 = new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1(deferredGearBoxPropertiesReceived, null);
-                     Continuation var10002 = this;
-                     this.label = 1;
-                     var11 = (long)TimeoutKt.withTimeout(var11, var10001, var10002);
-                  } catch (TimeoutCancellationException var8) {
-                     Bes2BduAdapterImpl.access$getLOGGER$cp().warn("Timeout waiting for gear box information.");
-                     return Unit.INSTANCE;
-                  }
-
-                  if (var11 == var5) {
-                     return var5;
-                  }
                   break;
-               case 1:
-                  try {
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  } catch (TimeoutCancellationException var9) {
-                     Bes2BduAdapterImpl.access$getLOGGER$cp().warn("Timeout waiting for gear box information.");
-                     return Unit.INSTANCE;
-                  }
-               case 2:
-                  try {
-                     ResultKt.throwOnFailure($result);
-                     break label46;
-                  } catch (TimeoutCancellationException var10) {
-                     Bes2BduAdapterImpl.access$getLOGGER$cp().warn("Timeout waiting for gear box information.");
-                     return Unit.INSTANCE;
-                  }
-               default:
-                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            }
+               } catch (TimeoutCancellationException var9) {
+                  Bes2BduAdapterImpl.LOGGER.warn("Timeout waiting for gear box information.");
+                  return Unit.INSTANCE;
+               }
+            case 2:
+               try {
+                  ResultKt.throwOnFailure($result);
+               } catch (TimeoutCancellationException var10) {
+                  Bes2BduAdapterImpl.LOGGER.warn("Timeout waiting for gear box information.");
+               }
 
-            Bes2BduAdapterImpl var13;
-            try {
-               var13 = this.this$0;
-               Continuation var14 = this;
-               this.label = 2;
-               var13 = (Bes2BduAdapterImpl)Bes2BduAdapterImpl.access$readGearBoxProperties(var13, var14);
-            } catch (TimeoutCancellationException var7) {
-               Bes2BduAdapterImpl.access$getLOGGER$cp().warn("Timeout waiting for gear box information.");
                return Unit.INSTANCE;
-            }
-
-            if (var13 == var5) {
-               return var5;
-            }
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
+         Object var13;
          try {
-            ;
-         } catch (TimeoutCancellationException var6) {
-            Bes2BduAdapterImpl.access$getLOGGER$cp().warn("Timeout waiting for gear box information.");
+            Bes2BduAdapterImpl var14 = this.this$0;
+            Continuation var15 = this;
+            this.label = 2;
+            var13 = Bes2BduAdapterImpl.access$readGearBoxProperties(var14, var15);
+         } catch (TimeoutCancellationException var7) {
+            Bes2BduAdapterImpl.LOGGER.warn("Timeout waiting for gear box information.");
+            return Unit.INSTANCE;
+         }
+
+         if (var13 == var5) {
+            return var5;
          }
 
          return Unit.INSTANCE;
@@ -1854,7 +1846,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1 var3 = new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -1914,7 +1906,7 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1(this.$deferredGearBoxPropertiesReceived, $completion);
+            return (Continuation)new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.$1(this.$deferredGearBoxPropertiesReceived, $completion);
          }
 
          @Nullable
@@ -1975,13 +1967,35 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1(this.this$0, $completion);
+            return (Continuation)new Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1(this.this$0, $completion);
          }
 
          @Nullable
          public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
             return ((Bes2BduAdapterImpl.startGearBoxPropertiesReceiver$1.deferredGearBoxPropertiesReceived$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE40_GEN3.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE50_GEN3.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_GEN4_LINE.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN4_LINE.ordinal()] = 8;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

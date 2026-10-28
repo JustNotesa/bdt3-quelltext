@@ -60,14 +60,19 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
    @Inject
    private SecurityModuleParticipant(SecurityModuleService delegate) {
+      super(SecurityModule.INSTANCE, init$args$0(delegate));
+      this.delegate = delegate;
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(SecurityModuleService delegate) {
       AddressBook var10001 = SecurityModule.INSTANCE;
       SecurityModule.DataPoints[] var2 = new SecurityModule.DataPoints[]{
          SecurityModule.DataPoints.IsSoftwareSecurityModule.INSTANCE,
          SecurityModule.DataPoints.SerialNumber.INSTANCE,
          SecurityModule.DataPoints.ExpirationDate.INSTANCE
       };
-      super(var10001, CollectionsKt.listOf(var2));
-      this.delegate = delegate;
+      return (T)((List)(CollectionsKt.listOf(var2)));
    }
 
    @NotNull
@@ -77,7 +82,7 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, SecurityModuleParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> SecurityModuleParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(SecurityModuleParticipant this$0) {

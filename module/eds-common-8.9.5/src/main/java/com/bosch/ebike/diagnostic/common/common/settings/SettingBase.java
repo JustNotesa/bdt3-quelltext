@@ -210,7 +210,7 @@ public abstract sealed class SettingBase<T>
          Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
          int $i$f$mkEnum = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
-         return this.mkEnum((Class<T>)Enum.class, base, (T)defaultValue);
+         return this.mkEnum((Class<T>)(Class)Enum.class, base, (T)defaultValue);
       }
 
       @NotNull
@@ -225,7 +225,7 @@ public abstract sealed class SettingBase<T>
          Intrinsics.checkNotNullParameter(base, "base");
          int $i$f$mkEnumOrNull = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
-         return this.mkEnumOrNull((Class<T>)Enum.class, base);
+         return this.mkEnumOrNull((Class<T>)(Class)Enum.class, base);
       }
 
       @NotNull

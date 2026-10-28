@@ -150,7 +150,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new Bes2BikeInformationService$special$$inlined$map$2($this$unsafeTransform$iv$iv, this);
+      return (Flow<List<Bes2Component>>)(Object)new Bes2BikeInformationService$special$$inlined$map$2($this$unsafeTransform$iv$iv, this);
    }
 
    private final List<Bes2Component> getConfiguredComponentsNow() {
@@ -178,7 +178,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new Bes2BikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
+      return (Flow<List<Bes2Component>>)(Object)new Bes2BikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
    }
 
    @NotNull
@@ -334,6 +334,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       d2 = {"<anonymous>", "", "a", "b"}
    )
    static final class combineConnectedAndReadOut$1 extends SuspendLambda implements Function3<Boolean, Boolean, Continuation<? super Boolean>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Boolean p1, Boolean p2, Continuation<? super Boolean> p3) {
+         return this.invoke(p1.booleanValue(), p2.booleanValue(), p3);
+      }
+
       int label;
       boolean Z$0;
       boolean Z$1;
@@ -385,6 +391,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    static final class combineConnectedAndReadOut$componentConnectedImpliesReadOut$1
       extends SuspendLambda
       implements Function3<EConnectedState, Boolean, Continuation<? super Boolean>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(EConnectedState p1, Boolean p2, Continuation<? super Boolean> p3) {
+         return this.invoke(p1, p2.booleanValue(), p3);
+      }
+
       int label;
       Object L$0;
       boolean Z$0;
@@ -436,6 +448,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       d2 = {"<anonymous>", "", "a", "b"}
    )
    static final class openRequestCount$1 extends SuspendLambda implements Function3<Integer, Integer, Continuation<? super Integer>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Integer p1, Integer p2, Continuation<? super Integer> p3) {
+         return this.invoke(p1.intValue(), p2.intValue(), p3);
+      }
+
       int label;
       int I$0;
       int I$1;
@@ -485,6 +503,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       d2 = {"<anonymous>", "", "a", "b"}
    )
    static final class openRequestCount$2 extends SuspendLambda implements Function3<Integer, Integer, Continuation<? super Integer>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Integer p1, Integer p2, Continuation<? super Integer> p3) {
+         return this.invoke(p1.intValue(), p2.intValue(), p3);
+      }
+
       int label;
       int I$0;
       int I$1;
@@ -534,6 +558,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       d2 = {"<anonymous>", "", "a", "b"}
    )
    static final class openRequestCount$3 extends SuspendLambda implements Function3<Integer, Integer, Continuation<? super Integer>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Integer p1, Integer p2, Continuation<? super Integer> p3) {
+         return this.invoke(p1.intValue(), p2.intValue(), p3);
+      }
+
       int label;
       int I$0;
       int I$1;
@@ -583,6 +613,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       d2 = {"<anonymous>", "", "a", "b"}
    )
    static final class openRequestCount$4 extends SuspendLambda implements Function3<Integer, Integer, Continuation<? super Integer>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Integer p1, Integer p2, Continuation<? super Integer> p3) {
+         return this.invoke(p1.intValue(), p2.intValue(), p3);
+      }
+
       int label;
       int I$0;
       int I$1;
@@ -612,6 +648,22 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
          var4.I$0 = p1;
          var4.I$1 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BUI.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP1.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP2.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BDU.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BAS.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

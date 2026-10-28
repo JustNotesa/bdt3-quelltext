@@ -197,13 +197,18 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
             ResultKt.throwOnFailure($result);
 
             try {
-               var10000 = FieldUtils.readField($this.getAppGateway(), "scope", true);
+               // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
+               try {
+                  var10000 = FieldUtils.readField($this.getAppGateway(), "scope", true);
+               } catch (IllegalAccessException e) {
+                  throw sneakyThrow(e);
+               }
                Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
                CoroutineScope scope = (CoroutineScope)var10000;
                var10000 = scope.getCoroutineContext();
                Function2 var10001 = new CallableDataPointMock.invoke$result$1(timeout, $this, argument, null);
                $continuation.label = 1;
-               var10000 = (CoroutineContext)BuildersKt.withContext(var10000, var10001, $continuation);
+               var10000 = BuildersKt.withContext((CoroutineContext)var10000, var10001, $continuation);
             } catch (TimeoutCancellationException var14) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
@@ -215,7 +220,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
          case 1:
             try {
                ResultKt.throwOnFailure($result);
-               var10000 = (CoroutineContext)$result;
+               var10000 = $result;
                break;
             } catch (TimeoutCancellationException var13) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
@@ -246,7 +251,7 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       d1 = "\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u00060\u0005H\n\u00a2\u0006\u0002\b\u0007",
       d2 = {"<anonymous>", "", "A", "R", "it", "Lkotlin/Function1;", "Ljava/util/concurrent/CompletableFuture;", "invoke"}
    )
-   static final class callFuture$2$1<A, R> extends Lambda<Unit> implements Function1<Function1<? super A, ? extends CompletableFuture<R>>, Unit> {
+   static final class callFuture$2$1<A, R> extends Lambda implements Function1 {
       final A $value;
       final CompletableFuture<R> $f;
 
@@ -258,12 +263,18 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
 
       public final void invoke(@NotNull Function1<? super A, ? extends CompletableFuture<R>> it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         ((CompletableFuture)it.invoke(this.$value)).thenAccept(CallableDataPointMock.callFuture$2$1::invoke$lambda$0);
+         ((CompletableFuture)it.invoke(this.$value)).thenAccept(x$0 -> CallableDataPointMock.callFuture$2$1.invoke$lambda$0(this.$f, x$0));
       }
 
       private static final void invoke$lambda$0(CompletableFuture $f, Object r) {
          Intrinsics.checkNotNullParameter($f, "$f");
          $f.complete(r);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((Function1)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -341,14 +352,14 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
                Function2 var10001 = new CallableDataPointMock.invoke$result$1.$1(this.this$0, this.$argument, null);
                Continuation var10002 = this;
                this.label = 1;
-               var10000 = (Duration)TimeKt.withTimeout(var10000, var10001, var10002);
+               var10000 = TimeKt.withTimeout((Duration)var10000, var10001, var10002);
                if (var10000 == var7) {
                   return var7;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Duration)$result;
+               var10000 = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -407,14 +418,14 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
                   var10000 = future;
                   Continuation var10001 = this;
                   this.label = 1;
-                  var10000 = (CompletionStage)FutureKt.await(var10000, var10001);
+                  var10000 = FutureKt.await((CompletionStage)var10000, var10001);
                   if (var10000 == var3) {
                      return var3;
                   }
                   break;
                case 1:
                   ResultKt.throwOnFailure($result);
-                  var10000 = (CompletionStage)$result;
+                  var10000 = $result;
                   break;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -434,5 +445,10 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
             return ((CallableDataPointMock.invoke$result$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
          }
       }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

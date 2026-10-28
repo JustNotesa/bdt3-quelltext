@@ -34,4 +34,42 @@ public final class Bes3BctProtocol extends AbstractSimpleProtocol<BctQuery, BctR
       super(Bes3BctProtocol.$1.INSTANCE, simpleProtocolTransport, new Bes3BctProtocol.$2(BytesToBctResponseMapper.INSTANCE));
       Intrinsics.checkNotNullParameter(simpleProtocolTransport, "simpleProtocolTransport");
    }
+
+   // REKONSTRUIERT aus Bytecode (Bes3BctProtocol$$1: Kotlin-Funktionsreferenz BctQuery::bytes, fehlte im Decompilat)
+   static final class $1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 { // generisch im Original: Function1<BctQuery, byte[]>
+      public static final Bes3BctProtocol.$1 INSTANCE = new Bes3BctProtocol.$1();
+
+      $1() {
+         super(1, BctQuery.class, "bytes", "bytes()[B", 0);
+      }
+
+      @NotNull
+      public final byte[] invoke(@NotNull BctQuery p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.bytes();
+      }
+
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke((BctQuery)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (Bes3BctProtocol$$2: gebundene Funktionsreferenz BytesToBctResponseMapper::map)
+   static final class $2 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 { // generisch im Original: Function1<byte[], BctResponse>
+      $2(Object receiver) {
+         super(1, receiver, BytesToBctResponseMapper.class, "map", "map([B)Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", 0);
+      }
+
+      @NotNull
+      public final BctResponse invoke(@NotNull byte[] p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((BytesToBctResponseMapper)this.receiver).map(p0);
+      }
+
+      @Override
+      public Object invoke(Object p1) {
+         return this.invoke((byte[])p1);
+      }
+   }
 }

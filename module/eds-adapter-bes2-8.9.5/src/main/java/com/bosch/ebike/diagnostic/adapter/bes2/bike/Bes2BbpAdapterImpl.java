@@ -594,7 +594,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                   ResultKt.throwOnFailure($result);
                   byte[] var16 = (byte[])((Either)$result)
                      .observeLeft(EitherUtils.log(LOGGER, "error getting battery code part " + it))
-                     .mapRight(Bes2BbpAdapterImpl::readBatteryCodeMy18$lambda$2$lambda$1$lambda$0)
+                     .mapRight(lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeMy18$lambda$2$lambda$1$lambda$0((kotlin.reflect.KProperty1)Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1.INSTANCE, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult)lp$0))
                      .orElse(null);
                   if (var16 == null) {
                      var10000 = null;
@@ -644,7 +644,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
             byte[] var33 = (byte[])((Either)var37)
                .observeLeft(EitherUtils.log(LOGGER, "error getting battery code part " + var30))
-               .mapRight(Bes2BbpAdapterImpl::readBatteryCodeMy18$lambda$2$lambda$1$lambda$0)
+               .mapRight(lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeMy18$lambda$2$lambda$1$lambda$0((kotlin.reflect.KProperty1)Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1.INSTANCE, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult)lp$0))
                .orElse(null);
             if (var33 == null) {
                var10000 = null;
@@ -744,7 +744,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       }
 
       KEitherUtilsKt.flattenAsList((Iterable & List)destination$iv$iv)
-         .handle(Bes2BbpAdapterImpl::readBatteryCodeLegacy$lambda$4, Bes2BbpAdapterImpl::readBatteryCodeLegacy$lambda$6);
+         .handle(lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeLegacy$lambda$4(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeLegacy$lambda$6(this, (java.util.List)lp$0));
       return Unit.INSTANCE;
    }
 
@@ -876,9 +876,9 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                Object nextValue$iv;
                do {
                   prevValue$iv = $this$update$iv.getValue();
-                  nextValue$iv = ((Number)prevValue$iv).intValue();
+                  int it$iv = ((Number)prevValue$iv).intValue();
                   int $i$a$$update$Bes2BbpAdapterImpl$doFblIdentificationReading$2 = 0;
-                  nextValue$iv = Boxing.boxInt(nextValue$iv + 3);
+                  nextValue$iv = Boxing.boxInt(it$iv + 3);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                UdsDataPointMapping var10002 = this.getFblComponentTypeMapping();
@@ -1224,6 +1224,21 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return Bes2BbpAdapterImpl.access$readBatteryCodeMy18(this.this$0, this);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: fehlende Kotlin-Property-Referenz StatisticComponentCodeResult::code (PropertyReference1Impl)
+   static final class readBatteryCodeMy18$batteryCode$1$1$1 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1 INSTANCE = new Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1();
+
+      readBatteryCodeMy18$batteryCode$1$1$1() {
+         super(com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult.class, "code", "getCode()[B", 0);
+      }
+
+      @org.jetbrains.annotations.Nullable
+      @Override
+      public Object get(@org.jetbrains.annotations.Nullable Object receiver) {
+         return ((com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult)receiver).getCode();
       }
    }
 }

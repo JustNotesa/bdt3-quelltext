@@ -209,7 +209,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          DriveUnit.INSTANCE.getDataPoints().getAverageRiderCadence(),
          DriveUnit.INSTANCE.getDataPoints().getSoftwareVersion()
       };
-      this.rideStatistics = BusFlowKt.busFlow(var10001, CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.rideStatistics$1(this, null));
+      this.rideStatistics = BusFlowKt.busFlow(var10001, (List)CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.rideStatistics$1(this, null));
       var10001 = this.bus;
       var4 = new DataPoint[]{
          DriveUnit.INSTANCE.getDataPoints().getConnectedState(),
@@ -217,7 +217,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfiguration(),
          DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfigurationOem()
       };
-      this.assistModeConfiguration = BusFlowKt.busFlow(var10001, CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.assistModeConfiguration$1(this, null));
+      this.assistModeConfiguration = BusFlowKt.busFlow(var10001, (List)CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.assistModeConfiguration$1(this, null));
    }
 
    @NotNull
@@ -257,7 +257,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          brcDps.getTimeZone(),
          brcDps.getUnits()
       };
-      Flow otherDependencies = BusFlowKt.busFlow(var10000, CollectionsKt.listOf(var6), new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1(null));
+      Flow otherDependencies = BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var6), new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1(null));
       return FlowKt.combine(
          this.bikeInformationService.getBikeConnectedAndReadOut(),
          FlowKt.debounce(userRole, 100L),
@@ -306,7 +306,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new SystemDetailsSourceBes3$special$$inlined$map$1($this$unsafeTransform$iv$iv);
+      return (Flow)new SystemDetailsSourceBes3$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
@@ -316,7 +316,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new SystemDetailsSourceBes3$special$$inlined$map$2($this$unsafeTransform$iv$iv);
+      return (Flow)new SystemDetailsSourceBes3$special$$inlined$map$2($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
@@ -331,12 +331,12 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          DriveUnit.INSTANCE.getDataPoints().getPowerOnTime(),
          DriveUnit.INSTANCE.getDataPoints().getPowerOnTimeWithMotorSupport()
       };
-      return BusFlowKt.busFlow(var10000, CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.generalStatistics$1(this, null));
+      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.generalStatistics$1(this, null));
    }
 
    @NotNull
    @Override
-   public Flow<RideStatisticsDataBes3> getRideStatistics() {
+   public Flow getRideStatistics() {
       return this.rideStatistics;
    }
 
@@ -381,7 +381,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          RemoteControl.INSTANCE.getDataPoints().getFeaturePropertiesRelease2(),
          DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus()
       };
-      return BusFlowKt.busFlow(var10000, CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.dependencyList$1(this, null));
+      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.dependencyList$1(this, null));
    }
 
    @Override
@@ -525,7 +525,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    )
    static final class assistModeChart$1
       extends SuspendLambda
-      implements Function4<AssistModeStatisticsNullable, List<? extends IbdAssistMode>, List<? extends IbdAssistMode>, Continuation<? super List<? extends AssistModeChartData>>, Object> {
+      implements Function4<AssistModeStatisticsNullable, List<IbdAssistMode>, List<IbdAssistMode>, Continuation<? super List<? extends AssistModeChartData>>, Object> {
       int label;
       Object L$0;
       Object L$1;
@@ -673,7 +673,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SystemDetailsSourceBes3.assistModeChart$2 var3 = new SystemDetailsSourceBes3.assistModeChart$2($completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -723,7 +723,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.assistModeChart$bduInApplication$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.assistModeChart$bduInApplication$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -750,7 +750,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    )
    static final class assistModeChart$offAssistMode$1
       extends SuspendLambda
-      implements Function3<Boolean, Set<? extends IbdAssistMode>, Continuation<? super Pair<? extends Boolean, ? extends Set<? extends IbdAssistMode>>>, Object> {
+      implements Function3<Boolean, Set<IbdAssistMode>, Continuation<? super Pair<Boolean, ? extends Set<IbdAssistMode>>>, Object> {
       int label;
       boolean Z$0;
       Object L$0;
@@ -780,6 +780,11 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          var4.Z$0 = p1;
          var4.L$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(Boolean p1, Set<IbdAssistMode> p2, Continuation<? super Pair<Boolean, ? extends Set<IbdAssistMode>>> p3) {
+         return this.invoke(p1.booleanValue(), p2, p3);
       }
    }
 
@@ -812,7 +817,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    )
    static final class assistModeChart$offAssistMode$2
       extends SuspendLambda
-      implements Function3<FlowCollector<? super AssistModeStatisticsNullable>, Pair<? extends Boolean, ? extends Set<? extends IbdAssistMode>>, Continuation<? super Unit>, Object> {
+      implements Function3<FlowCollector<? super AssistModeStatisticsNullable>, Pair<Boolean, ? extends Set<IbdAssistMode>>, Continuation<? super Unit>, Object> {
       int label;
       private Object L$0;
       Object L$1;
@@ -974,7 +979,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.assistModeConfiguration$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.assistModeConfiguration$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -999,7 +1004,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/bike/data/IbdAssistMode;", "Lkotlinx/coroutines/CoroutineScope;"}
    )
-   static final class assistModes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Set<? extends IbdAssistMode>>, Object> {
+   static final class assistModes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Set<IbdAssistMode>>, Object> {
       int label;
       final SystemDetailsSourceBes3 this$0;
 
@@ -1029,7 +1034,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.assistModes$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.assistModes$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1102,7 +1107,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.dependencyList$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.dependencyList$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1168,7 +1173,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.generalStatistics$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.generalStatistics$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1251,7 +1256,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.rideStatistics$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.rideStatistics$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1636,6 +1641,11 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          return var5.invokeSuspend(Unit.INSTANCE);
       }
 
+      @Override
+      public final Object invoke(Boolean p1, RoleType p2, Unit p3, Continuation<? super List<? extends DiagnosticDetail<?>>> p4) {
+         return this.invoke(p1.booleanValue(), p2, p3, p4);
+      }
+
       @Metadata(
          mv = {1, 7, 1},
          k = 3,
@@ -1747,7 +1757,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1($completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1($completion);
       }
 
       @Nullable
@@ -1797,7 +1807,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new SystemDetailsSourceBes3.systemDetailsFlow$userRole$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new SystemDetailsSourceBes3.systemDetailsFlow$userRole$1(this.this$0, $completion);
       }
 
       @Nullable

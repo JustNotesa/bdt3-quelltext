@@ -129,7 +129,7 @@ public final class Bes3DiagnosticOverviewComponent implements DiagnosticOverview
       this.removeAction = removeAction;
       this.productCode = productCode;
       this.productName = productName;
-      this.runtimeStates = runtimeStates;
+      this.runtimeStates = (List)runtimeStates;
       this.issues = issues;
       this.updateAvailable = updateAvailable;
       this.serialNumber = serialNumber;
@@ -186,7 +186,7 @@ public final class Bes3DiagnosticOverviewComponent implements DiagnosticOverview
 
    @NotNull
    @Override
-   public List<BikeComponentIssue> getIssues() {
+   public List getIssues() {
       return this.issues;
    }
 

@@ -98,7 +98,7 @@ public final class Cff2Container extends AbstractCffContainer {
       Intrinsics.checkNotNullParameter(repr, "repr");
       Intrinsics.checkNotNullParameter(absVariantInfo, "absVariantInfo");
       this.repr = repr;
-      this.absVariantInfo = absVariantInfo;
+      this.absVariantInfo = (Map<AbsMetaInfo, BasVariantInfo>)(Map)absVariantInfo;
    }
 
    @NotNull
@@ -211,6 +211,9 @@ public final class Cff2Container extends AbstractCffContainer {
          var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Companion, var68, 4)).getInt());
       }
 
+      int var124;
+      boolean var127;
+      List var129;
       byte[] var134;
       String var10006;
       byte[] var10007;
@@ -427,11 +430,11 @@ public final class Cff2Container extends AbstractCffContainer {
             SequencesKt.mapNotNull(
                SequencesKt.map(
                   SequencesKt.filter(
-                     SequencesKt.flatMapIterable(var4, Cff2Container.Companion.getAbsIds$1.INSTANCE), Cff2Container.Companion.getAbsIds$2.INSTANCE
+                     SequencesKt.flatMapIterable(var4, getAbsIds$1.INSTANCE), getAbsIds$2.INSTANCE
                   ),
-                  Cff2Container.Companion.getAbsIds$3.INSTANCE
+                  getAbsIds$3.INSTANCE
                ),
-               Cff2Container.Companion.getAbsIds$4.INSTANCE
+               getAbsIds$4.INSTANCE
             )
          );
       }
@@ -442,10 +445,21 @@ public final class Cff2Container extends AbstractCffContainer {
          return var10000;
       }
 
+      @SuppressWarnings("unchecked")
+      private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+         throw (E)e;
+      }
+
       private final byte[] decodeHex(String $this$decodeHex, int len) {
          String var10000 = $this$decodeHex.substring(2);
          Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).substring(startIndex)");
-         byte[] var3 = Hex.decodeHex(StringsKt.padStart(var10000, 2 * len, '0'));
+         byte[] var3;
+         try {
+            var3 = Hex.decodeHex(StringsKt.padStart(var10000, 2 * len, '0'));
+         } catch (org.apache.commons.codec.DecoderException $e) {
+            // Kotlin: geprüfte Ausnahme unverändert weiterwerfen
+            throw Cff2Container.Companion.<RuntimeException>sneakyThrow($e);
+         }
          Intrinsics.checkNotNullExpressionValue(var3, "decodeHex(substring(2).padStart(2 * len, '0'))");
          return var3;
       }
@@ -577,7 +591,7 @@ public final class Cff2Container extends AbstractCffContainer {
          }
 
          @Nullable
-         public final AbsMetaInfo invoke(@NotNull Pair<String, ? extends DataType> var1) {
+         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> var1) {
             Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
             String parId = (String)var1.component1();
             DataType it = (DataType)var1.component2();
@@ -720,6 +734,9 @@ public final class Cff2Container extends AbstractCffContainer {
             var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, var55, 4)).getInt());
          }
 
+         int var91;
+         boolean var94;
+         List var96;
          byte[] var100;
          String var10006;
          byte[] var10007;

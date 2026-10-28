@@ -105,14 +105,14 @@ public final class ReportData {
       Intrinsics.checkNotNullParameter(assistModes, "assistModes");
       Intrinsics.checkNotNullParameter(assistModeChart, "assistModeChart");
       Intrinsics.checkNotNullParameter(dependencyList, "dependencyList");
-      this.systemDataList = systemDataList;
+      this.systemDataList = (List)systemDataList;
       this.componentDataList = componentDataList;
       this.assistModes = assistModes;
       this.generalStatistics = generalStatistics;
       this.rideStatistics = rideStatistics;
-      this.assistModeChart = assistModeChart;
+      this.assistModeChart = (List)assistModeChart;
       this.assistModeConfiguration = assistModeConfiguration;
-      this.dependencyList = dependencyList;
+      this.dependencyList = (List)dependencyList;
    }
 
    @NotNull

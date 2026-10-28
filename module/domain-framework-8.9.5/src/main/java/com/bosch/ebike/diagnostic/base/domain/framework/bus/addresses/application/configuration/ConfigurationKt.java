@@ -28,7 +28,7 @@ public final class ConfigurationKt {
 
    @NotNull
    public static final Configuration GetConfiguration(long id) {
-      Object var10000 = configurationAddresses.computeIfAbsent(id, ConfigurationKt::GetConfiguration$lambda$0);
+      Object var10000 = configurationAddresses.computeIfAbsent(id, x$0 -> ConfigurationKt.GetConfiguration$lambda$0(id, (Long)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "configurationAddresses.c\u2026id) { Configuration(id) }");
       return (Configuration)var10000;
    }

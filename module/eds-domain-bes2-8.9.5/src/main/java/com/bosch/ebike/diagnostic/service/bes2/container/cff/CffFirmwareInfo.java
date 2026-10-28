@@ -59,7 +59,7 @@ public final class CffFirmwareInfo extends CffBinaryInfo {
       List<? extends Bes2ComponentType> compatibilities
    ) {
       super(fileName, minimumRequiredSoftwareVersion, softwareVersion, checksum, isEncrypted, blockSizes, cryptoInfo, null);
-      this.compatibilities = compatibilities;
+      this.compatibilities = (List<Bes2ComponentType>)(List)compatibilities;
    }
 
    public final boolean isCompatible(@NotNull Bes2ComponentType type) {

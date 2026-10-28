@@ -31,10 +31,9 @@ public final class ServiceInspectionServices extends ServicesInitializer {
    public ServiceInspectionServices(
       @NotNull ServiceInspectionService service, @NotNull ServiceInspectionSourceBes2 bes2Source, @NotNull ServiceInspectionSourceBes3 bes3Source
    ) {
+      super(CollectionsKt.listOf(new AbstractService[]{service, bes2Source, bes3Source}));
       Intrinsics.checkNotNullParameter(service, "service");
       Intrinsics.checkNotNullParameter(bes2Source, "bes2Source");
       Intrinsics.checkNotNullParameter(bes3Source, "bes3Source");
-      AbstractService[] var4 = new AbstractService[]{service, bes2Source, bes3Source};
-      super(CollectionsKt.listOf(var4));
    }
 }

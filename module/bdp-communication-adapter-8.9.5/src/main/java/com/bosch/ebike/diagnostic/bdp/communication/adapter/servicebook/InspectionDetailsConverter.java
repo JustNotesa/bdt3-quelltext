@@ -127,7 +127,8 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
       var destination$iv$iv = new ArrayList($this$map$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$mapTo$iv$iv.entrySet()) {
+      for (Object item$iv$iv0 : $this$mapTo$iv$iv.entrySet()) {
+         Entry item$iv$iv = (Entry)item$iv$iv0;
          Entry entry = item$iv$iv;
          Collection var19 = destination$iv$iv;
          int $i$a$$map$InspectionDetailsConverter$toObcDetails$inspections$1 = 0;

@@ -203,7 +203,7 @@ public final class BoschBleDeviceParticipant extends BleDeviceParticipant {
       this.addDataPointToBulkReadQueue(methods.getBleCentralGetBoschDeviceInformationService());
       this.getBus()
          .rpcAsyncNative(methods.getBleCentralGetBoschDeviceInformationService().getNativeAsync(), this.getBleIdentifier())
-         .whenCompleteAsync(BoschBleDeviceParticipant::readInfoForConnectedBleDevice$lambda$1, this.getExecutorService());
+         .whenCompleteAsync((lp$0, lp$1) -> BoschBleDeviceParticipant.readInfoForConnectedBleDevice$lambda$1(this, methods, lp$0, lp$1), this.getExecutorService());
    }
 
    @Override
@@ -227,7 +227,7 @@ public final class BoschBleDeviceParticipant extends BleDeviceParticipant {
       LOGGER.debug("getBoschDeviceInformationService done: {} ({})", r, this$0.getBase().getId());
       r.handle(
          EitherUtils.log(LOGGER, "error getting bosch device information (" + this$0.getBase().getId() + ")"),
-         BoschBleDeviceParticipant::readInfoForConnectedBleDevice$lambda$1$lambda$0
+         lp$0 -> BoschBleDeviceParticipant.readInfoForConnectedBleDevice$lambda$1$lambda$0(this$0, (com.bosch.ebike.bes3.messagebus.BleBoschDeviceInformationServiceNullable)lp$0)
       );
       this$0.removeDataPointFromBulkReadQueue($methods.getBleCentralGetBoschDeviceInformationService());
    }

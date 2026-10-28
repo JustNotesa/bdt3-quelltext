@@ -91,6 +91,28 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class IbdBikeUpdateServiceBes3 extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
+
    @NotNull
    public static final IbdBikeUpdateServiceBes3.Companion Companion = new IbdBikeUpdateServiceBes3.Companion(null);
    @NotNull
@@ -103,8 +125,7 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
 
    @Inject
    private IbdBikeUpdateServiceBes3(Bes3BrcAdapter brcAdapter, Bes3IbdUpdateFacade bes3IbdUpdateFacade) {
-      IService[] var3 = new IService[]{brcAdapter, bes3IbdUpdateFacade};
-      super(CollectionsKt.listOf(var3));
+      super(CollectionsKt.listOf(new IService[]{brcAdapter, bes3IbdUpdateFacade}));
       this.brcAdapter = brcAdapter;
       this.bes3IbdUpdateFacade = bes3IbdUpdateFacade;
    }
@@ -334,7 +355,7 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          IbdBikeUpdateServiceBes3.doInit$1 var3 = new IbdBikeUpdateServiceBes3.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

@@ -334,7 +334,7 @@ public final class BduAssistModeReader {
             }
          }
 
-         var7 = var7.and((Either)var10000).mapRight(BduAssistModeReader::getAssistModes$lambda$1);
+         var7 = var7.and((Either)var10000).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$1((kotlin.Pair)lp$0));
          $continuation.L$0 = var7;
          $continuation.L$1 = null;
          $continuation.label = 3;
@@ -344,7 +344,7 @@ public final class BduAssistModeReader {
          }
       }
 
-      Either result = var7.and((Either)var10000).mapRight(BduAssistModeReader::getAssistModes$lambda$3);
+      Either result = var7.and((Either)var10000).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$3((kotlin.Pair)lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return result;
    }
@@ -470,7 +470,7 @@ public final class BduAssistModeReader {
    )
    static final class getAssistModes$activeAmsDeferred$1
       extends SuspendLambda
-      implements Function2<CoroutineScope, Continuation<? super Either<ErrorResult, List<? extends String>>>, Object> {
+      implements Function2<Object, Object, Object> {
       int label;
       final BduAssistModeReader this$0;
       final boolean $inForeground;
@@ -493,7 +493,7 @@ public final class BduAssistModeReader {
                boolean var10001 = this.$inForeground;
                Continuation var10002 = this;
                this.label = 1;
-               var10000 = (BikeStateImpl)var10000.forceUpdate(var10001, var10002);
+               var10000 = ((BikeStateImpl)var10000).forceUpdate(var10001, var10002);
                if (var10000 == var2) {
                   return var2;
                }
@@ -511,13 +511,18 @@ public final class BduAssistModeReader {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BduAssistModeReader.getAssistModes$activeAmsDeferred$1(this.this$0, this.$inForeground, $completion);
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, List<String>>> p2) {
          return ((BduAssistModeReader.getAssistModes$activeAmsDeferred$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2) {
+         return this.invoke(((kotlinx.coroutines.CoroutineScope)p1), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -549,7 +554,7 @@ public final class BduAssistModeReader {
    )
    static final class getAssistModes$assistModesLower$1
       extends SuspendLambda
-      implements Function2<CoroutineScope, Continuation<? super Either<ErrorResult, List<? extends Triple<? extends ApplicationIdentifier, ? extends AssistModeInformation, ? extends Integer>>>>, Object> {
+      implements Function2<Object, Object, Object> {
       int label;
       final BduAssistModeReader this$0;
       final boolean $inForeground;
@@ -609,7 +614,7 @@ public final class BduAssistModeReader {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BduAssistModeReader.getAssistModes$assistModesLower$1(this.this$0, this.$inForeground, $completion);
       }
 
@@ -619,6 +624,11 @@ public final class BduAssistModeReader {
          @Nullable Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> p2
       ) {
          return ((BduAssistModeReader.getAssistModes$assistModesLower$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2) {
+         return this.invoke(((kotlinx.coroutines.CoroutineScope)p1), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -650,7 +660,7 @@ public final class BduAssistModeReader {
    )
    static final class getAssistModes$assistModesUpper$1
       extends SuspendLambda
-      implements Function2<CoroutineScope, Continuation<? super Either<ErrorResult, List<? extends Triple<? extends ApplicationIdentifier, ? extends AssistModeInformation, ? extends Integer>>>>, Object> {
+      implements Function2<Object, Object, Object> {
       int label;
       final BduAssistModeReader this$0;
       final boolean $inForeground;
@@ -710,7 +720,7 @@ public final class BduAssistModeReader {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BduAssistModeReader.getAssistModes$assistModesUpper$1(this.this$0, this.$inForeground, $completion);
       }
 
@@ -720,6 +730,11 @@ public final class BduAssistModeReader {
          @Nullable Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> p2
       ) {
          return ((BduAssistModeReader.getAssistModes$assistModesUpper$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2) {
+         return this.invoke(((kotlinx.coroutines.CoroutineScope)p1), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -810,7 +825,7 @@ public final class BduAssistModeReader {
                boolean var10002 = this.$inForeground;
                Continuation var10003 = this;
                this.label = 1;
-               var10000 = (BduAssistModeReader)BduAssistModeReader.access$getAssistModeInformation(var10000, var10001, var10002, var10003);
+               var10000 = BduAssistModeReader.access$getAssistModeInformation((BduAssistModeReader)var10000, var10001, var10002, var10003);
                if (var10000 == var2) {
                   return var2;
                }
@@ -828,7 +843,7 @@ public final class BduAssistModeReader {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BduAssistModeReader.getDetails$2$info$1(this.this$0, this.$applicationIdentifier, this.$inForeground, $completion);
       }
 
@@ -889,7 +904,7 @@ public final class BduAssistModeReader {
                boolean var10002 = this.$inForeground;
                Continuation var10003 = this;
                this.label = 1;
-               var10000 = (BduAssistModeReader)BduAssistModeReader.access$getAssistModeStrength(var10000, var10001, var10002, var10003);
+               var10000 = BduAssistModeReader.access$getAssistModeStrength((BduAssistModeReader)var10000, var10001, var10002, var10003);
                if (var10000 == var2) {
                   return var2;
                }
@@ -907,7 +922,7 @@ public final class BduAssistModeReader {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BduAssistModeReader.getDetails$2$strength$1(this.this$0, this.$applicationIdentifier, this.$inForeground, $completion);
       }
 

@@ -54,8 +54,7 @@ public final class DiagnosticDetailsService extends AbstractService {
 
    @Inject
    private DiagnosticDetailsService(DiagnosticDetailsSourceBes2 bes2, DiagnosticDetailsSourceBes3 bes3, GenerationService generation) {
-      IService[] var4 = new IService[]{bes2, bes3, generation};
-      super(CollectionsKt.listOf(var4));
+      super(CollectionsKt.listOf(new IService[]{bes2, bes3, generation}));
       this.bes2 = bes2;
       this.bes3 = bes3;
       this.generation = generation;

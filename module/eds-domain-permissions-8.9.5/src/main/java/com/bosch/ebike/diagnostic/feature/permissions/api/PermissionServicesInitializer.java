@@ -43,9 +43,14 @@ public final class PermissionServicesInitializer extends ServicesInitializer {
       TokenPermissionSource tokenPermissionSource,
       PermissionsService permissionsService
    ) {
+      super(init$args$0(donglePermissionSource, ibdLicensePermissionSource, obcPermissionSource, tokenPermissionSource, permissionsService));
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(DonglePermissionSource donglePermissionSource, IbdLicensePermissionSource ibdLicensePermissionSource, ObcPermissionSource obcPermissionSource, TokenPermissionSource tokenPermissionSource, PermissionsService permissionsService) {
       AbstractService[] var6 = new AbstractService[]{
          donglePermissionSource, ibdLicensePermissionSource, obcPermissionSource, tokenPermissionSource, permissionsService
       };
-      super(CollectionsKt.listOf(var6));
+      return (T)(CollectionsKt.listOf(var6));
    }
 }

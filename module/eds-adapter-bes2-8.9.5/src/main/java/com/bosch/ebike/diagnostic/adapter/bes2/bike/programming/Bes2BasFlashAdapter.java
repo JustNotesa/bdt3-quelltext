@@ -143,7 +143,7 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Object var17 = var14.mapRight(Bes2BasFlashAdapter::initializeComponent$lambda$0).orElseGet(Bes2BasFlashAdapter::initializeComponent$lambda$1);
+            Object var17 = var14.mapRight(lp$0 -> Bes2BasFlashAdapter.initializeComponent$lambda$0((com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentContext)lp$0)).orElseGet(lp$0 -> Bes2BasFlashAdapter.initializeComponent$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0));
             Intrinsics.checkNotNullExpressionValue(var17, "gateway.readPriority(bas\u2026nentContext.UNSPECIFIED }");
             var5.context = (Bes2ComponentContext)var17;
             if (this.context != Bes2ComponentContext.BOOTLOADER) {
@@ -232,6 +232,8 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
       }
 
       Object var10000;
+      Either var39;
+      Either var41;
       label98: {
          Object var12;
          label105: {
@@ -242,7 +244,7 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                         Object $result = $continuation.result;
                         var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                         switch ($continuation.label) {
-                           case 0:
+                           case 0: {
                               ResultKt.throwOnFailure($result);
                               LOGGER.info("Download firmware for {}", Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName());
                               $continuation.L$0 = this;
@@ -253,12 +255,14 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                                  return var12;
                               }
                               break;
-                           case 1:
+                           }
+                           case 1: {
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
                               ResultKt.throwOnFailure($result);
                               var10000 = $result;
                               break;
+                           }
                            case 2: {
                               int $i$f$andThenKt = 0;
                               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
@@ -271,7 +275,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                            case 3: {
                               int $i$f$andThenKt = 0;
                               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
-                              int $i$f$andThenKt = 0;
                               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$1 = 0;
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
@@ -282,7 +285,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                            case 4: {
                               int $i$f$andThenKt = 0;
                               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
-                              int $i$f$andThenKt = 0;
                               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$2 = 0;
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
@@ -298,8 +300,9 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                               var10000 = $result;
                               break label98;
                            }
-                           default:
+                           default: {
                               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                           }
                         }
 
                         Either $this$andThenKt$iv = (Either)var10000;

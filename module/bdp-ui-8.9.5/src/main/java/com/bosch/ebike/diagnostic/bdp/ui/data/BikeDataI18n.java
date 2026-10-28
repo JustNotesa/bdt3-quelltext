@@ -405,24 +405,53 @@ public abstract class BikeDataI18n<POJO> {
          return this.getSharedProperties().notAvailable();
       }
 
-      return switch (value) {
-         case EConnectModuleReadiness readiness -> this.translate(readiness);
-         case SpeedSourceConfigurationEnum speedSource -> this.translate(speedSource);
-         case BikeCategoryEnum bikeCategory -> this.translate(bikeCategory);
-         case AlarmFeatureSetting alarmFeature -> this.translate(alarmFeature);
-         case PowerPortStatus powerPort -> this.translate(powerPort);
-         case UnitEnum unit -> this.translate(unit);
-         case InternalBatteryStatus internalBattery -> this.translate(internalBattery);
-         case TimeFormatEnum timeFormat -> this.translate(timeFormat);
-         case BikeLightConfigurationEnum bikeLightConfiguration -> this.translate(bikeLightConfiguration);
-         case StartAssistModePositionEnum startAssistModePosition -> this.translate(startAssistModePosition);
-         case MultiPurposePortStatus multiPurposePort -> this.translate(multiPurposePort);
-         case Number number -> this.translate(number);
-         case String text -> this.translate(text);
-         case Boolean bool -> this.translate(bool);
-         case UUID uuid -> this.translate(uuid);
-         default -> throw new IllegalArgumentException("functionality missing...");
-      };
+      java.util.Objects.requireNonNull(value);
+      if (value instanceof EConnectModuleReadiness readiness) {
+         return this.translate(readiness);
+      }
+      if (value instanceof SpeedSourceConfigurationEnum speedSource) {
+         return this.translate(speedSource);
+      }
+      if (value instanceof BikeCategoryEnum bikeCategory) {
+         return this.translate(bikeCategory);
+      }
+      if (value instanceof AlarmFeatureSetting alarmFeature) {
+         return this.translate(alarmFeature);
+      }
+      if (value instanceof PowerPortStatus powerPort) {
+         return this.translate(powerPort);
+      }
+      if (value instanceof UnitEnum unit) {
+         return this.translate(unit);
+      }
+      if (value instanceof InternalBatteryStatus internalBattery) {
+         return this.translate(internalBattery);
+      }
+      if (value instanceof TimeFormatEnum timeFormat) {
+         return this.translate(timeFormat);
+      }
+      if (value instanceof BikeLightConfigurationEnum bikeLightConfiguration) {
+         return this.translate(bikeLightConfiguration);
+      }
+      if (value instanceof StartAssistModePositionEnum startAssistModePosition) {
+         return this.translate(startAssistModePosition);
+      }
+      if (value instanceof MultiPurposePortStatus multiPurposePort) {
+         return this.translate(multiPurposePort);
+      }
+      if (value instanceof Number number) {
+         return this.translate(number);
+      }
+      if (value instanceof String text) {
+         return this.translate(text);
+      }
+      if (value instanceof Boolean bool) {
+         return this.translate(bool);
+      }
+      if (value instanceof UUID uuid) {
+         return this.translate(uuid);
+      }
+      throw new IllegalArgumentException("functionality missing...");
    }
 
    public <T> void setDetail(Detail<T> key, BdDetail<T> value) {

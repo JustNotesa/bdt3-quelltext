@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.base.domain.framework.datamodel.bike.messagebus;
 
+import kotlin.Unit;
 import com.bosch.ebike.bes3.messagebus.AlarmFeatureEnabledConfiguration;
 import com.bosch.ebike.bes3.messagebus.Certificate;
 import com.bosch.ebike.bes3.messagebus.CertificateNullable;
@@ -172,7 +173,15 @@ public final class MessageBusConversionsKt {
    @NotNull
    public static final CertificateNullable toCertificateFromHex(@NotNull String $this$toCertificateFromHex) {
       Intrinsics.checkNotNullParameter($this$toCertificateFromHex, "<this>");
-      ByteString byteString = ByteString.copyFrom(Hex.decodeHex($this$toCertificateFromHex));
+      // Kotlin kennt keine geprüften Ausnahmen: DecoderException unverändert weiterwerfen (sneakyThrow)
+      byte[] var1;
+      try {
+         var1 = Hex.decodeHex($this$toCertificateFromHex);
+      } catch (org.apache.commons.codec.DecoderException e) {
+         throw sneakyThrow(e);
+      }
+
+      ByteString byteString = ByteString.copyFrom(var1);
       Builder certificate = Certificate.newBuilder().setValue(byteString);
       CertificateNullable var10000 = CertificateNullable.newBuilder().setValue(certificate).build();
       Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(certificate).build()");
@@ -275,7 +284,7 @@ public final class MessageBusConversionsKt {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\n\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/messagebus/internal/Address;", "it", "", "invoke"}
    )
-   static final class shortToAddress$1 extends Lambda<Address> implements Function1<Short, Address> {
+   static final class shortToAddress$1 extends Lambda implements Function1 {
       public static final MessageBusConversionsKt.shortToAddress$1 INSTANCE = new MessageBusConversionsKt.shortToAddress$1();
 
       shortToAddress$1() {
@@ -286,5 +295,15 @@ public final class MessageBusConversionsKt {
       public final Address invoke(short it) {
          return Address.Companion.fromRawAddress$xj2QHRw(KotlinBruecke.UShort_constructor$impl(it));
       }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke(((Number)p1).shortValue());
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

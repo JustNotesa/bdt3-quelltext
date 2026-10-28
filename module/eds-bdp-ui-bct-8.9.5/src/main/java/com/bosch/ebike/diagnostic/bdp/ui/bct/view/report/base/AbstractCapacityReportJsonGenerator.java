@@ -227,7 +227,7 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
       InnerTable innerTableComponentLeft = new InnerTable();
       InnerTable innerTableComponentRight = new InnerTable();
       Intrinsics.checkNotNullExpressionValue(componentData, "componentData");
-      Map $this$forEach$iv = componentData;
+      Map<?, ?> $this$forEach$iv = componentData;
       int $i$f$forEach = 0;
 
       for (Entry element$iv : $this$forEach$iv.entrySet()) {

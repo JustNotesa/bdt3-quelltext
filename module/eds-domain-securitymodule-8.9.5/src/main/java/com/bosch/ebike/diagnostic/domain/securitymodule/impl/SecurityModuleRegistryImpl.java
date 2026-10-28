@@ -85,7 +85,7 @@ public final class SecurityModuleRegistryImpl implements SecurityModuleRegistry,
          SecurityModuleModule nextProvider = (SecurityModuleModule)element$iv;
          Either result = (Either)accumulator$iv;
          int $i$a$$fold$SecurityModuleRegistryImpl$get$1 = 0;
-         accumulator$iv = result.orElseTry(SecurityModuleRegistryImpl::get$lambda$2$lambda$1);
+         accumulator$iv = result.orElseTry(() -> SecurityModuleRegistryImpl.get$lambda$2$lambda$1(nextProvider));
       }
 
       Intrinsics.checkNotNullExpressionValue(accumulator$iv, "implementationsOrdered.f\u2026extProvider.get() }\n    }");

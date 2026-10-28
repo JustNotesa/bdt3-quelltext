@@ -118,7 +118,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       int retry;
       Either result;
       switch ($continuation.label) {
-         case 0:
+         case 0: {
             ResultKt.throwOnFailure($result);
             Either $this$andThenKt$iv = $this.checkDataConsistency(data);
             int $i$f$andThenKt = 0;
@@ -135,6 +135,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             Intrinsics.checkNotNullExpressionValue(var28, "left(ErrorResult())");
             result = var28;
             break;
+         }
          case 1: {
             int $i$f$andThenKt = 0;
             int $i$a$$andThenKt$Bes2UdsFlashAdapter$programComponent$2 = 0;
@@ -182,8 +183,9 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             result = (Either)$result;
             break;
          }
-         default:
+         default: {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
       }
 
       while (++retry <= 3 && result.isLeft()) {
@@ -752,6 +754,7 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
       }
 
       Object var10000;
+      Either var25;
       label62: {
          Object var14;
          label49: {

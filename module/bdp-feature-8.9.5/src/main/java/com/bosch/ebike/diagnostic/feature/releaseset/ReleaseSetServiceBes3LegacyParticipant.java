@@ -65,12 +65,12 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.impl, ReleaseSetServiceBes3LegacyParticipant::doInit$lambda$0);
+      this.afterInitialization(this.impl, () -> doInit$lambda$0(this));
    }
 
    private final ComponentUpdateCheck fromEither(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> $this$fromEither) {
       Either both = $this$fromEither.mapLeft(ReleaseSetServiceBes3LegacyParticipant::fromEither$lambda$1)
-         .mapRight(ReleaseSetServiceBes3LegacyParticipant::fromEither$lambda$3);
+         .mapRight(($a0) -> fromEither$lambda$3(this_fromEither, (List)$a0));
       Object var10000 = Either.fromEither(both);
       Intrinsics.checkNotNullExpressionValue(var10000, "fromEither(both)");
       return (ComponentUpdateCheck)var10000;
@@ -182,7 +182,7 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ReleaseSetServiceBes3LegacyParticipant.doInit$1$1 var3 = new ReleaseSetServiceBes3LegacyParticipant.doInit$1$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

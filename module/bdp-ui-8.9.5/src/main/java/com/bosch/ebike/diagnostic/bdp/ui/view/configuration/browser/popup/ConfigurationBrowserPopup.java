@@ -20,14 +20,12 @@ public class ConfigurationBrowserPopup extends BdViewPopup<ConfigurationBrowserP
       super(listener, popupPriority.getContext(), popupPriority.getPriority(), viewLoader);
       this.getPopup().getFullScreenProperty().set(true);
       this.getView().setOnDone(this::close);
-      switch (configuration) {
-         case ConfigurationBrowserPopupConfiguration.Production p:
+      java.util.Objects.requireNonNull(configuration);
+      if (configuration instanceof ConfigurationBrowserPopupConfiguration.Production p) {
             this.nameFilterProperty().set(p.initialLineFilter());
-            break;
-         case ConfigurationBrowserPopupConfiguration.RemoteConfigChange c:
+      } else if (configuration instanceof ConfigurationBrowserPopupConfiguration.RemoteConfigChange c) {
             this.getViewModel().setOfflineBike(c.bikeData(), c.bikeConfiguration());
-            break;
-         default:
+      } else {
             throw new IncompatibleClassChangeError();
       }
 

@@ -321,7 +321,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             Request.ReadRequest.toSuspend$1 var3 = new Request.ReadRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
@@ -569,7 +569,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             Request.RpcRequest.toSuspend$1 var3 = new Request.RpcRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;
@@ -821,7 +821,7 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             Request.WriteRequest.toSuspend$1 var3 = new Request.WriteRequest.toSuspend$1(this.this$0, $completion);
             var3.L$0 = value;
             return var3;

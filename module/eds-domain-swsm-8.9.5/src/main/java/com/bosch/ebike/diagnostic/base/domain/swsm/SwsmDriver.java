@@ -161,7 +161,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    @NotNull
    public final Either<ErrorResult, Boolean> isExpired() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(SwsmDriver::_get_isExpired_$lambda$0);
+      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_isExpired_$lambda$0(this, (SwSubstitutePkg)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026erParser.isExpired(pkg) }");
       return var10000;
    }
@@ -192,7 +192,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    @NotNull
    public final Either<ErrorResult, Bes3Certificate> getCertificate() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(SwsmDriver::_get_certificate_$lambda$3);
+      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_certificate_$lambda$3(this, (SwSubstitutePkg)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026ser.getCertificate(pkg) }");
       return var10000;
    }
@@ -208,7 +208,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getCertificateChain() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(SwsmDriver::getCertificateChain$lambda$5).mapRight(SwsmDriver::getCertificateChain$lambda$6);
+      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.getCertificateChain$lambda$5(this, (SwSubstitutePkg)x$0)).mapRight(SwsmDriver::getCertificateChain$lambda$6);
       Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg\n      .a\u2026Encoder().encode(certs) }");
       return var10000;
    }
@@ -217,7 +217,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
    @Override
    public Either<ErrorResult, byte[]> signEddsa(@NotNull byte[] msg) {
       Intrinsics.checkNotNullParameter(msg, "msg");
-      Either var10000 = this.getSwSubstitutePkg().andThen(SwsmDriver::signEddsa$lambda$7);
+      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.signEddsa$lambda$7(msg, (SwSubstitutePkg)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026enerateSignature())\n    }");
       return var10000;
    }

@@ -90,6 +90,19 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class HardwareDetailFormatter {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.FilterResult.values().length];
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.FilterResult.NOT_AVAILABLE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.FilterResult.NOT_APPLICABLE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.FilterResult.PASSED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final BdFormatter formatter;
    @NotNull

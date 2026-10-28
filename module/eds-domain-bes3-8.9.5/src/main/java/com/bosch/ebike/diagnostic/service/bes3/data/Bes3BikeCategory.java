@@ -104,7 +104,7 @@ public enum Bes3BikeCategory {
       public final Bes3BikeCategory ofMessageBus(@NotNull BikeCategoryEnum it) {
          Intrinsics.checkNotNullParameter(it, "it");
 
-         return switch (Bes3BikeCategory.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case 1 -> Bes3BikeCategory.BIKE_CATEGORY_NOT_CONFIGURED;
             case 2 -> Bes3BikeCategory.CITY;
             case 3 -> Bes3BikeCategory.TREKKING;
@@ -124,6 +124,30 @@ public enum Bes3BikeCategory {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CITY.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.TREKKING.ordinal()] = 3;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TOUR.ordinal()] = 4;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TRAIL.ordinal()] = 5;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.ROAD.ordinal()] = 6;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.GRAVEL.ordinal()] = 7;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.KIDS.ordinal()] = 8;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CARGO.ordinal()] = 9;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.FLEET.ordinal()] = 10;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.OTHERS.ordinal()] = 11;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.E_CARGO_LONG_TAIL.ordinal()] = 12;
+            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.UNRECOGNIZED.ordinal()] = 13;
+            $EnumSwitchMapping$0 = var0;
+         }
       }
    }
 }

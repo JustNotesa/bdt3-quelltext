@@ -102,6 +102,19 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService implements DiagnosticOverviewSource<DiagnosticOverviewComponentIdBes2> {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Bes2BikeInformationService bes2Bike;
    @NotNull
@@ -120,6 +133,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       @NotNull Bes2ProductNameService productNameService,
       @NotNull ReleaseSetServiceBes2 releaseSetService
    ) {
+      super(CollectionsKt.listOf(new Bes2CombiningBikeService[]{bes2Bike, releaseSetService}), display, motor, battery1, battery2, abs);
       Intrinsics.checkNotNullParameter(bes2Bike, "bes2Bike");
       Intrinsics.checkNotNullParameter(display, "display");
       Intrinsics.checkNotNullParameter(motor, "motor");
@@ -128,8 +142,6 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       Intrinsics.checkNotNullParameter(abs, "abs");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
       Intrinsics.checkNotNullParameter(releaseSetService, "releaseSetService");
-      Bes2CombiningBikeService[] var9 = new Bes2CombiningBikeService[]{bes2Bike, releaseSetService};
-      super(CollectionsKt.listOf(var9), display, motor, battery1, battery2, abs);
       this.bes2Bike = bes2Bike;
       this.productNameService = productNameService;
       this.releaseSetService = releaseSetService;
@@ -205,8 +217,8 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       Object var10000 = this.releaseSetService
          .getAvailableReleaseSets()
          .getValue()
-         .mapRight(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6)
-         .observeLeft(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$7)
+         .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6(component, (List)$a0))
+         .observeLeft(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$7((ComponentUpdateCheckStatus)$a0))
          .orElse(false);
       Intrinsics.checkNotNullExpressionValue(var10000, "releaseSetService.availa\u2026, it)\n    }.orElse(false)");
       return (Boolean)var10000;
@@ -327,7 +339,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
             int $i$a$$any$DiagnosticOverviewSourceBes2$checkIfUpdateIsAvailableForComponent$1$1 = 0;
             Object var10000 = ibdUpdateReleaseSetInfo.getWithoutSamegradesExceptComponentInBootloaderMode()
                .andThen(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$3)
-               .mapRight(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4)
+               .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4(component, (Map)$a0))
                .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Could not resolve release set info"))
                .orElse(false);
             Intrinsics.checkNotNullExpressionValue(var10000, "ibdUpdateReleaseSetInfo\n\u2026\n          .orElse(false)");

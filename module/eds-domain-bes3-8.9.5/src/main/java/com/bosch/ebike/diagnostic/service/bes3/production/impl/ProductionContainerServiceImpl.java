@@ -304,10 +304,10 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       Either var10000 = this.bus
          .rpcSync(Put.INSTANCE, fileHolder)
          .observeRight(data::setFileId)
-         .sequence(ProductionContainerServiceImpl::importProductionContainerDirect$lambda$1)
+         .sequence(() -> ProductionContainerServiceImpl.importProductionContainerDirect$lambda$1(this, absConfigData))
          .observeRight(data::setAbsConfigId)
-         .sequence(ProductionContainerServiceImpl::importProductionContainerDirect$lambda$2)
-         .mapRight(ProductionContainerServiceImpl::importProductionContainerDirect$lambda$3);
+         .sequence(() -> ProductionContainerServiceImpl.importProductionContainerDirect$lambda$2(this, data))
+         .mapRight(lp$0 -> ProductionContainerServiceImpl.importProductionContainerDirect$lambda$3(this, data, (Long)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(Database.Met\u2026iner(data)\n      id\n    }");
       return var10000;
    }
@@ -328,14 +328,14 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       this.containers.put(data.getDbId(), data);
       data.getFilePaths()
          .stream()
-         .map(ProductionContainerServiceImpl::loadProductionContainer$lambda$4)
-         .forEach(ProductionContainerServiceImpl::loadProductionContainer$lambda$5);
+         .map(lp$0 -> ProductionContainerServiceImpl.loadProductionContainer$lambda$4(this, data, lp$0))
+         .forEach(lp$0 -> ProductionContainerServiceImpl.loadProductionContainer$lambda$5(this, lp$0));
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, Stream<Resource>> getResourcesInContainer(long id) {
-      Either var10000 = this.getProductionContainerData(id).andThen(ProductionContainerServiceImpl::getResourcesInContainer$lambda$7);
+      Either var10000 = this.getProductionContainerData(id).andThen(lp$0 -> ProductionContainerServiceImpl.getResourcesInContainer$lambda$7(this, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getProductionContainerDa\u2026eamCollectDirect())\n    }");
       return var10000;
    }
@@ -460,7 +460,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    private final <T extends HasProductCode> Either<ErrorResult, Stream<T>> getDataForProductCode(
       Function<ProductionContainerData, Collection<T>> getter, long id, String productCode
    ) {
-      Either var10000 = this.getProductionContainerData(id).mapRight(ProductionContainerServiceImpl::getDataForProductCode$lambda$12);
+      Either var10000 = this.getProductionContainerData(id).mapRight(lp$0 -> ProductionContainerServiceImpl.getDataForProductCode$lambda$12(getter, productCode, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getProductionContainerDa\u2026ode).find()\n      }\n    }");
       return var10000;
    }
@@ -497,7 +497,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
 
    private final Either<ErrorResult, Firmware> getFirmwareForComponent(long id, IdentificationData bikeVersion) {
       String productCode = bikeVersion.getProductCode();
-      Either var10000 = this.getFirmwareData(id, productCode).andThen(ProductionContainerServiceImpl::getFirmwareForComponent$lambda$19);
+      Either var10000 = this.getFirmwareData(id, productCode).andThen(lp$0 -> ProductionContainerServiceImpl.getFirmwareForComponent$lambda$19(bikeVersion, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getFirmwareData(id, prod\u2026Version, firmwares)\n    }");
       return var10000;
    }
@@ -505,8 +505,8 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    private final Either<ErrorResult, Bootloader> getBootloaderForComponent(long id, IdentificationData bikeVersion) {
       String productCode = bikeVersion.getProductCode();
       Either var10000 = this.getBootloaderData(id, productCode)
-         .mapRight(ProductionContainerServiceImpl::getBootloaderForComponent$lambda$21)
-         .andThen(ProductionContainerServiceImpl::getBootloaderForComponent$lambda$22);
+         .mapRight(lp$0 -> ProductionContainerServiceImpl.getBootloaderForComponent$lambda$21(bikeVersion, lp$0))
+         .andThen(lp$0 -> ProductionContainerServiceImpl.getBootloaderForComponent$lambda$22(this, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getBootloaderData(id, pr\u2026nalResults(eithers)\n    }");
       return var10000;
    }
@@ -514,7 +514,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    private final Either<ErrorResult, Bootloader> getMatchingBootloaderFromOptionalResults(Stream<Either<ErrorResult, Bootloader>> eithers) {
       List rights = eithers.filter(Either::isRight).collect(Collectors.toList());
       if (rights.size() == 1) {
-         Either var5 = ((Either)rights.get(0)).mapRight(ProductionContainerServiceImpl::getMatchingBootloaderFromOptionalResults$lambda$23);
+         Either var5 = ((Either)rights.get(0)).mapRight(lp$0 -> ProductionContainerServiceImpl.getMatchingBootloaderFromOptionalResults$lambda$23((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Bootloader)lp$0));
          Intrinsics.checkNotNullExpressionValue(var5, "rights[0].mapRight { it }");
          return var5;
       } else if (rights.size() > 1) {
@@ -540,7 +540,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       };
       Stream apps = Stream.of(var6).map(ProductionContainerServiceImpl::getApplicationsForComponent$lambda$24);
       Either var10000 = ((Either)apps.collect(EitherUtils.streamCollectDirect()))
-         .mapRight(ProductionContainerServiceImpl::getApplicationsForComponent$lambda$25);
+         .mapRight(lp$0 -> ProductionContainerServiceImpl.getApplicationsForComponent$lambda$25((java.util.stream.Stream)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "apps.collect(EitherUtils\u2026unction.identity())\n    }");
       return var10000;
    }
@@ -550,11 +550,11 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    public Either<ErrorResult, ComponentResources> getResourcesForComponent(long id, @NotNull IdentificationData bikeVersion) {
       Intrinsics.checkNotNullParameter(bikeVersion, "bikeVersion");
       Either firmware = this.getFirmwareForComponent(id, bikeVersion).andThen(ProductionContainerServiceImpl::getResourcesForComponent$registerResource);
-      Either bootloader = this.getBootloaderForComponent(id, bikeVersion).andThen(ProductionContainerServiceImpl::getResourcesForComponent$lambda$28);
-      Either var10000 = this.getApplicationsForComponent(id, bikeVersion).andThen(ProductionContainerServiceImpl::getResourcesForComponent$lambda$29);
+      Either bootloader = this.getBootloaderForComponent(id, bikeVersion).andThen(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$lambda$28(this, id, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Bootloader)lp$0));
+      Either var10000 = this.getApplicationsForComponent(id, bikeVersion).andThen(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$lambda$29(this, id, (java.util.stream.Stream)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getApplicationsForCompon\u2026istCollectDirect())\n    }");
       Either applications = var10000;
-      var10000 = firmware.and(bootloader, applications).mapRight(ProductionContainerServiceImpl::getResourcesForComponent$lambda$30);
+      var10000 = firmware.and(bootloader, applications).mapRight(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$lambda$30((kotlin.Triple)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "firmware.and(bootloader,\u2026rst, second, third)\n    }");
       return var10000;
    }
@@ -568,8 +568,8 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       Intrinsics.checkNotNullParameter(configurationData, "configurationData");
       if (configurationData.size() <= this.settings.get(Setting.ConfigurationImportAndExportLimit).intValue()) {
          Either var5 = this.getProductionContainerData(productionContainerId)
-            .andThen(ProductionContainerServiceImpl::exportConfigurations$lambda$31)
-            .andThen(ProductionContainerServiceImpl::exportConfigurations$lambda$35);
+            .andThen(lp$0 -> ProductionContainerServiceImpl.exportConfigurations$lambda$31(this, lp$0))
+            .andThen(lp$0 -> ProductionContainerServiceImpl.exportConfigurations$lambda$35(path, this, configurationData, (byte[])lp$0));
          Intrinsics.checkNotNullExpressionValue(var5, "getProductionContainerDa\u2026n))\n          }\n        }");
          return var5;
       } else {
@@ -606,7 +606,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    @NotNull
    @Override
    public Either<ErrorResult, Unit> deleteProductionContainer(long id) {
-      Either var10000 = this.getProductionContainerData(id).andThen(ProductionContainerServiceImpl::deleteProductionContainer$lambda$39);
+      Either var10000 = this.getProductionContainerData(id).andThen(lp$0 -> ProductionContainerServiceImpl.deleteProductionContainer$lambda$39(this, id, lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getProductionContainerDa\u2026ods.Delete, data) }\n    }");
       return var10000;
    }
@@ -668,7 +668,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       return data.getFilePaths()
          .stream()
-         .map(ProductionContainerServiceImpl::getResourcesInContainer$lambda$7$lambda$6)
+         .map(lp$0 -> ProductionContainerServiceImpl.getResourcesInContainer$lambda$7$lambda$6(this$0, lp$0))
          .collect(EitherUtils.streamCollectDirect());
    }
 
@@ -677,7 +677,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    }
 
    private static final Either findProductionContainer$lambda$9(List it) {
-      return Either.fromOptional(it.stream().findAny().map(DatabaseObject::getDbId), ProductionContainerServiceImpl::findProductionContainer$lambda$9$lambda$8);
+      return Either.fromOptional(it.stream().findAny().map(DatabaseObject::getDbId), () -> ProductionContainerServiceImpl.findProductionContainer$lambda$9$lambda$8());
    }
 
    private static final Either loadContainerFileDataFromDb$lambda$10(ProductionContainerFile it) {
@@ -694,7 +694,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    private static final Stream getDataForProductCode$lambda$12(Function $getter, String $productCode, ProductionContainerData data) {
       Intrinsics.checkNotNullParameter($getter, "$getter");
       Intrinsics.checkNotNullParameter($productCode, "$productCode");
-      return ((Collection)$getter.apply(data)).stream().filter(ProductionContainerServiceImpl::getDataForProductCode$lambda$12$lambda$11);
+      return ((Collection)$getter.apply(data)).stream().filter(lp$0 -> ProductionContainerServiceImpl.getDataForProductCode$lambda$12$lambda$11($productCode, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.HasProductCode)lp$0));
    }
 
    private static final Collection getFirmwareData$lambda$13(ProductionContainerData data) {
@@ -741,7 +741,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
 
    private static final Stream getBootloaderForComponent$lambda$21(IdentificationData $bikeVersion, Stream firmwares) {
       Intrinsics.checkNotNullParameter($bikeVersion, "$bikeVersion");
-      return firmwares.map(ProductionContainerServiceImpl::getBootloaderForComponent$lambda$21$lambda$20);
+      return firmwares.map(lp$0 -> ProductionContainerServiceImpl.getBootloaderForComponent$lambda$21$lambda$20($bikeVersion, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Bootloader)lp$0));
    }
 
    private static final Either getBootloaderForComponent$lambda$22(ProductionContainerServiceImpl this$0, Stream eithers) {
@@ -780,7 +780,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       return var10000.<ProductionContainerServiceImpl.ProductionContainerResource, Resource>rpcSync(
             var10001, this$0.new ProductionContainerResource(this$0, (long)var10005, $id, var10007)
          )
-         .mapRight(ProductionContainerServiceImpl::getResourcesForComponent$registerResource$lambda$26);
+         .mapRight(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$registerResource$lambda$26(t, (com.bosch.ebike.diagnostic.common.common.file.Resource)lp$0));
    }
 
    private static final WithResource getResourcesForComponent$registerResourceNullable$lambda$27(WithResource it) {
@@ -797,7 +797,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
             int $i$a$$let$ProductionContainerServiceImpl$getResourcesForComponent$registerResourceNullable$1 = 0;
             var6 = getResourcesForComponent$registerResource(this$0, $id, p0);
             if (var6 != null) {
-               var6 = var6.mapRight(ProductionContainerServiceImpl::getResourcesForComponent$registerResourceNullable$lambda$27);
+               var6 = var6.mapRight(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$registerResourceNullable$lambda$27((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.ProductionContainer.WithResource)lp$0));
                break label16;
             }
          }
@@ -854,7 +854,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($fs, "$fs");
-      return ProductionContainerServiceImpl::exportConfigurations$lambda$35$lambda$34$lambda$33$lambda$32;
+      return () -> ProductionContainerServiceImpl.exportConfigurations$lambda$35$lambda$34$lambda$33$lambda$32(config, this$0, $fs);
    }
 
    private static final Either exportConfigurations$lambda$35$lambda$34(
@@ -872,7 +872,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       }
 
       return $configurationData.stream()
-         .map(ProductionContainerServiceImpl::exportConfigurations$lambda$35$lambda$34$lambda$33)
+         .map(lp$0 -> ProductionContainerServiceImpl.exportConfigurations$lambda$35$lambda$34$lambda$33(this$0, fs, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.ConfigurationData)lp$0))
          .collect(EitherUtils.chainCollect(Unit.INSTANCE));
    }
 
@@ -883,7 +883,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
 
       try {
          Files.write($path, data);
-         return this$0.zipFileHelper.withZipFileSystem($path, ProductionContainerServiceImpl::exportConfigurations$lambda$35$lambda$34);
+         return this$0.zipFileHelper.withZipFileSystem($path, lp$0 -> ProductionContainerServiceImpl.exportConfigurations$lambda$35$lambda$34(this$0, $path, $configurationData, lp$0));
       } catch (Exception exception) {
          try {
             Files.delete($path);
@@ -929,8 +929,8 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       Method var10001 = new DeleteById<>(AbsConfigData.class);
       Intrinsics.checkNotNullExpressionValue(absConfigId, "absConfigId");
       return var10000.rpcSync(var10001, absConfigId)
-         .sequence(ProductionContainerServiceImpl::deleteProductionContainer$lambda$39$lambda$37)
-         .sequence(ProductionContainerServiceImpl::deleteProductionContainer$lambda$39$lambda$38);
+         .sequence(() -> ProductionContainerServiceImpl.deleteProductionContainer$lambda$39$lambda$37(this$0, fileId))
+         .sequence(() -> ProductionContainerServiceImpl.deleteProductionContainer$lambda$39$lambda$38(this$0, data));
    }
 
    @JvmStatic
@@ -1164,7 +1164,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       public Either<ErrorResult, byte[]> getContents(int offset) {
          Either var10000 = this.getFileData()
             .mapRight(ByteArrayInputStream::new)
-            .mapRight(ProductionContainerServiceImpl.ProductionContainerResource::getContents$lambda$0);
+            .mapRight(lp$0 -> ProductionContainerServiceImpl.ProductionContainerResource.getContents$lambda$0(this, offset, lp$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "fileData.mapRight(::Byte\u2026ntainer), offset)\n      }");
          return var10000;
       }
@@ -1172,7 +1172,7 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       private final Either<ErrorResult, byte[]> getFileData() {
          Either var10000 = this.this$0
             .getProductionContainerData(this.dbId)
-            .andThen(ProductionContainerServiceImpl.ProductionContainerResource::_get_fileData_$lambda$1);
+            .andThen(lp$0 -> ProductionContainerServiceImpl.ProductionContainerResource._get_fileData_$lambda$1(this.this$0, lp$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "getProductionContainerDa\u2026container.fileId)\n      }");
          return var10000;
       }

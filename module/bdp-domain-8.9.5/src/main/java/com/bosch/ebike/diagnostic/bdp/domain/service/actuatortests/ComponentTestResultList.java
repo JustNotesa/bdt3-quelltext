@@ -45,9 +45,12 @@ public final class ComponentTestResultList {
    }
 
    public ComponentTestResultList(@NotNull ComponentTestResultList componentTestResultList) {
+      this(init$args(componentTestResultList));
+   }
+
+   private static List<ComponentTestResult> init$args(ComponentTestResultList componentTestResultList) {
       Intrinsics.checkNotNullParameter(componentTestResultList, "componentTestResultList");
       Iterable $this$map$iv = componentTestResultList.componentTestResults;
-      ComponentTestResultList var11 = this;
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -60,7 +63,7 @@ public final class ComponentTestResultList {
          var12.add(new ComponentTestResult(it));
       }
 
-      var11./* $VF: Unable to resugar constructor */<init>((List<ComponentTestResult>)destination$iv$iv);
+      return (List<ComponentTestResult>)destination$iv$iv;
    }
 
    @NotNull

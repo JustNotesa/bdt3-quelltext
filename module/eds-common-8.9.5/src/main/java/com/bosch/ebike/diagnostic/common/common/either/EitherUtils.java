@@ -59,7 +59,7 @@ public class EitherUtils {
          @Override
          public BiConsumer<Tracker<Either<LEFT, R2>>, Supplier<Either<LEFT, RIGHT>>> accumulator() {
             return (eitherTracker, eitherSupplier) -> eitherTracker.setValue(
-               eitherTracker.getValue().andThen(r1 -> ((Either)eitherSupplier.get()).mapRight(lift).mapRight(r2 -> join.apply((R2)r1, r2)))
+               eitherTracker.getValue().andThen(r1 -> ((Either)eitherSupplier.get()).mapRight(lift).mapRight(r2 -> join.apply((R2)r1, (R2)r2)))
             );
          }
 

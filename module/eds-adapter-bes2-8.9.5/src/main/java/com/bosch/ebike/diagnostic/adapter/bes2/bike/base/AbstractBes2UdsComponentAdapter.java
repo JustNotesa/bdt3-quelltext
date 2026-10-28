@@ -127,7 +127,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
 
             ResultKt.throwOnFailure($result);
             ((Either)$result)
-               .handle(AbstractBes2UdsComponentAdapter::doOnBes2BikeConnected$lambda$1, AbstractBes2UdsComponentAdapter::doOnBes2BikeConnected$lambda$2);
+               .handle(lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$1(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$2(this, (kotlin.Unit)lp$0));
             long var10000 = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
@@ -158,7 +158,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
          }
 
          ((Either)var7)
-            .handle(AbstractBes2UdsComponentAdapter::doOnBes2BikeConnected$lambda$1, AbstractBes2UdsComponentAdapter::doOnBes2BikeConnected$lambda$2);
+            .handle(lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$1(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$2(this, (kotlin.Unit)lp$0));
          long var8 = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
@@ -197,14 +197,14 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
    private static final void doOnBes2BikeConnected$lambda$1(AbstractBes2UdsComponentAdapter this$0, ErrorResult e) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       EitherUtils.log(AbstractService.Companion.getLOGGER(), e, "tester present failed", Level.DEBUG);
-      if (this$0.getConnectedState().getValue().getConnected()) {
+      if (((com.bosch.ebike.diagnostic.common.common.data.EConnectedState)this$0.getConnectedState().getValue()).getConnected()) {
          this$0.onComponentDisconnected();
       }
    }
 
    private static final void doOnBes2BikeConnected$lambda$2(AbstractBes2UdsComponentAdapter this$0, Unit it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      if (!this$0.getConnectedState().getValue().getConnected()) {
+      if (!((com.bosch.ebike.diagnostic.common.common.data.EConnectedState)this$0.getConnectedState().getValue()).getConnected()) {
          this$0.onComponentConnected(new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$3$1(this$0, null));
       }
    }
@@ -379,6 +379,24 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
          return ((AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: fehlende Kotlin-Property-Referenz AbstractBes2UdsComponentAdapter::testerPresentComponentDetectionJob (MutablePropertyReference0Impl)
+   static final class onBes2BikeDisconnected$1 extends kotlin.jvm.internal.MutablePropertyReference0Impl {
+      onBes2BikeDisconnected$1(Object receiver) {
+         super(receiver, AbstractBes2UdsComponentAdapter.class, "testerPresentComponentDetectionJob", "getTesterPresentComponentDetectionJob()Lkotlinx/coroutines/CompletableJob;", 0);
+      }
+
+      @org.jetbrains.annotations.Nullable
+      @Override
+      public Object get() {
+         return AbstractBes2UdsComponentAdapter.access$getTesterPresentComponentDetectionJob$p((AbstractBes2UdsComponentAdapter)this.receiver);
+      }
+
+      @Override
+      public void set(@org.jetbrains.annotations.Nullable Object value) {
+         AbstractBes2UdsComponentAdapter.access$setTesterPresentComponentDetectionJob$p((AbstractBes2UdsComponentAdapter)this.receiver, (kotlinx.coroutines.CompletableJob)value);
       }
    }
 }

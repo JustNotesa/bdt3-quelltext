@@ -136,6 +136,20 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class IbdBikeUpdateService extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final ReleaseSetServiceBes2 releaseSetsBes2;
    @NotNull
@@ -167,8 +181,7 @@ public final class IbdBikeUpdateService extends AbstractService {
       Bus bus,
       CommonFileSystem commonFileSystem
    ) {
-      IService[] var10 = new IService[]{releaseSetsBes2, releaseSetsBes3, ibdBikeUpdateServiceBes2, ibdBikeUpdateServiceBes3, generation};
-      super(CollectionsKt.listOf(var10));
+      super(CollectionsKt.listOf(new IService[]{releaseSetsBes2, releaseSetsBes3, ibdBikeUpdateServiceBes2, ibdBikeUpdateServiceBes3, generation}));
       this.releaseSetsBes2 = releaseSetsBes2;
       this.releaseSetsBes3 = releaseSetsBes3;
       this.ibdBikeUpdateServiceBes2 = ibdBikeUpdateServiceBes2;
@@ -187,7 +200,7 @@ public final class IbdBikeUpdateService extends AbstractService {
    @NotNull
    public final Flow<Either<ComponentUpdateCheckStatus, ? extends List<IbdUpdateReleaseSetInfo>>> getAvailableReleaseSets() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
+      int $i$f$flatMapLatest$1 = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new IbdBikeUpdateService$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -231,21 +244,21 @@ public final class IbdBikeUpdateService extends AbstractService {
    ) {
       Intrinsics.checkNotNullParameter(componentsUpdateInfos, "componentsUpdateInfos");
       Iterable $this$map$iv = componentsUpdateInfos.entrySet();
-      int $i$f$map = 0;
+      int $i$f$map$2 = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
+      int $i$f$mapTo$3 = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Entry entry = (Entry)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$IbdBikeUpdateService$downloadComponentArtefacts$1 = 0;
+         int $i$a$$map$IbdBikeUpdateService$downloadComponentArtefacts$1$4 = 0;
          ArrayList componentDownloadProgresses = new ArrayList();
-         ((List)entry.getValue())
+         ((List<IbdVersionInfo>)entry.getValue())
             .stream()
             .map(this::downloadArtifact)
             .collect(EitherUtils.listCollectDirect())
-            .handle(IbdBikeUpdateService::downloadComponentArtefacts$lambda$3$lambda$1, IbdBikeUpdateService::downloadComponentArtefacts$lambda$3$lambda$2);
+            .handle(($a0) -> downloadComponentArtefacts$lambda$3$lambda$1(entry, componentDownloadProgresses, (ErrorResult)$a0), ($a0) -> downloadComponentArtefacts$lambda$3$lambda$2(entry, componentDownloadProgresses, (List)$a0));
          var12.add(new Pair<>(entry.getKey(), componentDownloadProgresses));
       }
 
@@ -276,6 +289,7 @@ public final class IbdBikeUpdateService extends AbstractService {
             return var30;
          }
 
+         List var27;
          label40: {
             var25 = url.getPath();
             Intrinsics.checkNotNullExpressionValue(var25, "url.path");
@@ -283,13 +297,13 @@ public final class IbdBikeUpdateService extends AbstractService {
             Regex filePath = new Regex("/");
             byte r1 = 0;
             List var12 = filePath.split(fileName, r1);
-            int $i$f$dropLastWhile = 0;
+            int $i$f$dropLastWhile$5 = 0;
             if (!var12.isEmpty()) {
                ListIterator iterator$iv = var12.listIterator(var12.size());
 
                while (iterator$iv.hasPrevious()) {
                   String it = (String)iterator$iv.previous();
-                  int $i$a$$dropLastWhile$IbdBikeUpdateService$downloadArtifact$segments$1 = 0;
+                  int $i$a$$dropLastWhile$IbdBikeUpdateService$downloadArtifact$segments$1$6 = 0;
                   if (it.length() != 0) {
                      var27 = CollectionsKt.take(var12, iterator$iv.nextIndex() + 1);
                      break label40;
@@ -301,9 +315,9 @@ public final class IbdBikeUpdateService extends AbstractService {
          }
 
          Collection var13 = var27;
-         int $i$f$toTypedArray = 0;
+         int $i$f$toTypedArray$7 = 0;
          Collection thisCollection$iv = var13;
-         String[] segments = thisCollection$iv.toArray(new String[0]);
+         String[] segments = (String[])thisCollection$iv.toArray(new String[0]);
          String fileName = segments[segments.length - 2] + "_" + segments[segments.length - 1];
          Path var28 = this.commonFileSystem.getTemp().resolve(fileName);
          Intrinsics.checkNotNullExpressionValue(var28, "commonFileSystem.temp.resolve(fileName)");
@@ -321,12 +335,12 @@ public final class IbdBikeUpdateService extends AbstractService {
                url,
                0L,
                filePath,
-               IbdBikeUpdateService::downloadArtifact$lambda$5,
-               IbdBikeUpdateService::downloadArtifact$lambda$6,
-               IbdBikeUpdateService::downloadArtifact$lambda$7,
+               () -> downloadArtifact$lambda$5(r1),
+               ($a0) -> downloadArtifact$lambda$6(r1, (ErrorResult)$a0),
+               ($a0) -> downloadArtifact$lambda$7(r1, (double)$a0),
                null
             );
-         r1.setCancelAction(IbdBikeUpdateService::downloadArtifact$lambda$8);
+         r1.setCancelAction(() -> downloadArtifact$lambda$8(call));
          Either var29 = Either.right(r1);
          Intrinsics.checkNotNullExpressionValue(var29, "right(r1)");
          return var29;
@@ -388,10 +402,10 @@ public final class IbdBikeUpdateService extends AbstractService {
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  int $i$f$safe = 0;
+                  int $i$f$safe$8 = 0;
 
                   try {
-                     int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2 = 0;
+                     int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2$9 = 0;
                      var7 = updateSet;
                      if (!(var7 instanceof IbdUpdateReleaseSetInfoBes2)) {
                         break label59;
@@ -422,8 +436,8 @@ public final class IbdBikeUpdateService extends AbstractService {
                   }
                   break;
                case 1:
-                  int $i$f$safe = 0;
-                  int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2 = 0;
+                  int $i$f$safe$10 = 0;
+                  int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2$11 = 0;
 
                   Either var8;
                   try {
@@ -795,7 +809,7 @@ public final class IbdBikeUpdateService extends AbstractService {
                   IbdBikeUpdateService var5 = this.this$0;
                   IbdUpdateReleaseSetInfo var6 = this.$updateSet;
                   BikeUpdateResult overallState = var4;
-                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1 = 0;
+                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1$12 = 0;
                   this.L$0 = var4;
                   this.label = 1;
                   if (IbdBikeUpdateService.access$reportInstallationResult(var5, var6, softwareUpdateStatus, overallState, this) == var9) {
@@ -804,7 +818,7 @@ public final class IbdBikeUpdateService extends AbstractService {
                   break;
                }
                case 1: {
-                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1 = 0;
+                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1$13 = 0;
                   var4 = (BikeUpdateResult)this.L$0;
                   ResultKt.throwOnFailure($result);
                   break;
@@ -825,7 +839,7 @@ public final class IbdBikeUpdateService extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          IbdBikeUpdateService.reportUpdateWhenComplete$1 var3 = new IbdBikeUpdateService.reportUpdateWhenComplete$1(this.this$0, this.$updateSet, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

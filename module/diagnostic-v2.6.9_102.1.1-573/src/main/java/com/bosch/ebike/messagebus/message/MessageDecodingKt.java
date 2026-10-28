@@ -81,6 +81,26 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class MessageDecodingKt {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.messagebus.constants.MessageType.values().length];
+         var0[com.bosch.ebike.messagebus.constants.MessageType.READ.ordinal()] = 1;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.READ_RESPONSE.ordinal()] = 2;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.WRITE.ordinal()] = 3;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.WRITE_RESPONSE.ordinal()] = 4;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE.ordinal()] = 5;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE_RESPONSE.ordinal()] = 6;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE.ordinal()] = 7;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE_RESPONSE.ordinal()] = 8;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.RPC.ordinal()] = 9;
+         var0[com.bosch.ebike.messagebus.constants.MessageType.RPC_RESPONSE.ordinal()] = 10;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    private static final int ADDRESS_MASK_BIT = 32767;
    private static final int SEQUENCE_MASK_BIT = 15;
    private static final int TYPE_MASK_BIT = 240;

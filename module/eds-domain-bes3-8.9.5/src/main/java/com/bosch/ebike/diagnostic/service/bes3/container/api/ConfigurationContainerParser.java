@@ -143,7 +143,7 @@ public final class ConfigurationContainerParser extends ContainerParser {
       private final <T> ConfigurationContainerParser.DataPointAndValue<T> parseDataPoint(
          List<? extends DataPoint<Object>> allDataPoints, com.bosch.ebike.bes3.ConfigurationContainer.DataPoint protoDp
       ) {
-         Optional dataPoint = allDataPoints.stream().filter(ConfigurationContainerParser.Companion::parseDataPoint$lambda$0).findAny();
+         Optional dataPoint = allDataPoints.stream().filter(lp$0 -> ConfigurationContainerParser.Companion.parseDataPoint$lambda$0(protoDp, lp$0)).findAny();
 
          Object var5;
          try {
@@ -174,8 +174,8 @@ public final class ConfigurationContainerParser extends ContainerParser {
          Intrinsics.checkNotNullParameter(values, "values");
          Intrinsics.checkNotNullParameter(key, "key");
          return values.stream()
-            .filter(ConfigurationContainerParser.Companion::getValue$lambda$1)
-            .map(ConfigurationContainerParser.Companion::getValue$lambda$2)
+            .filter(lp$0 -> ConfigurationContainerParser.Companion.getValue$lambda$1(key, lp$0))
+            .map(lp$0 -> ConfigurationContainerParser.Companion.getValue$lambda$2((com.bosch.ebike.diagnostic.service.bes3.container.api.ConfigurationContainerParser.DataPointAndValue)lp$0))
             .findAny()
             .orElse(null);
       }
@@ -238,7 +238,7 @@ public final class ConfigurationContainerParser extends ContainerParser {
       ) {
          Object var3 = unencrypted.getDataPointsList()
             .stream()
-            .map(ConfigurationContainerParser.Companion::getDataPoints$lambda$3)
+            .map(lp$0 -> ConfigurationContainerParser.Companion.getDataPoints$lambda$3(allDataPoints, lp$0))
             .collect(Collectors.toList());
          Intrinsics.checkNotNullExpressionValue(var3, "unencrypted.dataPointsLi\u2026lect(Collectors.toList())");
          return (List<ConfigurationContainerParser.DataPointAndValue<?>>)var3;

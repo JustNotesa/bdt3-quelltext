@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, Bes2BikeComponent[], Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, Object[], Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

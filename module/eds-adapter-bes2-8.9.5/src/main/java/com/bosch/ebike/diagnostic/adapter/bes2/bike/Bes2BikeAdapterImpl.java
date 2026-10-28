@@ -178,18 +178,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       @NotNull SystemStateService systemStateService,
       @NotNull Settings settings
    ) {
-      Intrinsics.checkNotNullParameter(bui, "bui");
-      Intrinsics.checkNotNullParameter(bbpManager, "bbpManager");
-      Intrinsics.checkNotNullParameter(bbp1, "bbp1");
-      Intrinsics.checkNotNullParameter(bbp2, "bbp2");
-      Intrinsics.checkNotNullParameter(bdu, "bdu");
-      Intrinsics.checkNotNullParameter(bas, "bas");
-      Intrinsics.checkNotNullParameter(uds, "uds");
-      Intrinsics.checkNotNullParameter(bes2BikeConnectionStateService, "bes2BikeConnectionStateService");
-      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
-      Intrinsics.checkNotNullParameter(settings, "settings");
-      IService[] var11 = new IService[]{bui, bbp1, bbp2, bdu, bbpManager, bes2BikeConnectionStateService, systemStateService};
-      super(CollectionsKt.listOf(var11));
+      super($superArg$0(bui, bbpManager, bbp1, bbp2, bdu, bas, uds, bes2BikeConnectionStateService, systemStateService, settings));
       this.bui = bui;
       this.bbpManager = bbpManager;
       this.bbp1 = bbp1;
@@ -221,7 +210,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
    @Override
    protected void doInit() {
-      this.settings.readAndSubscribe(Setting.NativeBes2Diagnosis, Bes2BikeAdapterImpl::doInit$lambda$0);
+      this.settings.readAndSubscribe(Setting.NativeBes2Diagnosis, lp$0 -> Bes2BikeAdapterImpl.doInit$lambda$0(this, (Boolean)lp$0));
       KotlinBruecke.BuildersKt_launch$default(this.getScope(), null, null, new Bes2BikeAdapterImpl.doInit$2(this, null), 3, null);
    }
 
@@ -401,9 +390,8 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       return $this.tryConnect(pid, $completion);
    }
 
-   public static final Logger access$getLOGGER$cp() {
-      return LOGGER;
-   }
+   // Kotlin-Accessor access$getLOGGER$cp() entfernt: in Java nicht übersetzbar, weil AbstractService.access$getLOGGER$cp()
+   // static final ist (Verbergen verboten). Aufrufer in dieser Klasse greifen direkt auf LOGGER zu (gleiches Objekt).
 
    public static final void access$onBikeDisconnected(Bes2BikeAdapterImpl $this) {
       $this.onBikeDisconnected();
@@ -526,7 +514,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeAdapterImpl.doInit$2 var3 = new Bes2BikeAdapterImpl.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -580,7 +568,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             Bes2BikeAdapterImpl.doInit$2.$1 var3 = new Bes2BikeAdapterImpl.doInit$2.$1(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation)var3;
          }
 
          @Nullable
@@ -650,7 +638,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             }
 
             ((Either)var10000)
-               .handle(EitherUtils.log(Bes2BikeAdapterImpl.access$getLOGGER$cp(), "Error connecting"), Bes2BikeAdapterImpl.doInit$2.$2::invokeSuspend$lambda$0);
+               .handle(EitherUtils.log(Bes2BikeAdapterImpl.LOGGER, "Error connecting"), lp$0 -> Bes2BikeAdapterImpl.doInit$2.$2.invokeSuspend$lambda$0(this.this$0, pid, (kotlin.Unit)lp$0));
             return Unit.INSTANCE;
          }
 
@@ -659,7 +647,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             Bes2BikeAdapterImpl.doInit$2.$2 var3 = new Bes2BikeAdapterImpl.doInit$2.$2(this.this$0, $completion);
             var3.L$0 = value;
-            return var3;
+            return (Continuation)var3;
          }
 
          @Nullable
@@ -721,6 +709,12 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             var4.Z$0 = p2;
             return var4.invokeSuspend(Unit.INSTANCE);
          }
+
+         // Brücke wie im Bytecode (invoke(Object,Object,Object) -> invoke(Short, boolean, Continuation))
+         @Override
+         public Object invoke(Short p1, Boolean p2, Continuation<? super Short> p3) {
+            return this.invoke(p1, p2.booleanValue(), p3);
+         }
       }
 
       @DebugMetadata(
@@ -769,6 +763,12 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             var4.L$0 = p1;
             var4.Z$0 = p2;
             return var4.invokeSuspend(Unit.INSTANCE);
+         }
+
+         // Brücke wie im Bytecode (invoke(Object,Object,Object) -> invoke(Short, boolean, Continuation))
+         @Override
+         public Object invoke(Short p1, Boolean p2, Continuation<? super Short> p3) {
+            return this.invoke(p1, p2.booleanValue(), p3);
          }
       }
 
@@ -901,7 +901,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          while (CoroutineScopeKt.isActive($this$launch)) {
             Bes2BikeAdapterImpl.access$getUds$p(this.this$0)
                .sendRequestNoResponse(Bes2BikeAdapterImpl.access$getFunctionalTpRequest$p(this.this$0))
-               .handleLeft(EitherUtils.log(Bes2BikeAdapterImpl.access$getLOGGER$cp(), "Error sending functional tester present"));
+               .handleLeft(EitherUtils.log(Bes2BikeAdapterImpl.LOGGER, "Error sending functional tester present"));
             long var10000 = Bes2BikeAdapterImpl.access$getSettings$p(this.this$0).get(Setting.Bes2FunctionalTesterPresentIntervalMs).longValue();
             Continuation var10001 = this;
             this.L$0 = $this$launch;
@@ -919,7 +919,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeAdapterImpl.startFunctionalTpJob$1 var3 = new Bes2BikeAdapterImpl.startFunctionalTpJob$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -1003,7 +1003,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BikeAdapterImpl.subscribeConnected$1 var3 = new Bes2BikeAdapterImpl.subscribeConnected$1(this.this$0, this.$udsComponent, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
@@ -1071,12 +1071,27 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
       @Nullable
       public final Supplier<Either<ErrorResult, Unit>> invoke() {
-         return Bes2BikeAdapterImpl.tryConnect$2::invoke$lambda$0;
+         return () -> Bes2BikeAdapterImpl.tryConnect$2.invoke$lambda$0(this.this$0, this.$pid);
       }
 
       private static final Either invoke$lambda$0(Bes2BikeAdapterImpl this$0, short $pid) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
          return Bes2BikeAdapterImpl.access$getUds$p(this$0).connectDevice($pid).discard();
       }
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf; in Java über diese Hilfsmethode (gleiche Reihenfolge)
+   private static java.util.List $superArg$0(Bes2BuiAdapterImpl bui, BbpManagerImpl bbpManager, Bes2BbpAdapterImpl bbp1, Bes2BbpAdapterImpl bbp2, Bes2BduAdapterImpl bdu, Bes2BasAdapterImpl bas, Bes2UdsAdapter uds, Bes2BikeConnectionStateService bes2BikeConnectionStateService, SystemStateService systemStateService, Settings settings) {
+      Intrinsics.checkNotNullParameter(bui, "bui");
+      Intrinsics.checkNotNullParameter(bbpManager, "bbpManager");
+      Intrinsics.checkNotNullParameter(bbp1, "bbp1");
+      Intrinsics.checkNotNullParameter(bbp2, "bbp2");
+      Intrinsics.checkNotNullParameter(bdu, "bdu");
+      Intrinsics.checkNotNullParameter(bas, "bas");
+      Intrinsics.checkNotNullParameter(uds, "uds");
+      Intrinsics.checkNotNullParameter(bes2BikeConnectionStateService, "bes2BikeConnectionStateService");
+      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
+      Intrinsics.checkNotNullParameter(settings, "settings");
+      return CollectionsKt.listOf(new IService[]{bui, bbp1, bbp2, bdu, bbpManager, bes2BikeConnectionStateService, systemStateService});
    }
 }

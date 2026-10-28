@@ -25,6 +25,11 @@ public final class DriveUnitProductCodeTypeVariantMapper extends AbstractProduct
    public static final DriveUnitProductCodeTypeVariantMapper INSTANCE = new DriveUnitProductCodeTypeVariantMapper();
 
    private DriveUnitProductCodeTypeVariantMapper() {
+      super(init$args$0(), TYPE_VARIANT.DRIVE_UNIT_UNKNOWN);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0() {
       Pair[] var1 = new Pair[]{
          TuplesKt.to("BDU314x", TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SX_BDU314X),
          TuplesKt.to("BDU318x", TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SPRINT_BDU318X),
@@ -40,6 +45,6 @@ public final class DriveUnitProductCodeTypeVariantMapper extends AbstractProduct
       };
       Stream var10001 = Stream.of(var1);
       Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BDU314x\" to TYPE_VA\u2026ANCE_LINE_SPEED_BDU388X))");
-      super(var10001, TYPE_VARIANT.DRIVE_UNIT_UNKNOWN);
+      return (T)(var10001);
    }
 }

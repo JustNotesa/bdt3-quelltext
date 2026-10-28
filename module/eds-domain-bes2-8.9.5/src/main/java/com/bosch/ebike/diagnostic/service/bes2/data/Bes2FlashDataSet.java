@@ -164,7 +164,7 @@ public final class Bes2FlashDataSet {
       result = result * 31 + this.blocks.hashCode();
       result = result * 31 + (this.checksum == null ? 0 : Arrays.hashCode(this.checksum));
       int var10000 = result * 31;
-      byte var10001 = this.isEncrypted;
+      byte var10001 = (byte)(this.isEncrypted ? 1 : 0);
       if (this.isEncrypted) {
          var10001 = 1;
       }

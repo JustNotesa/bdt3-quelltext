@@ -472,7 +472,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      ((Either)var10000).handle(EitherUtils.log(LOGGER, "Error setting baud rate"), Bes2BuiAdapterImpl::doBaudrateCheck$lambda$2);
+      ((Either)var10000).handle(EitherUtils.log(LOGGER, "Error setting baud rate"), lp$0 -> Bes2BuiAdapterImpl.doBaudrateCheck$lambda$2((com.bosch.ebike.diagnostic.service.bes2.data.Bes2CanBaudRate)lp$0));
       return Unit.INSTANCE;
    }
 
@@ -577,9 +577,9 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
                      Object nextValue$iv;
                      do {
                         prevValue$iv = $this$update$iv.getValue();
-                        nextValue$iv = ((Number)prevValue$iv).intValue();
+                        int it$iv = ((Number)prevValue$iv).intValue();
                         int $i$a$$update$Bes2BuiAdapterImpl$onBui21xConnectedInBootloader$2 = 0;
-                        nextValue$iv = Boxing.boxInt(nextValue$iv + 5);
+                        nextValue$iv = Boxing.boxInt(it$iv + 5);
                      } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                      UdsDataPointMapping var10002 = this.getFblComponentTypeMapping();
@@ -673,9 +673,9 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
                      Object nextValue$iv;
                      do {
                         prevValue$iv = $this$update$iv.getValue();
-                        nextValue$iv = ((Number)prevValue$iv).intValue();
+                        int it$iv = ((Number)prevValue$iv).intValue();
                         int $i$a$$update$Bes2BuiAdapterImpl$onBui25xConnectedInBootloader$2 = 0;
-                        nextValue$iv = Boxing.boxInt(nextValue$iv + 4);
+                        nextValue$iv = Boxing.boxInt(it$iv + 4);
                      } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                      UdsDataPointMapping var10002 = this.getFblSoftwareVersionMapping();
@@ -1006,7 +1006,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2BuiAdapterImpl.onBes2BikeConnected$1(this.$device, this.this$0, $completion);
+         return (Continuation)new Bes2BuiAdapterImpl.onBes2BikeConnected$1(this.$device, this.this$0, $completion);
       }
 
       @Nullable
@@ -1200,7 +1200,7 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new Bes2BuiAdapterImpl.onConnectedInApplication$1$1(this.this$0, $completion);
+         return (Continuation)new Bes2BuiAdapterImpl.onConnectedInApplication$1$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1292,12 +1292,35 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2BuiAdapterImpl.startOnboardConditionPolling$1 var3 = new Bes2BuiAdapterImpl.startOnboardConditionPolling$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation)var3;
       }
 
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
          return ((Bes2BuiAdapterImpl.startOnboardConditionPolling$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI21X_FBL.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.COBI_EAIR_FBL.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI25X_FBL.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI270_FBL.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI270_STO.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI275_FBL.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI275_STO.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_FBL.ordinal()] = 9;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

@@ -77,19 +77,17 @@ public final class Bes3BctIssue {
 
    @ExperimentalUnsignedTypes
    public Bes3BctIssue(@NotNull byte[] byteArray6bytes) {
-      Intrinsics.checkNotNullParameter(byteArray6bytes, "byteArray6bytes");
-      byte[] var2 = byteArray6bytes;
-      byte var3 = 0;
-      byte var4 = 4;
-      int var10001 = ConversionsKt.byteArrayToUInt$default(ArraysKt.copyOfRange(var2, var3, var4), null, 2, null);
-      var2 = byteArray6bytes;
-      var3 = 4;
-      var4 = 6;
+      // Anweisungen vor this(...) in Hilfsmethoden verlagert (gleiche Reihenfolge)
       this(
-         var10001,
-         KotlinBruecke.UShort_constructor$impl((short)ConversionsKt.byteArrayToUInt$default(ArraysKt.copyOfRange(var2, var3, var4), null, 2, null)),
+         $issueIdFrom(byteArray6bytes),
+         KotlinBruecke.UShort_constructor$impl((short)ConversionsKt.byteArrayToUInt$default(ArraysKt.copyOfRange(byteArray6bytes, 4, 6), null, 2, null)),
          null
       );
+   }
+
+   private static int $issueIdFrom(byte[] byteArray6bytes) {
+      Intrinsics.checkNotNullParameter(byteArray6bytes, "byteArray6bytes");
+      return ConversionsKt.byteArrayToUInt$default(ArraysKt.copyOfRange(byteArray6bytes, 0, 4), null, 2, null);
    }
 
    public final int component1$pVg5ArA() {

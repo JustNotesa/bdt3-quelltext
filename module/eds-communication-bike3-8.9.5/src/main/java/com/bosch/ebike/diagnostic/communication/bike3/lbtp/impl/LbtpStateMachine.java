@@ -252,16 +252,21 @@ public class LbtpStateMachine extends AbstractService {
    @NotNull
    private static final Event errorEvent = new LbtpStateMachine.Companion$errorEvent$1();
 
-   @Inject
-   protected LbtpStateMachine(
-      @NotNull CommonFileSystem fileSystem, @NotNull Settings settings, @NotNull BrcService brcService, @NotNull McspService mcspService
-   ) {
+   private static java.util.List $superArgs(CommonFileSystem fileSystem, Settings settings, BrcService brcService, McspService mcspService) {
       Intrinsics.checkNotNullParameter(fileSystem, "fileSystem");
       Intrinsics.checkNotNullParameter(settings, "settings");
       Intrinsics.checkNotNullParameter(brcService, "brcService");
       Intrinsics.checkNotNullParameter(mcspService, "mcspService");
       IService[] var5 = new IService[]{brcService, mcspService};
-      super(CollectionsKt.listOf(var5));
+      return CollectionsKt.listOf(var5);
+   }
+
+   @Inject
+   protected LbtpStateMachine(
+      @NotNull CommonFileSystem fileSystem, @NotNull Settings settings, @NotNull BrcService brcService, @NotNull McspService mcspService
+   ) {
+      // Anweisungen vor super(...) in Hilfsmethode verlagert (gleiche Reihenfolge)
+      super($superArgs(fileSystem, settings, brcService, mcspService));
       this.fileSystem = fileSystem;
       this.settings = settings;
       this.brcService = brcService;
@@ -332,7 +337,7 @@ public class LbtpStateMachine extends AbstractService {
 
       try {
          this.setChannel(this.mcspService.getLbtpChannel());
-         this.getChannel().addReceiver(this, LbtpStateMachine::initStateMachine$lambda$0);
+         this.getChannel().addReceiver(this, byteBuffer -> LbtpStateMachine.initStateMachine$lambda$0(this, byteBuffer));
          PseudoState start = new PseudoState("init", this.statechart, 1);
          this.idle = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.Idle, this.statechart);
          LbtpStateMachine.LbtpStatemachineState pushReceived = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.PushReceived, this.statechart);
@@ -347,7 +352,7 @@ public class LbtpStateMachine extends AbstractService {
             this, "WFC2", LbtpState.WaitForComplete, this.statechart
          );
          this.errorOccurred = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ErrorOccurred, this.statechart);
-         Supplier getAllStates = LbtpStateMachine::initStateMachine$lambda$1;
+         Supplier getAllStates = () -> LbtpStateMachine.initStateMachine$lambda$1(this, pushReceived, receivePayload, pullReceived, sendCompletePush, waitForCompletePush, waitForCompletePull);
          new Transition(start, this.idle);
          new Transition(
             this.idle,
@@ -387,8 +392,8 @@ public class LbtpStateMachine extends AbstractService {
          new Transition(waitForCompletePull, this.idle, okEvent, this.createAction(LbtpMessage.Completed.class, new LbtpStateMachine.initStateMachine$15(this)));
          new Transition(this.errorOccurred, this.idle, this.createAction(LbtpMessage.Interrupt.class, new LbtpStateMachine.initStateMachine$16(this)));
          new Transition(this.idle, this.idle, errorEvent);
-         ((Stream)getAllStates.get()).filter(LbtpStateMachine::initStateMachine$lambda$2).forEach(LbtpStateMachine::initStateMachine$lambda$3);
-         ((Stream)getAllStates.get()).forEach(LbtpStateMachine::initStateMachine$lambda$4);
+         ((Stream)getAllStates.get()).filter(it -> LbtpStateMachine.initStateMachine$lambda$2(this, it)).forEach(s -> LbtpStateMachine.initStateMachine$lambda$3(this, s));
+         ((Stream)getAllStates.get()).forEach(s -> LbtpStateMachine.initStateMachine$lambda$4(this, s));
          this.statechart.start(this.statechartState);
       } catch (StatechartException var9) {
          StatechartException e = var9;
@@ -438,7 +443,7 @@ public class LbtpStateMachine extends AbstractService {
    @NotNull
    public final MutableStateFlow<EResourcePullStatus> onResourceShouldBePulled$eds_communication_bike3(@NotNull String id) {
       Intrinsics.checkNotNullParameter(id, "id");
-      Object var10000 = this.resourcePullStatuses.computeIfAbsent(id, LbtpStateMachine::onResourceShouldBePulled$lambda$6);
+      Object var10000 = this.resourcePullStatuses.computeIfAbsent(id, it -> LbtpStateMachine.onResourceShouldBePulled$lambda$6(this, it));
       Intrinsics.checkNotNullExpressionValue(var10000, "resourcePullStatuses.com\u2026ouldBePulledCallbacks() }");
       return (MutableStateFlow<EResourcePullStatus>)var10000;
    }
@@ -538,7 +543,7 @@ public class LbtpStateMachine extends AbstractService {
       Function3<? super com.github.klangfarbe.statechart.Metadata, ? super Parameter, ? super R, Unit> fr
    ) {
       Exception creationStackTrace = new Exception();
-      return LbtpStateMachine::createAction$lambda$12;
+      return (m, p) -> LbtpStateMachine.createAction$lambda$12(this, f, clazz, creationStackTrace, fr, m, p);
    }
 
    private final <T extends LbtpMessage, R> Action createAction(Class<T> clazz, Function1<? super T, ? extends Either<StatusCode, R>> f) {
@@ -945,7 +950,7 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullParameter(m, "m");
       Intrinsics.checkNotNullParameter(p, "p");
       this$0.castParameter(p)
-         .andThen(LbtpStateMachine::createAction$lambda$12$lambda$8)
+         .andThen(it -> LbtpStateMachine.createAction$lambda$12$lambda$8(this, clazz, it))
          .andThen(LbtpStateMachine::createAction$lambda$12$lambda$9)
          .handle(LbtpStateMachine::createAction$lambda$12$lambda$10, LbtpStateMachine::createAction$lambda$12$lambda$11);
    }
@@ -955,7 +960,8 @@ public class LbtpStateMachine extends AbstractService {
       throw new NotImplementedError("An operation is not implemented: " + var0);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$LbtpStateMachine() {
       return LOGGER;
    }
 
@@ -1160,7 +1166,7 @@ public class LbtpStateMachine extends AbstractService {
       @NotNull
       public final Event getEvent(@NotNull Class<? extends LbtpMessage> forMessage) {
          Intrinsics.checkNotNullParameter(forMessage, "forMessage");
-         Object var10000 = events.computeIfAbsent(forMessage, LbtpStateMachine.LbtpEventProvider::getEvent$lambda$0);
+         Object var10000 = events.computeIfAbsent(forMessage, it -> LbtpStateMachine.LbtpEventProvider.getEvent$lambda$0(forMessage, it));
          Intrinsics.checkNotNullExpressionValue(var10000, "events.computeIfAbsent(f\u2026canonicalName) {}\n      }");
          return (Event)var10000;
       }
@@ -1259,7 +1265,7 @@ public class LbtpStateMachine extends AbstractService {
          Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
          this.this$0 = this$0;
          this.lbtpState = lbtpState;
-         this.setEntryAction(LbtpStateMachine.LbtpStatemachineState::_init_$lambda$0);
+         this.setEntryAction((var1, var2) -> LbtpStateMachine.LbtpStatemachineState._init_$lambda$0(this, var1, var2));
       }
 
       public LbtpStatemachineState(@NotNull LbtpStateMachine this$0, @Nullable LbtpState lbtpState, Context parent) {
@@ -1269,7 +1275,7 @@ public class LbtpStateMachine extends AbstractService {
 
       private static final void _init_$lambda$0(LbtpStateMachine.LbtpStatemachineState this$0, com.github.klangfarbe.statechart.Metadata var1, Parameter var2) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
-         LbtpStateMachine.access$getLOGGER$cp().info("Entered state: {}", this$0.lbtpState);
+         LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Entered state: {}", this$0.lbtpState);
       }
    }
 
@@ -1293,7 +1299,7 @@ public class LbtpStateMachine extends AbstractService {
             "(Lcom/github/klangfarbe/statechart/Metadata;Lcom/github/klangfarbe/statechart/Parameter;Ljava/lang/Object;)V"
       }
    )
-   static final class createAction$2<R> extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, R, Unit> {
+   static final class createAction$2<R> extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       public static final LbtpStateMachine.createAction$2 INSTANCE = new LbtpStateMachine.createAction$2();
 
       createAction$2() {
@@ -1303,6 +1309,13 @@ public class LbtpStateMachine extends AbstractService {
       public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata var1, @NotNull Parameter var2, R var3) {
          Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
          Intrinsics.checkNotNullParameter(var2, "<anonymous parameter 1>");
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke(((com.github.klangfarbe.statechart.Metadata)p1), ((com.github.klangfarbe.statechart.Parameter)p2), p3);
+         return kotlin.Unit.INSTANCE;
       }
    }
 
@@ -1336,10 +1349,10 @@ public class LbtpStateMachine extends AbstractService {
       public final Either<StatusCode, Unit> invoke(@NotNull LbtpMessage.Interrupt var1) {
          Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
          StatusCode statusCode = var1.component1();
-         LbtpStateMachine.access$getLOGGER$cp().error("Transmission interrupted! {}", statusCode.name());
+         LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().error("Transmission interrupted! {}", statusCode.name());
          LbtpStateMachine.access$cleanupHandles(this.this$0);
          if (this.this$0.getCurrentState() == this.this$0.getSendPayload$eds_communication_bike3()) {
-            LbtpStateMachine.access$getLOGGER$cp().info("Cancelling running transfer...");
+            LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Cancelling running transfer...");
             this.this$0.getChannel().cancelCurrentTransferByTruncating();
          }
 
@@ -1365,7 +1378,7 @@ public class LbtpStateMachine extends AbstractService {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "e", ""}
    )
-   static final class doInit$1 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+   static final class doInit$1 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       int I$0;
       final LbtpStateMachine this$0;
@@ -1384,7 +1397,7 @@ public class LbtpStateMachine extends AbstractService {
                ResultKt.throwOnFailure($result);
                int e = this.I$0;
                if (e != 1) {
-                  LbtpStateMachine.access$getLOGGER$cp().info("Resetting state machine due to disconnect");
+                  LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Resetting state machine due to disconnect");
                   this.this$0.resetStateMachine(false);
                }
 
@@ -1396,7 +1409,7 @@ public class LbtpStateMachine extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          LbtpStateMachine.doInit$1 var3 = new LbtpStateMachine.doInit$1(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
          return var3;
@@ -1405,6 +1418,12 @@ public class LbtpStateMachine extends AbstractService {
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((LbtpStateMachine.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -1424,7 +1443,7 @@ public class LbtpStateMachine extends AbstractService {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "connected", ""}
    )
-   static final class initStateMachine$1 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class initStateMachine$1 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       boolean Z$0;
       final LbtpStateMachine this$0;
@@ -1443,7 +1462,7 @@ public class LbtpStateMachine extends AbstractService {
                ResultKt.throwOnFailure($result);
                boolean connected = this.Z$0;
                if (!connected) {
-                  LbtpStateMachine.access$getLOGGER$cp().info("Resetting state machine due to mcsp disconnect");
+                  LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Resetting state machine due to mcsp disconnect");
                   this.this$0.resetStateMachine(false);
                } else {
                   LbtpStateMachine var10000 = this.this$0;
@@ -1460,7 +1479,7 @@ public class LbtpStateMachine extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          LbtpStateMachine.initStateMachine$1 var3 = new LbtpStateMachine.initStateMachine$1(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
          return var3;
@@ -1469,6 +1488,12 @@ public class LbtpStateMachine extends AbstractService {
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((LbtpStateMachine.initStateMachine$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -1521,7 +1546,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$11 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$11 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       final LbtpStateMachine this$0;
 
       initStateMachine$11(LbtpStateMachine $receiver) {
@@ -1534,6 +1559,13 @@ public class LbtpStateMachine extends AbstractService {
          Intrinsics.checkNotNullParameter(p, "p");
          Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke(((com.github.klangfarbe.statechart.Metadata)p1), ((com.github.klangfarbe.statechart.Parameter)p2), ((com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpMessage)p3));
+         return kotlin.Unit.INSTANCE;
       }
    }
 
@@ -1618,7 +1650,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$14 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$14 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       final LbtpStateMachine this$0;
 
       initStateMachine$14(LbtpStateMachine $receiver) {
@@ -1631,6 +1663,13 @@ public class LbtpStateMachine extends AbstractService {
          Intrinsics.checkNotNullParameter(p, "p");
          Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke(((com.github.klangfarbe.statechart.Metadata)p1), ((com.github.klangfarbe.statechart.Parameter)p2), ((com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpMessage)p3));
+         return kotlin.Unit.INSTANCE;
       }
    }
 
@@ -1746,7 +1785,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$4 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$4 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       final LbtpStateMachine this$0;
 
       initStateMachine$4(LbtpStateMachine $receiver) {
@@ -1759,6 +1798,13 @@ public class LbtpStateMachine extends AbstractService {
          Intrinsics.checkNotNullParameter(p, "p");
          Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke(((com.github.klangfarbe.statechart.Metadata)p1), ((com.github.klangfarbe.statechart.Parameter)p2), ((com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpMessage)p3));
+         return kotlin.Unit.INSTANCE;
       }
    }
 
@@ -1843,7 +1889,7 @@ public class LbtpStateMachine extends AbstractService {
             "invoke"
       }
    )
-   static final class initStateMachine$7 extends Lambda<Unit> implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+   static final class initStateMachine$7 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
       final LbtpStateMachine this$0;
 
       initStateMachine$7(LbtpStateMachine $receiver) {
@@ -1856,6 +1902,13 @@ public class LbtpStateMachine extends AbstractService {
          Intrinsics.checkNotNullParameter(p, "p");
          Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3) {
+         this.invoke(((com.github.klangfarbe.statechart.Metadata)p1), ((com.github.klangfarbe.statechart.Parameter)p2), ((com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpMessage)p3));
+         return kotlin.Unit.INSTANCE;
       }
    }
 

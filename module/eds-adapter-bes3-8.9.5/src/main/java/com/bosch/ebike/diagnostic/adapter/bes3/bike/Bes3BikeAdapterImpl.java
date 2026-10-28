@@ -146,18 +146,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       @NotNull Bes3BcmAdapterImpl bcmAdapter,
       @NotNull MessageBusSchedulerService messageBusScheduler
    ) {
-      Intrinsics.checkNotNullParameter(brc, "brc");
-      Intrinsics.checkNotNullParameter(mcsp, "mcsp");
-      Intrinsics.checkNotNullParameter(brcAdapter, "brcAdapter");
-      Intrinsics.checkNotNullParameter(bduAdapter, "bduAdapter");
-      Intrinsics.checkNotNullParameter(bbp1Adapter, "bbp1Adapter");
-      Intrinsics.checkNotNullParameter(bbp2Adapter, "bbp2Adapter");
-      Intrinsics.checkNotNullParameter(bhuAdapter, "bhuAdapter");
-      Intrinsics.checkNotNullParameter(basAdapter, "basAdapter");
-      Intrinsics.checkNotNullParameter(bcmAdapter, "bcmAdapter");
-      Intrinsics.checkNotNullParameter(messageBusScheduler, "messageBusScheduler");
-      Object[] var11 = new AbstractService[]{brc, brcAdapter, bduAdapter, bbp1Adapter, bbp2Adapter, bhuAdapter, basAdapter, bcmAdapter};
-      super(CollectionsKt.listOf(var11));
+      super(superArgs$(brc, mcsp, brcAdapter, bduAdapter, bbp1Adapter, bbp2Adapter, bhuAdapter, basAdapter, bcmAdapter, messageBusScheduler));
       this.brc = brc;
       this.mcsp = mcsp;
       this.brcAdapter = brcAdapter;
@@ -171,10 +160,29 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       this._bikeConnected = AbstractService.Companion.state(false);
       this._connectedMessageBusComponents = AbstractService.Companion.state(CollectionsKt.emptyList());
       this.currentUseCase = MainUseCase.START_CENTER;
-      var11 = new Bes3ComponentAdapterImpl[]{
+      Bes3ComponentAdapterImpl[] var11 = new Bes3ComponentAdapterImpl[]{
          this.brcAdapter, this.bduAdapter, this.bbp1Adapter, this.bbp2Adapter, this.bhuAdapter, this.basAdapter, this.bcmAdapter
       };
       this.adapters = CollectionsKt.listOf(var11);
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf; Java erlaubt davor keine Anweisungen -> Hilfsmethode (gleiche Reihenfolge)
+   private static List superArgs$(
+      BrcService brc, McspService mcsp, Bes3BrcAdapterImpl brcAdapter, Bes3BduAdapterImpl bduAdapter, Bes3Bbp1AdapterImpl bbp1Adapter,
+      Bes3Bbp2AdapterImpl bbp2Adapter, Bes3BhuAdapterImpl bhuAdapter, Bes3BasAdapterImpl basAdapter, Bes3BcmAdapterImpl bcmAdapter,
+      MessageBusSchedulerService messageBusScheduler
+   ) {
+      Intrinsics.checkNotNullParameter(brc, "brc");
+      Intrinsics.checkNotNullParameter(mcsp, "mcsp");
+      Intrinsics.checkNotNullParameter(brcAdapter, "brcAdapter");
+      Intrinsics.checkNotNullParameter(bduAdapter, "bduAdapter");
+      Intrinsics.checkNotNullParameter(bbp1Adapter, "bbp1Adapter");
+      Intrinsics.checkNotNullParameter(bbp2Adapter, "bbp2Adapter");
+      Intrinsics.checkNotNullParameter(bhuAdapter, "bhuAdapter");
+      Intrinsics.checkNotNullParameter(basAdapter, "basAdapter");
+      Intrinsics.checkNotNullParameter(bcmAdapter, "bcmAdapter");
+      Intrinsics.checkNotNullParameter(messageBusScheduler, "messageBusScheduler");
+      return CollectionsKt.listOf(new AbstractService[]{brc, brcAdapter, bduAdapter, bbp1Adapter, bbp2Adapter, bhuAdapter, basAdapter, bcmAdapter});
    }
 
    @NotNull
@@ -357,7 +365,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;", "application", "", "bootloader"}
    )
-   static final class doInit$1 extends SuspendLambda implements Function3<Integer, Integer, Continuation<? super EConnectedState>, Object> {
+   static final class doInit$1 extends SuspendLambda implements Function3<Object, Object, Object, Object> {
       int label;
       int I$0;
       int I$1;
@@ -395,6 +403,11 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
          var4.I$1 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2, java.lang.Object p3) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((java.lang.Number)p2).intValue(), ((kotlin.coroutines.Continuation)p3));
+      }
    }
 
    @DebugMetadata(
@@ -413,7 +426,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;", "application", "", "bootloader"}
    )
-   static final class manageAdapterConnected$1 extends SuspendLambda implements Function3<Boolean, Boolean, Continuation<? super EConnectedState>, Object> {
+   static final class manageAdapterConnected$1 extends SuspendLambda implements Function3<Object, Object, Object, Object> {
       int label;
       boolean Z$0;
       boolean Z$1;
@@ -443,6 +456,11 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
          var4.Z$0 = p1;
          var4.Z$1 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2, java.lang.Object p3) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((java.lang.Boolean)p2).booleanValue(), ((kotlin.coroutines.Continuation)p3));
       }
    }
 
@@ -492,7 +510,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1 var3 = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1(this.this$0, this.$adapter, $completion);
          var3.L$0 = value;
          return var3;
@@ -563,7 +581,7 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2 var3 = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2(this.$adapter, this.this$0, $completion);
          var3.L$0 = value;
          return var3;

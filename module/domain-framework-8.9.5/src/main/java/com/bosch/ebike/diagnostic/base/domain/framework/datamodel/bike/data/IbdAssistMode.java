@@ -6,6 +6,7 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.PropertyReference1Impl;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.reflect.KProperty1;
 import kotlin.text.StringsKt;
@@ -295,14 +296,14 @@ public final class IbdAssistMode implements Identifiable {
       result = result * 31 + this.shortName.hashCode();
       result = result * 31 + Integer.hashCode(this.strength);
       int var10000 = result * 31;
-      byte var10001 = this.active;
+      byte var10001 = (byte)(this.active ? 1 : 0);
       if (this.active) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.userAdjusted;
+      var10001 = (byte)(this.userAdjusted ? 1 : 0);
       if (this.userAdjusted) {
          var10001 = 1;
       }
@@ -366,14 +367,47 @@ public final class IbdAssistMode implements Identifiable {
       @JvmStatic
       @NotNull
       public final Comparator<IbdAssistMode> getMinToMaxStrengthThenNameComparer() {
-         Comparator var10000 = Comparator.comparingInt(IbdAssistMode.Companion::getMinToMaxStrengthThenNameComparer$lambda$0)
-            .thenComparing(
-               Comparator.comparing(
-                  IbdAssistMode.Companion::getMinToMaxStrengthThenNameComparer$lambda$1, StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE)
-               )
-            );
+         KProperty1 var1 = (KProperty1)getMinToMaxStrengthThenNameComparer$1.INSTANCE;
+         Comparator var2 = Comparator.comparingInt((IbdAssistMode p0) -> getMinToMaxStrengthThenNameComparer$lambda$0(var1, p0));
+         KProperty1 var3 = (KProperty1)getMinToMaxStrengthThenNameComparer$2.INSTANCE;
+         Comparator var10000 = var2.thenComparing(
+            Comparator.comparing(
+               (IbdAssistMode p0) -> getMinToMaxStrengthThenNameComparer$lambda$1(var3, p0),
+               StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE)
+            )
+         );
          Intrinsics.checkNotNullExpressionValue(var10000, "comparingInt(IbdAssistMo\u2026.CASE_INSENSITIVE_ORDER))");
          return var10000;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistMode::strength (fehlte im Decompilat)
+      static final class getMinToMaxStrengthThenNameComparer$1 extends PropertyReference1Impl {
+         public static final getMinToMaxStrengthThenNameComparer$1 INSTANCE = new getMinToMaxStrengthThenNameComparer$1();
+
+         getMinToMaxStrengthThenNameComparer$1() {
+            super(IbdAssistMode.class, "strength", "getStrength()I", 0);
+         }
+
+         @Nullable
+         @Override
+         public Object get(@Nullable Object receiver) {
+            return Integer.valueOf(((IbdAssistMode)receiver).getStrength());
+         }
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistMode::shortName (fehlte im Decompilat)
+      static final class getMinToMaxStrengthThenNameComparer$2 extends PropertyReference1Impl {
+         public static final getMinToMaxStrengthThenNameComparer$2 INSTANCE = new getMinToMaxStrengthThenNameComparer$2();
+
+         getMinToMaxStrengthThenNameComparer$2() {
+            super(IbdAssistMode.class, "shortName", "getShortName()Ljava/lang/String;", 0);
+         }
+
+         @Nullable
+         @Override
+         public Object get(@Nullable Object receiver) {
+            return ((IbdAssistMode)receiver).getShortName();
+         }
       }
 
       private static final int getMinToMaxStrengthThenNameComparer$lambda$0(KProperty1 $tmp0, IbdAssistMode p0) {

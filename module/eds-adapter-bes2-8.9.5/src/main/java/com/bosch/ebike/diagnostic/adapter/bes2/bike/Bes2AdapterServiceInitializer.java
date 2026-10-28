@@ -60,6 +60,11 @@ public final class Bes2AdapterServiceInitializer extends ServicesInitializer {
       @NotNull BbpManagerImpl bbpManager,
       @NotNull Bes2BikeConnectionStateService bes2BikeConnectionStateService
    ) {
+      super($superArg$0(uds, bike, bui, bdu, bas, bbp1, bbp2, bbpManager, bes2BikeConnectionStateService));
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf; in Java über diese Hilfsmethode (gleiche Reihenfolge)
+   private static java.util.List $superArg$0(Bes2UdsAdapter uds, Bes2BikeAdapter bike, Bes2BuiAdapter bui, Bes2BduAdapter bdu, Bes2BasAdapter bas, Bes2BbpAdapter bbp1, Bes2BbpAdapter bbp2, BbpManagerImpl bbpManager, Bes2BikeConnectionStateService bes2BikeConnectionStateService) {
       Intrinsics.checkNotNullParameter(uds, "uds");
       Intrinsics.checkNotNullParameter(bike, "bike");
       Intrinsics.checkNotNullParameter(bui, "bui");
@@ -69,7 +74,6 @@ public final class Bes2AdapterServiceInitializer extends ServicesInitializer {
       Intrinsics.checkNotNullParameter(bbp2, "bbp2");
       Intrinsics.checkNotNullParameter(bbpManager, "bbpManager");
       Intrinsics.checkNotNullParameter(bes2BikeConnectionStateService, "bes2BikeConnectionStateService");
-      Initializable[] var10 = new Initializable[]{uds, bike, bui, bdu, bas, bbp1, bbp2, bbpManager, bes2BikeConnectionStateService};
-      super(CollectionsKt.listOf(var10));
+      return CollectionsKt.listOf(new Initializable[]{uds, bike, bui, bdu, bas, bbp1, bbp2, bbpManager, bes2BikeConnectionStateService});
    }
 }

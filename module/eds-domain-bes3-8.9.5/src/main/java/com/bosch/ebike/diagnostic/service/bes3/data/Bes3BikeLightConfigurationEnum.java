@@ -83,7 +83,7 @@ public enum Bes3BikeLightConfigurationEnum {
       public final Bes3BikeLightConfigurationEnum ofMessageBus(@NotNull BikeLightConfigurationEnum it) {
          Intrinsics.checkNotNullParameter(it, "it");
 
-         return switch (Bes3BikeLightConfigurationEnum.Companion.WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
             case 1 -> Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF;
             case 2 -> Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_ON;
             case 3 -> Bes3BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP;
@@ -96,6 +96,23 @@ public enum Bes3BikeLightConfigurationEnum {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
+            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
+            $EnumSwitchMapping$0 = var0;
+         }
       }
    }
 }

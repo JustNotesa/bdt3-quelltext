@@ -279,10 +279,15 @@ public final class StringPreconditions {
          Either var10000 = StringPreconditions.INSTANCE
             .checkMaxLength(totalExpectedLength)
             .invoke(s)
-            .andThen(StringPreconditions.checkResourceName$1::invoke$lambda$0)
-            .also(StringPreconditions.checkResourceName$1::invoke$lambda$3);
+            .andThen(StringPreconditions.checkResourceName$1.$andThenMinLength(StringPreconditions.INSTANCE.checkMinLength(totalExpectedLength)))
+            .also(it -> StringPreconditions.checkResourceName$1.invoke$lambda$3(s, this.$expectedExtension, (String)it));
          Intrinsics.checkNotNullExpressionValue(var10000, "checkMaxLength(totalExpe\u2026nsion)(extension) }\n    }");
          return var10000;
+      }
+
+      // REKONSTRUIERT aus Bytecode: Vineflower hatte den eingefangenen Wert checkMinLength(totalExpectedLength) verloren
+      private static java.util.function.Function $andThenMinLength(Function1 tmp0) {
+         return p0 -> invoke$lambda$0(tmp0, (String)p0);
       }
 
       private static final Either invoke$lambda$0(Function1 $tmp0, String p0) {
@@ -311,8 +316,8 @@ public final class StringPreconditions {
          return StringPreconditions.INSTANCE
             .checkHexChars()
             .invoke(fileName)
-            .also(StringPreconditions.checkResourceName$1::invoke$lambda$3$lambda$1)
-            .also(StringPreconditions.checkResourceName$1::invoke$lambda$3$lambda$2);
+            .also(it2 -> StringPreconditions.checkResourceName$1.invoke$lambda$3$lambda$1(dot, (String)it2))
+            .also(it2 -> StringPreconditions.checkResourceName$1.invoke$lambda$3$lambda$2($expectedExtension, extension, (String)it2));
       }
    }
 }

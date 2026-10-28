@@ -28,7 +28,7 @@ public final class IdConflict extends AddressBook {
    @NotNull
    public static final IdConflict INSTANCE = new IdConflict();
    @NotNull
-   private static final URI address = new URI("/IdConflict/");
+   private static final URI address = uri$init("/IdConflict/");
 
    private IdConflict() {
    }
@@ -96,5 +96,19 @@ public final class IdConflict extends AddressBook {
             super(null);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

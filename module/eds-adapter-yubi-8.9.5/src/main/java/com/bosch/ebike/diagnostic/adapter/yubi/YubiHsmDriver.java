@@ -245,7 +245,7 @@ public class YubiHsmDriver extends HsmDriver<YubiSession> {
    }
 
    public Either<ErrorResult, HsmDriver<YubiSession>.WithSession> withSuperUserSession(String password) {
-      return this.createSuperUserSession(password).mapRight(x$0 -> new WithSession(this, x$0));
+      return this.createSuperUserSession(password).mapRight(x$0 -> this.new WithSession(x$0));
    }
 
    void closeSession(YubiSession session) {

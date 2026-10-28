@@ -123,6 +123,33 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdateFacade {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BUI_FAILED.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 9;
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 10;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.values().length];
+         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fLASHDRV.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.aPP.ordinal()] = 2;
+         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fRONTENDAPP.ordinal()] = 3;
+         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.bACKENDAPP.ordinal()] = 4;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
+
    @NotNull
    private final ObcBes2Configuration config;
    @NotNull
@@ -164,6 +191,7 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
 
       Either var22;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$Bes2IbdUpdateFacadeImpl$getReleaseSets$1 = 0;
          Iterable $this$map$iv = components;
@@ -241,6 +269,7 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
 
       Either var33;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1 = 0;
          Status var54 = this.toObcStatus$bdp_communication_adapter(status);

@@ -140,7 +140,7 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new WritableDataPoint.writeFuture$1(this.this$0, this.$value, $completion);
       }
 

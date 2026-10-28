@@ -28,7 +28,6 @@ public final class ProductionContainerFlashServicesInitializer extends ServicesI
    private ProductionContainerFlashServicesInitializer(
       ProductionContainerFlashService productionContainerFlashService, ProductionContainerFlashParticipant productionContainerFlashParticipant
    ) {
-      Initializable[] var3 = new Initializable[]{productionContainerFlashService, productionContainerFlashParticipant};
-      super(CollectionsKt.listOf(var3));
+      super(CollectionsKt.listOf(new Initializable[]{productionContainerFlashService, productionContainerFlashParticipant}));
    }
 }

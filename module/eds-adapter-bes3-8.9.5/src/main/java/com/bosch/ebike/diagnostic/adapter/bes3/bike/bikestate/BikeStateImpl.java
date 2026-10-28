@@ -155,14 +155,14 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       Set<? extends MainUseCase> useCases,
       Function1<? super K, ? extends T> readTransformer
    ) {
-      this.componentConnected = componentConnected;
+      this.componentConnected = (StateFlow)componentConnected;
       this.singleThreadedScheduler = singleThreadedScheduler;
       this.messageBusScheduler = messageBusScheduler;
       this.dp = dp;
       this.stateDelegate = stateDelegate;
       this.defaultValue = (T)defaultValue;
-      this.useCases = useCases;
-      this.readTransformer = readTransformer;
+      this.useCases = (Set)useCases;
+      this.readTransformer = (Function1)readTransformer;
       this.$$delegate_0 = FlowKt.asStateFlow(stateDelegate);
       this._rawValue = StateFlowKt.MutableStateFlow(null);
    }
@@ -199,7 +199,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
 
    @Nullable
    @Override
-   public Object collect(@NotNull FlowCollector<? super T> collector, @NotNull Continuation<?> $completion) {
+   public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       return this.$$delegate_0.collect(collector, $completion);
    }
 
@@ -238,7 +238,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
 
    @Nullable
    @Override
-   public Object forceUpdate(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, T>> $completion) {
+   public Object forceUpdate(boolean inForeground, @NotNull Continuation $completion) {
       return forceUpdate$suspendImpl(this, inForeground, $completion);
    }
 
@@ -252,7 +252,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
             new ReadRequest<>(
                inForeground,
                $this.dp,
-               (Function2<? super Either<ErrorResult, K>, ? super Continuation<? super Unit>, ? extends Object>)(
+               (Function2)(
                   new BikeStateImpl.forceUpdate$2$1<>($this, cont, null)
                )
             )
@@ -288,15 +288,15 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
    protected final Either<ErrorResult, T> updateCacheFromBike(@NotNull Either<ErrorResult, K> $this$updateCacheFromBike, @NotNull String actionName) {
       Intrinsics.checkNotNullParameter($this$updateCacheFromBike, "<this>");
       Intrinsics.checkNotNullParameter(actionName, "actionName");
-      Either var10001 = $this$updateCacheFromBike.guard(BikeStateImpl::updateCacheFromBike$lambda$1, BikeStateImpl::updateCacheFromBike$lambda$2);
+      Either var10001 = $this$updateCacheFromBike.guard(lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$1(this, lp$0), lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$2(lp$0));
       Intrinsics.checkNotNullExpressionValue(var10001, "this.guard({\n      compo\u2026vice.RetiredRequest\n    }");
       return this.updateCacheFromBikeInternal(var10001, actionName);
    }
 
    private final Either<ErrorResult, T> updateCacheFromBikeInternal(Either<ErrorResult, K> $this$updateCacheFromBikeInternal, String actionName) {
-      Either result = $this$updateCacheFromBikeInternal.andThen(BikeStateImpl::updateCacheFromBikeInternal$lambda$3);
-      result.observeLeft(BikeStateImpl::updateCacheFromBikeInternal$lambda$4).observeRight(BikeStateImpl::updateCacheFromBikeInternal$lambda$5);
-      Either var10000 = result.mapRight(BikeStateImpl::updateCacheFromBikeInternal$lambda$6);
+      Either result = $this$updateCacheFromBikeInternal.andThen(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$3(this, lp$0));
+      result.observeLeft(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$4(this, actionName, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0)).observeRight(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$5(actionName, this, (kotlin.Pair)lp$0));
+      Either var10000 = result.mapRight(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$6((KProperty1)BikeStateImpl.updateCacheFromBikeInternal$3.INSTANCE, (Pair)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "result.mapRight(Pair<K, T & Any>::second)");
       return var10000;
    }
@@ -318,7 +318,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
 
    private static final Either updateCacheFromBikeInternal$lambda$3(BikeStateImpl this$0, Object originalValue) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Object transformedValue = this$0.readTransformer.invoke((K)originalValue);
+      Object transformedValue = ((Function1)this$0.readTransformer).invoke(originalValue);
       return transformedValue == null
          ? Either.left(new TransformerReturnedNull(this$0.dp, originalValue))
          : Either.right(TuplesKt.to(originalValue, transformedValue));
@@ -349,7 +349,7 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       Object originalData = var2.component1();
       Object convertedData = var2.component2();
       LOGGER.debug($actionName + " datapoint '{}' -> '{}'", DataPointExtensionsKt.getName(this$0.dp), convertedData);
-      this$0.stateDelegate.setValue((T)convertedData);
+      ((MutableStateFlow)this$0.stateDelegate).setValue(convertedData);
       this$0._rawValue.setValue(originalData);
    }
 
@@ -544,6 +544,12 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
          EitherUtils.log(BikeStateImpl.access$getLOGGER$cp(), e, "Error submitting request");
          this.$cont.resumeWith(KotlinBruecke.Result_constructor$impl(Either.left(e)));
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public void accept(java.lang.Object p1) {
+         this.accept(((com.bosch.ebike.diagnostic.common.common.ErrorResult)p1));
+         return;
+      }
    }
 
    @DebugMetadata(
@@ -604,6 +610,18 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       @Nullable
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Either<ErrorResult, T>> p2) {
          return ((BikeStateImpl.updateCacheExternal$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class updateCacheFromBikeInternal$3 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final updateCacheFromBikeInternal$3 INSTANCE = new updateCacheFromBikeInternal$3();
+      updateCacheFromBikeInternal$3() {
+         super(kotlin.Pair.class, "second", "getSecond()Ljava/lang/Object;", 0);
+      }
+      @Override
+      public java.lang.Object get(java.lang.Object receiver0) {
+         return ((kotlin.Pair)receiver0).getSecond();
       }
    }
 }

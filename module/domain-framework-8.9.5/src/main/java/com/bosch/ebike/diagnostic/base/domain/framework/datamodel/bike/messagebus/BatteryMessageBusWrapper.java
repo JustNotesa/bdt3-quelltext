@@ -168,7 +168,8 @@ public abstract class BatteryMessageBusWrapper extends ComponentMessageBusWrappe
    @NotNull
    public abstract ReadableSubscribableDataPoint<BatteryFeaturePropertiesRelease1> getFeaturePropertiesRelease1();
 
-   public static final Logger access$getLOGGER$cp() {
+   // final entfernt: Java verbietet das Verdecken finaler statischer Methoden (JVM erlaubt es)
+   public static Logger access$getLOGGER$cp() {
       return LOGGER;
    }
 

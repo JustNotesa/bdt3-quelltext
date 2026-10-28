@@ -52,15 +52,11 @@ public final class BikeUpdateResult {
       Intrinsics.checkNotNullParameter(reason, "reason");
       Intrinsics.checkNotNullParameter(disconnectedComponents, "disconnectedComponents");
       this.reason = reason;
-      this.disconnectedComponents = disconnectedComponents;
+      this.disconnectedComponents = (Set)disconnectedComponents;
    }
 
    public BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason var1, Set var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = SetsKt.emptySet();
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? SetsKt.emptySet() : var2));
    }
 
    @NotNull

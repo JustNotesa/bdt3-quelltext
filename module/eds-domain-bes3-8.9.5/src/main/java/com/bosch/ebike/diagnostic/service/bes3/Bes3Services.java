@@ -44,7 +44,6 @@ public final class Bes3Services extends ServicesInitializer {
       Intrinsics.checkNotNullParameter(bikeSession, "bikeSession");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
       Intrinsics.checkNotNullParameter(buttonTestService, "buttonTestService");
-      AbstractService[] var5 = new AbstractService[]{bike, bikeSession, productNameService, buttonTestService};
-      super(CollectionsKt.listOf(var5));
+      super(CollectionsKt.listOf(new AbstractService[]{bike, bikeSession, productNameService, buttonTestService}));
    }
 }

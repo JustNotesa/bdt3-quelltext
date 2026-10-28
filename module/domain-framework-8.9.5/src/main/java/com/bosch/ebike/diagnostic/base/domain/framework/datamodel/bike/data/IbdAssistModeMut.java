@@ -5,6 +5,7 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.PropertyReference1Impl;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.reflect.KProperty1;
 import kotlin.text.StringsKt;
@@ -298,14 +299,14 @@ public final class IbdAssistModeMut {
       result = result * 31 + this.shortName.hashCode();
       result = result * 31 + Integer.hashCode(this.strength);
       int var10000 = result * 31;
-      byte var10001 = this.active;
+      byte var10001 = (byte)(this.active ? 1 : 0);
       if (this.active) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.userAdjusted;
+      var10001 = (byte)(this.userAdjusted ? 1 : 0);
       if (this.userAdjusted) {
          var10001 = 1;
       }
@@ -369,13 +370,46 @@ public final class IbdAssistModeMut {
       @JvmStatic
       @NotNull
       public final Comparator<IbdAssistModeMut> getComparer() {
-         Comparator var10000 = Comparator.comparingInt(IbdAssistModeMut.Companion::getComparer$lambda$0)
-            .reversed()
-            .thenComparing(
-               Comparator.comparing(IbdAssistModeMut.Companion::getComparer$lambda$1, StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE))
-            );
+         KProperty1 var1 = (KProperty1)getComparer$1.INSTANCE;
+         Comparator var2 = Comparator.comparingInt((IbdAssistModeMut p0) -> getComparer$lambda$0(var1, p0)).reversed();
+         KProperty1 var3 = (KProperty1)getComparer$2.INSTANCE;
+         Comparator var10000 = var2.thenComparing(
+            Comparator.comparing(
+               (IbdAssistModeMut p0) -> getComparer$lambda$1(var3, p0), StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE)
+            )
+         );
          Intrinsics.checkNotNullExpressionValue(var10000, "comparingInt(IbdAssistMo\u2026.CASE_INSENSITIVE_ORDER))");
          return var10000;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistModeMut::strength (fehlte im Decompilat)
+      static final class getComparer$1 extends PropertyReference1Impl {
+         public static final getComparer$1 INSTANCE = new getComparer$1();
+
+         getComparer$1() {
+            super(IbdAssistModeMut.class, "strength", "getStrength()I", 0);
+         }
+
+         @Nullable
+         @Override
+         public Object get(@Nullable Object receiver) {
+            return Integer.valueOf(((IbdAssistModeMut)receiver).getStrength());
+         }
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistModeMut::longName (fehlte im Decompilat)
+      static final class getComparer$2 extends PropertyReference1Impl {
+         public static final getComparer$2 INSTANCE = new getComparer$2();
+
+         getComparer$2() {
+            super(IbdAssistModeMut.class, "longName", "getLongName()Ljava/lang/String;", 0);
+         }
+
+         @Nullable
+         @Override
+         public Object get(@Nullable Object receiver) {
+            return ((IbdAssistModeMut)receiver).getLongName();
+         }
       }
 
       private static final int getComparer$lambda$0(KProperty1 $tmp0, IbdAssistModeMut p0) {

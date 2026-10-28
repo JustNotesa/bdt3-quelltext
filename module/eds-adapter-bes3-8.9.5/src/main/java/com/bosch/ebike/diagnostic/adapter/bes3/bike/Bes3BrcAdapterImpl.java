@@ -451,7 +451,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
          SetsKt.setOf(MainUseCase.DIAGNOSIS),
          Bes3BrcAdapterImpl.systemLockFeatureEnabled$1.INSTANCE
       );
-      this.pressedButtons = (BikeState<List<Button>>)this.bikeState(
+      this.pressedButtons = (BikeState)this.bikeState(
          this.messageBusWrapper.getPressedButtons(),
          CollectionsKt.emptyList(),
          SetsKt.setOf(MainUseCase.DISABLED),
@@ -699,7 +699,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var4 = ((Either)var10000).mapRight(Bes3BrcAdapterImpl::getPeripheralForButtonDevice$lambda$0);
+      Either var4 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.getPeripheralForButtonDevice$lambda$0((com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable)lp$0));
       Intrinsics.checkNotNullExpressionValue(var4, "callMessageBusRpc(messag\u2026pRight { it.value.value }");
       return var4;
    }
@@ -817,7 +817,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var9 = ((Either)var10000).mapRight(Bes3BrcAdapterImpl::downloadSoftwareUpdateManifest$lambda$2$lambda$1);
+      Either var9 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$lambda$2$lambda$1((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
       Intrinsics.checkNotNullExpressionValue(var9, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
       return var9;
    }
@@ -877,7 +877,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var9 = ((Either)var10000).mapRight(Bes3BrcAdapterImpl::downloadConfigurationContainer$lambda$4$lambda$3);
+      Either var9 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadConfigurationContainer$lambda$4$lambda$3((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
       Intrinsics.checkNotNullExpressionValue(var9, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
       return var9;
    }
@@ -923,7 +923,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var4 = ((Either)var10000).mapRight(Bes3BrcAdapterImpl::installSoftwareUpdate$lambda$5);
+      Either var4 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.installSoftwareUpdate$lambda$5((com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumMessage)lp$0));
       Intrinsics.checkNotNullExpressionValue(var4, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
       return var4;
    }
@@ -1040,7 +1040,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _connectModuleAvailableAtSomePoint$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class _connectModuleAvailableAtSomePoint$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$1();
 
       _connectModuleAvailableAtSomePoint$1() {
@@ -1051,6 +1051,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1060,7 +1065,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _connectModuleAvailableAtSomePoint$2 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class _connectModuleAvailableAtSomePoint$2 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._connectModuleAvailableAtSomePoint$2();
 
       _connectModuleAvailableAtSomePoint$2() {
@@ -1071,6 +1076,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1080,7 +1090,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _headUnitAvailableAtSomePoint$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class _headUnitAvailableAtSomePoint$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$1();
 
       _headUnitAvailableAtSomePoint$1() {
@@ -1091,6 +1101,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1100,7 +1115,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class _headUnitAvailableAtSomePoint$2 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class _headUnitAvailableAtSomePoint$2 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._headUnitAvailableAtSomePoint$2();
 
       _headUnitAvailableAtSomePoint$2() {
@@ -1111,6 +1126,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1120,7 +1140,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "Lkotlin/UByte;", "it", "", "invoke-Wa3L5BU", "(I)B"}
    )
-   static final class _maximumBatteriesAvailableAtSomePoint$1 extends Lambda<UByte> implements Function1<Integer, UByte> {
+   static final class _maximumBatteriesAvailableAtSomePoint$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$1 INSTANCE = new Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$1();
 
       _maximumBatteriesAvailableAtSomePoint$1() {
@@ -1129,6 +1149,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
 
       public final byte invoke$Wa3L5BU(int it) {
          return KotlinBruecke.UByte_constructor$impl((byte)it);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return kotlinbruecke.KotlinBruecke.UByte_box$impl(this.invoke$Wa3L5BU(((java.lang.Number)p1).intValue()));
       }
    }
 
@@ -1139,7 +1164,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class _maximumBatteriesAvailableAtSomePoint$2 extends Lambda<Integer> implements Function1<UByte, Integer> {
+   static final class _maximumBatteriesAvailableAtSomePoint$2 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$2 INSTANCE = new Bes3BrcAdapterImpl._maximumBatteriesAvailableAtSomePoint$2();
 
       _maximumBatteriesAvailableAtSomePoint$2() {
@@ -1150,6 +1175,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Integer invoke$7apg3OU(byte it) {
          return it & 0xFF;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -1159,7 +1189,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class antiLockBrakeSystemConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class antiLockBrakeSystemConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInApplication$1();
 
       antiLockBrakeSystemConnectedInApplication$1() {
@@ -1170,6 +1200,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1179,7 +1214,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class antiLockBrakeSystemConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class antiLockBrakeSystemConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.antiLockBrakeSystemConnectedInBootloader$1();
 
       antiLockBrakeSystemConnectedInBootloader$1() {
@@ -1189,6 +1224,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1222,7 +1262,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
       d2 = {"<anonymous>", "", "it", "Lkotlin/UByte;", "invoke-7apg3OU", "(B)Ljava/lang/Integer;"}
    )
-   static final class availableConfigurationBackupSlots$1 extends Lambda<Integer> implements Function1<UByte, Integer> {
+   static final class availableConfigurationBackupSlots$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.availableConfigurationBackupSlots$1 INSTANCE = new Bes3BrcAdapterImpl.availableConfigurationBackupSlots$1();
 
       availableConfigurationBackupSlots$1() {
@@ -1233,6 +1273,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Integer invoke$7apg3OU(byte it) {
          return it & 0xFF;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke$7apg3OU(kotlinbruecke.KotlinBruecke.UByte_unbox$impl(((kotlin.UByte)p1)));
+      }
    }
 
    @Metadata(
@@ -1242,7 +1287,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery1ConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class battery1ConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.battery1ConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.battery1ConnectedInApplication$1();
 
       battery1ConnectedInApplication$1() {
@@ -1253,6 +1298,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1262,7 +1312,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery1ConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class battery1ConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.battery1ConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.battery1ConnectedInBootloader$1();
 
       battery1ConnectedInBootloader$1() {
@@ -1272,6 +1322,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1303,7 +1358,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery2ConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class battery2ConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.battery2ConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.battery2ConnectedInApplication$1();
 
       battery2ConnectedInApplication$1() {
@@ -1314,6 +1369,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1323,7 +1383,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class battery2ConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class battery2ConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.battery2ConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.battery2ConnectedInBootloader$1();
 
       battery2ConnectedInBootloader$1() {
@@ -1333,6 +1393,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1394,7 +1459,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class connectModuleConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class connectModuleConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.connectModuleConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.connectModuleConnectedInApplication$1();
 
       connectModuleConnectedInApplication$1() {
@@ -1405,6 +1470,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1414,7 +1484,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class connectModuleConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class connectModuleConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.connectModuleConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.connectModuleConnectedInBootloader$1();
 
       connectModuleConnectedInBootloader$1() {
@@ -1424,6 +1494,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1515,7 +1590,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class driveUnitConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class driveUnitConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.driveUnitConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.driveUnitConnectedInApplication$1();
 
       driveUnitConnectedInApplication$1() {
@@ -1526,6 +1601,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1535,7 +1615,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class driveUnitConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class driveUnitConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.driveUnitConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.driveUnitConnectedInBootloader$1();
 
       driveUnitConnectedInBootloader$1() {
@@ -1545,6 +1625,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1605,7 +1690,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class headUnitConnectedInApplication$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class headUnitConnectedInApplication$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.headUnitConnectedInApplication$1 INSTANCE = new Bes3BrcAdapterImpl.headUnitConnectedInApplication$1();
 
       headUnitConnectedInApplication$1() {
@@ -1616,6 +1701,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       public final Boolean invoke(boolean it) {
          return it;
       }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
+      }
    }
 
    @Metadata(
@@ -1625,7 +1715,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class headUnitConnectedInBootloader$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class headUnitConnectedInBootloader$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.headUnitConnectedInBootloader$1 INSTANCE = new Bes3BrcAdapterImpl.headUnitConnectedInBootloader$1();
 
       headUnitConnectedInBootloader$1() {
@@ -1635,6 +1725,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1695,7 +1790,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class keyExchangePending$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class keyExchangePending$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.keyExchangePending$1 INSTANCE = new Bes3BrcAdapterImpl.keyExchangePending$1();
 
       keyExchangePending$1() {
@@ -1705,6 +1800,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1806,8 +1906,8 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       }
    )
    static final class softwareInstallationMissingPreconditions$1
-      extends Lambda<Set<? extends Precondition>>
-      implements Function1<UShort, Set<? extends Precondition>> {
+      extends Lambda
+      implements Function1 {
       public static final Bes3BrcAdapterImpl.softwareInstallationMissingPreconditions$1 INSTANCE = new Bes3BrcAdapterImpl.softwareInstallationMissingPreconditions$1();
 
       softwareInstallationMissingPreconditions$1() {
@@ -1817,6 +1917,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Set<Precondition> invoke$xj2QHRw(short register) {
          return PreconditionsConverter.INSTANCE.fromMessageBusToMissingPreconditions$xj2QHRw(register);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke$xj2QHRw(kotlinbruecke.KotlinBruecke.UShort_unbox$impl(((kotlin.UShort)p1)));
       }
    }
 
@@ -1857,7 +1962,7 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Z)Ljava/lang/Boolean;"}
    )
-   static final class systemLockFeatureEnabled$1 extends Lambda<Boolean> implements Function1<Boolean, Boolean> {
+   static final class systemLockFeatureEnabled$1 extends Lambda implements Function1 {
       public static final Bes3BrcAdapterImpl.systemLockFeatureEnabled$1 INSTANCE = new Bes3BrcAdapterImpl.systemLockFeatureEnabled$1();
 
       systemLockFeatureEnabled$1() {
@@ -1867,6 +1972,11 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final Boolean invoke(boolean it) {
          return it;
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue());
       }
    }
 
@@ -1927,6 +2037,20 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
          UnitEnum var10001 = it.getValue();
          Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
          return var10000.fromMessageBus(var10001);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class softwareUpdateStatus$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      softwareUpdateStatus$1(java.lang.Object receiver$0) {
+         super(1, receiver$0, com.bosch.ebike.diagnostic.adapter.bes3.bike.converter.SoftwareUpdateStatusConverter.class, "fromMessageBus", "fromMessageBus(Lcom/bosch/ebike/bes3/messagebus/SoftwareUpdateStatus;)Lcom/bosch/ebike/diagnostic/service/bes3/bike/data/bikeupdate/Bes3BikeUpdateProgress;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3BikeUpdateProgress invoke(com.bosch.ebike.bes3.messagebus.SoftwareUpdateStatus p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.adapter.bes3.bike.converter.SoftwareUpdateStatusConverter)this.receiver).fromMessageBus(p0);
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.bes3.messagebus.SoftwareUpdateStatus)p0));
       }
    }
 }

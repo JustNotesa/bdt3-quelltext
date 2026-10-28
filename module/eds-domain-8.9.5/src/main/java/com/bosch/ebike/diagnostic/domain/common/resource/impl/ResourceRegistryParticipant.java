@@ -54,7 +54,7 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, ResourceRegistryParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> ResourceRegistryParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(ResourceRegistryParticipant this$0) {

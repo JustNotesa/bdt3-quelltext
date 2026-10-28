@@ -78,11 +78,7 @@ public final class CapacityTestResultReportCumulatedData {
    }
 
    public CapacityTestResultReportCumulatedData(Integer var1, Integer var2, Integer var3, Integer var4, boolean var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 16) != 0) {
-         var5 = false;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, var3, var4, (var6 & 16) != 0 ? false : var5);
    }
 
    @Nullable
@@ -213,7 +209,7 @@ public final class CapacityTestResultReportCumulatedData {
       result = result * 31 + (this.measuredCapacity == null ? 0 : this.measuredCapacity.hashCode());
       result = result * 31 + (this.measuredCapacityPercentage == null ? 0 : this.measuredCapacityPercentage.hashCode());
       int var10000 = result * 31;
-      byte var10001 = this.testWasCanceled;
+      int var10001 = this.testWasCanceled ? 1 : 0;
       if (this.testWasCanceled) {
          var10001 = 1;
       }

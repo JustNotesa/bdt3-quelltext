@@ -61,8 +61,7 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
 
    @Inject
    private LbtpAdapterImpl(ResourceRegistryService resourceRegistryService, LbtpStateMachine lbtpStateMachine) {
-      IService[] var3 = new IService[]{resourceRegistryService, lbtpStateMachine};
-      super(CollectionsKt.listOf(var3));
+      super(CollectionsKt.listOf(new IService[]{resourceRegistryService, lbtpStateMachine}));
       this.resourceRegistryService = resourceRegistryService;
       this.lbtpStateMachine = lbtpStateMachine;
    }
@@ -126,7 +125,7 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
       ) {
          Intrinsics.checkNotNullParameter(implValue, "implValue");
 
-         return switch (LbtpAdapterImpl.Companion.WhenMappings.$EnumSwitchMapping$0[implValue.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[implValue.ordinal()]) {
             case 1 -> EResourcePullStatus.Waiting;
             case 2 -> EResourcePullStatus.PullReceived;
             case 3 -> EResourcePullStatus.ResourceOpened;
@@ -141,6 +140,25 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.values().length];
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.Waiting.ordinal()] = 1;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.PullReceived.ordinal()] = 2;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceOpened.ordinal()] = 3;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendingResource.ordinal()] = 4;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendComplete.ordinal()] = 5;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceNotFound.ordinal()] = 6;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ErrorInSend.ordinal()] = 7;
+            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.OtherError.ordinal()] = 8;
+            $EnumSwitchMapping$0 = var0;
+         }
       }
    }
 

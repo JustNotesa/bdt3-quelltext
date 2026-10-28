@@ -253,7 +253,7 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
          List var17 = this.getUpdateSetsIbdSync(bikeId, body).getData();
          Intrinsics.checkNotNull(var17);
          List updateSetsResponseData = var17;
-         Either var18 = Either.right(updateSetsResponseData.stream().map(Bes3IbdUpdateFacadeImpl::getAvailableReleaseSets$lambda$0).collect(Collectors.toSet()));
+         Either var18 = Either.right(updateSetsResponseData.stream().map(var2 -> Bes3IbdUpdateFacadeImpl.getAvailableReleaseSets$lambda$0(this, input, (UpdateSetsResponseData)var2)).collect(Collectors.toSet()));
          Intrinsics.checkNotNullExpressionValue(var18, "{\n      val updateSetsRe\u2026ollectors.toSet()))\n    }");
          var4 = var18;
       } catch (SocketTimeoutException e) {
@@ -343,7 +343,7 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       Iterable $this$map$iv = $this$toApplications.getAssistModes();
       Bes3IbdUpdateFacadeImpl.Companion $i$f$map = Companion;
       int $i$f$filterNot = 0;
-      Collection destination$iv$iv = $this$map$iv;
+      Iterable destination$iv$iv = $this$map$iv;
       var destination$iv$ivx = new ArrayList();
       int $i$f$filterNotTo = 0;
 
@@ -736,8 +736,9 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
       UUID updateSetId = var10000;
       Logger var16 = LOGGER;
-      Either var6 = new Object[]{installationResult.getStatus().getValue(), installationStatus.getUpdateSet().getId(), requestId, installationResult};
-      var16.info("Posting installation result {} for release set {} (requestId: {}), with result: ({})", var6);
+      Object[] var6args = new Object[]{installationResult.getStatus().getValue(), installationStatus.getUpdateSet().getId(), requestId, installationResult};
+      var16.info("Posting installation result {} for release set {} (requestId: {}), with result: ({})", var6args);
+      Either var6;
 
       try {
          IndividualBikeUpdateApi var23 = this.api;
@@ -841,8 +842,8 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
    @NotNull
    public final InstallationReportStringWrapper getIbdBodyComponents(@NotNull Collection<? extends IdentificationData> forComponents) {
       Intrinsics.checkNotNullParameter(forComponents, "forComponents");
-      List bikeInformation = forComponents.stream().map(Bes3IbdUpdateFacadeImpl::getIbdBodyComponents$lambda$7).collect(Collectors.toList());
-      List data = Objects.requireNonNullElse(bikeInformation, CollectionsKt.emptyList())
+      List bikeInformation = forComponents.stream().map(data -> Bes3IbdUpdateFacadeImpl.getIbdBodyComponents$lambda$7(this, data)).collect(Collectors.toList());
+      List data = (List)((List)Objects.requireNonNullElse(bikeInformation, CollectionsKt.emptyList()))
          .stream()
          .filter(Bes3IbdUpdateFacadeImpl::getIbdBodyComponents$lambda$8)
          .collect(Collectors.toList());
@@ -972,6 +973,30 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       }
    )
    public static final class Companion {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BRC_FAILED.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BHU_FAILED.ordinal()] = 9;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 10;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 11;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 12;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP3_FAILED.ordinal()] = 13;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BCM_FAILED.ordinal()] = 14;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
       private Companion() {
       }
 
@@ -983,7 +1008,7 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       public final Status bes3InstallationResultStatusToObcStatus(@NotNull Bes3InstallationResultStatus installationStatus) {
          Intrinsics.checkNotNullParameter(installationStatus, "installationStatus");
 
-         return switch (Bes3IbdUpdateFacadeImpl.Companion.WhenMappings.$EnumSwitchMapping$0[installationStatus.getStatus().ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[installationStatus.getStatus().ordinal()]) {
             case 1 -> Status.iNSTALLATIONUNKNOWN;
             case 2 -> Status.iNSTALLATIONSUCCESSFUL;
             case 3 -> Status.iNSTALLATIONERRORGENERAL;

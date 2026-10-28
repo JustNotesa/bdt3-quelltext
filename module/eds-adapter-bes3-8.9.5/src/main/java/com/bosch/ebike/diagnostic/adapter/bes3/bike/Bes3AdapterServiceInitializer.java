@@ -53,6 +53,14 @@ public final class Bes3AdapterServiceInitializer extends ServicesInitializer {
       @NotNull Bes3BasAdapterImpl bas,
       @NotNull Bes3BcmAdapterImpl bcm
    ) {
+      super(superArgs$(bike, brc, bdu, bbp1, bbp2, bbp3, bhu, bas, bcm));
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf; Java erlaubt davor keine Anweisungen -> Hilfsmethode (gleiche Reihenfolge)
+   private static java.util.List superArgs$(
+      Bes3BikeAdapterImpl bike, Bes3BrcAdapterImpl brc, Bes3BduAdapterImpl bdu, Bes3Bbp1AdapterImpl bbp1, Bes3Bbp2AdapterImpl bbp2,
+      Bes3Bbp3AdapterImpl bbp3, Bes3BhuAdapterImpl bhu, Bes3BasAdapterImpl bas, Bes3BcmAdapterImpl bcm
+   ) {
       Intrinsics.checkNotNullParameter(bike, "bike");
       Intrinsics.checkNotNullParameter(brc, "brc");
       Intrinsics.checkNotNullParameter(bdu, "bdu");
@@ -62,7 +70,6 @@ public final class Bes3AdapterServiceInitializer extends ServicesInitializer {
       Intrinsics.checkNotNullParameter(bhu, "bhu");
       Intrinsics.checkNotNullParameter(bas, "bas");
       Intrinsics.checkNotNullParameter(bcm, "bcm");
-      AbstractService[] var10 = new AbstractService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bhu, bas, bcm};
-      super(CollectionsKt.listOf(var10));
+      return CollectionsKt.listOf(new AbstractService[]{bike, brc, bdu, bbp1, bbp2, bbp3, bhu, bas, bcm});
    }
 }

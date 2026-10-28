@@ -826,9 +826,9 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
-         nextValue$iv = ((Number)prevValue$iv).intValue();
+         int it$iv = ((Number)prevValue$iv).intValue();
          int $i$a$$update$AbstractBes2ComponentAdapter$readFromEeprom$2 = 0;
-         nextValue$iv = Boxing.boxInt(nextValue$iv - 1);
+         nextValue$iv = Boxing.boxInt(it$iv - 1);
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
       return Unit.INSTANCE;
@@ -865,7 +865,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
             break;
          case 1:
-            fallback = $continuation.L$1;
+            fallback = (T)$continuation.L$1;
             mapping = (UdsDataPointMapping)$continuation.L$0;
             ResultKt.throwOnFailure($result);
             break;
@@ -1058,24 +1058,26 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       var15 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       label47:
       switch ($continuation.label) {
-         case 0:
+         case 0: {
             ResultKt.throwOnFailure($result);
             MutableStateFlow $this$update$iv = this._openRequestCount;
             int $i$f$update = 0;
 
+            Object prevValue$iv0;
             Object nextValue$iv;
             do {
-               prevValue$iv = $this$update$iv.getValue();
-               nextValue$iv = ((Number)prevValue$iv).intValue();
+               prevValue$iv0 = $this$update$iv.getValue();
+               int it$iv = ((Number)prevValue$iv0).intValue();
                int $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$2 = 0;
-               nextValue$iv = Boxing.boxInt(nextValue$iv + this.dataPointMappings.size());
-            } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
+               nextValue$iv = Boxing.boxInt(it$iv + this.dataPointMappings.size());
+            } while (!$this$update$iv.compareAndSet(prevValue$iv0, nextValue$iv));
 
             Iterable $this$forEach$iv = this.dataPointMappings;
             $i$f$update = 0;
             prevValue$iv = $this$forEach$iv.iterator();
             break;
-         case 1:
+         }
+         case 1: {
             int $i$f$forEach = 0;
             int $i$a$$forEach$AbstractBes2ComponentAdapter$readDatapointMappings$3 = 0;
             prevValue$iv = (Iterator)$continuation.L$1;
@@ -1093,6 +1095,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   break label47;
                }
             }
+         }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
@@ -1115,9 +1118,9 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          Object nextValue$iv;
          do {
             prevValue$ivx = $this$update$iv.getValue();
-            nextValue$iv = ((Number)prevValue$ivx).intValue();
+            int it$iv = ((Number)prevValue$ivx).intValue();
             int $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$3$1 = 0;
-            nextValue$iv = Boxing.boxInt(nextValue$iv - 1);
+            nextValue$iv = Boxing.boxInt(it$iv - 1);
          } while (!$this$update$iv.compareAndSet(prevValue$ivx, nextValue$iv));
       }
 
@@ -1188,9 +1191,10 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            var17 = var17.observeRight(AbstractBes2ComponentAdapter::authenticate$lambda$6)
-               .andThen(AbstractBes2ComponentAdapter::authenticate$lambda$7)
-               .observeRight(AbstractBes2ComponentAdapter::authenticate$lambda$8);
+            final Bes2Device obcDeviceType$final = obcDeviceType;
+            var17 = var17.observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$6(this, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse)lp$0))
+               .andThen(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$7(this, obcDeviceType$final, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse)lp$0))
+               .observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$8(this, (byte[])lp$0));
             Intrinsics.checkNotNullExpressionValue(var17, "gateway\n      .call(base\u2026e, Hex.toHexString(it)) }");
             Either $this$andThenKt$iv = var17;
             int $i$f$andThenKt = 0;
@@ -1221,7 +1225,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
       var17.handle(
          EitherUtils.log(LOGGER, "Error in Seed&Key " + Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName()),
-         AbstractBes2ComponentAdapter::authenticate$lambda$10
+         lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$10(this, (kotlin.Unit)lp$0)
       );
       return Unit.INSTANCE;
    }
@@ -1284,15 +1288,16 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
+      final UdsDataPointMapping mapping$final = mapping;
       Either result = ((Either)var10000)
-         .mapLeft(AbstractBes2ComponentAdapter::readUdsDataPoint$lambda$11)
-         .mapRight(AbstractBes2ComponentAdapter::readUdsDataPoint$lambda$12);
+         .mapLeft(lp$0 -> AbstractBes2ComponentAdapter.readUdsDataPoint$lambda$11(mapping$final, this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
+         .mapRight(lp$0 -> AbstractBes2ComponentAdapter.readUdsDataPoint$lambda$12(mapping$final, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return KEitherUtilsKt.fromEither(result);
    }
 
    private final <T> T resetDataPoint(UdsDataPointMapping<T> mapping) {
-      Void defaultValue = null;
+      T defaultValue = null;
       mapping.getServiceDp().setValue(defaultValue);
       return (T)defaultValue;
    }
@@ -1388,7 +1393,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      ((Either)var10000).handle(AbstractBes2ComponentAdapter::readErrorMemory$lambda$13, AbstractBes2ComponentAdapter::readErrorMemory$lambda$14);
+      ((Either)var10000).handle(lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$13(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$14(this, (java.util.List)lp$0));
       return Unit.INSTANCE;
    }
 
@@ -1441,7 +1446,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       List var10000 = dtcResponses.stream()
          .map(AbstractBes2ComponentAdapter::getIssues$lambda$15)
          .map(AbstractBes2ComponentAdapter::getIssues$lambda$16)
-         .map(AbstractBes2ComponentAdapter::getIssues$lambda$17)
+         .map(lp$0 -> AbstractBes2ComponentAdapter.getIssues$lambda$17(this, (String)lp$0))
          .toList();
       Intrinsics.checkNotNullExpressionValue(var10000, "dtcResponses.stream().ma\u2026ion.BES2))\n    }.toList()");
       return var10000;
@@ -2047,7 +2052,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       @NotNull
       @Override
       public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
-         return new AbstractBes2ComponentAdapter.onComponentConnected$1($completion);
+         return (Continuation)new AbstractBes2ComponentAdapter.onComponentConnected$1($completion);
       }
 
       @Nullable
@@ -2150,7 +2155,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          this.this$0 = $receiver;
       }
 
-      public final void invoke() {
+      public final Unit invoke() {
          this.this$0.get_openRequestCount().setValue(0);
          AbstractBes2ComponentAdapter.access$get_connectedState$p(this.this$0).setValue(EConnectedState.DISCONNECTED);
          this.this$0.get_componentConnectedAndReadOut().setValue(false);
@@ -2167,6 +2172,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
          AbstractBes2ComponentAdapter.access$resetDataPoint(this.this$0, AbstractBes2ComponentAdapter.access$getProductCodeMapping(this.this$0));
          this.this$0.afterBaseDisconnected();
+         return Unit.INSTANCE;
       }
    }
 
@@ -2277,7 +2283,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       Object L$0;
       Object L$1;
       Object result;
-      final AbstractBes2ComponentAdapter<T> this$0;
+      final AbstractBes2ComponentAdapter this$0;
       int label;
 
       readFromEeprom$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
@@ -2308,7 +2314,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       Object L$0;
       Object L$1;
       Object result;
-      final AbstractBes2ComponentAdapter<T> this$0;
+      final AbstractBes2ComponentAdapter this$0;
       int label;
 
       readFromEepromWithFallback$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
@@ -2339,7 +2345,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       Object L$0;
       Object L$1;
       Object result;
-      final AbstractBes2ComponentAdapter<T> this$0;
+      final AbstractBes2ComponentAdapter this$0;
       int label;
 
       readUdsDataPoint$1(AbstractBes2ComponentAdapter this$0, Continuation $completion) {
@@ -2415,6 +2421,24 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return this.this$0.startSession(null, this);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: fehlende Kotlin-Property-Referenz AbstractBes2ComponentAdapter::currentReadContext (MutablePropertyReference0Impl)
+   static final class onComponentDisconnected$1 extends kotlin.jvm.internal.MutablePropertyReference0Impl {
+      onComponentDisconnected$1(Object receiver) {
+         super(receiver, AbstractBes2ComponentAdapter.class, "currentReadContext", "getCurrentReadContext()Lkotlinx/coroutines/CompletableJob;", 0);
+      }
+
+      @org.jetbrains.annotations.Nullable
+      @Override
+      public Object get() {
+         return ((AbstractBes2ComponentAdapter)this.receiver).getCurrentReadContext();
+      }
+
+      @Override
+      public void set(@org.jetbrains.annotations.Nullable Object value) {
+         AbstractBes2ComponentAdapter.access$setCurrentReadContext$p((AbstractBes2ComponentAdapter)this.receiver, (kotlinx.coroutines.CompletableJob)value);
       }
    }
 }

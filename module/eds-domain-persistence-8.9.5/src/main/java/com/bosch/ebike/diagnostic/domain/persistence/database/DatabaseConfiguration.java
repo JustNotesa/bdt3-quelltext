@@ -61,9 +61,9 @@ public class DatabaseConfiguration {
       Intrinsics.checkNotNullParameter(dbChildClasses, "dbChildClasses");
       Intrinsics.checkNotNullParameter(dbNonChildClasses, "dbNonChildClasses");
       Intrinsics.checkNotNullParameter(deletionTrackedClasses, "deletionTrackedClasses");
-      this.dbChildClasses = dbChildClasses;
-      this.dbNonChildClasses = dbNonChildClasses;
-      this.deletionTrackedClasses = deletionTrackedClasses;
+      this.dbChildClasses = (List)dbChildClasses;
+      this.dbNonChildClasses = (List)dbNonChildClasses;
+      this.deletionTrackedClasses = (List)deletionTrackedClasses;
       this.dbClasses = CollectionsKt.toSet(CollectionsKt.plus(this.dbChildClasses, this.dbNonChildClasses));
    }
 

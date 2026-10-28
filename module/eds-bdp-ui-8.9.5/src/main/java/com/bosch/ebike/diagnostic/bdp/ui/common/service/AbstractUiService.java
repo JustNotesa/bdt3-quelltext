@@ -43,11 +43,7 @@ public abstract class AbstractUiService extends AbstractService {
    }
 
    public AbstractUiService(List var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = CollectionsKt.emptyList();
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? CollectionsKt.emptyList() : var1));
    }
 
    @NotNull

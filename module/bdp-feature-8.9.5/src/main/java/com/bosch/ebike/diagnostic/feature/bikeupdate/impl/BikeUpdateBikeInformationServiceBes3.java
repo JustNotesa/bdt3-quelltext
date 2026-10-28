@@ -135,7 +135,7 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
          base.getDataPoints().getSoftwareVersion(),
          base.getDataPoints().getHardwareSoftwareVersion()
       };
-      return BusFlowKt.busFlow(var10000, CollectionsKt.listOf(var3), new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this, component, null));
+      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var3), new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this, component, null));
    }
 
    @NotNull
@@ -239,7 +239,7 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this.this$0, this.$component, $completion);
+         return (Continuation<Unit>)(Object)new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this.this$0, this.$component, $completion);
       }
 
       @Nullable

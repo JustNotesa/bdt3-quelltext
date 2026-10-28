@@ -33,7 +33,6 @@ public final class ReleaseSetServices extends ServicesInitializer {
       ReleaseSetServiceBes3 releaseSetServiceBes3,
       ReleaseSetServiceBes3LegacyParticipant releaseSetServiceBes3LegacyParticipant
    ) {
-      Initializable[] var4 = new Initializable[]{releaseSetServiceBes2, releaseSetServiceBes3, releaseSetServiceBes3LegacyParticipant};
-      super(CollectionsKt.listOf(var4));
+      super(CollectionsKt.listOf(new Initializable[]{releaseSetServiceBes2, releaseSetServiceBes3, releaseSetServiceBes3LegacyParticipant}));
    }
 }

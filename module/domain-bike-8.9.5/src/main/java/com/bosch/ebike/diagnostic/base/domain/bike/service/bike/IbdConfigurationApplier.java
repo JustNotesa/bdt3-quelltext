@@ -1,5 +1,9 @@
 package com.bosch.ebike.diagnostic.base.domain.bike.service.bike;
 
+import org.jetbrains.annotations.Nullable;
+import java.util.stream.Stream;
+import kotlin.jvm.internal.PropertyReference1Impl;
+import kotlin.jvm.internal.MutablePropertyReference1Impl;
 import com.bosch.ebike.bes3.messagebus.WalkAssistConfiguration;
 import com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum;
 import com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum;
@@ -140,9 +144,9 @@ public final class IbdConfigurationApplier {
          int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$1 = 0;
          Bus var105 = this.bus;
          Method var127 = duDps.getLowPowerPortActive().getSet();
-         var148 = config.getLowPowerPortStatus();
-         Intrinsics.checkNotNull(var148);
-         CompletableFuture var18 = var105.rpcAsyncNative(var127, var148.getValue());
+         var var148$s = config.getLowPowerPortStatus();
+         Intrinsics.checkNotNull(var148$s);
+         CompletableFuture var18 = var105.rpcAsyncNative(var127, var148$s.getValue());
          var10000 = var16;
          var126 = var17;
          var148 = var18;
@@ -162,9 +166,9 @@ public final class IbdConfigurationApplier {
          int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$2 = 0;
          Bus var107 = this.bus;
          Method var129 = duDps.getHighPowerPortActive().getSet();
-         var148 = config.getHighPowerPortStatus();
-         Intrinsics.checkNotNull(var148);
-         CompletableFuture var92 = var107.rpcAsyncNative(var129, var148.getValue());
+         var var148$s = config.getHighPowerPortStatus();
+         Intrinsics.checkNotNull(var148$s);
+         CompletableFuture var92 = var107.rpcAsyncNative(var129, var148$s.getValue());
          var10000 = var66;
          var126 = var79;
          var148 = var92;
@@ -364,14 +368,16 @@ public final class IbdConfigurationApplier {
       $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var124 = this.bus;
       Method var146 = duDps.getActiveAssistModes().getSet();
-      var148 = config.getAssistModes()
-         .stream()
-         .filter(IbdConfigurationApplier::configureBike$lambda$17$lambda$13)
-         .map(IbdConfigurationApplier::configureBike$lambda$17$lambda$14)
+      Stream var$stream = config.getAssistModes().stream();
+      KMutableProperty1 var$tmp0 = (KMutableProperty1)IbdConfigurationApplier.configureBike$futures$14$future$1.INSTANCE;
+      Stream var$filtered = var$stream.filter(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$13(var$tmp0, (IbdAssistModeMut)x$0));
+      KProperty1 var$tmp1 = (KProperty1)IbdConfigurationApplier.configureBike$futures$14$future$2.INSTANCE;
+      Object var148$set = var$filtered
+         .map(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$14(var$tmp1, (IbdAssistModeMut)x$0))
          .collect(Collectors.toSet());
-      Intrinsics.checkNotNullExpressionValue(var148, "config.assistModes\n     \u2026llect(Collectors.toSet())");
-      CompletableFuture future = var124.rpcAsyncNative(var146, var148);
-      CompletableFuture var125 = future.thenCompose(IbdConfigurationApplier::configureBike$lambda$17$lambda$16);
+      Intrinsics.checkNotNullExpressionValue(var148$set, "config.assistModes\n     \u2026llect(Collectors.toSet())");
+      CompletableFuture future = var124.rpcAsyncNative(var146, var148$set);
+      CompletableFuture var125 = future.thenCompose(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$16(this, (Either)x$0));
       Intrinsics.checkNotNullExpressionValue(var125, "future.thenCompose {\n   \u2026se)\n          }\n        }");
       var97 = var125;
       var71[var84] = var97;
@@ -384,14 +390,14 @@ public final class IbdConfigurationApplier {
       for (Object element$iv : $this$forEach$iv) {
          CompletableFuture futurex = (CompletableFuture)element$iv;
          int $i$a$$forEach$IbdConfigurationApplier$configureBike$1 = 0;
-         futurex.whenComplete(IbdConfigurationApplier::configureBike$lambda$20$lambda$19);
+         futurex.whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$20$lambda$19(resultx, progressPerFuture, (Either)x$0, (Throwable)x$1));
       }
 
       Collection $this$toTypedArray$iv = futures;
       int $i$f$toTypedArray = 0;
       Collection thisCollection$iv = $this$toTypedArray$iv;
-      CompletableFuture[] var47 = thisCollection$iv.toArray(new CompletableFuture[0]);
-      CompletableFuture.allOf(Arrays.copyOf(var47, var47.length)).whenComplete(IbdConfigurationApplier::configureBike$lambda$21);
+      CompletableFuture[] var47 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
+      CompletableFuture.allOf(Arrays.copyOf(var47, var47.length)).whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$21(resultx, (Void)x$0, (Throwable)x$1));
       return new WithTimeout(this.taskFactory, resultx, this.settings.get(Setting.TimeoutIbdConfiguration).longValue());
    }
 
@@ -427,7 +433,7 @@ public final class IbdConfigurationApplier {
 
    private static final CompletionStage configureBike$lambda$17$lambda$16(IbdConfigurationApplier this$0, Either it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      return it.andThenAsync(IbdConfigurationApplier::configureBike$lambda$17$lambda$16$lambda$15);
+      return it.andThenAsync(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$16$lambda$15(this$0, (Set)x$0));
    }
 
    private static final void configureBike$lambda$20$lambda$19$lambda$18(SubscribableProgress $result, ErrorResult abortedReason) {
@@ -438,7 +444,7 @@ public final class IbdConfigurationApplier {
    private static final void configureBike$lambda$20$lambda$19(SubscribableProgress $result, double $progressPerFuture, Either r, Throwable var4) {
       Intrinsics.checkNotNullParameter($result, "$result");
       r.handle(
-         IbdConfigurationApplier::configureBike$lambda$20$lambda$19$lambda$18, new IbdConfigurationApplier.configureBike$1$1$2($result, $progressPerFuture)
+         x$0 -> IbdConfigurationApplier.configureBike$lambda$20$lambda$19$lambda$18($result, (ErrorResult)x$0), new IbdConfigurationApplier.configureBike$1$1$2($result, $progressPerFuture)
       );
    }
 
@@ -468,6 +474,41 @@ public final class IbdConfigurationApplier {
       @Override
       public final void accept(Object it) {
          this.$result.bumpProgress(this.$progressPerFuture);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistModeMut::active (von Vineflower weggelassen)
+   static final class configureBike$futures$14$future$1 extends MutablePropertyReference1Impl {
+      public static final IbdConfigurationApplier.configureBike$futures$14$future$1 INSTANCE = new IbdConfigurationApplier.configureBike$futures$14$future$1();
+
+      configureBike$futures$14$future$1() {
+         super(IbdAssistModeMut.class, "active", "getActive()Z", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return Boolean.valueOf(((IbdAssistModeMut)receiver0).getActive());
+      }
+
+      @Override
+      public void set(@Nullable Object receiver0, @Nullable Object value) {
+         ((IbdAssistModeMut)receiver0).setActive(((Boolean)value).booleanValue());
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistModeMut::id (von Vineflower weggelassen)
+   static final class configureBike$futures$14$future$2 extends PropertyReference1Impl {
+      public static final IbdConfigurationApplier.configureBike$futures$14$future$2 INSTANCE = new IbdConfigurationApplier.configureBike$futures$14$future$2();
+
+      configureBike$futures$14$future$2() {
+         super(IbdAssistModeMut.class, "id", "getId()Ljava/lang/String;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((IbdAssistModeMut)receiver0).getId();
       }
    }
 }

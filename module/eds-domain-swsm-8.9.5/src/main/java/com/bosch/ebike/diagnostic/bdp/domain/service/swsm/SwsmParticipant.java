@@ -51,13 +51,18 @@ public class SwsmParticipant extends LegacyParticipant {
 
    @Inject
    public SwsmParticipant(@NotNull SwsmService delegate) {
+      super(Swsm.INSTANCE, init$args$0(delegate));
+      this.delegate = delegate;
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(SwsmService delegate) {
       Intrinsics.checkNotNullParameter(delegate, "delegate");
       AddressBook var10001 = Swsm.INSTANCE;
       Swsm.DataPoints[] var2 = new Swsm.DataPoints[]{
          Swsm.DataPoints.Role.INSTANCE, Swsm.DataPoints.SerialNumber.INSTANCE, Swsm.DataPoints.ExpirationDate.INSTANCE
       };
-      super(var10001, CollectionsKt.listOf(var2));
-      this.delegate = delegate;
+      return (T)((List)(CollectionsKt.listOf(var2)));
    }
 
    @NotNull
@@ -67,7 +72,7 @@ public class SwsmParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, SwsmParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> SwsmParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(SwsmParticipant this$0) {

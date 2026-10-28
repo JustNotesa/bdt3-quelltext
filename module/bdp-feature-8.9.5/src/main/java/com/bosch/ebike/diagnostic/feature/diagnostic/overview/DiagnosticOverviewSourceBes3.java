@@ -563,8 +563,8 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       ) {
          Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
          Intrinsics.checkNotNullParameter(component, "component");
-         Object var3 = releaseSetInfo.mapRight(DiagnosticOverviewSourceBes3.Companion::isUpdateAvailable$lambda$0)
-            .observeLeft(DiagnosticOverviewSourceBes3.Companion::isUpdateAvailable$lambda$1)
+         Object var3 = releaseSetInfo.mapRight(($a0) -> isUpdateAvailable$lambda$0(tmp0, $a0))
+            .observeLeft(($a0) -> isUpdateAvailable$lambda$1((ComponentUpdateCheckStatus)$a0))
             .orElse(false);
          Intrinsics.checkNotNullExpressionValue(var3, "component: Component): B\u2026it)\n      }.orElse(false)");
          return (Boolean)var3;
@@ -786,7 +786,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new DiagnosticOverviewSourceBes3.configuredComponents$1$1($completion);
+         return (Continuation<Unit>)(Object)new DiagnosticOverviewSourceBes3.configuredComponents$1$1($completion);
       }
 
       @Nullable
@@ -939,7 +939,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new DiagnosticOverviewSourceBes3.getOverviewFlow$1($completion);
+         return (Continuation<Unit>)(Object)new DiagnosticOverviewSourceBes3.getOverviewFlow$1($completion);
       }
 
       @Nullable
@@ -1055,7 +1055,7 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new DiagnosticOverviewSourceBes3.odometer$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new DiagnosticOverviewSourceBes3.odometer$1(this.this$0, $completion);
       }
 
       @Nullable

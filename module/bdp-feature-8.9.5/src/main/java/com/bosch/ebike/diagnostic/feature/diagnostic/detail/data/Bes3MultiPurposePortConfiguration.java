@@ -97,10 +97,7 @@ public final class Bes3MultiPurposePortConfiguration {
    public int hashCode() {
       int result = this.productCode == null ? 0 : this.productCode.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.multiPurposePortConfigurableByIbd;
-      if (this.multiPurposePortConfigurableByIbd) {
-         var10001 = 1;
-      }
+      byte var10001 = (byte)(this.multiPurposePortConfigurableByIbd ? 1 : 0);
 
       return var10000 + var10001;
    }

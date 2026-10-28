@@ -44,4 +44,21 @@ public final class SpeedSourceLegacyConverter {
          default -> throw new NoWhenBranchMatchedException();
       };
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.SPEED_SOURCE_NOT_CONFIGURED.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.RIM_MAGNET.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.REED.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.ABS_FRONT.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.ABS_REAR.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SpeedSource.CADENCE.ordinal()] = 6;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

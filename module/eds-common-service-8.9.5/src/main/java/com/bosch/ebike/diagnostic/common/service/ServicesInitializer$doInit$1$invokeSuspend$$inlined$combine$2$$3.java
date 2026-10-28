@@ -37,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super Unit>, Boolean[], Continuation<? super Unit>, Object> {
+   implements Function3<Object, Object, Object, Object> { // generisch im Original anders
    int label;
    private Object L$0;
    Object L$1;
@@ -84,7 +84,7 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
 
             for (Object element$iv : $this$fold$iv) {
                boolean var25 = (Boolean)element$iv;
-               boolean a = accumulator$iv;
+               boolean a = (Boolean)accumulator$iv;
                int $i$a$$fold$ServicesInitializer$doInit$1$4$2 = 0;
                accumulator$iv = Boxing.boxBoolean(a & var25);
             }
@@ -115,5 +115,11 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
       var4.L$0 = p1;
       var4.L$1 = p2;
       return var4.invokeSuspend(Unit.INSTANCE);
+   }
+
+   // Brücke wie im Original-Bytecode
+   @Override
+   public Object invoke(Object p1, Object p2, Object p3) {
+      return this.invoke((FlowCollector<? super Unit>)p1, (Object[])p2, (Continuation<? super Unit>)p3);
    }
 }

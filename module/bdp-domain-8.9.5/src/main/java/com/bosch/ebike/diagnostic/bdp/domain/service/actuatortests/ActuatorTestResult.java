@@ -124,22 +124,14 @@ public final class ActuatorTestResult {
       this.stepResults = this.stepResultsMap;
       this.testResult = ActuatorTestResult.TestResult.NOT_PERFORMED;
       this.stepResultsMap.putAll(stepResults);
-      this.addStepResultChangeListener(ActuatorTestResult::_init_$lambda$0);
+      this.addStepResultChangeListener((x$0, x$1) -> ActuatorTestResult._init_$lambda$0(this, (ActuatorTestStepId)x$0, (ActuatorTestStepResult)x$1));
       this.recomputeTestResult();
    }
 
    public ActuatorTestResult(
       ActuatorTestId var1, Map var2, String var3, String var4, TYPE_VARIANT var5, DeviceIdentifier var6, int var7, DefaultConstructorMarker var8
    ) {
-      if ((var7 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var7 & 32) != 0) {
-         var6 = new IdentityDeviceIdentifier();
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? new IdentityDeviceIdentifier() : var6));
    }
 
    @NotNull

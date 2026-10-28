@@ -127,7 +127,7 @@ public interface ReadableDataPoint<T> extends DataPoint<T> {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new ReadableDataPoint.readFuture$1(this.this$0, $completion);
       }
 

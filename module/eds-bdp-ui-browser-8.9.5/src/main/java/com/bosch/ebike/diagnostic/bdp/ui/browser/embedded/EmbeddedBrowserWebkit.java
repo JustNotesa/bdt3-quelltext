@@ -202,16 +202,16 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
          LOGGER.info("Showing errorPage due to whitelisting (original target: " + browserParams.getUrl() + ")");
       } else {
          LOGGER.debug("Setting user agent to " + browserParams.getUserAgent());
-         ObjectRef userAgent = new ObjectRef();
+         ObjectRef<String> userAgent = new ObjectRef<>();
          String var10001 = browserParams.getUserAgent();
          if (var10001 == null) {
             var10001 = "";
          }
 
-         userAgent.element = (T)var10001;
+         userAgent.element = var10001;
          if (browserParams.getJwt() != null) {
             LOGGER.debug("Adding a valid JWT to the request to " + browserParams.getUrl());
-            userAgent.element = (T)(userAgent.element + "\n" + Companion.createAuthorizationHeader(browserParams.getJwt()));
+            userAgent.element = (userAgent.element + "\n" + Companion.createAuthorizationHeader(browserParams.getJwt()));
          }
 
          String whitelistedUrl = browserParams.getUrl().toExternalForm();
@@ -257,14 +257,14 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       this.getWebEngine$eds_bdp_ui_browser().setConfirmHandler(EmbeddedBrowserWebkit::configureWebview$lambda$1);
       this.getWebEngine$eds_bdp_ui_browser().setPromptHandler(EmbeddedBrowserWebkit::configureWebview$lambda$2);
       this.getWebEngine$eds_bdp_ui_browser().setOnAlert(EmbeddedBrowserWebkit::configureWebview$lambda$3);
-      this.getWebEngine$eds_bdp_ui_browser().setOnError(EmbeddedBrowserWebkit::configureWebview$lambda$4);
+      this.getWebEngine$eds_bdp_ui_browser().setOnError(it -> EmbeddedBrowserWebkit.configureWebview$lambda$4(this, it));
       this.getWebEngine$eds_bdp_ui_browser().setOnStatusChanged(EmbeddedBrowserWebkit::configureWebview$lambda$5);
-      this.getWebEngine$eds_bdp_ui_browser().locationProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$6);
+      this.getWebEngine$eds_bdp_ui_browser().locationProperty().addListener((var1, var2, newVal) -> EmbeddedBrowserWebkit.configureWebview$lambda$6(this, var1, var2, newVal));
       this.getWebEngine$eds_bdp_ui_browser().locationProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$7);
-      this.getWebEngine$eds_bdp_ui_browser().documentProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$8);
-      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().stateProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$9);
-      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().stateProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$10);
-      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().exceptionProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$11);
+      this.getWebEngine$eds_bdp_ui_browser().documentProperty().addListener((var1, old, new_) -> EmbeddedBrowserWebkit.configureWebview$lambda$8(this, var1, old, new_));
+      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().stateProperty().addListener((var1, oldValue, newValue) -> EmbeddedBrowserWebkit.configureWebview$lambda$9(this, var1, oldValue, newValue));
+      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().stateProperty().addListener((var1, var2, var3) -> EmbeddedBrowserWebkit.configureWebview$lambda$10(this, var1, var2, var3));
+      this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().exceptionProperty().addListener((var1, var2, new_) -> EmbeddedBrowserWebkit.configureWebview$lambda$11(this, var1, var2, new_));
       this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().progressProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$12);
       this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().messageProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$13);
       this.getWebEngine$eds_bdp_ui_browser().getLoadWorker().runningProperty().addListener(EmbeddedBrowserWebkit::configureWebview$lambda$14);
@@ -540,7 +540,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new EmbeddedBrowserWebkit.browseTo$1(this.this$0, this.$userAgent, this.$whitelistedUrl, $completion);
+         return (Continuation<Unit>)(Object)new EmbeddedBrowserWebkit.browseTo$1(this.this$0, this.$userAgent, this.$whitelistedUrl, $completion);
       }
 
       @Nullable
@@ -592,7 +592,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new EmbeddedBrowserWebkit.clear$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new EmbeddedBrowserWebkit.clear$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -643,7 +643,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new EmbeddedBrowserWebkit.configure$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new EmbeddedBrowserWebkit.configure$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -696,7 +696,7 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new EmbeddedBrowserWebkit.showErrorPage$1(this.this$0, this.$html, $completion);
+         return (Continuation<Unit>)(Object)new EmbeddedBrowserWebkit.showErrorPage$1(this.this$0, this.$html, $completion);
       }
 
       @Nullable

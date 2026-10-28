@@ -32,10 +32,7 @@ public final class BctQuery extends BctBulkMessage {
    }
 
    public BctQuery(BctCommand var1, QueryPayload var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = EmptyQueryPayload.INSTANCE;
-      }
-
-      this(var1, var2);
+      // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+      this(var1, ((var3 & 2) != 0 ? EmptyQueryPayload.INSTANCE : var2));
    }
 }

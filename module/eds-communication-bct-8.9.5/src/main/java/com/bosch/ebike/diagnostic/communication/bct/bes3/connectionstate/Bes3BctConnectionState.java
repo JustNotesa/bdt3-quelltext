@@ -122,12 +122,7 @@ public final class Bes3BctConnectionState {
 
    @Override
    public int hashCode() {
-      byte var10000 = this.connected;
-      if (this.connected) {
-         var10000 = 1;
-      }
-
-      int result = var10000;
+      int result = this.connected ? 1 : 0;
       result = result * 31 + this.devicePath.hashCode();
       return result * 31 + this.simpleProtocolTransport.hashCode();
    }

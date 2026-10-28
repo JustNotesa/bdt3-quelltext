@@ -331,7 +331,7 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
             FlowKt.flowCombine(
                this.adapter.getConnectedState(),
                source,
-               (Function3<? super EConnectedState, ? super T, ? super Continuation<? super L>, ? extends Object>)(
+               (Function3)(
                   new Bes2ComponentInformationService.ifConnectedMapNotNull$1<>(f, null)
                )
             ),
@@ -359,7 +359,7 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
                this.adapter.getConnectedState(),
                source1,
                source2,
-               (Function4<? super EConnectedState, ? super T, ? super T, ? super Continuation<? super L>, ? extends Object>)(
+               (Function4)(
                   new Bes2ComponentInformationService.ifConnectedMap$1<>(f, null)
                )
             ),
@@ -444,14 +444,14 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
                var10000 = this.this$0.getAdapter();
                Continuation var10001 = this;
                this.label = 1;
-               var10000 = (Bes2ComponentAdapter)var10000.clearAndReadErrorMemory(var10001);
+               var10000 = ((Bes2ComponentAdapter)var10000).clearAndReadErrorMemory(var10001);
                if (var10000 == var2) {
                   return var2;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Bes2ComponentAdapter)$result;
+               var10000 = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

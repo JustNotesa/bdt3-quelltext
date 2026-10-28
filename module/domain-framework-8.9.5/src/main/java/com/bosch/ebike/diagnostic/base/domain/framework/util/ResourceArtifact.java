@@ -26,40 +26,38 @@ public class ResourceArtifact extends Artifact {
    }
 
    public Either<ErrorResult, FileSystemArtifact> copyToFileSystem(@Nullable Path toTargetDirectory, boolean allowTemporaryDirectoryFallback) {
-      label34:
-      if (toTargetDirectory != null) {
-         String artifactName;
-         try {
-            artifactName = this.resourcePath.substring(this.resourcePath.lastIndexOf("/") + 1);
-         } catch (Exception e) {
-            return Either.left(new ErrorMessage("Could not extract artifact name from resource path " + this.resourcePath + ":" + e.getMessage()));
-         }
-
-         Path targetPathToArtifact = toTargetDirectory.resolve(artifactName);
-
-         try {
-            InputStream inputStream = this.getClass().getResourceAsStream(this.resourcePath);
-            if (inputStream == null) {
-               return Either.left(new ErrorMessage("Could not read resource file: " + this.resourcePath));
-            }
-
-            Files.copy(inputStream, targetPathToArtifact, StandardCopyOption.REPLACE_EXISTING);
-            return Either.right(new FileSystemArtifact(this.locale, this.identifier, this.version, targetPathToArtifact));
-         } catch (Exception e) {
-            LOGGER.error("Error copy artifact!", e);
-            return Either.left(new ErrorMessage("Could not copy resource artifact from " + this.resourcePath + " to " + targetPathToArtifact + ": " + e));
-         }
-      } else {
+      if (toTargetDirectory == null) {
          if (!allowTemporaryDirectoryFallback) {
             return Either.left(new ErrorMessage("Invalid target directory: null"));
          }
 
          try {
             toTargetDirectory = Files.createTempDirectory("ResourceArtifact");
-            break label34;
          } catch (IOException e) {
             return Either.left(new ErrorMessage("Could not create temporary target directory"));
          }
+      }
+
+      String artifactName;
+      try {
+         artifactName = this.resourcePath.substring(this.resourcePath.lastIndexOf("/") + 1);
+      } catch (Exception e) {
+         return Either.left(new ErrorMessage("Could not extract artifact name from resource path " + this.resourcePath + ":" + e.getMessage()));
+      }
+
+      Path targetPathToArtifact = toTargetDirectory.resolve(artifactName);
+
+      try {
+         InputStream inputStream = this.getClass().getResourceAsStream(this.resourcePath);
+         if (inputStream == null) {
+            return Either.left(new ErrorMessage("Could not read resource file: " + this.resourcePath));
+         }
+
+         Files.copy(inputStream, targetPathToArtifact, StandardCopyOption.REPLACE_EXISTING);
+         return Either.right(new FileSystemArtifact(this.locale, this.identifier, this.version, targetPathToArtifact));
+      } catch (Exception e) {
+         LOGGER.error("Error copy artifact!", e);
+         return Either.left(new ErrorMessage("Could not copy resource artifact from " + this.resourcePath + " to " + targetPathToArtifact + ": " + e));
       }
    }
 

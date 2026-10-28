@@ -108,7 +108,7 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
    @Override
    protected void doInit() {
       FlowKt.launchIn(FlowKt.onEach(this.usbControl.getUsbEvent(), new BctUsbHandler.doInit$1(this, null)), this.getScope());
-      this.usbControl.getUsbDevices(DeviceType.BCT).handle(EitherUtils.log(LOGGER), BctUsbHandler::doInit$lambda$2);
+      this.usbControl.getUsbDevices(DeviceType.BCT).handle(EitherUtils.log(LOGGER), devices -> BctUsbHandler.doInit$lambda$2(this, devices));
    }
 
    @Override
@@ -117,7 +117,8 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
       Map $this$forEach$iv = this.simpleProtocolWinUsbAdapters;
       int $i$f$forEach = 0;
 
-      for (Entry element$iv : $this$forEach$iv.entrySet()) {
+      for (Object element$iv0 : $this$forEach$iv.entrySet()) {
+         Entry element$iv = (Entry)element$iv0;
          Entry adapter = element$iv;
          int $i$a$$forEach$BctUsbHandler$doShutdown$1 = 0;
          ((SimpleProtocolWinUsbAdapter)adapter.getValue()).closeUsbDevice();
@@ -180,10 +181,11 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
    private static final void doInit$lambda$2(BctUsbHandler this$0, Stream devices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      devices.map(BctUsbHandler::doInit$lambda$2$lambda$0).forEach(BctUsbHandler::doInit$lambda$2$lambda$1);
+      devices.map(device -> BctUsbHandler.doInit$lambda$2$lambda$0((UsbDevice)device)).forEach(e -> BctUsbHandler.doInit$lambda$2$lambda$1(this$0, (UsbEventData)e));
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$BctUsbHandler() {
       return LOGGER;
    }
 
@@ -233,7 +235,7 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
       @NotNull
       public final Logger getLOGGER() {
-         return BctUsbHandler.access$getLOGGER$cp();
+         return BctUsbHandler.access$getLOGGER$cp$BctUsbHandler();
       }
 
       public final boolean getDetectBrcInBootloaderAsBct() {
@@ -292,7 +294,7 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctUsbHandler.doInit$1 var3 = new BctUsbHandler.doInit$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;

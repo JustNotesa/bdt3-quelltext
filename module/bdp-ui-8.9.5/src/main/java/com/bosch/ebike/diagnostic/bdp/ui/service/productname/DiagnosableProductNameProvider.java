@@ -25,14 +25,22 @@ public class DiagnosableProductNameProvider {
    private DiagnosticOverviewComponentProductNameService.Provider diagnosticOverviewComponentProductNameServiceProvider;
 
    public ProductNameService get(Diagnosable diagnosable) {
-      return switch (diagnosable) {
-         case null -> this.noDiagnosableProductNameServiceProvider.get();
-         case DriveUnit bdu -> this.driveUnitProductNameServiceProvider.get(bdu);
-         case Component c -> this.componentProductNameServiceProvider.get(c);
-         case BoschBleDevice bosch -> this.boschBleProductNameServiceProvider.get(bosch);
-         case BleDevice ble -> this.bleProductNameServiceProvider.get(ble);
-         default -> throw new IllegalStateException("Unexpected value: " + diagnosable);
-      };
+      if (diagnosable == null) {
+         return this.noDiagnosableProductNameServiceProvider.get();
+      }
+      if (diagnosable instanceof DriveUnit bdu) {
+         return this.driveUnitProductNameServiceProvider.get(bdu);
+      }
+      if (diagnosable instanceof Component c) {
+         return this.componentProductNameServiceProvider.get(c);
+      }
+      if (diagnosable instanceof BoschBleDevice bosch) {
+         return this.boschBleProductNameServiceProvider.get(bosch);
+      }
+      if (diagnosable instanceof BleDevice ble) {
+         return this.bleProductNameServiceProvider.get(ble);
+      }
+      throw new IllegalStateException("Unexpected value: " + diagnosable);
    }
 
    public ProductNameService get(@Nullable Flow<DiagnosticOverviewComponent> comp) {

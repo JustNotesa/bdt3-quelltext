@@ -41,12 +41,46 @@ public final class Bes3IbdUpdateFacadeLegacyParticipant extends LegacyParticipan
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, Bes3IbdUpdateFacadeLegacyParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> Bes3IbdUpdateFacadeLegacyParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(Bes3IbdUpdateFacadeLegacyParticipant this$0) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       this$0.registerMethod(GetAvailableReleaseSets.INSTANCE, new Bes3IbdUpdateFacadeLegacyParticipant.doInit$1$1(this$0.delegate));
       this$0.registerMethod(ReportInstallationResult.INSTANCE, new Bes3IbdUpdateFacadeLegacyParticipant.doInit$1$2(this$0.delegate));
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz Bes3IbdUpdateFacade::getAvailableReleaseSets (fehlte im Decompilat)
+   static final class doInit$1$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$1$1(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3IbdUpdateFacade.class, "getAvailableReleaseSets", "getAvailableReleaseSets(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/obc/BikeInformation;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.BikeInformation p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3IbdUpdateFacade)this.receiver).getAvailableReleaseSets(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.BikeInformation)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz Bes3IbdUpdateFacade::reportInstallationResult (fehlte im Decompilat)
+   static final class doInit$1$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$1$2(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3IbdUpdateFacade.class, "reportInstallationResult", "reportInstallationResult(Lcom/bosch/ebike/diagnostic/base/domain/obc/service/obc/ibdupdate/Bes3InstallationResultStatus;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final com.bosch.ebike.diagnostic.common.common.either.Either invoke(com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3InstallationResultStatus p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3IbdUpdateFacade)this.receiver).reportInstallationResult(p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes3InstallationResultStatus)p1);
+      }
    }
 }

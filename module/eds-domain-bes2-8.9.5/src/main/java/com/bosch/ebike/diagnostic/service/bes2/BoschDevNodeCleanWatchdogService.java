@@ -695,7 +695,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       return $this.checkServiceStateOrStartIt($receiver, $completion);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // umbenannt: gleichnamige static final Methode in AbstractService (Java verbietet Verdecken); nur klassenintern benutzt
+
+   public static final Logger access$getLOGGER$cp$BoschDevNodeCleanWatchdogService() {
       return LOGGER;
    }
 
@@ -955,6 +957,21 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
          var4.L$1 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
       }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_APP.ordinal()] = 3;
+            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_FBL.ordinal()] = 4;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
    }
 
    @DebugMetadata(
@@ -991,7 +1008,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             case 0:
                ResultKt.throwOnFailure($result);
                BoschDevNodeCleanStatus it = (BoschDevNodeCleanStatus)this.L$0;
-               BoschDevNodeCleanWatchdogService.access$getLOGGER$cp().debug("service state: {}", it);
+               BoschDevNodeCleanWatchdogService.access$getLOGGER$cp$BoschDevNodeCleanWatchdogService().debug("service state: {}", it);
                BoschDevNodeCleanWatchdogService.access$get_serviceState$p(this.this$0).setValue(it);
                return Unit.INSTANCE;
             default:
@@ -1004,7 +1021,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BoschDevNodeCleanWatchdogService.doInit$2 var3 = new BoschDevNodeCleanWatchdogService.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1132,6 +1149,22 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return BoschDevNodeCleanWatchdogService.access$startService(this.this$0, this);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.RUNNING.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPED.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STARTING.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPING.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.MISSING.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
       }
    }
 }

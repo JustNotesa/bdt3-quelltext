@@ -34,7 +34,7 @@ public final class IbdUpdateAllOkBes2 implements IUpdatePlanEntryBes2 {
    public IbdUpdateAllOkBes2(@NotNull Set<? extends IbdUpdateComponentId> componentsAtStart) {
       super();
       Intrinsics.checkNotNullParameter(componentsAtStart, "componentsAtStart");
-      this.componentsAtStart = componentsAtStart;
+      this.componentsAtStart = (Set)componentsAtStart;
    }
 
    public boolean isApplicable(@NotNull IbdUpdateComponentId id, @NotNull BikeUpdateComponentInfoBes2 c) {

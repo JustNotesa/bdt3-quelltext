@@ -27,7 +27,6 @@ import kotlin.collections.CollectionsKt;
 public final class LbtpAdapterServiceInitializer extends ServicesInitializer {
    @Inject
    private LbtpAdapterServiceInitializer(LbtpStateMachine stateMachine, LbtpAdapter adapter) {
-      IService[] var3 = new IService[]{stateMachine, adapter};
-      super(CollectionsKt.listOf(var3));
+      super(CollectionsKt.listOf(new IService[]{stateMachine, adapter}));
    }
 }

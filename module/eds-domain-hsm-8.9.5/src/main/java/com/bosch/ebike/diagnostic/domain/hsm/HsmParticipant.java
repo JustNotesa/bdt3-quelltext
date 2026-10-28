@@ -65,7 +65,7 @@ public class HsmParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.delegate, HsmParticipant::doInit$lambda$0);
+      this.afterInitialization(this.delegate, () -> HsmParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(HsmParticipant this$0) {

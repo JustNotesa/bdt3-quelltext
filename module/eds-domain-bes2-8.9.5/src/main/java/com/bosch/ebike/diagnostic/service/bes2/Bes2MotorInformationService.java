@@ -1133,6 +1133,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       d2 = {"<anonymous>", "", "it", "Lkotlin/time/Duration;"}
    )
    static final class doInit$10 extends SuspendLambda implements Function2<Duration, Continuation<? super Unit>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke$dnQKTGw
+      @Override
+      public Object invoke(Duration p1, Continuation<? super Unit> p2) {
+         return this.invoke$dnQKTGw(p1, p2);
+      }
+
       int label;
       Object L$0;
       final Bes2MotorInformationService this$0;
@@ -1162,7 +1168,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$10 var3 = new Bes2MotorInformationService.doInit$10(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1188,6 +1194,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       d2 = {"<anonymous>", "", "it", "Lkotlin/time/Duration;"}
    )
    static final class doInit$12 extends SuspendLambda implements Function2<Duration, Continuation<? super Unit>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke$dnQKTGw
+      @Override
+      public Object invoke(Duration p1, Continuation<? super Unit> p2) {
+         return this.invoke$dnQKTGw(p1, p2);
+      }
+
       int label;
       Object L$0;
       final Bes2MotorInformationService this$0;
@@ -1217,7 +1229,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$12 var3 = new Bes2MotorInformationService.doInit$12(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1272,7 +1284,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$2 var3 = new Bes2MotorInformationService.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1338,7 +1350,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$3 var3 = new Bes2MotorInformationService.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1447,7 +1459,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$5 var3 = new Bes2MotorInformationService.doInit$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1481,6 +1493,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
    static final class doInit$6
       extends SuspendLambda
       implements Function3<Bes2BduRearWheelCircumferenceData, UShort, Continuation<? super Bes2BduRearWheelCircumferenceData>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke$ZZp$Xcw
+      @Override
+      public Object invoke(Bes2BduRearWheelCircumferenceData p1, UShort p2, Continuation<? super Bes2BduRearWheelCircumferenceData> p3) {
+         return this.invoke$ZZp$Xcw(p1, p2, p3);
+      }
+
       int label;
       Object L$0;
       Object L$1;
@@ -1574,7 +1592,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$7 var3 = new Bes2MotorInformationService.doInit$7(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1632,7 +1650,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.doInit$8 var3 = new Bes2MotorInformationService.doInit$8(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1658,6 +1676,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       d2 = {"<anonymous>", "", "it", ""}
    )
    static final class initEnergyConsumptionData$1 extends SuspendLambda implements Function2<Double, Continuation<? super Unit>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Object invoke(Double p1, Continuation<? super Unit> p2) {
+         return this.invoke(p1.doubleValue(), p2);
+      }
+
       int label;
       double D$0;
       final Bes2MotorInformationService this$0;
@@ -1687,7 +1711,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.initEnergyConsumptionData$1 var3 = new Bes2MotorInformationService.initEnergyConsumptionData$1(this.this$0, $completion);
          var3.D$0 = ((Number)value).doubleValue();
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1810,7 +1834,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.initGearboxData$2 var3 = new Bes2MotorInformationService.initGearboxData$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1887,6 +1911,27 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          var5.L$2 = p3;
          return var5.invokeSuspend(Unit.INSTANCE);
       }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU310.ordinal()] = 1;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU330.ordinal()] = 2;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU350.ordinal()] = 3;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU365.ordinal()] = 4;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU380.ordinal()] = 5;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU385.ordinal()] = 6;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU386.ordinal()] = 7;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU450.ordinal()] = 8;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU480.ordinal()] = 9;
+            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU490.ordinal()] = 10;
+            $EnumSwitchMapping$0 = var0;
+         }
+      }
    }
 
    @DebugMetadata(
@@ -1935,7 +1980,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.initLightData$2 var3 = new Bes2MotorInformationService.initLightData$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1962,6 +2007,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
    static final class initLightData$3
       extends Lambda<Bes2BikeLightConfiguration>
       implements Function2<Boolean, Bes2BduLightSwitching, Bes2BikeLightConfiguration> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke
+      @Override
+      public Bes2BikeLightConfiguration invoke(Boolean p1, Bes2BduLightSwitching p2) {
+         return this.invoke(p1.booleanValue(), p2);
+      }
+
       public static final Bes2MotorInformationService.initLightData$3 INSTANCE = new Bes2MotorInformationService.initLightData$3();
 
       initLightData$3() {
@@ -2030,7 +2081,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.initLockData$1 var3 = new Bes2MotorInformationService.initLockData$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -2056,6 +2107,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       d2 = {"<anonymous>", "", "identifier", "Lkotlin/UInt;", "status", ""}
    )
    static final class initLockData$2 extends SuspendLambda implements Function3<UInt, Boolean, Continuation<? super String>, Object> {
+      // REKONSTRUIERT aus Bytecode: synthetische Brücke invoke(Object…) -> invoke$K5VMiEY
+      @Override
+      public Object invoke(UInt p1, Boolean p2, Continuation<? super String> p3) {
+         return this.invoke$K5VMiEY(p1, p2, p3);
+      }
+
       int label;
       Object L$0;
       Object L$1;
@@ -2136,7 +2193,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes2MotorInformationService.initLockData$3 var3 = new Bes2MotorInformationService.initLockData$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -2175,6 +2232,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
    static final class initTypeVariantAndProductNameCalculation$1
       extends SuspendLambda
       implements Function4<Bes2ComponentType, Bes2DuProductLine, Bes2BikeCategory, Continuation<? super Pair<? extends TYPE_VARIANT, ? extends String>>, Object> {
+
       int label;
       Object L$0;
       Object L$1;
@@ -2207,7 +2265,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          @Nullable Bes2ComponentType p1,
          @Nullable Bes2DuProductLine p2,
          @Nullable Bes2BikeCategory p3,
-         @Nullable Continuation<? super Pair<? extends TYPE_VARIANT, String>> p4
+         @Nullable Continuation<? super Pair<? extends TYPE_VARIANT, ? extends String>> p4
       ) {
          Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1 var5 = new Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1(
             this.this$0, p4
@@ -2245,6 +2303,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
    static final class initTypeVariantAndProductNameCalculation$2
       extends SuspendLambda
       implements Function2<Pair<? extends TYPE_VARIANT, ? extends String>, Continuation<? super Unit>, Object> {
+
       int label;
       Object L$0;
       final Bes2MotorInformationService this$0;
@@ -2279,11 +2338,11 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
             this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
-      public final Object invoke(@NotNull Pair<? extends TYPE_VARIANT, String> p1, @Nullable Continuation<? super Unit> p2) {
+      public final Object invoke(@NotNull Pair<? extends TYPE_VARIANT, ? extends String> p1, @Nullable Continuation<? super Unit> p2) {
          return ((Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }

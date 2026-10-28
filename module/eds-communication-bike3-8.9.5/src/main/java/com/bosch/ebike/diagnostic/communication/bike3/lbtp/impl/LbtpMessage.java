@@ -241,6 +241,22 @@ public abstract sealed class LbtpMessage
       }
    )
    public static final class Companion {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.values().length];
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Push.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Pull.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Accept.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Payload.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Completed.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Interrupt.ordinal()] = 6;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
       private Companion() {
       }
 
@@ -270,9 +286,7 @@ public abstract sealed class LbtpMessage
       @Nullable
       public final LbtpMessage deserialize(@NotNull ByteBuffer buffer) {
          Intrinsics.checkNotNullParameter(buffer, "buffer");
-         <unknown> var10000;
-
-         LbtpType.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
+         LbtpType var10000 = LbtpType.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
          return switch (var10000 == null ? -1 : LbtpMessage.Companion.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
             case -1 -> null;
             default -> throw new NoWhenBranchMatchedException();

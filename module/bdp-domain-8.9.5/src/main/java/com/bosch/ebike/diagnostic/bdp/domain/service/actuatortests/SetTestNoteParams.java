@@ -58,11 +58,7 @@ public final class SetTestNoteParams {
    }
 
    public SetTestNoteParams(ActuatorTestId var1, String var2, DeviceIdentifier var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
    }
 
    @NotNull

@@ -60,11 +60,7 @@ public final class SetStepTestResultParams {
    }
 
    public SetStepTestResultParams(ActuatorTestStepId var1, ActuatorTestStepResult var2, DeviceIdentifier var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
    }
 
    @NotNull

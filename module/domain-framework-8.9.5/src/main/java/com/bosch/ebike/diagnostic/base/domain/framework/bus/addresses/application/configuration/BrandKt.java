@@ -28,7 +28,7 @@ public final class BrandKt {
 
    @NotNull
    public static final Brand GetBrand(long id) {
-      Object var10000 = brandAddresses.computeIfAbsent(id, BrandKt::GetBrand$lambda$0);
+      Object var10000 = brandAddresses.computeIfAbsent(id, x$0 -> BrandKt.GetBrand$lambda$0(id, (Long)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "brandAddresses.computeIfAbsent(id) { Brand(id) }");
       return (Brand)var10000;
    }

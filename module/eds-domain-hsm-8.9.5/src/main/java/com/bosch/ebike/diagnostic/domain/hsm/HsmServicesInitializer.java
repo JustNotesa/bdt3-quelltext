@@ -26,7 +26,12 @@ import kotlin.collections.CollectionsKt;
 public final class HsmServicesInitializer extends ServicesInitializer {
    @Inject
    private HsmServicesInitializer(HsmService hsmService, HsmParticipant hsmParticipant) {
+      super(init$args$0(hsmService, hsmParticipant));
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(HsmService hsmService, HsmParticipant hsmParticipant) {
       Initializable[] var3 = new Initializable[]{hsmService, hsmParticipant};
-      super(CollectionsKt.listOf(var3));
+      return (T)(CollectionsKt.listOf(var3));
    }
 }

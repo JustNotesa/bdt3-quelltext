@@ -115,7 +115,7 @@ public final class BikeUpdateResultInfo {
       int result = this.status == null ? 0 : this.status.hashCode();
       result = result * 31 + (this.odometer == null ? 0 : this.odometer.hashCode());
       int var10000 = result * 31;
-      byte var10001 = this.forcedUpdate;
+      byte var10001 = (byte)(this.forcedUpdate ? 1 : 0);
       if (this.forcedUpdate) {
          var10001 = 1;
       }

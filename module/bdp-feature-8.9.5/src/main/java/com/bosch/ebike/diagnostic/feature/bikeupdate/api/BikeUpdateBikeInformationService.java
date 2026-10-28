@@ -54,6 +54,18 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class BikeUpdateBikeInformationService extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final GenerationService generation;
    @NotNull
@@ -67,8 +79,7 @@ public final class BikeUpdateBikeInformationService extends AbstractService {
       BikeUpdateBikeInformationServiceBes2 bikeUpdateBikeInformationServiceBes2,
       BikeUpdateBikeInformationServiceBes3 bikeUpdateBikeInformationServiceBes3
    ) {
-      IService[] var4 = new IService[]{generation, bikeUpdateBikeInformationServiceBes2, bikeUpdateBikeInformationServiceBes3};
-      super(CollectionsKt.listOf(var4));
+      super(CollectionsKt.listOf(new IService[]{generation, bikeUpdateBikeInformationServiceBes2, bikeUpdateBikeInformationServiceBes3}));
       this.generation = generation;
       this.bikeUpdateBikeInformationServiceBes2 = bikeUpdateBikeInformationServiceBes2;
       this.bikeUpdateBikeInformationServiceBes3 = bikeUpdateBikeInformationServiceBes3;

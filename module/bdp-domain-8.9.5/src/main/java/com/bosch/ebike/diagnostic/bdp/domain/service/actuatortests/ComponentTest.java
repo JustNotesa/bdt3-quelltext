@@ -62,11 +62,7 @@ public final class ComponentTest {
    }
 
    public ComponentTest(Component var1, List var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? CollectionsKt.emptyList() : var2));
    }
 
    @NotNull

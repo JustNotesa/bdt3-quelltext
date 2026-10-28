@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.common.view.serviceinterval;
 
+import javafx.application.Platform;
 import com.bosch.ebike.diagnostic.base.ui.control.BdLabel;
 import com.bosch.ebike.diagnostic.base.ui.control.BdText;
 import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdView;
@@ -111,45 +112,19 @@ public class ServiceIntervalPopupView extends BdView<ServiceIntervalPopupViewMod
          .focusRequestProperty()
          .addListener(
             (observable, oldValue, newValue) -> {
-               // $VF: Couldn't be decompiled
-               // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-               // java.lang.RuntimeException: invalid constant type: ? super Lcom/bosch/ebike/diagnostic/bdp/ui/common/data/serviceinterval/FocusRequestField; with value 1
-               //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SwitchStatement.toJava(SwitchStatement.java:169)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-               //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-               //   at org.jetbrains.java.decompiler.main.ClassWriter.methodLambdaToJava(ClassWriter.java:1017)
-               //
-               // Bytecode:
-               // 00: aload 3
-               // 01: astore 4
-               // 03: aload 4
-               // 05: ifnull 14
-               // 08: getstatic com/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/ServiceIntervalPopupView$1.$SwitchMap$com$bosch$ebike$diagnostic$bdp$ui$common$data$serviceinterval$FocusRequestField [I
-               // 0b: aload 4
-               // 0d: invokevirtual com/bosch/ebike/diagnostic/bdp/ui/common/data/serviceinterval/FocusRequestField.ordinal ()I
-               // 10: iaload
-               // 11: goto 15
-               // 14: bipush -1
-               // 15: tableswitch 75 -1 3 75 75 35 55 75
-               // 38: aload 0
-               // 39: getfield com/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/ServiceIntervalPopupView.txtServiceIntervalDays Lcom/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText;
-               // 3c: dup
-               // 3d: invokestatic java/util/Objects.requireNonNull (Ljava/lang/Object;)Ljava/lang/Object;
-               // 40: pop
-               // 41: invokedynamic run (Lcom/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText;)Ljava/lang/Runnable; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, com/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText.requestFocus ()V, ()V ]
-               // 46: invokestatic javafx/application/Platform.runLater (Ljava/lang/Runnable;)V
-               // 49: goto 60
-               // 4c: aload 0
-               // 4d: getfield com/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/ServiceIntervalPopupView.txtServiceIntervalKm Lcom/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText;
-               // 50: dup
-               // 51: invokestatic java/util/Objects.requireNonNull (Ljava/lang/Object;)Ljava/lang/Object;
-               // 54: pop
-               // 55: invokedynamic run (Lcom/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText;)Ljava/lang/Runnable; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, com/bosch/ebike/diagnostic/bdp/ui/common/view/serviceinterval/input/BdServiceIntervalLabelText.requestFocus ()V, ()V ]
-               // 5a: invokestatic javafx/application/Platform.runLater (Ljava/lang/Runnable;)V
-               // 5d: goto 60
-               // 60: return
+               // REKONSTRUIERT aus Bytecode: Enum-Switch ueber SwitchMap (null -> nichts)
+               if (newValue != null) {
+                  switch (newValue) {
+                     case DAYS_INPUT_FIELD:
+                        Platform.runLater(this.txtServiceIntervalDays::requestFocus);
+                        break;
+                     case KM_INPUT_FIELD:
+                        Platform.runLater(this.txtServiceIntervalKm::requestFocus);
+                        break;
+                     default:
+                        break;
+                  }
+               }
             }
          );
       this.btnSave

@@ -60,30 +60,26 @@ public final class Bes2Services extends ServicesInitializer {
       @NotNull Bes2BikeUpdateServiceImpl bikeUpdateService,
       @NotNull BoschDevNodeCleanWatchdogService boschDevNodeCleanWatchdogService
    ) {
-      Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
-      Intrinsics.checkNotNullParameter(displayInformationService, "displayInformationService");
-      Intrinsics.checkNotNullParameter(motorInformationService, "motorInformationService");
-      Intrinsics.checkNotNullParameter(motorConfigurationService, "motorConfigurationService");
-      Intrinsics.checkNotNullParameter(absInformationService, "absInformationService");
-      Intrinsics.checkNotNullParameter(battery1InformationService, "battery1InformationService");
-      Intrinsics.checkNotNullParameter(battery2InformationService, "battery2InformationService");
-      Intrinsics.checkNotNullParameter(productNameService, "productNameService");
-      Intrinsics.checkNotNullParameter(bootLoaderDetectionService, "bootLoaderDetectionService");
-      Intrinsics.checkNotNullParameter(bikeUpdateService, "bikeUpdateService");
-      Intrinsics.checkNotNullParameter(boschDevNodeCleanWatchdogService, "boschDevNodeCleanWatchdogService");
-      IService[] var12 = new IService[]{
-         bikeInformationService,
-         displayInformationService,
-         motorInformationService,
-         motorConfigurationService,
-         absInformationService,
-         battery1InformationService,
-         battery2InformationService,
-         productNameService,
-         bootLoaderDetectionService,
-         bikeUpdateService,
-         boschDevNodeCleanWatchdogService
-      };
-      super(CollectionsKt.listOf(var12));
+      super($checkedList(new IService[]{
+            bikeInformationService,
+            displayInformationService,
+            motorInformationService,
+            motorConfigurationService,
+            absInformationService,
+            battery1InformationService,
+            battery2InformationService,
+            productNameService,
+            bootLoaderDetectionService,
+            bikeUpdateService,
+            boschDevNodeCleanWatchdogService
+         }, new String[]{"bikeInformationService", "displayInformationService", "motorInformationService", "motorConfigurationService", "absInformationService", "battery1InformationService", "battery2InformationService", "productNameService", "bootLoaderDetectionService", "bikeUpdateService", "boschDevNodeCleanWatchdogService"}));
+   }
+
+   // Kotlin prüft die Parameter vor dem super-Aufruf (in Parameterreihenfolge); Java erlaubt dort keine Anweisungen
+   private static java.util.List $checkedList(IService[] values, String[] names) {
+      for (int i = 0; i < values.length; i++) {
+         Intrinsics.checkNotNullParameter(values[i], names[i]);
+      }
+      return CollectionsKt.listOf(values);
    }
 }

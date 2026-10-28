@@ -73,11 +73,11 @@ public final class UpdatePlan {
       Intrinsics.checkNotNullParameter(coreComponents, "coreComponents");
       Intrinsics.checkNotNullParameter(blacklistedComponents, "blacklistedComponents");
       Intrinsics.checkNotNullParameter(providedArtifacts, "providedArtifacts");
-      this.componentsAtStart = componentsAtStart;
-      this.componentsAtStartInApplication = componentsAtStartInApplication;
-      this.coreComponents = coreComponents;
-      this.blacklistedComponents = blacklistedComponents;
-      this.providedArtifacts = providedArtifacts;
+      this.componentsAtStart = (Set)componentsAtStart;
+      this.componentsAtStartInApplication = (Set)componentsAtStartInApplication;
+      this.coreComponents = (List)coreComponents;
+      this.blacklistedComponents = (List)blacklistedComponents;
+      this.providedArtifacts = (List)providedArtifacts;
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class UpdatePlan {
       Intrinsics.checkNotNullParameter(components, "components");
       Iterable $this$associateWith$iv = SetsKt.minus(this.componentsAtStart, components.keySet());
       int $i$f$associateWith = 0;
-      LinkedHashMap result$iv = new LinkedHashMap(
+      Map result$iv = new LinkedHashMap(
          RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$iv, 10)), 16)
       );
       Iterable $this$associateWithTo$iv$iv = $this$associateWith$iv;
@@ -174,7 +174,7 @@ public final class UpdatePlan {
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             IUpdatePlanEntryBes2 it = (IUpdatePlanEntryBes2)element$iv$iv;
             int $i$a$$filter$UpdatePlan$stateOfComponent$isUpToDate$matchingArtifacts$1 = 0;
-            if (it.isApplicable(component, componentInformation)) {
+            if (it.isApplicable(component, (BikeUpdateComponentInfoBes2)componentInformation)) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
@@ -197,7 +197,7 @@ public final class UpdatePlan {
                   Object element$iv = var29.next();
                   IUpdatePlanEntryBes2 it = (IUpdatePlanEntryBes2)element$iv;
                   int $i$a$$all$UpdatePlan$stateOfComponent$isUpToDate$1 = 0;
-                  if (!it.isUpToDate(componentInformation)) {
+                  if (!it.isUpToDate((BikeUpdateComponentInfoBes2)componentInformation)) {
                      var53 = false;
                      break;
                   }
@@ -238,7 +238,7 @@ public final class UpdatePlan {
             for (Object element$iv$iv : var30) {
                IUpdatePlanEntryBes3 it = (IUpdatePlanEntryBes3)element$iv$iv;
                int $i$a$$filter$UpdatePlan$stateOfComponent$isUpToDate$matchingArtifacts$2 = 0;
-               if (it.isApplicable(component, componentInformation)) {
+               if (it.isApplicable(component, (BikeUpdateComponentInfoBes3)componentInformation)) {
                   destination$iv$iv.add(element$iv$iv);
                }
             }
@@ -261,7 +261,7 @@ public final class UpdatePlan {
                      Object element$iv = var32.next();
                      IUpdatePlanEntryBes3 it = (IUpdatePlanEntryBes3)element$iv;
                      int $i$a$$all$UpdatePlan$stateOfComponent$isUpToDate$2 = 0;
-                     if (!it.isUpToDate(componentInformation)) {
+                     if (!it.isUpToDate((BikeUpdateComponentInfoBes3)componentInformation)) {
                         var53 = false;
                         break;
                      }
@@ -330,7 +330,7 @@ public final class UpdatePlan {
          Intrinsics.checkNotNullParameter(coreComponents, "coreComponents");
          Intrinsics.checkNotNullParameter(blacklistedComponents, "blacklistedComponents");
          UpdatePlanEntry[] var5 = new UpdatePlanEntry[]{new IbdUpdateAllOkBes2(componentsAtStart), new IbdUpdateAllOkBes3(componentsAtStart)};
-         return new UpdatePlan(componentsAtStart, componentsAtStartInApplication, coreComponents, blacklistedComponents, CollectionsKt.listOf(var5));
+         return new UpdatePlan(componentsAtStart, componentsAtStartInApplication, coreComponents, blacklistedComponents, (List)(CollectionsKt.listOf(var5)));
       }
    }
 }

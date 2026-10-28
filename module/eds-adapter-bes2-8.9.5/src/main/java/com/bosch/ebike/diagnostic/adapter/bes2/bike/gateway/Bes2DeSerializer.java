@@ -881,10 +881,10 @@ public final class Bes2DeSerializer {
 
    private final Bes2AbsSpeedCounter decodeSpeedEventCounter(byte[] data) {
       int freezeTime = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(data).getInt());
-      short[] wscEvents = data;
+      byte[] var5 = data;
       byte rlcEvents = 4;
       byte it = 8;
-      byte[] var10000 = ArraysKt.copyOfRange((byte[])wscEvents, rlcEvents, it);
+      byte[] var10000 = ArraysKt.copyOfRange(var5, rlcEvents, it);
       var10000 = Arrays.copyOf(var10000, var10000.length);
       Intrinsics.checkNotNullExpressionValue(var10000, "copyOf(this, size)");
       byte[] generals = KotlinBruecke.UByteArray_constructor$impl(var10000);
@@ -895,7 +895,7 @@ public final class Bes2DeSerializer {
       byte var9 = 8;
       byte var10 = 30;
       ByteBuffer.wrap(ArraysKt.copyOfRange($i$a$$also$Bes2DeSerializer$decodeSpeedEventCounter$rlcEvents$1, var9, var10)).asShortBuffer().get(itx);
-      wscEvents = KotlinBruecke.UShortArray_constructor$impl(var13);
+      short[] wscEvents = KotlinBruecke.UShortArray_constructor$impl(var13);
       short[] var16 = new short[11];
       short[] itxx = var16;
       int $i$a$$also$Bes2DeSerializer$decodeSpeedEventCounter$rlcEvents$1x = 0;
@@ -932,5 +932,26 @@ public final class Bes2DeSerializer {
 
    private final Bes2Bui330FlashState decodeBui330FlashState(byte[] data) {
       return new Bes2Bui330FlashState(Bes2DeSerializerKt.access$toBoolean(data[0]), data[1], data[2]);
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.values().length];
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.I8.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.I16.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.I32.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.I64.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.U8.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.U16.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataType.FixedPointRepr.U32.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+      }
    }
 }

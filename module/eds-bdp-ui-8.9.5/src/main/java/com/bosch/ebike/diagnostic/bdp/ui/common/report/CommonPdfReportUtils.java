@@ -84,6 +84,20 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class CommonPdfReportUtils {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.JAPANESE.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.CHINESE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.TAIWANESE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.KOREAN.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final CommonPdfReportUtils.Companion Companion = new CommonPdfReportUtils.Companion(null);
    @NotNull
@@ -139,9 +153,7 @@ public final class CommonPdfReportUtils {
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @NotNull
    public final FontFamily getReportFontFamily() {
-      <unknown> var10000;
-
-      BdLanguage var2 = this.languageWrapper.selectedLanguageProperty().get();
+      BdLanguage var10000 = (BdLanguage)this.languageWrapper.selectedLanguageProperty().get();
       return switch (var10000 == null ? -1 : CommonPdfReportUtils.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
          case 1 -> FontFamily.JAPANESE;
          case 2 -> FontFamily.CHINESE;

@@ -185,12 +185,12 @@ public abstract class ApiConfiguration {
    }
 
    private final Authenticator makeProxyAuthenticator() {
-      return ApiConfiguration::makeProxyAuthenticator$lambda$0;
+      return (x$0, x$1) -> ApiConfiguration.makeProxyAuthenticator$lambda$0(this, (Route)x$0, (Response)x$1);
    }
 
    @NotNull
    public final Authenticator makeAuthenticator$eds_domain_obc() {
-      return ApiConfiguration::makeAuthenticator$lambda$1;
+      return (x$0, x$1) -> ApiConfiguration.makeAuthenticator$lambda$1(this, (Route)x$0, (Response)x$1);
    }
 
    private final void configureProxyAndAuthenticationInitial() {

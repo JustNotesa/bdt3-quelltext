@@ -119,15 +119,15 @@ public final class ReportsPostalFormatter {
    }
 
    private final Image loadCompanyLogoImage() {
-      ObjectRef path = new ObjectRef();
+      ObjectRef<Path> path = new ObjectRef<>();
       this.mixin
          .getBus()
          .rpcSync(IbdLogo.INSTANCE)
-         .handle(ReportsPostalFormatter::loadCompanyLogoImage$lambda$0, ReportsPostalFormatter::loadCompanyLogoImage$lambda$1);
+         .handle(errorResult -> loadCompanyLogoImage$lambda$0(this, errorResult), it -> loadCompanyLogoImage$lambda$1(path, it));
       Image image = null;
       if (path.element != null) {
          BdFiles var10000 = this.bdFiles;
-         Path var10001 = (Path)path.element;
+         Path var10001 = path.element;
          LinkOption[] ex = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
          if (var10000.exists(var10001, ex)) {
             try {
@@ -151,9 +151,9 @@ public final class ReportsPostalFormatter {
       this$0.logger.warn("Failed to receive location of company logo: '{}'", errorResult);
    }
 
-   private static final void loadCompanyLogoImage$lambda$1(ObjectRef $path, Path it) {
+   private static final void loadCompanyLogoImage$lambda$1(ObjectRef<Path> $path, Path it) {
       Intrinsics.checkNotNullParameter($path, "$path");
-      $path.element = (T)it;
+      $path.element = it;
    }
 
    @Metadata(

@@ -46,6 +46,24 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class BctActionToBctActionStringBindingMapper {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
+         var1[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
+
    @NotNull
    public static final BctActionToBctActionStringBindingMapper.Companion Companion = new BctActionToBctActionStringBindingMapper.Companion(null);
    @NotNull

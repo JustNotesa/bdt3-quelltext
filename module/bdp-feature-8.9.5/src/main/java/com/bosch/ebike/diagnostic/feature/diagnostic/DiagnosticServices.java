@@ -62,6 +62,7 @@ public final class DiagnosticServices extends ServicesInitializer {
       @NotNull SystemDetailsSourceBes2 bes2System,
       @NotNull SystemDetailsSourceBes3 bes3System
    ) {
+      super(CollectionsKt.listOf(new AbstractService[]{overview, bes2Overview, bes3Overview, details, bes2Details, bes3Details, system, bes2System, bes3System}));
       Intrinsics.checkNotNullParameter(overview, "overview");
       Intrinsics.checkNotNullParameter(bes2Overview, "bes2Overview");
       Intrinsics.checkNotNullParameter(bes3Overview, "bes3Overview");
@@ -71,7 +72,5 @@ public final class DiagnosticServices extends ServicesInitializer {
       Intrinsics.checkNotNullParameter(system, "system");
       Intrinsics.checkNotNullParameter(bes2System, "bes2System");
       Intrinsics.checkNotNullParameter(bes3System, "bes3System");
-      AbstractService[] var10 = new AbstractService[]{overview, bes2Overview, bes3Overview, details, bes2Details, bes3Details, system, bes2System, bes3System};
-      super(CollectionsKt.listOf(var10));
    }
 }

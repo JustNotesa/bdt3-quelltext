@@ -11,6 +11,16 @@ import kotlin.Metadata;
 )
 public class Sleeper {
    public void threadSleep(long duration) {
-      Thread.sleep(duration);
+      // Kotlin kennt keine geprüften Ausnahmen; InterruptedException wird unverändert weitergeworfen (sneakyThrow).
+      try {
+         Thread.sleep(duration);
+      } catch (InterruptedException e) {
+         throw Sleeper.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

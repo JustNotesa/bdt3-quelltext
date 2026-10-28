@@ -120,6 +120,21 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class DiagnosticDetailsSourceBes2 extends AbstractService implements DiagnosticDetailsSource<Bes2DiagnosticOverviewComponent> {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Bus bus;
    @NotNull
@@ -142,14 +157,13 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       @Named("BBP2") @NotNull Bes2BatteryInformationService battery2,
       @NotNull Bes2AbsInformationService abs
    ) {
+      super(CollectionsKt.listOf(new Bes2ComponentInformationService[]{display, motor, battery1, battery2, abs}));
       Intrinsics.checkNotNullParameter(bus, "bus");
       Intrinsics.checkNotNullParameter(display, "display");
       Intrinsics.checkNotNullParameter(motor, "motor");
       Intrinsics.checkNotNullParameter(battery1, "battery1");
       Intrinsics.checkNotNullParameter(battery2, "battery2");
       Intrinsics.checkNotNullParameter(abs, "abs");
-      Bes2ComponentInformationService[] var7 = new Bes2ComponentInformationService[]{display, motor, battery1, battery2, abs};
-      super(CollectionsKt.listOf(var7));
       this.bus = bus;
       this.display = display;
       this.motor = motor;
@@ -333,9 +347,7 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    // $VF: Could not properly define all variable types!
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getBuiManufactureInformation(Bes2DisplayInformationService service) {
-      <unknown> var10000;
-
-      Bes2ComponentType var5 = service.getComponentType().getValue();
+      Bes2ComponentType var10000 = (Bes2ComponentType)service.getComponentType().getValue();
       List componentSpecificManufactureInformation = switch (var10000 == null
          ? -1
          : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
@@ -462,9 +474,7 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    // $VF: Could not properly define all variable types!
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getBuiComponentInformation(Bes2DisplayInformationService base) {
-      <unknown> var10000;
-
-      Bes2ComponentType var3 = base.getComponentType().getValue();
+      Bes2ComponentType var10000 = (Bes2ComponentType)base.getComponentType().getValue();
       return switch (var10000 == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
          case 1, 2, 3 -> {
             DiagnosticDetailId var10002 = DiagnosticDetailId.NyonBatteryChargeValue.INSTANCE;
@@ -607,6 +617,11 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
          var4.L$0 = p1;
          var4.Z$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(EConnectedState p1, Boolean p2, Continuation<? super Boolean> p3) {
+         return this.invoke(p1, p2.booleanValue(), p3);
       }
    }
 }

@@ -28,7 +28,21 @@ public final class Bes2BikeConnectionState extends AddressBook {
    @NotNull
    public static final Bes2BikeConnectionState INSTANCE = new Bes2BikeConnectionState();
    @NotNull
-   private static final URI address = new URI("/BikeConnectionStateChange/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/BikeConnectionStateChange/");
+      } catch (java.net.URISyntaxException $e) {
+         throw Bes2BikeConnectionState.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private Bes2BikeConnectionState() {
    }

@@ -130,7 +130,7 @@ public class ChildHoldingMixin<ChildBook extends DbChildClientAddressBook<BeanTy
       T value = fieldAndValue.getValue();
       return this.bus
          .rpcSync(new Database.Methods.GetWithCustomQuery<>(this.childClass), this.getFieldFilter(field, value))
-         .andThen(xs -> xs.stream().map(Either::right).findAny().orElseGet(() -> Either.left(InvalidArgument.INSTANCE)));
+         .andThen(xs -> xs.stream().map(Either::<ErrorResult, BeanType>right).findAny().orElseGet(() -> Either.left(InvalidArgument.INSTANCE)));
    }
 
    @NotNull

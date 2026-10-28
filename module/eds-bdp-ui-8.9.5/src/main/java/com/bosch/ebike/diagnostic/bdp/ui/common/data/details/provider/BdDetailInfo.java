@@ -130,11 +130,11 @@ public final class BdDetailInfo<T, S> {
       Intrinsics.checkNotNullParameter(globalVisibilityDependencies, "globalVisibilityDependencies");
       this.label = label;
       this.dataPoint = dataPoint;
-      this.converter = converter;
+      this.converter = (Function1)converter;
       this.unitHint = unitHint;
       this.id = id;
       this.idSuffix = idSuffix;
-      this.globalStateFilter = globalStateFilter;
+      this.globalStateFilter = (Function1)globalStateFilter;
       this.tooltip = tooltip;
       this.tooltipVisibility = tooltipVisibility;
       this.visibility = visibility;

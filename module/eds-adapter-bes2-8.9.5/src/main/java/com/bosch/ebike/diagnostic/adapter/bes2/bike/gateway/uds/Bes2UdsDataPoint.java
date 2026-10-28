@@ -175,11 +175,7 @@ public sealed interface Bes2UdsDataPoint
          int var9,
          DefaultConstructorMarker var10
       ) {
-         if ((var9 & 128) != 0) {
-            var8 = 1;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8);
+         this(var1, var2, var3, var4, var5, var6, var7, (var9 & 128) != 0 ? 1 : var8);
       }
 
       @NotNull
@@ -768,11 +764,7 @@ public sealed interface Bes2UdsDataPoint
       public ReadableDp(
          String var1, Bes2ComponentAddresses var2, short var3, Bes2UdsDataType var4, TypeReference var5, int var6, int var7, DefaultConstructorMarker var8
       ) {
-         if ((var7 & 32) != 0) {
-            var6 = 3;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, null);
+         this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? 3 : var6, null);
       }
 
       @NotNull
@@ -1033,11 +1025,7 @@ public sealed interface Bes2UdsDataPoint
       public ReadableWritableDp(
          String var1, Bes2ComponentAddresses var2, short var3, Bes2UdsDataType var4, TypeReference var5, int var6, int var7, DefaultConstructorMarker var8
       ) {
-         if ((var7 & 32) != 0) {
-            var6 = 3;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, null);
+         this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? 3 : var6, null);
       }
 
       @NotNull

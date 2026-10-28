@@ -329,15 +329,13 @@ public class ConfigurationTreeManager extends WatchableActionRunner {
 
    private Map<ProductionConfiguration, Either<ErrorResult, Unit>> deleteSingleTreeItem(ConfigurationTreeItem item) {
       Map<ProductionConfiguration, Either<ErrorResult, Unit>> result;
-      switch (item) {
-         case BrandItem brandItem:
+      if (item instanceof BrandItem brandItem) {
             BrandData brandData = new BrandData(brandItem.getName());
             brandData.setDbId(brandItem.getId());
             this.bus.rpcSync(RemoveBrand.INSTANCE, brandData).observeLeft(EitherUtils.log(LOGGER));
             result = Map.of();
             this.deletionListeners.forEach(it -> it.accept(item));
-            break;
-         case ReleaseSetItem releaseSetItem:
+      } else if (item instanceof ReleaseSetItem releaseSetItem) {
             ConfigurationSet configurationSet = ConfigurationSetKt.GetConfigurationSet(releaseSetItem.getDbId());
             Long productionContainerId = this.bus.read(configurationSet.getDataPoints().getProductionContainer());
             Long brandId = this.bus.read(configurationSet.getDataPoints().getParentId());
@@ -347,14 +345,11 @@ public class ConfigurationTreeManager extends WatchableActionRunner {
             result = releaseSetItem.getConfigurationsCopy().stream().collect(Collectors.toMap(Function.identity(), it -> mbError));
             mbError.handleRight(onSuccess -> this.bus.rpcSync(DeleteProductionContainer.INSTANCE, productionContainerId).observeLeft(EitherUtils.log(LOGGER)));
             this.deletionListeners.forEach(it -> it.accept(item));
-            break;
-         case FolderItem folderItem:
+      } else if (item instanceof FolderItem folderItem) {
             result = this.deleteConfigurations(folderItem.getConfigurationsCopy());
             this.deleteFolderIfAllActionsWereSuccessful(item, result, true);
             this.deletionListeners.forEach(it -> it.accept(item));
-            break;
-         case null:
-         default:
+      } else {
             result = Map.of();
       }
 

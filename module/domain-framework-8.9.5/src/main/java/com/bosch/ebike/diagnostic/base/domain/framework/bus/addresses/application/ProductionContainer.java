@@ -51,7 +51,7 @@ public final class ProductionContainer extends AddressBook {
    @NotNull
    public static final ProductionContainer INSTANCE = new ProductionContainer();
    @NotNull
-   private static final URI address = new URI("/ProductionContainer/");
+   private static final URI address = uri$init("/ProductionContainer/");
 
    private ProductionContainer() {
    }
@@ -1148,7 +1148,7 @@ public final class ProductionContainer extends AddressBook {
          Intrinsics.checkNotNullParameter(configs, "configs");
          this.data = data;
          this.absData = absData;
-         this.configs = configs;
+         this.configs = (List)configs;
       }
 
       @NotNull
@@ -1351,5 +1351,19 @@ public final class ProductionContainer extends AddressBook {
             return !Intrinsics.areEqual(this.self, var2.self) ? false : Intrinsics.areEqual(this.resource, var2.resource);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

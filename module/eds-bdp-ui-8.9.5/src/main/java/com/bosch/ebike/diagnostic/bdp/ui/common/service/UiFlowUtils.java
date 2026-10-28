@@ -66,7 +66,7 @@ public final class UiFlowUtils {
       Intrinsics.checkNotNullParameter($this$asFlow, "<this>");
       return FlowKt.conflate(
          FlowKt.callbackFlow(
-            (Function2<? super ProducerScope<? super T>, ? super Continuation<? super Unit>, ? extends Object>)(new UiFlowUtils.asFlow$1<>($this$asFlow, null))
+            (Function2)(Object)(new UiFlowUtils.asFlow$1<>($this$asFlow, null))
          )
       );
    }
@@ -108,7 +108,8 @@ public final class UiFlowUtils {
             case 0:
                ResultKt.throwOnFailure($result);
                $this$callbackFlow = (ProducerScope)this.L$0;
-               listener = UiFlowUtils.asFlow$1::invokeSuspend$lambda$0;
+               ProducerScope $scope = $this$callbackFlow;
+               listener = (observable, oldValue, newValue) -> invokeSuspend$lambda$0($scope, observable, oldValue, newValue);
                this.$this_asFlow.addListener(listener);
                Object var10001 = this.$this_asFlow.getValue();
                Continuation var10002 = this;
@@ -144,7 +145,7 @@ public final class UiFlowUtils {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UiFlowUtils.asFlow$1 var3 = new UiFlowUtils.asFlow$1(this.$this_asFlow, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -173,8 +174,10 @@ public final class UiFlowUtils {
             this.$listener = $listener;
          }
 
-         public final void invoke() {
+         // Kotlin: void invoke() + Bruecke Object invoke(); in Java zusammengefasst
+         public final Unit invoke() {
             this.$this_asFlow.removeListener(this.$listener);
+            return Unit.INSTANCE;
          }
       }
    }

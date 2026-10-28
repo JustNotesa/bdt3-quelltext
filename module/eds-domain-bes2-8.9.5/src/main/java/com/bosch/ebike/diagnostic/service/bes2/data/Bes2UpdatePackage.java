@@ -101,15 +101,7 @@ public final class Bes2UpdatePackage {
       int var7,
       DefaultConstructorMarker var8
    ) {
-      if ((var7 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var7 & 32) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(var1, var2, var3, var4, (var7 & 16) != 0 ? null : var5, (var7 & 32) != 0 ? null : var6);
    }
 
    @NotNull

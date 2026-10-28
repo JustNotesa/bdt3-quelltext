@@ -25,7 +25,7 @@ public final class CanEShift extends ThirdPartyComponent<ThirdPartyDeviceInfo> {
    @NotNull
    public static final CanEShift INSTANCE = new CanEShift();
    @NotNull
-   private static final URI address = new URI("/CanEShift/*");
+   private static final URI address = uri$init("/CanEShift/*");
 
    private CanEShift() {
    }
@@ -34,5 +34,19 @@ public final class CanEShift extends ThirdPartyComponent<ThirdPartyDeviceInfo> {
    @Override
    public URI getAddress() {
       return address;
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

@@ -153,8 +153,8 @@ public final class ProductionContainerParser {
                   } else {
                      AbsConfigData absData = containers;
                      Either containersx = this.zipFileHelper.getEntriesFromZip(path, CONFIGS_DIRECTORY, ConfigurationDataExportContainer.class);
-                     Either var10000 = containersx.andThen(ProductionContainerParser::parseContainer$lambda$0)
-                        .mapRight(ProductionContainerParser::parseContainer$lambda$1);
+                     Either var10000 = containersx.andThen(lp$0 -> ProductionContainerParser.parseContainer$lambda$0(this, (java.util.List)lp$0))
+                        .mapRight(lp$0 -> ProductionContainerParser.parseContainer$lambda$1(mainData, absData, (java.util.List)lp$0));
                      Intrinsics.checkNotNullExpressionValue(var10000, "containers\n      .andThe\u2026Data, absData, configs) }");
                      return var10000;
                   }

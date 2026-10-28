@@ -34,7 +34,21 @@ public final class System extends AddressBook {
    @NotNull
    public static final System INSTANCE = new System();
    @NotNull
-   private static final URI address = new URI("/System/");
+   private static final URI address = address$init();
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException ungeprüft weiter (sneakyThrow)
+   private static URI address$init() {
+      try {
+         return new URI("/System/");
+      } catch (java.net.URISyntaxException e) {
+         throw System.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private System() {
    }

@@ -213,7 +213,7 @@ public final class GuaranteeResultReportCumulatedData {
       result = result * 31 + (this.purchaseDate == null ? 0 : this.purchaseDate.hashCode());
       result = result * 31 + (this.batteryUsage == null ? 0 : this.batteryUsage.hashCode());
       int var10000 = result * 31;
-      byte var10001 = this.guaranteeAssessment;
+      int var10001 = this.guaranteeAssessment ? 1 : 0;
       if (this.guaranteeAssessment) {
          var10001 = 1;
       }

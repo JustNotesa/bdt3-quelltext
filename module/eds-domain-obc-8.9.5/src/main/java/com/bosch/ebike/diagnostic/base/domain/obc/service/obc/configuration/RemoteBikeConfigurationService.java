@@ -429,8 +429,8 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
       byte[] updatedConfigurationHashx = DigestUtils.sha512(updatedConfiguration);
       Either var7 = this.smDriverProvider
          .get()
-         .andThen(RemoteBikeConfigurationService::oemUploadConfiguration$lambda$2)
-         .andThen(RemoteBikeConfigurationService::oemUploadConfiguration$lambda$3);
+         .andThen(x$0 -> RemoteBikeConfigurationService.oemUploadConfiguration$lambda$2(this, updatedConfigurationHash, (SecurityModuleDriver)x$0))
+         .andThen(x$0 -> RemoteBikeConfigurationService.oemUploadConfiguration$lambda$3(updatedConfiguration, args, this, (Pair)x$0));
       Intrinsics.checkNotNullExpressionValue(var7, "smDriverProvider.get().a\u2026)\n        }\n      }\n    }");
       return var7;
    }

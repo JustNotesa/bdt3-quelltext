@@ -56,7 +56,7 @@ public abstract sealed class MigrationAction
 
    private MigrationAction(int newVersion, Set<? extends Class<? extends DatabaseObject>> changedTables) {
       this.newVersion = newVersion;
-      this.changedTables = changedTables;
+      this.changedTables = (Set)changedTables;
    }
 
    public final int getNewVersion() {
@@ -105,16 +105,12 @@ public abstract sealed class MigrationAction
          super(newVersion, SetsKt.emptySet(), null);
          Intrinsics.checkNotNullParameter(tables, "tables");
          Intrinsics.checkNotNullParameter(tablesToDelete, "tablesToDelete");
-         this.tables = tables;
+         this.tables = (Set)tables;
          this.tablesToDelete = tablesToDelete;
       }
 
       public AutoReCreateTable(int var1, Set var2, Set var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = SetsKt.emptySet();
-         }
-
-         this(var1, var2, var3);
+         this(var1, var2, ((var4 & 4) != 0 ? SetsKt.emptySet() : var3));
       }
 
       @NotNull
@@ -168,7 +164,7 @@ public abstract sealed class MigrationAction
          super(newVersion, changedTables, null);
          Intrinsics.checkNotNullParameter(changedTables, "changedTables");
          Intrinsics.checkNotNullParameter(action, "action");
-         this.action = action;
+         this.action = (Function3)action;
       }
 
       @NotNull

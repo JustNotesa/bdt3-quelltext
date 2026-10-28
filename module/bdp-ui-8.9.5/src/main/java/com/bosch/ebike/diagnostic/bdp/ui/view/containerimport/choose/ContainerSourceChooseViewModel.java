@@ -111,14 +111,13 @@ public class ContainerSourceChooseViewModel implements BdViewModel {
       ListenerHandle.<FetchState<BrandInfo>>createReadableFor(
             this.model.getBrandsFetchState(),
             brandsState -> {
-               switch (brandsState) {
-                  case FetchState.FetchError<BrandInfo> fetchError:
+               java.util.Objects.requireNonNull(brandsState);
+               if (brandsState instanceof FetchState.FetchError<BrandInfo> fetchError) {
                      this.isFetchingBrands.set(false);
                      EitherUtils.log(LOGGER, fetchError.error(), "Error getting brands");
                      this.brandDropdownProperty.errorTextProperty().bind(this.getTextProperties().errorLoadingBrandsFromCloudTooltip());
                      this.brandDropdownProperty.itemsProperty().get().clear();
-                     break;
-                  case FetchState.FetchResult<BrandInfo> fetchResult:
+               } else if (brandsState instanceof FetchState.FetchResult<BrandInfo> fetchResult) {
                      this.isFetchingBrands.set(false);
                      this.brandDropdownProperty.errorTextProperty().unbind();
                      this.brandDropdownProperty.errorTextProperty().set(null);
@@ -127,25 +126,22 @@ public class ContainerSourceChooseViewModel implements BdViewModel {
                         .get()
                         .setAll(fetchResult.result().stream().sorted(Comparator.comparing(BrandInfo::getName, String.CASE_INSENSITIVE_ORDER)).toList());
                      this.autoSelectIfOneNonNullElement(this.brandDropdownProperty);
-                     break;
-                  case FetchState.Fetching<BrandInfo> ignored:
+               } else if (brandsState instanceof FetchState.Fetching<BrandInfo> ignored) {
                      this.isFetchingBrands.set(true);
-                     break;
-                  default:
+               } else {
                      throw new IncompatibleClassChangeError();
                }
             }
          )
          .readAndSubscribe();
       ListenerHandle.<FetchState<ReleaseSetOemResponse>>createReadableFor(this.model.getReleaseSetsFetchState(), releaseSetsState -> {
-         switch (releaseSetsState) {
-            case FetchState.FetchError<ReleaseSetOemResponse> fetchError:
+         java.util.Objects.requireNonNull(releaseSetsState);
+         if (releaseSetsState instanceof FetchState.FetchError<ReleaseSetOemResponse> fetchError) {
                EitherUtils.log(LOGGER, fetchError.error(), "Error getting release sets for brand");
                this.releaseSetsDropdownProperty.errorTextProperty().bind(this.getTextProperties().errorLoadingReleaseSetsFromCloudTooltip());
                this.releaseSetsDropdownProperty.itemsProperty().get().clear();
                this.isFetchingReleaseSets.set(false);
-               break;
-            case FetchState.FetchResult<ReleaseSetOemResponse> fetchResult:
+         } else if (releaseSetsState instanceof FetchState.FetchResult<ReleaseSetOemResponse> fetchResult) {
                List<ReleaseSetOemResponse> releaseSets = fetchResult.result();
                this.releaseSetsDropdownProperty.itemsProperty().get().setAll(releaseSets.stream().sorted(Comparator.comparing(it -> {
                   ReleaseSetOemResponseAttributes attributes = it.getAttributes();
@@ -155,11 +151,9 @@ public class ContainerSourceChooseViewModel implements BdViewModel {
                this.releaseSetsDropdownProperty.errorTextProperty().unbind();
                this.releaseSetsDropdownProperty.errorTextProperty().set(null);
                this.isFetchingReleaseSets.set(false);
-               break;
-            case FetchState.Fetching<ReleaseSetOemResponse> ignored:
+         } else if (releaseSetsState instanceof FetchState.Fetching<ReleaseSetOemResponse> ignored) {
                this.isFetchingReleaseSets.set(true);
-               break;
-            default:
+         } else {
                throw new IncompatibleClassChangeError();
          }
       }).readAndSubscribe();

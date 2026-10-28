@@ -55,9 +55,12 @@ public final class ComponentTestList {
    }
 
    public ComponentTestList(@NotNull List<ComponentTest> testList) {
+      this(init$args(testList));
+   }
+
+   private static Map init$args(List<ComponentTest> testList) {
       Intrinsics.checkNotNullParameter(testList, "testList");
       Iterable $this$associateBy$iv = testList;
-      ComponentTestList var12 = this;
       int $i$f$associateBy = 0;
       int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateBy$iv, 10)), 16);
       Iterable $this$associateByTo$iv$iv = $this$associateBy$iv;
@@ -71,7 +74,7 @@ public final class ComponentTestList {
          var13.put(it.getComponent(), element$iv$iv);
       }
 
-      var12./* $VF: Unable to resugar constructor */<init>(destination$iv$iv);
+      return destination$iv$iv;
    }
 
    @Nullable

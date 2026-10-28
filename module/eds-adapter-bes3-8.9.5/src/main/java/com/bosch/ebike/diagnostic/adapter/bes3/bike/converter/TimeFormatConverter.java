@@ -54,4 +54,23 @@ public final class TimeFormatConverter {
          default -> throw new NoWhenBranchMatchedException();
       };
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.values().length];
+         var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR12.ordinal()] = 1;
+         var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR24.ordinal()] = 2;
+         var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.values().length];
+         var1[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.HOUR12.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.service.bes3.bike.data.TimeFormat.HOUR24.ordinal()] = 2;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
 }

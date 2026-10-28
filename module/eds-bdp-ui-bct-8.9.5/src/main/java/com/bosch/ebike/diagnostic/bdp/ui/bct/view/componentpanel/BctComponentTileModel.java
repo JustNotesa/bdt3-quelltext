@@ -127,14 +127,14 @@ public final class BctComponentTileModel extends BdModel {
             var10000 = null;
          }
 
-         var10000.getBctResetSavedDataPopup(BctComponentTileModel::checkSavedDataAndStartBctAction$lambda$0).show();
+         var10000.getBctResetSavedDataPopup(confirmation -> BctComponentTileModel.checkSavedDataAndStartBctAction$lambda$0(this, bctAction, confirmation)).show();
       } else {
          this.startBctAction(bctAction);
       }
    }
 
    private final void startBctAction(BctAction bctAction) {
-      this.uiParticipantMixin.getBus().rpcAsync(StartBctAction.INSTANCE, bctAction).thenAccept(BctComponentTileModel::startBctAction$lambda$2);
+      this.uiParticipantMixin.getBus().rpcAsync(StartBctAction.INSTANCE, bctAction).thenAccept(it -> BctComponentTileModel.startBctAction$lambda$2(bctAction, it));
    }
 
    private static final void checkSavedDataAndStartBctAction$lambda$0(BctComponentTileModel this$0, BctAction $bctAction, boolean confirmation) {
@@ -153,7 +153,7 @@ public final class BctComponentTileModel extends BdModel {
 
    private static final void startBctAction$lambda$2(BctAction $bctAction, Either it) {
       Intrinsics.checkNotNullParameter($bctAction, "$bctAction");
-      it.handleLeft(BctComponentTileModel::startBctAction$lambda$2$lambda$1);
+      it.handleLeft(bctError -> BctComponentTileModel.startBctAction$lambda$2$lambda$1($bctAction, (ErrorResult)bctError));
    }
 
    public static final CoroutineDispatcher access$getJavaFx(BctComponentTileModel $this) {
@@ -259,7 +259,7 @@ public final class BctComponentTileModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctComponentTileModel.startSubscriptions$1 var3 = new BctComponentTileModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -311,7 +311,7 @@ public final class BctComponentTileModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctComponentTileModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctComponentTileModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -378,7 +378,7 @@ public final class BctComponentTileModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctComponentTileModel.startSubscriptions$2 var3 = new BctComponentTileModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -430,7 +430,7 @@ public final class BctComponentTileModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctComponentTileModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctComponentTileModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

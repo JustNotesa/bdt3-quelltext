@@ -376,7 +376,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ExtendedCapacityReportModel.startSubscriptions$3(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)new ExtendedCapacityReportModel.startSubscriptions$3(this.this$0, $completion);
       }
 
       @Nullable
@@ -426,7 +426,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ExtendedCapacityReportModel.startSubscriptions$3.$1(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)new ExtendedCapacityReportModel.startSubscriptions$3.$1(this.this$0, $completion);
          }
 
          @Nullable
@@ -605,7 +605,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1(
+            return (Continuation<Unit>)(Object)new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1(
                this.$extendedCapacityReportCumulatedData,
                this.$capacityTestInfo,
                this.$bbpDetails,

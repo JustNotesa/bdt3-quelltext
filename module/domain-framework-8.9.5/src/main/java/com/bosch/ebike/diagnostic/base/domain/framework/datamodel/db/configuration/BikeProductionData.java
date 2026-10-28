@@ -252,7 +252,7 @@ public class BikeProductionData {
       } else if (!(o instanceof BikeProductionData that)) {
          return false;
       } else {
-         List thatBleMacAddresses = that.getBleMacAddresses();
+         List<byte[]> thatBleMacAddresses = that.getBleMacAddresses();
          return this.isModified() == that.isModified()
             && this.isEditWithoutContainer() == that.isEditWithoutContainer()
             && this.isFlashedFromProduction() == that.isFlashedFromProduction()

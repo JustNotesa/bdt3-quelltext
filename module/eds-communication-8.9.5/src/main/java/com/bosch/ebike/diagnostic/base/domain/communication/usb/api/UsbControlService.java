@@ -10,7 +10,11 @@ import kotlin.Metadata;
 import kotlinx.coroutines.flow.SharedFlow;
 import org.jetbrains.annotations.NotNull;
 
-@ImplementedBy(UsbControlServiceImpl.class)
+// ACHTUNG (Java-Grenze): Original trägt @ImplementedBy(UsbControlServiceImpl.class). UsbControlServiceImpl liegt im
+// Default-Paket (so im Bosch-Jar); Java kann aus einem benannten Paket keine Klasse des Default-Pakets referenzieren.
+// Ohne die Annotation fehlt Guice die Just-in-time-Bindung -> muss nach dem Bau per Bytecode-Nachbearbeitung
+// wieder eingesetzt werden (Annotation-Wert: LUsbControlServiceImpl;).
+// @ImplementedBy(UsbControlServiceImpl.class)
 @Metadata(
    mv = {1, 7, 1},
    k = 1,

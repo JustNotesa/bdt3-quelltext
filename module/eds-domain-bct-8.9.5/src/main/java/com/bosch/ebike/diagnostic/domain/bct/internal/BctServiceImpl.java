@@ -211,7 +211,7 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
 
    public final void subscribeToBctCount$eds_domain_bct(@NotNull Function1<? super Integer, Unit> consumer) {
       Intrinsics.checkNotNullParameter(consumer, "consumer");
-      this.bctCountSubscribers.add(consumer);
+      this.bctCountSubscribers.add((Function1)consumer);
    }
 
    public final void unsubscribeFromBctCount$eds_domain_bct(@NotNull Function1<? super Integer, Unit> consumer) {
@@ -380,7 +380,7 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
          var10000 = Either.left(new BctError(status.withErrorText(errorMessage)));
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      val errorMessage\u2026ext(errorMessage)))\n    }");
       } else {
-         var10000 = CollectionsKt.last(this.bcts).deleteAllIssues().mapRight(BctServiceImpl::deleteAllIssues$lambda$3);
+         var10000 = CollectionsKt.last(this.bcts).deleteAllIssues().mapRight(x$0 -> BctServiceImpl.deleteAllIssues$lambda$3(status, (BctStatusInfo)x$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "bcts.last().deleteAllIss\u2026mapRight { it ?: status }");
       }
 

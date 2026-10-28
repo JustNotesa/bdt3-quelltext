@@ -84,16 +84,21 @@ public class PermissionsService extends AbstractService {
       @NotNull ObcPermissionSource obcSource,
       @NotNull TokenPermissionSource tokenSource
    ) {
+      super(init$args$0(dongleSource, licenseSource, obcSource, tokenSource));
+      this._currentPermissions = AbstractService.Companion.state(Permissions.Companion.getNONE());
+      this.currentPermissions = FlowKt.asStateFlow(this._currentPermissions);
+      var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
+      this.sources = CollectionsKt.listOf(var5);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(DonglePermissionSource dongleSource, IbdLicensePermissionSource licenseSource, ObcPermissionSource obcSource, TokenPermissionSource tokenSource) {
       Intrinsics.checkNotNullParameter(dongleSource, "dongleSource");
       Intrinsics.checkNotNullParameter(licenseSource, "licenseSource");
       Intrinsics.checkNotNullParameter(obcSource, "obcSource");
       Intrinsics.checkNotNullParameter(tokenSource, "tokenSource");
       PermissionSource[] var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
-      super(CollectionsKt.listOf(var5));
-      this._currentPermissions = AbstractService.Companion.state(Permissions.Companion.getNONE());
-      this.currentPermissions = FlowKt.asStateFlow(this._currentPermissions);
-      var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
-      this.sources = CollectionsKt.listOf(var5);
+      return (T)(CollectionsKt.listOf(var5));
    }
 
    @NotNull

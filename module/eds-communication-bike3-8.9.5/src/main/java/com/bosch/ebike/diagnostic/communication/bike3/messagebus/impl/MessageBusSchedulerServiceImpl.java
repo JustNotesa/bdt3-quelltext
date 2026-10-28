@@ -148,6 +148,21 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class MessageBusSchedulerServiceImpl extends AbstractService implements MessageBusSchedulerService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.values().length];
+         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.DriveUnit.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.RemoteControl.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryOne.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryTwo.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.Mocked.ordinal()] = 5;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final MessageBusSchedulerServiceImpl.Companion Companion = new MessageBusSchedulerServiceImpl.Companion(null);
    @NotNull
@@ -232,21 +247,21 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, MessageBusSchedulerServiceImpl::doInit$lambda$1);
+      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$1(tmp0, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, MessageBusSchedulerServiceImpl::doInit$lambda$2);
+      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$2(tmp0, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, MessageBusSchedulerServiceImpl::doInit$lambda$3);
+      var10000.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$3(tmp0, p0));
       Settings var10001 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
@@ -268,21 +283,21 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, MessageBusSchedulerServiceImpl::doShutdown$lambda$4);
+      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$4(tmp0, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, MessageBusSchedulerServiceImpl::doShutdown$lambda$5);
+      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$5(tmp0, p0));
       var10000 = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
          var10000 = null;
       }
 
-      var10000.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, MessageBusSchedulerServiceImpl::doShutdown$lambda$6);
+      var10000.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$6(tmp0, p0));
       KotlinBruecke.SendChannel_DefaultImpls_close$default(this.dataQueue, null, 1, null);
    }
 
@@ -483,7 +498,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  var23 = ByteUtils.lazyString(MessageBusSchedulerServiceImpl::dispatch$lambda$11);
+                  var23 = ByteUtils.lazyString(() -> MessageBusSchedulerServiceImpl.dispatch$lambda$11(r));
                   Intrinsics.checkNotNullExpressionValue(var23, "lazyString {\n      try {\u2026       null\n      }\n    }");
                   Object dpName = var23;
                   LOGGER.debug("R/W/C: {} | {}", dpName, r);
@@ -1414,7 +1429,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new MessageBusSchedulerServiceImpl.doInit$1(this.this$0, $completion);
       }
 
@@ -1621,7 +1636,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             return new MessageBusSchedulerServiceImpl.doInit$1.$1$1(this.this$0, this.$r, $completion);
          }
 
@@ -1688,7 +1703,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
             @NotNull
             @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                return new MessageBusSchedulerServiceImpl.doInit$1.$1$1.$1(this.$removed, this.$r, this.this$0, $completion);
             }
 
@@ -1768,7 +1783,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateBikeRpcTimeout$1 extends Lambda<Unit> implements Function1<Long, Unit> {
+   static final class updateBikeRpcTimeout$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final MessageBusSchedulerServiceImpl this$0;
 
       updateBikeRpcTimeout$1(MessageBusSchedulerServiceImpl $receiver) {
@@ -1779,6 +1794,13 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       public final void invoke(long value) {
          MessageBusSchedulerServiceImpl.access$setRpcTimeoutMs$p(this.this$0, value);
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         this.invoke(((java.lang.Number)p1).longValue());
+         return kotlin.Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -1788,7 +1810,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateMaxRetryCountPerComponent$1 extends Lambda<Unit> implements Function1<Long, Unit> {
+   static final class updateMaxRetryCountPerComponent$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final MessageBusSchedulerServiceImpl this$0;
 
       updateMaxRetryCountPerComponent$1(MessageBusSchedulerServiceImpl $receiver) {
@@ -1799,6 +1821,13 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       public final void invoke(long value) {
          MessageBusSchedulerServiceImpl.access$setMaxRetriesPerComponent$p(this.this$0, value);
       }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         this.invoke(((java.lang.Number)p1).longValue());
+         return kotlin.Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -1808,7 +1837,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "value", "", "invoke"}
    )
-   static final class updateMaxRetryCountPerRequest$1 extends Lambda<Unit> implements Function1<Long, Unit> {
+   static final class updateMaxRetryCountPerRequest$1 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
       final MessageBusSchedulerServiceImpl this$0;
 
       updateMaxRetryCountPerRequest$1(MessageBusSchedulerServiceImpl $receiver) {
@@ -1818,6 +1847,13 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
       public final void invoke(long value) {
          MessageBusSchedulerServiceImpl.access$setMaxRetriesPerRequest$p(this.this$0, value);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1) {
+         this.invoke(((java.lang.Number)p1).longValue());
+         return kotlin.Unit.INSTANCE;
       }
    }
 }

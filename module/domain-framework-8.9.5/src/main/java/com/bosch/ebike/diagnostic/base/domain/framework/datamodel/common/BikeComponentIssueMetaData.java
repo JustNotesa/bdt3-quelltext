@@ -53,23 +53,7 @@ public final class BikeComponentIssueMetaData extends IssueMetaData {
    }
 
    public BikeComponentIssueMetaData(String var1, Instant var2, int var3, BikeGeneration var4, String var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var6 & 4) != 0) {
-         var3 = 1;
-      }
-
-      if ((var6 & 8) != 0) {
-         var4 = BikeGeneration.NONE;
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = "";
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? 1 : var3), ((var6 & 8) != 0 ? BikeGeneration.NONE : var4), ((var6 & 16) != 0 ? "" : var5));
    }
 
    @NotNull

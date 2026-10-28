@@ -99,7 +99,7 @@ public final class Bes2Bui330FlashState {
 
    @Override
    public int hashCode() {
-      byte var10000 = this.running;
+      byte var10000 = (byte)(this.running ? 1 : 0);
       if (this.running) {
          var10000 = 1;
       }

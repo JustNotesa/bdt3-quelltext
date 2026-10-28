@@ -64,7 +64,7 @@ public final class EmbeddedBrowserViewModel implements BdViewModel {
       Intrinsics.checkNotNullParameter(embeddedBrowser, "embeddedBrowser");
       this.embeddedBrowser = embeddedBrowser;
       this.browserParams = new SimpleObjectProperty<>();
-      this.onBrowserParamsChange = EmbeddedBrowserViewModel::onBrowserParamsChange$lambda$0;
+      this.onBrowserParamsChange = (var1, var2, newParams) -> EmbeddedBrowserViewModel.onBrowserParamsChange$lambda$0(this, var1, var2, newParams);
    }
 
    @NotNull

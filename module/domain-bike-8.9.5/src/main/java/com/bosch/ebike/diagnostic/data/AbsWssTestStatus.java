@@ -95,7 +95,7 @@ public enum AbsWssTestStatus {
       public final AbsWssTestStatus fromBes3Repr(@NotNull TestResultEnum value) {
          Intrinsics.checkNotNullParameter(value, "value");
 
-         return switch (AbsWssTestStatus.Companion.WhenMappings.$EnumSwitchMapping$0[value.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[value.ordinal()]) {
             case 1 -> AbsWssTestStatus.FAILED;
             case 2 -> AbsWssTestStatus.PASSED;
             case 3 -> AbsWssTestStatus.PENDING;
@@ -107,6 +107,22 @@ public enum AbsWssTestStatus {
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+
+      // $FF: synthetic class
+      // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+      public static final class WhenMappings {
+         public static final int[] $EnumSwitchMapping$0;
+
+         static {
+            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.values().length];
+            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.FAILED.ordinal()] = 1;
+            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PASSED.ordinal()] = 2;
+            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PENDING.ordinal()] = 3;
+            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.INCOMPLETE.ordinal()] = 4;
+            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.UNRECOGNIZED.ordinal()] = 5;
+            $EnumSwitchMapping$0 = var0;
+         }
       }
    }
 }

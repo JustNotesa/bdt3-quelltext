@@ -27,21 +27,17 @@ public class ActuatorTestLedViewModel extends ActuatorTestBasicViewModel<Actuato
 
    @Override
    public StringBinding description() {
-      return switch (this.getComponentTypeVariant()) {
-         case null -> ActuatorBasicTable.EMPTY_STRING_BINDING;
-         default -> {
-            switch (this.getComponentTypeVariant().getType()) {
-               case BATTERY:
-                  yield this.texts.descriptionBat();
-                  break;
-               case REMOTE_CONTROL:
-                  yield this.texts.descriptionRemote();
-                  break;
-               default:
-                  yield ActuatorBasicTable.EMPTY_STRING_BINDING;
-            }
-         }
-      };
+      if (this.getComponentTypeVariant() == null) {
+         return ActuatorBasicTable.EMPTY_STRING_BINDING;
+      }
+      switch (this.getComponentTypeVariant().getType()) {
+         case BATTERY:
+            return this.texts.descriptionBat();
+         case REMOTE_CONTROL:
+            return this.texts.descriptionRemote();
+         default:
+            return ActuatorBasicTable.EMPTY_STRING_BINDING;
+      }
    }
 
    @Override

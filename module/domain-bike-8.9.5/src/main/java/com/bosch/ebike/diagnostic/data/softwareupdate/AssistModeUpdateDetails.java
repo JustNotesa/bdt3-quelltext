@@ -64,11 +64,7 @@ public final class AssistModeUpdateDetails implements IApplicationUpdateDetails 
    }
 
    public AssistModeUpdateDetails(String var1, String var2, SoftwareUpdateVersions var3, Boolean var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, var3, ((var5 & 8) != 0 ? null : var4));
    }
 
    @Nullable

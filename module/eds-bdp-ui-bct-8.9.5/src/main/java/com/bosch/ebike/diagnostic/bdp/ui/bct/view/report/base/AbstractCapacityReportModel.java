@@ -151,7 +151,7 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       this.recreateReportChangeProperty = new SimpleBooleanProperty(false);
       this.bctOperationStatusProperty = new SimpleObjectProperty<>();
       this.capacityReportCumulatedDataProperty = new SimpleObjectProperty<>();
-      this.unitSystemListener = AbstractCapacityReportModel::unitSystemListener$lambda$0;
+      this.unitSystemListener = it -> AbstractCapacityReportModel.unitSystemListener$lambda$0(this, it);
    }
 
    @NotNull
@@ -246,12 +246,12 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
             this.getBbpDetailsFlow(), this.getBctStatusFlow(), measCapacityFlow, measuredRatioFlow, new AbstractCapacityReportModel.startSubscriptions$1(null)
          )
       );
-      ObservableValue var10001 = this.settings.get(Setting.UnitSystem);
-      Intrinsics.checkNotNullExpressionValue(var10001, "settings[Setting.UnitSystem]");
-      this.unitFlow = StateFlowKt.MutableStateFlow(var10001);
+      Object var12 = this.settings.get(Setting.UnitSystem);
+      Intrinsics.checkNotNullExpressionValue(var12, "settings[Setting.UnitSystem]");
+      this.unitFlow = (MutableStateFlow)StateFlowKt.MutableStateFlow(var12);
       this.settings.subscribe(Setting.UnitSystem, this.unitSystemListener);
       UiFlowUtils var10000 = UiFlowUtils.INSTANCE;
-      var10001 = this.languageWrapper.selectedLanguageProperty();
+      ObservableValue var10001 = this.languageWrapper.selectedLanguageProperty();
       Intrinsics.checkNotNullExpressionValue(var10001, "languageWrapper.selectedLanguageProperty()");
       Flow languageFlow = var10000.asFlow(var10001);
       MutableStateFlow var5 = this.unitFlow;
@@ -404,6 +404,12 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
          var7.I$0 = p3;
          var7.D$0 = p4;
          return var7.invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
+      @Override
+      public Object invoke(BbpDetails p1, BctStatusInfo p2, Integer p3, Double p4, Continuation<? super CapacityTestResultReportCumulatedData> p5) {
+         return this.invoke(p1, p2, (int)p3, (double)p4, p5);
       }
    }
 

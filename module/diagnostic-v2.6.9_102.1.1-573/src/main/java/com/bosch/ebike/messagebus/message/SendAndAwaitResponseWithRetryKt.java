@@ -525,7 +525,7 @@ public final class SendAndAwaitResponseWithRetryKt {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3(this.$response, this.$callbacks, this.$send, this.$request, $completion);
       }
 
@@ -593,7 +593,7 @@ public final class SendAndAwaitResponseWithRetryKt {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1 var3 = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(
                this.$request, this.$callbacks, this.$callback, this.$continuation, $completion
             );
@@ -614,7 +614,7 @@ public final class SendAndAwaitResponseWithRetryKt {
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "", "invoke"}
       )
-      static final class $1$2 extends Lambda<Unit> implements Function1<Throwable, Unit> {
+      static final class $1$2 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
          final Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callbacks;
          final ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> $callback;
 
@@ -626,6 +626,13 @@ public final class SendAndAwaitResponseWithRetryKt {
 
          public final void invoke(@Nullable Throwable it) {
             this.$callbacks.remove(this.$callback.element);
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1) {
+            this.invoke(((java.lang.Throwable)p1));
+            return kotlin.Unit.INSTANCE;
          }
       }
    }

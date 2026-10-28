@@ -87,7 +87,7 @@ public final class CanEShiftParticipant extends ThirdPartyComponentParticipant<C
       Method var10001 = RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint().getSet();
       EShiftAvailableAtSomePoint var10002 = oldValue.setCan(false).build();
       Intrinsics.checkNotNullExpressionValue(var10002, "oldValue.setCan(false).build()");
-      CompletableFuture var2 = var4.rpcAsyncNative(var10001, var10002).thenApply(CanEShiftParticipant::removeDevice$lambda$0);
+      CompletableFuture var2 = var4.rpcAsyncNative(var10001, var10002).thenApply(x$0 -> CanEShiftParticipant.removeDevice$lambda$0((Either)x$0));
       Intrinsics.checkNotNullExpressionValue(var2, "bus\n      .rpcAsyncNativ\u2026henApply { it.discard() }");
       return var2;
    }

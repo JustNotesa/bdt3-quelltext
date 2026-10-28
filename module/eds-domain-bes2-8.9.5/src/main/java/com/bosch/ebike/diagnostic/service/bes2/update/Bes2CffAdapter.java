@@ -117,7 +117,7 @@ public final class Bes2CffAdapter {
       Bes2ComponentType type = this.buiAdapter.getComponentType().getValue();
       Semver version = this.buiAdapter.getSoftwareVersion().getValue();
       if (type != null && version != null) {
-         this.cffParser.getBuiFirmware(cff, type, version, forceFlash).handle(EitherUtils.log(LOGGER), Bes2CffAdapter::addBuiUpdatePackage$lambda$0);
+         this.cffParser.getBuiFirmware(cff, type, version, forceFlash).handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBuiUpdatePackage$lambda$0(updatePackages, type, version, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
       }
    }
 
@@ -136,7 +136,7 @@ public final class Bes2CffAdapter {
          Bes2ComponentType bbpType = var10000;
          this.cffParser
             .getFirmwareWithFlashDriver(cff, bbpType, version, forceFlash)
-            .handle(EitherUtils.log(LOGGER), Bes2CffAdapter::addBbpUpdatePackage$lambda$1);
+            .handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBbpUpdatePackage$lambda$1(updatePackages, bbpType, version, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
       }
    }
 
@@ -144,7 +144,7 @@ public final class Bes2CffAdapter {
       Bes2ComponentType type = this.basAdapter.getComponentType().getValue();
       Semver version = this.basAdapter.getSoftwareVersion().getValue();
       if (type != null && version != null) {
-         this.cffParser.getBasFirmware(cff, type, version, forceFlash).handle(EitherUtils.log(LOGGER), Bes2CffAdapter::addBasUpdatePackage$lambda$2);
+         this.cffParser.getBasFirmware(cff, type, version, forceFlash).handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBasUpdatePackage$lambda$2(updatePackages, type, version, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
       }
    }
 
@@ -154,13 +154,13 @@ public final class Bes2CffAdapter {
       if (type != null && version != null) {
          this.cffParser
             .getFirmwareWithFlashDriver(cff, type, version, forceFlash)
-            .handle(EitherUtils.log(LOGGER), Bes2CffAdapter::addBduUpdatePackages$lambda$3);
+            .handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBduUpdatePackages$lambda$3(updatePackages, type, version, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
          Bes2DuProductLine productLine = this.bduAdapter.getProductLine().getValue();
          String applicationId = this.bduAdapter.getApplicationId().getValue();
          if (productLine != null && applicationId != null) {
             this.cffParser
                .getApplicationWithFlashDriver(cff, type, version, forceFlash, productLine, applicationId)
-               .handle(EitherUtils.log(LOGGER), Bes2CffAdapter::addBduUpdatePackages$lambda$4);
+               .handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBduUpdatePackages$lambda$4(updatePackages, type, version, productLine, applicationId, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
          }
       }
    }

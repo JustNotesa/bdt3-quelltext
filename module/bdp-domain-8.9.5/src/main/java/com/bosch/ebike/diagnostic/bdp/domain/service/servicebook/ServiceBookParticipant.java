@@ -822,7 +822,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class registerMethods$10 extends Lambda<Unit> implements Function1<Unit, Unit> {
+   static final class registerMethods$10 extends Lambda implements Function1 {
       final ServiceBookParticipant this$0;
 
       registerMethods$10(ServiceBookParticipant $receiver) {
@@ -834,6 +834,12 @@ public final class ServiceBookParticipant extends AbstractParticipant {
          Intrinsics.checkNotNullParameter(it, "it");
          ServiceBookParticipant.access$updateSystemId(this.this$0);
       }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((Unit)p1);
+         return Unit.INSTANCE;
+      }
    }
 
    @Metadata(
@@ -843,7 +849,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0003\u0010\u0004",
       d2 = {"<anonymous>", "", "it", "invoke", "(Lkotlin/Unit;)V"}
    )
-   static final class registerMethods$2 extends Lambda<Unit> implements Function1<Unit, Unit> {
+   static final class registerMethods$2 extends Lambda implements Function1 {
       final ServiceBookParticipant this$0;
 
       registerMethods$2(ServiceBookParticipant $receiver) {
@@ -854,6 +860,12 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       public final void invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          ServiceBookParticipant.access$fetchEntriesForCurrentBikeFromCloud(this.this$0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         this.invoke((Unit)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -893,7 +905,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             "invoke"
       }
    )
-   static final class registerMethods$4 extends Lambda<SubscribableProgress> implements Function1<List<? extends ServiceBookEntry>, SubscribableProgress> {
+   static final class registerMethods$4 extends Lambda implements Function1 {
       final ServiceBookParticipant this$0;
 
       registerMethods$4(ServiceBookParticipant $receiver) {
@@ -905,6 +917,11 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       public final SubscribableProgress invoke(@NotNull List<ServiceBookEntry> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return ServiceBookParticipant.access$uploadEntriesToCloud(this.this$0, it);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke((List)p1);
       }
    }
 
@@ -955,8 +972,8 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       }
    )
    static final class registerMethods$6
-      extends Lambda<Either<ErrorResult, Unit>>
-      implements Function1<List<? extends ServiceBookEntry>, Either<ErrorResult, Unit>> {
+      extends Lambda
+      implements Function1 {
       final ServiceBookParticipant this$0;
 
       registerMethods$6(ServiceBookParticipant $receiver) {
@@ -968,6 +985,11 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       public final Either<ErrorResult, Unit> invoke(@NotNull List<ServiceBookEntry> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return ServiceBookParticipant.access$discardUnsavedEntries(this.this$0, it);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke((List)p1);
       }
    }
 
@@ -1049,8 +1071,8 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       }
    )
    static final class registerMethods$9
-      extends Lambda<Either<ErrorResult, Unit>>
-      implements Function1<Pair<? extends EntryDetail.CustomerReportDetails, ? extends DealerInformation>, Either<ErrorResult, Unit>> {
+      extends Lambda
+      implements Function1 {
       final ServiceBookParticipant this$0;
 
       registerMethods$9(ServiceBookParticipant $receiver) {
@@ -1065,6 +1087,11 @@ public final class ServiceBookParticipant extends AbstractParticipant {
             this.this$0, (EntryDetail.CustomerReportDetails)it.getFirst(), (DealerInformation)it.getSecond()
          );
       }
+
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      public Object invoke(Object p1) {
+         return this.invoke((Pair)p1);
+      }
    }
 
    @Metadata(
@@ -1074,7 +1101,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       d1 = "\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\b\u0002",
       d2 = {"<anonymous>", "", "invoke"}
    )
-   static final class registerServiceCallback$1 extends Lambda<Unit> implements Function0<Unit> {
+   static final class registerServiceCallback$1 extends Lambda implements Function0 {
       final ServiceBookParticipant this$0;
 
       registerServiceCallback$1(ServiceBookParticipant $receiver) {
@@ -1082,8 +1109,10 @@ public final class ServiceBookParticipant extends AbstractParticipant {
          this.this$0 = $receiver;
       }
 
-      public final void invoke() {
+      // Kotlin: 'void invoke()' + Brücke 'Object invoke()'; Java erlaubt nur eine -> Brücke mit Rumpf von invoke()V
+      public final Object invoke() {
          this.this$0.onServiceStateChange$bdp_domain();
+         return Unit.INSTANCE;
       }
    }
 
@@ -1227,6 +1256,43 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       @Nullable
       public final Object invoke(@Nullable Unit it) {
          return ServiceBookParticipant.access$clearUnsavedComponentTest(this.this$0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz ServiceBookParticipant::onTestResultsChanged (fehlte im Decompilat)
+   static final class registerSubscriptions$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      registerSubscriptions$1(Object p0) {
+         super(1, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant.class, "onTestResultsChanged", "onTestResultsChanged(Lcom/bosch/ebike/diagnostic/bdp/domain/service/actuatortests/ComponentTestResultList;)V", 0);
+      }
+
+      public final void invoke(com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTestResultList p0) {
+         com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant.access$onTestResultsChanged((com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant)this.receiver, p0);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         this.invoke((com.bosch.ebike.diagnostic.bdp.domain.service.actuatortests.ComponentTestResultList)p1);
+         return kotlin.Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz (suspend, adaptiert) ServiceBookParticipant::onSoftwareUpdateChanged
+   static final class registerSubscriptions$4 extends kotlin.jvm.internal.AdaptedFunctionReference implements kotlin.jvm.functions.Function2, kotlin.coroutines.jvm.internal.SuspendFunction {
+      registerSubscriptions$4(Object p0) {
+         super(2, p0, com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant.class, "onSoftwareUpdateChanged", "onSoftwareUpdateChanged(Lcom/bosch/ebike/diagnostic/base/domain/obc/service/obc/ibdupdate/SoftwareUpdateResult;)V", 4);
+      }
+
+      public final Object invoke(com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.SoftwareUpdateResult p0, kotlin.coroutines.Continuation p1) {
+         return com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant.access$registerSubscriptions$onSoftwareUpdateChanged((com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.ServiceBookParticipant)access$getReceiver$p(this), p0, p1);
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke((com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.SoftwareUpdateResult)p1, (kotlin.coroutines.Continuation)p2);
+      }
+
+      public static final Object access$getReceiver$p(registerSubscriptions$4 $this) {
+         return $this.receiver;
       }
    }
 }

@@ -14,8 +14,8 @@ import org.jetbrains.annotations.Nullable;
    d2 = {"<anonymous>", "", "T", "R", "invoke", "()[Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__ZipKt$combine$6$1"}
 )
 public final class DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$2
-   extends Lambda<Bes2DiagnosticOverviewComponent[]>
-   implements Function0<Bes2DiagnosticOverviewComponent[]> {
+   extends Lambda<Object[]>
+   implements Function0<Object[]> {
    final Flow[] $flowArray;
 
    public DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$2(Flow[] $flowArray) {

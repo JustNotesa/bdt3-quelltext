@@ -81,11 +81,7 @@ public final class SoftwareUpdateGeneralInfo {
    public SoftwareUpdateGeneralInfo(
       UUID var1, String var2, SoftwareUpdateSource var3, SoftwareUpdateBikeInfo var4, boolean var5, int var6, DefaultConstructorMarker var7
    ) {
-      if ((var6 & 4) != 0) {
-         var3 = SoftwareUpdateSource.BDP;
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, ((var6 & 4) != 0 ? SoftwareUpdateSource.BDP : var3), var4, var5);
    }
 
    @Nullable
@@ -198,7 +194,7 @@ public final class SoftwareUpdateGeneralInfo {
       result = result * 31 + this.updateSource.hashCode();
       result = result * 31 + this.bikeInfo.hashCode();
       int var10000 = result * 31;
-      byte var10001 = this.forcedUpdate;
+      byte var10001 = (byte)(this.forcedUpdate ? 1 : 0);
       if (this.forcedUpdate) {
          var10001 = 1;
       }

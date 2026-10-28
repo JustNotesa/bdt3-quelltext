@@ -57,7 +57,7 @@ public final class SecurityModuleProofUtil {
       Intrinsics.checkNotNullParameter(smDriver, "smDriver");
       Intrinsics.checkNotNullParameter(payload, "payload");
       Either signature = smDriver.signEddsa(payload).mapRight(SecurityModuleProofUtil::getSignatureAndChain$lambda$0);
-      Either var10000 = signature.andLazy(SecurityModuleProofUtil::getSignatureAndChain$lambda$4);
+      Either var10000 = signature.andLazy(() -> SecurityModuleProofUtil.getSignatureAndChain$lambda$4(smDriver));
       Intrinsics.checkNotNullExpressionValue(var10000, "signature.andLazy {\n    \u2026tring(it) }\n      }\n    }");
       return var10000;
    }

@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.feature.bikecommunication;
 
+import org.jetbrains.annotations.Nullable;
 import com.bosch.ebike.diagnostic.base.domain.bike.service.bike.BikeInformationService;
 import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
 import com.bosch.ebike.diagnostic.common.service.AbstractService;
@@ -47,6 +48,20 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class BikeCommunicationStateService extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final GenerationService generation;
    @NotNull
@@ -58,8 +73,7 @@ public final class BikeCommunicationStateService extends AbstractService {
    private BikeCommunicationStateService(
       GenerationService generation, @Named("Bes2") BikeInformationService bes2Bike, @Named("Bes3") BikeInformationService bes3Bike
    ) {
-      IService[] var4 = new IService[]{generation, bes2Bike, bes3Bike};
-      super(CollectionsKt.listOf(var4));
+      super(CollectionsKt.listOf(new IService[]{generation, bes2Bike, bes3Bike}));
       this.generation = generation;
       this.bes2Bike = bes2Bike;
       this.bes3Bike = bes3Bike;
@@ -100,5 +114,31 @@ public final class BikeCommunicationStateService extends AbstractService {
 
    public static final BikeInformationService access$getImpl(BikeCommunicationStateService $this, BikeGeneration gen) {
       return $this.getImpl(gen);
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-Konstruktorreferenz ::CommunicationState, von Vineflower ausgelassen)
+   static final class communicationState$1$1$2
+      extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function4,
+      kotlin.coroutines.jvm.internal.SuspendFunction {
+      public static final BikeCommunicationStateService.communicationState$1$1$2 INSTANCE;
+
+      communicationState$1$1$2() {
+         super(4, CommunicationState.class, "<init>", "<init>(ZIZ)V", 4);
+      }
+
+      @Nullable
+      public final Object invoke(boolean p0, int p1, boolean p2, @NotNull Continuation<? super CommunicationState> $completion) {
+         return BikeCommunicationStateService.access$_get_communicationState_$lambda$2$lambda$1$lambda$0(p0, p1, p2, $completion);
+      }
+
+      @Override
+      public Object invoke(Object p1, Object p2, Object p3, Object p4) {
+         return this.invoke(((Boolean)p1).booleanValue(), ((Number)p2).intValue(), ((Boolean)p3).booleanValue(), (Continuation)p4);
+      }
+
+      static {
+         INSTANCE = new BikeCommunicationStateService.communicationState$1$1$2();
+      }
    }
 }

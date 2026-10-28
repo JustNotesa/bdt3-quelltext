@@ -94,7 +94,7 @@ public final class BikeInformation {
       super();
       Intrinsics.checkNotNullParameter(identificationData, "identificationData");
       Intrinsics.checkNotNullParameter(bdpVersion, "bdpVersion");
-      this.identificationData = identificationData;
+      this.identificationData = (Map)identificationData;
       this.applications = applications;
       this.oemBrandIdentifier = oemBrandIdentifier;
       this.bikeId = bikeId;

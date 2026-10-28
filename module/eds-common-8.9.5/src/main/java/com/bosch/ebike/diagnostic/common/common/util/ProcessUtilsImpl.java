@@ -92,7 +92,11 @@ public final class ProcessUtilsImpl implements ProcessUtils {
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            p = this.appUtils.exec(args);
+            try {
+               p = this.appUtils.exec(args);
+            } catch (java.io.IOException $e) {
+               throw ProcessUtilsImpl.<RuntimeException>$sneakyThrow($e);
+            }
             CoroutineContext var13 = this.io;
             Function2 var10001 = new ProcessUtilsImpl.runCommand$queryFinished$1(p, timeoutMs, null);
             $continuation.L$0 = p;
@@ -217,7 +221,11 @@ public final class ProcessUtilsImpl implements ProcessUtils {
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               return Boxing.boxBoolean(this.$p.waitFor(this.$timeoutMs, TimeUnit.MILLISECONDS));
+               try {
+                  return Boxing.boxBoolean(this.$p.waitFor(this.$timeoutMs, TimeUnit.MILLISECONDS));
+               } catch (InterruptedException $e) {
+                  throw ProcessUtilsImpl.<RuntimeException>$sneakyThrow($e);
+               }
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -225,7 +233,7 @@ public final class ProcessUtilsImpl implements ProcessUtils {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new ProcessUtilsImpl.runCommand$queryFinished$1(this.$p, this.$timeoutMs, $completion);
       }
 
@@ -233,5 +241,9 @@ public final class ProcessUtilsImpl implements ProcessUtils {
       public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Boolean> p2) {
          return ((ProcessUtilsImpl.runCommand$queryFinished$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
+   }
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

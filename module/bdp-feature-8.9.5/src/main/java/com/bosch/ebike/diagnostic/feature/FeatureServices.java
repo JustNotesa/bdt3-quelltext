@@ -50,15 +50,12 @@ public final class FeatureServices extends ServicesInitializer {
       @NotNull ReleaseSetServices releaseSetServices,
       @NotNull BikeUpdateServices bikeUpdateServices
    ) {
+      super(CollectionsKt.listOf(new AbstractService[]{ diagnostic, bikeCommunicationStateService, serviceInspectionServices, softwareUpdateResultService, releaseSetServices, bikeUpdateServices }));
       Intrinsics.checkNotNullParameter(diagnostic, "diagnostic");
       Intrinsics.checkNotNullParameter(bikeCommunicationStateService, "bikeCommunicationStateService");
       Intrinsics.checkNotNullParameter(serviceInspectionServices, "serviceInspectionServices");
       Intrinsics.checkNotNullParameter(softwareUpdateResultService, "softwareUpdateResultService");
       Intrinsics.checkNotNullParameter(releaseSetServices, "releaseSetServices");
       Intrinsics.checkNotNullParameter(bikeUpdateServices, "bikeUpdateServices");
-      AbstractService[] var7 = new AbstractService[]{
-         diagnostic, bikeCommunicationStateService, serviceInspectionServices, softwareUpdateResultService, releaseSetServices, bikeUpdateServices
-      };
-      super(CollectionsKt.listOf(var7));
    }
 }

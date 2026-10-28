@@ -40,14 +40,12 @@ public class ListenerTrampoline {
    }
 
    private void invokeCallback(ListenerTrampoline.TrampolineCallback cb) {
-      switch (cb) {
-         case ListenerTrampoline.TrampolineCallback.ChangedCallback<?> changedCallback:
+      java.util.Objects.requireNonNull(cb);
+      if (cb instanceof ListenerTrampoline.TrampolineCallback.ChangedCallback<?> changedCallback) {
             runChangedCallback(changedCallback);
-            break;
-         case ListenerTrampoline.TrampolineCallback.InvalidationCallback invalidationCallback:
+      } else if (cb instanceof ListenerTrampoline.TrampolineCallback.InvalidationCallback invalidationCallback) {
             invalidationCallback.action().run();
-            break;
-         default:
+      } else {
             throw new IncompatibleClassChangeError();
       }
    }

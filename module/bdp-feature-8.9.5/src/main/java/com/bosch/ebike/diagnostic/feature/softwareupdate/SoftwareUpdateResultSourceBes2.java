@@ -58,11 +58,10 @@ public final class SoftwareUpdateResultSourceBes2 extends AbstractService {
       @NotNull Bes2MotorInformationService motor,
       @NotNull Bes2ProductNameService productNameService
    ) {
+      super(CollectionsKt.listOf(new AbstractService[]{bikeInformationService, motor, productNameService}));
       Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
       Intrinsics.checkNotNullParameter(motor, "motor");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
-      AbstractService[] var4 = new AbstractService[]{bikeInformationService, motor, productNameService};
-      super(CollectionsKt.listOf(var4));
       this.bikeInformationService = bikeInformationService;
       this.motor = motor;
       this.productNameService = productNameService;

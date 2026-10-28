@@ -322,7 +322,8 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       $this.renewSubscriptions();
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$UsbGateway() {
       return LOGGER;
    }
 
@@ -392,7 +393,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$2 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class doInit$2 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       boolean Z$0;
       final UsbGateway this$0;
@@ -426,7 +427,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UsbGateway.doInit$2 var3 = new UsbGateway.doInit$2(this.this$0, $completion);
          var3.Z$0 = (Boolean)value;
          return var3;
@@ -435,6 +436,12 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((UsbGateway.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 
@@ -484,7 +491,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                } catch (CancellationException var7) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
-                  UsbGateway.access$getLOGGER$cp().error("Error in timeout check loop", e);
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", e);
                   return Unit.INSTANCE;
                }
 
@@ -498,7 +505,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   break;
                } catch (CancellationException var9) {
                } catch (Throwable var10) {
-                  UsbGateway.access$getLOGGER$cp().error("Error in timeout check loop", var10);
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", var10);
                }
 
                return Unit.INSTANCE;
@@ -510,7 +517,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             ;
          } catch (CancellationException var5) {
          } catch (Throwable var6) {
-            UsbGateway.access$getLOGGER$cp().error("Error in timeout check loop", var6);
+            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", var6);
          }
 
          return Unit.INSTANCE;
@@ -518,7 +525,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          UsbGateway.doInit$3 var3 = new UsbGateway.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -574,7 +581,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                } catch (CancellationException var6) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
-                  UsbGateway.access$getLOGGER$cp().error("Error in subscription processing loop", e);
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", e);
                   return Unit.INSTANCE;
                }
 
@@ -588,7 +595,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   break;
                } catch (CancellationException var8) {
                } catch (Throwable var9) {
-                  UsbGateway.access$getLOGGER$cp().error("Error in subscription processing loop", var9);
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", var9);
                }
 
                return Unit.INSTANCE;
@@ -600,7 +607,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             ;
          } catch (CancellationException var4) {
          } catch (Throwable var5) {
-            UsbGateway.access$getLOGGER$cp().error("Error in subscription processing loop", var5);
+            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", var5);
          }
 
          return Unit.INSTANCE;
@@ -608,7 +615,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbGateway.doInit$4(this.this$0, $completion);
       }
 
@@ -685,7 +692,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbGateway.doShutdown$1(this.this$0, $completion);
       }
 
@@ -768,7 +775,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   label110: {
                      Message message;
                      try {
-                        UsbGateway.access$getLOGGER$cp().trace("{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$0));
+                        UsbGateway.access$getLOGGER$cp$UsbGateway().trace("{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$0(messageBuffer)));
                         var24 = Arrays.copyOf(this.$messageBuffer, this.$messageBuffer.length);
                         Intrinsics.checkNotNullExpressionValue(var24, "copyOf(this, size)");
                         List bytes = CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var24)));
@@ -776,10 +783,10 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                         try {
                            message = MessageDecodingKt.decodeToMessage$default(bytes, UsbGateway.handleMessageFromUsb$1.$2.INSTANCE, null, 2, null);
                         } catch (InvalidProtocolBufferException e) {
-                           UsbGateway.access$getLOGGER$cp()
+                           UsbGateway.access$getLOGGER$cp$UsbGateway()
                               .error(
                                  "Error in decoding message from USB: 0x{}: {}",
-                                 ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$1),
+                                 ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$1(messageBuffer)),
                                  e.getMessage()
                               );
                            message = MessageDecodingKt.decodeToMessage(
@@ -810,7 +817,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                                  }
 
                                  if (var5 instanceof NotifyMessage) {
-                                    UsbGateway.access$getLOGGER$cp().warn("Dropping notify {}", message);
+                                    UsbGateway.access$getLOGGER$cp$UsbGateway().warn("Dropping notify {}", message);
                                     return Unit.INSTANCE;
                                  }
 
@@ -825,7 +832,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                            message = var18;
                         }
 
-                        Logger var19 = UsbGateway.access$getLOGGER$cp();
+                        Logger var19 = UsbGateway.access$getLOGGER$cp$UsbGateway();
                         SubscribeResponseMessage var10001 = message;
                         if (message == null) {
                            Intrinsics.throwUninitializedPropertyAccessException("message");
@@ -834,7 +841,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
                         var19.trace(var10001.toString());
                         if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
-                           UsbGateway.access$getLOGGER$cp().error("Got error {} ({})", ((ResponseMessage)message).getStatusCode(), message);
+                           UsbGateway.access$getLOGGER$cp$UsbGateway().error("Got error {} ({})", ((ResponseMessage)message).getStatusCode(), message);
                         }
 
                         if (message instanceof SubscribeResponseMessage) {
@@ -846,15 +853,15 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                            break label110;
                         }
                      } catch (Throwable e) {
-                        UsbGateway.access$getLOGGER$cp()
+                        UsbGateway.access$getLOGGER$cp$UsbGateway()
                            .error(
-                              "Error in handling message from USB: 0x{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2), e
+                              "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), e
                            );
                         return Unit.INSTANCE;
                      }
 
                      try {
-                        UsbGateway.access$getLOGGER$cp().trace("Received message: {}", message);
+                        UsbGateway.access$getLOGGER$cp$UsbGateway().trace("Received message: {}", message);
                         MessagebusLogger var20 = UsbGateway.access$getMessagebusLogger$p(this.this$0);
                         if (var20 == null) {
                            Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
@@ -867,10 +874,10 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                         this.label = 2;
                         var24 = (byte[])var21.handleMessageFromGateway(message, var10002);
                      } catch (Throwable var12) {
-                        UsbGateway.access$getLOGGER$cp()
+                        UsbGateway.access$getLOGGER$cp$UsbGateway()
                            .error(
                               "Error in handling message from USB: 0x{}",
-                              ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2),
+                              ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)),
                               var12
                            );
                         return Unit.INSTANCE;
@@ -891,9 +898,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                      ResultKt.throwOnFailure($result);
                      break;
                   } catch (Throwable var10) {
-                     UsbGateway.access$getLOGGER$cp()
+                     UsbGateway.access$getLOGGER$cp$UsbGateway()
                         .error(
-                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2), var10
+                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var10
                         );
                      return Unit.INSTANCE;
                   }
@@ -902,9 +909,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                      ResultKt.throwOnFailure($result);
                      break label105;
                   } catch (Throwable var11) {
-                     UsbGateway.access$getLOGGER$cp()
+                     UsbGateway.access$getLOGGER$cp$UsbGateway()
                         .error(
-                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2), var11
+                           "Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var11
                         );
                      return Unit.INSTANCE;
                   }
@@ -915,8 +922,8 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             try {
                return Unit.INSTANCE;
             } catch (Throwable var9) {
-               UsbGateway.access$getLOGGER$cp()
-                  .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2), var9);
+               UsbGateway.access$getLOGGER$cp$UsbGateway()
+                  .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var9);
                return Unit.INSTANCE;
             }
          }
@@ -924,8 +931,8 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          try {
             ;
          } catch (Throwable var8) {
-            UsbGateway.access$getLOGGER$cp()
-               .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(UsbGateway.handleMessageFromUsb$1::invokeSuspend$lambda$2), var8);
+            UsbGateway.access$getLOGGER$cp$UsbGateway()
+               .error("Error in handling message from USB: 0x{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$2(messageBuffer)), var8);
          }
 
          return Unit.INSTANCE;
@@ -933,7 +940,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbGateway.handleMessageFromUsb$1(this.$messageBuffer, this.this$0, $completion);
       }
 
@@ -971,7 +978,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                "invoke"
          }
       )
-      static final class $4 extends Lambda<MessageLite> implements Function3<Address, Boolean, byte[], MessageLite> {
+      static final class $4 extends Lambda implements Function3 {  // Typargumente angepasst (Original generisch)
          public static final UsbGateway.handleMessageFromUsb$1.$4 INSTANCE = new UsbGateway.handleMessageFromUsb$1.$4();
 
          $4() {
@@ -986,6 +993,12 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().build()");
             return var10000;
          }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1, Object p2, Object p3) {
+            return this.invoke(((com.bosch.ebike.messagebus.internal.Address)p1), ((java.lang.Boolean)p2).booleanValue(), ((byte[])p3));
+         }
       }
 
       @Metadata(
@@ -995,7 +1008,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
          d2 = {"<anonymous>", "", "it", "Lcom/google/protobuf/MessageLite;", "invoke"}
       )
-      static final class $5 extends Lambda<Unit> implements Function1<MessageLite, Unit> {
+      static final class $5 extends Lambda implements Function1 {  // Typargumente angepasst (Original generisch)
          public static final UsbGateway.handleMessageFromUsb$1.$5 INSTANCE = new UsbGateway.handleMessageFromUsb$1.$5();
 
          $5() {
@@ -1004,6 +1017,13 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
          public final void invoke(@NotNull MessageLite it) {
             Intrinsics.checkNotNullParameter(it, "it");
+         }
+
+         // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+         @Override
+         public Object invoke(Object p1) {
+            this.invoke(((com.google.protobuf.MessageLite)p1));
+            return kotlin.Unit.INSTANCE;
          }
       }
    }
@@ -1219,7 +1239,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new UsbGateway.renewSubscriptions$1(this.this$0, $completion);
       }
 

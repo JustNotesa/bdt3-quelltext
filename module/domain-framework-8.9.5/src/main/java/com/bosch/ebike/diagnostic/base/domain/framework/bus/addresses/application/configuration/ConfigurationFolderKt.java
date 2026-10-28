@@ -40,7 +40,7 @@ public final class ConfigurationFolderKt {
 
    @NotNull
    public static final ConfigurationFolder GetConfigurationFolder(long id) {
-      Object var10000 = configurationFolderAddresses.computeIfAbsent(id, ConfigurationFolderKt::GetConfigurationFolder$lambda$0);
+      Object var10000 = configurationFolderAddresses.computeIfAbsent(id, x$0 -> ConfigurationFolderKt.GetConfigurationFolder$lambda$0(id, (Long)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "configurationFolderAddre\u2026ConfigurationFolder(id) }");
       return (ConfigurationFolder)var10000;
    }

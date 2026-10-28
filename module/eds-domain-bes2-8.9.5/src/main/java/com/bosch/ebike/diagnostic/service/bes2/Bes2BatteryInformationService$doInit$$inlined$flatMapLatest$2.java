@@ -33,7 +33,8 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2
    extends SuspendLambda
-   implements Function3<FlowCollector<? super Byte>, Semver, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super Byte>, Object, Continuation<? super Unit>, Object> {
+
    int label;
    private Object L$0;
    Object L$1;

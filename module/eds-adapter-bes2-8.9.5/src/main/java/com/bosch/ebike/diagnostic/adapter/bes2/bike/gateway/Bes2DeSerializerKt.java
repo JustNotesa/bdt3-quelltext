@@ -10,6 +10,10 @@ import kotlin.Metadata;
    d2 = {"shl", "", "bitCount", "", "toBoolean", "", "toByte", "eds-adapter-bes2"}
 )
 public final class Bes2DeSerializerKt {
+   // Kotlin-Dateifassade hat im Original keinen Konstruktor; privat, damit keiner öffentlich sichtbar wird
+   private Bes2DeSerializerKt() {
+   }
+
    private static final byte toByte(boolean $this$toByte) {
       return (byte)($this$toByte ? 1 : 0);
    }

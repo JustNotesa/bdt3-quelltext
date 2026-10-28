@@ -107,7 +107,7 @@ public final class Bike extends AddressBook {
    @NotNull
    public static final Bike INSTANCE = new Bike();
    @NotNull
-   private static final URI baseAddress = new URI("/BikeData/*");
+   private static final URI baseAddress = uri$init("/BikeData/*");
    private static final URI address = baseAddress.resolve("*");
    @NotNull
    private static final Regex mppDriveUnitApplicationRegex = new Regex("BDU31..");
@@ -324,7 +324,7 @@ public final class Bike extends AddressBook {
       @NotNull
       private final WritableDataPoint<MainUseCase> MainUseCase = new Bike.BikeDataPoints.MainUseCase$1();
       @NotNull
-      private final DataPoint<Set<MainUseCase>> CurrentUseCases = new Bike.BikeDataPoints.CurrentUseCases$1();
+      private final DataPoint<Set<MainUseCase>> CurrentUseCases = (DataPoint)(new Bike.BikeDataPoints.CurrentUseCases$1());
       @NotNull
       private final DataPoint<Boolean> BikeConnectedAndReadOut = new Bike.BikeDataPoints.BikeConnectedAndReadOut$1();
       @NotNull
@@ -568,7 +568,7 @@ public final class Bike extends AddressBook {
       private final URI GetAntiLockBrakeSystem = Bike.INSTANCE.getBaseAddress().resolve("AntiLockBrakeSystemData/");
       private final URI GetConnectModule = Bike.INSTANCE.getBaseAddress().resolve("ConnectModuleData/");
       @NotNull
-      private final Method<Unit, List<Components.Battery>> GetBatteries = new Bike.BikeMethods.GetBatteries$1();
+      private final Method<Unit, List<Components.Battery>> GetBatteries = (Method)(new Bike.BikeMethods.GetBatteries$1());
       @NotNull
       private final Method<Unit, List<Component>> GetBikeComponents = new Bike.BikeMethods.GetBikeComponents$1();
       @NotNull
@@ -1181,5 +1181,19 @@ public final class Bike extends AddressBook {
       public final Bike.BikeMethods invoke() {
          return new Bike.BikeMethods();
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

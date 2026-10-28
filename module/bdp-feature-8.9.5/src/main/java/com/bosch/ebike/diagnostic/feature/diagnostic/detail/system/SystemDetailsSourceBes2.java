@@ -132,6 +132,25 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class SystemDetailsSourceBes2 extends AbstractService implements SystemDetailsSource {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI330.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI050.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI100.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI150.ordinal()] = 9;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final SystemDetailsSourceBes2.Companion Companion = new SystemDetailsSourceBes2.Companion(null);
    @NotNull
@@ -192,12 +211,11 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       @Named("BBP1") @NotNull Bes2BatteryInformationService battery1,
       @Named("BBP2") @NotNull Bes2BatteryInformationService battery2
    ) {
+      super(CollectionsKt.listOf(new Bes2ComponentInformationService[]{display, motor, battery1, battery2}));
       Intrinsics.checkNotNullParameter(display, "display");
       Intrinsics.checkNotNullParameter(motor, "motor");
       Intrinsics.checkNotNullParameter(battery1, "battery1");
       Intrinsics.checkNotNullParameter(battery2, "battery2");
-      Bes2ComponentInformationService[] $this$map$iv = new Bes2ComponentInformationService[]{display, motor, battery1, battery2};
-      super(CollectionsKt.listOf($this$map$iv));
       this.display = display;
       this.motor = motor;
       this.battery1 = battery1;
@@ -305,9 +323,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
    // $VF: Could not properly define all variable types!
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getDisplayEntries(Bes2DisplayInformationService display) {
-      <unknown> var10000;
-
-      Bes2ComponentType var8 = display.getComponentType().getValue();
+      Bes2ComponentType var10000 = (Bes2ComponentType)display.getComponentType().getValue();
       return switch (var10000 == null ? -1 : SystemDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
          case 1, 2 -> {
             DiagnosticDetail[] var6 = new DiagnosticDetail[]{
@@ -379,7 +395,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    @NotNull
    @Override
-   public Flow<RideStatisticsDataBes2> getRideStatistics() {
+   public Flow getRideStatistics() {
       Flow $this$map$iv = this.motor.getEnergyConsumption();
       int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
@@ -647,7 +663,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
    )
    static final class assistModeChart$2
       extends SuspendLambda
-      implements Function3<List<? extends AssistModeChartData>, List<? extends AssistModeChartData.ActualAssistModeChartData>, Continuation<? super List<? extends AssistModeChartData>>, Object> {
+      implements Function3<List<? extends AssistModeChartData>, List<AssistModeChartData.ActualAssistModeChartData>, Continuation<? super List<? extends AssistModeChartData>>, Object> {
       int label;
       Object L$0;
       Object L$1;
@@ -819,6 +835,11 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          var4.L$0 = p1;
          var4.Z$0 = p2;
          return var4.invokeSuspend(Unit.INSTANCE);
+      }
+
+      @Override
+      public final Object invoke(EConnectedState p1, Boolean p2, Continuation<? super Boolean> p3) {
+         return this.invoke(p1, p2.booleanValue(), p3);
       }
    }
 

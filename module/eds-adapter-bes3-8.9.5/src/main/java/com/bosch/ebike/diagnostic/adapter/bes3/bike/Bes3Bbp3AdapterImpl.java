@@ -123,7 +123,7 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class doInit$1 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+   static final class doInit$1 extends SuspendLambda implements Function2<Object, Object, Object> {
       int label;
       int I$0;
       final Bes3Bbp3AdapterImpl this$0;
@@ -150,7 +150,7 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          Bes3Bbp3AdapterImpl.doInit$1 var3 = new Bes3Bbp3AdapterImpl.doInit$1(this.this$0, $completion);
          var3.I$0 = ((Number)value).intValue();
          return var3;
@@ -159,6 +159,11 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
       @Nullable
       public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
          return ((Bes3Bbp3AdapterImpl.doInit$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
+      public java.lang.Object invoke(java.lang.Object p1, java.lang.Object p2) {
+         return this.invoke(((java.lang.Number)p1).intValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 }

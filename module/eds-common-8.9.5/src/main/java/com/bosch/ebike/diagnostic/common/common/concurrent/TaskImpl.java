@@ -208,7 +208,7 @@ public class TaskImpl<T> implements ExecutableTask<T>, TaskContext {
    public Task<T> onFailure(Consumer<Throwable> callback) {
       Objects.requireNonNull(callback);
       return this.addCallback(
-         TaskState.FAILURE, this.callbackExecutor, () -> callback.accept((T)((Throwable)this.throwable.get())), this.states.contains(TaskState.FAILURE)
+         TaskState.FAILURE, this.callbackExecutor, () -> callback.accept((Throwable)this.throwable.get()), this.states.contains(TaskState.FAILURE)
       );
    }
 
@@ -216,7 +216,7 @@ public class TaskImpl<T> implements ExecutableTask<T>, TaskContext {
    public Task<T> onFailureUI(Consumer<Throwable> callback) {
       Objects.requireNonNull(callback);
       return this.addCallback(
-         TaskState.FAILURE, this.uiCallbackExecutor, () -> callback.accept((T)((Throwable)this.throwable.get())), this.states.contains(TaskState.FAILURE)
+         TaskState.FAILURE, this.uiCallbackExecutor, () -> callback.accept((Throwable)this.throwable.get()), this.states.contains(TaskState.FAILURE)
       );
    }
 

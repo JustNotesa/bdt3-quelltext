@@ -50,7 +50,7 @@ public final class RemoteBikeConfiguration extends AddressBook {
    @NotNull
    public static final RemoteBikeConfiguration INSTANCE = new RemoteBikeConfiguration();
    @NotNull
-   private static final URI address = new URI("/RemoteBikeConfiguration/");
+   private static final URI address = uri$init("/RemoteBikeConfiguration/");
 
    private RemoteBikeConfiguration() {
    }
@@ -509,7 +509,7 @@ public final class RemoteBikeConfiguration extends AddressBook {
          Intrinsics.checkNotNullParameter(componentIdentifications, "componentIdentifications");
          this.schemaVersion = schemaVersion;
          this.bikeProductionData = bikeProductionData;
-         this.identificationDatas = identificationDatas;
+         this.identificationDatas = (List)identificationDatas;
          this.componentIdentifications = componentIdentifications;
          this.brcSystemId = brcSystemId;
          this.bduSystemId = bduSystemId;
@@ -531,15 +531,7 @@ public final class RemoteBikeConfiguration extends AddressBook {
          int var10,
          DefaultConstructorMarker var11
       ) {
-         if ((var10 & 8) != 0) {
-            var4 = MapsKt.emptyMap();
-         }
-
-         if ((var10 & 256) != 0) {
-            var9 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+         this(var1, var2, var3, ((var10 & 8) != 0 ? MapsKt.emptyMap() : var4), var5, var6, var7, var8, ((var10 & 256) != 0 ? false : var9));
       }
 
       public final int getSchemaVersion() {
@@ -558,7 +550,7 @@ public final class RemoteBikeConfiguration extends AddressBook {
 
       @NotNull
       public final Map<RemoteBikeConfiguration.ComponentId, IdentificationData> getComponentIdentifications() {
-         return this.componentIdentifications;
+         return (Map)this.componentIdentifications;
       }
 
       public final void setComponentIdentifications(@NotNull Map<RemoteBikeConfiguration.ComponentId, ? extends IdentificationData> $set$$$) {
@@ -1326,8 +1318,8 @@ public final class RemoteBikeConfiguration extends AddressBook {
          this.bikeProductionData = bikeProductionData;
          this.files = files;
          this.configFiles = configFiles;
-         this.identificationDatas = identificationDatas;
-         this.componentIdentifications = componentIdentifications;
+         this.identificationDatas = (List)identificationDatas;
+         this.componentIdentifications = (Map)componentIdentifications;
          this.bduBackup = bduBackup;
          this.oldBrcSystemId = oldBrcSystemId;
          this.oldBduSystemId = oldBduSystemId;
@@ -1528,5 +1520,19 @@ public final class RemoteBikeConfiguration extends AddressBook {
             return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.payload, var2.payload);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

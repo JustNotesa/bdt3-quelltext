@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReleaseSetServiceBes2$special$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, List<? extends Bes2Component>, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

@@ -115,18 +115,12 @@ public final class CommunicationState {
 
    @Override
    public int hashCode() {
-      int var10000 = this.bikeConnected;
-      if (this.bikeConnected) {
-         var10000 = 1;
-      }
+      int var10000 = this.bikeConnected ? 1 : 0;
 
       int result = var10000;
       result = result * 31 + Integer.hashCode(this.requestCount);
       var10000 = result * 31;
-      byte var10001 = this.readingOutOther;
-      if (this.readingOutOther) {
-         var10001 = 1;
-      }
+      byte var10001 = (byte)(this.readingOutOther ? 1 : 0);
 
       return var10000 + var10001;
    }

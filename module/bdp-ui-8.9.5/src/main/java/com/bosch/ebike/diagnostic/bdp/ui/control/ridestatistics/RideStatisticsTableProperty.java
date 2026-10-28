@@ -53,22 +53,18 @@ public class RideStatisticsTableProperty {
 
    public void update(@Nullable RideStatisticsData rideStatistics) {
       this.unbindAllProperties();
-      switch (rideStatistics) {
-         case null:
-            this.distanceTotal.bind(this.sharedTexts.notAvailable());
-            this.energyTotal.bind(this.sharedTexts.notAvailable());
-            this.energyWithMotor.bind(this.sharedTexts.notAvailable());
-            this.energyWithoutMotor.bind(this.sharedTexts.notAvailable());
-            this.startDate.bind(this.notAvailableStartDate);
-            break;
-         case RideStatisticsDataBes2 bes2Statistics:
-            this.doUpdateBes2RideStatistics(bes2Statistics);
-            break;
-         case RideStatisticsDataBes3 bes3Statistics:
-            this.doUpdateBes3RideStatistics(bes3Statistics);
-            break;
-         default:
-            throw new IllegalArgumentException("Unexpected value: " + rideStatistics);
+      if (rideStatistics == null) {
+         this.distanceTotal.bind(this.sharedTexts.notAvailable());
+         this.energyTotal.bind(this.sharedTexts.notAvailable());
+         this.energyWithMotor.bind(this.sharedTexts.notAvailable());
+         this.energyWithoutMotor.bind(this.sharedTexts.notAvailable());
+         this.startDate.bind(this.notAvailableStartDate);
+      } else if (rideStatistics instanceof RideStatisticsDataBes2 bes2Statistics) {
+         this.doUpdateBes2RideStatistics(bes2Statistics);
+      } else if (rideStatistics instanceof RideStatisticsDataBes3 bes3Statistics) {
+         this.doUpdateBes3RideStatistics(bes3Statistics);
+      } else {
+         throw new IllegalArgumentException("Unexpected value: " + rideStatistics);
       }
    }
 

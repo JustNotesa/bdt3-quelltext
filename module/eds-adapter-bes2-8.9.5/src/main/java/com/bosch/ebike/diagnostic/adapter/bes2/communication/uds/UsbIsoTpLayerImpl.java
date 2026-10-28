@@ -386,12 +386,12 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    public synchronized int selectProtocol(int protocolId) {
       int iProtocolResult = 0;
       this.usbProtocolId = protocolId;
-      Object var10001;
+      // REKONSTRUIERT aus Bytecode: Vineflower hatte den handshakeHMI-Aufruf hinter die Zuweisung verschoben (Aufruf genau einmal)
+      UsbTransportType var10001 = this.handshakeProtocol.handshakeHMI(protocolId);
       Intrinsics.checkNotNullExpressionValue(var10001, "handshakeProtocol.handshakeHMI(protocolId)");
-      this.actualUsbTransportType = (UsbTransportType)var10001;
+      this.actualUsbTransportType = var10001;
       LOGGER.debug("'actualUsbTransportType' is now '{}'", this.actualUsbTransportType);
 
-      this.handshakeProtocol.handshakeHMI(protocolId);
       return switch (UsbIsoTpLayerImpl.WhenMappings.$EnumSwitchMapping$1[this.actualUsbTransportType.ordinal()]) {
          case 1 -> {
             this.usbTransportLayer = new UsbLegacyTransport(this.hidAdapter);
@@ -452,8 +452,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    public Object sendRequestWithoutIsoTp(short toCanId, short fromCanId, @NotNull byte[] udsRequest, @NotNull Continuation<byte[]> var4) {
       UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1 $continuation;
       label72: {
-         if (var4 instanceof UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1) {
-            $continuation = (UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1)var4;
+         if ((Object)var4 instanceof UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1) {
+            $continuation = (UsbIsoTpLayerImpl.sendRequestWithoutIsoTp$1)(Object)var4;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label72;
@@ -481,7 +481,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                      short var14 = (short)toCanId;
                      short var16 = (short)fromCanId;
                      $continuation.label = 1;
-                     Object var12 = this.receiveUdsResponseMessage(var14, var16, udsRequest, hidResponse, false, $continuation);
+                     Object var12 = this.receiveUdsResponseMessage(var14, var16, udsRequest, hidResponse, false, (Continuation)$continuation);
                      if (var12 == var9) {
                         return var9;
                      }
@@ -492,7 +492,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                   short var13 = (short)toCanId;
                   short var15 = (short)fromCanId;
                   $continuation.label = 2;
-                  Object var11 = this.sendRequest(var13, var15, udsRequest, $continuation);
+                  Object var11 = this.sendRequest(var13, var15, udsRequest, (Continuation)$continuation);
                   if (var11 == var9) {
                      return var9;
                   }
@@ -511,7 +511,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                      short var10001 = (short)toCanId;
                      short var10002 = (short)fromCanId;
                      $continuation.label = 3;
-                     Object var10000 = this.sendRequestWithoutIsoTp(var10001, var10002, udsRequest, $continuation);
+                     Object var10000 = this.sendRequestWithoutIsoTp(var10001, var10002, udsRequest, (Continuation)$continuation);
                      if (var10000 == var9) {
                         return var9;
                      }
@@ -542,8 +542,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    public Object sendRequest(short toCanId, short fromCanId, @NotNull byte[] udsRequest, @NotNull Continuation<byte[]> var4) {
       UsbIsoTpLayerImpl.sendRequest$1 $continuation;
       label67: {
-         if (var4 instanceof UsbIsoTpLayerImpl.sendRequest$1) {
-            $continuation = (UsbIsoTpLayerImpl.sendRequest$1)var4;
+         if ((Object)var4 instanceof UsbIsoTpLayerImpl.sendRequest$1) {
+            $continuation = (UsbIsoTpLayerImpl.sendRequest$1)(Object)var4;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label67;
@@ -585,7 +585,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                   $continuation.S$0 = toCanId;
                   $continuation.S$1 = fromCanId;
                   $continuation.label = 1;
-                  var10000 = this.sendSegmentedMessage(var10001, var10002, udsRequest, $continuation);
+                  var10000 = this.sendSegmentedMessage(var10001, var10002, udsRequest, (Continuation)$continuation);
                   if (var10000 == var10) {
                      return var10;
                   }
@@ -620,7 +620,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
          $continuation.L$1 = null;
          $continuation.L$2 = null;
          $continuation.label = 2;
-         var10000 = this.receiveResponseCanMessage(var12, var13, udsRequest, hidResponse, $continuation);
+         var10000 = this.receiveResponseCanMessage(var12, var13, udsRequest, hidResponse, (Continuation)$continuation);
          if (var10000 == var10) {
             return var10;
          }
@@ -660,8 +660,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    private final Object sendSegmentedMessage(short toCanId, short fromCanId, byte[] udsRequest, Continuation<byte[]> var4) {
       UsbIsoTpLayerImpl.sendSegmentedMessage$1 $continuation;
       label26: {
-         if (var4 instanceof UsbIsoTpLayerImpl.sendSegmentedMessage$1) {
-            $continuation = (UsbIsoTpLayerImpl.sendSegmentedMessage$1)var4;
+         if ((Object)var4 instanceof UsbIsoTpLayerImpl.sendSegmentedMessage$1) {
+            $continuation = (UsbIsoTpLayerImpl.sendSegmentedMessage$1)(Object)var4;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label26;
@@ -687,7 +687,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                   $continuation.S$0 = toCanId;
                   $continuation.S$1 = fromCanId;
                   $continuation.label = 1;
-                  var10000 = this.sendFirstFrame(var10001, var10002, udsRequest, $continuation);
+                  var10000 = this.sendFirstFrame(var10001, var10002, udsRequest, (Continuation)$continuation);
                   if (var10000 == var8) {
                      return var8;
                   }
@@ -731,8 +731,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    private final Object sendFirstFrame(short toCanId, short fromCanId, byte[] udsRequest, Continuation<byte[]> var4) {
       UsbIsoTpLayerImpl.sendFirstFrame$1 $continuation;
       label46: {
-         if (var4 instanceof UsbIsoTpLayerImpl.sendFirstFrame$1) {
-            $continuation = (UsbIsoTpLayerImpl.sendFirstFrame$1)var4;
+         if ((Object)var4 instanceof UsbIsoTpLayerImpl.sendFirstFrame$1) {
+            $continuation = (UsbIsoTpLayerImpl.sendFirstFrame$1)(Object)var4;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label46;
@@ -768,7 +768,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
             short var10001 = (short)toCanId;
             short var10002 = (short)fromCanId;
             $continuation.label = 1;
-            var10000 = this.receiveUdsResponseMessage(var10001, var10002, udsRequest, hidResponse, true, $continuation);
+            var10000 = this.receiveUdsResponseMessage(var10001, var10002, udsRequest, hidResponse, true, (Continuation)$continuation);
             if (var10000 == var12) {
                return var12;
             }
@@ -901,8 +901,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    ) {
       UsbIsoTpLayerImpl.receiveUdsResponseMessage$1 $continuation;
       label49: {
-         if (var6 instanceof UsbIsoTpLayerImpl.receiveUdsResponseMessage$1) {
-            $continuation = (UsbIsoTpLayerImpl.receiveUdsResponseMessage$1)var6;
+         if ((Object)var6 instanceof UsbIsoTpLayerImpl.receiveUdsResponseMessage$1) {
+            $continuation = (UsbIsoTpLayerImpl.receiveUdsResponseMessage$1)(Object)var6;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label49;
@@ -928,7 +928,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                short var13 = (short)toCanId;
                short var14 = (short)fromCanId;
                $continuation.label = 1;
-               var10000 = this.waitForPendingUdsResponse(var13, var14, udsRequest, $continuation);
+               var10000 = this.waitForPendingUdsResponse(var13, var14, udsRequest, (Continuation)$continuation);
                if (var10000 == var11) {
                   return var11;
                }
@@ -950,7 +950,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
             short var10001 = (short)toCanId;
             short var10002 = (short)fromCanId;
             $continuation.label = 2;
-            var10000 = this.waitForPendingUdsResponse(var10001, var10002, udsRequest, $continuation);
+            var10000 = this.waitForPendingUdsResponse(var10001, var10002, udsRequest, (Continuation)$continuation);
             if (var10000 == var11) {
                return var11;
             }
@@ -986,8 +986,8 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
    private final Object waitForPendingUdsResponse(short toCanId, short fromCanId, byte[] udsRequest, Continuation<byte[]> var4) {
       UsbIsoTpLayerImpl.waitForPendingUdsResponse$1 $continuation;
       label71: {
-         if (var4 instanceof UsbIsoTpLayerImpl.waitForPendingUdsResponse$1) {
-            $continuation = (UsbIsoTpLayerImpl.waitForPendingUdsResponse$1)var4;
+         if ((Object)var4 instanceof UsbIsoTpLayerImpl.waitForPendingUdsResponse$1) {
+            $continuation = (UsbIsoTpLayerImpl.waitForPendingUdsResponse$1)(Object)var4;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label71;
@@ -1014,7 +1014,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
             pending = true;
             break;
          case 1:
-            pending = (boolean)$continuation.I$0;
+            pending = $continuation.I$0 != 0;
             responseTimeout = $continuation.J$2;
             serviceTimeout = $continuation.J$1;
             currentTime = $continuation.J$0;
@@ -1028,7 +1028,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
             if (IsoTpUtils.isFromCanId((short)fromCanId, hidResponse) && IsoTpUtils.getResponseLengthFromHidResponse(hidResponse) > 0) {
                udsResponse = this.extractUdsResponseFromHidResponse(udsRequest, hidResponse);
                pending = UdsUtils.isPendingResponse(udsResponse);
-               if (pending != 0) {
+               if (pending) {
                   responseTimeout = currentTime + this.timeoutPending;
                } else {
                   short var10001 = (short)toCanId;
@@ -1044,7 +1044,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                   $continuation.J$2 = responseTimeout;
                   $continuation.Z$0 = pending;
                   $continuation.label = 2;
-                  Object var10000 = this.receiveResponseCanMessage(var10001, var10002, udsRequest, hidResponse, $continuation);
+                  Object var10000 = this.receiveResponseCanMessage(var10001, var10002, udsRequest, hidResponse, (Continuation)$continuation);
                   if (var10000 == var16) {
                      return var16;
                   }
@@ -1070,7 +1070,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       }
 
       while (
-         (pending != 0 || !UdsUtils.isMatchingResponse(udsRequest, udsResponse))
+         (pending || !UdsUtils.isMatchingResponse(udsRequest, udsResponse))
             && currentTime < serviceTimeout
             && currentTime < responseTimeout
             && !this.isInterrupted()
@@ -1086,7 +1086,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
          $continuation.J$0 = currentTime;
          $continuation.J$1 = serviceTimeout;
          $continuation.J$2 = responseTimeout;
-         $continuation.I$0 = pending;
+         $continuation.I$0 = pending ? 1 : 0;
          $continuation.label = 1;
          if (this.sleepForTesterPresentTimer($continuation) == var16) {
             return var16;
@@ -1095,7 +1095,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
          if (IsoTpUtils.isFromCanId((short)fromCanId, hidResponse) && IsoTpUtils.getResponseLengthFromHidResponse(hidResponse) > 0) {
             udsResponse = this.extractUdsResponseFromHidResponse(udsRequest, hidResponse);
             pending = UdsUtils.isPendingResponse(udsResponse);
-            if (pending != 0) {
+            if (pending) {
                responseTimeout = currentTime + this.timeoutPending;
             } else {
                short var19 = (short)toCanId;
@@ -1111,7 +1111,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
                $continuation.J$2 = responseTimeout;
                $continuation.Z$0 = pending;
                $continuation.label = 2;
-               Object var18 = this.receiveResponseCanMessage(var19, var20, udsRequest, hidResponse, $continuation);
+               Object var18 = this.receiveResponseCanMessage(var19, var20, udsRequest, hidResponse, (Continuation)$continuation);
                if (var18 == var16) {
                   return var16;
                }
@@ -1403,7 +1403,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       public final Object invokeSuspend(@NotNull Object $result) {
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
-         return this.this$0.sendRequest((short)0, (short)0, null, this);
+         return this.this$0.sendRequest((short)0, (short)0, null, (Continuation)this);
       }
    }
 
@@ -1432,7 +1432,7 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
       public final Object invokeSuspend(@NotNull Object $result) {
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
-         return this.this$0.sendRequestWithoutIsoTp((short)0, (short)0, null, this);
+         return this.this$0.sendRequestWithoutIsoTp((short)0, (short)0, null, (Continuation)this);
       }
    }
 
@@ -1525,6 +1525,49 @@ public final class UsbIsoTpLayerImpl implements UsbIsoTpLayer {
          this.result = $result;
          this.label |= Integer.MIN_VALUE;
          return UsbIsoTpLayerImpl.access$waitForPendingUdsResponse(this.this$0, (short)0, (short)0, null, this);
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      private WhenMappings() {
+      }
+
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI21X_APP.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI21X_FBL.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI25X_APP.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI25X_FBL.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.COBI_EAIR_APP.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.COBI_EAIR_FBL.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_APP.ordinal()] = 9;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_FBL.ordinal()] = 10;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BCT_APP.ordinal()] = 11;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BCT_FBL.ordinal()] = 12;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI270_APP.ordinal()] = 13;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI275_APP.ordinal()] = 14;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI270_FBL.ordinal()] = 15;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI275_FBL.ordinal()] = 16;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI270_STO.ordinal()] = 17;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI275_STO.ordinal()] = 18;
+         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.NONE.ordinal()] = 19;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.values().length];
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.LEGACY.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.SLIDING_WINDOW_A.ordinal()] = 2;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.SLIDING_WINDOW_B.ordinal()] = 3;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.SLIDING_WINDOW_C.ordinal()] = 4;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.NONE.ordinal()] = 5;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.NOT_CONNECTED.ordinal()] = 6;
+         var1[com.bosch.ebike.diagnostic.adapter.bes2.communication.uds.definitions.UsbTransportType.HANDSHAKE_FAILURE.ordinal()] = 7;
+         $EnumSwitchMapping$1 = var1;
       }
    }
 }

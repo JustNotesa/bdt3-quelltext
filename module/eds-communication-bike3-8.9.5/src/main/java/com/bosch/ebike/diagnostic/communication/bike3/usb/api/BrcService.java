@@ -138,7 +138,7 @@ public final class BrcService extends AbstractService {
 
    @Override
    protected void doInit() {
-      this.usbControl.getUsbDevices(DeviceType.BRC).handle(EitherUtils.log(LOGGER), BrcService::doInit$lambda$2);
+      this.usbControl.getUsbDevices(DeviceType.BRC).handle(EitherUtils.log(LOGGER), devices -> BrcService.doInit$lambda$2(this, devices));
       FlowKt.launchIn(FlowKt.onEach(this.usbControl.getUsbEvent(), new BrcService.doInit$2(this, null)), this.getScope());
    }
 
@@ -280,7 +280,7 @@ public final class BrcService extends AbstractService {
 
    private static final void doInit$lambda$2(BrcService this$0, Stream devices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      devices.map(BrcService::doInit$lambda$2$lambda$0).forEach(BrcService::doInit$lambda$2$lambda$1);
+      devices.map(it -> BrcService.doInit$lambda$2$lambda$0(it)).forEach(it -> BrcService.doInit$lambda$2$lambda$1(this, it));
    }
 
    public static final void access$handleUsbEvent(BrcService $this, UsbEventData e) {
@@ -358,7 +358,7 @@ public final class BrcService extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BrcService.doInit$2 var3 = new BrcService.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
          return var3;
@@ -422,7 +422,7 @@ public final class BrcService extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BrcService.handleUsbEvent$1(this.this$0, $completion);
       }
 
@@ -484,7 +484,7 @@ public final class BrcService extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BrcService.handleUsbEvent$11(this.this$0, $completion);
       }
 
@@ -546,7 +546,7 @@ public final class BrcService extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BrcService.handleUsbEvent$4(this.this$0, $completion);
       }
 
@@ -608,7 +608,7 @@ public final class BrcService extends AbstractService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new BrcService.handleUsbEvent$8(this.this$0, $completion);
       }
 

@@ -73,6 +73,19 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class ServiceInspectionSourceBes3 extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Bes3BusBikeInformationService bikeInformationService;
    @NotNull
@@ -89,12 +102,11 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
       @NotNull Bus bus,
       @NotNull Bes3ProductNameService productNameService
    ) {
+      super(CollectionsKt.listOf(new AbstractService[]{bikeInformationService, bikeSessionService}));
       Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
       Intrinsics.checkNotNullParameter(bikeSessionService, "bikeSessionService");
       Intrinsics.checkNotNullParameter(bus, "bus");
       Intrinsics.checkNotNullParameter(productNameService, "productNameService");
-      AbstractService[] var5 = new AbstractService[]{bikeInformationService, bikeSessionService};
-      super(CollectionsKt.listOf(var5));
       this.bikeInformationService = bikeInformationService;
       this.bikeSessionService = bikeSessionService;
       this.bus = bus;
@@ -156,9 +168,7 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
    // $VF: Could not properly define all variable types!
    // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final InspectionCategoryType toCategory(BleDevice it) {
-      <unknown> var10000;
-
-      TYPE_VARIANT var3 = this.bus.read(it.getDataPoints().getTypeVariant());
+      TYPE_VARIANT var10000 = (TYPE_VARIANT)this.bus.read(it.getDataPoints().getTypeVariant());
       return switch (var10000 == null ? -1 : ServiceInspectionSourceBes3.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
          case 1 -> InspectionCategoryType.HEAD_UNIT_BLE;
          case 2 -> InspectionCategoryType.REMOTE_BLE;
@@ -203,7 +213,7 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new ServiceInspectionSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
+      return (Flow)new ServiceInspectionSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @Nullable

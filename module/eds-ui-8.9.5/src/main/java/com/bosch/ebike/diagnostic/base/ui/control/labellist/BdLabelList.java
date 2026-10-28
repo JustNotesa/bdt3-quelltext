@@ -55,7 +55,7 @@ public class BdLabelList extends VBox {
    }
 
    private void registerListChanges() {
-      this.itemList.addListener(change -> {
+      this.itemList.addListener((javafx.collections.ListChangeListener<ListItem>) change -> {
          while (change.next()) {
             change.getAddedSubList().forEach(item -> this.uiItemsVBox.getChildren().add(item));
             change.getRemoved().forEach(item -> this.uiItemsVBox.getChildren().remove(item));

@@ -51,7 +51,7 @@ public final class EmbeddedBrowserPopup extends BdJavaViewPopup<EmbeddedBrowserP
    }
 
    public final void init() {
-      this.getViewModel().closeActionProperty().set(EmbeddedBrowserPopup::init$lambda$0);
+      this.getViewModel().closeActionProperty().set(() -> EmbeddedBrowserPopup.init$lambda$0(this));
       this.getViewModel().getBrowserParams().set(this.browserParams);
    }
 

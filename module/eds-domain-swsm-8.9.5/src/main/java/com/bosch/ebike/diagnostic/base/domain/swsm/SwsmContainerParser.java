@@ -114,7 +114,7 @@ public class SwsmContainerParser extends ContainerParser {
    public final Either<ErrorResult, Container> parseContainer(@NotNull Path path, @NotNull String fileExtension) {
       Intrinsics.checkNotNullParameter(path, "path");
       Intrinsics.checkNotNullParameter(fileExtension, "fileExtension");
-      Either var10000 = this.openContainerFile(path, fileExtension).andThen(SwsmContainerParser::parseContainer$lambda$0);
+      Either var10000 = this.openContainerFile(path, fileExtension).andThen(x$0 -> SwsmContainerParser.parseContainer$lambda$0(this, (InputStream)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "openContainerFile(path, \u2026tainer(inputStream)\n    }");
       return var10000;
    }
@@ -230,7 +230,7 @@ public class SwsmContainerParser extends ContainerParser {
       } else {
          List cert = pkg.getCertificatesList();
          ArrayList certList = new ArrayList();
-         cert.forEach(SwsmContainerParser::getCertificates$lambda$3);
+         cert.forEach(x$0 -> SwsmContainerParser.getCertificates$lambda$3(certList, (ByteString)x$0));
          Either var10000 = Either.right(certList);
          Intrinsics.checkNotNullExpressionValue(var10000, "right(certList)");
          return var10000;

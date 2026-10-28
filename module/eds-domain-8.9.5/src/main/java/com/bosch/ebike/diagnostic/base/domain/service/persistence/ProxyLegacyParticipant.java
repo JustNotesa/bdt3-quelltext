@@ -42,7 +42,7 @@ public final class ProxyLegacyParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      this.afterInitialization(this.proxyService, ProxyLegacyParticipant::doInit$lambda$0);
+      this.afterInitialization(this.proxyService, () -> ProxyLegacyParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(ProxyLegacyParticipant this$0) {

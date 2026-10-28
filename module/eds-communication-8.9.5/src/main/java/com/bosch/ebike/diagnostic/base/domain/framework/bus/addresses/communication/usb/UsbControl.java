@@ -36,7 +36,20 @@ public final class UsbControl extends AddressBook {
    @NotNull
    public static final UsbControl INSTANCE = new UsbControl();
    @NotNull
-   private static final URI address = new URI("/UsbControl/");
+   private static final URI address;
+
+   static {
+      try {
+         address = new URI("/UsbControl/");
+      } catch (java.net.URISyntaxException e) {
+         throw UsbControl.<RuntimeException>$sneakyThrow(e); // Kotlin: ungeprüfte Ausnahme unverändert weiterwerfen
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t;
+   }
 
    private UsbControl() {
    }

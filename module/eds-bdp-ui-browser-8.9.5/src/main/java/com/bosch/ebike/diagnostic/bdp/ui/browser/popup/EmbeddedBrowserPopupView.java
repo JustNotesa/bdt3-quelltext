@@ -74,8 +74,8 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
       ViewTuple viewTuple = var10000.load(EmbeddedBrowserView.class);
       ((EmbeddedBrowserViewModel)viewTuple.getViewModel()).load();
       ((EmbeddedBrowserViewModel)viewTuple.getViewModel()).getBrowserParams().bind(this.viewModel.getBrowserParams());
-      Node[] contentHeightListenerHandle = new Node[]{viewTuple.getView()};
-      StackPane container = new StackPane(contentHeightListenerHandle);
+      Node[] var14 = new Node[]{viewTuple.getView()};
+      StackPane container = new StackPane(var14);
       container.setMinHeight(600.0);
       container.setMinWidth(700.0);
       container.setMaxWidth(800.0);
@@ -116,18 +116,18 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
 
          Window maxHeightWindow = (Window)var22;
          DoubleProperty var23 = container.maxHeightProperty();
-         Callable var10001 = EmbeddedBrowserPopupView::extend$lambda$1;
+         Callable var10001 = () -> EmbeddedBrowserPopupView.extend$lambda$1(maxHeightWindow, container);
          Observable[] var16 = new Observable[]{maxHeightWindow.heightProperty()};
          var23.bind(Bindings.createDoubleBinding(var10001, var16));
       }
 
-      ReadableChangeListenerHandle contentHeightListenerHandlex = ListenerHandle.createReadableFor(
-            ((EmbeddedBrowserViewModel)viewTuple.getViewModel()).isLoadingSite(), EmbeddedBrowserPopupView::extend$lambda$3
+      ReadableChangeListenerHandle contentHeightListenerHandle = ListenerHandle.createReadableFor(
+            ((EmbeddedBrowserViewModel)viewTuple.getViewModel()).isLoadingSite(), var2 -> EmbeddedBrowserPopupView.extend$lambda$3(viewTuple, this, var2)
          )
          .readAndSubscribe();
-      this.viewModel.closeActionProperty().set(EmbeddedBrowserPopupView::extend$lambda$4);
+      this.viewModel.closeActionProperty().set(() -> EmbeddedBrowserPopupView.extend$lambda$4(contentHeightListenerHandle));
       DoubleProperty var24 = container.prefHeightProperty();
-      Callable var25 = EmbeddedBrowserPopupView::extend$lambda$5;
+      Callable var25 = () -> EmbeddedBrowserPopupView.extend$lambda$5(this, container);
       Observable[] var17 = new Observable[]{this.contentHeightProperty, container.maxHeightProperty()};
       var24.bind(Bindings.createDoubleBinding(var25, var17));
       this.contentRegionProperty().set(container);
@@ -141,18 +141,18 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
    private static final void extend$lambda$3$lambda$2(EmbeddedBrowserPopupView this$0, ViewTuple $viewTuple) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       SimpleDoubleProperty var10000 = this$0.contentHeightProperty;
-      Number var10001 = (Number)((EmbeddedBrowserViewModel)$viewTuple.getViewModel())
+      Object var1 = ((EmbeddedBrowserViewModel)$viewTuple.getViewModel())
          .executeScript("window.getComputedStyle(document.body, null).getPropertyValue('height')");
-      if (var10001 == null) {
-         var10001 = "";
+      if (var1 == null) {
+         var1 = "";
       }
 
-      var10001 = StringsKt.toDoubleOrNull(KotlinBruecke.StringsKt_replace$default(var10001.toString(), "px", "", false, 4, null));
-      if (var10001 == null) {
-         var10001 = 0.0;
+      Double var2 = StringsKt.toDoubleOrNull(KotlinBruecke.StringsKt_replace$default(var1.toString(), "px", "", false, 4, null));
+      if (var2 == null) {
+         var2 = 0.0;
       }
 
-      var10000.setValue(var10001);
+      var10000.setValue((Number)var2);
    }
 
    private static final void extend$lambda$3(ViewTuple $viewTuple, EmbeddedBrowserPopupView this$0, Boolean var2) {
@@ -164,7 +164,7 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
             var10000 = null;
          }
 
-         var10000.execute(EmbeddedBrowserPopupView::extend$lambda$3$lambda$2);
+         var10000.execute(() -> EmbeddedBrowserPopupView.extend$lambda$3$lambda$2(this$0, $viewTuple));
       }
    }
 

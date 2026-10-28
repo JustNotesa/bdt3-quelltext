@@ -510,7 +510,7 @@ public final class MessagebusLogger {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new MessagebusLogger.init$1(this.this$0, $completion);
       }
 

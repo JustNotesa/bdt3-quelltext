@@ -55,9 +55,9 @@ public final class BctServiceCaseData implements ServiceCaseData {
       Intrinsics.checkNotNullParameter(metaData, "metaData");
       Intrinsics.checkNotNullParameter(bdpData, "bdpData");
       Intrinsics.checkNotNullParameter(capacityTesterData, "capacityTesterData");
-      this.metaData = metaData;
-      this.bdpData = bdpData;
-      this.capacityTesterData = capacityTesterData;
+      this.metaData = (Map)metaData;
+      this.bdpData = (Map)bdpData;
+      this.capacityTesterData = (Map)capacityTesterData;
    }
 
    @NotNull

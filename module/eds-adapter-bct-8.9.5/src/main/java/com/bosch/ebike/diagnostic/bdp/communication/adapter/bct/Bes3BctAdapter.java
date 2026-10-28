@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.communication.adapter.bct;
 
+import com.bosch.ebike.diagnostic.bdp.communication.adapter.bct.Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BctIssue;
 import com.bosch.ebike.diagnostic.base.domain.framework.util.threading.Sleeper;
 import com.bosch.ebike.diagnostic.base.domain.service.common.issues.IssueIdToComponentIssueMapper;
@@ -324,7 +325,7 @@ public final class Bes3BctAdapter implements BctInterface {
 
    @NotNull
    public final BctStatusInfo getStatusRetried$eds_adapter_bct() {
-      Object var10000 = this.retryTemplate.execute(Bes3BctAdapter::getStatusRetried$lambda$1, Bes3BctAdapter::getStatusRetried$lambda$2);
+      Object var10000 = this.retryTemplate.execute(lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$1(this, (org.springframework.retry.RetryContext)lp$0), lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$2((org.springframework.retry.RetryContext)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "retryTemplate.execute(Re\u2026NEXPECTED_RESPONSE)\n    }");
       return (BctStatusInfo)var10000;
    }
@@ -387,7 +388,7 @@ public final class Bes3BctAdapter implements BctInterface {
    @Override
    public Either<BctError, List<BctIssue>> getIssues() {
       Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.getIssues$1.INSTANCE, 2, null)
-         .mapRight(Bes3BctAdapter::getIssues$lambda$6);
+         .mapRight(lp$0 -> Bes3BctAdapter.getIssues$lambda$6(this, (Integer)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026}.filterNotNull()\n      }");
       return var10000;
    }
@@ -397,7 +398,7 @@ public final class Bes3BctAdapter implements BctInterface {
    public Either<BctError, EnumMap<BctDatamining, Integer>> getBctMiningData() {
       EnumMap retValue = new EnumMap<>(BctDatamining.class);
       ObjectRef error = new ObjectRef();
-      error.element = (T)(new BctError(
+      error.element = (new BctError(
          new BctStatusInfo(
             BctGeneralStatus.UNKNOWN_HW_STATUS,
             BctOperationStatus.UNKNOWN_HW_STATUS,
@@ -418,8 +419,8 @@ public final class Bes3BctAdapter implements BctInterface {
             this.sendCommand(
                   BctCommand.READ_BCT_MINING_DATA, QueryPayloadsKt.createQueryPayload(bes3BctDatamining.asInt()), Bes3BctAdapter.getBctMiningData$1$1.INSTANCE
                )
-               .mapRight(Bes3BctAdapter::getBctMiningData$lambda$9$lambda$7)
-               .mapLeft(Bes3BctAdapter::getBctMiningData$lambda$9$lambda$8);
+               .mapRight(lp$0 -> Bes3BctAdapter.getBctMiningData$lambda$9$lambda$7(bes3BctDatamining, retValue, isError, (kotlin.Pair)lp$0))
+               .mapLeft(lp$0 -> Bes3BctAdapter.getBctMiningData$lambda$9$lambda$8(error, isError, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0));
          }
       }
 
@@ -453,10 +454,10 @@ public final class Bes3BctAdapter implements BctInterface {
       }
 
       BctIssue[] var3 = new BctIssue[1];
-      UInt var4 = status.getBctProtocolError();
-      var4 = (UInt)Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper.INSTANCE.invoke(var4);
+      Object var4 = status.getBctProtocolError();
+      var4 = ((Function1)BctProtocolErrorToBctActionIssueIdMapper.INSTANCE).invoke(var4);
       IssueIdToComponentIssueMapper var5 = this.issueIdToComponentIssueMapper;
-      int p0 = KotlinBruecke.UInt_unbox$impl(var4);
+      int p0 = KotlinBruecke.UInt_unbox$impl((UInt)var4);
       byte var9 = 0;
       BctIssue[] var8 = var3;
       int $i$a$$let$Bes3BctAdapter$getBctActionIssues$issues$1 = 0;
@@ -477,7 +478,7 @@ public final class Bes3BctAdapter implements BctInterface {
    }
 
    private final void createSpecificBctActionIssue$jXDDuk8(List<BctIssue> issues, Either<BctError, Integer> value, int fixIssueId) {
-      value.handleRight(Bes3BctAdapter::createSpecificBctActionIssue_jXDDuk8$lambda$10);
+      value.handleRight(lp$0 -> Bes3BctAdapter.createSpecificBctActionIssue_jXDDuk8$lambda$10(issues, this, fixIssueId, (Integer)lp$0));
    }
 
    @NotNull
@@ -638,8 +639,8 @@ public final class Bes3BctAdapter implements BctInterface {
    @Override
    public Either<BctError, BctStatusInfo> deleteAllIssues() {
       Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.deleteAllIssues$1.INSTANCE, 2, null)
-         .observeLeft(Bes3BctAdapter::deleteAllIssues$lambda$11)
-         .mapRight(Bes3BctAdapter::deleteAllIssues$lambda$18);
+         .observeLeft(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$11((com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0))
+         .mapRight(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18(this, (Integer)lp$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026     latestStatus\n      }");
       return var10000;
    }
@@ -679,7 +680,7 @@ public final class Bes3BctAdapter implements BctInterface {
          var8.add(
             Either.fromEither(
                this$0.sendCommand(BctCommand.READ_ISSUE, QueryPayloadsKt.createQueryPayload(it), Bes3BctAdapter.getIssues$2$1$1.INSTANCE)
-                  .map(Bes3BctAdapter::getIssues$lambda$6$lambda$5$lambda$3, Bes3BctAdapter::getIssues$lambda$6$lambda$5$lambda$4)
+                  .map(lp$0 -> Bes3BctAdapter.getIssues$lambda$6$lambda$5$lambda$3(com.bosch.ebike.diagnostic.domain.bct.api.mapper.BctErrorToComponentIssueMapper.INSTANCE, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0), lp$0 -> Bes3BctAdapter.getIssues$lambda$6$lambda$5$lambda$4(this$0, (com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctIssue)lp$0))
             )
          );
       }
@@ -706,7 +707,7 @@ public final class Bes3BctAdapter implements BctInterface {
       Intrinsics.checkNotNullParameter($isError, "$isError");
       LOGGER.error("Error when requesting datamining: {}", it);
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      $error.element = (T)it;
+      $error.element = it;
       $isError.element = true;
       return Unit.INSTANCE;
    }
@@ -735,7 +736,7 @@ public final class Bes3BctAdapter implements BctInterface {
       BctStatusInfo var5 = this$0.getStatusRetried$eds_adapter_bct();
       BctStatusInfo status = var5;
       int $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
-      $latestStatus.element = (T)status;
+      $latestStatus.element = status;
       var5 = var5;
       status = var5;
       $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
@@ -758,8 +759,8 @@ public final class Bes3BctAdapter implements BctInterface {
          int $i$a$$repeat$Bes3BctAdapter$deleteAllIssues$3$1 = 0;
          int index = numberOfIssues - it - 1;
          this$0.sendCommand(BctCommand.DELETE_ISSUE, QueryPayloadsKt.createQueryPayload(index), Bes3BctAdapter.deleteAllIssues$3$1$1.INSTANCE)
-            .observeLeft(Bes3BctAdapter::deleteAllIssues$lambda$18$lambda$17$lambda$12)
-            .handleRight(Bes3BctAdapter::deleteAllIssues$lambda$18$lambda$17$lambda$16);
+            .observeLeft(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18$lambda$17$lambda$12(index, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0))
+            .handleRight(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18$lambda$17$lambda$16(this$0, latestStatus, index, (kotlin.Unit)lp$0));
       }
 
       return (BctStatusInfo)latestStatus.element;
@@ -824,16 +825,42 @@ public final class Bes3BctAdapter implements BctInterface {
                "eds-adapter-bct"
          }
       )
-      public static final class BctProtocolErrorToBctActionIssueIdMapper implements Function1<BctProtocolError, UInt> {
+      public static final class BctProtocolErrorToBctActionIssueIdMapper implements Function1 {
          @NotNull
          public static final Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper INSTANCE = new Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper();
 
          private BctProtocolErrorToBctActionIssueIdMapper() {
          }
 
+         // kotlin.UInt.box-impl ist aus Java nicht aufrufbar (KotlinBruecke hat es nicht) -> MethodHandle wie in KotlinBruecke
+         private static final java.lang.invoke.MethodHandle MH_UInt_box$impl;
+         static {
+            try {
+               MH_UInt_box$impl = java.lang.invoke.MethodHandles.publicLookup()
+                  .findStatic(UInt.class, "box-impl", java.lang.invoke.MethodType.methodType(UInt.class, int.class));
+            } catch (ReflectiveOperationException e) {
+               throw new IllegalStateException("Kotlin-Methode nicht gefunden: kotlin.UInt.box-impl", e);
+            }
+         }
+
+         private static UInt uIntBox(int v) {
+            try {
+               return (UInt)MH_UInt_box$impl.invokeExact(v);
+            } catch (RuntimeException | Error e) {
+               throw e;
+            } catch (Throwable e) {
+               throw new RuntimeException(e);
+            }
+         }
+
          public int invoke$OGnWXxg(@NotNull BctProtocolError bctProtocolError) {
             Intrinsics.checkNotNullParameter(bctProtocolError, "bctProtocolError");
             return KotlinBruecke.UInt_constructor$impl(11259904 + KotlinBruecke.UInt_constructor$impl(bctProtocolError.ordinal()));
+         }
+
+         // REKONSTRUIERT aus Bytecode: Bridge (Kotlin-Inline-Klasse UInt)
+         public Object invoke(Object p1) {
+            return uIntBox(this.invoke$OGnWXxg((BctProtocolError)p1));
          }
       }
    }
@@ -845,7 +872,7 @@ public final class Bes3BctAdapter implements BctInterface {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
    )
-   static final class deleteAllIssues$3$1$1 extends Lambda<Unit> implements Function1<BctResponse, Unit> {
+   static final class deleteAllIssues$3$1$1 extends Lambda implements Function1 {
       public static final Bes3BctAdapter.deleteAllIssues$3$1$1 INSTANCE = new Bes3BctAdapter.deleteAllIssues$3$1$1();
 
       deleteAllIssues$3$1$1() {
@@ -854,6 +881,12 @@ public final class Bes3BctAdapter implements BctInterface {
 
       public final void invoke(@NotNull BctResponse it) {
          Intrinsics.checkNotNullParameter(it, "it");
+      }
+
+      // REKONSTRUIERT aus Bytecode: Bridge
+      public Object invoke(Object p1) {
+         this.invoke((BctResponse)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -920,7 +953,7 @@ public final class Bes3BctAdapter implements BctInterface {
       d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
       d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
    )
-   static final class trigger$response$1 extends Lambda<Unit> implements Function1<BctResponse, Unit> {
+   static final class trigger$response$1 extends Lambda implements Function1 {
       public static final Bes3BctAdapter.trigger$response$1 INSTANCE = new Bes3BctAdapter.trigger$response$1();
 
       trigger$response$1() {
@@ -929,6 +962,265 @@ public final class Bes3BctAdapter implements BctInterface {
 
       public final void invoke(@NotNull BctResponse it) {
          Intrinsics.checkNotNullParameter(it, "it");
+      }
+
+      // REKONSTRUIERT aus Bytecode: Bridge
+      public Object invoke(Object p1) {
+         this.invoke((BctResponse)p1);
+         return Unit.INSTANCE;
+      }
+   }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class deleteAllIssues$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final deleteAllIssues$1 INSTANCE = new deleteAllIssues$1();
+      deleteAllIssues$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getBctMiningData$1$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getBctMiningData$1$1 INSTANCE = new getBctMiningData$1$1();
+      getBctMiningData$1$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsBes3BctDataminig", "payloadAsBes3BctDataminig()Lkotlin/Pair;", 0);
+      }
+      public final kotlin.Pair invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.payloadAsBes3BctDataminig();
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getDisconnectTimeout$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getDisconnectTimeout$1 INSTANCE = new getDisconnectTimeout$1();
+      getDisconnectTimeout$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getIssues$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getIssues$1 INSTANCE = new getIssues$1();
+      getIssues$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getIssues$2$1$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getIssues$2$1$1 INSTANCE = new getIssues$2$1$1();
+      getIssues$2$1$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsIssue", "payloadAsIssue()Lcom/bosch/ebike/diagnostic/communication/bct/bes3/error/Bes3BctIssue;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctIssue invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.payloadAsIssue();
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getLastBikeId$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getLastBikeId$1 INSTANCE = new getLastBikeId$1();
+      getLastBikeId$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsUuid", "payloadAsUuid()Ljava/util/UUID;", 0);
+      }
+      public final java.util.UUID invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.payloadAsUuid();
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getMeasuredCapacity$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getMeasuredCapacity$1 INSTANCE = new getMeasuredCapacity$1();
+      getMeasuredCapacity$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getNomCapacity$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getNomCapacity$1 INSTANCE = new getNomCapacity$1();
+      getNomCapacity$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getRemainingRuntimeDischarge$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getRemainingRuntimeDischarge$1 INSTANCE = new getRemainingRuntimeDischarge$1();
+      getRemainingRuntimeDischarge$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getRemainingRuntimeMeasurement$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getRemainingRuntimeMeasurement$1 INSTANCE = new getRemainingRuntimeMeasurement$1();
+      getRemainingRuntimeMeasurement$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getSoc$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getSoc$1 INSTANCE = new getSoc$1();
+      getSoc$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getSoc$soc$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getSoc$soc$1 INSTANCE = new getSoc$soc$1();
+      getSoc$soc$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getStatus$response$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getStatus$response$1 INSTANCE = new getStatus$response$1();
+      getStatus$response$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsStatus", "payloadAsStatus()Lcom/bosch/ebike/diagnostic/communication/bct/bes3/error/Bes3BctStatus;", 0);
+      }
+      public final com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctStatus invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.payloadAsStatus();
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getTotalRuntimeDischarge$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getTotalRuntimeDischarge$1 INSTANCE = new getTotalRuntimeDischarge$1();
+      getTotalRuntimeDischarge$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class getTotalRuntimeMeasurement$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final getTotalRuntimeMeasurement$1 INSTANCE = new getTotalRuntimeMeasurement$1();
+      getTotalRuntimeMeasurement$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsInt", "payloadAsInt()I", 0);
+      }
+      public final java.lang.Integer invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return java.lang.Integer.valueOf(p0.payloadAsInt());
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Referenzklasse (von Vineflower ausgelassen)
+   static final class sendCommandWithEmptyQueryPayload$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      public static final sendCommandWithEmptyQueryPayload$1 INSTANCE = new sendCommandWithEmptyQueryPayload$1();
+      sendCommandWithEmptyQueryPayload$1() {
+         super(1, com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse.class, "payloadAsString", "payloadAsString()Ljava/lang/String;", 0);
+      }
+      public final java.lang.String invoke(com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse p0) {
+         kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.payloadAsString();
+      }
+      public java.lang.Object invoke(java.lang.Object p0) {
+         return this.invoke(((com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse)p0));
       }
    }
 }

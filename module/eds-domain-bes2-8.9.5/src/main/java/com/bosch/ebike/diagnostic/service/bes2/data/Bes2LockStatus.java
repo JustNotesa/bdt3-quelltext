@@ -98,21 +98,21 @@ public final class Bes2LockStatus {
 
    @Override
    public int hashCode() {
-      int var10000 = this.lockingEnabled;
+      int var10000 = (int)(this.lockingEnabled ? 1 : 0);
       if (this.lockingEnabled) {
          var10000 = 1;
       }
 
       int result = var10000;
       var10000 = result * 31;
-      byte var10001 = this.locked;
+      byte var10001 = (byte)(this.locked ? 1 : 0);
       if (this.locked) {
          var10001 = 1;
       }
 
       result = var10000 + var10001;
       var10000 = result * 31;
-      var10001 = this.soundEnabled;
+      var10001 = (byte)(this.soundEnabled ? 1 : 0);
       if (this.soundEnabled) {
          var10001 = 1;
       }

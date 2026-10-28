@@ -267,7 +267,7 @@ public final class BbpGuaranteeModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BbpGuaranteeModel.forceInGuaranteeToNull$1(this.this$0, this.$forced, $completion);
+         return (Continuation<Unit>)(Object)new BbpGuaranteeModel.forceInGuaranteeToNull$1(this.this$0, this.$forced, $completion);
       }
 
       @Nullable
@@ -320,7 +320,7 @@ public final class BbpGuaranteeModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BbpGuaranteeModel.setBatteryUsage$1(this.this$0, this.$batteryUsage, $completion);
+         return (Continuation<Unit>)(Object)new BbpGuaranteeModel.setBatteryUsage$1(this.this$0, this.$batteryUsage, $completion);
       }
 
       @Nullable
@@ -373,7 +373,7 @@ public final class BbpGuaranteeModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new BbpGuaranteeModel.setPurchaseDate$1(this.this$0, this.$purchaseDate, $completion);
+         return (Continuation<Unit>)(Object)new BbpGuaranteeModel.setPurchaseDate$1(this.this$0, this.$purchaseDate, $completion);
       }
 
       @Nullable
@@ -439,7 +439,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$1 var3 = new BbpGuaranteeModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -491,7 +491,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -558,7 +558,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$2 var3 = new BbpGuaranteeModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -610,7 +610,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -677,7 +677,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$3 var3 = new BbpGuaranteeModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -729,7 +729,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -796,7 +796,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$4 var3 = new BbpGuaranteeModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -848,7 +848,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -915,7 +915,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$5 var3 = new BbpGuaranteeModel.startSubscriptions$5(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -967,7 +967,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -1034,7 +1034,7 @@ public final class BbpGuaranteeModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BbpGuaranteeModel.startSubscriptions$6 var3 = new BbpGuaranteeModel.startSubscriptions$6(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -1086,7 +1086,7 @@ public final class BbpGuaranteeModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BbpGuaranteeModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BbpGuaranteeModel.startSubscriptions$6.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

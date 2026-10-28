@@ -233,7 +233,7 @@ public final class BctBbpModel extends BdModel {
    }
 
    private final void logConnectBattery(Either<ErrorResult, CompletableFuture<Either<BctError, BctStatusInfo>>> result, String customMessage) {
-      result.observeLeft(BctBbpModel::logConnectBattery$lambda$0).handleRight(BctBbpModel::logConnectBattery$lambda$3);
+      result.observeLeft(errorResult -> BctBbpModel.logConnectBattery$lambda$0(customMessage, errorResult)).handleRight(future -> BctBbpModel.logConnectBattery$lambda$3(customMessage, future));
    }
 
    public final void connectBattery(@NotNull Consumer<BctProtocolError> errorCallback, @NotNull Runnable successCallback) {
@@ -242,8 +242,8 @@ public final class BctBbpModel extends BdModel {
       this.uiParticipantMixin
          .getBus()
          .rpcSync(ConnectBattery.INSTANCE)
-         .observeLeft(BctBbpModel::connectBattery$lambda$4)
-         .handleRight(BctBbpModel::connectBattery$lambda$8);
+         .observeLeft(errorResult -> BctBbpModel.connectBattery$lambda$4(errorCallback, errorResult))
+         .handleRight(future -> BctBbpModel.connectBattery$lambda$8(errorCallback, successCallback, future));
    }
 
    private final Flow<BctDetails> getBctDetailsFlow() {
@@ -285,13 +285,13 @@ public final class BctBbpModel extends BdModel {
    private static final void logConnectBattery$lambda$3$lambda$2(String $customMessage, Either either) {
       Intrinsics.checkNotNullParameter($customMessage, "$customMessage");
       Intrinsics.checkNotNullParameter(either, "either");
-      either.observeLeft(BctBbpModel::logConnectBattery$lambda$3$lambda$2$lambda$1);
+      either.observeLeft(bctError -> BctBbpModel.logConnectBattery$lambda$3$lambda$2$lambda$1($customMessage, (BctError)bctError));
    }
 
    private static final void logConnectBattery$lambda$3(String $customMessage, CompletableFuture future) {
       Intrinsics.checkNotNullParameter($customMessage, "$customMessage");
       Intrinsics.checkNotNullParameter(future, "future");
-      future.thenAccept(BctBbpModel::logConnectBattery$lambda$3$lambda$2);
+      future.thenAccept(either -> BctBbpModel.logConnectBattery$lambda$3$lambda$2($customMessage, (Either)either));
    }
 
    private static final void connectBattery$lambda$4(Consumer $errorCallback, ErrorResult errorResult) {
@@ -317,14 +317,14 @@ public final class BctBbpModel extends BdModel {
       Intrinsics.checkNotNullParameter($errorCallback, "$errorCallback");
       Intrinsics.checkNotNullParameter($successCallback, "$successCallback");
       Intrinsics.checkNotNullParameter(either, "either");
-      either.observeLeft(BctBbpModel::connectBattery$lambda$8$lambda$7$lambda$5).handleRight(BctBbpModel::connectBattery$lambda$8$lambda$7$lambda$6);
+      either.observeLeft(var1 -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$5($errorCallback, (BctError)var1)).handleRight(it -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$6($successCallback, (BctStatusInfo)it));
    }
 
    private static final void connectBattery$lambda$8(Consumer $errorCallback, Runnable $successCallback, CompletableFuture future) {
       Intrinsics.checkNotNullParameter($errorCallback, "$errorCallback");
       Intrinsics.checkNotNullParameter($successCallback, "$successCallback");
       Intrinsics.checkNotNullParameter(future, "future");
-      future.thenAccept(BctBbpModel::connectBattery$lambda$8$lambda$7);
+      future.thenAccept(either -> BctBbpModel.connectBattery$lambda$8$lambda$7($errorCallback, $successCallback, (Either)either));
    }
 
    public static final CoroutineDispatcher access$getJavaFx(BctBbpModel $this) {
@@ -416,7 +416,7 @@ public final class BctBbpModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctBbpModel.startSubscriptions$1 var3 = new BctBbpModel.startSubscriptions$1(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -470,7 +470,7 @@ public final class BctBbpModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctBbpModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctBbpModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -537,7 +537,7 @@ public final class BctBbpModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctBbpModel.startSubscriptions$2 var3 = new BctBbpModel.startSubscriptions$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -594,7 +594,7 @@ public final class BctBbpModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctBbpModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctBbpModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -661,7 +661,7 @@ public final class BctBbpModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctBbpModel.startSubscriptions$3 var3 = new BctBbpModel.startSubscriptions$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -713,7 +713,7 @@ public final class BctBbpModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctBbpModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctBbpModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable
@@ -780,7 +780,7 @@ public final class BctBbpModel extends BdModel {
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BctBbpModel.startSubscriptions$4 var3 = new BctBbpModel.startSubscriptions$4(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -832,7 +832,7 @@ public final class BctBbpModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new BctBbpModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)new BctBbpModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
          }
 
          @Nullable

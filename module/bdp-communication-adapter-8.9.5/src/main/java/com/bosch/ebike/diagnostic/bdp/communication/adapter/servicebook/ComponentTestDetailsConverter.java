@@ -182,7 +182,7 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
          int $i$a$$forEach$ComponentTestDetailsConverter$toObcDetails$1 = 0;
          Object var10000 = entry.getActuatorTestResults()
             .stream()
-            .map(ComponentTestDetailsConverter::toObcDetails$lambda$1$lambda$0)
+            .map(it -> ComponentTestDetailsConverter.toObcDetails$lambda$1$lambda$0(this, it))
             .collect(Collectors.toList());
          Intrinsics.checkNotNullExpressionValue(var10000, "entry.actuatorTestResult\u2026lect(Collectors.toList())");
          List steps = CollectionsKt.filterNotNull((Iterable)var10000);
@@ -494,7 +494,7 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
       Collection $this$toTypedArray$iv = stepIdsAndResults;
       int $i$f$toTypedArray = 0;
       Collection thisCollection$iv = $this$toTypedArray$iv;
-      Pair[] var5 = thisCollection$iv.toArray(new Pair[0]);
+      Pair[] var5 = (Pair[])thisCollection$iv.toArray(new Pair[0]);
       return new ActuatorTestResult(var10002, MapsKt.mapOf(Arrays.copyOf(var5, var5.length)), test.getNote(), test.getProductName(), typeVariant, null);
    }
 

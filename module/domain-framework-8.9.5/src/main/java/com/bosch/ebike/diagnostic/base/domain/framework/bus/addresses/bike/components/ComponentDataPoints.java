@@ -84,7 +84,7 @@ public class ComponentDataPoints extends ProductDataPoints {
       this.IsSampleSoftware = new ComponentDataPoints.IsSampleSoftware$1(c);
       this.SoftwareUpdateAvailable = new ComponentDataPoints.SoftwareUpdateAvailable$1(c);
       this.BootloaderUpdateAvailable = new ComponentDataPoints.BootloaderUpdateAvailable$1(c);
-      this.Issues = new ComponentDataPoints.Issues$1(c);
+      this.Issues = (DataPoint)(new ComponentDataPoints.Issues$1(c));
       this.IssuesReadOut = new ComponentDataPoints.IssuesReadOut$1(c);
    }
 

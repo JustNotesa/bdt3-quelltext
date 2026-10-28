@@ -34,11 +34,8 @@ public final class MessageBusException extends Exception {
    }
 
    public MessageBusException(ResponseMessageStatusCode var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = ResponseMessageStatusCode.UNKNOWN_ERROR;
-      }
-
-      this(var1);
+      // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+      this(((var2 & 1) != 0 ? ResponseMessageStatusCode.UNKNOWN_ERROR : var1));
    }
 
    @NotNull

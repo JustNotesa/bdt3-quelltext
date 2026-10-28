@@ -280,18 +280,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    public ProductParticipant(
       @NotNull A baseAddressBook, @NotNull List<? extends DataPoint<?>> additionalDataPointTypes, @NotNull ComponentAddresses componentAddresses
    ) {
-      Intrinsics.checkNotNullParameter(baseAddressBook, "baseAddressBook");
-      Intrinsics.checkNotNullParameter(additionalDataPointTypes, "additionalDataPointTypes");
-      Intrinsics.checkNotNullParameter(componentAddresses, "componentAddresses");
-      AddressBook var10001 = baseAddressBook;
-      DataPoint[] var4 = new DataPoint[]{
-         baseAddressBook.getDataPoints().getConnectedState(),
-         baseAddressBook.getDataPoints().getManufacturingDate(),
-         baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()
-      };
-      Object var10002 = Stream.concat(Stream.of(var4), additionalDataPointTypes.stream()).collect(Collectors.toList());
-      Intrinsics.checkNotNullExpressionValue(var10002, "concat(Stream.of(baseAdd\u2026lect(Collectors.toList())");
-      super(var10001, (List<? extends DataPoint<?>>)var10002);
+      super(baseAddressBook, init$args$0(baseAddressBook, additionalDataPointTypes, componentAddresses));
       this.baseAddressBook = (A)baseAddressBook;
       this.componentAddresses = componentAddresses;
       this.retryCount = new ProductParticipant.retryCount$1(this);
@@ -303,6 +292,22 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       this.mappingToBikeDataPoints = new HashMap<>();
       this.bikeDataPointsToRefreshOnConnection = new ArrayList<>();
       this.fallbackDataPointName = ProductParticipant.fallbackDataPointName$1.INSTANCE;
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <A extends Product, T> T init$args$0(A baseAddressBook, List<? extends DataPoint<?>> additionalDataPointTypes, ComponentAddresses componentAddresses) {
+      Intrinsics.checkNotNullParameter(baseAddressBook, "baseAddressBook");
+      Intrinsics.checkNotNullParameter(additionalDataPointTypes, "additionalDataPointTypes");
+      Intrinsics.checkNotNullParameter(componentAddresses, "componentAddresses");
+      AddressBook var10001 = baseAddressBook;
+      DataPoint[] var4 = new DataPoint[]{
+         baseAddressBook.getDataPoints().getConnectedState(),
+         baseAddressBook.getDataPoints().getManufacturingDate(),
+         baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()
+      };
+      Object var10002 = Stream.concat(Stream.of(var4), additionalDataPointTypes.stream()).collect(Collectors.toList());
+      Intrinsics.checkNotNullExpressionValue(var10002, "concat(Stream.of(baseAdd\u2026lect(Collectors.toList())");
+      return (T)((List<? extends DataPoint<?>>)var10002);
    }
 
    @NotNull
@@ -552,13 +557,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    ) {
       this.registerMethod(
          dataPoint.getSet(),
-         (Function1<? super P1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>)(
+         (Function1<? super P1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>)(Object)(
             new ProductParticipant.registerWriteToMessageBus$1<>(this, mapping, messageBusDataPoint)
          )
       );
       this.registerMethod(
          dataPoint.getSetInBackground(),
-         (Function1<? super P1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>)(
+         (Function1<? super P1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, P1>>>>)(Object)(
             new ProductParticipant.registerWriteToMessageBus$2<>(this, mapping, messageBusDataPoint)
          )
       );
@@ -586,14 +591,14 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             Function1 var10005 = mapping.getWriteFunction();
             Intrinsics.checkNotNull(var10005);
             var10000.receiveRequest(
-                  new WriteRequest<>(
+                  new WriteRequest(
                      var10003,
                      messageBusDataPoint,
                      var10005.invoke(value),
-                     (Function1<? super Either<ErrorResult, Object>, Unit>)(new ProductParticipant.writeToMessageBus$1<>(this, result, mapping))
+                     (Function1)(new ProductParticipant.writeToMessageBus$1<>(this, result, mapping))
                   )
                )
-               .handleLeft(ProductParticipant::writeToMessageBus$lambda$0);
+               .handleLeft(x$0 -> ProductParticipant.writeToMessageBus$lambda$0(this, result, (ErrorResult)x$0));
             Either var9 = Either.right(result);
             Intrinsics.checkNotNullExpressionValue(var9, "right(result)");
             return var9;
@@ -655,7 +660,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          );
          this.registerMethodWrapped(
             ((BikeDataPoint)mapping.getBdpDataPoint()).getForceUpdate().getNativeAsync(),
-            (Function1<? super Boolean, ? extends CompletableFuture<Either<ErrorResult, P1>>>)(new ProductParticipant.registerForceUpdate$2<>(this, mapping))
+            (Function1<? super Boolean, ? extends CompletableFuture<Either<ErrorResult, P1>>>)(Object)(new ProductParticipant.registerForceUpdate$2<>(this, mapping))
          );
       }
    }
@@ -693,7 +698,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          this.baseAddressBook.getDataPoints().getPartNumber(), this.getMessageBusWrapper().getPartNumber(), ProductParticipant.doInit$7.INSTANCE
       );
       this.subscribeConnectedState();
-      this.subscribeToDataPoint(Bike.INSTANCE.getDataPoints().getCurrentUseCases(), ProductParticipant::doInit$lambda$2);
+      this.subscribeToDataPoint(Bike.INSTANCE.getDataPoints().getCurrentUseCases(), (java.util.function.Consumer)x$0 -> ProductParticipant.doInit$lambda$2(this, (Set)x$0));
    }
 
    @Override
@@ -754,7 +759,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       if (connected == EConnectedState.APPLICATION) {
          this.onProductConnection(finalUseCases);
       } else if (connected != EConnectedState.BOOTLOADER) {
-         this.getExecutorService().submit(ProductParticipant::doBulkReadOrClear$lambda$4);
+         this.getExecutorService().submit(() -> ProductParticipant.doBulkReadOrClear$lambda$4(this));
       }
    }
 
@@ -778,8 +783,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       LOGGER.debug("onProductConnection with useCases {} in {}", useCases, this.getClass().getSimpleName());
       List dpsToRead = this.bikeDataPointsToRefreshOnConnection
          .stream()
-         .map(ProductParticipant::onProductConnection$lambda$5)
-         .filter(ProductParticipant::onProductConnection$lambda$7)
+         .map(x$0 -> ProductParticipant.onProductConnection$lambda$5(this, (DataPoint)x$0))
+         .filter(x$0 -> ProductParticipant.onProductConnection$lambda$7(useCases, this, (ProductParticipant.MessageBusMapping)x$0))
          .collect(Collectors.toList());
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
          int $i$a$$synchronized$ProductParticipant$onProductConnection$1 = 0;
@@ -862,7 +867,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                (Function1<? super Either<ErrorResult, P2>, Unit>)(new ProductParticipant.readOwnBikeDataPoint$1<>(this, result, mapping))
             )
          )
-         .handleLeft(ProductParticipant::readOwnBikeDataPoint$lambda$10);
+         .handleLeft(x$0 -> ProductParticipant.readOwnBikeDataPoint$lambda$10(this, result, (ErrorResult)x$0));
       return result;
    }
 
@@ -872,7 +877,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       Either<ErrorResult, P2> dataFromBike,
       ProductParticipant.MessageBusMapping<P1, P2> mapping
    ) {
-      future.completeAsync(ProductParticipant::updateCache$lambda$15, this.getExecutorService());
+      future.completeAsync(() -> ProductParticipant.updateCache$lambda$15(this, dataFromBike, mapping, actionName), this.getExecutorService());
    }
 
    // $VF: Extended synchronized range to monitorexit
@@ -940,7 +945,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       Object var10000 = this.getDataPointsForClearOnConnectionLoss()
          .stream()
-         .flatMap(ProductParticipant::onConnectionLoss$lambda$19)
+         .flatMap(x$0 -> ProductParticipant.onConnectionLoss$lambda$19(this, (DataPoint)x$0))
          .collect(Collectors.toList());
       Intrinsics.checkNotNullExpressionValue(var10000, "dataPointsForClearOnConn\u2026lect(Collectors.toList())");
       Iterable $this$forEach$iv = (Iterable)var10000;
@@ -966,7 +971,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    protected <T1> T1 getDataPointDefaultValue(@NotNull DataPoint<T1> dp) {
       Intrinsics.checkNotNullParameter(dp, "dp");
       if (dp == this.retryCount) {
-         return (T1)0;
+         return (T1)(Object)0;
       }
 
       if (dp == this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()) {
@@ -1014,13 +1019,13 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       if (method instanceof BikeMethod) {
          this.registerMethod(
             ((BikeMethod)method).getNativeAsync(),
-            (Function1<? super A1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>)(
+            (Function1<? super A1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>)(Object)(
                new ProductParticipant.registerBikeRpc$2<>(this, dataPoint, toBike, fromBike)
             )
          );
          this.registerMethod(
             ((BikeMethod)method).getInBackgroundNativeAsync(),
-            (Function1<? super A1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>)(
+            (Function1<? super A1, ? extends Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>>>)(Object)(
                new ProductParticipant.registerBikeRpc$3<>(this, dataPoint, toBike, fromBike)
             )
          );
@@ -1045,7 +1050,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                )
             )
          )
-         .handleLeft(ProductParticipant::callBikeRpcFuture$lambda$21);
+         .handleLeft(x$0 -> ProductParticipant.callBikeRpcFuture$lambda$21(result, (ErrorResult)x$0));
       return result;
    }
 
@@ -1111,7 +1116,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    private static final boolean onProductConnection$lambda$7(Set $useCases, ProductParticipant this$0, ProductParticipant.MessageBusMapping it) {
       Intrinsics.checkNotNullParameter($useCases, "$useCases");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      return $useCases.isEmpty() || $useCases.stream().anyMatch(ProductParticipant::onProductConnection$lambda$7$lambda$6);
+      return $useCases.isEmpty() || $useCases.stream().anyMatch(x$0 -> ProductParticipant.onProductConnection$lambda$7$lambda$6(this$0, it, (MainUseCase)x$0));
    }
 
    private static final void readOwnBikeDataPoint$lambda$10(ProductParticipant this$0, CompletableFuture $result, ErrorResult e) {
@@ -1189,10 +1194,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          var10000 = Either.left(RetiredRequest.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n        Either.left(Me\u2026e.RetiredRequest)\n      }");
       } else {
-         var10000 = $dataFromBike.mapRight(ProductParticipant::updateCache$lambda$15$lambda$11)
-            .andThen(ProductParticipant::updateCache$lambda$15$lambda$12)
-            .observeLeft(ProductParticipant::updateCache$lambda$15$lambda$13)
-            .observeRight(ProductParticipant::updateCache$lambda$15$lambda$14);
+         var10000 = $dataFromBike.mapRight(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$11($mapping, x$0))
+            .andThen(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$12($mapping, (Pair)x$0))
+            .observeLeft(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$13($mapping, this$0, $actionName, (ErrorResult)x$0))
+            .observeRight(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$14($actionName, $mapping, this$0, $dataFromBike, x$0));
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n        dataFromBike.m\u2026      }\n        }\n      }");
       }
 
@@ -1247,7 +1252,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       $this.update(d, data);
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // "final" entfernt: Java verbietet das Verdecken statischer final-Methoden (ComponentParticipant hat dieselbe Hilfsmethode)
+   public static Logger access$getLOGGER$cp() {
       return LOGGER;
    }
 
@@ -1282,7 +1288,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       @JvmStatic
       @NotNull
       protected final <P> Function1<P, P> identity() {
-         return ProductParticipant.Companion.identity$1.INSTANCE;
+         return identity$1.INSTANCE;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -1405,35 +1411,19 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          Intrinsics.checkNotNullParameter(bdpDataPoint, "bdpDataPoint");
          Intrinsics.checkNotNullParameter(messageBusDataPoint, "messageBusDataPoint");
          Intrinsics.checkNotNullParameter(readFunction, "readFunction");
-         this.roleFilterForBulkRead = roleFilterForBulkRead;
+         this.roleFilterForBulkRead = (Set)roleFilterForBulkRead;
          this.bdpDataPoint = bdpDataPoint;
          this.messageBusDataPoint = messageBusDataPoint;
-         this.readFunction = readFunction;
+         this.readFunction = (Function1)readFunction;
          this.disconnectedValue = (P1)disconnectedValue;
-         this.writeFunction = writeFunction;
+         this.writeFunction = (Function1)writeFunction;
          this.subscribeIfPossible = subscribeIfPossible;
       }
 
       public MessageBusMapping(
          Set var1, DataPoint var2, ReadableDataPoint var3, Function1 var4, Object var5, Function1 var6, boolean var7, int var8, DefaultConstructorMarker var9
       ) {
-         if ((var8 & 1) != 0) {
-            var1 = SetsKt.emptySet();
-         }
-
-         if ((var8 & 16) != 0) {
-            var5 = null;
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = null;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = false;
-         }
-
-         this(var1, var2, var3, var4, (P1)var5, var6, var7);
+         this(((var8 & 1) != 0 ? SetsKt.emptySet() : var1), var2, var3, var4, (P1)((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? false : var7));
       }
 
       @NotNull
@@ -1599,7 +1589,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          result = result * 31 + (this.disconnectedValue == null ? 0 : this.disconnectedValue.hashCode());
          result = result * 31 + (this.writeFunction == null ? 0 : this.writeFunction.hashCode());
          int var10000 = result * 31;
-         byte var10001 = this.subscribeIfPossible;
+         byte var10001 = (byte)(this.subscribeIfPossible ? 1 : 0);
          if (this.subscribeIfPossible) {
             var10001 = 1;
          }
@@ -1656,8 +1646,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          this.$mapping = $mapping;
       }
 
-      public final void invoke(@Nullable P1 it) {
+      public final Unit invoke(@Nullable P1 it) {
          ProductParticipant.access$update(this.this$0, this.$mapping.getBdpDataPoint(), it);
+
+         return Unit.INSTANCE;
       }
    }
 
@@ -1681,7 +1673,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class callBikeRpcFuture$1<R1, R2, A extends Product> extends Lambda<Unit> implements Function1<Either<ErrorResult, R1>, Unit> {
+   static final class callBikeRpcFuture$1<R1, R2, A extends Product> extends Lambda<Unit> implements Function1<Object, Unit> {
       final CompletableFuture<Either<ErrorResult, R2>> $result;
       final ProductParticipant<A> this$0;
       final Function<R1, R2> $fromBike;
@@ -1695,12 +1687,18 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       public final void invoke(@NotNull Either<ErrorResult, R1> callResult) {
          Intrinsics.checkNotNullParameter(callResult, "callResult");
-         this.$result.completeAsync(ProductParticipant.callBikeRpcFuture$1::invoke$lambda$0, this.this$0.getExecutorService());
+         this.$result.completeAsync(() -> ProductParticipant.callBikeRpcFuture$1.invoke$lambda$0(callResult, this.$fromBike), this.this$0.getExecutorService());
       }
 
       private static final Either invoke$lambda$0(Either $callResult, Function $fromBike) {
          Intrinsics.checkNotNullParameter($callResult, "$callResult");
          return $callResult.mapRight($fromBike);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((Either<ErrorResult, R1>)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -1956,7 +1954,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class readOwnBikeDataPoint$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Either<ErrorResult, P2>, Unit> {
+   static final class readOwnBikeDataPoint$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ProductParticipant<A> this$0;
       final CompletableFuture<Either<ErrorResult, P1>> $result;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
@@ -1971,6 +1969,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       public final void invoke(@NotNull Either<ErrorResult, P2> dataFromBike) {
          Intrinsics.checkNotNullParameter(dataFromBike, "dataFromBike");
          ProductParticipant.access$updateCache(this.this$0, "reading", this.$result, dataFromBike, this.$mapping);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((Either<ErrorResult, P2>)p1);
+         return Unit.INSTANCE;
       }
    }
 
@@ -2017,7 +2021,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "(Ljava/lang/Object;)V"
       }
    )
-   static final class registerBikeEvent$2<R, A> extends Lambda<Unit> implements Function1<R, Unit> {
+   static final class registerBikeEvent$2<R, A extends Product> extends Lambda<Unit> implements Function1<R, Unit> {
       final ProductParticipant<A> this$0;
       final Event<R> $event;
 
@@ -2027,8 +2031,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          this.$event = $event;
       }
 
-      public final void invoke(R it) {
+      public final Unit invoke(R it) {
          this.this$0.getBus().publish(this.$event, (R)it);
+
+         return Unit.INSTANCE;
       }
    }
 
@@ -2077,8 +2083,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                .callBikeRpcFuture(
                   false,
                   this.$dataPoint,
-                  ProductParticipant.registerBikeRpc$1::invoke$lambda$0,
-                  this.$fromBike != null ? ProductParticipant.registerBikeRpc$1::invoke$lambda$1 : null,
+                  (Function)x$0 -> ProductParticipant.registerBikeRpc$1.invoke$lambda$0(this.$toBike, x$0),
+                  this.$fromBike != null ? (Function)x$0 -> ProductParticipant.registerBikeRpc$1.invoke$lambda$1(this.$fromBike, x$0) : null,
                   a1
                )
                .get();
@@ -2100,11 +2106,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       private static final Object invoke$lambda$0(Function1 $tmp0, Object p0) {
          Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
-         return (A2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
 
       private static final Object invoke$lambda$1(Function1 $tmp0, Object p0) {
-         return (R2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
    }
 
@@ -2152,8 +2158,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                .callBikeRpcFuture(
                   false,
                   this.$dataPoint,
-                  ProductParticipant.registerBikeRpc$2::invoke$lambda$0,
-                  this.$fromBike != null ? ProductParticipant.registerBikeRpc$2::invoke$lambda$1 : null,
+                  (Function)x$0 -> ProductParticipant.registerBikeRpc$2.invoke$lambda$0(this.$toBike, x$0),
+                  this.$fromBike != null ? (Function)x$0 -> ProductParticipant.registerBikeRpc$2.invoke$lambda$1(this.$fromBike, x$0) : null,
                   a1
                )
          );
@@ -2163,11 +2169,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       private static final Object invoke$lambda$0(Function1 $tmp0, Object p0) {
          Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
-         return (A2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
 
       private static final Object invoke$lambda$1(Function1 $tmp0, Object p0) {
-         return (R2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
    }
 
@@ -2215,8 +2221,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                .callBikeRpcFuture(
                   true,
                   this.$dataPoint,
-                  ProductParticipant.registerBikeRpc$3::invoke$lambda$0,
-                  this.$fromBike != null ? ProductParticipant.registerBikeRpc$3::invoke$lambda$1 : null,
+                  (Function)x$0 -> ProductParticipant.registerBikeRpc$3.invoke$lambda$0(this.$toBike, x$0),
+                  this.$fromBike != null ? (Function)x$0 -> ProductParticipant.registerBikeRpc$3.invoke$lambda$1(this.$fromBike, x$0) : null,
                   a1
                )
          );
@@ -2226,11 +2232,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       private static final Object invoke$lambda$0(Function1 $tmp0, Object p0) {
          Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
-         return (A2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
 
       private static final Object invoke$lambda$1(Function1 $tmp0, Object p0) {
-         return (R2)$tmp0.invoke(p0);
+         return $tmp0.invoke(p0);
       }
    }
 
@@ -2254,7 +2260,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    )
    static final class registerForceUpdate$1<P1, A extends Product, P2>
       extends Lambda<Either<ErrorResult, P1>>
-      implements Function1<Boolean, Either<ErrorResult, P1>> {
+      implements Function1<Object, Either<ErrorResult, P1>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
@@ -2285,6 +2291,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             return var10000;
          }
       }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Either<ErrorResult, P1> invoke(Object p1) {
+         return (Either<ErrorResult, P1>)(Object)this.invoke((Boolean)p1);
+      }
    }
 
    @Metadata(
@@ -2308,7 +2319,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    )
    static final class registerForceUpdate$2<P1, A extends Product, P2>
       extends Lambda<CompletableFuture<Either<ErrorResult, P1>>>
-      implements Function1<Boolean, CompletableFuture<Either<ErrorResult, P1>>> {
+      implements Function1<Object, CompletableFuture<Either<ErrorResult, P1>>> {
       final ProductParticipant<A> this$0;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
 
@@ -2321,6 +2332,11 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       @NotNull
       public final CompletableFuture<Either<ErrorResult, P1>> invoke(boolean inBackground) {
          return ProductParticipant.access$readOwnBikeDataPoint(this.this$0, inBackground, this.$mapping);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public CompletableFuture<Either<ErrorResult, P1>> invoke(Object p1) {
+         return (CompletableFuture<Either<ErrorResult, P1>>)(Object)this.invoke((Boolean)p1);
       }
    }
 
@@ -2465,8 +2481,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          this.$callback = $callback;
       }
 
-      public final void invoke(P2 rawValue) {
-         this.this$0.getExecutorService().submit(ProductParticipant.subscribeViaMessagebus$subscriber$1::invoke$lambda$0);
+      public final Unit invoke(P2 rawValue) {
+         this.this$0.getExecutorService().submit(() -> ProductParticipant.subscribeViaMessagebus$subscriber$1.invoke$lambda$0(this.$readFunction, rawValue, this.$dpName, this.this$0, this.$callback));
+         return Unit.INSTANCE;
       }
 
       private static final void invoke$lambda$0(Function1 $readFunction, Object $rawValue, String $dpName, ProductParticipant this$0, Function1 $callback) {
@@ -2502,7 +2519,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             "invoke"
       }
    )
-   static final class writeToMessageBus$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Either<ErrorResult, P2>, Unit> {
+   static final class writeToMessageBus$1<P2, A extends Product, P1> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ProductParticipant<A> this$0;
       final CompletableFuture<Either<ErrorResult, P1>> $result;
       final ProductParticipant.MessageBusMapping<P1, P2> $mapping;
@@ -2517,6 +2534,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       public final void invoke(@NotNull Either<ErrorResult, P2> r2) {
          Intrinsics.checkNotNullParameter(r2, "r2");
          ProductParticipant.access$updateCache(this.this$0, "writing", this.$result, r2, this.$mapping);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((Either<ErrorResult, P2>)p1);
+         return Unit.INSTANCE;
       }
    }
 }

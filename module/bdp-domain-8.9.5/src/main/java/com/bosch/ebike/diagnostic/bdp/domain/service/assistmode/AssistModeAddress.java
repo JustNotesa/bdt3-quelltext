@@ -45,7 +45,7 @@ public final class AssistModeAddress extends AddressBook {
    @NotNull
    public static final AssistModeAddress INSTANCE = new AssistModeAddress();
    @NotNull
-   private static final URI address = new URI("/AssistMode/");
+   private static final URI address = uri$init("/AssistMode/");
 
    private AssistModeAddress() {
    }
@@ -679,5 +679,19 @@ public final class AssistModeAddress extends AddressBook {
             super(null);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

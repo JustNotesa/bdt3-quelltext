@@ -592,7 +592,21 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
 
       @NotNull
       public final URI invoke() {
-         return new URI("/" + this.this$0.getClass().getSimpleName() + "/" + this.this$0.getId() + "/*");
+         return uri$init("/" + this.this$0.getClass().getSimpleName() + "/" + this.this$0.getId() + "/*");
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

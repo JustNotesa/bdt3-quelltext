@@ -137,7 +137,7 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
             "(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ThirdPartyDeviceInfo;)V"
       }
    )
-   static final class doInit$1<T extends ThirdPartyDeviceInfo, A extends ThirdPartyComponent<T>> extends Lambda<Unit> implements Function1<T, Unit> {
+   static final class doInit$1<T extends ThirdPartyDeviceInfo, A extends ThirdPartyComponent<T>> extends Lambda<Unit> implements Function1<Object, Unit> {
       final ThirdPartyComponentParticipant<A, T> this$0;
 
       doInit$1(ThirdPartyComponentParticipant $receiver) {
@@ -147,6 +147,12 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
 
       public final void invoke(@Nullable T deviceInfo) {
          ThirdPartyComponentParticipant.access$readOrClear(this.this$0, deviceInfo);
+      }
+
+      // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      public Unit invoke(Object p1) {
+         this.invoke((T)p1);
+         return Unit.INSTANCE;
       }
    }
 

@@ -54,7 +54,7 @@ public final class Database extends AddressBook {
    @NotNull
    public static final Database INSTANCE = new Database();
    @NotNull
-   private static final URI address = new URI("/Database/");
+   private static final URI address = uri$init("/Database/");
 
    private Database() {
    }
@@ -485,17 +485,13 @@ public final class Database extends AddressBook {
          super();
          Intrinsics.checkNotNullParameter(query, "query");
          Intrinsics.checkNotNullParameter(supplier, "supplier");
-         this.query = query;
-         this.supplier = supplier;
+         this.query = (Function3)query;
+         this.supplier = (Function0)supplier;
          this.skipChecksumCheck = skipChecksumCheck;
       }
 
       public GetOrCreateArgs(Function3 var1, Function0 var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
+         this(var1, var2, ((var4 & 4) != 0 ? false : var3));
       }
 
       @NotNull
@@ -564,7 +560,7 @@ public final class Database extends AddressBook {
          int result = this.query.hashCode();
          result = result * 31 + this.supplier.hashCode();
          int var10000 = result * 31;
-         byte var10001 = this.skipChecksumCheck;
+         byte var10001 = (byte)(this.skipChecksumCheck ? 1 : 0);
          if (this.skipChecksumCheck) {
             var10001 = 1;
          }
@@ -1924,5 +1920,19 @@ public final class Database extends AddressBook {
             }
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

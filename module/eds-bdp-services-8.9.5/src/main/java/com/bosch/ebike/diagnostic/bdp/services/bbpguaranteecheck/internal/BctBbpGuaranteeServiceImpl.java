@@ -369,6 +369,12 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
          var6.L$2 = p4;
          return var6.invokeSuspend(Unit.INSTANCE);
       }
+
+      // Bruecke wie im Bytecode: invoke(Object…) -> entpackt Boolean
+      @Override
+      public Object invoke(BbpDetails p1, Boolean p2, LocalDate p3, BatteryUsage p4, Continuation<? super Unit> p5) {
+         return this.invoke(p1, (boolean)p2, p3, p4, p5);
+      }
    }
 
    @DebugMetadata(

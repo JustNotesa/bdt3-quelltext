@@ -68,15 +68,7 @@ public final class Bes2ChallengeArgs {
    }
 
    public Bes2ChallengeArgs(Bes2Device var1, byte[] var2, String var3, List var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 4) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = null;
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
    }
 
    @NotNull

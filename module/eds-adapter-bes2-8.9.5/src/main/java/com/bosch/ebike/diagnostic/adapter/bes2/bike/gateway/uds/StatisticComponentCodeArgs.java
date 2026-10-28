@@ -85,10 +85,7 @@ public final class StatisticComponentCodeArgs {
    public int hashCode() {
       int result = Byte.hashCode(this.blockNum);
       int var10000 = result * 31;
-      byte var10001 = this.privacyStatisticBlock;
-      if (this.privacyStatisticBlock) {
-         var10001 = 1;
-      }
+      int var10001 = this.privacyStatisticBlock ? 1 : 0;
 
       return var10000 + var10001;
    }

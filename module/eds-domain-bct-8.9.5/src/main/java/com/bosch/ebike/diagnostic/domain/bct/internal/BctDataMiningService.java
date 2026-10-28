@@ -170,7 +170,7 @@ public final class BctDataMiningService extends AbstractService {
       this.bctService
          .getLastBikeId()
          .observeLeft(BctDataMiningService::lastBikeIdDataMining$lambda$2)
-         .handleRight(BctDataMiningService::lastBikeIdDataMining$lambda$3);
+         .handleRight(x$0 -> BctDataMiningService.lastBikeIdDataMining$lambda$3(this, (UUID)x$0));
    }
 
    private final String propertyToName(KProperty<?> prop) {
@@ -299,7 +299,7 @@ public final class BctDataMiningService extends AbstractService {
 
                      Either dataMining = BctDataMiningService.access$getBctService$p(this.this$0)
                         .getBctMiningData()
-                        .observeRight(BctDataMiningService.doInit$1::invokeSuspend$lambda$0);
+                        .observeRight(x$0 -> BctDataMiningService.doInit$1.invokeSuspend$lambda$0(this, status, (EnumMap)x$0));
                      BctDataMiningService.Companion.getLOGGER().debug("BCT dataMining returned {}", dataMining);
                   }
                } else {

@@ -62,9 +62,7 @@ public final class BusFlowKt {
       Intrinsics.checkNotNullParameter(dps, "dps");
       Intrinsics.checkNotNullParameter(producer, "producer");
       return FlowKt.callbackFlow(
-         (Function2<? super ProducerScope<? super T>, ? super Continuation<? super Unit>, ? extends Object>)(
-            new BusFlowKt.busFlow$1<>($this$busFlow, dps, producer, null)
-         )
+         (Function2)(new BusFlowKt.busFlow$1<>($this$busFlow, dps, producer, null))
       );
    }
 
@@ -73,7 +71,7 @@ public final class BusFlowKt {
       Intrinsics.checkNotNullParameter($this$busFlow, "<this>");
       Intrinsics.checkNotNullParameter(dp, "dp");
       return FlowKt.callbackFlow(
-         (Function2<? super ProducerScope<? super T>, ? super Continuation<? super Unit>, ? extends Object>)(new BusFlowKt.busFlow$2<>($this$busFlow, dp, null))
+         (Function2)(new BusFlowKt.busFlow$2<>($this$busFlow, dp, null))
       );
    }
 
@@ -144,7 +142,7 @@ public final class BusFlowKt {
                   this.L$2 = context;
                   this.L$3 = var12;
                   this.label = 1;
-                  var10000 = (Function2)var10000.invoke($this$callbackFlow, this);
+                  var10000 = ((Function2)var10000).invoke($this$callbackFlow, this);
                   if (var10000 == var13) {
                      return var13;
                   }
@@ -192,7 +190,7 @@ public final class BusFlowKt {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BusFlowKt.busFlow$1 var3 = new BusFlowKt.busFlow$1(this.$this_busFlow, this.$dps, this.$producer, $completion);
          var3.L$0 = value;
          return var3;
@@ -272,7 +270,7 @@ public final class BusFlowKt {
                      var10000 = this.$producer;
                      this.L$0 = var3;
                      this.label = 1;
-                     var10000 = (Function2)var10000.invoke($this$launch, this);
+                     var10000 = ((Function2)var10000).invoke($this$launch, this);
                      if (var10000 == var4) {
                         return var4;
                      }
@@ -297,7 +295,7 @@ public final class BusFlowKt {
 
             @NotNull
             @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+            public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
                BusFlowKt.busFlow$1.$1$1.$1 var3 = new BusFlowKt.busFlow$1.$1$1.$1(this.$$this$callbackFlow, this.$producer, $completion);
                var3.L$0 = value;
                return var3;
@@ -327,7 +325,8 @@ public final class BusFlowKt {
             this.$mixin = $mixin;
          }
 
-         public final void invoke() {
+         // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+         public final Unit invoke() {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
@@ -338,6 +337,7 @@ public final class BusFlowKt {
                int $i$a$$forEach$BusFlowKt$busFlow$1$2$1 = 0;
                var2.unsubscribeAll(it);
             }
+            return Unit.INSTANCE;
          }
       }
    }
@@ -400,7 +400,7 @@ public final class BusFlowKt {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          BusFlowKt.busFlow$2 var3 = new BusFlowKt.busFlow$2(this.$this_busFlow, this.$dp, $completion);
          var3.L$0 = value;
          return var3;
@@ -428,75 +428,14 @@ public final class BusFlowKt {
             this.$context = $context;
          }
 
-         public final void invoke(@Nullable T dpVal) {
+         // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+         public final Unit invoke(@Nullable T dpVal) {
             KotlinBruecke.BuildersKt_launch$default(
-               this.$$this$callbackFlow, this.$context, null, new BusFlowKt.busFlow$2.$1.$1(this.$$this$callbackFlow, dpVal, null), 2, null
+               this.$$this$callbackFlow, this.$context, null, new BusFlowKt$busFlow$2$$1$$1(this.$$this$callbackFlow, dpVal, null), 2, null
             );
+            return Unit.INSTANCE;
          }
 
-         @DebugMetadata(
-            f = "BusFlow.kt",
-            l = 43,
-            i = {},
-            s = {},
-            n = {},
-            m = "invokeSuspend",
-            c = "com.bosch.ebike.diagnostic.common.bus.legacy.BusFlowKt$busFlow$2$1$1"
-         )
-         @Metadata(
-            mv = {1, 7, 1},
-            k = 3,
-            xi = 48,
-            d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u0003H\u008a@",
-            d2 = {"<anonymous>", "", "T", "Lkotlinx/coroutines/CoroutineScope;"}
-         )
-         static final class $1<T> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            int label;
-            final ProducerScope<T> $$this$callbackFlow;
-            final T $dpVal;
-
-            $1(ProducerScope $$this$callbackFlow, Object $dpVal, Continuation $completion) {
-               super(2, $completion);
-               this.$$this$callbackFlow = $$this$callbackFlow;
-               this.$dpVal = (T)$dpVal;
-            }
-
-            @Nullable
-            @Override
-            public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               switch (this.label) {
-                  case 0:
-                     ResultKt.throwOnFailure($result);
-                     ProducerScope var10000 = this.$$this$callbackFlow;
-                     Object var10001 = this.$dpVal;
-                     Continuation var10002 = this;
-                     this.label = 1;
-                     if (var10000.send(var10001, var10002) == var2) {
-                        return var2;
-                     }
-                     break;
-                  case 1:
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  default:
-                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-               }
-
-               return Unit.INSTANCE;
-            }
-
-            @NotNull
-            @Override
-            public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new BusFlowKt.busFlow$2.$1.$1(this.$$this$callbackFlow, this.$dpVal, $completion);
-            }
-
-            @Nullable
-            public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BusFlowKt.busFlow$2.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
-            }
-         }
       }
 
       @Metadata(
@@ -516,7 +455,8 @@ public final class BusFlowKt {
             this.$mixin = $mixin;
          }
 
-         public final void invoke() {
+         // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+         public final Unit invoke() {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
@@ -527,6 +467,7 @@ public final class BusFlowKt {
                int $i$a$$forEach$BusFlowKt$busFlow$2$2$1 = 0;
                var2.unsubscribeAll(it);
             }
+            return Unit.INSTANCE;
          }
       }
    }

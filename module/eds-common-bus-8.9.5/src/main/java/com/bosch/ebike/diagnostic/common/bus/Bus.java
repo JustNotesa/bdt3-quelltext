@@ -276,7 +276,8 @@ public final class Bus {
             int $i$f$fold = 0;
             Object accumulator$iv = initial$iv;
 
-            for (Object element$iv : $this$fold$iv) {
+            for (java.util.Iterator element$iv$it = $this$fold$iv.iterator(); element$iv$it.hasNext(); ) {
+               Object element$iv = (Object)element$iv$it.next();
                URI uri = (URI)element$iv;
                Participant acc = (Participant)accumulator$iv;
                int $i$a$$fold$Bus$getHandler$2$2 = 0;
@@ -311,6 +312,7 @@ public final class Bus {
 
       Either handler;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          Participant handlerx = this.getHandler(m.getBaseAddress());
          Either var12;
          if (handlerx != null) {
@@ -358,8 +360,8 @@ public final class Bus {
       CompletableFuture result = new CompletableFuture();
 
       try {
-         Future future = this.taskExecutor.submit(Bus::rpcAsync$lambda$8);
-         result.whenComplete(Bus::rpcAsync$lambda$9);
+         Future future = this.taskExecutor.submit(() -> Bus.rpcAsync$lambda$8(result, callback, this, m, arg));
+         result.whenComplete((var2, error) -> Bus.rpcAsync$lambda$9(m, future, var2, (Throwable)error));
       } catch (RejectedExecutionException e) {
          LOGGER.error("Error calling {} asynchronously, ExecutorService rejected execution!", m);
       }
@@ -373,7 +375,7 @@ public final class Bus {
    ) {
       Intrinsics.checkNotNullParameter(m, "m");
       Intrinsics.checkNotNullParameter(callback, "callback");
-      return this.rpcAsync(m, arg, (Function1<? super Either<ErrorResult, ReturnType>, ? extends Unit>)(new Bus.rpcAsync$2<>(callback)));
+      return this.rpcAsync(m, arg, new Bus.rpcAsync$2<ReturnType>(callback));
    }
 
    @NotNull
@@ -483,8 +485,8 @@ public final class Bus {
       Intrinsics.checkNotNullParameter(d, "d");
       Intrinsics.checkNotNullParameter(f, "f");
       Object oldValue = this.read(d);
-      Object newValue = f.invoke(oldValue);
-      this.write(d, newValue);
+      Object newValue = f.invoke((T)oldValue);
+      this.write(d, (T)newValue);
       return TuplesKt.to((T)oldValue, (T)newValue);
    }
 
@@ -577,7 +579,11 @@ public final class Bus {
       @Nullable
       public final URI invoke(@NotNull URI it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         return Intrinsics.areEqual(it, new URI("/")) ? null : it.resolve("..");
+         try {
+            return Intrinsics.areEqual(it, new URI("/")) ? null : it.resolve("..");
+         } catch (java.net.URISyntaxException $e) {
+            throw Bus.<RuntimeException>$sneakyThrow($e);
+         }
       }
    }
 
@@ -605,9 +611,11 @@ public final class Bus {
          this.$callback = $callback;
       }
 
-      public final void invoke(@NotNull Either<ErrorResult, ReturnType> it) {
+      // Original: void invoke(..) + Brücke Object invoke(..) -> Unit; in Java eine Methode
+      public final Unit invoke(@NotNull Either<ErrorResult, ReturnType> it) {
          Intrinsics.checkNotNullParameter(it, "it");
          this.$callback.accept(it);
+         return Unit.INSTANCE;
       }
    }
 
@@ -640,5 +648,9 @@ public final class Bus {
          Intrinsics.checkNotNullParameter(it, "it");
          return it;
       }
+   }
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

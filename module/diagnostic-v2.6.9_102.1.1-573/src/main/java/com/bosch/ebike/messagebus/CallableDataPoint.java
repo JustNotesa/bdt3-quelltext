@@ -142,7 +142,7 @@ public interface CallableDataPoint<A, R> extends DataPoint<R> {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new CallableDataPoint.callFuture$1(this.this$0, this.$value, $completion);
       }
 

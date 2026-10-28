@@ -43,18 +43,16 @@ public class ErrorDialogPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
       vm.idProperty().set("errorDialogPopup");
       vm.closeActionProperty().setValue(() -> this.close(null));
       vm.addPrimaryButton(sharedProperties.getTextProperty().ok(), vm.closeActionProperty().get(), "btnOk");
-      switch (type) {
-         case ErrorDialogType.TicketNotFoundIbd ignored:
+      java.util.Objects.requireNonNull(type);
+      if (type instanceof ErrorDialogType.TicketNotFoundIbd ignored) {
             vm.getIcons().add(BdIcon.ALERT_WARNING_FILLED);
             vm.titleTextProperty().bind(texts.titleRequestedNumberNotExist());
             vm.descriptionTextProperty().bind(texts.descriptionRequestedNumberNotExist());
-            break;
-         case ErrorDialogType.TicketNotFoundOem ignored:
+      } else if (type instanceof ErrorDialogType.TicketNotFoundOem ignored) {
             vm.getIcons().add(BdIcon.ALERT_WARNING_FILLED);
             vm.titleTextProperty().bind(texts.titleRequestedNumberNotExist());
             vm.descriptionTextProperty().bind(texts.descriptionRequestedNumberNotExistOem());
-            break;
-         case ErrorDialogType.TicketNotProcessed ticketNotProcessed:
+      } else if (type instanceof ErrorDialogType.TicketNotProcessed ticketNotProcessed) {
             vm.getIcons().add(BdIcon.ALERT_WARNING_FILLED);
             vm.titleTextProperty().bind(texts.titleRequestedNumberNotProcessed());
             vm.descriptionTextProperty()
@@ -64,8 +62,7 @@ public class ErrorDialogPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
                      texts.descriptionRequestedNumberNotProcessed()
                   )
                );
-            break;
-         case ErrorDialogType.TicketRejected ticketRejected:
+      } else if (type instanceof ErrorDialogType.TicketRejected ticketRejected) {
             vm.getIcons().add(BdIcon.THUMB_DOWN);
             vm.titleTextProperty().bind(texts.titleRequestRejected());
             String reason = ticketRejected.reason();
@@ -82,14 +79,12 @@ public class ErrorDialogPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
             }
 
             vm.descriptionTextProperty().bind(title);
-            break;
-         case ErrorDialogType.CrUnknownError ignored:
+      } else if (type instanceof ErrorDialogType.CrUnknownError ignored) {
             vm.getIcons().add(BdIcon.DENIED);
             vm.iconColorProperty().setValue(BdColor.ERROR);
             vm.titleTextProperty().bind(crTexts.errorLoadingIbdConfigHeadline());
             vm.descriptionTextProperty().bind(crTexts.errorLoadingIbdConfigDescription());
-            break;
-         case ErrorDialogType.CrNoValidEbikeInfo crNoValidEbikeInfo:
+      } else if (type instanceof ErrorDialogType.CrNoValidEbikeInfo crNoValidEbikeInfo) {
             this.getView().setId("submitAttachmentTransferFailedView");
             vm.getIcons().add(BdIcon.DENIED);
             vm.iconColorProperty().setValue(BdColor.ERROR);
@@ -99,28 +94,24 @@ public class ErrorDialogPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
                LOGGER.debug("Failed to transfer the attachment for a service case");
                this.close(null);
             });
-            break;
-         case ErrorDialogType.CrIbdLoadingError crIbdLoadingError:
+      } else if (type instanceof ErrorDialogType.CrIbdLoadingError crIbdLoadingError) {
             vm.getIcons().add(BdIcon.DENIED);
             vm.iconColorProperty().setValue(BdColor.ERROR);
             vm.titleTextProperty().bind(crTexts.errorLoadingIbdConfigHeadline());
             vm.descriptionTextProperty().setValue(crIbdLoadingError.errorDescription());
             this.prefHeightProperty().unbind();
             this.prefHeightProperty().set(400.0);
-            break;
-         case ErrorDialogType.DeleteBrand ignored:
+      } else if (type instanceof ErrorDialogType.DeleteBrand ignored) {
             vm.getIcons().add(BdIcon.DENIED);
             vm.iconColorProperty().setValue(BdColor.ERROR);
             vm.titleTextProperty().bind(deleteBrandTexts.title());
             vm.descriptionTextProperty().bind(deleteBrandTexts.description());
-            break;
-         case ErrorDialogType.BlockedHsmDongle blockedHsmDongle:
+      } else if (type instanceof ErrorDialogType.BlockedHsmDongle blockedHsmDongle) {
             vm.getIcons().add(BdIcon.DENIED);
             vm.iconColorProperty().setValue(BdColor.ERROR);
             vm.titleTextProperty().bind(blockedHsmDongleTexts.title());
             vm.descriptionTextProperty().bind(blockedHsmDongleTexts.description());
-            break;
-         default:
+      } else {
             throw new IncompatibleClassChangeError();
       }
    }

@@ -192,7 +192,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    @Override
    protected void doInit() {
-      this.getChannel(McspChannel.CONTROL).addReceiver(this, McspServiceImpl::doInit$lambda$0);
+      this.getChannel(McspChannel.CONTROL).addReceiver(this, data -> McspServiceImpl.doInit$lambda$0(this, data));
       this.getChannel(McspChannel.MESSAGE_BUS);
       this.getChannel(McspChannel.LBTP);
       this.initUsbAndListDevices();
@@ -235,7 +235,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    private final McspDataChannelImpl getChannel(McspChannel channel) {
       boolean isFlowControlEnabledByDefault = channel != McspChannel.CONTROL;
-      Object var10000 = this.channels.computeIfAbsent(channel, McspServiceImpl::getChannel$lambda$1);
+      Object var10000 = this.channels.computeIfAbsent(channel, it -> McspServiceImpl.getChannel$lambda$1(channel, isFlowControlEnabledByDefault, it));
       Intrinsics.checkNotNullExpressionValue(var10000, "channels.computeIfAbsent\u2026olEnabledByDefault)\n    }");
       return (McspDataChannelImpl)var10000;
    }
@@ -280,7 +280,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       if (this.getState().getInitialCommandsReceived() && this.getState().getUsbVersionCompatible()) {
          boolean result = this.channels.values().stream().anyMatch(McspServiceImpl::anyChannelHasWriteRequestAndCapacity$lambda$3);
          if (result) {
-            LOGGER.debug("channels with data: {}", ByteUtils.lazyString(McspServiceImpl::anyChannelHasWriteRequestAndCapacity$lambda$5));
+            LOGGER.debug("channels with data: {}", ByteUtils.lazyString(() -> McspServiceImpl.anyChannelHasWriteRequestAndCapacity$lambda$5(this)));
          }
 
          return result;
@@ -334,7 +334,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       this.setUsbCommunicator(var10001);
       this.getUsbCommunicator().init();
       FlowKt.launchIn(FlowKt.onEach(this.usbControl.getUsbEvent(), new McspServiceImpl.initUsbAndListDevices$1(this, null)), this.getScope());
-      this.usbControl.getUsbDevices(DeviceType.BRC).handle(EitherUtils.log(LOGGER), McspServiceImpl::initUsbAndListDevices$lambda$8);
+      this.usbControl.getUsbDevices(DeviceType.BRC).handle(EitherUtils.log(LOGGER), devices -> McspServiceImpl.initUsbAndListDevices$lambda$8(this, devices));
    }
 
    private final void handleMcspMessage(byte[] data) {
@@ -357,7 +357,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
          McspDataChannelImpl channel = this.getChannel(var5);
          channel.setFlowControlEnabled(true);
          channel.increaseTransmitWindow(((McspCommand.AdvanceTransmitWindow)command).getAdvance());
-         LOGGER.debug("Channel {} now has capacity {}", ByteUtils.lazyString(McspServiceImpl::handleMcspMessage$lambda$9), channel.getTransmitWindow());
+         LOGGER.debug("Channel {} now has capacity {}", ByteUtils.lazyString(() -> McspServiceImpl.handleMcspMessage$lambda$9(channel)), channel.getTransmitWindow());
       }
    }
 
@@ -379,7 +379,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
          List mcspConfigCommands = CollectionsKt.listOf(var3);
          this.getChannel(McspChannel.MESSAGE_BUS).increaseReceiveWindow(receiveTransmitWindow);
          this.getChannel(McspChannel.LBTP).increaseReceiveWindow(receiveTransmitWindow);
-         mcspConfigCommands.stream().map(McspServiceImpl::checkForInitialConnect$lambda$10).forEach(McspServiceImpl::checkForInitialConnect$lambda$11);
+         mcspConfigCommands.stream().map(it -> McspServiceImpl.checkForInitialConnect$lambda$10(it)).forEach(data -> McspServiceImpl.checkForInitialConnect$lambda$11(this, data));
       }
    }
 
@@ -455,7 +455,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    private static final void initUsbAndListDevices$lambda$8(McspServiceImpl this$0, Stream devices) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      devices.map(McspServiceImpl::initUsbAndListDevices$lambda$8$lambda$6).forEach(McspServiceImpl::initUsbAndListDevices$lambda$8$lambda$7);
+      devices.map(it -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$6(it)).forEach(usbEventData -> McspServiceImpl.initUsbAndListDevices$lambda$8$lambda$7(this, usbEventData));
    }
 
    private static final String handleMcspMessage$lambda$9(McspDataChannelImpl $channel) {
@@ -565,7 +565,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          McspServiceImpl.initUsbAndListDevices$1 var3 = new McspServiceImpl.initUsbAndListDevices$1(this.this$0, $completion);
          var3.L$0 = value;
          return var3;

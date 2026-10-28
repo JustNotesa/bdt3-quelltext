@@ -261,7 +261,7 @@ public final class MigrationScripts {
       String[] var11 = new String[]{s1, s2, s3, s4, s5, s6};
       List var18 = CollectionsKt.listOf(var11);
       Class[] var12 = new Class[]{AssistMode.class, Bootloader.class, Firmware.class, Gear.class, Product.class, SpeedRegion.class};
-      return new MigrationAction.SimpleMigration(newVersion, var18, SetsKt.setOf(var12));
+      return new MigrationAction.SimpleMigration(newVersion, var18, (Set)(SetsKt.setOf(var12)));
    }
 
    private final MigrationAction get6to7Script() {
@@ -391,7 +391,7 @@ public final class MigrationScripts {
    private final MigrationAction get14to15Script() {
       int newVersion = 15;
       Class[] var2 = new Class[]{LogEntry.class, ManufactureData.class, ManufactureConfiguration.class, ManufactureComponent.class};
-      return new MigrationAction.AutoReCreateTable(newVersion, SetsKt.setOf(var2), SetsKt.setOf("logentry"));
+      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(var2)), SetsKt.setOf("logentry"));
    }
 
    private final MigrationAction get15to16Script(DatabaseDialect dbDialect, Dialect dialect, DdlTypeRegistry typeRegistry) {
@@ -464,7 +464,7 @@ public final class MigrationScripts {
 
    private final MigrationAction get19to20Script(DdlTypeRegistry ddlTypeRegistry) {
       Class[] var2 = new Class[]{ConfigurationFolderData.class, ConfigurationData.class};
-      return new MigrationAction.InteractiveMigration(20, SetsKt.setOf(var2), new MigrationScripts.get19to20Script$1(ddlTypeRegistry));
+      return new MigrationAction.InteractiveMigration(20, (Set)(SetsKt.setOf(var2)), new MigrationScripts.get19to20Script$1(ddlTypeRegistry));
    }
 
    private final MigrationAction get20to21Script() {
@@ -517,7 +517,7 @@ public final class MigrationScripts {
          String[] var12 = new String[]{addConfigStatus, addConfigIbd, addManlogStatus, addManlogIbd};
          List var18 = CollectionsKt.listOf(var12);
          Class[] var14 = new Class[]{ConfigurationData.class, ManufactureConfiguration.class, ManufactureData.class};
-         return new MigrationAction.SimpleMigration(newVersion, var18, SetsKt.setOf(var14));
+         return new MigrationAction.SimpleMigration(newVersion, var18, (Set)(SetsKt.setOf(var14)));
       }
    }
 
@@ -745,7 +745,7 @@ public final class MigrationScripts {
          FrontBrakeHoseLengthMasterCylinderControlUnit.class,
          FrontBrakeHoseLengthControlUnitWheelCaliper.class
       };
-      return new MigrationAction.AutoReCreateTable(newVersion, SetsKt.setOf(var2), SetsKt.emptySet());
+      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(var2)), SetsKt.emptySet());
    }
 
    private final MigrationAction get29to30Script() {
@@ -797,7 +797,7 @@ public final class MigrationScripts {
    public final DdlTypeRegistry getDdlTypeRegistry$eds_domain_persistence(@NotNull Dialect dialect) {
       Intrinsics.checkNotNullParameter(dialect, "dialect");
       TypeConfiguration typeMap = new TypeConfiguration();
-      dialect.contributeTypes(MigrationScripts::getDdlTypeRegistry$lambda$6, null);
+      dialect.contributeTypes(() -> MigrationScripts.getDdlTypeRegistry$lambda$6(typeMap), null);
       DdlTypeRegistry var10000 = typeMap.getDdlTypeRegistry();
       Intrinsics.checkNotNullExpressionValue(var10000, "typeMap.ddlTypeRegistry");
       return var10000;

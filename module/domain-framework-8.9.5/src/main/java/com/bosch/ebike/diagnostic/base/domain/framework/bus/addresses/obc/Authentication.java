@@ -45,7 +45,7 @@ public final class Authentication extends AddressBook {
    @NotNull
    public static final Authentication INSTANCE = new Authentication();
    @NotNull
-   private static final URI address = new URI("/Authentication/");
+   private static final URI address = uri$init("/Authentication/");
 
    private Authentication() {
    }
@@ -324,7 +324,7 @@ public final class Authentication extends AddressBook {
 
       @Override
       public int hashCode() {
-         byte var10000 = this.storeCredentials;
+         byte var10000 = (byte)(this.storeCredentials ? 1 : 0);
          if (this.storeCredentials) {
             var10000 = 1;
          }
@@ -433,7 +433,7 @@ public final class Authentication extends AddressBook {
 
       @Override
       public int hashCode() {
-         byte var10000 = this.doLogoutInBrowser;
+         byte var10000 = (byte)(this.doLogoutInBrowser ? 1 : 0);
          if (this.doLogoutInBrowser) {
             var10000 = 1;
          }
@@ -622,5 +622,19 @@ public final class Authentication extends AddressBook {
             super(null);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

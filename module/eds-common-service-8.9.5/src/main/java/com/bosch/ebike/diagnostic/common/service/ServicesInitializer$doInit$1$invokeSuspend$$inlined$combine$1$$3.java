@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$1$$3
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends ErrorResult>>, List<? extends ErrorResult>[], Continuation<? super Unit>, Object> {
+   implements Function3<Object, Object, Object, Object> { // generisch im Original anders
    int label;
    private Object L$0;
    Object L$1;
@@ -90,5 +90,11 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$1
       var4.L$0 = p1;
       var4.L$1 = p2;
       return var4.invokeSuspend(Unit.INSTANCE);
+   }
+
+   // Brücke wie im Original-Bytecode
+   @Override
+   public Object invoke(Object p1, Object p2, Object p3) {
+      return this.invoke((FlowCollector<? super List<? extends ErrorResult>>)p1, (Object[])p2, (Continuation<? super Unit>)p3);
    }
 }

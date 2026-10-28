@@ -148,7 +148,8 @@ public abstract class ComponentMessageBusWrapper {
    @NotNull
    public abstract CallableDataPoint<ExecuteInformationManagerCommandParameters, ExecuteInformationManagerCommandReturn> getExecuteInformationManagerCommandSp();
 
-   public static final Logger access$getLOGGER$cp() {
+   // final entfernt: Java verbietet das Verdecken finaler statischer Methoden (JVM erlaubt es)
+   public static Logger access$getLOGGER$cp() {
       return LOGGER;
    }
 

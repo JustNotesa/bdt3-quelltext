@@ -53,7 +53,7 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
          var10001 = null;
       }
 
-      this.afterInitialization(var10001, ConfigurationContainerParticipant::doInit$lambda$0);
+      this.afterInitialization(var10001, () -> ConfigurationContainerParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(ConfigurationContainerParticipant this$0) {

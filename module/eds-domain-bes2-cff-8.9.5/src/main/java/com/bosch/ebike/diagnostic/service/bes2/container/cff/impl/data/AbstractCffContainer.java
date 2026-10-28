@@ -62,6 +62,11 @@ public abstract class AbstractCffContainer implements CffContainer {
    @NotNull
    private final Path filePath;
    private static final Logger LOGGER = LoggerFactory.getLogger(AbstractCffContainer.class);
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
    @NotNull
    private static final String UNIFORM = "Uniform";
 
@@ -80,7 +85,7 @@ public abstract class AbstractCffContainer implements CffContainer {
 
       Either var2;
       try {
-         Object var5 = this.zipFileHelper.withZipFileSystem(this.filePath, AbstractCffContainer::openContainer$lambda$0);
+         Object var5 = this.zipFileHelper.withZipFileSystem(this.filePath, lp$0 -> AbstractCffContainer.openContainer$lambda$0(actions, (java.nio.file.FileSystem)lp$0));
          Intrinsics.checkNotNullExpressionValue(var5, "{\n      zipFileHelper.wi\u2026ctions(it))\n      }\n    }");
          var2 = (Either)var5;
       } catch (Exception e) {
@@ -99,7 +104,13 @@ public abstract class AbstractCffContainer implements CffContainer {
       Intrinsics.checkNotNullParameter(fs, "fs");
       Intrinsics.checkNotNullParameter(info, "info");
       Path path = fs.getPath(info.getFileName());
-      byte[] bytesRaw = Files.readAllBytes(path);
+      byte[] bytesRaw;
+      try {
+         bytesRaw = Files.readAllBytes(path);
+      } catch (java.io.IOException $e) {
+         // Kotlin: geprüfte Ausnahme unverändert weiterwerfen
+         throw AbstractCffContainer.<RuntimeException>sneakyThrow($e);
+      }
       if (Intrinsics.areEqual(info.getCryptoInfo().getKeyId(), UNIFORM)) {
          CffCrypto var10000 = CffCrypto.INSTANCE;
          Intrinsics.checkNotNullExpressionValue(bytesRaw, "bytesRaw");

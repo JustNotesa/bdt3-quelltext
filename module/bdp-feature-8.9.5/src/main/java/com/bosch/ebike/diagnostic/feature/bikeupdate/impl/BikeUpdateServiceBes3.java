@@ -143,6 +143,23 @@ import org.slf4j.LoggerFactory;
    }
 )
 public final class BikeUpdateServiceBes3 extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
+         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final BikeUpdateServiceBes3.Companion Companion = new BikeUpdateServiceBes3.Companion(null);
    @NotNull
@@ -232,7 +249,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Map $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
       int $i$f$forEach = 0;
 
-      for (Entry element$iv$iv$iv : $this$forEach$iv$iv$iv.entrySet()) {
+      for (Entry element$iv$iv$iv : ((Map<?, ?>)$this$forEach$iv$iv$iv).entrySet()) {
          Entry element$iv$iv = element$iv$iv$iv;
          int $i$a$$forEach$MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
          Entry var15 = element$iv$iv;
@@ -279,8 +296,8 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Either var7;
       try {
          int $i$a$$safe$BikeUpdateServiceBes3$startTransfer$1 = 0;
-         Either var13 = ((Either)allUpdateFiles.stream().map(BikeUpdateServiceBes3::startTransfer$lambda$9$lambda$5).collect(EitherUtils.setCollectDirect()))
-            .andThen(BikeUpdateServiceBes3::startTransfer$lambda$9$lambda$8);
+         Either var13 = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
+            .andThen(($a0) -> startTransfer$lambda$9$lambda$8(this, involvedComponents, forceFlash, (Set)$a0));
          Intrinsics.checkNotNullExpressionValue(var13, "allUpdateFiles.stream().\u2026ght { it.progress }\n    }");
          var7 = var13;
       } catch (InterruptedException e$iv) {
@@ -355,7 +372,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
    private static final Either startTransfer$lambda$9$lambda$5(BikeUpdateServiceBes3 this$0, Path it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return this$0.fixName(it).andThen(BikeUpdateServiceBes3::startTransfer$lambda$9$lambda$5$lambda$4);
+      return this$0.fixName(it).andThen(($a0) -> startTransfer$lambda$9$lambda$5$lambda$4(this$0, it, (String)$a0));
    }
 
    private static final SubscribableProgress startTransfer$lambda$9$lambda$8$lambda$7(Bes3BikeUpdate it) {
@@ -467,7 +484,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
    )
    static final class getUpdateStatus$1
       extends SuspendLambda
-      implements Function3<SoftwareUpdateStatus, Pair<? extends BikeUpdateResult, ? extends Double>, Continuation<? super BikeUpdateProgress>, Object> {
+      implements Function3<SoftwareUpdateStatus, Pair<BikeUpdateResult, Double>, Continuation<? super BikeUpdateProgress>, Object> {
       int label;
       Object L$0;
       Object L$1;
@@ -572,7 +589,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             this.$bes3BikeUpdate, this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -602,7 +619,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                BikeUpdateServiceBes3.access$getScope(this.this$0),
                null,
                null,
-               new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1(this.$$this$callbackFlow, it, null),
+               new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1(this.$$this$callbackFlow, it, null),
                3,
                null
             );
@@ -624,12 +641,12 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
             d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
          )
-         static final class $1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+         static final class $1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
             int label;
             final ProducerScope<Double> $$this$callbackFlow;
             final double $it;
 
-            $1(ProducerScope $$this$callbackFlow, double $it, Continuation $completion) {
+            $1$1(ProducerScope $$this$callbackFlow, double $it, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
                this.$it = $it;
@@ -663,12 +680,12 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1(this.$$this$callbackFlow, this.$it, $completion);
+               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1(this.$$this$callbackFlow, this.$it, $completion);
             }
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -750,7 +767,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             this.$bes3BikeUpdate, this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable
@@ -765,7 +782,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n\u00a2\u0006\u0004\b\u0005\u0010\u0006",
          d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Boolean;)V"}
       )
-      static final class $1<T> implements Consumer {
+      static final class $1<T> implements Consumer<Boolean> {
          final Bes3BikeUpdate $bes3BikeUpdate;
          final BikeUpdateServiceBes3 this$0;
          final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
@@ -783,7 +800,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                   BikeUpdateServiceBes3.access$getScope(this.this$0),
                   null,
                   null,
-                  new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1(this.$$this$callbackFlow, null),
+                  new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1(this.$$this$callbackFlow, null),
                   3,
                   null
                );
@@ -806,11 +823,11 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
             d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
          )
-         static final class $1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+         static final class $1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
             int label;
             final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
 
-            $1(ProducerScope $$this$callbackFlow, Continuation $completion) {
+            $1$1(ProducerScope $$this$callbackFlow, Continuation $completion) {
                super(2, $completion);
                this.$$this$callbackFlow = $$this$callbackFlow;
             }
@@ -843,12 +860,12 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1(this.$$this$callbackFlow, $completion);
+               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1(this.$$this$callbackFlow, $completion);
             }
 
             @Nullable
             public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
-               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+               return ((BikeUpdateServiceBes3.overallProgress$1$1$state$1.$1.$1$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
             }
          }
       }
@@ -860,7 +877,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n\u00a2\u0006\u0002\b\u0005",
          d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;", "kotlin.jvm.PlatformType", "accept"}
       )
-      static final class $2<T> implements Consumer {
+      static final class $2<T> implements Consumer<ErrorResult> {
          final BikeUpdateServiceBes3 this$0;
          final ProducerScope<BikeUpdateResult> $$this$callbackFlow;
 
@@ -942,7 +959,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             @NotNull
             @Override
             public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               return new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1(this.$$this$callbackFlow, this.this$0, this.$it, $completion);
+               return (Continuation<Unit>)(Object)new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2.$1(this.$$this$callbackFlow, this.this$0, this.$it, $completion);
             }
 
             @Nullable

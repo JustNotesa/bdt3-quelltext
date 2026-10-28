@@ -87,6 +87,17 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInfo {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.values().length];
+         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FIRMWARE.ordinal()] = 1;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final IbdUpdateReleaseSetBes2 releaseSet;
    @NotNull
@@ -103,7 +114,7 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
       Intrinsics.checkNotNullParameter(releaseSet, "releaseSet");
       Intrinsics.checkNotNullParameter(bikeInfos, "bikeInfos");
       this.releaseSet = releaseSet;
-      this.bikeInfos = bikeInfos;
+      this.bikeInfos = (List)bikeInfos;
       this.requestedApplication = requestedApplication;
       this.generation = BikeGenerationStatic.BES2;
    }
@@ -308,7 +319,7 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
 
    @NotNull
    @Override
-   public List<IbdUpdateComponentIdBes2> getConsideredComponents() {
+   public List getConsideredComponents() {
       Iterable $this$map$iv = this.bikeInfos;
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;

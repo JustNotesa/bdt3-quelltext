@@ -78,7 +78,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       @Named("CoroutineScope_DefaultScope") CoroutineScope scope, @Assisted Function0<? extends List<? extends BikeStateImpl<?, ?>>> getAllDataPoints
    ) {
       this.scope = scope;
-      this.getAllDataPoints = getAllDataPoints;
+      this.getAllDataPoints = (Function0)getAllDataPoints;
       this.state = DataPointCacheManagerImpl.State.Companion.getInitial();
    }
 
@@ -181,7 +181,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
             var10000 = (Collection)$this$filter$iv;
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = (Collection)AwaitKt.awaitAll(var10000, $continuation);
+            var10000 = AwaitKt.awaitAll((Collection)var10000, (Continuation)$continuation);
             if (var10000 == var16) {
                return var16;
             }
@@ -195,7 +195,7 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      List cachedDataPoints = CollectionsKt.filterNotNull(var10000);
+      List cachedDataPoints = CollectionsKt.filterNotNull((Iterable)var10000);
       this.state.setUncachedDataPoints(SetsKt.minus(this.state.getUncachedDataPoints(), CollectionsKt.toSet(cachedDataPoints)));
       return Unit.INSTANCE;
    }
@@ -397,12 +397,12 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return ((Either)var10000).mapRight(DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1::invokeSuspend$lambda$0).orElse(null);
+         return ((Either)var10000).mapRight(lp$0 -> DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1.invokeSuspend$lambda$0(this.$dp, lp$0)).orElse(null);
       }
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1(this.$dp, $completion);
       }
 

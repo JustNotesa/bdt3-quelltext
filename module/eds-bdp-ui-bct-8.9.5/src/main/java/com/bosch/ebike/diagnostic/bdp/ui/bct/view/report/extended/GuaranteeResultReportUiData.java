@@ -217,7 +217,7 @@ public final class GuaranteeResultReportUiData {
 
    @NotNull
    public final Pair<StringBinding, CalloutType> getGuaranteeAssessment() {
-      return this.guaranteeAssessment;
+      return (Pair<StringBinding, CalloutType>)(Object)this.guaranteeAssessment;
    }
 
    public final void setGuaranteeAssessment(@NotNull Pair<? extends StringBinding, ? extends CalloutType> $set$$$) {
@@ -237,7 +237,7 @@ public final class GuaranteeResultReportUiData {
 
    @NotNull
    public final Pair<StringBinding, CalloutType> getCapacityTestAssessment() {
-      return this.capacityTestAssessment;
+      return (Pair<StringBinding, CalloutType>)(Object)this.capacityTestAssessment;
    }
 
    public final void setCapacityTestAssessment(@NotNull Pair<? extends StringBinding, ? extends CalloutType> $set$$$) {
@@ -287,7 +287,7 @@ public final class GuaranteeResultReportUiData {
 
    @NotNull
    public final Pair<StringBinding, CalloutType> component9() {
-      return this.guaranteeAssessment;
+      return (Pair<StringBinding, CalloutType>)(Object)this.guaranteeAssessment;
    }
 
    @NotNull
@@ -297,7 +297,7 @@ public final class GuaranteeResultReportUiData {
 
    @NotNull
    public final Pair<StringBinding, CalloutType> component11() {
-      return this.capacityTestAssessment;
+      return (Pair<StringBinding, CalloutType>)(Object)this.capacityTestAssessment;
    }
 
    @NotNull

@@ -81,7 +81,7 @@ public class SubscribableProgress {
    }
 
    public static SubscribableProgress chainDirect(List<SubscribableProgress> progresses) {
-      return chain(progresses.stream().map(it -> () -> it).collect(Collectors.toList()));
+      return chain(progresses.stream().map(it -> (Supplier<SubscribableProgress>)(() -> it)).collect(Collectors.toList()));
    }
 
    public static SubscribableProgress chain(List<Supplier<SubscribableProgress>> progresses) {

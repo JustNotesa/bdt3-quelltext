@@ -39,7 +39,7 @@ public final class BdpVersion extends AddressBook {
    @NotNull
    public static final BdpVersion INSTANCE = new BdpVersion();
    @NotNull
-   private static final URI address = new URI("/BdpVersion/");
+   private static final URI address = uri$init("/BdpVersion/");
 
    private BdpVersion() {
    }
@@ -233,7 +233,7 @@ public final class BdpVersion extends AddressBook {
          result = result * 31 + this.roleIdentifier.hashCode();
          result = result * 31 + this.bikeGeneration.hashCode();
          int var10000 = result * 31;
-         byte var10001 = this.updatesAllowed;
+         byte var10001 = (byte)(this.updatesAllowed ? 1 : 0);
          if (this.updatesAllowed) {
             var10001 = 1;
          }
@@ -751,5 +751,19 @@ public final class BdpVersion extends AddressBook {
             super(null);
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static java.net.URI uri$init(String uri) {
+      try {
+         return new java.net.URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

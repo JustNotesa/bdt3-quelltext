@@ -215,9 +215,14 @@ public final class Components {
       private static final String Identifier = "antiLockBrakeSystem";
 
       private AntiLockBrakeSystem() {
+         super(init$args$0());
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+      private static <T> T init$args$0() {
          URI var10001 = Bike.INSTANCE.getMethods().getGetAntiLockBrakeSystem();
          Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetAntiLockBrakeSystem");
-         super(var10001);
+         return (T)(var10001);
       }
 
       @NotNull
@@ -379,7 +384,7 @@ public final class Components {
             this.PartNumber = super.getPartNumber();
             this.IsSampleSoftware = super.getIsSampleSoftware();
             this.AbsMode = new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.AbsMode$1(c);
-            this.AvailableAbsModes = new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.AvailableAbsModes$1(c);
+            this.AvailableAbsModes = (BikeDataPoint)(new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.AvailableAbsModes$1(c));
             this.NumberOfSoftwareUpdates = new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.NumberOfSoftwareUpdates$1(c);
             this.AbsReleasedAfterAssembly = new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.AbsReleasedAfterAssembly$1(c);
             this.RearWheelSpeedSensorAssemblyTest = new Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints.RearWheelSpeedSensorAssemblyTest$1(c);
@@ -2128,9 +2133,14 @@ public final class Components {
       private static final String Identifier = "connectModule";
 
       private ConnectModule() {
+         super(init$args$1());
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+      private static <T> T init$args$1() {
          URI var10001 = Bike.INSTANCE.getMethods().getGetConnectModule();
          Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetConnectModule");
-         super(var10001);
+         return (T)(var10001);
       }
 
       @NotNull
@@ -2678,9 +2688,14 @@ public final class Components {
       private static final Lazy Methods$delegate = LazyKt.lazy(Components.DriveUnit.Methods$2.INSTANCE);
 
       private DriveUnit() {
+         super(init$args$2());
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+      private static <T> T init$args$2() {
          URI var10001 = Bike.INSTANCE.getMethods().getGetDriveUnit();
          Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetDriveUnit");
-         super(var10001);
+         return (T)(var10001);
       }
 
       @NotNull
@@ -3217,7 +3232,7 @@ public final class Components {
             this.FrontAntiLockBrakeSystemAssembled = new Components.DriveUnit.DriveUnitDataPoints.FrontAntiLockBrakeSystemAssembled$1(c);
             this.SpeedManipulationStatus = new Components.DriveUnit.DriveUnitDataPoints.SpeedManipulationStatus$1(c);
             this.DisplayedBikeSpeed = new Components.DriveUnit.DriveUnitDataPoints.DisplayedBikeSpeed$1(c);
-            this.ExtendedBikeSpeed = new Components.DriveUnit.DriveUnitDataPoints.ExtendedBikeSpeed$1(c);
+            this.ExtendedBikeSpeed = (BikeDataPoint)(new Components.DriveUnit.DriveUnitDataPoints.ExtendedBikeSpeed$1(c));
             this.RideStatistics = new Components.DriveUnit.DriveUnitDataPoints.RideStatistics$1(c);
             this.AverageRiderCadence = new Components.DriveUnit.DriveUnitDataPoints.AverageRiderCadence$1(c);
             this.AssistModesInformation = new Components.DriveUnit.DriveUnitDataPoints.AssistModesInformation$1(c);
@@ -6483,9 +6498,14 @@ public final class Components {
       private static final String Identifier = "headUnit";
 
       private HeadUnit() {
+         super(init$args$3());
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+      private static <T> T init$args$3() {
          URI var10001 = Bike.INSTANCE.getMethods().getGetHeadUnit();
          Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetHeadUnit");
-         super(var10001);
+         return (T)(var10001);
       }
 
       @NotNull
@@ -7041,9 +7061,14 @@ public final class Components {
       private static final Lazy Events$delegate = LazyKt.lazy(Components.RemoteControl.Events$2.INSTANCE);
 
       private RemoteControl() {
+         super(init$args$4());
+      }
+
+      // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+      private static <T> T init$args$4() {
          URI var10001 = Bike.INSTANCE.getMethods().getGetRemoteControl();
          Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetRemoteControl");
-         super(var10001);
+         return (T)(var10001);
       }
 
       @NotNull
@@ -7759,8 +7784,8 @@ public final class Components {
             this.TimeZone = new Components.RemoteControl.RemoteControlDataPoints.TimeZone$1(c);
             this.Time = new Components.RemoteControl.RemoteControlDataPoints.Time$1(c);
             this.LastStoredTimeResetNonce = new Components.RemoteControl.RemoteControlDataPoints.LastStoredTimeResetNonce$1(c);
-            this.BleDevices = new Components.RemoteControl.RemoteControlDataPoints.BleDevices$1(c);
-            this.BleCentralDatabase = new Components.RemoteControl.RemoteControlDataPoints.BleCentralDatabase$1(c);
+            this.BleDevices = (DataPoint)(new Components.RemoteControl.RemoteControlDataPoints.BleDevices$1(c));
+            this.BleCentralDatabase = (BikeDataPoint)(new Components.RemoteControl.RemoteControlDataPoints.BleCentralDatabase$1(c));
             this.BleCentralScanFilter = new Components.RemoteControl.RemoteControlDataPoints.BleCentralScanFilter$1(c);
             this.BleCentralScanningEnabled = new Components.RemoteControl.RemoteControlDataPoints.BleCentralScanningEnabled$1(c);
             this.BleCentralGetAvailableDatabaseSlots = new Components.RemoteControl.RemoteControlDataPoints.BleCentralGetAvailableDatabaseSlots$1(c);
@@ -7783,7 +7808,7 @@ public final class Components {
             this.AvailableConfigurationBackupSlots = new Components.RemoteControl.RemoteControlDataPoints.AvailableConfigurationBackupSlots$1(c);
             this.FeaturePropertiesRelease1 = new Components.RemoteControl.RemoteControlDataPoints.FeaturePropertiesRelease1$1(c);
             this.FeaturePropertiesRelease2 = new Components.RemoteControl.RemoteControlDataPoints.FeaturePropertiesRelease2$1(c);
-            this.ConfiguredMiniRemotes = new Components.RemoteControl.RemoteControlDataPoints.ConfiguredMiniRemotes$1(c);
+            this.ConfiguredMiniRemotes = (DataPoint)(new Components.RemoteControl.RemoteControlDataPoints.ConfiguredMiniRemotes$1(c));
             this.RemoteControlStaticFeatureProperties = new Components.RemoteControl.RemoteControlDataPoints.RemoteControlStaticFeatureProperties$1(c);
             this.CanEShiftDeviceInfo = new Components.RemoteControl.RemoteControlDataPoints.CanEShiftDeviceInfo$1(c);
             this.EShiftAvailableAtSomePoint = new Components.RemoteControl.RemoteControlDataPoints.EShiftAvailableAtSomePoint$1(c);

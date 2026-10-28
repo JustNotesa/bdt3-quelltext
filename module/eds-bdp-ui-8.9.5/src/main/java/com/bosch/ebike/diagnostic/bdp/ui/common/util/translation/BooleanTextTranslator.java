@@ -33,6 +33,26 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class BooleanTextTranslator {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.values().length];
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.YES.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.NO.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.ENABLED.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.DISABLED.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.AVAILABLE.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.NOT_AVAILABLE.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.ACTIVE.ordinal()] = 7;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.INACTIVE.ordinal()] = 8;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.OK.ordinal()] = 9;
+         var0[com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BooleanText.NOT_OK.ordinal()] = 10;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final BdPropertiesFactory propertiesFactory;
    @NotNull

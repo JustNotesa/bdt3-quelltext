@@ -77,6 +77,20 @@ import org.slf4j.Logger;
    }
 )
 public final class SoftwareUpdateResultService extends AbstractService implements ISoftwareUpdateResultService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final GenerationService generation;
    @NotNull
@@ -92,11 +106,10 @@ public final class SoftwareUpdateResultService extends AbstractService implement
    public SoftwareUpdateResultService(
       @NotNull GenerationService generation, @NotNull SoftwareUpdateResultSourceBes2 bes2Source, @NotNull SoftwareUpdateResultSourceBes3 bes3Source
    ) {
+      super(CollectionsKt.listOf(new IService[]{generation, bes2Source, bes3Source}));
       Intrinsics.checkNotNullParameter(generation, "generation");
       Intrinsics.checkNotNullParameter(bes2Source, "bes2Source");
       Intrinsics.checkNotNullParameter(bes3Source, "bes3Source");
-      IService[] var4 = new IService[]{generation, bes2Source, bes3Source};
-      super(CollectionsKt.listOf(var4));
       this.generation = generation;
       this.bes2Source = bes2Source;
       this.bes3Source = bes3Source;
@@ -112,7 +125,7 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       return switch (SoftwareUpdateResultService.WhenMappings.$EnumSwitchMapping$0[gen.ordinal()]) {
          case 1 -> this.bes2Source.getBikeIdentifier();
          case 2 -> this.bes3Source.getBikeIdentifier();
-         case 3, 4 -> FlowKt.flowOf((Object)null);
+         case 3, 4 -> FlowKt.flowOf((BikeIdentifier)null);
          default -> throw new NoWhenBranchMatchedException();
       };
    }
@@ -238,7 +251,7 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          SoftwareUpdateResultService.doInit$2 var3 = new SoftwareUpdateResultService.doInit$2(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

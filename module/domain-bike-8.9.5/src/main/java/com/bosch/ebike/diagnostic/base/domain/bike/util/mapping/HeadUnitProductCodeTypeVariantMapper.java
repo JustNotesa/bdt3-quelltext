@@ -25,6 +25,11 @@ public final class HeadUnitProductCodeTypeVariantMapper extends AbstractProductC
    public static final HeadUnitProductCodeTypeVariantMapper INSTANCE = new HeadUnitProductCodeTypeVariantMapper();
 
    private HeadUnitProductCodeTypeVariantMapper() {
+      super(init$args$0(), TYPE_VARIANT.DISPLAY_UNKNOWN);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0() {
       Pair[] var1 = new Pair[]{
          TuplesKt.to("BHU3600", TYPE_VARIANT.DISPLAY_KIOX_300_BHU3600),
          TuplesKt.to("BHU3700", TYPE_VARIANT.DISPLAY_KIOX_500_BHU3700),
@@ -32,6 +37,6 @@ public final class HeadUnitProductCodeTypeVariantMapper extends AbstractProductC
       };
       Stream var10001 = Stream.of(var1);
       Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BHU3600\" to TYPE_VA\u2026PLAY_PURION_400_BHU3500))");
-      super(var10001, TYPE_VARIANT.DISPLAY_UNKNOWN);
+      return (T)(var10001);
    }
 }

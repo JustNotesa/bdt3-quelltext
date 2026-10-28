@@ -135,12 +135,12 @@ public final class IbdUpdateReleaseSetBes3 implements IbdUpdateReleaseSet {
       this.releaseState = releaseState;
       this.lastChangedAt = lastChangedAt;
       this.minimumBdpVersion = minimumBdpVersion;
-      this.firmwares = firmwares;
-      this.bootloaders = bootloaders;
+      this.firmwares = (List)firmwares;
+      this.bootloaders = (List)bootloaders;
       this.duProduct = duProduct;
       this.duGearshift = duGearshift;
       this.duSpeedRegion = duSpeedRegion;
-      this.duAssistModes = duAssistModes;
+      this.duAssistModes = (List)duAssistModes;
       this.bikeInformation = bikeInformation;
    }
 

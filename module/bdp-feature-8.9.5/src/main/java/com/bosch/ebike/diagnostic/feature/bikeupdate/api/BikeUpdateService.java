@@ -75,6 +75,23 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class BikeUpdateService extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+      public static final int[] $EnumSwitchMapping$1;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGenerationStatic.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGenerationStatic.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGenerationStatic.BES3.ordinal()] = 2;
+         $EnumSwitchMapping$0 = var0;
+         int[] var1 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var1[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var1[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         $EnumSwitchMapping$1 = var1;
+      }
+   }
+
    @NotNull
    private final GenerationService generation;
    @NotNull
@@ -94,8 +111,7 @@ public final class BikeUpdateService extends AbstractService {
       BikeUpdateBikeInformationService bikeInformationService,
       Factory updatePlanFactory
    ) {
-      IService[] var6 = new IService[]{generation, bikeUpdateServiceBes2, bikeUpdateServiceBes3, bikeInformationService};
-      super(CollectionsKt.listOf(var6));
+      super(CollectionsKt.listOf(new IService[]{generation, bikeUpdateServiceBes2, bikeUpdateServiceBes3, bikeInformationService}));
       this.generation = generation;
       this.bikeUpdateServiceBes2 = bikeUpdateServiceBes2;
       this.bikeUpdateServiceBes3 = bikeUpdateServiceBes3;
@@ -129,11 +145,12 @@ public final class BikeUpdateService extends AbstractService {
       Intrinsics.checkNotNullParameter(artifacts, "artifacts");
       Intrinsics.checkNotNullParameter(involvedComponents, "involvedComponents");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
+      int $i$f$safe$1 = 0;
 
       Either var21;
       try {
-         int $i$a$$safe$BikeUpdateService$startTransfer$1 = 0;
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
+         int $i$a$$safe$BikeUpdateService$startTransfer$1$2 = 0;
          BikeGeneration gen = this.generation.getGeneration().getValue();
          Either var63;
          switch (BikeUpdateService.WhenMappings.$EnumSwitchMapping$1[gen.ordinal()]) {
@@ -148,7 +165,7 @@ public final class BikeUpdateService extends AbstractService {
                for (Object item$iv$iv : var36) {
                   DownloadArtifact var51 = (DownloadArtifact)item$iv$iv;
                   Collection var54 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$1 = 0;
+                  int $i$a$$map$BikeUpdateService$startTransfer$1$1$3 = 0;
                   Intrinsics.checkNotNull(
                      var51, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.Bes2UpdateDownloadArtifact"
                   );
@@ -167,7 +184,7 @@ public final class BikeUpdateService extends AbstractService {
                for (Object item$iv$iv : var36) {
                   IbdUpdateComponentId var52 = (IbdUpdateComponentId)item$iv$iv;
                   Collection var60 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$2 = 0;
+                  int $i$a$$map$BikeUpdateService$startTransfer$1$2$4 = 0;
                   Intrinsics.checkNotNull(var52, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.bikeupdate.IbdUpdateComponentIdBes2");
                   var60.add((IbdUpdateComponentIdBes2)var52);
                }
@@ -178,43 +195,43 @@ public final class BikeUpdateService extends AbstractService {
             case 2:
                Iterable $this$map$iv = artifacts;
                BikeUpdateServiceBes3 var10 = this.bikeUpdateServiceBes3;
-               int $i$f$map = 0;
+               int $i$f$map$c2 = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
-               var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
+               var destination$iv$iv$c2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+               int $i$f$mapTo$c2 = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   DownloadArtifact it = (DownloadArtifact)item$iv$iv;
-                  Collection var18 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$3 = 0;
+                  Collection var18 = destination$iv$iv$c2;
+                  int $i$a$$map$BikeUpdateService$startTransfer$1$3$5 = 0;
                   var18.add(it.getPath());
                }
 
-               List var10001 = (List)destination$iv$iv;
+               List var10001 = (List)destination$iv$iv$c2;
                $this$map$iv = involvedComponents;
                List var53 = var10001;
                var10 = var10;
-               $i$f$map = 0;
+               $i$f$map$c2 = 0;
                $this$mapTo$iv$iv = $this$map$iv;
-               destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               $i$f$mapTo = 0;
+               destination$iv$iv$c2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+               $i$f$mapTo$c2 = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   IbdUpdateComponentId var50 = (IbdUpdateComponentId)item$iv$iv;
-                  Collection var20 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$4 = 0;
+                  Collection var20 = destination$iv$iv$c2;
+                  int $i$a$$map$BikeUpdateService$startTransfer$1$4$6 = 0;
                   Intrinsics.checkNotNull(var50, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes3.IbdUpdateComponentIdBes3");
                   var20.add((IbdUpdateComponentIdBes3)var50);
                }
 
-               List var59 = (List)destination$iv$iv;
+               List var59 = (List)destination$iv$iv$c2;
                var63 = var10.startTransfer(var53, var59, forceFlash).discard();
                break;
             default:
                return Either.left(new ErrorMessage("no bike connected! " + gen));
          }
 
-         var63 = var63.mapRight(BikeUpdateService::startTransfer$lambda$5$lambda$4);
+         var63 = var63.mapRight(($a0) -> startTransfer$lambda$5$lambda$4(this, involvedComponents, (Unit)$a0));
          Intrinsics.checkNotNullExpressionValue(var63, "when (val gen = generati\u2026,\n        listOf())\n    }");
          var21 = var63;
       } catch (InterruptedException e$iv) {

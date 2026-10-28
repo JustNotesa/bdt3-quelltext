@@ -65,6 +65,20 @@ public abstract class Bes2CombiningBikeService extends AbstractService {
    @NotNull
    private final Bes2AbsInformationService abs;
 
+   // Kotlin prüft die Parameter vor dem super-Aufruf; Java erlaubt dort keine Anweisungen -> gleiche Reihenfolge in Hilfsmethode
+   private static List $superArg(
+      List dependencies, Bes2DisplayInformationService display, Bes2MotorInformationService motor,
+      Bes2BatteryInformationService battery1, Bes2BatteryInformationService battery2, Bes2AbsInformationService abs
+   ) {
+      Intrinsics.checkNotNullParameter(dependencies, "dependencies");
+      Intrinsics.checkNotNullParameter(display, "display");
+      Intrinsics.checkNotNullParameter(motor, "motor");
+      Intrinsics.checkNotNullParameter(battery1, "battery1");
+      Intrinsics.checkNotNullParameter(battery2, "battery2");
+      Intrinsics.checkNotNullParameter(abs, "abs");
+      return CollectionsKt.plus(dependencies, CollectionsKt.listOf(new Bes2ComponentInformationService[]{display, motor, battery1, battery2, abs}));
+   }
+
    @Inject
    public Bes2CombiningBikeService(
       @NotNull List<? extends IService> dependencies,
@@ -74,15 +88,7 @@ public abstract class Bes2CombiningBikeService extends AbstractService {
       @NotNull Bes2BatteryInformationService battery2,
       @NotNull Bes2AbsInformationService abs
    ) {
-      Intrinsics.checkNotNullParameter(dependencies, "dependencies");
-      Intrinsics.checkNotNullParameter(display, "display");
-      Intrinsics.checkNotNullParameter(motor, "motor");
-      Intrinsics.checkNotNullParameter(battery1, "battery1");
-      Intrinsics.checkNotNullParameter(battery2, "battery2");
-      Intrinsics.checkNotNullParameter(abs, "abs");
-      Collection var10001 = dependencies;
-      Bes2ComponentInformationService[] var7 = new Bes2ComponentInformationService[]{display, motor, battery1, battery2, abs};
-      super(CollectionsKt.plus(var10001, CollectionsKt.listOf(var7)));
+      super($superArg(dependencies, display, motor, battery1, battery2, abs));
       this.display = display;
       this.motor = motor;
       this.battery1 = battery1;

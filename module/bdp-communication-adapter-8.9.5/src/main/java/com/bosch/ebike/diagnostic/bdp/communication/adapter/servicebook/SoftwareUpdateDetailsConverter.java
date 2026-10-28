@@ -123,6 +123,19 @@ import org.slf4j.LoggerFactory;
 )
 @ExperimentalUnsignedTypes
 public final class SoftwareUpdateDetailsConverter extends DetailsConverter<SoftwareUpdateDetails> {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.values().length];
+         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.bdp.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusAndroid.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusIos.ordinal()] = 3;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    public static final SoftwareUpdateDetailsConverter.Companion Companion = new SoftwareUpdateDetailsConverter.Companion(null);
    private static final Logger LOGGER = LoggerFactory.getLogger(SoftwareUpdateDetailsConverter.class);
@@ -339,6 +352,7 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       }
 
       String bikeCategorySB;
+      boolean var22;
       label77: {
          bikeCategorySB = var20;
          if (softwareUpdate != null) {
@@ -372,6 +386,7 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       }
 
       SoftwareUpdateSource updateSource;
+      ServiceBookSwUpdateBikeUpdatedApplications var24;
       label67: {
          updateSource = this.toBdpSource(var26);
          if (softwareUpdate != null) {
@@ -423,7 +438,7 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       ApplicationUpdateDetails var14 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getGear() : null);
       ApplicationUpdateDetails var15 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getSpeed() : null);
       ApplicationUpdateDetails var16 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getProduct() : null);
-      var25 = new SoftwareUpdateDetails(new SoftwareUpdateResult(var13, assistModeUpdates, componentUpdates, var14, var16, var15));
+      SoftwareUpdateDetails var25 = new SoftwareUpdateDetails(new SoftwareUpdateResult(var13, assistModeUpdates, componentUpdates, var14, var16, var15));
       return var25;
    }
 

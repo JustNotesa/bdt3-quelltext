@@ -96,7 +96,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
    @Override
    public Either<ErrorResult, Unit> updateHsm(@NotNull UpdateableSecurityModule sm) {
       Intrinsics.checkNotNullParameter(sm, "sm");
-      Either var10000 = sm.getCertificateChain().andThen(SmUpdateServiceImpl::updateHsm$lambda$1).andThen(SmUpdateServiceImpl::updateHsm$lambda$3);
+      Either var10000 = sm.getCertificateChain().andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1(this, sm, (CertChain)x$0)).andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$3(this, sm, (CertificateChainResponse)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "sm.getCertificateChain()\u2026ain(chainBytes) }\n      }");
       return var10000;
    }
@@ -112,7 +112,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
          .stream()
          .sorted(Comparator.comparingInt(SmUpdateServiceImpl::encodeObcResult$lambda$4))
          .map(SmUpdateServiceImpl::encodeObcResult$lambda$5)
-         .map(SmUpdateServiceImpl::encodeObcResult$lambda$6)
+         .map(x$0 -> SmUpdateServiceImpl.encodeObcResult$lambda$6(this, (String)x$0))
          .collect(Collectors.toCollection(SmUpdateServiceImpl::encodeObcResult$lambda$7));
       allCerts.add(this.decoder.decode(response.getCertificate()));
       CvcEncoder var10000 = this.encoder;
@@ -149,7 +149,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
                certChain.getPublicKey(), existingCertificate, certChain.getSerialNumber(), new SmUpdateServiceImpl.updateHsm$1$1($sm)
             )
          )
-         .mapLeft(SmUpdateServiceImpl::updateHsm$lambda$1$lambda$0);
+         .mapLeft(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1$lambda$0(this, (ErrorResult)x$0));
    }
 
    private static final Either updateHsm$lambda$3$lambda$2(UpdateableSecurityModule $sm, byte[] $chainBytes) {
@@ -164,7 +164,7 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
       Intrinsics.checkNotNullParameter(result, "result");
       byte[] chainBytes = this$0.encodeObcResult$eds_domain_securitymodule_obc(result);
       List chain = this$0.decodeChain(chainBytes);
-      return this$0.certificateVerifier.validateCertificateChain(chain).sequence(SmUpdateServiceImpl::updateHsm$lambda$3$lambda$2);
+      return this$0.certificateVerifier.validateCertificateChain(chain).sequence(() -> SmUpdateServiceImpl.updateHsm$lambda$3$lambda$2($sm, chainBytes));
    }
 
    private static final int encodeObcResult$lambda$4(CertificateAuthorityResponse var0) {

@@ -72,4 +72,22 @@ public final class OemSpeedSourceConverter {
          default -> throw new NoWhenBranchMatchedException();
       };
    }
+
+   // $FF: synthetic class
+   // REKONSTRUIERT aus Bytecode: Kotlin-WhenMappings
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.values().length];
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.SPEED_SOURCE_NOT_CONFIGURED.ordinal()] = 1;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.RIM_MAGNET.ordinal()] = 2;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.REED.ordinal()] = 3;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_FRONT.ordinal()] = 4;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_REAR.ordinal()] = 5;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.CADENCE.ordinal()] = 6;
+         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
 }

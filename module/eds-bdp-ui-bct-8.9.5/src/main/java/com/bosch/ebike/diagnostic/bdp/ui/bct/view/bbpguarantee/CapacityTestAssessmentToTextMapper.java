@@ -38,6 +38,23 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class CapacityTestAssessmentToTextMapper implements Function1<TestResultAssessment, Pair<? extends StringBinding, ? extends CalloutType>> {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.values().length];
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.NO_CAPACITY_TEST.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.CAPACITY_TEST_FAILED.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA_AND_NO_CAPACITY_TEST.ordinal()] = 4;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.OUTSIDE_GUARANTEE.ordinal()] = 5;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_OUTSIDE_SPEC.ordinal()] = 6;
+         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_WITHIN_SPEC.ordinal()] = 7;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private BctOverviewTexts bctOverviewTexts;
 

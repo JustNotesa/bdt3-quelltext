@@ -35,21 +35,21 @@ public class Bes3BikeTransferPopup extends BdViewPopup<Bes3BikeTransferView, Bes
       TransferDetails transferDetails = update.getDetails();
       this.getViewModel().setSubscribableProgress(progress);
 
-      this.getViewModel().setUpdatePlanAndInstallationMethod(switch (transferDetails) {
-         case OemBikeUpdateTransferDetails oemTransferDetails -> {
-            this.getViewModel().composeProductionTransferDetails(oemTransferDetails.getProductionData());
-            yield oemTransferDetails.getUpdatePlan();
-         }
-         case IbdBikeUpdateTransferDetails ibdTransferDetails -> ibdTransferDetails.getUpdatePlan();
-         case AssistModeTransferDetails assistModeTransferDetails -> {
-            this.getViewModel().composeTransferAssistModeDetails(assistModeTransferDetails);
-            yield assistModeTransferDetails.getUpdatePlan();
-         }
-         default -> {
-            LOGGER.error("unknown control path used! {}", transferDetails, new Exception());
-            yield this.emptyUpdatePlan(updatePlanFactory);
-         }
-      }, update.getInstallationMethod());
+      java.util.Objects.requireNonNull(transferDetails);
+      UpdatePlan $plan;
+      if (transferDetails instanceof OemBikeUpdateTransferDetails oemTransferDetails) {
+         this.getViewModel().composeProductionTransferDetails(oemTransferDetails.getProductionData());
+         $plan = oemTransferDetails.getUpdatePlan();
+      } else if (transferDetails instanceof IbdBikeUpdateTransferDetails ibdTransferDetails) {
+         $plan = ibdTransferDetails.getUpdatePlan();
+      } else if (transferDetails instanceof AssistModeTransferDetails assistModeTransferDetails) {
+         this.getViewModel().composeTransferAssistModeDetails(assistModeTransferDetails);
+         $plan = assistModeTransferDetails.getUpdatePlan();
+      } else {
+         LOGGER.error("unknown control path used! {}", transferDetails, new Exception());
+         $plan = this.emptyUpdatePlan(updatePlanFactory);
+      }
+      this.getViewModel().setUpdatePlanAndInstallationMethod($plan, update.getInstallationMethod());
       this.getViewModel().setDetectedFlashInProgress(transferDetails instanceof FlashInProgressBikeUpdateTransferDetails);
       this.getPopup().setInitialFocusedNode(this.getView().getCloseButton());
    }

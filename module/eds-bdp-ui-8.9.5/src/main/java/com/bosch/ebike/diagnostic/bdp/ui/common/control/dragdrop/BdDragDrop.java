@@ -89,7 +89,7 @@ public class BdDragDrop extends AnchorPane implements FxmlView<BdDragDropViewMod
    protected void initialize() {
       this.properties = this.viewModel.getPropertiesFactory().createTextProperties(BdDragDrop.BdDragDropTextProperties.class);
       this.fileChooserFactoryObjectProperty.setValue(FileChooserFactory.createFactory(false));
-      this.fileList.addListener(c -> this.listEmptyProperty.setValue(c.getList().isEmpty()));
+      this.fileList.addListener((javafx.collections.ListChangeListener<Object>) c -> this.listEmptyProperty.setValue(c.getList().isEmpty()));
       this.initTexts();
       this.configureFilesListener();
       this.configureDragDropEventHandling();
@@ -211,7 +211,7 @@ public class BdDragDrop extends AnchorPane implements FxmlView<BdDragDropViewMod
    }
 
    private void configureFilesListener() {
-      this.fileList.addListener(c -> {
+      this.fileList.addListener((javafx.collections.ListChangeListener<Object>) c -> {
          this.dragDropContent.getChildren().clear();
          if (!c.getList().isEmpty() && Boolean.FALSE.equals(this.hideFilesProperty.get())) {
             this.dragDropBackground.opacityProperty().setValue(0);

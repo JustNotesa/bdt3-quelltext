@@ -124,7 +124,7 @@ public class TableViewLayout {
    }
 
    public static <T> List<TableRow<T>> getTableRows(TableView<T> tableView) throws TableViewLayout.LayoutException {
-      return tableRowNodes(tableView);
+      return (List)tableRowNodes(tableView);
    }
 
    public static <T> ObservableList<Node> tableRowNodes(TableView<T> tableView) throws TableViewLayout.LayoutException {
@@ -166,11 +166,11 @@ public class TableViewLayout {
             this.onRowNodeAdded = addedRowNode -> {
                TableRow<T> addedRow = (TableRow<T>)addedRowNode;
                if (this.rowNodes != null) {
-                  WeakReference<<unrepresentable>> weakThis = new WeakReference<>(this);
+                  var weakThis = new WeakReference<>(this);
                   WeakReference<TableRow<T>> weakRow = new WeakReference<>(addedRow);
                   ListenerHandle.<Boolean>createReadableFor(addedRow.emptyProperty(), empty -> {
                      TableRow<T> rowRef = weakRow.get();
-                     var thisRef = (<unrepresentable>)weakThis.get();
+                     var thisRef = weakThis.get();
                      if (thisRef != null && rowRef != null) {
                         if (empty) {
                            thisRef.remove(rowRef);
@@ -209,10 +209,10 @@ public class TableViewLayout {
       return new ObservableListWrapper<TableColumn<T, ?>>(new ArrayList()) {
          final Consumer<TableColumn<T, ?>> onColumnAdded = column -> {
             ObservableList<TableColumn<T, ?>> tableColumns = tableView.getColumns();
-            WeakReference<<unrepresentable>> weakThis = new WeakReference<>(this);
+            var weakThis = new WeakReference<>(this);
             WeakReference<? extends TableColumn<T, ?>> weakColumn = new WeakReference<>(column);
             ListenerHandle.<Boolean>createReadableFor(column.visibleProperty(), visible -> {
-               var thisRef = (<unrepresentable>)weakThis.get();
+               var thisRef = weakThis.get();
                TableColumn<T, ?> columnRef = (TableColumn<T, ?>)weakColumn.get();
                if (thisRef != null && columnRef != null) {
                   if (visible) {
@@ -264,9 +264,9 @@ public class TableViewLayout {
                ObservableList<Node> columnHeaders = nestedColumnHeaderNode.getChildrenUnmodifiable();
                this.onColumnHeaderNodeAdded = addedColumnHeaderNode -> {
                   if (addedColumnHeaderNode instanceof TableColumnHeader && addedColumnHeaderNode.getStyleClass().contains("table-column")) {
-                     WeakReference<<unrepresentable>> weakThis = new WeakReference<>(this);
+                     var weakThis = new WeakReference<>(this);
                      ListenerHandle.<Boolean>createReadableFor(addedColumnHeaderNode.visibleProperty(), visible -> {
-                        var thisRef = (<unrepresentable>)weakThis.get();
+                        var thisRef = weakThis.get();
                         if (thisRef != null) {
                            if (visible) {
                               thisRef.add((TableColumnHeader)addedColumnHeaderNode);
@@ -412,8 +412,8 @@ public class TableViewLayout {
 
    public static <T> TableCell<T, ?> getTableCell(TableRow<T> row, TableColumn<T, ?> column) throws TableViewLayout.LayoutException {
       for (Node cell : row.getChildrenUnmodifiable()) {
-         if (cell instanceof TableCell<T, ?> currCell && currCell.getTableColumn().equals(column)) {
-            return currCell;
+         if (cell instanceof TableCell && ((TableCell<T, ?>)cell).getTableColumn().equals(column)) {
+            return (TableCell<T, ?>)cell;
          }
       }
 

@@ -96,8 +96,8 @@ public final class ReportComponentData {
       this.typeVariant = typeVariant;
       this.contentList = contentList;
       this.productName = productName;
-      this.runtimeStates = runtimeStates;
-      this.issues = issues;
+      this.runtimeStates = (List)runtimeStates;
+      this.issues = (List)issues;
       this.updateAvailable = updateAvailable;
       this.connected = connected;
    }

@@ -128,7 +128,7 @@ public abstract class AbstractService implements IService {
    public AbstractService(@NotNull List<? extends IService> dependencies) {
       super();
       Intrinsics.checkNotNullParameter(dependencies, "dependencies");
-      this.dependencies = dependencies;
+      this.dependencies = (List<IService>)dependencies;
       this._isInitialized = Companion.state(false);
       this.isInitialized = FlowKt.asStateFlow(this._isInitialized);
       this._initializationErrors = Companion.state(CollectionsKt.emptyList());
@@ -231,6 +231,7 @@ public abstract class AbstractService implements IService {
 
       Either var3;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          var3 = (Either)actual.invoke();
       } catch (InterruptedException e) {
          Thread.currentThread().interrupt();
@@ -257,6 +258,7 @@ public abstract class AbstractService implements IService {
 
       Either var6;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1 = 0;
          Either var11 = Either.right(actual.invoke());
          Intrinsics.checkNotNullExpressionValue(var11, "right(actual())");
@@ -288,8 +290,8 @@ public abstract class AbstractService implements IService {
       Object nextValue;
       do {
          prevValue = $this$getUpdateAndGet.getValue();
-         nextValue = function.invoke(prevValue);
-      } while (!$this$getUpdateAndGet.compareAndSet(prevValue, nextValue));
+         nextValue = function.invoke((T)prevValue);
+      } while (!$this$getUpdateAndGet.compareAndSet((T)prevValue, (T)nextValue));
 
       return TuplesKt.to((T)prevValue, (T)nextValue);
    }
@@ -399,27 +401,24 @@ public abstract class AbstractService implements IService {
                   var11.add($i$a$$foldRight$AbstractService$init$2$2.isInitialized());
                }
 
-               $this$map$iv = (List)destination$iv$iv;
-               $i$f$map = (int)FlowKt.<Boolean>flowOf(Boxing.boxBoolean(true));
+               List $this$foldRight$iv = (List)destination$iv$iv;
+               Object initial$iv = FlowKt.<Boolean>flowOf(Boxing.boxBoolean(true));
                int $i$f$foldRight = 0;
-               Object accumulator$iv = $i$f$map;
-               if (!$this$map$iv.isEmpty()) {
-                  ListIterator iterator$iv = $this$map$iv.listIterator($this$map$iv.size());
+               Object accumulator$iv = initial$iv;
+               if (!$this$foldRight$iv.isEmpty()) {
+                  ListIterator iterator$iv = $this$foldRight$iv.listIterator($this$foldRight$iv.size());
 
                   while (iterator$iv.hasPrevious()) {
                      Object var10000 = iterator$iv.previous();
                      Object var23 = accumulator$iv;
                      StateFlow f1 = (StateFlow)var10000;
                      int $i$a$$foldRight$AbstractService$init$2$2 = 0;
-                     accumulator$iv = FlowKt.flowCombine(f1, (Flow<? extends Boolean>)var23, new AbstractService.init$2.$2$1(null));
+                     accumulator$iv = FlowKt.flowCombine((Flow)f1, (Flow)var23, (Function3)new AbstractService.init$2.$2$1(null));
                   }
                }
 
                Flow $this$filter$iv = (Flow)accumulator$iv;
-               $i$f$map = 0;
                Flow $this$unsafeTransform$iv$ivx = $this$filter$iv;
-               accumulator$iv = 0;
-               $i$f$mapTo = 0;
                Flow var26 = FlowKt.take(new AbstractService$init$2$invokeSuspend$$inlined$filter$1($this$unsafeTransform$iv$ivx), 1);
                FlowCollector var10001 = new AbstractService.init$2.$4(this.this$0);
                Continuation var10002 = this;
@@ -440,7 +439,7 @@ public abstract class AbstractService implements IService {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new AbstractService.init$2(this.this$0, $completion);
       }
 
@@ -496,6 +495,12 @@ public abstract class AbstractService implements IService {
             var4.Z$1 = p2;
             return var4.invokeSuspend(Unit.INSTANCE);
          }
+
+         // Brücke wie im Original-Bytecode (invoke(Object,Object,Object))
+         @Override
+         public Object invoke(Boolean p1, Boolean p2, Continuation<? super Boolean> p3) {
+            return this.invoke(p1.booleanValue(), p2.booleanValue(), p3);
+         }
       }
 
       @Metadata(
@@ -521,6 +526,7 @@ public abstract class AbstractService implements IService {
 
             Either var10;
             try {
+               if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
                int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
                int $i$a$$safeWrap$AbstractService$init$2$4$1 = 0;
                var4.doInit();
@@ -543,8 +549,14 @@ public abstract class AbstractService implements IService {
                var10 = var10000;
             }
 
-            var10.handleLeft(AbstractService.init$2.$4::emit$lambda$2);
+            var10.handleLeft(e -> AbstractService.init$2.$4.emit$lambda$2(this.this$0, (ErrorResult)e));
             return Unit.INSTANCE;
+         }
+
+         // Brücke wie im Original-Bytecode
+         @Override
+         public Object emit(Object value, Continuation $completion) {
+            return this.emit(((Boolean)value).booleanValue(), $completion);
          }
 
          private static final void emit$lambda$2(AbstractService this$0, ErrorResult e) {

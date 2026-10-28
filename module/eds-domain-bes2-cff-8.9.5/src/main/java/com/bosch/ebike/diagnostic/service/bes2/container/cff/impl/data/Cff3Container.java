@@ -75,7 +75,7 @@ public final class Cff3Container extends AbstractCffContainer {
       Intrinsics.checkNotNullParameter(repr, "repr");
       Intrinsics.checkNotNullParameter(absVariantInfo, "absVariantInfo");
       this.repr = repr;
-      this.absVariantInfo = absVariantInfo;
+      this.absVariantInfo = (Map<AbsMetaInfo, BasVariantInfo>)(Map)absVariantInfo;
    }
 
    @NotNull
@@ -135,10 +135,10 @@ public final class Cff3Container extends AbstractCffContainer {
          return SequencesKt.toList(
             SequencesKt.mapNotNull(
                SequencesKt.map(
-                  SequencesKt.filter(CollectionsKt.asSequence(var10000), Cff3Container.Companion.getAbsIds$1.INSTANCE),
-                  Cff3Container.Companion.getAbsIds$2.INSTANCE
+                  SequencesKt.filter(CollectionsKt.asSequence(var10000), getAbsIds$1.INSTANCE),
+                  getAbsIds$2.INSTANCE
                ),
-               Cff3Container.Companion.getAbsIds$3.INSTANCE
+               getAbsIds$3.INSTANCE
             )
          );
       }
@@ -240,7 +240,7 @@ public final class Cff3Container extends AbstractCffContainer {
          }
 
          @Nullable
-         public final AbsMetaInfo invoke(@NotNull Pair<String, ? extends DataType> var1) {
+         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> var1) {
             Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
             String parId = (String)var1.component1();
             DataType it = (DataType)var1.component2();

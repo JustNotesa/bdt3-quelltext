@@ -174,7 +174,7 @@ public abstract class LegacyParticipant extends AbstractParticipant {
       d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
       d2 = {"<anonymous>", "", "it", ""}
    )
-   static final class afterInitialization$2 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+   static final class afterInitialization$2 extends SuspendLambda implements Function2<Object, Object, Object> {  // Typargumente angepasst (Original generisch)
       int label;
       final LegacyParticipant this$0;
       final IService $service;
@@ -205,13 +205,19 @@ public abstract class LegacyParticipant extends AbstractParticipant {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new LegacyParticipant.afterInitialization$2(this.this$0, this.$service, this.$then, $completion);
       }
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
          return ((LegacyParticipant.afterInitialization$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+
+      // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
+      @Override
+      public Object invoke(Object p1, Object p2) {
+         return this.invoke(((java.lang.Boolean)p1).booleanValue(), ((kotlin.coroutines.Continuation)p2));
       }
    }
 }

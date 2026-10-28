@@ -24,8 +24,13 @@ public final class ConnectModuleProductCodeTypeVariantMapper extends AbstractPro
    public static final ConnectModuleProductCodeTypeVariantMapper INSTANCE = new ConnectModuleProductCodeTypeVariantMapper();
 
    private ConnectModuleProductCodeTypeVariantMapper() {
+      super(init$args$0(), TYPE_VARIANT.CONNECT_MODULE_UNKNOWN);
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0() {
       Stream var10001 = Stream.of(TuplesKt.to("BCM31xx", TYPE_VARIANT.CONNECT_MODULE_BCM31XX));
       Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BCM31xx\" to TYPE_VA\u2026.CONNECT_MODULE_BCM31XX))");
-      super(var10001, TYPE_VARIANT.CONNECT_MODULE_UNKNOWN);
+      return (T)(var10001);
    }
 }

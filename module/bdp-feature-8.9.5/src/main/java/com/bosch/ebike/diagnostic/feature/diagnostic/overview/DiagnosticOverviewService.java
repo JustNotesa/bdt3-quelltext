@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.feature.diagnostic.overview;
 
+import org.jetbrains.annotations.Nullable;
 import com.bosch.ebike.diagnostic.common.bus.Bus;
 import com.bosch.ebike.diagnostic.common.bus.ParticipantMixin;
 import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
@@ -68,6 +69,20 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public final class DiagnosticOverviewService extends AbstractService {
+   // REKONSTRUIERT aus Bytecode (Kotlin-WhenMappings, von Vineflower ausgelassen)
+   public static final class WhenMappings {
+      public static final int[] $EnumSwitchMapping$0;
+
+      static {
+         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = var0;
+      }
+   }
+
    @NotNull
    private final Bus bus;
    @NotNull
@@ -83,8 +98,7 @@ public final class DiagnosticOverviewService extends AbstractService {
    private DiagnosticOverviewService(
       Bus bus, ParticipantMixin mixin, GenerationService generation, DiagnosticOverviewSourceBes2 bes2Source, DiagnosticOverviewSourceBes3 bes3Source
    ) {
-      IService[] var6 = new IService[]{generation, bes2Source, bes3Source};
-      super(CollectionsKt.listOf(var6));
+      super(CollectionsKt.listOf(new IService[]{generation, bes2Source, bes3Source}));
       this.bus = bus;
       this.mixin = mixin;
       this.generation = generation;
@@ -134,7 +148,7 @@ public final class DiagnosticOverviewService extends AbstractService {
       Flow $this$unsafeTransform$iv$iv = $this$flatMapLatest$iv;
       int $i$f$unsafeTransform = 0;
       int $i$f$unsafeFlow = 0;
-      return new DiagnosticOverviewService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
+      return (Flow)new DiagnosticOverviewService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
@@ -160,5 +174,57 @@ public final class DiagnosticOverviewService extends AbstractService {
 
    public static final DiagnosticOverviewSource access$getImpl(DiagnosticOverviewService $this, BikeGeneration gen) {
       return $this.getImpl(gen);
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-Property-Referenz DiagnosticOverviewComponent::type, von Vineflower ausgelassen)
+   static final class configuredComponents$2$1 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final DiagnosticOverviewService.configuredComponents$2$1 INSTANCE;
+
+      configuredComponents$2$1() {
+         super(DiagnosticOverviewComponent.class, "type", "getType()Lcom/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE_VARIANT;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((DiagnosticOverviewComponent)receiver0).getType();
+      }
+
+      static {
+         INSTANCE = new DiagnosticOverviewService.configuredComponents$2$1();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-Property-Referenz DiagnosticOverviewComponent::serialNumber, von Vineflower ausgelassen)
+   static final class configuredComponents$2$2 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final DiagnosticOverviewService.configuredComponents$2$2 INSTANCE;
+
+      configuredComponents$2$2() {
+         super(DiagnosticOverviewComponent.class, "serialNumber", "getSerialNumber()Ljava/lang/String;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((DiagnosticOverviewComponent)receiver0).getSerialNumber();
+      }
+
+      static {
+         INSTANCE = new DiagnosticOverviewService.configuredComponents$2$2();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-SAM-Adapter, von Vineflower ausgelassen)
+   static final class sam$java_util_function_Function$0 implements java.util.function.Function {
+      private final kotlin.jvm.functions.Function1 function;
+
+      sam$java_util_function_Function$0(kotlin.jvm.functions.Function1 function) {
+         this.function = function;
+      }
+
+      @Override
+      public final Object apply(Object p0) {
+         return this.function.invoke(p0);
+      }
    }
 }

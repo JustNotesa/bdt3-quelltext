@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class ReleaseSetServiceBes2$doInit$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, Boolean, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super List<? extends Bes2BikeComponent>>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;
@@ -55,7 +55,7 @@ public final class ReleaseSetServiceBes2$doInit$$inlined$flatMapLatest$1
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
-            (Boolean)it;
+            ((Boolean)it).booleanValue();
             int $i$a$$flatMapLatest$ReleaseSetServiceBes2$doInit$componentInfosWithManualUpdate$1 = 0;
             Flow var10001 = ReleaseSetServiceBes2.access$getComponentInfos(this.this$0);
             Continuation var10002 = this;

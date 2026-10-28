@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class SystemDetailsService$special$$inlined$flatMapLatest$6
    extends SuspendLambda
-   implements Function3<FlowCollector<? super AssistModeConfiguration>, BikeGeneration, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super AssistModeConfiguration>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

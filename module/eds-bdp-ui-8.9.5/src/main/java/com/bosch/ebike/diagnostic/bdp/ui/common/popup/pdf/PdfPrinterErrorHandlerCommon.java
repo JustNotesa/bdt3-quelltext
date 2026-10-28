@@ -59,8 +59,8 @@ public final class PdfPrinterErrorHandlerCommon {
       Intrinsics.checkNotNullExpressionValue(var10000, "progressPopupSupplier.get()");
       BdPopupControl popup = (BdPopupControl)var10000;
       popup.show();
-      future.handle(PdfPrinterErrorHandlerCommon::showProgressPopupAndHandleError$lambda$0)
-         .whenComplete(PdfPrinterErrorHandlerCommon::showProgressPopupAndHandleError$lambda$3);
+      future.handle((r, e) -> showProgressPopupAndHandleError$lambda$0(popup, r, e))
+         .whenComplete((result, t) -> showProgressPopupAndHandleError$lambda$3(popup, errorPopupSupplier, (Either)result, t));
    }
 
    private static final Either showProgressPopupAndHandleError$lambda$0(BdPopupControl $popup, Either r, Throwable e) {

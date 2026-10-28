@@ -38,7 +38,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class IbdBikeUpdateService$special$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>>>, BikeGeneration, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>>>, Object, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;

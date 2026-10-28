@@ -90,7 +90,7 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
       super.init();
       this.delegate.init();
       this.timeoutTask = KotlinBruecke.BuildersKt_launch$default(this.scope, null, null, new SubscribableProgressWithTimeout.init$1(this, null), 3, null);
-      this.delegate.subscribeAndReadCompleted(SubscribableProgressWithTimeout::init$lambda$0);
+      this.delegate.subscribeAndReadCompleted(c -> SubscribableProgressWithTimeout.init$lambda$0(this, c));
    }
 
    @Override
@@ -265,7 +265,7 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new SubscribableProgressWithTimeout.init$1(this.this$0, $completion);
       }
 

@@ -154,7 +154,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
 
    @NotNull
    @Override
-   public StateFlow<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>>> getAvailableReleaseSets() {
+   public StateFlow getAvailableReleaseSets() {
       return FlowKt.asStateFlow(this._availableReleaseSets);
    }
 
@@ -350,7 +350,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
          int $i$f$unsafeTransform = 0;
          int $i$f$unsafeFlow = 0;
-         return new ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1<>($this$unsafeTransform$iv$iv);
+         return (Flow)new ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1($this$unsafeTransform$iv$iv);
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -384,7 +384,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    )
    static final class doInit$1
       extends SuspendLambda
-      implements Function3<List<? extends Bes2BikeComponent>, String, Continuation<? super Pair<? extends List<? extends Bes2BikeComponent>, ? extends String>>, Object> {
+      implements Function3<List<? extends Bes2BikeComponent>, String, Continuation<? super Pair<? extends List<? extends Bes2BikeComponent>, String>>, Object> {
       int label;
       Object L$0;
       Object L$1;
@@ -452,7 +452,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    )
    static final class doInit$2
       extends SuspendLambda
-      implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes2>>>, Pair<? extends List<? extends Bes2BikeComponent>, ? extends String>, Continuation<? super Unit>, Object> {
+      implements Function3<FlowCollector<? super Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>>>, Pair<? extends List<? extends Bes2BikeComponent>, String>, Continuation<? super Unit>, Object> {
       Object L$2;
       int label;
       private Object L$0;
@@ -520,8 +520,8 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          Either var7 = ReleaseSetServiceBes2.access$getObcApi$p(this.this$0)
             .getReleaseSets(infos, applicationId)
             .observeLeft(EitherUtils.log(ReleaseSetServiceBes2.access$getLOGGER$cp(), "Error fetching release sets"))
-            .mapLeft(ReleaseSetServiceBes2.doInit$2::invokeSuspend$lambda$0)
-            .mapRight(ReleaseSetServiceBes2.doInit$2::invokeSuspend$lambda$2);
+            .mapLeft(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0))
+            .mapRight(($a0) -> invokeSuspend$lambda$2(infos, applicationId, (List)$a0));
          Continuation var9 = this;
          this.L$0 = null;
          this.L$1 = null;
@@ -593,7 +593,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    )
    static final class doInit$3
       extends SuspendLambda
-      implements Function2<Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
+      implements Function2<Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>>, Continuation<? super Unit>, Object> {
       int label;
       Object L$0;
       final ReleaseSetServiceBes2 this$0;
@@ -611,7 +611,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
             case 0:
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
-               it.observeRight(ReleaseSetServiceBes2.doInit$3::invokeSuspend$lambda$0);
+               it.observeRight(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0));
                MutableStateFlow var10000 = ReleaseSetServiceBes2.access$get_availableReleaseSets$p(this.this$0);
                Intrinsics.checkNotNullExpressionValue(it, "it");
                var10000.setValue(it);
@@ -626,7 +626,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          ReleaseSetServiceBes2.doInit$3 var3 = new ReleaseSetServiceBes2.doInit$3(this.this$0, $completion);
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

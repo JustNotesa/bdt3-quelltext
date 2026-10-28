@@ -27,7 +27,12 @@ import kotlin.collections.CollectionsKt;
 public final class SecurityModuleServicesInitializer extends ServicesInitializer {
    @Inject
    private SecurityModuleServicesInitializer(SecurityModuleService securityModuleService, SecurityModuleParticipant securityModuleParticipant) {
+      super(init$args$0(securityModuleService, securityModuleParticipant));
+   }
+
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
+   private static <T> T init$args$0(SecurityModuleService securityModuleService, SecurityModuleParticipant securityModuleParticipant) {
       Initializable[] var3 = new Initializable[]{securityModuleService, securityModuleParticipant};
-      super(CollectionsKt.listOf(var3));
+      return (T)(CollectionsKt.listOf(var3));
    }
 }

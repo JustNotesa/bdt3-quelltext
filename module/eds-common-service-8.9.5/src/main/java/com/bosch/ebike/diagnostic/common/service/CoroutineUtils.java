@@ -96,7 +96,9 @@ public final class CoroutineUtils {
          super(0);
       }
 
-      public final void invoke() {
+      // Original: void invoke() + Brücke Object invoke() -> Unit.INSTANCE; in Java nur als eine Methode möglich
+      public final Unit invoke() {
+         return Unit.INSTANCE;
       }
    }
 
@@ -127,50 +129,40 @@ public final class CoroutineUtils {
          this.$job = $job;
       }
 
-      // $VF: Handled exception range with multiple entry points by splitting it
-      // $VF: Duplicated exception handlers to handle obfuscated exceptions
+      // Ablauf neu geschrieben nach Bytecode (Vineflower-Fassung war nicht übersetzbar), Verhalten identisch
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         label28: {
-            Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            switch (this.label) {
-               case 0:
-                  ResultKt.throwOnFailure($result);
+         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
 
-                  long var7;
-                  try {
-                     var7 = this.$timeout;
-                     Function2 var10001 = new CoroutineUtils.reinitializeJob$2$1.$1(this.$job, null);
-                     Continuation var10002 = this;
-                     this.label = 1;
-                     var7 = (long)TimeoutKt.withTimeout(var7, var10001, var10002);
-                  } catch (TimeoutCancellationException var5) {
-                     CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
-                     break label28;
-                  }
-
-                  if (var7 == var3) {
-                     return var3;
-                  }
+               Object var7;
+               try {
+                  long var10000 = this.$timeout;
+                  Function2 var10001 = new CoroutineUtils.reinitializeJob$2$1.$1(this.$job, null);
+                  Continuation var10002 = this;
+                  this.label = 1;
+                  var7 = TimeoutKt.withTimeout(var10000, var10001, var10002);
+               } catch (TimeoutCancellationException var5) {
+                  CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
                   break;
-               case 1:
-                  try {
-                     ResultKt.throwOnFailure($result);
-                     break;
-                  } catch (TimeoutCancellationException var6) {
-                     CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
-                     break label28;
-                  }
-               default:
-                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            }
+               }
 
-            try {
-               ;
-            } catch (TimeoutCancellationException var4) {
-               CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
-            }
+               if (var7 == var3) {
+                  return var3;
+               }
+               break;
+            case 1:
+               try {
+                  ResultKt.throwOnFailure($result);
+               } catch (TimeoutCancellationException var6) {
+                  CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
+               }
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
          this.$job.set(KotlinBruecke.JobKt_Job$default(null, 1, null));
@@ -179,7 +171,7 @@ public final class CoroutineUtils {
 
       @NotNull
       @Override
-      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+      public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
          return new CoroutineUtils.reinitializeJob$2$1(this.$timeout, this.$job, $completion);
       }
 
@@ -239,7 +231,7 @@ public final class CoroutineUtils {
 
          @NotNull
          @Override
-         public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
             return new CoroutineUtils.reinitializeJob$2$1.$1(this.$job, $completion);
          }
 

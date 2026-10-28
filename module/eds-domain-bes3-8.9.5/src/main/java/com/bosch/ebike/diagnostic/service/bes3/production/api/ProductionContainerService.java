@@ -186,7 +186,7 @@ public interface ProductionContainerService extends IService {
             return var11;
          }
 
-         Stream eithers = firmwares.stream().map(ProductionContainerService.Companion::getFirmwareForComponent$lambda$0);
+         Stream eithers = firmwares.stream().map(lp$0 -> ProductionContainerService.Companion.getFirmwareForComponent$lambda$0(bikeVersion, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0));
          List rights = eithers.filter(Either::isRight).collect(Collectors.toList());
          if (rights.size() == 1) {
             Object var10 = rights.get(0);

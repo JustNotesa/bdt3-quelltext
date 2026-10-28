@@ -61,7 +61,7 @@ public final class SpecialStateUtils {
    @Nullable
    public static final ComponentStateWrapper getWorstComponentState(@NotNull Collection<? extends ComponentRuntimeState> componentRuntimeStates) {
       Intrinsics.checkNotNullParameter(componentRuntimeStates, "componentRuntimeStates");
-      return Optional.ofNullable(componentRuntimeStates)
+      return Optional.ofNullable((Collection<ComponentRuntimeState>)componentRuntimeStates)
          .orElse(EnumSet.noneOf(ComponentRuntimeState.class))
          .stream()
          .filter(SpecialStateUtils::getWorstComponentState$lambda$0)

@@ -947,7 +947,7 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             }
          }
 
-         ((Either)var6).handleLeft(AbstractBes2FlashAdapter::prepareProgramming$lambda$5);
+         ((Either)var6).handleLeft(lp$0 -> AbstractBes2FlashAdapter.prepareProgramming$lambda$5((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0));
       }
 
       $continuation.L$0 = null;

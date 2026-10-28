@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.domain.persistence.database;
 
+import java.util.Objects;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.persistence.ChildObject;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.persistence.Database;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.persistence.DatabaseObject;
@@ -206,25 +207,23 @@ public class DatabaseParticipant extends AbstractParticipant {
    }
 
    protected void tryToConnectAndManageBackups(MigrationMode migrationMode, DbConf dbConf, Boolean useServer) {
-      switch (migrationMode) {
-         case MigrationMode.AllOk m:
-            if (!useServer) {
-               this.backupManager.checkAndCreateBackup(dbConf, this.creds);
-            }
+      Object selector = Objects.requireNonNull(migrationMode);
+      if (selector instanceof MigrationMode.AllOk) {
+         MigrationMode.AllOk m = (MigrationMode.AllOk)selector;
+         if (!useServer) {
+            this.backupManager.checkAndCreateBackup(dbConf, this.creds);
+         }
 
-            this.mainConnector.connectToDatabase(m.getMode().getModeName());
-            if (!useServer) {
-               this.backupManager.autoDeleteOldBackups();
-            }
-            break;
-         case MigrationMode.MigrationNeeded ignored1:
-            this.addInitError(Errors.getMigrationNeeded());
-            break;
-         case MigrationMode.BdpUpgradeNeeded ignored2:
-            this.addInitError(Errors.getBdpUpgradeNeeded());
-            break;
-         default:
-            this.addInitError(new InitializationError("Unexpected schema migration value : " + migrationMode));
+         this.mainConnector.connectToDatabase(m.getMode().getModeName());
+         if (!useServer) {
+            this.backupManager.autoDeleteOldBackups();
+         }
+      } else if (selector instanceof MigrationMode.MigrationNeeded) {
+         this.addInitError(Errors.getMigrationNeeded());
+      } else if (selector instanceof MigrationMode.BdpUpgradeNeeded) {
+         this.addInitError(Errors.getBdpUpgradeNeeded());
+      } else {
+         this.addInitError(new InitializationError("Unexpected schema migration value : " + migrationMode));
       }
    }
 

@@ -26,7 +26,6 @@ import kotlin.collections.CollectionsKt;
 public final class BikeFlashServicesInitializer extends ServicesInitializer {
    @Inject
    private BikeFlashServicesInitializer(BikeFlashService bikeFlashService, BikeFlashLogger bikeFlashLogger) {
-      IService[] var3 = new IService[]{bikeFlashService, bikeFlashLogger};
-      super(CollectionsKt.listOf(var3));
+      super(CollectionsKt.listOf(new IService[]{bikeFlashService, bikeFlashLogger}));
    }
 }

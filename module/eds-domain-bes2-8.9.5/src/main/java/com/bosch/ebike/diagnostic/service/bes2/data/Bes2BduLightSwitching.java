@@ -81,14 +81,14 @@ public final class Bes2BduLightSwitching {
 
    @Override
    public int hashCode() {
-      int var10000 = this.autoSwitching;
+      int var10000 = (int)(this.autoSwitching ? 1 : 0);
       if (this.autoSwitching) {
          var10000 = 1;
       }
 
       int result = var10000;
       var10000 = result * 31;
-      byte var10001 = this.driverSwitchingAllowed;
+      byte var10001 = (byte)(this.driverSwitchingAllowed ? 1 : 0);
       if (this.driverSwitchingAllowed) {
          var10001 = 1;
       }

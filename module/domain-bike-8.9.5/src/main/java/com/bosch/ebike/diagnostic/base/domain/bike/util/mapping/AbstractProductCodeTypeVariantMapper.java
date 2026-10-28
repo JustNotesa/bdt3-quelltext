@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.base.domain.bike.util.mapping;
 
+import kotlin.jvm.internal.PropertyReference1Impl;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.Bike;
 import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT;
 import java.util.LinkedHashMap;
@@ -54,10 +55,12 @@ public abstract class AbstractProductCodeTypeVariantMapper {
       Intrinsics.checkNotNullParameter(productCodeTypeVariants, "productCodeTypeVariants");
       Intrinsics.checkNotNullParameter(defaultTypeVariant, "defaultTypeVariant");
       this.defaultTypeVariant = defaultTypeVariant;
+      KProperty1 var$tmp0 = (KProperty1)AbstractProductCodeTypeVariantMapper.map$1.INSTANCE;
+      KProperty1 var$tmp1 = (KProperty1)AbstractProductCodeTypeVariantMapper.map$2.INSTANCE;
       Object var10001 = productCodeTypeVariants.collect(
          Collectors.toMap(
-            AbstractProductCodeTypeVariantMapper::map$lambda$0,
-            AbstractProductCodeTypeVariantMapper::map$lambda$1,
+            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$0(var$tmp0, (Pair)x$0),
+            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$1(var$tmp1, (Pair)x$0),
             AbstractProductCodeTypeVariantMapper::map$lambda$2,
             AbstractProductCodeTypeVariantMapper::map$lambda$3
          )
@@ -84,7 +87,7 @@ public abstract class AbstractProductCodeTypeVariantMapper {
       Object var10000 = this.map
          .entrySet()
          .stream()
-         .filter(AbstractProductCodeTypeVariantMapper::map$lambda$4)
+         .filter(x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$4(productCodeSafe, (Entry)x$0))
          .map(AbstractProductCodeTypeVariantMapper::map$lambda$5)
          .findFirst()
          .orElse(this.defaultTypeVariant);
@@ -118,5 +121,35 @@ public abstract class AbstractProductCodeTypeVariantMapper {
 
    private static final TYPE_VARIANT map$lambda$5(Entry it) {
       return (TYPE_VARIANT)it.getValue();
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz Pair::first (von Vineflower weggelassen)
+   static final class map$1 extends PropertyReference1Impl {
+      public static final AbstractProductCodeTypeVariantMapper.map$1 INSTANCE = new AbstractProductCodeTypeVariantMapper.map$1();
+
+      map$1() {
+         super(Pair.class, "first", "getFirst()Ljava/lang/Object;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((Pair)receiver0).getFirst();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz Pair::second (von Vineflower weggelassen)
+   static final class map$2 extends PropertyReference1Impl {
+      public static final AbstractProductCodeTypeVariantMapper.map$2 INSTANCE = new AbstractProductCodeTypeVariantMapper.map$2();
+
+      map$2() {
+         super(Pair.class, "second", "getSecond()Ljava/lang/Object;", 0);
+      }
+
+      @Nullable
+      @Override
+      public Object get(@Nullable Object receiver0) {
+         return ((Pair)receiver0).getSecond();
+      }
    }
 }

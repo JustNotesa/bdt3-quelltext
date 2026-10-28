@@ -98,9 +98,9 @@ public final class BctCapacityTestOutcomeSuccessfulViewModel implements BdViewMo
    @Override
    public void init() {
       this.measuredCapacityProperty.bind(this.bctMeasurementModel.getMeasuredCapacity());
-      ListenerHandle.createReadableFor(this.bctMeasurementModel.getCalculatedPercentage(), BctCapacityTestOutcomeSuccessfulViewModel::init$lambda$0)
+      ListenerHandle.createReadableFor(this.bctMeasurementModel.getCalculatedPercentage(), newPercentage -> BctCapacityTestOutcomeSuccessfulViewModel.init$lambda$0(this, newPercentage))
          .readAndSubscribe();
-      ListenerHandle.createReadableFor(this.bctMeasurementModel.getBbpDetails(), BctCapacityTestOutcomeSuccessfulViewModel::init$lambda$1).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.bctMeasurementModel.getBbpDetails(), bbpDetails -> BctCapacityTestOutcomeSuccessfulViewModel.init$lambda$1(this, bbpDetails)).readAndSubscribe();
    }
 
    @Override

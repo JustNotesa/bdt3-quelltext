@@ -115,15 +115,8 @@ public enum BctCommand {
    }
 
    BctCommand(Integer var3, KClass var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 1) != 0) {
-         var3 = null;
-      }
-
-      if ((var5 & 2) != 0) {
-         var4 = Reflection.getOrCreateKotlinClass(EmptyQueryPayload.class);
-      }
-
-      this(var3, var4);
+      // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
+      this(((var5 & 1) != 0 ? null : var3), ((var5 & 2) != 0 ? Reflection.getOrCreateKotlinClass(EmptyQueryPayload.class) : var4));
    }
 
    @Nullable
