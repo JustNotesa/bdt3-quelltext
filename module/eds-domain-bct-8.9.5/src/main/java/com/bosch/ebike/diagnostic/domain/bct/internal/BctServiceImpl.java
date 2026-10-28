@@ -352,8 +352,8 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
          var10000 = Either.right(
             Either.fromEither(
                ((Either)issuesSupplier.invoke(CollectionsKt.last(this.bcts)))
-                  .mapLeft(BctServiceImpl::getIssues$lambda$1)
-                  .mapLeft(BctServiceImpl::getIssues$lambda$2)
+                  .mapLeft(x$0 -> BctServiceImpl.getIssues$lambda$1(BctErrorToComponentIssueMapper.INSTANCE, (BctError)x$0))
+                  .mapLeft(x$0 -> BctServiceImpl.getIssues$lambda$2((BctIssue)x$0))
             )
          );
          Intrinsics.checkNotNullExpressionValue(var10000, "right(fromEither( // eve\u2026.mapLeft { listOf(it) }))");
@@ -554,7 +554,8 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       return var10000;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   public static final Logger access$getLOGGER$cp$BctServiceImpl() {
       return LOGGER;
    }
 
@@ -586,7 +587,7 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
 
       @NotNull
       public final Logger getLOGGER() {
-         return BctServiceImpl.access$getLOGGER$cp();
+         return BctServiceImpl.access$getLOGGER$cp$BctServiceImpl();
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -629,6 +630,24 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
       public Object invoke(Object p1) {
          return this.invoke((BctInterface)p1);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class getIssues$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      public static final getIssues$1 INSTANCE = new getIssues$1();
+
+      getIssues$1() {
+         super(1, null, BctInterface.class, "getIssues", "getIssues()Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either<BctError, List<BctIssue>> invoke(BctInterface p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return p0.getIssues();
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((BctInterface)p0);
       }
    }
 }

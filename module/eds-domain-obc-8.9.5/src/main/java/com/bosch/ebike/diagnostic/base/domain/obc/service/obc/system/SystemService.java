@@ -207,6 +207,7 @@ public class SystemService extends HttpServiceLegacy {
       String dateFromObc = var2;
       LOGGER.info("Got time from OBC: {}", dateFromObc);
 
+      Either var9;
       try {
          Either var15 = Either.right(LocalDateTime.parse(dateFromObc, this.actualDateFormat).atOffset(ZoneOffset.UTC));
          Intrinsics.checkNotNullExpressionValue(var15, "{\n      Either.right(Loc\u2026et(ZoneOffset.UTC))\n    }");
@@ -261,6 +262,7 @@ public class SystemService extends HttpServiceLegacy {
    public Either<ErrorResult, Boolean> isObcReachable() {
       Either var1;
       try {
+         if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          ApiInfrastructureResponse obcStatus = this.getSystemStatus();
          SystemStatusResponse var11;
          if (obcStatus.getResponseType() == ResponseType.Success) {

@@ -136,6 +136,7 @@ public class SwsmServiceImpl extends AbstractService implements SwsmService {
 
       Either var10;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          boolean var16;
          label27: {
             int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;

@@ -172,20 +172,20 @@ public final class BctCommandScheduler {
          if (((Number)var10000).intValue() >= 0) {
             Either remainingRuntime = bctAction == BctAction.CAPACITY_TEST ? bct.getRemainingRuntimeMeasurement() : bct.getRemainingRuntimeDischarge();
             LOGGER.debug("Update remaining time: {}", remainingRuntime);
-            remainingRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$4(this, (BctError)x$0), BctCommandScheduler::updateBctActionTime$lambda$5);
+            remainingRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$4(this, (BctError)x$0), x$1 -> BctCommandScheduler.updateBctActionTime$lambda$5(remainingRuntimeCallback, (Integer)x$1));
             return;
          }
       }
 
       this.lastTotalRuntime = bctAction == BctAction.CAPACITY_TEST ? bct.getTotalRuntimeMeasurement() : bct.getTotalRuntimeDischarge();
-      this.lastTotalRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$2(this, (BctError)x$0), BctCommandScheduler::updateBctActionTime$lambda$3);
+      this.lastTotalRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$2(this, (BctError)x$0), x$1 -> BctCommandScheduler.updateBctActionTime$lambda$3(totalRuntimeCallback, (Integer)x$1));
       LOGGER.debug("Update total time: {}", this.lastTotalRuntime);
    }
 
    private final void updateDisconnectTimeout(BctInterface bct, Function1<? super Integer, Unit> disconnectTimeoutCallback) {
       Either disconnectTimeout = bct.getDisconnectTimeout();
       LOGGER.debug("Updated disconnect timeout: {}", disconnectTimeout);
-      disconnectTimeout.handle(x$0 -> BctCommandScheduler.updateDisconnectTimeout$lambda$6(this, (BctError)x$0), BctCommandScheduler::updateDisconnectTimeout$lambda$7);
+      disconnectTimeout.handle(x$0 -> BctCommandScheduler.updateDisconnectTimeout$lambda$6(this, (BctError)x$0), x$1 -> BctCommandScheduler.updateDisconnectTimeout$lambda$7(disconnectTimeoutCallback, (Integer)x$1));
    }
 
    private final void logError(BctError it) {

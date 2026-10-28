@@ -11,6 +11,7 @@ import com.bosch.ebike.diagnostic.domain.crypto.ValidationResult;
 import com.bosch.obc.bes.commons.cvc.model.Bes3Certificate;
 import com.google.inject.Inject;
 import java.time.ZonedDateTime;
+import java.util.List;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;

@@ -105,9 +105,9 @@ public final class HsmUpdateableSecurityModule implements UpdateableSecurityModu
    }
 
    private static final CertChain getCertificateChain$lambda$0(Triple var0) {
-      byte[] publicKey = var0.component1();
-      byte[] certificateChain = var0.component2();
-      String serial = var0.component3();
+      byte[] publicKey = (byte[])var0.component1();
+      byte[] certificateChain = (byte[])var0.component2();
+      String serial = (String)var0.component3();
       Intrinsics.checkNotNullExpressionValue(publicKey, "publicKey");
       Intrinsics.checkNotNullExpressionValue(certificateChain, "certificateChain");
       Intrinsics.checkNotNullExpressionValue(serial, "serial");

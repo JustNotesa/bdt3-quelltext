@@ -19,6 +19,7 @@ import com.google.inject.Inject;
 import java.text.MessageFormat;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -197,7 +198,11 @@ public final class BctParticipant extends LegacyParticipant {
       Either var3;
       if (bctAction == BctAction.WINTER_STORAGE) {
          CompletableFuture future = this.connectBattery(Unit.INSTANCE);
-         var3 = future.thenApply(x$0 -> BctParticipant.startBctAction$lambda$5(this, bctAction, (Either)x$0)).get();
+         try {
+            var3 = (Either)future.thenApply(x$0 -> BctParticipant.startBctAction$lambda$5(this, bctAction, (Either)x$0)).get();
+         } catch (InterruptedException | ExecutionException e) {
+            throw BctParticipant.<RuntimeException>$sneakyThrow(e);
+         }
          Intrinsics.checkNotNullExpressionValue(var3, "{\n      val future = con\u2026    }\n      }.get()\n    }");
          var3 = var3;
       } else {
@@ -509,6 +514,11 @@ public final class BctParticipant extends LegacyParticipant {
       $this.handleStateChange(status);
    }
 
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
+   }
+
    static {
       Logger var10000 = LoggerFactory.getLogger(BctParticipant.class);
       Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctParticipant::class.java)");
@@ -648,6 +658,296 @@ public final class BctParticipant extends LegacyParticipant {
       @Nullable
       public final Object invoke(@NotNull BbpDetails p1, @Nullable Continuation<? super Unit> p2) {
          return ((BctParticipant.startBctServiceSubscriptions$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$1(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "connectBattery", "connectBattery(Lkotlin/Unit;)Ljava/util/concurrent/CompletableFuture;", 0);
+      }
+
+      public final CompletableFuture invoke(Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$connectBattery((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((Unit)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$2(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "deleteAllIssues", "deleteAllIssues(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$deleteAllIssues((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((Unit)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$3 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$3(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadIssues", "loadIssues(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$loadIssues((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((Unit)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$4(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "getBctActionIssues", "getBctActionIssues(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(BctStatusInfo p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$getBctActionIssues((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((BctStatusInfo)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$6 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$6(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "startBctAction", "startBctAction(Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctAction;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(BctAction p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$startBctAction((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((BctAction)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$7 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$7(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "reinitBattery", "reinitBattery(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$reinitBattery((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((Unit)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$8 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$8(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "stopBctAction", "stopBctAction(Lkotlin/Unit;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either invoke(Unit p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return BctParticipant.access$stopBctAction((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         return this.invoke((Unit)p0);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$9$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$9$1(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "updateBctCountDp", "updateBctCountDp(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$updateBctCountDp((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doInit$9$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doInit$9$2(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "handleStateChange", "handleStateChange(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)V", 0);
+      }
+
+      public final void invoke(BctStatusInfo p0) {
+         BctParticipant.access$handleStateChange((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke((BctStatusInfo)p0);
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doStartBctAction$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doStartBctAction$1(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadStatusCallback", "loadStatusCallback(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)V", 0);
+      }
+
+      public final void invoke(BctStatusInfo p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         BctParticipant.access$loadStatusCallback((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke((BctStatusInfo)p0);
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doStartBctAction$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doStartBctAction$2(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadRemainingRuntimeActivity", "loadRemainingRuntimeActivity(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadRemainingRuntimeActivity((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doStartBctAction$3 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doStartBctAction$3(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadTotalRuntimeActivity", "loadTotalRuntimeActivity(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadTotalRuntimeActivity((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class doStartBctAction$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doStartBctAction$4(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadDisconnectTimeout", "loadDisconnectTimeout(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadDisconnectTimeout((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class handleNewlyConnectedBct$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      handleNewlyConnectedBct$1(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadStatusCallback", "loadStatusCallback(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)V", 0);
+      }
+
+      public final void invoke(BctStatusInfo p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         BctParticipant.access$loadStatusCallback((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke((BctStatusInfo)p0);
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class handleNewlyConnectedBct$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      handleNewlyConnectedBct$2(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadRemainingRuntimeActivity", "loadRemainingRuntimeActivity(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadRemainingRuntimeActivity((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class handleNewlyConnectedBct$3 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      handleNewlyConnectedBct$3(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadTotalRuntimeActivity", "loadTotalRuntimeActivity(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadTotalRuntimeActivity((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class handleNewlyConnectedBct$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      handleNewlyConnectedBct$4(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "loadDisconnectTimeout", "loadDisconnectTimeout(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$loadDisconnectTimeout((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Funktionsreferenz (von Vineflower ausgelassen)
+   static final class shutdown$1 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      shutdown$1(Object receiver$0) {
+         super(1, receiver$0, BctParticipant.class, "updateBctCountDp", "updateBctCountDp(I)V", 0);
+      }
+
+      public final void invoke(int p0) {
+         BctParticipant.access$updateBctCountDp((BctParticipant)this.receiver, p0);
+      }
+
+      public Object invoke(Object p0) {
+         this.invoke(((Number)p0).intValue());
+         return Unit.INSTANCE;
       }
    }
 }

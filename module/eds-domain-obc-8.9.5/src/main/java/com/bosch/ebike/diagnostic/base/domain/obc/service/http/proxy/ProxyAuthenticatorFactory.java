@@ -71,33 +71,21 @@ public final class ProxyAuthenticatorFactory {
       return new Builder().with("basic", basicAuthenticatorx).with("ntlm", ntlmAuthenticator).with("digest", digestAuthenticator).build();
    }
 
+   // REKONSTRUIERT aus Bytecode: password = customCredentials?.password ?: "".toCharArray(),
+   // username = customCredentials?.username ?: "" (getCustomCredentials() wird je zweimal aufgerufen)
    private final Credentials ensureNonNullCredentials(ProxyState proxyState) {
-      Credentials credentials;
-      char[] var3;
-      label19: {
-         credentials = new Credentials();
-         Credentials var10001 = proxyState.getCustomCredentials();
-         if (var10001 != null) {
-            var3 = var10001.getPassword();
-            if (var3 != null) {
-               break label19;
-            }
-         }
-
+      Credentials credentials = new Credentials();
+      Credentials var10001 = proxyState.getCustomCredentials();
+      char[] var3 = var10001 != null ? var10001.getPassword() : null;
+      if (var3 == null) {
          var3 = "".toCharArray();
          Intrinsics.checkNotNullExpressionValue(var3, "this as java.lang.String).toCharArray()");
       }
 
-      label14: {
-         credentials.setPassword(var3);
-         Credentials var4 = proxyState.getCustomCredentials();
-         if (var4 != null) {
-            var5 = var4.getUsername();
-            if (var5 != null) {
-               break label14;
-            }
-         }
-
+      credentials.setPassword(var3);
+      Credentials var4 = proxyState.getCustomCredentials();
+      String var5 = var4 != null ? var4.getUsername() : null;
+      if (var5 == null) {
          var5 = "";
       }
 

@@ -348,6 +348,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       Either var7;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$HsmServiceImpl$validateCertificate$1 = 0;
          Either var12 = Either.right(this.validateCurrentCertificateChain());
@@ -396,6 +397,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       Either var9;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$HsmServiceImpl$replaceDongleCacheEntry$1 = 0;
          this.serialToDongleCache.replace(sn, certificateChain);
@@ -423,17 +425,17 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public synchronized Either<ErrorResult, String> getSerialNumber1() {
-      Either var10000 = this.driverProvider.get(null).andThen(HsmServiceImpl::getSerialNumber1$lambda$14);
+      Either var10000 = this.driverProvider.get(null).andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getSerialNumber1$1.INSTANCE));
       Intrinsics.checkNotNullExpressionValue(var10000, "driverProvider.get(null)\u2026en d.deviceInfoSerial } }");
       return var10000;
    }
 
    private final synchronized ValidationResult validateCurrentCertificateChain() {
       Either chain = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$15(this, (String)x$0));
-      Either deviceCert = chain.mapRight(HsmServiceImpl::validateCurrentCertificateChain$lambda$16);
+      Either deviceCert = chain.mapRight(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$16((List)x$0));
       Either validationResult = chain.andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$17(this, (List)x$0))
          .and(
-            deviceCert.and(this.driverProvider.get(null).andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$18))
+            deviceCert.and(this.driverProvider.get(null).andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.INSTANCE)))
                .andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$20(this, (Pair)x$0))
          );
       ValidationResult var10000;
@@ -549,7 +551,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    public Either<ErrorResult, Bes3Certificate> getCurrentDongleCertificate() {
       Either var10000 = this.getSingularDongle()
          .andThen(x$0 -> HsmServiceImpl.getCurrentDongleCertificate$lambda$23(this, (String)x$0))
-         .mapRight(HsmServiceImpl::getCurrentDongleCertificate$lambda$24);
+         .mapRight(x$0 -> HsmServiceImpl.getCurrentDongleCertificate$lambda$24((List)x$0));
       Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026e> -> cvc[cvc.size - 1] }");
       return var10000;
    }
@@ -573,7 +575,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       } else {
          Either liveResult = this.driverProvider
             .get(sn)
-            .andThen(HsmServiceImpl::getCertificateChain$lambda$26)
+            .andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getCertificateChain$liveResult$1.INSTANCE))
             .mapRight(x$0 -> HsmServiceImpl.getCertificateChain$lambda$27(this, (byte[])x$0));
          liveResult.handle(EitherUtils.log(LOGGER, "Error fetching certificate chain from HSM"), x$0 -> HsmServiceImpl.getCertificateChain$lambda$28(this, sn, (List)x$0));
          Intrinsics.checkNotNullExpressionValue(liveResult, "liveResult");
@@ -675,7 +677,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    private static final Either getDongles$lambda$10(HsmServiceImpl this$0, Stream result) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(result, "result");
-      return result.map(x$0 -> HsmServiceImpl.getDongles$lambda$10$lambda$9(this$0, (String)x$0)).collect(EitherUtils.listCollectDirect());
+      return (Either)result.map(x$0 -> HsmServiceImpl.getDongles$lambda$10$lambda$9(this$0, (String)x$0)).collect(EitherUtils.listCollectDirect());
    }
 
    private static final UpdateableSecurityModule getUpdateableSm$lambda$12$lambda$11(Function1 $tmp0, Object p0) {
@@ -687,7 +689,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Either var10000 = this$0.driverProvider.get(sn);
       Function1 var2 = HsmServiceImpl.getUpdateableSm$1$1.INSTANCE;
-      return var10000.<Object>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(var2)).mapRight(HsmServiceImpl::getUpdateableSm$lambda$12$lambda$11);
+      return var10000.<Object>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(var2)).mapRight(new HsmServiceImpl.sam$java_util_function_Function$0(new HsmServiceImpl.getUpdateableSm$1$2(this$0, sn)));
    }
 
    private static final Either getSerialNumber1$lambda$14(Function1 $tmp0, Object p0) {
@@ -703,7 +705,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
    private static final Bes3Certificate validateCurrentCertificateChain$lambda$16(List c) {
       Intrinsics.checkNotNullExpressionValue(c, "c");
-      return CollectionsKt.last(c);
+      return (Bes3Certificate)CollectionsKt.last(c);
    }
 
    private static final Either validateCurrentCertificateChain$lambda$17(HsmServiceImpl this$0, List certificateChain) {
@@ -920,7 +922,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          try {
             HsmDriver it = var2;
             int $i$a$$use$HsmServiceImpl$getCertificateChain$liveResult$1$1 = 0;
-            return driver.withBaseSession().andThen(HsmServiceImpl.getCertificateChain$liveResult$1::invoke$lambda$1$lambda$0);
+            return driver.withBaseSession().<byte[]>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getCertificateChain$liveResult$1.$1$1.INSTANCE));
          } catch (Throwable var8) {
             var3 = var8;
             throw var8;
@@ -1129,7 +1131,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new HsmServiceImpl.handleUsbEvent$1(this.this$0, $completion);
+         return (Continuation)new HsmServiceImpl.handleUsbEvent$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1191,7 +1193,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new HsmServiceImpl.handleUsbEvent$2(this.this$0, $completion);
+         return (Continuation)new HsmServiceImpl.handleUsbEvent$2(this.this$0, $completion);
       }
 
       @Nullable
@@ -1255,7 +1257,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new HsmServiceImpl.handleUsbEvent$3(this.this$0, this.$dongleType, $completion);
+         return (Continuation)new HsmServiceImpl.handleUsbEvent$3(this.this$0, this.$dongleType, $completion);
       }
 
       @Nullable
@@ -1319,7 +1321,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new HsmServiceImpl.handleUsbEvent$4(this.this$0, this.$dongleType, $completion);
+         return (Continuation)new HsmServiceImpl.handleUsbEvent$4(this.this$0, this.$dongleType, $completion);
       }
 
       @Nullable
@@ -1381,7 +1383,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new HsmServiceImpl.initDongles$1(this.this$0, $completion);
+         return (Continuation)new HsmServiceImpl.initDongles$1(this.this$0, $completion);
       }
 
       @Nullable
@@ -1417,7 +1419,7 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
 
       public final Either<ErrorResult, HsmDriver<? extends Session>.WithSession> invoke(HsmDriver<?> it) {
-         return it.withBaseSession().mapRight(HsmServiceImpl.validateCurrentCertificateChain$validationResult$2::invoke$lambda$0);
+         return it.withBaseSession().<HsmDriver<? extends Session>.WithSession>mapRight(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.$1.INSTANCE));
       }
 
       private static final HsmDriver.WithSession invoke$lambda$0(Function1 $tmp0, Object p0) {
@@ -1452,6 +1454,20 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          public final HsmDriver<? extends Session>.WithSession invoke(HsmDriver<? extends Session>.WithSession it) {
             return it;
          }
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-SAM-Adapter, von Vineflower ausgelassen)
+   static final class sam$java_util_function_Function$0 implements java.util.function.Function {
+      private final kotlin.jvm.functions.Function1 function;
+
+      sam$java_util_function_Function$0(kotlin.jvm.functions.Function1 function) {
+         this.function = function;
+      }
+
+      @Override
+      public final Object apply(Object p0) {
+         return this.function.invoke(p0);
       }
    }
 }

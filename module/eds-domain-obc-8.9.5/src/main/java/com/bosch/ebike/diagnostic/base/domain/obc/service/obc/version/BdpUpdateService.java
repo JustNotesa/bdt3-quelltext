@@ -39,6 +39,7 @@ import com.bosch.ebike.diagnostic.common.common.ErrorResult.Interrupted;
 import com.bosch.ebike.diagnostic.common.common.concurrent.Task;
 import com.bosch.ebike.diagnostic.common.common.concurrent.TaskFactory;
 import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
+import com.bosch.ebike.diagnostic.common.common.data.RoleType;
 import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.bosch.ebike.diagnostic.common.common.language.BdLanguage;
@@ -61,6 +62,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -723,8 +725,9 @@ public class BdpUpdateService extends AbstractParticipant {
 
    protected void activateAutoUpdateOfArtifactsTriggers() {
       LOGGER.info("Checking for silent update of issue texts, ...");
-      this.subscribeToDataPoint(CurrentRole.INSTANCE, role -> this.updateArtifactsAsync());
-      this.subscribeToDataPoint(IsLoggedIn.INSTANCE, isLoggedIn -> this.updateArtifactsAsync());
+      // Bytecode: subscribeToDataPoint(DataPoint, Consumer) - expliziter Cast, da die Lambda sonst mehrdeutig ist
+      this.subscribeToDataPoint(CurrentRole.INSTANCE, (Consumer<RoleType>) role -> this.updateArtifactsAsync());
+      this.subscribeToDataPoint(IsLoggedIn.INSTANCE, (Consumer<Boolean>) isLoggedIn -> this.updateArtifactsAsync());
    }
 
    protected Either<ErrorResult, Semver> getCurrentBdpVersion(Unit u) {

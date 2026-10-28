@@ -21,6 +21,7 @@ import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.util.SubscribableProgress;
 import com.bosch.ebike.diagnostic.communication.obc.partner.modelPackage.IbdUserProfileDto;
 import com.bosch.ebike.diagnostic.communication.obc.partner.modelPackage.IbdUserProfileShopDto;
+import com.bosch.ebike.diagnostic.data.serviceinspection.ServiceAction;
 import com.bosch.ebike.diagnostic.data.serviceinspection.ServiceActionResult;
 import com.bosch.ebike.diagnostic.data.serviceinspection.ServiceInspectionResult;
 import com.bosch.ebike.diagnostic.data.softwareupdate.SoftwareUpdateBikeInfo;
@@ -302,7 +303,7 @@ public final class ServiceBookParticipant extends AbstractParticipant {
    public final boolean hasInspectionChecked(@Nullable ServiceInspectionResult inspectionResult) {
       boolean hasCheckedInspection = false;
       if (inspectionResult != null) {
-         for (Map inspection : inspectionResult.getInspections().values()) {
+         for (Map<ServiceAction, ServiceActionResult> inspection : inspectionResult.getInspections().values()) {
             for (ServiceActionResult result : inspection.values()) {
                if (result != ServiceActionResult.NOT_CHECKED) {
                   hasCheckedInspection = true;

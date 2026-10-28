@@ -153,7 +153,9 @@ public class ConfigurationDbParticipant extends AbstractParticipant {
 
    protected Either<ErrorResult, Long> getOrCreateBrand(ProductionContainerData data, List<BrandData> brands) {
       return getIfUnique(brands)
-         .andThen(optionalBrand -> optionalBrand.map(DatabaseObject::getDbId).map(Either::right).orElseGet(() -> this.createBrandForProductionContainer(data)));
+         .andThen(
+            optionalBrand -> optionalBrand.map(DatabaseObject::getDbId).<Either<ErrorResult, Long>>map(Either::right).orElseGet(() -> this.createBrandForProductionContainer(data))
+         );
    }
 
    private Either<ErrorResult, Long> createBrandForProductionContainer(ProductionContainerData data) {
@@ -268,7 +270,7 @@ public class ConfigurationDbParticipant extends AbstractParticipant {
             this.bus
                .rpcSync(new GetNew<>(BrandData.class), this.lastDbUpdate)
                .observeRight(brands -> brands.stream().filter(brand -> !this.brandParticipants.containsKey(brand.getDbId())).forEach(this::loadBrand))
-               .mapRight(discard -> Stream.empty())
+               .mapRight(discard -> Stream.<ErrorResult>empty())
                .mapLeft(Stream::of)
          );
          Stream<ErrorResult> e01 = this.applyModifications(BrandData.class, BrandData::getBase, null);
@@ -277,7 +279,7 @@ public class ConfigurationDbParticipant extends AbstractParticipant {
                BrandParticipant brandParticipant = this.brandParticipants.get(tracker.getDeletedId());
                Timestamp brandCreation = brandParticipant.readOwn(brandParticipant.getBase().getDataPoints().getCreated());
                return brandCreation != null && brandCreation.before(tracker.getCreated());
-            }).map(DeletionTracker::getDeletedId).forEach(this::removeBrandById)).mapRight(discard -> Stream.empty()).mapLeft(Stream::of)
+            }).map(DeletionTracker::getDeletedId).forEach(this::removeBrandById)).mapRight(discard -> Stream.<ErrorResult>empty()).mapLeft(Stream::of)
          );
          Stream<ErrorResult> e10 = this.applyInsertions(
             ConfigurationSetData.class,
@@ -401,7 +403,7 @@ public class ConfigurationDbParticipant extends AbstractParticipant {
          T parent = getParent.apply(deletedId);
          if (parent == null) {
             LOGGER.debug("removing already removed item. This is probably fine.");
-            return Either.right(Unit.INSTANCE);
+            return Either.<ErrorResult, Unit>right(Unit.INSTANCE);
          } else {
             B base = getBase.apply(deletedId);
             return this.bus.rpcSync(base.getMethods().getGetBean()).andThen(bean -> {
@@ -411,7 +413,7 @@ public class ConfigurationDbParticipant extends AbstractParticipant {
                }
 
                LOGGER.debug("Skipping deletion of an item which was created after the tracked item was deleted");
-               return Either.right(Unit.INSTANCE);
+               return Either.<ErrorResult, Unit>right(Unit.INSTANCE);
             });
          }
       }).collect(EitherUtils.streamCollectDirectAll()).getFirst()).mapLeft(Stream::of));

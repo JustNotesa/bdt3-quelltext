@@ -217,7 +217,8 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       return $this.currentSecurityModule;
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   private static final Logger access$getLOGGER$cp$SecurityModuleServiceImpl() {
       return LOGGER;
    }
 
@@ -361,7 +362,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
                   ResultKt.throwOnFailure($result);
                   it = (SecurityModuleModule)this.L$0;
                   SecurityModuleServiceImpl.access$getCurrentSecurityModule$p(this.this$0).setValue(it);
-                  var10000 = SecurityModuleServiceImpl.access$getLOGGER$cp();
+                  var10000 = SecurityModuleServiceImpl.access$getLOGGER$cp$SecurityModuleServiceImpl();
                   var3 = new Object[]{it, null, null};
                   if (it != null) {
                      StateFlow var10004 = it.getSerialNumber();
@@ -492,7 +493,7 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
                ResultKt.throwOnFailure($result);
                String it = (String)this.L$0;
                SecurityModuleServiceImpl.access$get_serialNumber$p(this.this$0).setValue(it);
-               SecurityModuleServiceImpl.access$getLOGGER$cp().info("Current security module serial number changed: {}", it);
+               SecurityModuleServiceImpl.access$getLOGGER$cp$SecurityModuleServiceImpl().info("Current security module serial number changed: {}", it);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

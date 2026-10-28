@@ -657,7 +657,7 @@ public final class ServiceBookService {
    }
 
    private static final void createUploadTask$lambda$6(
-      List $entries, ServiceBookService this$0, SubscribableProgress $subscribableProgress, double $percentagePerItem
+      List<ServiceBookEntry> $entries, ServiceBookService this$0, SubscribableProgress $subscribableProgress, double $percentagePerItem
    ) {
       Intrinsics.checkNotNullParameter($entries, "$entries");
       Intrinsics.checkNotNullParameter(this$0, "this$0");

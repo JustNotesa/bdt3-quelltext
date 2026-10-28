@@ -108,7 +108,7 @@ public final class RequestRepeater {
             Supplier var20 = (Supplier)element$iv;
             Either acc = (Either)accumulator$ivx;
             int $i$a$$fold$RequestRepeater$Companion$retryTimes$2 = 0;
-            Either var22 = acc.orElseTry(() -> RequestRepeater.Companion.retryTimes$lambda$2$lambda$1(fixExceptionCause, a));
+            Either var22 = acc.orElseTry(() -> RequestRepeater.Companion.retryTimes$lambda$2$lambda$1(fixExceptionCause, var20));
             Intrinsics.checkNotNullExpressionValue(var22, "acc.orElseTry { fixExcep\u2026Cause.get().sequence(a) }");
             accumulator$ivx = var22;
          }

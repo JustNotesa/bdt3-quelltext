@@ -209,7 +209,8 @@ public interface ProductNameService<T> extends IService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            return new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(this.$transformedFlow, this.$result, $completion);
+            ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1 var3 = new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(this.$transformedFlow, this.$result, $completion);
+            return (Continuation<Unit>)(Object)var3;
          }
 
          @Nullable
@@ -232,7 +233,7 @@ public interface ProductNameService<T> extends IService {
                   "(Lcom/bosch/ebike/diagnostic/domain/common/productname/ProductName;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
             }
          )
-         static final class $1<T> implements FlowCollector {
+         static final class $1<T> implements FlowCollector<ProductName> {
             final MutableStateFlow<ProductName> $result;
 
             $1(MutableStateFlow $result) {

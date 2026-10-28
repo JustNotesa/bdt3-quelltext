@@ -64,7 +64,7 @@ public class ComponentUpdateHelper {
          .<SubscribableProgress>andThen(
             resources -> this.getAllConnectedComponents().andThen(components -> this.uploadResourcesAsync(components, resources, details, forceFlash))
          )
-         .mapRight(this::handleUpdateResultWithTimeout)
+         .<SubscribableProgress>mapRight(this::handleUpdateResultWithTimeout)
          .orElseGet(SubscribableProgress::failed);
    }
 

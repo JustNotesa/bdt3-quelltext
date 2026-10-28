@@ -32,7 +32,21 @@ public final class PkiAddress extends AddressBook {
    @NotNull
    public static final PkiAddress INSTANCE = new PkiAddress();
    @NotNull
-   private static final URI address = new URI("/PKI/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/PKI/");
+      } catch (java.net.URISyntaxException $e) {
+         throw PkiAddress.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private PkiAddress() {
    }

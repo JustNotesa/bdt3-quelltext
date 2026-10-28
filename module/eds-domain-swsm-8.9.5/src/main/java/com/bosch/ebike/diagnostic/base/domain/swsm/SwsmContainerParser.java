@@ -152,7 +152,9 @@ public class SwsmContainerParser extends ContainerParser {
    @NotNull
    public final Either<ErrorResult, ZonedDateTime> getExpirationDate(@NotNull SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(pkg, "pkg");
-      Either bes3Certificate = this.getCertificate(pkg);
+      // Typisiertes Either: sonst ist der Parameter von andThen(...) nur Object und die
+      // Methodenreferenz passt nicht (Bytecode: andThen auf Either<ErrorResult, Bes3Certificate>).
+      Either<ErrorResult, Bes3Certificate> bes3Certificate = this.getCertificate(pkg);
       Either var10000 = bes3Certificate.andThen(SwsmContainerParser::getExpirationDate$lambda$1);
       Intrinsics.checkNotNullExpressionValue(var10000, "bes3Certificate.andThen \u2026ay(ZoneOffset.UTC))\n    }");
       return var10000;

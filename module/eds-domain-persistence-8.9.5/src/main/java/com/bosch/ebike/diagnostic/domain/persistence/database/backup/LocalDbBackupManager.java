@@ -9,6 +9,7 @@ import com.bosch.ebike.diagnostic.common.common.settings.Settings;
 import com.bosch.ebike.diagnostic.domain.credentialmanager.Credentials;
 import com.bosch.ebike.diagnostic.domain.persistence.database.connector.DatabaseConnector;
 import com.google.inject.Inject;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
@@ -214,7 +215,7 @@ public final class LocalDbBackupManager {
 
       FileTime latestBackup = var10000;
       Object lastModified = new String[]{"Configuration", "ConfigurationData$ConfigurationDeletion", "productioncontainerdata"};
-      List tablesToCheck = CollectionsKt.listOf((Object[])lastModified);
+      List<String> tablesToCheck = CollectionsKt.<String>listOf((String[])lastModified);
       lastModified = null;
       lastModified = Timestamp.from(latestBackup.toInstant());
 
@@ -246,18 +247,18 @@ public final class LocalDbBackupManager {
                            Timestamp created = resultSet.getTimestamp(1);
                            Timestamp modified = resultSet.getTimestamp(2);
                            Comparable var60 = (Comparable)lastModified;
-                           Comparable var10001 = created;
+                           Comparable var10001 = (Comparable)created;
                            if (created == null) {
-                              var10001 = (Timestamp)lastModified;
+                              var10001 = (Comparable)(Timestamp)lastModified;
                            }
 
                            var10001 = var10001;
-                           Timestamp var10002 = modified;
+                           Comparable var10002 = (Comparable)modified;
                            if (modified == null) {
-                              var10002 = (Timestamp)lastModified;
+                              var10002 = (Comparable)(Timestamp)lastModified;
                            }
 
-                           lastModified = ComparisonsKt.maxOf(var60, var10001, var10002);
+                           lastModified = ComparisonsKt.<Comparable<Object>>maxOf(var60, var10001, var10002);
                         }
 
                         Unit var59 = Unit.INSTANCE;
@@ -311,7 +312,12 @@ public final class LocalDbBackupManager {
          var10000 = Stream.of();
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Stream.of()\n    }");
       } else {
-         var10000 = Files.list(backupPath).filter(x$0 -> LocalDbBackupManager.getBackups$lambda$6(this, (Path)x$0));
+         try {
+            var10000 = Files.list(backupPath).filter(x$0 -> LocalDbBackupManager.getBackups$lambda$6(this, (Path)x$0));
+         } catch (IOException $e) {
+            throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
+         }
+
          Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Files.list(backu\u2026eName.toString()) }\n    }");
       }
 
@@ -322,7 +328,11 @@ public final class LocalDbBackupManager {
    public final Path createBackup(@NotNull Path targetPath, @NotNull DbConf dbConf, @Nullable Credentials creds) {
       Intrinsics.checkNotNullParameter(targetPath, "targetPath");
       Intrinsics.checkNotNullParameter(dbConf, "dbConf");
-      Files.createDirectories(targetPath);
+      try {
+         Files.createDirectories(targetPath);
+      } catch (IOException $e) {
+         throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
+      }
       Path backupFilePath = targetPath.resolve("backup_" + LocalDateTime.now().format(this.getDateTimeFormat()) + ".zip");
       int $i$f$measureTime = 0;
       Monotonic $this$measureTime$iv$iv = Monotonic.INSTANCE;
@@ -359,7 +369,11 @@ public final class LocalDbBackupManager {
          var19 = "";
       }
 
-      Script.process(var10000, var10001, var19, backupFilePath.toString(), "", "compression zip");
+      try {
+         Script.process(var10000, var10001, var19, backupFilePath.toString(), "", "compression zip");
+      } catch (SQLException $e) {
+         throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
+      }
       long elapsed = KotlinBruecke.TimeSource_Monotonic_ValueTimeMark_elapsedNow$UwyO8pc(mark$iv$iv);
       LOGGER.info("Created backup in {}", KotlinBruecke.Duration_box$impl(elapsed));
       Intrinsics.checkNotNullExpressionValue(backupFilePath, "backupFilePath");
@@ -371,7 +385,12 @@ public final class LocalDbBackupManager {
       Path var1 = it;
       LinkOption[] var2 = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
       var2 = var2;
-      FileTime var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+      FileTime var10000;
+      try {
+         var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+      } catch (IOException $e) {
+         throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
+      }
       Intrinsics.checkNotNullExpressionValue(var10000, "getLastModifiedTime(this, *options)");
       return var10000;
    }
@@ -381,7 +400,12 @@ public final class LocalDbBackupManager {
       Path var1 = it;
       LinkOption[] var2 = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
       var2 = var2;
-      FileTime var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+      FileTime var10000;
+      try {
+         var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+      } catch (IOException $e) {
+         throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
+      }
       Intrinsics.checkNotNullExpressionValue(var10000, "getLastModifiedTime(this, *options)");
       return var10000;
    }
@@ -432,5 +456,10 @@ public final class LocalDbBackupManager {
       public final DateTimeFormatter invoke() {
          return DateTimeFormatter.ofPattern("yyyyMMdd-kkmmss");
       }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 }

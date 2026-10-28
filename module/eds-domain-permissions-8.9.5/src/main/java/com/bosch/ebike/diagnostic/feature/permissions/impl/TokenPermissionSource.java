@@ -76,7 +76,15 @@ public final class TokenPermissionSource extends PermissionSource {
    @Override
    protected void doInit() {
       ObjectMapper deserializer = new ObjectMapper();
-      Map rawMap = deserializer.readValue(this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new TokenPermissionSource.doInit$rawMap$1());
+      Map rawMap;
+
+      try {
+         rawMap = deserializer.readValue(this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new TokenPermissionSource.doInit$rawMap$1());
+      } catch (java.io.IOException $e) {
+         // Kotlin kennt keine geprüften Ausnahmen; IOException wird unverändert weitergeworfen (wie im Bytecode)
+         throw TokenPermissionSource.<RuntimeException>sneakyThrow($e);
+      }
+
       Map var3 = this.mapping;
       Intrinsics.checkNotNullExpressionValue(rawMap, "rawMap");
       Map $this$mapValues$iv = rawMap;
@@ -109,6 +117,11 @@ public final class TokenPermissionSource extends PermissionSource {
       this.setupPermissionsState();
    }
 
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    @NotNull
    @Override
    protected Flow<?> flowOfDependencies() {
@@ -124,7 +137,7 @@ public final class TokenPermissionSource extends PermissionSource {
       }
 
       com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken accessToken = var10000;
-      Object permissions = null;
+      Permissions permissions = null;
       permissions = new Permissions(SetsKt.emptySet());
       List var10 = accessToken.getRoles();
       Intrinsics.checkNotNullExpressionValue(var10, "accessToken.roles");
@@ -136,10 +149,10 @@ public final class TokenPermissionSource extends PermissionSource {
          int $i$a$$forEach$TokenPermissionSource$computePermissions$1 = 0;
          Map var10001 = this.mapping;
          Intrinsics.checkNotNullExpressionValue(it, "it");
-         permissions = ((Permissions)permissions).plus(var10001.getOrDefault(it, Permissions.Companion.getNONE()));
+         permissions = permissions.plus((Permissions)var10001.getOrDefault(it, Permissions.Companion.getNONE()));
       }
 
-      return (Permissions)permissions;
+      return permissions;
    }
 
    @Metadata(

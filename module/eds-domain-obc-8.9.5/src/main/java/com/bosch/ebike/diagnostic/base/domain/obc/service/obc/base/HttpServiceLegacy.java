@@ -42,7 +42,8 @@ public abstract class HttpServiceLegacy extends AbstractParticipant {
    @Override
    protected void doInit() {
       this.getConfigurations().forEach(ApiConfiguration::configure);
-      this.subscribeToDataPointAndRead(AccessToken.INSTANCE, token -> this.setAccessTokenForHttpClient(token != null ? token.encodedForm() : null));
+      // Bytecode: subscribeToDataPointAndRead(DataPoint, Consumer) - expliziter Cast, da die Lambda sonst mehrdeutig ist
+      this.subscribeToDataPointAndRead(AccessToken.INSTANCE, (Consumer<com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken>) token -> this.setAccessTokenForHttpClient(token != null ? token.encodedForm() : null));
       this.subscribeToDataPointAndRead(State.INSTANCE, this::setProxySelectorForHttpClient);
       this.afterInitialization(Urls.INSTANCE, () -> this.setBasePathGetParameters(this.defaultBasePath, this::setBasePath));
    }

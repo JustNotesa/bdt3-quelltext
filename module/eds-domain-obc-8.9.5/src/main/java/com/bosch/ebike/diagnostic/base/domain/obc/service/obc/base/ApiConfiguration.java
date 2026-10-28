@@ -14,6 +14,7 @@ import com.burgstaller.okhttp.DispatchingAuthenticator;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.name.Named;
+import java.io.IOException;
 import java.net.ProxySelector;
 import java.util.concurrent.TimeUnit;
 import kotlin.Metadata;
@@ -244,7 +245,17 @@ public abstract class ApiConfiguration {
       }
 
       DispatchingAuthenticator authenticator = var10000;
-      return authenticator.authenticate(route, response);
+      try {
+         return authenticator.authenticate(route, response);
+      } catch (IOException e) {
+         // Kotlin kennt keine geprueften Ausnahmen: IOException unveraendert weiterwerfen (sneakyThrow)
+         throw ApiConfiguration.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   // REKONSTRUIERT: Kotlin-Sneaky-Throw (Bytecode: IOException wird ohne Exception-Tabelle weitergereicht)
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    private static final Request makeAuthenticator$lambda$1(ApiConfiguration this$0, Route var1, Response response) {

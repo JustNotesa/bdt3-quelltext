@@ -150,7 +150,7 @@ public class AssistModeParticipant extends AbstractParticipant {
       return this.bus
          .rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsAll())
          .mapRight(it -> it.stream().map(Bes3BaseBikeInformationService.Companion::toBes3Component).toList())
-         .mapRight(HashSet::new)
+         .<Set<Bes3Component>>mapRight(HashSet::new)
          .observeLeft(EitherUtils.log(LOGGER, "Error getting connected components"))
          .orElse(Set.of());
    }
@@ -159,7 +159,7 @@ public class AssistModeParticipant extends AbstractParticipant {
       return this.bus
          .rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication())
          .mapRight(it -> it.stream().map(Bes3BaseBikeInformationService.Companion::toBes3Component).toList())
-         .mapRight(HashSet::new)
+         .<Set<Bes3Component>>mapRight(HashSet::new)
          .observeLeft(EitherUtils.log(LOGGER, "Error getting connected components"))
          .orElse(Set.of());
    }

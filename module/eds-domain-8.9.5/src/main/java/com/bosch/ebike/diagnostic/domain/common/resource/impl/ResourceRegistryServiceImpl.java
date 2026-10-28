@@ -85,6 +85,7 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
 
       Either var6;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$ResourceRegistryServiceImpl$getResourceById$1 = 0;
          Resource var12 = this.getResources().getValue().get(id);
          if (var12 == null) {
@@ -124,6 +125,7 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
 
       Either var13;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$ResourceRegistryServiceImpl$registerResource$1 = 0;
          MutableStateFlow $this$update$iv = this._resources;
@@ -183,6 +185,7 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
 
       Either $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1x = 0;
          Either var12 = Either.left(new NotSupported(ResourceRegistry.Methods.CreateResourceForLbtpPushToDataPoint.INSTANCE));
          Intrinsics.checkNotNullExpressionValue(var12, "left(NotSupported(Resour\u2026eForLbtpPushToDataPoint))");

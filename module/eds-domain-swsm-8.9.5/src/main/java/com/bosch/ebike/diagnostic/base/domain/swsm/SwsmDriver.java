@@ -208,7 +208,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getCertificateChain() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.getCertificateChain$lambda$5(this, (SwSubstitutePkg)x$0)).mapRight(SwsmDriver::getCertificateChain$lambda$6);
+      // Cast auf Either<ErrorResult, List>: erlaubt die Typableitung von andThen(...) (R = List),
+      // damit mapRight die Zertifikatsliste (List) statt Object erwartet.
+      Either var10000 = ((Either<ErrorResult, List>)this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.getCertificateChain$lambda$5(this, (SwSubstitutePkg)x$0))).mapRight(SwsmDriver::getCertificateChain$lambda$6);
       Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg\n      .a\u2026Encoder().encode(certs) }");
       return var10000;
    }
@@ -359,7 +361,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
       }
 
       public final Either<ErrorResult, ZonedDateTime> invoke() {
-         return SwsmDriver.access$getSwSubstitutePkg(this.this$0).andThen(SwsmDriver.expirationDate$2::invoke$lambda$0);
+         return SwsmDriver.access$getSwSubstitutePkg(this.this$0).andThen(x$0 -> SwsmDriver.expirationDate$2.invoke$lambda$0(this.this$0, (SwSubstitutePkg)x$0));
       }
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, SwSubstitutePkg pkg) {
@@ -395,7 +397,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
       }
 
       public final Either<ErrorResult, KnownRoot> invoke() {
-         return this.this$0.getContainer().andThen(SwsmDriver.lazyCertificateChainValidationResult$2::invoke$lambda$0);
+         return this.this$0.getContainer().andThen(x$0 -> SwsmDriver.lazyCertificateChainValidationResult$2.invoke$lambda$0(this.this$0, (Container)x$0));
       }
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {
@@ -429,7 +431,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
       }
 
       public final Either<ErrorResult, Boolean> invoke() {
-         return this.this$0.getContainer().andThen(SwsmDriver.lazySignatureVerificationResult$2::invoke$lambda$0);
+         return this.this$0.getContainer().andThen(x$0 -> SwsmDriver.lazySignatureVerificationResult$2.invoke$lambda$0(this.this$0, (Container)x$0));
       }
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {
@@ -463,7 +465,7 @@ public final class SwsmDriver implements SecurityModuleDriver {
       }
 
       public final Either<ErrorResult, SwSubstitutePkg> invoke() {
-         return this.this$0.getContainer().andThen(SwsmDriver.swSubstitutePkg$2::invoke$lambda$0);
+         return this.this$0.getContainer().andThen(x$0 -> SwsmDriver.swSubstitutePkg$2.invoke$lambda$0(this.this$0, (Container)x$0));
       }
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {

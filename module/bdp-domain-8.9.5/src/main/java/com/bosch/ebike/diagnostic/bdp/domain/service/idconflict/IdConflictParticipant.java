@@ -15,9 +15,9 @@ public abstract class IdConflictParticipant extends AbstractParticipant {
    @Override
    protected void doInit() {
       this.updateIdConflictState();
-      this.subscribeToDataPoint(DriveUnit.INSTANCE.getDataPoints().getBikeId(), uuid -> this.updateIdConflictState());
-      this.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getBikeId(), uuid -> this.updateIdConflictState());
-      this.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getConnectedState(), connectedState -> this.updateIdConflictState());
+      this.subscribeToDataPoint(DriveUnit.INSTANCE.getDataPoints().getBikeId(), (java.util.function.Consumer) uuid -> this.updateIdConflictState());
+      this.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getBikeId(), (java.util.function.Consumer) uuid -> this.updateIdConflictState());
+      this.subscribeToDataPoint(RemoteControl.INSTANCE.getDataPoints().getConnectedState(), (java.util.function.Consumer) connectedState -> this.updateIdConflictState());
    }
 
    private void updateIdConflictState() {

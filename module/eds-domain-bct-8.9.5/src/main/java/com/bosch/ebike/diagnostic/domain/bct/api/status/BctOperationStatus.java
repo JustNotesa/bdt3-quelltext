@@ -67,19 +67,17 @@ public enum BctOperationStatus {
    @NotNull
    private static final EnumSet<BctOperationStatus> DISCHARGE_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> BCT_ACTION_FINISHED_OR_ERROR_STATES = SetsKt.plus(
-      MEASUREMENT_FINISHED_OR_ERROR_STATES, DISCHARGE_FINISHED_OR_ERROR_STATES
-   );
+   private static final Set<BctOperationStatus> BCT_ACTION_FINISHED_OR_ERROR_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> STORED_DATA_AVAILABLE_STATES = BCT_ACTION_FINISHED_OR_ERROR_STATES;
+   private static final Set<BctOperationStatus> STORED_DATA_AVAILABLE_STATES;
    @JvmField
    @NotNull
    public static final EnumSet<BctOperationStatus> BATTERY_QUERY_FINISHED_OR_ERROR;
    @NotNull
-   private static final Set<BctOperationStatus> TERMINAL_STATES = SetsKt.plus(BCT_ACTION_FINISHED_OR_ERROR_STATES, BctOperationStatus.BATTERY_DATA_QUERY_ERROR);
+   private static final Set<BctOperationStatus> TERMINAL_STATES;
    @JvmField
    @NotNull
-   public static final Set<BctOperationStatus> REINIT_POSSIBLE_STATES = SetsKt.plus(TERMINAL_STATES, BctOperationStatus.BATTERY_DATA_QUERY_FINISHED);
+   public static final Set<BctOperationStatus> REINIT_POSSIBLE_STATES;
    @JvmField
    @NotNull
    public static final Set<BctOperationStatus> BLOCK_START_BCT_ACTIONS_STATES;
@@ -90,7 +88,7 @@ public enum BctOperationStatus {
    @NotNull
    public static final EnumSet<BctOperationStatus> STOP_DISCHARGE_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES = SetsKt.plus(STOP_MEASUREMENT_STATES, STOP_DISCHARGE_STATES);
+   private static final Set<BctOperationStatus> BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES;
    @NotNull
    private static final EnumSet<BctOperationStatus> INTERRUPTED_STATES;
    @NotNull
@@ -98,15 +96,11 @@ public enum BctOperationStatus {
    @NotNull
    private static final EnumSet<BctOperationStatus> BATTERY_NOT_YET_CONNECTED_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> CONNECT_BATTERY_SUCCESSFUL_STATES = SetsKt.plus(
-      SetsKt.plus(BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES, BCT_ACTION_FINISHED_OR_ERROR_STATES), BctOperationStatus.BATTERY_DATA_QUERY_FINISHED
-   );
+   private static final Set<BctOperationStatus> CONNECT_BATTERY_SUCCESSFUL_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> BCT_BUSY_STATES = SetsKt.plus(
-      BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES, BctOperationStatus.BATTERY_DATA_QUERY_RUNNING
-   );
+   private static final Set<BctOperationStatus> BCT_BUSY_STATES;
    @NotNull
-   private static final Set<BctOperationStatus> BCT_BUSY_OR_NOT_CONNECTED = SetsKt.plus(BCT_BUSY_STATES, BctOperationStatus.BCT_NOT_CONNECTED);
+   private static final Set<BctOperationStatus> BCT_BUSY_OR_NOT_CONNECTED;
    private static final BctOperationStatus[] $VALUES = $values();
 
    private static final BctOperationStatus[] $values() {
@@ -199,9 +193,13 @@ public enum BctOperationStatus {
       var10000 = EnumSet.of(DISCHARGE_RUNNING, DISCHARGE_INTERRUPTED, DISCHARGE_FINISHED, DISCHARGE_ERROR);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      DISCHARGE_RUNN\u2026D,\n      DISCHARGE_ERROR)");
       DISCHARGE_STATES = var10000;
+      BCT_ACTION_FINISHED_OR_ERROR_STATES = SetsKt.plus(MEASUREMENT_FINISHED_OR_ERROR_STATES, DISCHARGE_FINISHED_OR_ERROR_STATES);
+      STORED_DATA_AVAILABLE_STATES = BCT_ACTION_FINISHED_OR_ERROR_STATES;
       var10000 = EnumSet.of(BATTERY_DATA_QUERY_ERROR, BATTERY_DATA_QUERY_FINISHED);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      BATTERY_DATA_Q\u2026TERY_DATA_QUERY_FINISHED)");
       BATTERY_QUERY_FINISHED_OR_ERROR = var10000;
+      TERMINAL_STATES = SetsKt.plus(BCT_ACTION_FINISHED_OR_ERROR_STATES, BctOperationStatus.BATTERY_DATA_QUERY_ERROR);
+      REINIT_POSSIBLE_STATES = SetsKt.plus(TERMINAL_STATES, BctOperationStatus.BATTERY_DATA_QUERY_FINISHED);
       var10000 = EnumSet.of(MEASUREMENT_RUNNING, BATTERY_DATA_QUERY_RUNNING, DISCHARGE_RUNNING, UNKNOWN_HW_STATUS);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      MEASUREMENT_RU\u2026\n      UNKNOWN_HW_STATUS)");
       BLOCK_START_BCT_ACTIONS_STATES = SetsKt.plus(var10000, BCT_ACTION_FINISHED_OR_ERROR_STATES);
@@ -211,6 +209,7 @@ public enum BctOperationStatus {
       var10000 = EnumSet.of(DISCHARGE_RUNNING, DISCHARGE_INTERRUPTED);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      DISCHARGE_RUNN\u2026   DISCHARGE_INTERRUPTED)");
       STOP_DISCHARGE_STATES = var10000;
+      BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES = SetsKt.plus(STOP_MEASUREMENT_STATES, STOP_DISCHARGE_STATES);
       var10000 = EnumSet.of(MEASUREMENT_INTERRUPTED, DISCHARGE_INTERRUPTED);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      MEASUREMENT_IN\u2026D, DISCHARGE_INTERRUPTED)");
       INTERRUPTED_STATES = var10000;
@@ -220,6 +219,11 @@ public enum BctOperationStatus {
       var10000 = EnumSet.of(READY, BATTERY_DATA_QUERY_RUNNING, UNKNOWN_HW_STATUS);
       Intrinsics.checkNotNullExpressionValue(var10000, "of(\n      READY,\n      B\u2026\n      UNKNOWN_HW_STATUS)");
       BATTERY_NOT_YET_CONNECTED_STATES = var10000;
+      CONNECT_BATTERY_SUCCESSFUL_STATES = SetsKt.plus(
+         SetsKt.plus(BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES, BCT_ACTION_FINISHED_OR_ERROR_STATES), BctOperationStatus.BATTERY_DATA_QUERY_FINISHED
+      );
+      BCT_BUSY_STATES = SetsKt.plus(BCT_ACTION_RUNNING_OR_INTERRUPTED_STATES, BctOperationStatus.BATTERY_DATA_QUERY_RUNNING);
+      BCT_BUSY_OR_NOT_CONNECTED = SetsKt.plus(BCT_BUSY_STATES, BctOperationStatus.BCT_NOT_CONNECTED);
    }
 
    @Metadata(

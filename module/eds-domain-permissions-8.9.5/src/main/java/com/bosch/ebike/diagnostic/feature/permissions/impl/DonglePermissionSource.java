@@ -62,12 +62,20 @@ public final class DonglePermissionSource extends PermissionSource {
    @Override
    protected void doInit() {
       ObjectMapper deserializer = new ObjectMapper();
-      Map rawMap = deserializer.readValue(this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new DonglePermissionSource.doInit$rawMap$1());
+      Map rawMap;
+
+      try {
+         rawMap = deserializer.readValue(this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new DonglePermissionSource.doInit$rawMap$1());
+      } catch (java.io.IOException $e) {
+         // Kotlin kennt keine geprüften Ausnahmen; IOException wird unverändert weitergeworfen (wie im Bytecode)
+         throw DonglePermissionSource.<RuntimeException>sneakyThrow($e);
+      }
+
       Map var3 = this.mapping;
-      Object[] $this$associateWith$iv = SecurityModuleRole.values();
+      SecurityModuleRole[] $this$associateWith$iv = SecurityModuleRole.values();
       int $i$f$associateWith = 0;
       LinkedHashMap result$iv = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity($this$associateWith$iv.length), 16));
-      Object[] $this$associateWithTo$iv$iv = $this$associateWith$iv;
+      SecurityModuleRole[] $this$associateWithTo$iv$iv = $this$associateWith$iv;
       int $i$f$associateWithTo = 0;
       int var9 = 0;
 
@@ -77,9 +85,9 @@ public final class DonglePermissionSource extends PermissionSource {
          Permissions var18;
          Set var19;
          label16: {
-            Object element$iv$iv = $this$associateWithTo$iv$iv[var9];
+            SecurityModuleRole element$iv$iv = $this$associateWithTo$iv$iv[var9];
             Map var10000 = result$iv;
-            Object it = element$iv$iv;
+            SecurityModuleRole it = element$iv$iv;
             var15 = element$iv$iv;
             var14 = var10000;
             int $i$a$$associateWith$DonglePermissionSource$doInit$1 = 0;
@@ -103,6 +111,11 @@ public final class DonglePermissionSource extends PermissionSource {
       Map var17 = result$iv;
       var3.putAll(var17);
       this.setupPermissionsState();
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    @NotNull

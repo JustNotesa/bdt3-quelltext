@@ -63,7 +63,8 @@ public final class SecurityModuleRegistryImpl implements SecurityModuleRegistry,
 
    @NotNull
    public final StateFlow<Collection<SecurityModuleModule>> getImplementations$eds_domain_securitymodule() {
-      return this._implementations;
+      // Kotlin: StateFlow<out T> ist covariant, MutableStateFlow<List<..>> erfüllt StateFlow<Collection<..>>
+      return (StateFlow<Collection<SecurityModuleModule>>)(Object)this._implementations;
    }
 
    @Override

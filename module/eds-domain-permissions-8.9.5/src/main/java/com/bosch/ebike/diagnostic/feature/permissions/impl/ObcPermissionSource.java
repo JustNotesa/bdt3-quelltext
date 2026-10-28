@@ -143,7 +143,7 @@ public final class ObcPermissionSource extends PermissionSource {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         return new ObcPermissionSource.doInit$2(this.this$0, $completion);
+         return (Continuation)new ObcPermissionSource.doInit$2(this.this$0, $completion);
       }
 
       @Nullable
@@ -151,9 +151,11 @@ public final class ObcPermissionSource extends PermissionSource {
          return ((ObcPermissionSource.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
-      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert).
+      // Achtung: das Boolean muss hier entpackt werden, sonst bindet der Aufruf
+      // an invoke(Object,Object) und die Brücke ruft sich selbst auf (Rekursion).
       public Object invoke(Object p1, Object p2) {
-         return this.invoke((Boolean)p1, (Continuation)p2);
+         return this.invoke(((Boolean)p1).booleanValue(), (Continuation)p2);
       }
    }
 }

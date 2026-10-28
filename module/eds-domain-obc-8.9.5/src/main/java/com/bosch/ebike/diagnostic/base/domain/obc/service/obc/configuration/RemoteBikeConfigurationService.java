@@ -429,7 +429,7 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
       byte[] updatedConfigurationHashx = DigestUtils.sha512(updatedConfiguration);
       Either var7 = this.smDriverProvider
          .get()
-         .andThen(x$0 -> RemoteBikeConfigurationService.oemUploadConfiguration$lambda$2(this, updatedConfigurationHash, (SecurityModuleDriver)x$0))
+         .andThen(x$0 -> RemoteBikeConfigurationService.oemUploadConfiguration$lambda$2(this, updatedConfigurationHashx, (SecurityModuleDriver)x$0))
          .andThen(x$0 -> RemoteBikeConfigurationService.oemUploadConfiguration$lambda$3(updatedConfiguration, args, this, (Pair)x$0));
       Intrinsics.checkNotNullExpressionValue(var7, "smDriverProvider.get().a\u2026)\n        }\n      }\n    }");
       return var7;
@@ -742,7 +742,7 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
       public final Component componentIdToBikeComponent(@NotNull ComponentId componentId) {
          Intrinsics.checkNotNullParameter(componentId, "componentId");
 
-         return switch (RemoteBikeConfigurationService.Companion.WhenMappings.$EnumSwitchMapping$0[componentId.ordinal()]) {
+         return switch (WhenMappings.$EnumSwitchMapping$0[componentId.ordinal()]) {
             case 1 -> (Component)RemoteControl.INSTANCE;
             case 2 -> (Component)DriveUnit.INSTANCE;
             case 3 -> (Component)Components.INSTANCE.Battery(0);
@@ -995,6 +995,30 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
          Either var10000 = this.this$0.ibdDownloadConfiguration(it).andThen(this.this$0::validateOemToIbd);
          Intrinsics.checkNotNullExpressionValue(var10000, "ibdDownloadConfiguration\u2026dThen(::validateOemToIbd)");
          return var10000;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: RemoteBikeConfigurationService$mapper$2 (gebundene Funktionsreferenz
+   // Companion::createMapper als Lazy-Initialisierer) - von Vineflower ausgelassen.
+   static final class mapper$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function0 {
+      mapper$2(Object receiver) {
+         super(0, receiver, RemoteBikeConfigurationService.Companion.class, "createMapper", "createMapper()Lcom/fasterxml/jackson/databind/ObjectMapper;", 0);
+      }
+
+      public final ObjectMapper invoke() {
+         return RemoteBikeConfigurationService.Companion.access$createMapper((RemoteBikeConfigurationService.Companion)this.receiver);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: RemoteBikeConfigurationService$recoveringMapper$2 (gebundene
+   // Funktionsreferenz Companion::createRecoveringMapper als Lazy-Initialisierer) - von Vineflower ausgelassen.
+   static final class recoveringMapper$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function0 {
+      recoveringMapper$2(Object receiver) {
+         super(0, receiver, RemoteBikeConfigurationService.Companion.class, "createRecoveringMapper", "createRecoveringMapper()Lcom/fasterxml/jackson/databind/ObjectMapper;", 0);
+      }
+
+      public final ObjectMapper invoke() {
+         return RemoteBikeConfigurationService.Companion.access$createRecoveringMapper((RemoteBikeConfigurationService.Companion)this.receiver);
       }
    }
 }

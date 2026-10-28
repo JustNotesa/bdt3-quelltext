@@ -78,6 +78,8 @@ public final class SwsmSecurityModuleModule implements SecurityModuleModule {
       Intrinsics.checkNotNullParameter(driver, "driver");
       this.swsmService = swsmService;
       this.driver = driver;
+      // Original-Bytecode: das Feld 'priority' wird nie geschrieben, ist also immer 0
+      this.priority = 0;
       this.isSoftwareSecurityModule = true;
    }
 

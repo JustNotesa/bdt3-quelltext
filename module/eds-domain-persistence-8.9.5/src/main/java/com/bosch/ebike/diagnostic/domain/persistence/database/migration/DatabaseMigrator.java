@@ -13,12 +13,14 @@ import com.google.inject.Inject;
 import com.google.inject.assistedinject.Assisted;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import kotlin.Metadata;
 import kotlin.collections.SetsKt;
 import kotlin.jdk7.AutoCloseableKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.hibernate.dialect.Dialect;
@@ -195,7 +197,9 @@ public final class DatabaseMigrator {
       return var1;
    }
 
-   private final Either<ErrorResult, MigrationInformation> doMigrate() {
+   // Kotlin deklariert hier keine Ausnahmen: die geprüften Ausnahmen der Aufrufe laufen unverändert
+   // in migrate() weiter, das sie als Exception fängt.
+   private final Either<ErrorResult, MigrationInformation> doMigrate() throws Exception {
       var var1 = this.getConnection();
       Throwable var2 = null;
 
@@ -226,6 +230,7 @@ public final class DatabaseMigrator {
             migrationInformationx = new MigrationInformation(startingVersion, SetsKt.emptySet());
             Dialect dialectx = this.getDialect();
 
+            boolean done;
             do {
                var var54 = session.createStatement();
                Throwable var10 = null;
@@ -304,6 +309,27 @@ public final class DatabaseMigrator {
       }
    }
 
+   // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Funktionsreferenz Connection::prepareStatement (fehlte im Decompilat)
+   static final class doMigrate$1$done$1$2 extends kotlin.jvm.internal.FunctionReferenceImpl implements Function1 {
+      doMigrate$1$done$1$2(Object p0) {
+         super(1, p0, Connection.class, "prepareStatement", "prepareStatement(Ljava/lang/String;)Ljava/sql/PreparedStatement;", 0);
+      }
+
+      public final PreparedStatement invoke(String p1) {
+         try {
+            return ((Connection)this.receiver).prepareStatement(p1);
+         } catch (SQLException $e) {
+            // Kotlin kennt keine geprüften Ausnahmen: SQLException unverändert weiterwerfen
+            throw DatabaseMigrator.<RuntimeException>$sneakyThrow($e);
+         }
+      }
+
+      // Brückenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p1) {
+         return this.invoke((String)p1);
+      }
+   }
+
    @NotNull
    public final String createSchemaVersionTableIfNotExists() throws Exception {
       Dialect dialect = this.getDialect();
@@ -361,6 +387,11 @@ public final class DatabaseMigrator {
 
    private final String updateSchemaVersion(int toVersion) {
       return "UPDATE SCHEMA_VERSIONS SET version=" + toVersion + " WHERE id=0";
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
    }
 
    @Metadata(

@@ -41,7 +41,21 @@ public final class Hsm extends AddressBook {
    @NotNull
    public static final Hsm INSTANCE = new Hsm();
    @NotNull
-   private static final URI address = new URI("/HSM/*");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/HSM/*");
+      } catch (java.net.URISyntaxException $e) {
+         throw Hsm.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private Hsm() {
    }

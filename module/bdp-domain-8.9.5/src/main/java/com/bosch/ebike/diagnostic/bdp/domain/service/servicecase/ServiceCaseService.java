@@ -527,7 +527,15 @@ public class ServiceCaseService extends AbstractParticipant {
          var9.put(var7, var8);
       }
 
-      String var13 = this.buildServiceCaseUrl(externalSystemUrl, params).toString();
+      String var13;
+      try {
+         var13 = this.buildServiceCaseUrl(externalSystemUrl, params).toString();
+      } catch (MalformedURLException e) {
+         // Kotlin kennt keine gepr\u00fcften Ausnahmen: buildBrowseToUri deklariert (wie im Bytecode) nur
+         // URISyntaxException - MalformedURLException wird unver\u00e4ndert weitergereicht (sneakyThrow).
+         throw ServiceCaseService.<RuntimeException>uri$sneakyThrow(e);
+      }
+
       Intrinsics.checkNotNullExpressionValue(var13, "buildServiceCaseUrl(exte\u2026emUrl, params).toString()");
       String uriStringx = var13;
       return uri$init(uriStringx);
@@ -574,10 +582,10 @@ public class ServiceCaseService extends AbstractParticipant {
       builder.setScheme(urlObject.getScheme());
       builder.setHost(urlObject.getHost());
       builder.setPath(urlObject.getPath());
-      Map $this$forEach$iv = parameters;
+      Map<String, String> $this$forEach$iv = parameters;
       int $i$f$forEach = 0;
 
-      for (Entry element$iv : $this$forEach$iv.entrySet()) {
+      for (Entry<String, String> element$iv : $this$forEach$iv.entrySet()) {
          Entry var9 = element$iv;
          int $i$a$$forEach$ServiceCaseService$buildServiceCaseUrl$1 = 0;
          String key = (String)var9.getKey();
@@ -603,13 +611,13 @@ public class ServiceCaseService extends AbstractParticipant {
       return (ExternalSystemUrlFromJson)var10000;
    }
 
-   private static final Pair createCase$lambda$0(Triple var0) {
+   private static final Pair createCase$lambda$0(Triple<SubscribableProgress, URI, UUID> var0) {
       SubscribableProgress first = var0.component1();
       URI second = var0.component2();
       return new Pair<>(first, second);
    }
 
-   private static final Pair updateCase$lambda$1(Triple var0) {
+   private static final Pair updateCase$lambda$1(Triple<SubscribableProgress, URI, UUID> var0) {
       SubscribableProgress first = var0.component1();
       URI second = var0.component2();
       return new Pair<>(first, second);

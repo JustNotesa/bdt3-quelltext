@@ -194,6 +194,7 @@ public final class UrlProviderService extends AbstractService {
 
       Either var5;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$UrlProviderService$getUrl$1 = 0;
          Either var11 = this.getUrlObject(system, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS).andThen(x$0 -> UrlProviderService.getUrl$lambda$3$lambda$2(this, (ExternalSystemUrlFromJson)x$0));
          Intrinsics.checkNotNullExpressionValue(var11, "getUrlObject(system, Url\u2026ect.toUrl()\n      }\n    }");
@@ -224,6 +225,7 @@ public final class UrlProviderService extends AbstractService {
 
       Either var9;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$UrlProviderService$getUrlObject$1 = 0;
          Either var15;
          if (system.isUrlFromHttp()) {
@@ -400,6 +402,7 @@ public final class UrlProviderService extends AbstractService {
 
       Either var8;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$UrlProviderService$getUrlsVersion$1 = 0;
          ExternalSystemUrlsFromJson urlsFile = loadUrlsJsonFile$eds_domain_obc$default(this, null, 1, null);
@@ -431,6 +434,7 @@ public final class UrlProviderService extends AbstractService {
 
       Either var8;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$UrlProviderService$getUrlsPki$1 = 0;
          ExternalSystemUrlsFromJson urlsFile = loadUrlsJsonFile$eds_domain_obc$default(this, null, 1, null);
@@ -471,6 +475,7 @@ public final class UrlProviderService extends AbstractService {
 
       Either var8;
       try {
+         if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
          int $i$a$$safeWrap$UrlProviderService$getUrl$1$1$1 = 0;
          Either var13 = Either.right(urlObject.toUrl());
@@ -497,7 +502,7 @@ public final class UrlProviderService extends AbstractService {
       return appDataPath.resolve("externalSystems.json");
    }
 
-   public static final List access$getWhitelistedHosts$cp() {
+   public static final List<String> access$getWhitelistedHosts$cp() {
       return whitelistedHosts;
    }
 

@@ -35,7 +35,7 @@ public final class SecurityModule extends AddressBook {
    @NotNull
    public static final SecurityModule INSTANCE = new SecurityModule();
    @NotNull
-   private static final URI address = new URI("/SecurityModule/*");
+   private static final URI address = uri$init("/SecurityModule/*");
 
    private SecurityModule() {
    }
@@ -334,5 +334,19 @@ public final class SecurityModule extends AddressBook {
             baseAddress = var10000;
          }
       }
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static URI uri$init(String uri) {
+      try {
+         return new URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

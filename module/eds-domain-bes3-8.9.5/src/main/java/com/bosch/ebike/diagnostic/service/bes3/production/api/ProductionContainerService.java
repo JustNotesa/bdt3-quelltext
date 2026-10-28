@@ -179,15 +179,15 @@ public interface ProductionContainerService extends IService {
       public final Either<ErrorResult, Firmware> getFirmwareForComponent(@NotNull IdentificationData bikeVersion, @NotNull Stream<Firmware> firmwaresStream) {
          Intrinsics.checkNotNullParameter(bikeVersion, "bikeVersion");
          Intrinsics.checkNotNullParameter(firmwaresStream, "firmwaresStream");
-         List firmwares = firmwaresStream.collect(Collectors.toList());
+         List<Firmware> firmwares = firmwaresStream.collect(Collectors.toList());
          if (firmwares.isEmpty()) {
             Either var11 = Either.left(NoFirmwareEntryFoundForProductCode.INSTANCE);
             Intrinsics.checkNotNullExpressionValue(var11, "left(ProductionContainer\u2026EntryFoundForProductCode)");
             return var11;
          }
 
-         Stream eithers = firmwares.stream().map(lp$0 -> ProductionContainerService.Companion.getFirmwareForComponent$lambda$0(bikeVersion, (com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0));
-         List rights = eithers.filter(Either::isRight).collect(Collectors.toList());
+         Stream<Either<ErrorResult, Firmware>> eithers = firmwares.stream().map(lp$0 -> ProductionContainerService.Companion.getFirmwareForComponent$lambda$0(bikeVersion, lp$0));
+         List<Either<ErrorResult, Firmware>> rights = eithers.filter(Either::isRight).collect(Collectors.toList());
          if (rights.size() == 1) {
             Object var10 = rights.get(0);
             Intrinsics.checkNotNullExpressionValue(var10, "rights[0]");
@@ -196,13 +196,13 @@ public interface ProductionContainerService extends IService {
 
          Either var10000;
          if (rights.size() > 1) {
-            List availableHwSwVersions = rights.stream().map(Either::getRight).map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
+            List<String> availableHwSwVersions = rights.stream().map(Either::getRight).map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
             Intrinsics.checkNotNullExpressionValue(availableHwSwVersions, "availableHwSwVersions");
             Either var6 = Either.left(new MoreThanOneFileFound(availableHwSwVersions));
             Intrinsics.checkNotNullExpressionValue(var6, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
             var10000 = var6;
          } else {
-            List availableHwSwVersions = firmwares.stream().map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
+            List<String> availableHwSwVersions = firmwares.stream().map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
             Intrinsics.checkNotNullExpressionValue(availableHwSwVersions, "availableHwSwVersions");
             Either var8 = Either.left(new NoFirmwareEntryFoundForHwSwVersion(availableHwSwVersions));
             Intrinsics.checkNotNullExpressionValue(var8, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
@@ -212,7 +212,7 @@ public interface ProductionContainerService extends IService {
          return var10000;
       }
 
-      private static final Either getFirmwareForComponent$lambda$0(IdentificationData $bikeVersion, Firmware it) {
+      private static final Either<ErrorResult, Firmware> getFirmwareForComponent$lambda$0(IdentificationData $bikeVersion, Firmware it) {
          Intrinsics.checkNotNullParameter($bikeVersion, "$bikeVersion");
          return $$INSTANCE.checkVersions$eds_domain_bes3($bikeVersion, it);
       }

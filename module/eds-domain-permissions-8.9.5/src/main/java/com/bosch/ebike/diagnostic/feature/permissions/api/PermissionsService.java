@@ -1,6 +1,7 @@
 package com.bosch.ebike.diagnostic.feature.permissions.api;
 
 import com.bosch.ebike.diagnostic.common.service.AbstractService;
+import com.bosch.ebike.diagnostic.common.service.IService;
 import com.bosch.ebike.diagnostic.feature.permissions.api.data.Permission;
 import com.bosch.ebike.diagnostic.feature.permissions.api.data.Permissions;
 import com.bosch.ebike.diagnostic.feature.permissions.impl.DonglePermissionSource;
@@ -87,18 +88,20 @@ public class PermissionsService extends AbstractService {
       super(init$args$0(dongleSource, licenseSource, obcSource, tokenSource));
       this._currentPermissions = AbstractService.Companion.state(Permissions.Companion.getNONE());
       this.currentPermissions = FlowKt.asStateFlow(this._currentPermissions);
-      var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
+      PermissionSource[] var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
       this.sources = CollectionsKt.listOf(var5);
    }
 
-   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
-   private static <T> T init$args$0(DonglePermissionSource dongleSource, IbdLicensePermissionSource licenseSource, ObcPermissionSource obcSource, TokenPermissionSource tokenSource) {
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht).
+   // Der Rückgabetyp List<? extends IService> sorgt dafür, dass die Varargs-Überladung
+   // CollectionsKt.listOf(Object[]) gewählt wird (wie im Kotlin-Bytecode), nicht listOf(Object).
+   private static List<? extends IService> init$args$0(DonglePermissionSource dongleSource, IbdLicensePermissionSource licenseSource, ObcPermissionSource obcSource, TokenPermissionSource tokenSource) {
       Intrinsics.checkNotNullParameter(dongleSource, "dongleSource");
       Intrinsics.checkNotNullParameter(licenseSource, "licenseSource");
       Intrinsics.checkNotNullParameter(obcSource, "obcSource");
       Intrinsics.checkNotNullParameter(tokenSource, "tokenSource");
       PermissionSource[] var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
-      return (T)(CollectionsKt.listOf(var5));
+      return CollectionsKt.listOf(var5);
    }
 
    @NotNull
@@ -110,23 +113,21 @@ public class PermissionsService extends AbstractService {
    protected void doInit() {
       Iterable $this$map$iv = this.sources;
       int $i$f$map = 0;
-      Collection $this$toTypedArray$iv$iv = $this$map$iv;
-      var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+      Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
       int $i$f$mapTo = 0;
 
-      for (Object item$iv$iv : $this$toTypedArray$iv$iv) {
+      for (Object item$iv$iv : $this$map$iv) {
          PermissionSource it = (PermissionSource)item$iv$iv;
          Collection var10 = destination$iv$iv;
          int $i$a$$map$PermissionsService$doInit$1 = 0;
          var10.add(it.getCurrentPermissions());
       }
 
-      $this$map$iv = (Iterable & List)destination$iv$iv;
+      $this$map$iv = (Iterable)destination$iv$iv;
       $i$f$map = 0;
-      $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
+      Collection $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
       int $i$f$toTypedArray = 0;
-      Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
-      Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
+      Object[] var10000 = $this$toTypedArray$iv$iv.toArray(new Flow[0]);
       if (var10000 == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }

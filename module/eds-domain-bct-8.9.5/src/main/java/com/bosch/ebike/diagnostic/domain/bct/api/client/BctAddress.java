@@ -39,9 +39,23 @@ public final class BctAddress extends AddressBook {
    @NotNull
    public static final BctAddress INSTANCE = new BctAddress();
    @NotNull
-   private static final URI address = new URI("/Bct/");
+   private static final URI address = uri$init("/Bct/");
 
    private BctAddress() {
+   }
+
+   // Kotlin kennt keine geprüften Ausnahmen: new URI(...) wirft URISyntaxException unverändert weiter (sneakyThrow)
+   private static URI uri$init(String uri) {
+      try {
+         return new URI(uri);
+      } catch (java.net.URISyntaxException e) {
+         throw uri$sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E uri$sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    @NotNull

@@ -42,7 +42,22 @@ public final class Proxy extends AddressBook {
    @NotNull
    public static final Proxy INSTANCE = new Proxy();
    @NotNull
-   private static final URI address = new URI("/Proxy/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/Proxy/");
+      } catch (java.net.URISyntaxException $e) {
+         throw Proxy.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
+
    @NotNull
    public static final String PROXY_CREDENTIALS_ID = "632748d8-575a-4860-8641-4ede57539752";
 
@@ -65,7 +80,7 @@ public final class Proxy extends AddressBook {
             int $i$a$$ifEmpty$Proxy$mkCredentials$1 = 0;
             var7 = null;
          } else {
-            var7 = var2;
+            var7 = (String)var2;
          }
 
          var7 = var7;
@@ -75,14 +90,14 @@ public final class Proxy extends AddressBook {
 
       if (password != null) {
          CharSequence var6 = password;
-         CharSequence var10001;
+         String var10001;
          if (var6.length() == 0) {
             String var5 = var7;
             int $i$a$$ifEmpty$Proxy$mkCredentials$2 = 0;
             var10001 = null;
             var7 = var5;
          } else {
-            var10001 = var6;
+            var10001 = (String)var6;
          }
 
          var10001 = var10001;

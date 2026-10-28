@@ -188,7 +188,8 @@ public final class BctDataMiningService extends AbstractService {
       this$0.bctDataMiningWriter.writeBikeId(it.toString());
    }
 
-   public static final Logger access$getLOGGER$cp() {
+   // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
+   public static final Logger access$getLOGGER$cp$BctDataMiningService() {
       return LOGGER;
    }
 
@@ -236,7 +237,7 @@ public final class BctDataMiningService extends AbstractService {
 
       @NotNull
       public final Logger getLOGGER() {
-         return BctDataMiningService.access$getLOGGER$cp();
+         return BctDataMiningService.access$getLOGGER$cp$BctDataMiningService();
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -299,7 +300,7 @@ public final class BctDataMiningService extends AbstractService {
 
                      Either dataMining = BctDataMiningService.access$getBctService$p(this.this$0)
                         .getBctMiningData()
-                        .observeRight(x$0 -> BctDataMiningService.doInit$1.invokeSuspend$lambda$0(this, status, (EnumMap)x$0));
+                        .observeRight(x$0 -> BctDataMiningService.doInit$1.invokeSuspend$lambda$0(this.this$0, status, (EnumMap)x$0));
                      BctDataMiningService.Companion.getLOGGER().debug("BCT dataMining returned {}", dataMining);
                   }
                } else {
@@ -329,6 +330,97 @@ public final class BctDataMiningService extends AbstractService {
       // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
       public Object invoke(Object p1, Object p2, Object p3, Object p4) {
          return this.invoke((BctStatusInfo)p1, (Boolean)p2, (Context)p3, (Continuation)p4);
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$1 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$1 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$1();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$1() {
+         super(BbpDetails.class, "manufacturingDate", "getManufacturingDate()Ljava/lang/String;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getManufacturingDate();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$2 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$2 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$2();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$2() {
+         super(BbpDetails.class, "hwVersion", "getHwVersion()Ljava/lang/String;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getHwVersion();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$3 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$3 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$3();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$3() {
+         super(BbpDetails.class, "nominalCapacity", "getNominalCapacity()Ljava/lang/Integer;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getNominalCapacity();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$4 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$4 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$4();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$4() {
+         super(BbpDetails.class, "fullChargeCycles", "getFullChargeCycles()Ljava/lang/Double;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getFullChargeCycles();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$5 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$5 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$5();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$5() {
+         super(BbpDetails.class, "partNumber", "getPartNumber()Ljava/lang/String;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getPartNumber();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$6 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$6 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$6();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$6() {
+         super(BbpDetails.class, "serialNumber", "getSerialNumber()Ljava/lang/String;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getSerialNumber();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz (von Vineflower ausgelassen)
+   static final class prepareDataAndWrite$bbpDetailsDataMiningMap$7 extends kotlin.jvm.internal.PropertyReference1Impl {
+      public static final prepareDataAndWrite$bbpDetailsDataMiningMap$7 INSTANCE = new prepareDataAndWrite$bbpDetailsDataMiningMap$7();
+
+      prepareDataAndWrite$bbpDetailsDataMiningMap$7() {
+         super(BbpDetails.class, "swVersion", "getSwVersion()Ljava/lang/String;", 0);
+      }
+
+      public Object get(Object p0) {
+         return ((BbpDetails)p0).getSwVersion();
       }
    }
 }

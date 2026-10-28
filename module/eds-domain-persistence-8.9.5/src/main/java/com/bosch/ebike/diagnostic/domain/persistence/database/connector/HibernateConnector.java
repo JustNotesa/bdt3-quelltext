@@ -230,8 +230,8 @@ public final class HibernateConnector implements Initializable {
    private static final void connectToDatabase$lambda$1(HibernateConnector this$0, Pair var1) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-      String first = var1.component1();
-      String second = var1.component2();
+      String first = (String)var1.component1();
+      String second = (String)var1.component2();
       this$0.configuration.setProperty(first, second);
    }
 

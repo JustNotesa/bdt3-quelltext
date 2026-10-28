@@ -32,6 +32,7 @@ import com.bosch.ebike.diagnostic.common.common.datamodel.db.DatabaseDialect;
 import com.bosch.ebike.diagnostic.common.common.datamodel.db.DatabaseFlavour;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -820,6 +821,11 @@ public final class MigrationScripts {
       return LOGGER;
    }
 
+   @SuppressWarnings("unchecked")
+   private static <T extends Throwable> RuntimeException $sneakyThrow(Throwable t) throws T {
+      throw (T)t; // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen
+   }
+
    @Metadata(
       mv = {1, 7, 1},
       k = 3,
@@ -853,8 +859,19 @@ public final class MigrationScripts {
          Intrinsics.checkNotNullParameter(stmtFactory, "stmtFactory");
          Intrinsics.checkNotNullParameter(stmt, "stmt");
          Intrinsics.checkNotNullParameter(dialect, "dialect");
+
+         try {
+            this.invokeSql(stmtFactory, stmt, dialect);
+         } catch (SQLException $e) {
+            throw MigrationScripts.<RuntimeException>$sneakyThrow($e);
+         }
+      }
+
+      // Das Kotlin-Original kennt keine geprüften Ausnahmen: der Rumpf steht deshalb unverändert hier,
+      // die SQLException wird im sichtbaren invoke per sneakyThrow unverändert weitergereicht.
+      private final void invokeSql(@NotNull Function1<? super String, ? extends PreparedStatement> stmtFactory, @NotNull Statement stmt, @NotNull Dialect dialect) throws SQLException {
          String bigIntType = this.$ddlTypeRegistry.getTypeName(-5, dialect);
-         Map allFolders = new LinkedHashMap();
+         Map<Pair<Long, String>, Set<Long>> allFolders = new LinkedHashMap<>();
          var insertIntoFolder = stmt.executeQuery(
             StringsKt.trimIndent(
                "\n            SELECT "
@@ -879,8 +896,7 @@ public final class MigrationScripts {
                CharSequence var10000 = folderPath;
                String[] element$iv = new String[]{"/"};
                List pathSegments = KotlinBruecke.StringsKt_split$default(var10000, element$iv, false, 0, 6, null);
-               Object currentPrefix = null;
-               currentPrefix = "";
+               String currentPrefix = "";
                Iterable $this$forEach$iv = pathSegments;
                int $i$f$forEach = 0;
 
@@ -1031,9 +1047,9 @@ public final class MigrationScripts {
          stmt.execute(MigrationScripts.access$deleteColumn(var110, dialect, "Configuration", var10004));
       }
 
-      private static final Set invoke$lambda$2$lambda$1$lambda$0(Pair it) {
+      private static final Set<Long> invoke$lambda$2$lambda$1$lambda$0(Pair<Long, String> it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         return new LinkedHashSet();
+         return new LinkedHashSet<>();
       }
 
       // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
@@ -1075,6 +1091,17 @@ public final class MigrationScripts {
          Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
          Intrinsics.checkNotNullParameter(stmt, "stmt");
          Intrinsics.checkNotNullParameter(dialect, "dialect");
+
+         try {
+            this.invokeSql(var1, stmt, dialect);
+         } catch (SQLException $e) {
+            throw MigrationScripts.<RuntimeException>$sneakyThrow($e);
+         }
+      }
+
+      // Das Kotlin-Original kennt keine geprüften Ausnahmen: der Rumpf steht deshalb unverändert hier,
+      // die SQLException wird im sichtbaren invoke per sneakyThrow unverändert weitergereicht.
+      private final void invokeSql(@NotNull Function1<? super String, ? extends PreparedStatement> var1, @NotNull Statement stmt, @NotNull Dialect dialect) throws SQLException {
          String[] maxId = new String[]{
             "absconfigdata",
             "assistmode",
@@ -1104,7 +1131,7 @@ public final class MigrationScripts {
             "wheelcircumferencefrontrange",
             "wheelcircumferencerearrange"
          };
-         Set tables = SetsKt.setOf(maxId);
+         Set<String> tables = SetsKt.<String>setOf(maxId);
          int maxIdx = 0;
          int var17 = 1;
 

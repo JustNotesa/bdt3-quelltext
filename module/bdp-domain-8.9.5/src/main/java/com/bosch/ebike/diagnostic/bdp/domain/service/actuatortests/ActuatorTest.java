@@ -83,7 +83,6 @@ public final class ActuatorTest {
       this.typeVariant = typeVariant;
       this.deviceId = deviceId;
       Iterable $this$map$iv = this.stepIds;
-      ActuatorTest var14 = this;
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -96,7 +95,7 @@ public final class ActuatorTest {
          var15.add(new ActuatorTestStep(it));
       }
 
-      var14.steps = (List<ActuatorTestStep>)destination$iv$iv;
+      this.steps = (List<ActuatorTestStep>)destination$iv$iv;
    }
 
    public ActuatorTest(ActuatorTestId var1, List var2, TYPE_VARIANT var3, DeviceIdentifier var4, int var5, DefaultConstructorMarker var6) {

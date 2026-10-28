@@ -37,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
    extends SuspendLambda
-   implements Function3<FlowCollector<? super SecurityModuleModule>, Object, Continuation<? super Unit>, Object> {
+   implements Function3<FlowCollector<? super SecurityModuleModule>, Collection<? extends SecurityModuleModule>, Continuation<? super Unit>, Object> {
    int label;
    private Object L$0;
    Object L$1;
@@ -61,7 +61,7 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
             Iterable $this$map$iv = securityModuleModules;
             int $i$f$map = 0;
             Iterable $i$f$toTypedArray = $this$map$iv;
-            var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+            Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $i$f$toTypedArray) {
@@ -73,7 +73,7 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
 
             List allAvailabilities = (List)destination$iv$iv;
             int $i$f$combine = 0;
-            Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(allAvailabilities);
+            Collection $this$toTypedArray$iv$iv = (Collection)CollectionsKt.toList(allAvailabilities);
             int $i$f$toTypedArrayx = 0;
             destination$iv$iv = $this$toTypedArray$iv$iv;
             Object[] var10000 = destination$iv$iv.toArray(new Flow[0]);
@@ -101,7 +101,7 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
    }
 
    @Nullable
-   public final Object invoke(@NotNull FlowCollector<? super SecurityModuleModule> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
+   public final Object invoke(@NotNull FlowCollector<? super SecurityModuleModule> p1, Collection<? extends SecurityModuleModule> p2, @Nullable Continuation<? super Unit> p3) {
       SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1 var4 = new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1(p3);
       var4.L$0 = p1;
       var4.L$1 = p2;

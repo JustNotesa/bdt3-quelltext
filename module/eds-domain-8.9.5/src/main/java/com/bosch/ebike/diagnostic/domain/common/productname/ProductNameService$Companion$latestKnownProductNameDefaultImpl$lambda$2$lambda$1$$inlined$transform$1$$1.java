@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
          "kotlinx/coroutines/flow/FlowKt__EmittersKt$transform$1$1"
    }
 )
-public final class ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1$$1<T> implements FlowCollector {
+public final class ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1$$1<T> implements FlowCollector<T> {
    final FlowCollector<ProductName> $$this$flow;
    final BooleanRef $wasGiven$inlined;
 

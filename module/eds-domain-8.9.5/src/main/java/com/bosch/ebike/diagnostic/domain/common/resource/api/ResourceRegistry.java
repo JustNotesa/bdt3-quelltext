@@ -34,7 +34,21 @@ public final class ResourceRegistry extends AddressBook {
    @NotNull
    public static final ResourceRegistry INSTANCE = new ResourceRegistry();
    @NotNull
-   private static final URI address = new URI("/ResourceRegistry/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/ResourceRegistry/");
+      } catch (java.net.URISyntaxException $e) {
+         throw ResourceRegistry.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private ResourceRegistry() {
    }

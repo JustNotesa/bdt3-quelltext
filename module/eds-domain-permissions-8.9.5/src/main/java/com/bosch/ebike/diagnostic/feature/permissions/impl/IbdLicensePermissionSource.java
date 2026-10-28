@@ -78,9 +78,16 @@ public final class IbdLicensePermissionSource extends PermissionSource {
       Permissions var10001;
       label11: {
          ObjectMapper deserializer = new ObjectMapper();
-         Map rawMap = deserializer.readValue(
-            this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new IbdLicensePermissionSource.doInit$rawMap$1()
-         );
+         Map rawMap;
+
+         try {
+            rawMap = deserializer.readValue(
+               this.getClass().getResourceAsStream("/roleBasedPermissions.json"), new IbdLicensePermissionSource.doInit$rawMap$1()
+            );
+         } catch (java.io.IOException $e) {
+            // Kotlin kennt keine geprüften Ausnahmen; IOException wird unverändert weitergeworfen (wie im Bytecode)
+            throw IbdLicensePermissionSource.<RuntimeException>sneakyThrow($e);
+         }
 
          List var10003 = (List)rawMap.get(RoleType.IBD);
          if (var10003 != null) {
@@ -96,6 +103,11 @@ public final class IbdLicensePermissionSource extends PermissionSource {
       var10001 = new Permissions(var3);
       this.ibdPermissions = var10001;
       this.setupPermissionsState();
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    @NotNull

@@ -36,7 +36,21 @@ public final class IbdUpdateFacade extends AddressBook {
    @NotNull
    public static final IbdUpdateFacade INSTANCE = new IbdUpdateFacade();
    @NotNull
-   private static final URI address = new URI("/IbdUpdateFacade/");
+   private static final URI address;
+
+   static {
+      // Kotlin: geprüfte Ausnahme unverändert weiterwerfen (wie im Bytecode)
+      try {
+         address = new URI("/IbdUpdateFacade/");
+      } catch (java.net.URISyntaxException $e) {
+         throw IbdUpdateFacade.<RuntimeException>sneakyThrow($e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
+   }
 
    private IbdUpdateFacade() {
    }

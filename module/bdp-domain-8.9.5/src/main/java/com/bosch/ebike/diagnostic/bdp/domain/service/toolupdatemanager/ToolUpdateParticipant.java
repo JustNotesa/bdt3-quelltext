@@ -96,8 +96,8 @@ public class ToolUpdateParticipant extends AbstractParticipant {
             }
          }
       };
-      this.subscribeToDataPoint(CurrentRole.INSTANCE, ignore -> checkForUpdateAfterStateChange.run());
-      this.subscribeToDataPoint(IsLoggedIn.INSTANCE, ignore -> checkForUpdateAfterStateChange.run());
+      this.subscribeToDataPoint(CurrentRole.INSTANCE, (java.util.function.Consumer) ignore -> checkForUpdateAfterStateChange.run());
+      this.subscribeToDataPoint(IsLoggedIn.INSTANCE, (java.util.function.Consumer) ignore -> checkForUpdateAfterStateChange.run());
       this.scheduleCheckForUpdates(CHECK_FOR_UPDATES_INITIAL_DELAY);
    }
 

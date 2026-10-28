@@ -93,7 +93,7 @@ public abstract class PermissionSource extends AbstractService {
       int $i$f$update = 0;
 
       Object prevValue$iv;
-      Object nextValue$iv;
+      boolean nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          nextValue$iv = (Boolean)prevValue$iv;

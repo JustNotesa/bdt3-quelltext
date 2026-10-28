@@ -78,7 +78,8 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
    @NotNull
    private final StateFlow<Boolean> isAvailable;
    private final int priority;
-   private final boolean isSoftwareSecurityModule;
+   // REKONSTRUIERT aus Bytecode: das Original schreibt dieses Feld nie (bleibt immer false)
+   private boolean isSoftwareSecurityModule;
 
    public HsmSecurityModuleModule(
       @NotNull HsmService hsmService, @NotNull HsmDriverProvider<?, ?> driverProvider, @NotNull StateFlow<Boolean> isAvailable, int priority
@@ -113,7 +114,8 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
    public Either<ErrorResult, SecurityModuleDriver> get() {
       Either var10000 = this.driverProvider.get(null);
       Function1 var1 = HsmSecurityModuleModule.get$1.INSTANCE;
-      var10000 = var10000.<Object>andThen(new HsmSecurityModuleModule.sam$java_util_function_Function$0(var1)).mapRight(HsmSecurityModuleModule::get$lambda$0);
+      var10000 = var10000.<Object>andThen(new HsmSecurityModuleModule.sam$java_util_function_Function$0(var1))
+         .mapRight(new HsmSecurityModuleModule.sam$java_util_function_Function$0(HsmSecurityModuleModule.get$2.INSTANCE));
       Intrinsics.checkNotNullExpressionValue(var10000, "driverProvider.get(null)\u2026ssion() }.mapRight { it }");
       return var10000;
    }
@@ -231,6 +233,20 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
 
       public final SecurityModuleDriver invoke(HsmDriver<? extends Session>.WithSession it) {
          return it;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode (Kotlin-SAM-Adapter, von Vineflower ausgelassen)
+   static final class sam$java_util_function_Function$0 implements java.util.function.Function {
+      private final kotlin.jvm.functions.Function1 function;
+
+      sam$java_util_function_Function$0(kotlin.jvm.functions.Function1 function) {
+         this.function = function;
+      }
+
+      @Override
+      public final Object apply(Object p0) {
+         return this.function.invoke(p0);
       }
    }
 

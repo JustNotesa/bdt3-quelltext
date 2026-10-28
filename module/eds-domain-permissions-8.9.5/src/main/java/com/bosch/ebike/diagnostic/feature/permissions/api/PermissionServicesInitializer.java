@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.feature.permissions.api;
 
+import com.bosch.ebike.diagnostic.common.common.Initializable;
 import com.bosch.ebike.diagnostic.common.service.AbstractService;
 import com.bosch.ebike.diagnostic.common.service.ServicesInitializer;
 import com.bosch.ebike.diagnostic.feature.permissions.impl.DonglePermissionSource;
@@ -8,6 +9,7 @@ import com.bosch.ebike.diagnostic.feature.permissions.impl.ObcPermissionSource;
 import com.bosch.ebike.diagnostic.feature.permissions.impl.TokenPermissionSource;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
+import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 
@@ -46,11 +48,13 @@ public final class PermissionServicesInitializer extends ServicesInitializer {
       super(init$args$0(donglePermissionSource, ibdLicensePermissionSource, obcPermissionSource, tokenPermissionSource, permissionsService));
    }
 
-   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
-   private static <T> T init$args$0(DonglePermissionSource donglePermissionSource, IbdLicensePermissionSource ibdLicensePermissionSource, ObcPermissionSource obcPermissionSource, TokenPermissionSource tokenPermissionSource, PermissionsService permissionsService) {
+   // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht).
+   // Der Rückgabetyp List<? extends Initializable> sorgt dafür, dass die Varargs-Überladung
+   // CollectionsKt.listOf(Object[]) gewählt wird (wie im Kotlin-Bytecode), nicht listOf(Object).
+   private static List<? extends Initializable> init$args$0(DonglePermissionSource donglePermissionSource, IbdLicensePermissionSource ibdLicensePermissionSource, ObcPermissionSource obcPermissionSource, TokenPermissionSource tokenPermissionSource, PermissionsService permissionsService) {
       AbstractService[] var6 = new AbstractService[]{
          donglePermissionSource, ibdLicensePermissionSource, obcPermissionSource, tokenPermissionSource, permissionsService
       };
-      return (T)(CollectionsKt.listOf(var6));
+      return CollectionsKt.listOf(var6);
    }
 }

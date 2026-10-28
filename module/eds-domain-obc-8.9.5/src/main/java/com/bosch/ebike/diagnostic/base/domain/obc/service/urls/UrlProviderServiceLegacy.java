@@ -15,6 +15,7 @@ import com.bosch.ebike.diagnostic.common.common.ErrorResult;
 import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.google.inject.Inject;
 import com.vdurmont.semver4j.Semver;
+import java.net.URL;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.ResultKt;
@@ -238,6 +239,24 @@ public final class UrlProviderServiceLegacy extends LegacyParticipant {
       public final Either<ErrorResult, String> invoke(@NotNull Unit it) {
          Intrinsics.checkNotNullParameter(it, "it");
          return UrlProviderServiceLegacy.access$getService$p(this.this$0).getUrlsPki();
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: UrlProviderServiceLegacy$doInit$1$3 (gebundene Funktionsreferenz
+   // service::getUrl) - von Vineflower ausgelassen.
+   static final class doInit$1$3 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$1$3(Object receiver) {
+         super(1, receiver, UrlProviderService.class, "getUrl", "getUrl(Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/urls/ExternalSystemUrl;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;", 0);
+      }
+
+      public final Either<ErrorResult, URL> invoke(ExternalSystemUrl p0) {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         return ((UrlProviderService)this.receiver).getUrl(p0);
+      }
+
+      // Brueckenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p0) {
+         return this.invoke((ExternalSystemUrl)p0);
       }
    }
 }

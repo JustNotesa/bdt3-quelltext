@@ -191,7 +191,8 @@ public class IndividualBikeUpdateContainerService extends HttpServiceLegacy {
             .filter(it -> updateSetId == null || updateSetId.compareTo(it.getId()) == 0)
             .sorted(newFirst)
             .findFirst()
-            .map(Either::right)
+            // Typargument explizit: sonst wird LEFT hier zu Object inferiert
+            .<Either<ErrorResult, UpdateSetsResponseData>>map(Either::right)
             .orElseGet(() -> Either.left(InvalidArgument.INSTANCE));
          String brandId = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getOemBrandIdentifier());
          result.handleRight(it -> this.updateLastSeenValues(it.getId(), bikeId, brandId));

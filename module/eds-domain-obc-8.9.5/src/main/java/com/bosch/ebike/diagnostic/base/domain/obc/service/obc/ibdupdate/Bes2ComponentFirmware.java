@@ -98,7 +98,7 @@ public final class Bes2ComponentFirmware implements IbdVersionInfo {
    @NotNull
    private final String pki;
    @Nullable
-   private final String name;
+   private final String name = null;
    @NotNull
    private final String versionString;
    @Nullable
@@ -130,11 +130,11 @@ public final class Bes2ComponentFirmware implements IbdVersionInfo {
       this.segments = segments;
       this.fblSignature = fblSignature;
       this.pki = "prod";
-      Object var10001;
+      // REKONSTRUIERT aus Bytecode: versionString = version.toString()
+      String var10001 = this.getVersion().toString();
       Intrinsics.checkNotNullExpressionValue(var10001, "version.toString()");
-      this.versionString = (String)var10001;
+      this.versionString = var10001;
 
-      this.getVersion().toString();
       this.type = switch (Bes2ComponentFirmware.WhenMappings.$EnumSwitchMapping$0[this.firmwareType.ordinal()]) {
          case 1 -> Type.BOOTLOADER;
          case 2 -> Type.FIRMWARE;

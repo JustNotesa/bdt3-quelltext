@@ -248,7 +248,9 @@ public class ManufacturingLogParticipant extends HttpServiceLegacy {
    }
 
    protected synchronized Either<ErrorResult, Unit> processPendingExports() {
-      return this.processLocalPendingExports().mapLeft(LocalExportFailed::new).andThen(u -> this.processCloudPendingExports().mapLeft(CloudExportFailed::new));
+      return this.processLocalPendingExports()
+         .<ErrorResult>mapLeft(LocalExportFailed::new)
+         .andThen(u -> this.processCloudPendingExports().<ErrorResult>mapLeft(CloudExportFailed::new));
    }
 
    private Either<ErrorResult, Unit> processLocalPendingExports() {

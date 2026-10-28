@@ -352,4 +352,52 @@ public abstract class HttpService extends AbstractService {
          return ((HttpService.doInit$2)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
    }
+
+   // REKONSTRUIERT aus Bytecode: HttpService$doInit$3 (gebundene, suspendierte Funktionsreferenz
+   // this::setProxySelectorForHttpClient) - von Vineflower ausgelassen.
+   static final class doInit$3
+      extends kotlin.jvm.internal.AdaptedFunctionReference
+      implements kotlin.jvm.functions.Function2, kotlin.coroutines.jvm.internal.SuspendFunction {
+      doInit$3(Object receiver) {
+         super(
+            2,
+            receiver,
+            HttpService.class,
+            "setProxySelectorForHttpClient",
+            "setProxySelectorForHttpClient(Lcom/bosch/ebike/diagnostic/domain/persistence/ProxyState;)V",
+            4
+         );
+      }
+
+      public final Object invoke(ProxyState p0, Continuation p1) {
+         return HttpService.access$doInit$setProxySelectorForHttpClient((HttpService)access$getReceiver$p(this), p0, p1);
+      }
+
+      // Brueckenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p0, Object p1) {
+         return this.invoke((ProxyState)p0, (Continuation)p1);
+      }
+
+      public static final Object access$getReceiver$p(doInit$3 $this) {
+         return $this.receiver;
+      }
+   }
+
+   // REKONSTRUIERT aus Bytecode: HttpService$doInit$4 (gebundene Funktionsreferenz this::setBasePath)
+   // - von Vineflower ausgelassen.
+   static final class doInit$4 extends kotlin.jvm.internal.FunctionReferenceImpl implements kotlin.jvm.functions.Function1 {
+      doInit$4(Object receiver) {
+         super(1, receiver, HttpService.class, "setBasePath", "setBasePath(Ljava/lang/String;)V", 0);
+      }
+
+      public final void invoke(String p0) {
+         ((HttpService)this.receiver).setBasePath(p0);
+      }
+
+      // Brueckenmethode wie im Kotlin-Bytecode
+      public Object invoke(Object p0) {
+         this.invoke((String)p0);
+         return Unit.INSTANCE;
+      }
+   }
 }

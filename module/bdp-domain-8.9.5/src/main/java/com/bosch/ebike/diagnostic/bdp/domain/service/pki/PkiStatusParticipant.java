@@ -81,7 +81,7 @@ public class PkiStatusParticipant extends AbstractParticipant {
    }
 
    private void updateDataPointsOnRoleChange() {
-      this.subscribeToDataPoint(CurrentRole.INSTANCE, role -> this.updateDataPoints());
+      this.subscribeToDataPoint(CurrentRole.INSTANCE, (java.util.function.Consumer) role -> this.updateDataPoints());
    }
 
    private void registerMethods() {

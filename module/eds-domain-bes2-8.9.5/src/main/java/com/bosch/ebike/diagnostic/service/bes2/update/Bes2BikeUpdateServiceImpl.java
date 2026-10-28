@@ -250,7 +250,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       return FlowKt.asStateFlow(this._stepState);
    }
 
-   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor). Kotlin-Vorlage:
+   // REKONSTRUIERT aus Bytecode. Kotlin-Vorlage:
    //   updatePackages = updatePackages.toList(); connectedComponents = …; prepareUpdate()
    //   val result = gateway.lockExclusive().andThenKt { stamp ->
    //      try { val r = doFirmwareUpdate(allowApplicationChange); finalizeFirmwareUpdate(); r }

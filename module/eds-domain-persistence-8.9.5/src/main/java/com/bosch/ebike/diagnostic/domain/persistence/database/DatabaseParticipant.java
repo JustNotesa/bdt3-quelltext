@@ -71,6 +71,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import kotlin.Pair;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
@@ -141,7 +142,7 @@ public class DatabaseParticipant extends AbstractParticipant {
    }
 
    private void registerGetDeleted() {
-      this.databaseConfiguration.getDeletionTrackedClasses().forEach(clazz -> this.registerGetDeleted(clazz));
+      this.databaseConfiguration.getDeletionTrackedClasses().forEach(clazz -> this.registerGetDeleted((Class)clazz));
    }
 
    @Override
@@ -243,7 +244,7 @@ public class DatabaseParticipant extends AbstractParticipant {
                   this.mainConnector.connectToDatabase(ConnectionMode.VALIDATE.getModeName());
                   Set<Class<? extends DatabaseObject>> classesToRecalculateChecksumFor = migrationInformation.getMigratedClasses();
                   return classesToRecalculateChecksumFor.stream()
-                     .map(clazz -> () -> this.recalculateChecksums((Class<? extends DatabaseObject>)clazz))
+                     .<Supplier<Either<ErrorResult, Unit>>>map(clazz -> () -> this.recalculateChecksums((Class<? extends DatabaseObject>)clazz))
                      .collect(EitherUtils.chainCollect(Unit.INSTANCE));
                } catch (Exception e) {
                   LOGGER.error("Error migrating!", e);
@@ -368,7 +369,7 @@ public class DatabaseParticipant extends AbstractParticipant {
             query.where(builder.equal(root.get("parentId"), parentId));
             return session.createQuery(query)
                .getResultStream()
-               .map(e -> Hibernate.unproxy((ChildObject)e, clazz))
+               .map(e -> Hibernate.unproxy(e, clazz))
                .map(obj -> checkChecksum(obj, Database.skipDbIntegrityCheck(this.settings)))
                .collect(EitherUtils.listCollectDirect());
          }
@@ -515,7 +516,7 @@ public class DatabaseParticipant extends AbstractParticipant {
                query.select(root);
                Query<T> typedQuery = session.createQuery(query);
                return typedQuery.getResultStream()
-                  .map(e -> Hibernate.unproxy((DatabaseObject)e, clazz))
+                  .map(e -> Hibernate.unproxy(e, clazz))
                   .map(obj -> checkChecksum(obj, Database.skipDbIntegrityCheck(this.settings)))
                   .collect(EitherUtils.listCollectDirect());
             }
@@ -594,7 +595,7 @@ public class DatabaseParticipant extends AbstractParticipant {
       query = (CriteriaQuery<T>)f.invoke(criteriaBuilder, query, session);
       Either<ErrorResult, List<T>> either = session.createQuery(query)
          .getResultStream()
-         .map(e -> Hibernate.unproxy((DatabaseObject)e, clazz))
+         .map(e -> Hibernate.unproxy(e, clazz))
          .map(obj -> checkChecksum(obj, skipCheck || Database.skipDbIntegrityCheck(this.settings)))
          .collect(EitherUtils.listCollectDirect());
       LOGGER.trace("getWithCustomQuery('{}') -> '{}'", clazz.getSimpleName(), either);

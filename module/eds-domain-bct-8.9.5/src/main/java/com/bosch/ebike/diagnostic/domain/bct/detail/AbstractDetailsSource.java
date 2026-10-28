@@ -66,7 +66,7 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
          BusFlowKt.busFlow(
             this.bus,
             CollectionsKt.listOf(this.getDetailsDataPoint()),
-            (Function2<? super CoroutineScope, ? super Continuation<? super D>, ? extends Object>)(new AbstractDetailsSource.getDetailsFlow$1<>(this, null))
+            (Function2<? super CoroutineScope, ? super Continuation<? super D>, ? extends Object>)(new AbstractDetailsSource.getDetailsFlow$1<D>(this, null))
          )
       );
       Function1 var2 = this.getDetailsMapper();
@@ -80,8 +80,10 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
    @NotNull
    protected abstract BctAddress.DataPoints<D> getDetailsDataPoint();
 
+   // Original: protected abstract Function1<D, BctHardwareDetails> getDetailsMapper() – in Java roh, sonst
+   // kann BctDetailsSource den konkreten Mapper-Typ (anderer JVM-Descriptor) nicht als Override liefern.
    @NotNull
-   protected abstract Function1<D, BctHardwareDetails> getDetailsMapper();
+   protected abstract Function1 getDetailsMapper();
 
    @Override
    protected void doInit() {
