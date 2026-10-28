@@ -1,0 +1,23 @@
+/*
+ * Copyright 2019 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+syntax = "proto3";
+
+package com.bosch.ebike.domain.util;
+
+option java_multiple_files = true;
+option java_outer_classname = "InstallationManifestMeta";
+
+/*
+ * EB-ARCH-664
+ * https://eb-bosch.com/jama/perspective.req#/items/110249?projectId=48
+ */
+message InstallationManifest {
+  repeated string installationFiles = 1;
+}

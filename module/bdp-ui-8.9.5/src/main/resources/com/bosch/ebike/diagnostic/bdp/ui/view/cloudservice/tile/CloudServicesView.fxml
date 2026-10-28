@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+<VBox spacing="30.0" prefWidth="1200" styleClass="bd-bg--white"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.cloudservice.tile.CloudServicesView"
+      fx:id="cloudServicesView">
+  <BdText fx:id="txtTitle" styleClass="bd-font-size--24"/>
+  <BdTilesPane fx:id="tilesPane" minColWidth="200" maxColWidth="400" hgap="20" vgap="20" wrappingConcept="FLOW"
+               styleClass="bd-bg--white"/>
+  <padding>
+    <Insets left="30.0" top="30.0" right="20.0" bottom="15.0"/>
+  </padding>
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+  </stylesheets>
+</VBox>

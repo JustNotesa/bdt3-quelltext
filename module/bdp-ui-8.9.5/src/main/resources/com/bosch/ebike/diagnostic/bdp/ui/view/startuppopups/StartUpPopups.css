@@ -1,0 +1,35 @@
+.background {
+  -fx-background-color: white;
+}
+
+.header {
+  -fx-font-size: 36;
+}
+
+.header1 {
+  -fx-font-size: 32;
+}
+
+.information-text {
+  -fx-font-size: 18;
+}
+
+.button-white {
+  -fx-background-color: white;
+  -fx-background-radius: 0;
+  -fx-border-color: #008ECF;
+  -fx-border-width: 2px;
+  -fx-border-style: solid;
+  -fx-font-size: 18;
+  -fx-text-fill: #008ECF;
+}
+
+.button-blue {
+  -fx-background-color: #008ECF;
+  -fx-background-radius: 0;
+  -fx-border-color: #008ECF;
+  -fx-border-width: 2px;
+  -fx-border-style: solid;
+  -fx-font-size: 18;
+  -fx-text-fill: white;
+}

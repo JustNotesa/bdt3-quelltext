@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.settingsintegration.SettingsIntegrationView"
+      styleClass="bd-bg--white"
+      fx:id="settingsIntegrationPane">
+
+  <HBox fx:id="settingsWrapper" HBox.hgrow="ALWAYS">
+    <padding>
+      <Insets left="5" top="5" right="5" bottom="5"/>
+    </padding>
+    <BdScrollPane fx:id="settingsScrollPane" fitToWidth="true" hbarPolicy="NEVER" prefWidth="${settingsWrapper.width}">
+      <VBox spacing="30">
+        <BdText fx:id="txtSettings" styleClass="bd-font-size--22"/>
+        <VBox fx:id="lstAllSettings" spacing="30"/>
+        <padding>
+          <Insets left="15" top="20" right="5" bottom="30"/>
+        </padding>
+      </VBox>
+    </BdScrollPane>
+  </HBox>
+
+  <Separator orientation="VERTICAL"/>
+
+  <VBox fx:id="buttonPaneVBox" alignment="TOP_RIGHT" spacing="10" styleClass="action-bar-area"/>
+</HBox>

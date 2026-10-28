@@ -1,0 +1,7 @@
+.operation-result-text--success {
+  -fx-text-fill: bd-color--black;
+}
+
+.operation-result-text--failure {
+  -fx-text-fill: bd-color--error;
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.Region?>
+<HBox fx:id="bdDatePickerLabelViewHbox" styleClass="bddatepicker-label" maxHeight="48.0" prefHeight="48.0"
+      minHeight="48.0" fx:controller="com.bosch.ebike.diagnostic.base.ui.control.datepicker.label.BdDatePickerLabelView"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" HBox.hgrow="ALWAYS">
+  <VBox maxHeight="-Infinity" minHeight="-Infinity">
+    <Text fx:id="dateLabelText" id="date">
+      <VBox.margin>
+        <Insets left="5.0" right="5.0" top="3.0"/>
+      </VBox.margin>
+    </Text>
+    <TextField fx:id="textfield" id="textfield" minWidth="100" prefHeight="22">
+      <VBox.margin>
+        <Insets bottom="3.0" left="5.0"/>
+      </VBox.margin>
+    </TextField>
+  </VBox>
+  <Region HBox.hgrow="ALWAYS"/>
+  <BdIconView icon="CALENDAR" styleClass="bd-font-size--26">
+    <HBox.margin>
+      <Insets bottom="11.0" left="18.0" right="5.0" top="11.0"/>
+    </HBox.margin>
+  </BdIconView>
+</HBox>

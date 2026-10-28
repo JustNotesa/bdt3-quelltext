@@ -1,0 +1,18 @@
+package com.bosch.ebike.diagnostic.bdp.ui.data.details.provider;
+
+import com.bosch.ebike.diagnostic.service.bes2.data.Bes2BduLightOutput;
+import kotlin.Metadata;
+
+// $VF: synthetic class
+@Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+public final class BdDetailInfoList$bikeLightOutput$1$1$WhenMappings {
+   public static final int[] $EnumSwitchMapping$0;
+
+   static {
+      int[] var0 = new int[Bes2BduLightOutput.values().length];
+      var0[Bes2BduLightOutput.INVALID.ordinal()] = 1;
+      var0[Bes2BduLightOutput._6V.ordinal()] = 2;
+      var0[Bes2BduLightOutput._12V.ordinal()] = 3;
+      $EnumSwitchMapping$0 = var0;
+   }
+}

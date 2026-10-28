@@ -1,0 +1,35 @@
+.dateTextField {
+  -fx-background-color: transparent;
+  -fx-border-width: 0 0 0 0;
+  -fx-border-color: transparent;
+  -fx-font-size: 16px; /* 1rem */
+}
+
+.dateTextField:NOTVALID {
+  -fx-text-fill: bd-color--red;
+}
+
+.calendarIcon:NOTVALID {
+  -fx-fill: bd-color--red;
+}
+
+.intervalNotSetText {
+  -fx-border-width: 1;
+  -fx-border-color: bd-color--gray-95;
+  -fx-effect: dropshadow(three-pass-box, bd-color--gray-85, 5, 0, 0, 3);
+  -fx-background-color: bd-color--white;
+  -fx-padding: 10 15 10 15;
+}
+
+.tooltip-datebox {
+  -fx-spacing: 10;
+  -fx-alignment: center-left;
+}
+
+.tooltip-text-header {
+  -fx-font-size: 16px;
+}
+
+.tooltip-text {
+  -fx-font-size: 12px;
+}

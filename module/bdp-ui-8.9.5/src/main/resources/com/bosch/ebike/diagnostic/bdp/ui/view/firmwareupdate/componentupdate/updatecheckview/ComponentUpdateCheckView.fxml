@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.progressspinner.ProgressSpinnerSingleIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="componentUpdateCheckView" stylesheets="@ComponentUpdateCheckView.css"
+      styleClass="bd-bg--white" spacing="15" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdate.updatecheckview.ComponentUpdateCheckView">
+  <VBox spacing="5">
+    <StackPane fx:id="calloutPane">
+      <!-- CAREFUL: ordering is important here as we only want to display the last one in case of multiple warnings -->
+      <BdCallout fx:id="coBdpUpdateAvailable" type="WARNING"/>
+      <BdCallout fx:id="coPkiWarning" type="WARNING"/>
+      <BdCallout fx:id="coBdpUpdateRequired" type="ERROR"/>
+    </StackPane>
+    <BdDropDown fx:id="drpUpdateSets" maxWidth="500"/>
+    <HBox fx:id="forceUpdatePane" spacing="10">
+      <BdCheckbox fx:id="chbForceUpdate"/>
+      <StackPane alignment="CENTER">
+        <BdIconView fx:id="icoForceUpdateTooltip" styleClass="bd-font-size--24" icon="ALERT_INFO"/>
+      </StackPane>
+    </HBox>
+  </VBox>
+
+  <BdLabel fx:id="txtBoschComponents" styleClass="bd-font-size--20"/>
+  <BdLabel fx:id="txtUpdateAvailable" styleClass="bd-font-size--16"/>
+  <StackPane alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+    <Separator/>
+    <ListView fx:id="componentUpdateDetailsList" styleClass="dummy"/>
+    <HBox fx:id="hboxStatus" alignment="CENTER" maxWidth="-Infinity" maxHeight="-Infinity" spacing="20">
+      <StackPane>
+        <BdIconView fx:id="icoStatus" styleClass="bd-font-size--54"/>
+        <ProgressSpinnerSingleIcon fx:id="progressSpinner"/>
+      </StackPane>
+      <BdLabel fx:id="txtStatus" styleClass="bd-font-size--18" maxHeight="-Infinity"/>
+      <StackPane.margin>
+        <Insets top="100.0"/>
+      </StackPane.margin>
+    </HBox>
+    <BdCallout fx:id="coNoReleaseSets" type="WARNING"/>
+    <BdCallout fx:id="coUpdateCheckFailed" type="WARNING"/>
+  </StackPane>
+  <StackPane>
+    <BdButton fx:id="btnContinue" type="PRIMARY"/>
+  </StackPane>
+</VBox>

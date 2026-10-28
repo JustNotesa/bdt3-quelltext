@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<Pane xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser.difference.DifferenceView"
+      prefHeight="700.0" prefWidth="900.0"
+      fx:id="differenceViewRoot">
+  <VBox alignment="TOP_CENTER"
+        spacing="20"
+        maxHeight="${differenceViewRoot.prefHeight}"
+        maxWidth="${differenceViewRoot.prefWidth}"
+        prefHeight="${differenceViewRoot.prefHeight}"
+        prefWidth="${differenceViewRoot.prefWidth}">
+    <padding>
+      <Insets bottom="75.0" left="100.0" right="100.0" top="75.0"/>
+    </padding>
+    <BdLabel fx:id="titleText" styleClass="bd-font-size--28, bd-font-weight--light"/>
+    <BdLabel fx:id="descriptionText" styleClass="information-text, bd-font-size--18, bd-font-weight--light"/>
+    <BdScrollPane VBox.vgrow="ALWAYS">
+      <HBox spacing="50" alignment="BASELINE_CENTER" prefWidth="${differenceViewRoot.prefWidth-200}">
+        <VBox fx:id="ownChangesBox" HBox.hgrow="ALWAYS" alignment="BOTTOM_LEFT">
+          <BdText fx:id="ownChangesTxt" styleClass="information-text, bd-font-size--18, bd-font-weight--light"/>
+        </VBox>
+        <VBox fx:id="newChangesBox" HBox.hgrow="ALWAYS" alignment="BOTTOM_RIGHT">
+          <BdText fx:id="newChangesTxt" styleClass="information-text, bd-font-size--18, bd-font-weight--light"
+                  textAlignment="RIGHT"/>
+        </VBox>
+      </HBox>
+    </BdScrollPane>
+    <HBox alignment="BASELINE_CENTER">
+      <BdButton fx:id="keepOwnButton" prefWidth="200" type="SECONDARY"/>
+      <Region fx:id="placeholder" prefWidth="400"/>
+      <BdButton fx:id="discardOwnButton" prefWidth="200" type="SECONDARY"/>
+    </HBox>
+  </VBox>
+</Pane>

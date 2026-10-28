@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import java.lang.String?>
+<?import java.net.URL?>
+<AnchorPane fx:id="productionDataView" prefHeight="751.0" prefWidth="1080.0"
+            xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.productiondata.ProductionDataView">
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+  </stylesheets>
+
+  <HBox fx:id="toolbarContainer" alignment="CENTER_LEFT" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+        prefWidth="750"
+        styleClass="bd-bg--turquoise-to-light-green">
+    <BdIconView fx:id="icoToolbar" icon="CLOUD_UPLOAD">
+      <HBox.margin>
+        <Insets left="10.0"/>
+      </HBox.margin>
+      <styleClass>
+        <String fx:value="bd-font-size--50"/>
+        <String fx:value="bd-fill--white"/>
+      </styleClass>
+    </BdIconView>
+    <BdText fx:id="txtToolbarTitle" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0"
+            wrappingWidth="950.0" styleClass="bd-font-weight--light, bd-font-size--30">
+      <HBox.margin>
+        <Insets left="15.0"/>
+      </HBox.margin>
+    </BdText>
+
+    <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+  </HBox>
+  <HBox alignment="TOP_RIGHT" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+    <BdIconView fx:id="icoClose" icon="CLOSE">
+      <cursor>
+        <Cursor fx:constant="HAND"/>
+      </cursor>
+      <styleClass>
+        <String fx:value="bd-font-size--20"/>
+        <String fx:value="bd-fill--white"/>
+      </styleClass>
+    </BdIconView>
+    <padding>
+      <Insets right="15.0" top="15.0"/>
+    </padding>
+  </HBox>
+  <BdDragDrop fx:id="drdContainer" layoutX="200.0" prefWidth="700.0" layoutY="140.0"/>
+
+  <AnchorPane fx:id="filesPane" prefHeight="260.0" prefWidth="700.0" layoutX="200.0" layoutY="140.0">
+    <HBox fx:id="successContainer" prefHeight="100.0" prefWidth="700.0" alignment="CENTER">
+      <BdIconView icon="ALERT_SUCCESS_FILLED" styleClass="bd-fill--ok, bd-font-size--52"/>
+      <BdText fx:id="txtSuccess" styleClass="bd-font-size--18">
+        <HBox.margin>
+          <Insets left="15.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+    <HBox fx:id="failedContainer" prefHeight="100.0" prefWidth="700.0" alignment="CENTER">
+      <BdIconView icon="ALERT_ERROR" styleClass="bd-fill--error, bd-font-size--52"/>
+      <BdText fx:id="txtError" styleClass="bd-fill--error, bd-font-size--18">
+        <HBox.margin>
+          <Insets left="15.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+    <ScrollPane prefWidth="700.0" prefHeight="260.0" layoutX="32.0" layoutY="100.0">
+      <VBox fx:id="filesContainer" prefWidth="650" minWidth="650" maxWidth="650"/>
+    </ScrollPane>
+    <TextFlow styleClass="bd-font-size--18" textAlignment="CENTER" fx:id="txfFinalMessage"
+              layoutY="400.0" maxWidth="600"/>
+  </AnchorPane>
+
+  <AnchorPane layoutX="250.0" layoutY="655.0" prefHeight="63.0" prefWidth="600.0">
+    <BdButton fx:id="btnCancel" prefWidth="230" type="SECONDARY"/>
+    <BdButton fx:id="btnAccept" prefWidth="230" layoutX="370.0"/>
+    <BdButton fx:id="btnAbort" prefWidth="230" type="TERTIARY" layoutX="185.0"/>
+    <BdButton fx:id="btnOk" prefWidth="200" layoutX="200.0"/>
+  </AnchorPane>
+
+</AnchorPane>

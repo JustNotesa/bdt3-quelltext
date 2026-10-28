@@ -1,0 +1,54 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch brand guide [https://brandguide.bosch.com -> UI patterns -> Callouts] for more details
+ * Because the space between two elements is handled outside via spacing in the container, it shall there be defined with 16px (1rem)
+ */
+
+/* [COMPULSORY] general callout properties */
+.bd-callout {
+  -fx-spacing: 10px;
+  -fx-padding: 10px;
+  -fx-alignment: top-left;
+  -fx-background-color: bd-color--transparent;
+}
+
+.bd-callout .bd-icon-view {
+  -fx-font-size: 20;
+  -fx-fill: bd-color--black;
+}
+
+.bd-callout .bd-label {
+  -fx-font-size: 16px;
+  -fx-fill: bd-color--black;
+}
+
+/* [COMPULSORY] type
+
+/* Internal textflow container to combine all added texts and links */
+.bd-callout:SUCCESS {
+  -fx-background-color: bd-color--green-90;
+}
+.bd-callout.bd-bg--secondary:SUCCESS {
+  -fx-background-color: bd-color--green-85;
+}
+
+.bd-callout:WARNING {
+  -fx-background-color: bd-color--yellow-90;
+}
+.bd-callout.bd-bg--secondary:WARNING {
+  -fx-background-color: bd-color--yellow-85;
+}
+
+.bd-callout:ERROR {
+  -fx-background-color: bd-color--red-90;
+}
+.bd-callout.bd-bg--secondary:ERROR {
+  -fx-background-color: bd-color--red-85;
+}
+
+.bd-callout:INFO {
+  -fx-background-color: bd-color--blue-90;
+}
+.bd-callout.bd-bg--secondary:INFO {
+  -fx-background-color: bd-color--blue-85;
+}

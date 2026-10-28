@@ -1,0 +1,9 @@
+.label--connection-state {
+  -fx-font-size: 9;
+  -fx-text-fill: bd-color--red;
+}
+
+.label--connection-state-ok {
+  -fx-font-size: 9;
+  -fx-text-fill: bd-color--light-green;
+}

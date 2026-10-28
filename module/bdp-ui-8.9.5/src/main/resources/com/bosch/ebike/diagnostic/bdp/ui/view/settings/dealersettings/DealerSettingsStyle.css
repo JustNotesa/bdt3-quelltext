@@ -1,0 +1,9 @@
+.label-highlighted {
+  -fx-text-fill: -highlight-color;
+  -fx-font-size: 16;
+}
+
+.label-bold {
+  -fx-font-family: "Bosch Sans Bold";
+  -fx-font-size: 12;
+}

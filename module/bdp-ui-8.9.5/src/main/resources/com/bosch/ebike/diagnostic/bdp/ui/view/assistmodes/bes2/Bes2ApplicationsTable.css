@@ -1,0 +1,28 @@
+.placeholder {
+  -fx-padding: 20;
+  -fx-spacing: 10;
+}
+
+.placeholder-icon {
+  -fx-font-size: 20;
+  -fx-fill: bd-color--black;
+  -fx-alignment: center;
+}
+
+.placeholder-text {
+  -fx-font-size: 16;
+  -fx-alignment: center;
+}
+
+.applications-table .table-row-cell {
+  -fx-border-color: bd-color--light-gray;
+  -fx-border-width: 0 0 2 0;
+}
+
+.applications-table .table-row-cell:even{
+  -fx-background-color: bd-color--gray-95;
+}
+
+.applications-table .table-row-cell:odd{
+  -fx-background-color: bd-color--white;
+}

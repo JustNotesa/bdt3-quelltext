@@ -1,0 +1,566 @@
+/* 
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * All Bosch fonts can be found here: https://brandguide.bosch.com/document/79/en#/fonts-typography
+ */
+
+/* ----- font family: ICON, SANS, SANS-JP, SANS-CHS */
+.bd-font-family--icon {
+  -fx-font-family: "Bosch Icon";
+  -fx-font-weight: normal;
+}
+
+/* Regular: Western European, Central European, Baltic, Turkish, Greek, Cyrillic */
+.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Regular";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Regular";
+}
+
+.bd-font-weight--black.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Black";
+}
+
+.bd-font-weight--bold.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Bold";
+}
+
+.bd-font-weight--light.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Light";
+}
+
+.bd-font-weight--medium.bd-font-family--sans {
+  -fx-font-family: "Bosch Sans Medium";
+}
+
+/* JP: Japanese - this should already be covered by BdFontI18n-sans-ko.css and could probably be removed... */
+.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP";
+}
+
+.bd-font-weight--black.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP Bold";
+}
+
+.bd-font-weight--bold.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP Bold";
+}
+
+.bd-font-weight--light.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP";
+}
+
+.bd-font-weight--medium.bd-font-family--sans-jp {
+  -fx-font-family: "Bosch Sans JP";
+}
+
+/* CHS: Chinese Simplified, People's Republic of China, Singapore - this should already be covered by
+   BdFontI18n-sans-chs.css and could probably be removed... */
+/* Explicitly NOT included: Chinese Traditional characters for languages spoken in: */
+/* Taiwan, Hongkong, Macao, diverse overseas territories */
+.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS";
+}
+
+.bd-font-weight--black.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS Bold";
+}
+
+.bd-font-weight--bold.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS Bold";
+}
+
+.bd-font-weight--light.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS";
+}
+
+.bd-font-weight--medium.bd-font-family--sans-chs {
+  -fx-font-family: "Bosch Sans CHS";
+}
+
+/* CHT: Chinese Traditional, Taiwan, Hongkong, Macao, diverse overseas territories - this should already be covered by
+   BdFontI18n-sans-cht.css and could probably be removed... */
+.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT";
+}
+
+.bd-font-weight--black.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT Bold";
+}
+
+.bd-font-weight--bold.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT Bold";
+}
+
+.bd-font-weight--light.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT";
+}
+
+.bd-font-weight--medium.bd-font-family--sans-cht {
+  -fx-font-family: "Bosch Sans CHT";
+}
+
+/* KO: Korean - this should already be covered by BdFontI18n-sans-ko.css and could probably be removed... */
+.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO";
+}
+
+.bd-font-weight--black.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO Bold";
+}
+
+.bd-font-weight--bold.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO Bold";
+}
+
+.bd-font-weight--light.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO";
+}
+
+.bd-font-weight--medium.bd-font-family--sans-ko {
+  -fx-font-family: "Bosch Sans KO";
+}
+
+/* ----- font style: NORMAL, ITALIC */
+.bd-font-style--normal {
+  -fx-font-style: normal;
+}
+
+.bd-font-style--italic {
+  -fx-font-style: italic;
+}
+
+/* ----- font size: 1 - 70 */
+.bd-font-size--1 {
+  -fx-font-size: 1;
+}
+
+.bd-font-size--2 {
+  -fx-font-size: 2;
+}
+
+.bd-font-size--3 {
+  -fx-font-size: 3;
+}
+
+.bd-font-size--4 {
+  -fx-font-size: 4;
+}
+
+.bd-font-size--5 {
+  -fx-font-size: 5;
+}
+
+.bd-font-size--6 {
+  -fx-font-size: 6;
+}
+
+.bd-font-size--7 {
+  -fx-font-size: 7;
+}
+
+.bd-font-size--8 {
+  -fx-font-size: 8;
+}
+
+.bd-font-size--9 {
+  -fx-font-size: 9;
+}
+
+.bd-font-size--10 {
+  -fx-font-size: 10;
+}
+
+.bd-font-size--11 {
+  -fx-font-size: 11;
+}
+
+.bd-font-size--12 {
+  -fx-font-size: 12;
+}
+
+.bd-font-size--13 {
+  -fx-font-size: 13;
+}
+
+.bd-font-size--14 {
+  -fx-font-size: 14;
+}
+
+.bd-font-size--15 {
+  -fx-font-size: 15;
+}
+
+.bd-font-size--16 {
+  -fx-font-size: 16;
+}
+
+.bd-font-size--17 {
+  -fx-font-size: 17;
+}
+
+.bd-font-size--18 {
+  -fx-font-size: 18;
+}
+
+.bd-font-size--19 {
+  -fx-font-size: 19;
+}
+
+.bd-font-size--20 {
+  -fx-font-size: 20;
+}
+
+.bd-font-size--21 {
+  -fx-font-size: 21;
+}
+
+.bd-font-size--22 {
+  -fx-font-size: 22;
+}
+
+.bd-font-size--23 {
+  -fx-font-size: 23;
+}
+
+.bd-font-size--24 {
+  -fx-font-size: 24;
+}
+
+.bd-font-size--25 {
+  -fx-font-size: 25;
+}
+
+.bd-font-size--26 {
+  -fx-font-size: 26;
+}
+
+.bd-font-size--27 {
+  -fx-font-size: 27;
+}
+
+.bd-font-size--28 {
+  -fx-font-size: 28;
+}
+
+.bd-font-size--29 {
+  -fx-font-size: 29;
+}
+
+.bd-font-size--30 {
+  -fx-font-size: 30;
+}
+
+.bd-font-size--31 {
+  -fx-font-size: 31;
+}
+
+.bd-font-size--32 {
+  -fx-font-size: 32;
+}
+
+.bd-font-size--33 {
+  -fx-font-size: 33;
+}
+
+.bd-font-size--34 {
+  -fx-font-size: 34;
+}
+
+.bd-font-size--35 {
+  -fx-font-size: 35;
+}
+
+.bd-font-size--36 {
+  -fx-font-size: 36;
+}
+
+.bd-font-size--37 {
+  -fx-font-size: 37;
+}
+
+.bd-font-size--38 {
+  -fx-font-size: 38;
+}
+
+.bd-font-size--39 {
+  -fx-font-size: 39;
+}
+
+.bd-font-size--40 {
+  -fx-font-size: 40;
+}
+
+.bd-font-size--41 {
+  -fx-font-size: 41;
+}
+
+.bd-font-size--42 {
+  -fx-font-size: 42;
+}
+
+.bd-font-size--43 {
+  -fx-font-size: 43;
+}
+
+.bd-font-size--44 {
+  -fx-font-size: 44;
+}
+
+.bd-font-size--45 {
+  -fx-font-size: 45;
+}
+
+.bd-font-size--46 {
+  -fx-font-size: 46;
+}
+
+.bd-font-size--47 {
+  -fx-font-size: 47;
+}
+
+.bd-font-size--48 {
+  -fx-font-size: 48;
+}
+
+.bd-font-size--49 {
+  -fx-font-size: 49;
+}
+
+.bd-font-size--50 {
+  -fx-font-size: 50;
+}
+
+.bd-font-size--51 {
+  -fx-font-size: 51;
+}
+
+.bd-font-size--52 {
+  -fx-font-size: 52;
+}
+
+.bd-font-size--53 {
+  -fx-font-size: 53;
+}
+
+.bd-font-size--54 {
+  -fx-font-size: 54;
+}
+
+.bd-font-size--55 {
+  -fx-font-size: 55;
+}
+
+.bd-font-size--56 {
+  -fx-font-size: 56;
+}
+
+.bd-font-size--57 {
+  -fx-font-size: 57;
+}
+
+.bd-font-size--58 {
+  -fx-font-size: 58;
+}
+
+.bd-font-size--59 {
+  -fx-font-size: 59;
+}
+
+.bd-font-size--60 {
+  -fx-font-size: 60;
+}
+
+.bd-font-size--61 {
+  -fx-font-size: 61;
+}
+
+.bd-font-size--62 {
+  -fx-font-size: 62;
+}
+
+.bd-font-size--63 {
+  -fx-font-size: 63;
+}
+
+.bd-font-size--64 {
+  -fx-font-size: 64;
+}
+
+.bd-font-size--65 {
+  -fx-font-size: 65;
+}
+
+.bd-font-size--66 {
+  -fx-font-size: 66;
+}
+
+.bd-font-size--67 {
+  -fx-font-size: 67;
+}
+
+.bd-font-size--68 {
+  -fx-font-size: 68;
+}
+
+.bd-font-size--69 {
+  -fx-font-size: 69;
+}
+
+.bd-font-size--70 {
+  -fx-font-size: 70;
+}
+
+.bd-font-size--71 {
+  -fx-font-size: 71;
+}
+
+.bd-font-size--72 {
+  -fx-font-size: 72;
+}
+
+.bd-font-size--73 {
+  -fx-font-size: 73;
+}
+
+.bd-font-size--74 {
+  -fx-font-size: 74;
+}
+
+.bd-font-size--75 {
+  -fx-font-size: 75;
+}
+
+.bd-font-size--76 {
+  -fx-font-size: 76;
+}
+
+.bd-font-size--77 {
+  -fx-font-size: 77;
+}
+
+.bd-font-size--78 {
+  -fx-font-size: 78;
+}
+
+.bd-font-size--79 {
+  -fx-font-size: 79;
+}
+
+.bd-font-size--80 {
+  -fx-font-size: 80;
+}
+
+.bd-font-size--81 {
+  -fx-font-size: 81;
+}
+
+.bd-font-size--82 {
+  -fx-font-size: 82;
+}
+
+.bd-font-size--83 {
+  -fx-font-size: 83;
+}
+
+.bd-font-size--84 {
+  -fx-font-size: 84;
+}
+
+.bd-font-size--85 {
+  -fx-font-size: 85;
+}
+
+.bd-font-size--86 {
+  -fx-font-size: 86;
+}
+
+.bd-font-size--87 {
+  -fx-font-size: 87;
+}
+
+.bd-font-size--88 {
+  -fx-font-size: 88;
+}
+
+.bd-font-size--89 {
+  -fx-font-size: 89;
+}
+
+.bd-font-size--90 {
+  -fx-font-size: 90;
+}
+
+.bd-font-size--91 {
+  -fx-font-size: 91;
+}
+
+.bd-font-size--92 {
+  -fx-font-size: 92;
+}
+
+.bd-font-size--93 {
+  -fx-font-size: 93;
+}
+
+.bd-font-size--94 {
+  -fx-font-size: 94;
+}
+
+.bd-font-size--95 {
+  -fx-font-size: 95;
+}
+
+.bd-font-size--96 {
+  -fx-font-size: 96;
+}
+
+.bd-font-size--97 {
+  -fx-font-size: 97;
+}
+
+.bd-font-size--98 {
+  -fx-font-size: 98;
+}
+
+.bd-font-size--99 {
+  -fx-font-size: 99;
+}
+
+.bd-font-size--100 {
+  -fx-font-size: 100;
+}
+
+.bd-font-size--110 {
+  -fx-font-size: 110;
+}
+
+.bd-font-size--140 {
+  -fx-font-size: 140;
+}
+
+.bd-font-size--150 {
+  -fx-font-size: 150;
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/10.0.2-internal"
+      xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css" styleClass="bd-bg--white"
+      fx:id="ticketDetailsIntegrationView"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.remoteconfigurationchange.ticketdetailsintegration.TicketDetailsIntegrationView">
+  <HBox fx:id="mainContent" HBox.hgrow="ALWAYS">
+    <padding>
+      <Insets left="30" top="30" right="5" bottom="30"/>
+    </padding>
+    <VBox HBox.hgrow="ALWAYS" spacing="30">
+      <BdText fx:id="txtTicketNumberRequest" AnchorPane.topAnchor="30" AnchorPane.leftAnchor="30"
+              styleClass="bd-font-size--22"/>
+      <BdCallout fx:id="coError" type="ERROR"/>
+      <BdCallout fx:id="coWarning" type="WARNING"/>
+      <BdScrollPane fx:id="tilePaneScrollPane" fitToWidth="true" hbarPolicy="NEVER"
+                    prefWidth="${ticketDetailsIntegrationView.width}">
+        <BdTilesPane fx:id="tilePane" minColWidth="200" maxColWidth="400" hgap="20" vgap="20" wrappingConcept="FLOW"
+                     styleClass="bd-bg--white">
+        </BdTilesPane>
+      </BdScrollPane>
+    </VBox>
+  </HBox>
+  <Separator orientation="VERTICAL"/>
+  <VBox fx:id="actionBarBox" minWidth="-Infinity" alignment="TOP_RIGHT" spacing="10"
+        styleClass="bd-bg--secondary-background">
+    <padding>
+      <Insets left="10" top="10" right="10" bottom="10"/>
+    </padding>
+  </VBox>
+</HBox>

@@ -1,0 +1,148 @@
+.date-picker > .arrow-button {
+  -fx-font-size: 25px;
+  -fx-padding: 14 25 12 12;
+  -fx-background-color: transparent;
+  -fx-border-width: 0 0 2 0;
+  -fx-border-color: bd-color--light-gray;
+}
+
+
+.date-picker-popup > * > .spinner > .left-button {
+  -fx-background-color: transparent;
+}
+
+.date-picker-popup > * > .spinner > .right-button {
+  -fx-background-color: transparent;
+}
+
+.date-picker-popup > * > .day-cell:focused {
+  -fx-cell-focus-inner-border: transparent;
+}
+
+.date-picker-popup > * > .selected {
+  -fx-background-radius: 1em;
+  -fx-background-insets: 1.5;
+  -fx-background-color: bd-color--blue-55;
+}
+
+.date-picker:focused {
+  -fx-background-color: bd-color--gray-95;
+}
+
+.date-picker {
+  -fx-background-color: transparent;
+  -fx-text-fill: bd-color--black;
+  -fx-min-height: 48px /*3rem*/;
+  -fx-pref-width: 182px;
+
+}
+
+.date-picker:disabled > * {
+  -fx-opacity: 1;
+}
+
+.date-picker > .text-field:focused {
+  -fx-background-color: bd-color--gray-95;
+  -fx-background-insets: 0, 0, 0, 0;
+  -fx-border-width: 0 0 2 0;
+  -fx-border-color: bd-color--light-gray;
+}
+
+.date-picker > .text-field {
+  -fx-padding: 16px 0 0 16px /*1rem*/;
+  -fx-background-color: transparent;
+  -fx-border-width: 0 0 2 0;
+  -fx-border-color: bd-color--light-gray;
+  -fx-font-size: 16px; /* 1rem */
+
+}
+
+#date-label {
+  -fx-font-size: 10px; /* 0,625rem */
+  -fx-translate-x: 16px;
+  -fx-translate-y: 8px;
+}
+
+.date-picker-popup > * > .spinner > .button {
+  -fx-pref-width: 24px; /*1,5rem*/
+  -fx-pref-height: 24px; /*1,5rem*/
+}
+
+.date-picker-popup {
+  /* font related */
+  -fx-text-fill: bd-color--black;
+  -fx-font-size: 16px; /* 1rem */
+  /*popup width*/
+  -fx-pref-width: 292px; /*18,25rem*/
+  /*remove shadow*/
+  -fx-effect: null;
+}
+
+.date-picker-popup > .month-year-pane {
+  -fx-padding: 12px 12px 12px 12px;
+  -fx-background-color: transparent;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--light-gray;
+}
+
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+  -fx-background-color: bd-color--black; /*the arrow shapes color */
+}
+
+.date-picker-popup > * > .spinner > .button > .left-arrow {
+  -fx-background-color: bd-color--black; /*the arrow shapes color */
+}
+
+.date-picker-popup > * > .day-name-cell {
+  -fx-font-size: 16px; /* 1rem */
+  -fx-background-color: bd-color--white;
+  -fx-padding: 20 0 20 0;
+}
+
+.date-picker-popup > .calendar-grid {
+  -fx-background-color: bd-color--white;
+  -fx-padding: 0 10 10 10; /* the outer margin left, right bottom, top is attached to the yearmonthpane*/
+  -fx-vgap: 8px; /*0,5rem*/
+  -fx-hgap: 8px;
+}
+
+.date-picker-popup > * > .date-cell {
+  -fx-font-size: 16px;
+  -fx-padding: 0;
+  -fx-min-height: 36px; /*2rem*/
+  -fx-min-width: 36px;
+  -fx-border-width: 0;
+}
+
+.date-picker-popup > * > .day-cell:hover {
+  -fx-background-radius: 1em;
+  -fx-background-insets: 1.5;
+  -fx-background-color: bd-color--blue-75;
+}
+
+.date-picker-popup > * > .day-cell:disabled {
+  -fx-background-radius: 1em;
+  -fx-background-insets: 1.5;
+  -fx-background-color: bd-color--gray-95;
+}
+
+.date-picker-popup > * > .day-cell.selected:disabled {
+  -fx-background-radius: 1em;
+  -fx-background-insets: 1.5 !important;
+  -fx-background-color: bd-color--red !important;
+}
+
+.date-picker-popup > * > .today {
+  -fx-border-width: 1;
+  -fx-border-color: bd-color--black;
+  -fx-border-radius: 1em;
+  -fx-border-insets: 0.5;
+  -fx-background-insets: 0;
+}
+
+.date-picker-popup > * > .invalid-cell {
+  -fx-background-radius: 1em;
+  -fx-background-insets: 1.5 !important;
+  -fx-background-color: bd-color--red !important;
+}
+

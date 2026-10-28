@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.productionsettings.sequence.ProductionSettingsSequenceView"
+      stylesheets="@/css/main.css, @ProductionSettingsSequenceStyle.css"
+      fx:id="boxProductionSettingsSequence"
+      styleClass="bd-bg--secondary-background" spacing="20" minWidth="500" maxWidth="500">
+
+  <padding>
+    <Insets left="20" top="20" right="20" bottom="20"/>
+  </padding>
+
+  <BdText fx:id="txtProductionStepOrder" styleClass="bd-font-weight--bold"/>
+
+  <HBox fx:id="boxStepThree" alignment="CENTER_LEFT" spacing="10">
+    <BdDropDown fx:id="drpStepThree" HBox.hgrow="ALWAYS"/>
+    <BdDropDown fx:id="drpStepThreeOption" prefWidth="170"/>
+  </HBox>
+
+  <HBox fx:id="boxStepFour" alignment="CENTER_LEFT" spacing="10">
+    <BdDropDown fx:id="drpStepFour" HBox.hgrow="ALWAYS"/>
+    <BdDropDown fx:id="drpStepFourOption" prefWidth="170"/>
+  </HBox>
+
+  <HBox fx:id="boxStepFive" alignment="CENTER_LEFT" spacing="10">
+    <BdText fx:id="txtTransferToBike"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <BdDropDown fx:id="drpTransferMode" prefWidth="170"/>
+  </HBox>
+</VBox>

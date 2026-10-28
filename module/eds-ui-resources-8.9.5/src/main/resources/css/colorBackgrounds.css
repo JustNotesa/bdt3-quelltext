@@ -1,0 +1,598 @@
+
+.bd-bg--white {
+  -fx-background-color: bd-color--white;
+}
+
+.bd-bg--black {
+  -fx-background-color: bd-color--black;
+}
+
+.bd-bg--transparent {
+  -fx-background-color: bd-color--transparent;
+}
+
+.bd-bg--red {
+  -fx-background-color: bd-color--red;
+}
+
+.bd-bg--fuchsia {
+  -fx-background-color: bd-color--fuchsia;
+}
+
+.bd-bg--violet {
+  -fx-background-color: bd-color--violet;
+}
+
+.bd-bg--dark-blue {
+  -fx-background-color: bd-color--dark-blue;
+}
+
+.bd-bg--light-blue {
+  -fx-background-color: bd-color--light-blue;
+}
+
+.bd-bg--turquoise {
+  -fx-background-color: bd-color--turquoise;
+}
+
+.bd-bg--light-green {
+  -fx-background-color: bd-color--light-green;
+}
+
+.bd-bg--dark-green {
+  -fx-background-color: bd-color--dark-green;
+}
+
+.bd-bg--light-gray {
+  -fx-background-color: bd-color--light-gray;
+}
+
+.bd-bg--dark-gray {
+  -fx-background-color: bd-color--dark-gray;
+}
+
+.bd-bg--yellow {
+  -fx-background-color: bd-color--yellow;
+}
+
+/* functional colors */
+.bd-bg--ok {
+  -fx-background-color: bd-color--ok;
+}
+
+.bd-bg--error {
+  -fx-background-color: bd-color--error;
+}
+
+.bd-bg--warning {
+  -fx-background-color: bd-color--warning;
+}
+
+.bd-bg--inactive {
+  -fx-background-color: bd-color--inactive;
+}
+
+.bd-bg--line {
+  -fx-background-color: bd-color--line;
+}
+
+/* background colors */
+.bd-bg--primary-background {
+  -fx-background-color: bd-color--primary-background;
+}
+
+.bd-bg--secondary-background {
+  -fx-background-color: bd-color--secondary-background;
+}
+
+.bd-bg--dark--primary-background {
+  -fx-background-color: bd-color--dark--primary-background;
+}
+
+.bd-bg--dark--secondary-background {
+  -fx-background-color: bd-color--dark--secondary-background;
+}
+
+
+/* color gradients */
+.bd-bg--red-to-fuchsia {
+  -fx-background-color: bd-color--red-to-fuchsia;
+}
+
+.bd-bg--fuchsia-to-violet {
+  -fx-background-color: bd-color--fuchsia-to-violet;
+}
+
+.bd-bg--violet-to-dark-blue {
+  -fx-background-color: bd-color--violet-to-dark-blue;
+}
+
+.bd-bg--dark-blue-to-light-blue {
+  -fx-background-color: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-bg--light-blue-to-turquoise {
+  -fx-background-color: bd-color--light-blue-to-turquoise;
+}
+
+.bd-bg--turquoise-to-light-green {
+  -fx-background-color: bd-color--turquoise-to-light-green;
+}
+
+.bd-bg--light-green-to-dark-green {
+  -fx-background-color: bd-color--light-green-to-dark-green;
+}
+
+.bd-bg--yellow-85-to-yellow-60 {
+  -fx-background-color: bd-color--yellow-85-to-yellow-60;
+}
+
+
+/* color transparency */
+.bd-bg--white-a95 {
+  -fx-background-color: bd-color--white-a95;
+}
+
+.bd-bg--white-a90 {
+  -fx-background-color: bd-color--white-a90;
+}
+
+.bd-bg--white-a85 {
+  -fx-background-color: bd-color--white-a85;
+}
+
+.bd-bg--white-a80 {
+  -fx-background-color: bd-color--white-a80;
+}
+
+.bd-bg--white-a75 {
+  -fx-background-color: bd-color--white-a75;
+}
+
+.bd-bg--white-a70 {
+  -fx-background-color: bd-color--white-a70;
+}
+
+.bd-bg--white-a65 {
+  -fx-background-color: bd-color--white-a65;
+}
+
+.bd-bg--white-a60 {
+  -fx-background-color: bd-color--white-a60;
+}
+
+.bd-bg--white-a55 {
+  -fx-background-color: bd-color--white-a55;
+}
+
+.bd-bg--white-a50 {
+  -fx-background-color: bd-color--white-a50;
+}
+
+.bd-bg--white-a45 {
+  -fx-background-color: bd-color--white-a45;
+}
+
+.bd-bg--white-a40 {
+  -fx-background-color: bd-color--white-a40;
+}
+
+.bd-bg--white-a35 {
+  -fx-background-color: bd-color--white-a35;
+}
+
+.bd-bg--white-a30 {
+  -fx-background-color: bd-color--white-a30;
+}
+
+.bd-bg--white-a25 {
+  -fx-background-color: bd-color--white-a25;
+}
+
+.bd-bg--white-a20 {
+  -fx-background-color: bd-color--white-a20;
+}
+
+.bd-bg--white-a15 {
+  -fx-background-color: bd-color--white-a15;
+}
+
+.bd-bg--white-a10 {
+  -fx-background-color: bd-color--white-a10;
+}
+
+.bd-bg--white-a05 {
+  -fx-background-color: bd-color--white-a05;
+}
+
+
+/* BDP Brandguide Colors */
+
+/* Background: blue */
+.bd-bg--blue-95 {
+  -fx-background-color: bd-color--blue-95;
+}
+
+.bd-bg--blue-90 {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-bg--blue-85 {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.bd-bg--blue-80 {
+  -fx-background-color: bd-color--blue-80;
+}
+
+.bd-bg--blue-75 {
+  -fx-background-color: bd-color--blue-75;
+}
+
+.bd-bg--blue-70 {
+  -fx-background-color: bd-color--blue-70;
+}
+
+.bd-bg--blue-65 {
+  -fx-background-color: bd-color--blue-65;
+}
+
+.bd-bg--blue-60 {
+  -fx-background-color: bd-color--blue-60;
+}
+
+.bd-bg--blue-55 {
+  -fx-background-color: bd-color--blue-55;
+}
+
+.bd-bg--blue-50 {
+  -fx-background-color: bd-color--blue-50;
+}
+
+.bd-bg--blue-45 {
+  -fx-background-color: bd-color--blue-45;
+}
+
+.bd-bg--blue-40 {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-bg--blue-35 {
+  -fx-background-color: bd-color--blue-35;
+}
+
+.bd-bg--blue-30 {
+  -fx-background-color: bd-color--blue-30;
+}
+
+.bd-bg--blue-25 {
+  -fx-background-color: bd-color--blue-25;
+}
+
+.bd-bg--blue-20 {
+  -fx-background-color: bd-color--blue-20;
+}
+
+.bd-bg--blue-15 {
+  -fx-background-color: bd-color--blue-15;
+}
+
+.bd-bg--blue-10 {
+  -fx-background-color: bd-color--blue-10;
+}
+
+.bd-bg--blue-05 {
+  -fx-background-color: bd-color--blue-05;
+}
+
+
+/* Background: gray */
+.bd-bg--gray-95 {
+  -fx-background-color: bd-color--gray-95;
+}
+
+.bd-bg--gray-90 {
+  -fx-background-color: bd-color--gray-90;
+}
+
+.bd-bg--gray-85 {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-bg--gray-80 {
+  -fx-background-color: bd-color--gray-80;
+}
+
+.bd-bg--gray-75 {
+  -fx-background-color: bd-color--gray-75;
+}
+
+.bd-bg--gray-70 {
+  -fx-background-color: bd-color--gray-70;
+}
+
+.bd-bg--gray-65 {
+  -fx-background-color: bd-color--gray-65;
+}
+
+.bd-bg--gray-60 {
+  -fx-background-color: bd-color--gray-60;
+}
+
+.bd-bg--gray-55 {
+  -fx-background-color: bd-color--gray-55;
+}
+
+.bd-bg--gray-50 {
+  -fx-background-color: bd-color--gray-50;
+}
+
+.bd-bg--gray-45 {
+  -fx-background-color: bd-color--gray-45;
+}
+
+.bd-bg--gray-40 {
+  -fx-background-color: bd-color--gray-40;
+}
+
+.bd-bg--gray-35 {
+  -fx-background-color: bd-color--gray-35;
+}
+
+.bd-bg--gray-30 {
+  -fx-background-color: bd-color--gray-30;
+}
+
+.bd-bg--gray-25 {
+  -fx-background-color: bd-color--gray-25;
+}
+
+.bd-bg--gray-20 {
+  -fx-background-color: bd-color--gray-20;
+}
+
+.bd-bg--gray-15 {
+  -fx-background-color: bd-color--gray-15;
+}
+
+.bd-bg--gray-10 {
+  -fx-background-color: bd-color--gray-10;
+}
+
+.bd-bg--gray-05 {
+  -fx-background-color: bd-color--gray-05;
+}
+
+
+/* Background: green */
+.bd-bg--green-95 {
+  -fx-background-color: bd-color--green-95;
+}
+
+.bd-bg--green-90 {
+  -fx-background-color: bd-color--green-90;
+}
+
+.bd-bg--green-85 {
+  -fx-background-color: bd-color--green-85;
+}
+
+.bd-bg--green-80 {
+  -fx-background-color: bd-color--green-80;
+}
+
+.bd-bg--green-75 {
+  -fx-background-color: bd-color--green-75;
+}
+
+.bd-bg--green-70 {
+  -fx-background-color: bd-color--green-70;
+}
+
+.bd-bg--green-65 {
+  -fx-background-color: bd-color--green-65;
+}
+
+.bd-bg--green-60 {
+  -fx-background-color: bd-color--green-60;
+}
+
+.bd-bg--green-55 {
+  -fx-background-color: bd-color--green-55;
+}
+
+.bd-bg--green-50 {
+  -fx-background-color: bd-color--green-50;
+}
+
+.bd-bg--green-45 {
+  -fx-background-color: bd-color--green-45;
+}
+
+.bd-bg--green-40 {
+  -fx-background-color: bd-color--green-40;
+}
+
+.bd-bg--green-35 {
+  -fx-background-color: bd-color--green-35;
+}
+
+.bd-bg--green-30 {
+  -fx-background-color: bd-color--green-30;
+}
+
+.bd-bg--green-25 {
+  -fx-background-color: bd-color--green-25;
+}
+
+.bd-bg--green-20 {
+  -fx-background-color: bd-color--green-20;
+}
+
+.bd-bg--green-15 {
+  -fx-background-color: bd-color--green-15;
+}
+
+.bd-bg--green-10 {
+  -fx-background-color: bd-color--green-10;
+}
+
+.bd-bg--green-05 {
+  -fx-background-color: bd-color--green-05;
+}
+
+
+/* Background: yellow */
+.bd-bg--yellow-95 {
+  -fx-background-color: bd-color--yellow-95;
+}
+
+.bd-bg--yellow-90 {
+  -fx-background-color: bd-color--yellow-90;
+}
+
+.bd-bg--yellow-85 {
+  -fx-background-color: bd-color--yellow-85;
+}
+
+.bd-bg--yellow-80 {
+  -fx-background-color: bd-color--yellow-80;
+}
+
+.bd-bg--yellow-75 {
+  -fx-background-color: bd-color--yellow-75;
+}
+
+.bd-bg--yellow-70 {
+  -fx-background-color: bd-color--yellow-70;
+}
+
+.bd-bg--yellow-65 {
+  -fx-background-color: bd-color--yellow-65;
+}
+
+.bd-bg--yellow-60 {
+  -fx-background-color: bd-color--yellow-60;
+}
+
+.bd-bg--yellow-55 {
+  -fx-background-color: bd-color--yellow-55;
+}
+
+.bd-bg--yellow-50 {
+  -fx-background-color: bd-color--yellow-50;
+}
+
+.bd-bg--yellow-45 {
+  -fx-background-color: bd-color--yellow-45;
+}
+
+.bd-bg--yellow-40 {
+  -fx-background-color: bd-color--yellow-40;
+}
+
+.bd-bg--yellow-35 {
+  -fx-background-color: bd-color--yellow-35;
+}
+
+.bd-bg--yellow-30 {
+  -fx-background-color: bd-color--yellow-30;
+}
+
+.bd-bg--yellow-25 {
+  -fx-background-color: bd-color--yellow-25;
+}
+
+.bd-bg--yellow-20 {
+  -fx-background-color: bd-color--yellow-20;
+}
+
+.bd-bg--yellow-15 {
+  -fx-background-color: bd-color--yellow-15;
+}
+
+.bd-bg--yellow-10 {
+  -fx-background-color: bd-color--yellow-10;
+}
+
+.bd-bg--yellow-05 {
+  -fx-background-color: bd-color--yellow-05;
+}
+
+
+/* Background: red */
+.bd-bg--red-95 {
+  -fx-background-color: bd-color--red-95;
+}
+
+.bd-bg--red-90 {
+  -fx-background-color: bd-color--red-90;
+}
+
+.bd-bg--red-85 {
+  -fx-background-color: bd-color--red-85;
+}
+
+.bd-bg--red-80 {
+  -fx-background-color: bd-color--red-80;
+}
+
+.bd-bg--red-75 {
+  -fx-background-color: bd-color--red-75;
+}
+
+.bd-bg--red-70 {
+  -fx-background-color: bd-color--red-70;
+}
+
+.bd-bg--red-65 {
+  -fx-background-color: bd-color--red-65;
+}
+
+.bd-bg--red-60 {
+  -fx-background-color: bd-color--red-60;
+}
+
+.bd-bg--red-55 {
+  -fx-background-color: bd-color--red-55;
+}
+
+.bd-bg--red-50 {
+  -fx-background-color: bd-color--red-50;
+}
+
+.bd-bg--red-45 {
+  -fx-background-color: bd-color--red-45;
+}
+
+.bd-bg--red-40 {
+  -fx-background-color: bd-color--red-40;
+}
+
+.bd-bg--red-35 {
+  -fx-background-color: bd-color--red-35;
+}
+
+.bd-bg--red-30 {
+  -fx-background-color: bd-color--red-30;
+}
+
+.bd-bg--red-25 {
+  -fx-background-color: bd-color--red-25;
+}
+
+.bd-bg--red-20 {
+  -fx-background-color: bd-color--red-20;
+}
+
+.bd-bg--red-15 {
+  -fx-background-color: bd-color--red-15;
+}
+
+.bd-bg--red-10 {
+  -fx-background-color: bd-color--red-10;
+}
+
+.bd-bg--red-05 {
+  -fx-background-color: bd-color--red-05;
+}

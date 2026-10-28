@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam componentStyle uml2
+title Reporting lib\n
+
+participant BDP as bdp
+participant DiagnosticReportView.java as diagnosticReportView
+participant JsonSchemaValidator.java as schemaJson
+participant BdpJsonValidator.java as bdpValidator
+participant api.js as api
+participant preview.js as preview
+participant pdf.js as pdf
+
+bdp --> diagnosticReportView : buildLayoutFromJsonData(json)
+diagnosticReportView --> schemaJson : validateAgainstSchema(jsonData)
+diagnosticReportView --> bdpValidator : validateReport(viewElements)
+diagnosticReportView --> api : buildLayoutFromJsonData(json)
+api --> preview : buildLayoutFromJsonData(json)
+
+preview --> preview : renderView(Vue.js) \n //uses files from the preview/ folder//
+preview --> api
+api --> diagnosticReportView
+diagnosticReportView --> bdp
+
+bdp --> diagnosticReportView : printToPdf(json)
+diagnosticReportView --> api : printToPdf()
+api --> pdf : printToPdf()
+pdf --> pdf : createPdf(size, content, margins)
+pdf --> pdf : preCalculatePages(size, content)
+pdf --> pdf : writePages(size)
+pdf --> pdf : writePage(page) \n //uses methods from the pdf/ folder//
+
+pdf --> api : base64 PDF content
+api --> diagnosticReportView : base64 PDF content
+diagnosticReportView --> bdp : PDF
+
+@enduml

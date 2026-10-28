@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Built-By: Jenkins_user
+Build-Timestamp: 2023-07-03T08:47:02.585+0000
+Build-Version: 8.9.5
+Created-By: Gradle 7.4.2
+Build-Jdk: 17.0.3 (Eclipse Adoptium 17.0.3+7)
+Build-OS: Windows Server 2016 amd64 10.0
+Implementation-Title: Bosch DiagnosticTool 3 - eds-adapter-lbtp
+Implementation-Version: 8.9.5
+Implementation-Vendor: Robert Bosch GmbH
+Implementation-URL: http://bosch.com
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="workshopConfigurationView" spacing="20.0" style="-fx-background-color: white;"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.bikeconfiguration.workshopconfiguration.WorkshopConfigurationView">
+  <padding>
+    <Insets bottom="20.0" left="20.0" top="20.0" right="20"/>
+  </padding>
+  <HBox spacing="10" alignment="BASELINE_LEFT">
+    <BdText fx:id="txtWorkshopConfigurationHeader" styleClass="bd-font-size--22"/>
+    <BdText fx:id="txtWorkshopConfigurationUnsavedChanges" styleClass="bd-font-size-12"/>
+  </HBox>
+  <BdTilesPane fx:id="bdTilesPane" minColWidth="400" maxColWidth="400"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20"/>
+</VBox>

@@ -1,0 +1,9 @@
+.oem-details-view {
+  -fx-font-size: 15;
+}
+
+.manufacturer {
+  -fx-font-size: 18;
+  -fx-fill: bd-color--blue-50;
+}
+

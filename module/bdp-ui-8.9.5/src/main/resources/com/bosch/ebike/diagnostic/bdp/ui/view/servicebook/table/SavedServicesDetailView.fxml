@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane fx:id="savedServicesDetailView"
+             xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.servicebook.table.SavedServicesDetailView">
+  <HBox styleClass="bd-bg--secondary-background" spacing="20">
+    <VBox fx:id="centerContentBox" HBox.hgrow="ALWAYS">
+      <BdCallout fx:id="coErroneousDetails"/>
+    </VBox>
+    <VBox spacing="20">
+      <BdButton fx:id="btnDeleteDetail"/>
+      <BdButton fx:id="btnSaveDetail"/>
+      <BdButton fx:id="btnPrintDetail"/>
+    </VBox>
+    <padding>
+      <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+  </HBox>
+</BdStackPane>

@@ -1,0 +1,58 @@
+.dummy .list-cell, .dummy .list-cell:selected, .dummy .list-cell:focused {
+  -fx-padding: 0;
+  -fx-text-fill: bd-color--black;
+  -fx-background-color: bd-color--white;
+}
+
+.list-view {
+  -fx-faint-focus-color: transparent;
+  -fx-focus-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+}
+
+.list-view .scroll-bar:horizontal {
+  -fx-opacity: 0;
+  -fx-padding: -7;
+}
+
+#progressIndicator {
+  -fx-radius: 150;
+}
+
+#infoTextTitle {
+  -fx-padding: 0;
+  -fx-font-size: 18;
+  -fx-gap-start-and-end: 0;
+}
+
+#infoText {
+  -fx-font-size: 14;
+}
+
+.right-static-pane {
+  -fx-background-color: bd-color--white;
+  -fx-border-style: solid;
+  -fx-border-width: 0 0 0 1;
+  -fx-border-color: bd-color--light-gray;
+}
+
+.component-update-view--title {
+  -fx-font-size: 18;
+}
+
+.component-update-view--header {
+  -fx-font-size: 14;
+}
+
+.right-static-pane-hint {
+  -fx-background-color: bd-color--gray-90;
+  -fx-border-style: solid;
+  -fx-border-width: 0 0 0 1;
+  -fx-border-color: bd-color--light-gray;
+}
+
+.component-update-view--hint {
+  -fx-font-size: 18;
+  -fx-text-alignment: center;
+}

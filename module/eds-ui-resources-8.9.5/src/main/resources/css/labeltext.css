@@ -1,0 +1,196 @@
+
+.bd-text-field {
+  -fx-min-height: 48;
+  -fx-pref-height: 48;
+  -fx-max-height: 48;
+  -fx-border-width: 0 0 1 0;
+}
+
+.bd-text-field .textAndStatus {
+  -fx-padding: 0 12 0 16;
+  -fx-background-color: transparent;
+}
+
+.bd-text-field .bd-text-field-label {
+  -fx-font-size: 12;
+}
+
+.bd-text-field .bd-text-field-input {
+  -fx-font-size: 16;
+  -fx-padding: 0 0 0 0;
+  -fx-background-color: transparent;
+}
+
+.bd-text-field .bd-text-field-state-icon {
+  -fx-font-size: 20;
+}
+
+.bd-text-field .bd-text-field-button {
+  -fx-padding: 0 12 0 12;
+  -fx-font-size: 20;
+}
+
+/* default color scheme */
+.bd-text-field {
+  -fx-font-color: bd-color--black;
+  -fx-border-color: bd-color--black;
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-text-field.bd-bg--secondary {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-text-field .textAndStatus,
+.bd-text-field .bd-text-field-button {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-text-field.bd-bg--secondary .textAndStatus,
+.bd-text-field.bd-bg--secondary .bd-text-field-button {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-text-field .bd-text-field-label {
+  -fx-fill: bd-color--black;
+}
+
+.bd-text-field .bd-text-field-input {
+  -fx-prompt-text-fill: bd-color--black;
+}
+
+/* color scheme for state "hover" */
+.bd-text-field:innerHover .textAndStatus,
+.bd-text-field:innerHover .bd-text-field-button {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-text-field.bd-bg--secondary:innerHover .textAndStatus,
+.bd-text-field.bd-bg--secondary:innerHover .bd-text-field-button {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/* color scheme for state "pressed" */
+.bd-text-field:innerPressed .textAndStatus,
+.bd-text-field:innerPressed .bd-text-field-button {
+  -fx-background-color: bd-color--gray-70;
+}
+.bd-text-field.bd-bg--secondary:innerPressed .textAndStatus,
+.bd-text-field.bd-bg--secondary:innerPressed .bd-text-field-button {
+  -fx-background-color: bd-color--gray-65;
+}
+
+/* color scheme for state "focused" */
+.bd-text-field:innerFocused .textAndStatus,
+.bd-text-field:innerFocused .bd-text-field-button {
+  -fx-background-color: bd-color--blue-90;
+}
+.bd-text-field.bd-bg--secondary:innerFocused .textAndStatus,
+.bd-text-field.bd-bg--secondary:innerFocused .bd-text-field-button {
+  -fx-background-color: bd-color--blue-85;
+}
+
+
+/* button styling if an action can be triggered */
+/* CAUTION: has to be defined AFTER the hover, pressed and focused styling of the rest */
+.bd-text-field .bd-text-field-button:hasAction {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-text-field.bd-bg--secondary .bd-text-field-button:hasAction {
+  -fx-background-color: bd-color--gray-85;
+}
+
+/* custom icon color scheme for state "hover" */
+.bd-text-field .bd-text-field-button:hasAction:hover {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-text-field.bd-bg--secondary .bd-text-field-button:hasAction:hover {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/* custom icon - color scheme for state "pressed" */
+.bd-text-field .bd-text-field-button:hasAction:pressed {
+  -fx-background-color: bd-color--gray-70;
+}
+.bd-text-field.bd-bg--secondary .bd-text-field-button:hasAction:pressed {
+  -fx-background-color: bd-color--gray-65;
+}
+
+/* custom icon - color scheme for state "hover" and focused*/
+.bd-text-field .bd-text-field-button:hasAction:focused {
+  -fx-background-color: bd-color--blue-90;
+}
+.bd-text-field.bd-bg--secondary .bd-text-field-button:hasAction:focused {
+  -fx-background-color: bd-color--blue-85;
+}
+
+/* color scheme on "info" state */
+.bd-text-field:info .bd-text-field-state-icon {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+/* color scheme on "verified" issue */
+.bd-text-field:verified,
+.bd-text-field.bd-bg--secondary:verified {
+  -fx-border-color: bd-color--ok;
+}
+
+.bd-text-field:verified .bd-text-field-state-icon {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+/* color scheme on "warning" issue */
+.bd-text-field:warning,
+.bd-text-field.bd-bg--secondary:warning {
+  -fx-border-color: bd-color--warning;
+}
+
+.bd-text-field:warning .bd-text-field-state-icon {
+  -bd-icon: ALERT_WARNING_FILLED;
+  -fx-fill: bd-color--warning;
+}
+
+/* color scheme on "error" issue */
+.bd-text-field:error,
+.bd-text-field.bd-bg--secondary:error {
+  -fx-border-color: bd-color--error;
+}
+
+.bd-text-field:error .bd-text-field-state-icon {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}
+
+/* color scheme for state "disabled" and "deactivated" */
+.bd-text-field:disabled,
+.bd-text-field:deactivated {
+  -fx-font-color: bd-color--gray-70;
+  -fx-border-color: bd-color--gray-70;
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-text-field.bd-bg--secondary:disabled,
+.bd-text-field.bd-bg--secondary:deactivated {
+  -fx-font-color: bd-color--gray-65;
+  -fx-border-color: bd-color--gray-65;
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-text-field:disabled .bd-text-field-state-icon,
+.bd-text-field:deactivated .bd-text-field-state-icon,
+.bd-text-field:disabled .bd-text-field-button-icon,
+.bd-text-field:deactivated .bd-text-field-button-icon,
+.bd-text-field:disabled .bd-text-field-input,
+.bd-text-field:deactivated .bd-text-field-input,
+.bd-text-field:disabled .bd-text-field-label,
+.bd-text-field:deactivated .bd-text-field-label {
+  -fx-fill: bd-color--gray-70;
+}
+.bd-text-field.bd-bg--secondary:disabled .bd-text-field-state-icon,
+.bd-text-field.bd-bg--secondary:deactivated .bd-text-field-state-icon,
+.bd-text-field.bd-bg--secondary:disabled .bd-text-field-button-icon,
+.bd-text-field.bd-bg--secondary:deactivated .bd-text-field-button-icon,
+.bd-text-field.bd-bg--secondary:disabled .bd-text-field-input,
+.bd-text-field.bd-bg--secondary:deactivated .bd-text-field-input,
+.bd-text-field.bd-bg--secondary:disabled .bd-text-field-label,
+.bd-text-field.bd-bg--secondary:deactivated .bd-text-field-label {
+  -fx-fill: bd-color--gray-65;
+}

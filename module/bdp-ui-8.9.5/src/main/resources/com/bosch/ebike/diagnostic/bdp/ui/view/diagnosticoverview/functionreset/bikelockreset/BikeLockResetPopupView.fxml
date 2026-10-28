@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progresscircle.BdProgressCircle?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" prefHeight="680" prefWidth="1200"
+           styleClass="functionreset-view" stylesheets="@/css/main.css, @../base/FunctionResetView.css"
+           xmlns="http://javafx.com/javafx/11.0.1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.functionreset.bikelockreset.BikeLockResetPopupView"
+           fx:id="bikeLockResetPopupView">
+  <children>
+    <GridPane fx:id="gridPane">
+      <columnConstraints>
+        <ColumnConstraints hgrow="ALWAYS" prefWidth="340.0"/>
+        <ColumnConstraints hgrow="NEVER" prefWidth="340.0"/>
+      </columnConstraints>
+      <rowConstraints>
+        <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="64.0" vgrow="NEVER"/>
+        <RowConstraints prefHeight="350.0" vgrow="ALWAYS"/>
+        <RowConstraints prefHeight="50" vgrow="NEVER"/>
+        <RowConstraints prefHeight="100" vgrow="NEVER"/>
+
+      </rowConstraints>
+      <children>
+        <Pane fx:id="headingBanner" styleClass="functionreset-view--heading-banner" GridPane.columnSpan="2"/>
+        <HBox alignment="CENTER_LEFT" GridPane.vgrow="NEVER">
+          <children>
+            <BdIconView fx:id="icoHeading" icon="LOCK_OPEN"
+                        styleClass="bd-font-size--40, functionreset-view--heading-icon"/>
+            <BdText fx:id="txtHeading"
+                    styleClass="bd-font-weight--light, bd-font-size--22, functionreset-view--heading-text">
+              <HBox.margin>
+                <Insets left="10.0"/>
+              </HBox.margin>
+            </BdText>
+          </children>
+          <GridPane.margin>
+            <Insets left="15.0"/>
+          </GridPane.margin>
+        </HBox>
+
+        <StackPane fx:id="stackPaneProgressCircle" GridPane.rowIndex="1">
+          <BdProgressCircle fx:id="prgCircle" styleClass="functionreset-view--progress-circle"/>
+          <VBox fx:id="resetTitleScreen" spacing="20" alignment="CENTER">
+            <padding>
+              <Insets left="100" right="100"/>
+            </padding>
+            <BdCallout fx:id="coPkiWarning" type="WARNING"/>
+            <BdIconView fx:id="icoTitleScreen" icon="LOCK_OPEN" styleClass="bd-fill--blue-50, bd-font-size--150"/>
+            <!--            <BdText fx:id="titleScreenHeader" styleClass="bd-font-size&#45;&#45;26"/>-->
+            <BdLabelText fx:id="txtUnlockContainerPath" prefWidth="${resetTitleScreen.width}"/>
+
+            <HBox alignment="TOP_LEFT" spacing="5">
+              <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--26"/>
+              <TextFlow textAlignment="LEFT">
+                <BdText fx:id="txtTitleSubScreenHeader" styleClass="bd-font-size--16"/>
+                <!--                <VBox.margin>-->
+                <!--                  <Insets top="50.0"/>-->
+                <!--                </VBox.margin>-->
+              </TextFlow>
+            </HBox>
+            <BdCheckbox fx:id="chbConfirmation"/>
+          </VBox>
+        </StackPane>
+
+        <ScrollPane fx:id="detailsPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" GridPane.columnIndex="1"
+                    GridPane.rowIndex="1" GridPane.rowSpan="3">
+          <content>
+            <HBox>
+              <Separator orientation="VERTICAL"/>
+              <VBox fx:id="detailsVBox" spacing="20.0">
+                <padding>
+                  <Insets top="30.0" left="10" right="15"/>
+                </padding>
+                <BdText fx:id="txtDetailsHeading" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+                <HBox spacing="5">
+                  <BdText fx:id="txtDetailsOne" styleClass="bd-font-size--16" text="1."/>
+                  <BdText fx:id="txtDetailsTextOne" styleClass="bd-font-size--16" wrappingWidth="300"/>
+                </HBox>
+                <HBox spacing="5">
+                  <BdText fx:id="txtDetailsTwo" styleClass="bd-font-size--16" text="2."/>
+                  <BdText fx:id="txtDetailsTextTwo" styleClass="bd-font-size--16" wrappingWidth="300"/>
+                </HBox>
+                <HBox spacing="5">
+                  <BdText fx:id="txtDetailsThree" styleClass="bd-font-size--16" text="3."/>
+                  <BdText fx:id="txtDetailsTextThree" styleClass="bd-font-size--16" wrappingWidth="300"/>
+                </HBox>
+              </VBox>
+
+              <VBox fx:id="connectBikeHint" styleClass="bd-bg--secondary-background" alignment="TOP_CENTER"
+                    spacing="20">
+                <BdIconView fx:id="icoConnectBikeHint" icon="CONNECTION_OFF"
+                            styleClass="bd-fill--black, bd-font-size--60">
+                  <VBox.margin>
+                    <Insets bottom="15.0"/>
+                  </VBox.margin>
+                </BdIconView>
+                <BdLabel fx:id="txtConnectBikeHint" styleClass="bd-font-size--16"/>
+                <HBox spacing="5">
+                  <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--26"/>
+                  <BdLabel fx:id="txtRestartBike" styleClass="bd-font-size--14"/>
+                </HBox>
+                <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="30.0"/>
+                </padding>
+              </VBox>
+            </HBox>
+          </content>
+        </ScrollPane>
+        <HBox fx:id="statusBox" fillHeight="false" alignment="CENTER" maxHeight="-Infinity" HBox.hgrow="ALWAYS"
+              GridPane.rowIndex="2">
+
+          <HBox spacing="10.0" fillHeight="false" alignment="CENTER" maxHeight="-Infinity" HBox.hgrow="ALWAYS">
+            <children>
+              <BdIconView fx:id="icoStatus" styleClass="bd-font-size--42"/>
+              <TextFlow HBox.hgrow="NEVER">
+                <BdText fx:id="txtStatus" styleClass="bd-font-size--16">
+                </BdText>
+              </TextFlow>
+            </children>
+            <HBox.margin>
+              <Insets bottom="20.0" left="20.0" right="20.0"/>
+            </HBox.margin>
+          </HBox>
+        </HBox>
+        <HBox fx:id="buttonBox" alignment="TOP_CENTER" GridPane.rowIndex="3">
+          <children>
+            <StackPane>
+              <BdButton fx:id="btnClose" alignment="CENTER" minWidth="200"/>
+              <BdButton fx:id="btnStart" alignment="CENTER" minWidth="200"/>
+              <HBox fx:id="errorStateButtonBox" alignment="CENTER" spacing="200">
+                <BdButton fx:id="btnCloseOnError" type="SECONDARY" alignment="CENTER" minWidth="200"/>
+              </HBox>
+            </StackPane>
+          </children>
+          <HBox.margin>
+            <Insets bottom="30.0" left="15.0" right="15.0"/>
+          </HBox.margin>
+        </HBox>
+        <StackPane GridPane.columnIndex="1">
+          <children>
+
+            <BdIconView fx:id="icoCancel" icon="CLOSE" styleClass="bd-font-size--20, bd-fill--white"
+                        StackPane.alignment="TOP_RIGHT"/>
+          </children>
+          <padding>
+            <Insets top="15" right="15"/>
+          </padding>
+        </StackPane>
+      </children>
+    </GridPane>
+  </children>
+</StackPane>

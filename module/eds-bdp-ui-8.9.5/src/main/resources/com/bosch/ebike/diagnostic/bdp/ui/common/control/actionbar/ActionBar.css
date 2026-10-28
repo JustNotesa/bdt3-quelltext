@@ -1,0 +1,7 @@
+.collapsible-item {
+  -fx-alignment: center-left;
+}
+
+.bd-button.collapsible-item {
+  -bd-button-type: TERTIARY;
+}

@@ -1,0 +1,29 @@
+/* 
+ * CAUTION: Please do not import this stylesheet directly
+ * All Bosch fonts can be found here: https://brandguide.bosch.com/document/79/en#/fonts-typography
+ */
+
+.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT";
+  -fx-font-weight: normal;
+}
+
+.bd-font-weight--normal.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT";
+}
+
+.bd-font-weight--black.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT Bold";
+}
+
+.bd-font-weight--bold.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT Bold";
+}
+
+.bd-font-weight--light.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT";
+}
+
+.bd-font-weight--medium.bd-font-i18n {
+  -fx-font-family: "Bosch Sans CHT";
+}

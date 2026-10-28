@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx/10.0.2-internal"
+      xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css" styleClass="bd-bg--white"
+      fx:id="configurationOverviewView"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.overview.ConfigurationOverviewView">
+  <HBox fx:id="settingsWrapper" HBox.hgrow="ALWAYS"
+        style="-fx-border-width: 0 2 0 0; -fx-border-color: bd-color--gray-90;">
+    <padding>
+      <Insets left="5" top="5" right="5" bottom="5"/>
+    </padding>
+    <BdScrollPane fx:id="tileOverviewViewParent" fitToWidth="true" hbarPolicy="NEVER"
+                  prefWidth="${configurationOverviewView.width}"/>
+  </HBox>
+  <VBox fx:id="actionBarBox" fillWidth="true" minWidth="-Infinity" alignment="TOP_RIGHT" spacing="10"
+        styleClass="action-bar-area"/>
+</HBox>

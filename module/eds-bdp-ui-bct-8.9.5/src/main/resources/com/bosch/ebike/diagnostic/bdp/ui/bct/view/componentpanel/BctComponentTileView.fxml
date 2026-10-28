@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.polygon.BdTilePolygon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane xmlns="http://javafx.com/javafx"
+             xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css, @BctComponentTileView.css"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctComponentTileView"
+             styleClass="comp-tile" VBox.vgrow="ALWAYS"
+             minHeight="220" fx:id="mainPane">
+  <BdTilePolygon fx:id="statePolygon" visible="false"/>
+  <HBox>
+    <VBox fx:id="vBoxTitleSubtitle" HBox.hgrow="ALWAYS" spacing="10">
+      <BdLabel fx:id="txtTitle" styleClass="bd-font-size--24, bd-font-weight--light" maxLines="2"/>
+      <BdLabel fx:id="txtSubtitle" styleClass="bd-font-size--18, bd-font-weight--light" maxLines="2"/>
+      <BdLabel fx:id="txtDescription" styleClass="bd-font-size--16, bd-font-weight--light"/>
+      <BdButton fx:id="startBctAction" icon="START_PLAY_FRAME" maxLines="1"/>
+    </VBox>
+    <VBox alignment="CENTER_RIGHT">
+      <padding>
+        <Insets right="25" top="25" bottom="25"/>
+      </padding>
+      <ImageView fx:id="image" fitWidth="120" preserveRatio="true"/>
+      <HBox VBox.vgrow="ALWAYS"/>
+      <HBox fx:id="statePane" spacing="10">
+        <BdIconView fx:id="icoState" styleClass="bd-font-size--24, bd-fill--black"/>
+        <BdText fx:id="txtState" styleClass="bd-font-size--16, bd-fill--black"/>
+      </HBox>
+    </VBox>
+  </HBox>
+</BdStackPane>

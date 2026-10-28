@@ -1,0 +1,8 @@
+.additional-supportmodeinfo-table {
+  -fx-alignment: TOP_LEFT;
+  -fx-max-columns: 1;
+  -fx-min-hor-spacing: 30.0;
+  -fx-max-hor-spacing: 70.0;
+  -fx-ver-detail-spacing: 4.0;
+  -fx-max-col-width: 450;
+}

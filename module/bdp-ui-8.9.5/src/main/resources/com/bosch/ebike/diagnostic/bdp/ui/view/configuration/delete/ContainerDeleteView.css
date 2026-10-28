@@ -1,0 +1,4 @@
+.close-button,
+.close-button:focused {
+  -fx-text-fill: bd-color--black;
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdownpopup.BdDropdownPopup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BdScrollPane fx:id="pnProductionView" fitToWidth="true" backgroundType="SECONDARY"
+              xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+              stylesheets="@/css/main.css, @ProductionView.css" styleClass="productionView"
+              fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.production.ProductionView">
+  <StackPane fx:id="mainStackPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+    <VBox fx:id="mainBox" styleClass="production-view-box">
+      <BdCallout fx:id="coLicenseWarning" type="ERROR"/>
+      <BdCallout fx:id="coPcTimeWarning" type="WARNING"/>
+      <BdCallout fx:id="coError" type="ERROR"/>
+      <BdCallout fx:id="coCsvError" type="ERROR"/>
+      <BdCallout fx:id="coWarning" type="WARNING"/>
+
+      <HBox fx:id="initialFocusCatcher" maxWidth="0"/>
+    </VBox>
+    <BdDropdownPopup fx:id="configDropDownPopup"/>
+  </StackPane>
+</BdScrollPane>

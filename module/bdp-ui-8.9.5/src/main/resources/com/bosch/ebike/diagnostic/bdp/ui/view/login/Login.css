@@ -1,0 +1,47 @@
+.background {
+  -fx-background-color: white;
+}
+
+.header {
+  -fx-font-size: 36;
+}
+
+.information-text {
+  -fx-font-size: 18;
+}
+
+.hyperlink {
+  -fx-font-size: 18;
+  -fx-text-fill: -regular-light-blue;
+}
+
+.check-box .box {
+  -fx-background-color: -regular-gray;
+  -fx-border-radius: 0;
+  -fx-border-width: 2px;
+  -fx-border-color: -regular-gray;
+}
+
+.check-box .text {
+  -fx-font-size: 18;
+}
+
+.button-white {
+  -fx-background-color: white;
+  -fx-background-radius: 0;
+  -fx-border-color: -regular-light-blue;
+  -fx-border-width: 2px;
+  -fx-border-style: solid;
+  -fx-font-size: 18;
+  -fx-text-fill: -regular-light-blue;
+}
+
+.button-blue {
+  -fx-background-color: -regular-light-blue;
+  -fx-background-radius: 0;
+  -fx-border-color: -regular-light-blue;
+  -fx-border-width: 2px;
+  -fx-border-style: solid;
+  -fx-font-size: 18;
+  -fx-text-fill: white;
+}

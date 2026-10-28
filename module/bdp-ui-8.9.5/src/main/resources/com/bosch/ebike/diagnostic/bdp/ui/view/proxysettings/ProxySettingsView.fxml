@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.radiobutton.BdRadioButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" alignment="CENTER" fx:id="proxySettingsPopupView"
+      stylesheets="@/css/main.css" minWidth="575.0"
+      minHeight="575.0" prefWidth="690.0" prefHeight="610.0"
+      style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/11.0.1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.proxysettings.ProxySettingsView">
+  <HBox alignment="TOP_RIGHT">
+    <BdIconView fx:id="icoClose" icon="CLOSE" styleClass="bd-font-size--20"/>
+    <padding>
+      <Insets right="10.0" top="10.0"/>
+    </padding>
+  </HBox>
+  <VBox alignment="TOP_CENTER">
+    <!--global insets-->
+    <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <VBox alignment="CENTER"
+          VBox.vgrow="NEVER" spacing="15">
+      <BdIconView icon="DATA_LOSS" styleClass="bd-font-size--110, bd-fill--red">
+        <VBox.margin>
+          <Insets bottom="15"/>
+        </VBox.margin>
+      </BdIconView>
+      <HBox alignment="CENTER">
+        <BdLabel fx:id="txtHeaderTitle" styleClass="bd-font-size--28">
+        </BdLabel>
+      </HBox>
+      <TextFlow>
+        <BdText fx:id="txtHeaderDescription" textAlignment="LEFT"
+                styleClass="information-text, bd-font-size--18"/>
+      </TextFlow>
+      <padding>
+        <Insets bottom="20.0"/>
+      </padding>
+    </VBox>
+
+    <VBox fx:id="settingsPanel" alignment="CENTER">
+      <HBox alignment="CENTER_LEFT">
+        <BdRadioButton fx:id="rbtnNoProxy" HBox.hgrow="ALWAYS"/>
+        <BdRadioButton fx:id="rbtnSystemProxy" HBox.hgrow="ALWAYS"/>
+        <BdRadioButton fx:id="rbtnManualProxy" HBox.hgrow="ALWAYS"/>
+        <padding>
+          <Insets bottom="20.0"/>
+        </padding>
+      </HBox>
+      <HBox alignment="CENTER">
+        <BdLabelText fx:id="txtLabelAddress" minWidth="300"/>
+        <Region prefWidth="10.0" HBox.hgrow="ALWAYS"/>
+        <BdLabelText fx:id="txtLabelPort" minWidth="300"/>
+        <padding>
+          <Insets bottom="10.0"/>
+        </padding>
+      </HBox>
+
+      <HBox alignment="CENTER">
+        <BdLabelText fx:id="txtLabelUser" minWidth="300"/>
+        <Region prefWidth="10.0" HBox.hgrow="ALWAYS"/>
+        <BdLabelText fx:id="txtLabelPassword" minWidth="300"/>
+        <padding>
+          <Insets bottom="20.0"/>
+        </padding>
+      </HBox>
+
+      <HBox alignment="CENTER">
+        <BdButton fx:id="btnCancel" minWidth="250"
+                  type="SECONDARY" HBox.hgrow="ALWAYS"/>
+        <Region prefWidth="10.0" HBox.hgrow="ALWAYS"/>
+        <BdButton fx:id="btnAccept" minWidth="250"
+                  type="PRIMARY" HBox.hgrow="ALWAYS"/>
+        <padding>
+          <Insets bottom="10.0"/>
+        </padding>
+      </HBox>
+    </VBox>
+  </VBox>
+</VBox>

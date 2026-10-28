@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="licenseRenew" stylesheets="@../LicenseRenewPopupView.css"
+           xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.licenserenew.renew.LicenseRenewView">
+
+  <VBox spacing="50" alignment="CENTER">
+    <BdIconView icon="USB_STICK" styleClass="license-renew-sub-icon, bd-fill--light-blue">
+      <BdIconView fx:id="icoRefresh" icon="REFRESH" styleClass="license-renew-icon, bd-fill--light-blue"/>
+    </BdIconView>
+    <VBox spacing="10">
+      <BdLabel fx:id="txtLicenseRenewHeader" styleClass="license-renew-header, bd-font-weight--light"/>
+      <BdLabel fx:id="txtLicenseRenew" styleClass="license-renew-description, bd-font-weight--light"/>
+    </VBox>
+    <HBox spacing="10">
+      <BdIconView icon="ALERT_WARNING_FILLED" styleClass="license-renew-hint-icon"/>
+      <BdLabel fx:id="txtUSBWarning" styleClass="license-renew-hint-text, bd-font-weight--light"/>
+    </HBox>
+  </VBox>
+</StackPane>

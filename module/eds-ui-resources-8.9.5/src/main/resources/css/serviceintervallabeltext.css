@@ -1,0 +1,53 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch brand guide [https://brandguide.bosch.com -> UI patterns -> TextField] for more details
+ * Because the space between two elements is handled outside via spacing in the container, it shall there be defined with 16px (1rem)
+ */
+
+.serviceinterval-label-textfield {
+  -fx-pref-height: 84px;
+  -fx-min-height: 84px;
+  -fx-background-color: transparent;
+}
+
+.serviceinterval-label {
+  -fx-padding: 0px 0px 3px 0px;
+  -fx-font-size: 11px;
+}
+
+.serviceinterval-label-textfield > .textfield {
+  -fx-min-height: 48px;
+  -fx-font-size: 24px;
+  -fx-padding: 0px 5px 0px 5px;
+  -fx-background-color: bd-color--gray-90;
+  -fx-border-color: transparent transparent bd-color--black transparent;
+  -fx-border-style: solid;
+  -fx-background-radius: 0;
+  -fx-border-width: 0px 0px 1px 0px;
+}
+
+.serviceinterval-label-textfield:noUnderlines > .textfield {
+  -fx-border-width: 0;
+}
+
+.serviceinterval-label-textfield > .textfield--error {
+  -fx-border-color: transparent transparent bd-color--red transparent;
+  -fx-text-fill: bd-color--red;
+}
+
+.serviceinterval-label-textfield > .textfield--ok {
+  -fx-border-color: transparent transparent bd-color--black transparent;
+  -fx-text-fill: bd-color--black;
+}
+
+.serviceinterval-label-message {
+  -fx-background-color: transparent;
+  -fx-font-size: 11px;
+  -fx-pref-height: 14px;
+  -fx-padding: 3px 0px 0px 0px;
+}
+
+.serviceinterval-label-message--error {
+  -fx-fill: bd-color--red;
+}
+

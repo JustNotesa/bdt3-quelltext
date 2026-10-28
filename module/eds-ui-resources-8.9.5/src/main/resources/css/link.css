@@ -1,0 +1,82 @@
+/* 
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch brand guide [https://brandguide.bosch.com -> UI patterns -> Links] for more details  
+ * Because the space between two elements is handled outside via spacing in the container, it shall there be defined with 16px (1rem)  
+ */
+
+/* [COMPULSORY] general link properties */
+
+.bd-link {
+  /* general properties */
+  -fx-border-width: 0px;
+  -fx-background-color: transparent;
+  -fx-border-radius: 0;
+  -fx-background-radius: 0;
+  -fx-background-repeat: no-repeat;
+  /* regular size settings */
+  -fx-padding: 0 0 0 0;
+  -fx-font-size: 16px;
+}
+
+.bd-link:hover {
+  -fx-cursor: hand
+}
+
+/* [COMPULSORY] type selection 
+ * state explanations:
+ * :focus    - when keyboard input focus
+ * :hover    - when mouse over
+ * :active   - while pressed/clicked 
+ * :disabled - when disabled
+ * 
+ * Extra PseudoClass for navigation links [CAUTION: not available by default] 
+ * :selected - when manually added PseudoClass "selected" is true 
+ */
+
+/* type: primary */
+.bd-link--primary,
+.bd-link--primary > BdIconView,
+.bd-link--inline {
+  -fx-text-fill: bd-color--blue-50;
+  -fx-fill: bd-color--blue-50;
+}
+
+/* type: secondary */
+.bd-link--secondary,
+.bd-link--secondary > BdIconView,
+.bd-link--tertiary {
+  -fx-text-fill: bd-color--black;
+  -fx-fill: bd-color--black;
+}
+
+/* in general */
+.bd-link:hover,
+.bd-link:hover > BdIconView {
+  -fx-text-fill: bd-color--blue-40;
+  -fx-fill: bd-color--blue-40;
+}
+
+.bd-link:pressed,
+.bd-link:pressed > BdIconView {
+  -fx-text-fill: bd-color--blue-30;
+  -fx-fill: bd-color--blue-30;
+}
+
+.bd-link:disabled,
+.bd-link:disabled > BdIconView {
+  -fx-text-fill: bd-color--blue-70;
+  -fx-fill: bd-color--blue-70;
+}
+
+/* [OPTIONAL] size variation */
+.bd-link--tiny {
+  -fx-font-size: 14px
+}
+
+.bd-link--small {
+  -fx-font-size: 16px
+}
+
+.bd-link--large {
+  -fx-font-size: 20px
+}

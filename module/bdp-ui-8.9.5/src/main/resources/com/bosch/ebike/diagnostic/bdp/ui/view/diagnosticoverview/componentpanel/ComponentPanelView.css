@@ -1,0 +1,11 @@
+.stateInfo {
+  -fx-spacing: 10;
+}
+
+.stateInfo > BdIconView {
+  -bd-icon: ALERT_INFO;
+  -fx-font-size: 22;
+}
+.stateInfo > BdLabel {
+  -fx-font-size: 16;
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<!--
+  ~  Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox fx:id="panNavigationTileView" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.statusarea.tiles.BctComponentNavigationTileView"
+      stylesheets="@/css/main.css, @BctComponentNavigationTile.css" styleClass="navigation-tile-base">
+  <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 15">
+    <BdLabel fx:id="title" styleClass="bd-font-size--16"/>
+    <BdLabel fx:id="subTitle" styleClass="bd-font-size--12"/>
+  </VBox>
+  <BdIconView fx:id="icoState"/>
+</HBox>

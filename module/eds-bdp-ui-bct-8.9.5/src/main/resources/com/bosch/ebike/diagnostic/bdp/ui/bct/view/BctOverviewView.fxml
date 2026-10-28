@@ -1,0 +1,60 @@
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+<BdStackPane fx:id="bctOverviewViewPane" stylesheets="@/css/main.css"
+             xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.BctOverviewView">
+  <BdScrollPane fx:id="detailsScrollPane" fitToWidth="true" backgroundType="SECONDARY">
+    <BorderPane styleClass="bd-bg--white">
+      <top>
+        <VBox spacing="8" alignment="CENTER_RIGHT">
+          <BdButton fx:id="btnClose" icon="CLOSE" type="TERTIARY" BorderPane.alignment="TOP_RIGHT"/>
+        </VBox>
+      </top>
+      <center>
+        <BdStackPane fx:id="componentDetails"/>
+      </center>
+    </BorderPane>
+  </BdScrollPane>
+
+  <BdScrollPane fx:id="overviewScrollPane" fitToWidth="true" backgroundType="SECONDARY">
+    <VBox fx:id="lstOverview">
+      <VBox fx:id="lstComponents" visible="${componentTilesPane.visible}">
+        <BdText fx:id="txtComponentsHeader" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="componentTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="UNIFORM" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstActions" visible="${actionTilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtActionsHeader" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="actionTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="UNIFORM" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+    </VBox>
+  </BdScrollPane>
+</BdStackPane>

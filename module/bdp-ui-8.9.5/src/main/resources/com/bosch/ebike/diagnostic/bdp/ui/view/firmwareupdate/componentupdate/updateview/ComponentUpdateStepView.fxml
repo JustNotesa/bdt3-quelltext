@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progressbar.BdProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="componentUpdateStepView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@ComponentUpdateStepView.css" styleClass="component-update-step-view"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdate.updateview.ComponentUpdateStepView">
+  <BdProgressBar fx:id="progressBar" prefHeight="300.0" maxHeight="-Infinity"/>
+  <StackPane fx:id="componentUpdateStatusTilesPane"/>
+  <HBox fx:id="panShortenedFlashing" alignment="CENTER">
+    <HBox styleClass="component-update-step-view-shortened-flashing-pane">
+      <BdLabel fx:id="lblShortenedFlashing"
+               styleClass="component-update-step-view-shortened-flashing-label"/>
+    </HBox>
+  </HBox>
+  <StackPane fx:id="statusPane" maxHeight="-Infinity">
+    <HBox styleClass="component-update-step-view-status-box" maxHeight="-Infinity">
+      <StackPane alignment="TOP_CENTER">
+        <BdIconView fx:id="iconStatus" icon="ALERT_INFO" styleClass="component-update-step-view-status-icon"
+                    maxHeight="-Infinity"/>
+      </StackPane>
+      <BdLabel fx:id="lblStatus" styleClass="component-update-step-view-status-text" maxHeight="-Infinity"/>
+    </HBox>
+  </StackPane>
+  <BdCallout fx:id="callout" type="WARNING"/>
+  <StackPane maxHeight="-Infinity">
+    <BdButton fx:id="btnClose"/>
+    <BdButton fx:id="btnCancel"/>
+  </StackPane>
+</VBox>

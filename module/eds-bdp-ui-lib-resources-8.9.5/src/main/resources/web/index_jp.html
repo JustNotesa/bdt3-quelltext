@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Diagnostic Report</title>
+  <link rel="stylesheet" type="text/css" href="css/screen_jp.css">
+</head>
+
+<body>
+
+<div id="app" v-cloak>
+
+  <div class="pdf">
+    <div class="header">
+      <img class="header-logo" :src="header.logo" v-if="header.logo" width="95px">
+      <br>
+      <p class="header-text page-info">{{header.headline}}</p>
+      <img class="super-grafiq" src="img/Bosch-Supergraphic.png">
+    </div>
+
+    <div v-for="viewElement in content">
+
+      <title-component class="view-elements" v-if="viewElement.type === ViewElement.TITLE"
+                       :title="viewElement"></title-component>
+      <table-component class="view-elements" v-if="viewElement.type === ViewElement.TABLE"
+                       :table="viewElement"></table-component>
+      <component-component class="view-elements" v-if="viewElement.type === ViewElement.COMPONENT"
+                           :component="viewElement"></component-component>
+      <supportmodes-component class="view-elements" v-if="viewElement.type === ViewElement.SUPPORT_MODES"
+                              :supportmodes="viewElement"></supportmodes-component>
+      <statistics-component class="view-elements" v-if="viewElement.type === ViewElement.STATISTICS"
+                            :statistics="viewElement"></statistics-component>
+      <inspectionresult-component class="view-elements" v-if="viewElement.type === ViewElement.INSPECTION_RESULT"
+                                  :inspectionresult="viewElement"></inspectionresult-component>
+      <testprotocol-component class="view-elements" v-if="viewElement.type === ViewElement.TEST_PROTOCOL"
+                              :testprotocol="viewElement"></testprotocol-component>
+      <textblock-component class="view-elements" v-if="viewElement.type === ViewElement.TEXT_BLOCK"
+                           :textblock="viewElement"></textblock-component>
+      <callout-component class="view-elements" v-if="viewElement.type === ViewElement.CALLOUT"
+                         :callout="viewElement"></callout-component>
+      <battery-charge-component class="view-elements" v-if="viewElement.type === ViewElement.BATTERY_CHARGE"
+                                :charge="viewElement"></battery-charge-component>
+      <battery-charge-table-component class="view-elements" v-if="viewElement.type === ViewElement.BATTERY_CHARGE_TABLE"
+                                      :charge-table="viewElement"></battery-charge-table-component>
+      <colored-text-icon-component class="view-elements" v-if="viewElement.type === ViewElement.COLORED_TEXT_ICON"
+                                   :colored-text-icon="viewElement"></colored-text-icon-component>
+    </div>
+    <footer-component class="view-elements" v-if="footer !== null && typeof footer !== 'undefined'"
+                      :flow-app="footer"></footer-component>
+  </div>
+
+</div>
+
+<!-- Bosch Fonts -->
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHS-Bold-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHS-Regular-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHS-Medium.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHS-Light.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHT-Bold-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHT-Regular-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHT-Medium.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-CHT-Light.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-JP-Bold-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-JP-Regular-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-JP-Medium.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-JP-Light.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-KO-Bold-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-KO-Regular-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-KO-Medium.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-KO-Light.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-Regular-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-Bold-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-Medium-normal.js"></script>
+<script src="font/BOSCH_SANS_4_0/BoschSans-Light-normal.js"></script>
+
+<!-- Bosch fix images/icons -->
+<script src="img/Bosch_Supergraphic.js"></script>
+<script src="img/checkmark_frame.js"></script>
+<script src="img/abort_frame.js"></script>
+<script src="img/wrench.js"></script>
+<script src="img/dot.js"></script>
+<script src="img/error_outlined.js"></script>
+<script src="img/error_outlined_black.js"></script>
+<script src="img/success_outlined.js"></script>
+<script src="img/bct_battery_blue.js"></script>
+<script src="img/bct_battery_grey.js"></script>
+<script src="img/ebike_flow_app_icon.js"></script>
+<script src="img/ebike_flow_app_qr_code.js"></script>
+
+<!-- libs -->
+<script src="js/lib/vue.js"></script>
+<script src="js/lib/Chart.min.js"></script>
+<script src="js/lib/vue-chartjs.min.js"></script>
+<script src="js/lib/jspdf.umd.min.js"></script>
+<script src="js/lib/jspdf.customfonts.min.js"></script>
+
+<!-- js -->
+<script src="js/ViewElement.js"></script>
+<script src="js/element-id.js"></script>
+<!-- preview -->
+<script src="js/preview/title.component.js"></script>
+<script src="js/preview/component.component.js"></script>
+<script src="js/preview/subheadline.component.js"></script>
+<script src="js/preview/address.component.js"></script>
+<script src="js/preview/contactinfo.component.js"></script>
+<script src="js/preview/cellcontent.component.js"></script>
+<script src="js/preview/updateblock.component.js"></script>
+<script src="js/preview/table.component.js"></script>
+<script src="js/preview/chart.component.js"></script>
+<script src="js/preview/statistics.component.js"></script>
+<script src="js/preview/inspectionresult.component.js"></script>
+<script src="js/preview/testtable.component.js"></script>
+<script src="js/preview/testprotocol.component.js"></script>
+<script src="js/preview/textblock.component.js"></script>
+<script src="js/preview/supportmodes.component.js"></script>
+<script src="js/preview/callout.component.js"></script>
+<script src="js/preview/battery-charge.component.js"></script>
+<script src="js/preview/colored-text-icon.component.js"></script>
+<script src="js/preview/footer.component.js"></script>
+<script src="js/preview/preview.js"></script>
+
+<!-- pdf -->
+<script src="js/pdf/constants.js"></script>
+<script src="js/pdf/basic-functions.js"></script>
+<script src="js/pdf/title.js"></script>
+<script src="js/pdf/header.js"></script>
+<script src="js/pdf/footer.js"></script>
+<script src="js/pdf/subheadline.js"></script>
+<script src="js/pdf/address-contactinfo.js"></script>
+<script src="js/pdf/table.js"></script>
+<script src="js/pdf/halfpage.js"></script>
+<script src="js/pdf/updateblock.js"></script>
+<script src="js/pdf/statistics.js"></script>
+<script src="js/pdf/inspectionresult.js"></script>
+<script src="js/pdf/testprotocol.js"></script>
+<script src="js/pdf/pagebreak.js"></script>
+<script src="js/pdf/text-note.js"></script>
+<script src="js/pdf/callout.js"></script>
+<script src="js/pdf/battery-charge.js"></script>
+<script src="js/pdf/colored-text-icon.js"></script>
+<script src="js/pdf/pdf.js"></script>
+
+<script src="js/api.js"></script>
+
+</body>
+</html>

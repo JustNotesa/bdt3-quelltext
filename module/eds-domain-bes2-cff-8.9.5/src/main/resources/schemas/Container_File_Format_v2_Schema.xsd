@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema elementFormDefault="qualified" targetNamespace="http://www.bosch-ebike.de/cff/v2"
+            xmlns="http://www.bosch-ebike.de/cff/v2" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:complexType name="ComponentCompatibilityType">
+    <xsd:attribute name="hw-type" type="ComponentTypeType" use="required"/>
+    <xsd:attribute name="hw-variant" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="1"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="DataType">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="content-format" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="crc32" type="xsd:string"/>
+        <xsd:attribute name="fbl-block-sizes" type="xsd:string"/>
+        <xsd:attribute name="fbl-encryption" type="xsd:boolean"/>
+        <xsd:attribute name="fbl-signature-value" type="xsd:string"/>
+        <xsd:attribute name="key-id" type="xsd:string" use="optional"/>
+        <xsd:attribute name="key-iv" type="xsd:base64Binary"/>
+        <xsd:attribute name="key-type" type="xsd:string" use="optional"/>
+        <xsd:attribute name="signature-id" type="xsd:string"/>
+        <xsd:attribute name="signature-salt" type="xsd:string"/>
+        <xsd:attribute name="signature-type">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:enumeration value=""/>
+              <xsd:enumeration value="SHA256withRSA1024"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="signature-value" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+  <xsd:complexType name="DuParameterReplyType">
+    <xsd:complexContent>
+      <xsd:extension base="ParameterReplyType">
+        <xsd:attribute name="ebike-manufacturer" type="xsd:string" use="required"/>
+        <xsd:attribute name="ebike-model" type="xsd:string" use="required"/>
+        <xsd:attribute name="ebike-model-year" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:pattern value="\d{4}"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="par-bike-type" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="par-product-line" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="DuParameterRequestType">
+    <xsd:complexContent>
+      <xsd:extension base="ParameterRequestType"/>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="EBikeDataGroupType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="ebike-data-group" type="EBikeDataGroupType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="ebike-datum" type="EBikeDatumType"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="EBikeDataType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="ebike-datum" type="EBikeDatumType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="ebike-data-group" type="EBikeDataGroupType"/>
+    </xsd:sequence>
+    <xsd:attribute name="id" type="xsd:string" use="required">
+      <xsd:annotation>
+        <xsd:documentation>
+          Identifies the set of bike data - bike data may be transferred multiple times.
+        </xsd:documentation>
+      </xsd:annotation>
+    </xsd:attribute>
+    <xsd:attribute name="version" type="xsd:int" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="EBikeDatumType">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="encryption-key-id" type="xsd:string" use="optional"/>
+        <xsd:attribute name="key" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="version" type="xsd:int" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+  <xsd:complexType name="ExecutableReplyType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="1" name="component-compatibility"
+                   type="ComponentCompatibilityType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="oem-parameter" type="OemParameterType"/>
+      <xsd:element minOccurs="0" name="data" type="DataType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="executable-specific-data" type="GenericDatumType"/>
+      <xsd:element maxOccurs="1" minOccurs="0" name="release-notes" type="ReleaseNotesType"/>
+    </xsd:sequence>
+    <xsd:attribute name="sw-min-required-version" type="VersionType" use="optional"/>
+    <xsd:attribute name="sw-type" type="SwTypeType" use="required"/>
+    <xsd:attribute name="sw-variant" type="SwVariantType" use="required"/>
+    <xsd:attribute name="sw-version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="ExecutableRequestType">
+    <xsd:attribute name="hw-type" type="ComponentTypeType" use="required"/>
+    <xsd:attribute name="hw-variant" type="HwVariantType" use="required"/>
+    <xsd:attribute name="hw-version" type="VersionType" use="required"/>
+    <xsd:attribute name="sw-type" type="SwTypeType" use="required"/>
+    <xsd:attribute name="sw-variant" type="SwVariantType" use="required"/>
+    <xsd:attribute name="sw-version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="GenericDatumType">
+    <xsd:attribute name="encryption-key-id" type="xsd:string" use="optional"/>
+    <xsd:attribute name="key" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:minLength value="1"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="MessageTextType">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="language" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:maxLength value="3"/>
+              <xsd:minLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+  <xsd:complexType name="MessageTextWithTitleType">
+    <xsd:simpleContent>
+      <xsd:extension base="MessageTextType">
+        <xsd:attribute name="icon" type="xsd:string" use="optional"/>
+        <xsd:attribute name="title" type="xsd:string" use="required"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+  <xsd:complexType name="MessageType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" name="text" type="MessageTextType"/>
+    </xsd:sequence>
+    <xsd:attribute name="msg-id" type="xsd:string" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="NewComplexType"/>
+  <xsd:complexType name="OemParameterType">
+    <xsd:attribute name="ignore-failure" type="xsd:boolean" use="required"/>
+    <xsd:attribute name="info">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:string">
+          <xsd:maxLength value="50"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+    <xsd:attribute name="negative-response-id" type="UdsDataType" use="required"/>
+    <xsd:attribute name="positive-response-id" type="UdsDataType" use="required"/>
+    <xsd:attribute name="request" type="UdsDataType" use="required"/>
+    <xsd:attribute name="sequence-no" use="required">
+      <xsd:simpleType>
+        <xsd:restriction base="xsd:nonNegativeInteger">
+          <xsd:maxExclusive value="2147483647"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:attribute>
+  </xsd:complexType>
+  <xsd:complexType name="ParameterReplyType">
+    <xsd:complexContent>
+      <xsd:extension base="ParameterRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="data" type="DataType"/>
+          <xsd:element maxOccurs="unbounded" minOccurs="0" name="description" type="MessageTextWithTitleType"/>
+        </xsd:sequence>
+        <xsd:attribute name="par-min-required-version" type="VersionType" use="optional"/>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="ParameterRequestType">
+    <xsd:attribute name="par-id" type="xsd:string" use="required"/>
+    <xsd:attribute name="par-type" type="xsd:string" use="required"/>
+    <xsd:attribute name="par-variant" type="ParameterVariantType" use="required"/>
+    <xsd:attribute name="par-version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="ReleaseNotesType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="release-note" type="ReleaseNoteType"/>
+    </xsd:sequence>
+    <xsd:attribute name="executable-name" type="xsd:string" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="ReleaseNoteType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" minOccurs="1" name="release-note-text" type="MessageTextType"/>
+    </xsd:sequence>
+    <xsd:attribute name="version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="ReplyType">
+    <xsd:sequence>
+      <xsd:element maxOccurs="1" minOccurs="0" name="full-reply-container-url" type="xsd:anyURI"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="1" name="du-parameter-reply" type="DuParameterReplyType"/>
+      <xsd:element maxOccurs="unbounded" name="executable-reply" type="ExecutableReplyType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="parameter-reply" type="ParameterReplyType"/>
+    </xsd:sequence>
+    <xsd:attribute name="vci-version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:complexType name="RequestType">
+    <xsd:sequence>
+      <xsd:element name="du-parameter-request" type="DuParameterRequestType"/>
+      <xsd:element maxOccurs="unbounded" name="executable-request" type="ExecutableRequestType"/>
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="parameter-request" type="ParameterRequestType"/>
+    </xsd:sequence>
+    <xsd:attribute name="desired-reply-type" type="DesiredReplyType" use="required"/>
+    <xsd:attribute name="vci-version" type="VersionType" use="required"/>
+  </xsd:complexType>
+  <xsd:element name="ebike">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>
+          The eBike root element.
+        </xsd:documentation>
+      </xsd:annotation>
+      <xsd:sequence>
+        <xsd:element maxOccurs="unbounded" minOccurs="0" name="message" type="MessageType"/>
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+          <xsd:annotation>
+            <xsd:documentation>It shall be possible to send &quot;message&quot; together or without any of the other
+              eleements.
+              Although there is no currently known use case for &quot;message&quot; together with one of the other
+              elements.
+            </xsd:documentation>
+          </xsd:annotation>
+          <xsd:element maxOccurs="unbounded" minOccurs="1" name="ebike-data" type="EBikeDataType"/>
+          <xsd:element name="reply" type="ReplyType"/>
+          <xsd:element name="request" type="RequestType"/>
+        </xsd:choice>
+
+      </xsd:sequence>
+      <xsd:attribute fixed="2" name="cff-version" use="required">
+        <xsd:annotation>
+          <xsd:documentation>
+            The CFF version (must be 2).
+          </xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:int">
+            <xsd:maxInclusive value="2"/>
+            <xsd:minInclusive value="2"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="signature-id" use="required">
+        <xsd:annotation>
+          <xsd:documentation>
+            ID of the digital signature.
+          </xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:minLength value="1"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="signature-salt" type="xsd:base64Binary"/>
+      <xsd:attribute name="signature-type" use="required">
+        <xsd:annotation>
+          <xsd:documentation>
+            Type of the digital signature.
+          </xsd:documentation>
+        </xsd:annotation>
+        <xsd:simpleType>
+          <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="SHA256withRSA1024"/>
+          </xsd:restriction>
+        </xsd:simpleType>
+      </xsd:attribute>
+      <xsd:attribute name="signature-value" type="xsd:base64Binary" use="required"/>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:simpleType name="ApplParRefIdType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="[A-Z0-9]{6}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ComponentTypeType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="DesiredReplyType">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="full"/>
+      <xsd:enumeration value="preliminary"/>
+      <xsd:enumeration value="server-select"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="HwVariantType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="ParameterVariantType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="SwTypeType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="SwVariantType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="UdsDataType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="([\da-fA-F]{2})+"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="VersionType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

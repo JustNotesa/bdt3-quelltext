@@ -1,0 +1,175 @@
+/* ---------------------------------------------------------------------------- */
+/* layout characteristics */
+/* ---------------------------------------------------------------------------- */
+.bd-menu-button .icon-left {
+  -fx-font-size: 24;
+}
+
+.bd-menu-button .bd-label {
+  -fx-font-size: 16;
+  -fx-alignment: CENTER;
+}
+
+.bd-menu-button .iconLabelBox {
+  -fx-alignment: CENTER_LEFT;
+  -fx-spacing: 10;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* type layout differentiation */
+/* ---------------------------------------------------------------------------- */
+.bd-menu-button {
+  -fx-padding: 0;
+}
+
+.bd-menu-button.main-navigation {
+  /* ensure the border not to stop exactly with the text */
+  -fx-padding: 0 3 0 3;
+  -fx-border-width: 0 0 1 0;
+  -fx-background-insets: 0 0 1 0;
+}
+
+.bd-menu-button.dropdown-navigation-root {
+  -fx-padding: 8 8 8 8;
+  -fx-background-insets: 8 0 8 0;
+}
+
+.bd-menu-button.dropdown-navigation {
+  -fx-padding: 0 16 0 16;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* color scheme */
+/* ---------------------------------------------------------------------------- */
+.bd-menu-button {
+  -fx-background-color: bd-color--primary-background;
+}
+
+.bd-menu-button .icon-left {
+  -fx-fill: bd-color--black;
+}
+
+.bd-menu-button .bd-label {
+  -fx-fill: bd-color--black;
+}
+
+/* ----- hover, focused, selected */
+.bd-menu-button:hover .icon-left,
+.bd-menu-button:focused .icon-left,
+.bd-menu-button:selected .icon-left,
+.bd-menu-button:hover .bd-menu-icon,
+.bd-menu-button:focused .bd-menu-icon,
+.bd-menu-button:selected .bd-menu-icon,
+.bd-menu-button:hover .bd-label,
+.bd-menu-button:focused .bd-label,
+.bd-menu-button:selected .bd-label {
+  -fx-fill: bd-color--blue-50;
+}
+
+/* ----- pressed */
+.bd-menu-button:pressed .icon-left,
+.bd-menu-button:pressed .bd-label {
+  -fx-fill: bd-color--blue-30;
+}
+
+/* ----- main-navigation */
+.bd-menu-button.main-navigation {
+  -fx-border-color: transparent;
+}
+
+.bd-menu-button.main-navigation:selected {
+  -fx-border-color: bd-color--blue-50;
+}
+
+.bd-menu-button.main-navigation:selected:pressed {
+  -fx-border-color: bd-color--blue-30;
+}
+
+/* ----- dropdown-navigation-root */
+.bd-menu-button.dropdown-navigation-root:hover,
+.bd-menu-button.dropdown-navigation-root:focused,
+.bd-menu-button.dropdown-navigation-root:selected,
+.bd-menu-button.dropdown-navigation-root:dropdown-showing {
+  -fx-background-color: bd-color--blue-80;
+}
+
+.bd-menu-button.dropdown-navigation-root:pressed {
+  -fx-background-color: bd-color--blue-70;
+}
+
+.bd-menu-button.dropdown-navigation-root:hover .icon-left,
+.bd-menu-button.dropdown-navigation-root:focused .icon-left,
+.bd-menu-button.dropdown-navigation-root:pressed .icon-left,
+.bd-menu-button.dropdown-navigation-root:selected .icon-left,
+.bd-menu-button.dropdown-navigation-root:dropdown-showing .icon-left,
+.bd-menu-button.dropdown-navigation-root:hover .bd-label,
+.bd-menu-button.dropdown-navigation-root:focused .bd-label,
+.bd-menu-button.dropdown-navigation-root:pressed .bd-label,
+.bd-menu-button.dropdown-navigation-root:selected .bd-label,
+.bd-menu-button.dropdown-navigation-root:dropdown-showing .bd-label {
+  -fx-fill: bd-color--black;
+}
+
+/* ----- dropdown-navigation */
+.bd-menu-button.dropdown-navigation {
+  -fx-alignment: CENTER_LEFT;
+  -fx-max-width: 1000;
+}
+
+.bd-menu-button.dropdown-navigation .icon-left,
+.bd-menu-button.dropdown-navigation .bd-label {
+  -fx-fill: bd-color--black;
+}
+
+.bd-menu-button.dropdown-navigation:hover,
+.bd-menu-button.dropdown-navigation:focused {
+  -fx-background-color: bd-color--blue-80;
+}
+
+.bd-menu-button.dropdown-navigation:pressed {
+  -fx-background-color: bd-color--blue-70;
+}
+
+/* ----- disabled, deativated */
+.bd-menu-button:disabled .icon-left,
+.bd-menu-button:deactivated .icon-left,
+.bd-menu-button:disabled .bd-menu-icon,
+.bd-menu-button:deactivated .bd-menu-icon,
+.bd-menu-button:disabled .bd-label,
+.bd-menu-button:deactivated .bd-label {
+  -fx-fill: bd-color--gray-70;
+}
+
+/* ----- badge */
+.bd-menu-button .bd-badge {
+  -bd-indent-x: 8.0;
+  -bd-indent-y: 22.0;
+}
+
+.bd-menu-button.dropdown-navigation .bd-badge {
+  -bd-indent-x: -15.0;
+  -bd-indent-y: 18.0;
+}
+
+.bd-menu-button.dropdown-navigation:hover .badge-circle,
+.bd-menu-button.dropdown-navigation:focused .badge-circle,
+.bd-menu-button.dropdown-navigation:pressed .badge-circle,
+.bd-menu-button.dropdown-navigation:disabled .badge-circle,
+.bd-menu-button.dropdown-navigation:deactivated .badge-circle {
+  -fx-fill: bd-color--white;
+}
+
+.bd-menu-button.dropdown-navigation:hover .badge-text,
+.bd-menu-button.dropdown-navigation:focused .badge-text,
+.bd-menu-button.dropdown-navigation:selected .badge-text {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-menu-button.dropdown-navigation:pressed .badge-text {
+  -fx-fill: bd-color--blue-30;
+}
+
+.bd-menu-button:dropdown-navigation:disabled .badge-text,
+.bd-menu-button:dropdown-navigation:deactivated .badge-text {
+  -fx-fill: bd-color--gray-70;
+}

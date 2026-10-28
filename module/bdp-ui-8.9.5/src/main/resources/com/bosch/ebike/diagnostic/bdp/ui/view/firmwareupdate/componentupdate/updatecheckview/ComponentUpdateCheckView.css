@@ -1,0 +1,23 @@
+.dummy .list-cell, .dummy .list-cell:selected, .dummy .list-cell:focused {
+  -fx-padding: 0;
+  -fx-text-fill: bd-color--black;
+  -fx-background-color: bd-color--white;
+}
+
+.list-view {
+  -fx-faint-focus-color: transparent;
+  -fx-focus-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+}
+
+.list-view .scroll-bar:horizontal {
+  -fx-opacity: 0;
+  -fx-padding: -7;
+}
+
+.progress-spinner-icon {
+  -bd-icon: REFRESH_FILLED;
+  -fx-font-size: 54;
+  -fx-fill: bd-color--light-blue;
+}

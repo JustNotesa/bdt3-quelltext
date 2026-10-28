@@ -1,0 +1,249 @@
+.bd-spinner {
+  -fx-min-height: 48px;
+  -fx-max-height: 48px;
+  -fx-background-color: bd-color--gray-90;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--black;
+}
+
+.bd-spinner.bd-bg--secondary {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-spinner:disabled,
+.bd-spinner:deactivated {
+  -fx-background-color: bd-color--gray-90;
+  -fx-text-fill: bd-color--gray-70;
+  -fx-border-color: bd-color--gray-70;
+}
+
+.bd-spinner.bd-bg--secondary:disabled,
+.bd-spinner.bd-bg--secondary:deactivated {
+  -fx-background-color: bd-color--gray-85;
+  -fx-text-fill: bd-color--gray-65;
+  -fx-border-color: bd-color--gray-65;
+}
+
+.bd-spinner .wrapper .spinner {
+  -fx-min-height: 47px;
+  -fx-max-height: 47px;
+  -fx-background-color: bd-color--transparent;
+  -fx-border-width: 0;
+}
+
+.bd-spinner .wrapper .text-field {
+  -fx-prompt-text-fill: black;
+  -fx-text-fill: black;
+}
+
+.bd-spinner .wrapper .label-pane {
+  -fx-padding: 6px 16px 0px 17px;
+}
+
+.bd-spinner:disabled .wrapper > * > BdText,
+.bd-spinner:deactivated .wrapper > * > BdText {
+  -fx-fill: bd-color--gray-70;
+  -fx-text-fill: bd-color--gray-70;
+}
+
+.bd-spinner.bd-bg--secondary:disabled .wrapper > * > BdText,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper > * > BdText {
+  -fx-fill: bd-color--gray-65;
+  -fx-text-fill: bd-color--gray-65;
+}
+
+.bd-spinner .wrapper .text-field {
+  -fx-background-color: bd-color--transparent;
+  -fx-font-size: 16;
+  /* 15px padding left should be 17px, but looks better aligned like this */
+  -fx-padding: 17px 16px 0px 15px;
+  -fx-background-radius: 0;
+  -fx-border-radius: 0;
+  -fx-border-width: 0;
+  -fx-background-insets: 0 0 1 0;
+  -fx-min-width: -1;
+}
+
+.bd-spinner .wrapper .increment-button,
+.bd-spinner .wrapper .decrement-button {
+  -fx-border-insets: 0;
+  -fx-min-height: 47px;
+  -fx-max-height: 47px;
+  -fx-pref-height: 47px;
+  -fx-padding: 0 9 0 9;
+  -fx-background-insets: 0 0 1 0;
+  -fx-border-width: 0;
+}
+
+.bd-spinner .wrapper .text-field:hover,
+.bd-spinner .wrapper .increment-button:hover,
+.bd-spinner .wrapper .decrement-button:hover {
+  -fx-background-color: bd-color--gray-80;
+}
+
+.bd-spinner .wrapper .text-field:pressed,
+.bd-spinner .wrapper .increment-button:pressed,
+.bd-spinner .wrapper .decrement-button:pressed {
+  -fx-background-color: bd-color--gray-70;
+}
+
+.bd-spinner.bd-bg--secondary .wrapper .text-field:hover,
+.bd-spinner.bd-bg--secondary .wrapper .increment-button:hover,
+.bd-spinner.bd-bg--secondary .wrapper .decrement-button:hover {
+  -fx-background-color: bd-color--gray-75;
+}
+
+.bd-spinner.bd-bg--secondary .wrapper .text-field:pressed,
+.bd-spinner.bd-bg--secondary .wrapper .increment-button:pressed,
+.bd-spinner.bd-bg--secondary .wrapper .decrement-button:pressed {
+  -fx-background-color: bd-color--gray-65;
+}
+
+.bd-spinner .wrapper .text-field:focused {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-spinner.bd-bg--secondary .wrapper .text-field:focused {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.bd-spinner .wrapper .text-field:focused,
+.bd-spinner.bd-bg--secondary .wrapper .text-field:focused {
+  -fx-highlight-fill: bd-color--transparent;
+  -fx-highlight-text-fill: bd-color--black;
+}
+
+.bd-spinner:disabled .wrapper .increment-button,
+.bd-spinner:disabled .wrapper .decrement-button,
+.bd-spinner:deactivated .wrapper .increment-button,
+.bd-spinner:deactivated .wrapper .decrement-button,
+.bd-spinner .wrapper .increment-button:deactivated,
+.bd-spinner .wrapper .decrement-button:deactivated,
+.bd-spinner.bd-bg--secondary:disabled .wrapper .increment-button,
+.bd-spinner.bd-bg--secondary:disabled .wrapper .decrement-button,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper .increment-button,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper .decrement-button,
+.bd-spinner.bd-bg--secondary .wrapper .increment-button:deactivated,
+.bd-spinner.bd-bg--secondary .wrapper .decrement-button:deactivated {
+  -fx-background-color: bd-color--transparent;
+}
+
+.bd-spinner:disabled .wrapper .increment-button > BdIconView,
+.bd-spinner:disabled .wrapper .decrement-button > BdIconView,
+.bd-spinner:deactivated .wrapper .increment-button > BdIconView,
+.bd-spinner:deactivated .wrapper .decrement-button > BdIconView,
+.bd-spinner .wrapper .increment-button:deactivated > BdIconView,
+.bd-spinner .wrapper .decrement-button:deactivated > BdIconView {
+  -fx-fill: bd-color--gray-70;
+}
+
+.bd-spinner.bd-bg--secondary:disabled .wrapper .increment-button > BdIconView,
+.bd-spinner.bd-bg--secondary:disabled .wrapper .decrement-button > BdIconView,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper .increment-button > BdIconView,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper .decrement-button > BdIconView,
+.bd-spinner.bd-bg--secondary .wrapper .increment-button:deactivated > BdIconView,
+.bd-spinner.bd-bg--secondary .wrapper .decrement-button:deactivated > BdIconView {
+  -fx-fill: bd-color--gray-65;
+}
+
+.bd-spinner .wrapper .status-icon-pane {
+  -fx-border-insets: 0;
+  -fx-min-height: 47px;
+  -fx-max-height: 47px;
+  -fx-pref-height: 47px;
+  -fx-padding: 0 14 0 14;
+  -fx-background-insets: 0 0 1 0;
+}
+
+/* color scheme on "info" content */
+.bd-spinner:info,
+.bd-spinner.bd-bg--secondary:info {
+  -fx-border-color: bd-color--black;
+}
+
+.bd-spinner:info .wrapper > * > * > .stateIcon {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+/* color scheme on "verified" issue */
+.bd-spinner:verified,
+.bd-spinner.bd-bg--secondary:verified {
+  -fx-border-color: bd-color--ok;
+}
+
+.bd-spinner:verified .wrapper > * > * > .stateIcon {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+/* color scheme on "warning" issue */
+.bd-spinner:warning,
+.bd-spinner.bd-bg--secondary:warning {
+  -fx-border-color: bd-color--warning;
+}
+
+.bd-spinner:warning .wrapper > * > * > .stateIcon {
+  -bd-icon: ALERT_WARNING_FILLED;
+  -fx-fill: bd-color--warning;
+}
+
+/* color scheme on "error" issue */
+.bd-spinner:error,
+.bd-spinner.bd-bg--secondary:error {
+  -fx-border-color: bd-color--error;
+}
+
+.bd-spinner:error .wrapper > * > * > .stateIcon {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}
+
+.bd-spinner:disabled:info,
+.bd-spinner:disabled:validated,
+.bd-spinner:deactivated:info,
+.bd-spinner:deactivated:validated {
+  -fx-border-color: bd-color--gray-70;
+}
+
+.bd-spinner.bd-bg--secondary:disabled:info,
+.bd-spinner.bd-bg--secondary:disabled:validated,
+.bd-spinner.bd-bg--secondary:deactivated:info,
+.bd-spinner.bd-bg--secondary:deactivated:validated {
+  -fx-border-color: bd-color--gray-65;
+}
+
+.bd-spinner:disabled .wrapper > * > * > .stateIcon,
+.bd-spinner:disabled .wrapper > * > * > * > .label,
+.bd-spinner:deactivated .wrapper > * > * > .stateIcon,
+.bd-spinner:deactivated .wrapper > * > * > * > .label {
+  -fx-fill: bd-color--gray-90;
+}
+
+.bd-spinner.bd-bg--secondary:disabled .wrapper > * > * > .stateIcon,
+.bd-spinner.bd-bg--secondary:disabled .wrapper > * > * > * > .label,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper > * > * > .stateIcon,
+.bd-spinner.bd-bg--secondary:deactivated .wrapper > * > * > * > .label {
+  -fx-fill: bd-color--gray-85;
+}
+
+/* overload old styles */
+.bd-spinner .wrapper .increment-arrow-button,
+.bd-spinner .wrapper .decrement-arrow-button {
+  visibility: false;
+  -fx-min-height: 47px;
+  -fx-max-height: 47px;
+  -fx-pref-height: 47px;
+  -fx-padding: 0 22px 0 22px;
+}
+
+.bd-spinner:info .wrapper .increment-arrow-button,
+.bd-spinner:validated .wrapper .increment-arrow-button,
+.bd-spinner:info .wrapper .decrement-arrow-button,
+.bd-spinner:validated .wrapper .decrement-arrow-button {
+  visibility: false;
+  -fx-min-height: 47px;
+  -fx-max-height: 47px;
+  -fx-pref-height: 47px;
+  -fx-padding: 0 34px 0 34px;
+}

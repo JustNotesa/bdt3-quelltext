@@ -1,0 +1,305 @@
+/* ---------------------------------------------------------------------------- */
+/* primary characteristics */
+/* ---------------------------------------------------------------------------- */
+.bd-button {
+  -fx-border-width: 0;
+  -fx-padding: 0 16 0 16;
+}
+
+.bd-button .bd-icon-view {
+  -fx-font-size: 24;
+}
+
+.bd-button .bd-label {
+  -fx-font-size: 16;
+  -fx-alignment: CENTER;
+}
+
+.bd-button .iconLabelBox {
+  -fx-alignment: CENTER_LEFT;
+  -fx-spacing: 12;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* secondary characteristics */
+/* ---------------------------------------------------------------------------- */
+.bd-button.bd-button--secondary {
+  -fx-border-width: 1;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* primary color scheme */
+/* ---------------------------------------------------------------------------- */
+.bd-button,
+.bd-button.bd-bg--secondary {
+  -fx-background-color: bd-color--blue-50;
+}
+.bd-button.bd-button--banner {
+  -fx-background-color: bd-color--white-a50;
+}
+.bd-button .bd-icon-view,
+.bd-button .bd-label,
+.bd-button.bd-bg--secondary .bd-icon-view,
+.bd-button.bd-bg--secondary .bd-label {
+  -fx-fill: bd-color--white;
+}
+
+/* HOVER, FOCUSED */
+.bd-button:hover,
+.bd-button:focused,
+.bd-button.bd-bg--secondary:hover,
+.bd-button.bd-bg--secondary:focused {
+  -fx-background-color: bd-color--blue-40;
+}
+
+/* PRESSED */
+.bd-button:pressed,
+.bd-button.bd-bg--secondary:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+/* DEACTIVATED */
+.bd-button:disabled,
+.bd-button:deactivated {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-button.bd-bg--secondary:disabled,
+.bd-button.bd-bg--secondary:deactivated {
+  -fx-background-color: bd-color--gray-75;
+}
+.bd-button:disabled .bd-icon-view,
+.bd-button:deactivated .bd-icon-view,
+.bd-button:disabled .bd-label,
+.bd-button:deactivated .bd-label {
+  -fx-fill: bd-color--gray-60;
+}
+.bd-button.bd-bg--secondary:disabled .bd-icon-view,
+.bd-button.bd-bg--secondary:deactivated .bd-icon-view,
+.bd-button.bd-bg--secondary:disabled .bd-label,
+.bd-button.bd-bg--secondary:deactivated .bd-label {
+  -fx-fill: bd-color--gray-55;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* secondary and tertiary color scheme */
+/* ---------------------------------------------------------------------------- */
+.bd-button.bd-button--secondary,
+.bd-button.bd-button--tertiary,
+.bd-button.bd-bg--secondary.bd-button--secondary,
+.bd-button.bd-bg--secondary.bd-button--tertiary {
+  -fx-background-color: bd-color--transparent;
+}
+
+.bd-button.bd-button--secondary {
+  -fx-border-color: bd-color--blue-50;
+}
+.bd-button.bd-bg--secondary.bd-button--secondary {
+  -fx-border-color: bd-color--blue-45;
+}
+
+.bd-button.bd-button--secondary .bd-icon-view,
+.bd-button.bd-button--tertiary .bd-icon-view,
+.bd-button.bd-button--secondary .bd-label,
+.bd-button.bd-button--tertiary .bd-label {
+  -fx-fill: bd-color--blue-50;
+}
+.bd-button.bd-bg--secondary.bd-button--secondary .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--tertiary .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--secondary .bd-label,
+.bd-button.bd-bg--secondary.bd-button--tertiary .bd-label {
+  -fx-fill: bd-color--blue-45;
+}
+
+/* HOVER, FOCUSED */
+.bd-button.bd-button--secondary:hover,
+.bd-button.bd-button--tertiary:hover,
+.bd-button.bd-button--secondary:focused,
+.bd-button.bd-button--tertiary:focused {
+  -fx-border-color: bd-color--blue-40;
+  -fx-background-color: bd-color--blue-90;
+}
+.bd-button.bd-bg--secondary.bd-button--secondary:hover,
+.bd-button.bd-bg--secondary.bd-button--tertiary:hover,
+.bd-button.bd-bg--secondary.bd-button--secondary:focused,
+.bd-button.bd-bg--secondary.bd-button--tertiary:focused {
+  -fx-border-color: bd-color--blue-35;
+  -fx-background-color: bd-color--blue-85;
+}
+
+/* PRESSED */
+.bd-button.bd-button--secondary:pressed,
+.bd-button.bd-button--tertiary:pressed {
+  -fx-border-color: bd-color--blue-30;
+  -fx-background-color: bd-color--blue-80;
+}
+.bd-button.bd-bg--secondary.bd-button--secondary:pressed,
+.bd-button.bd-bg--secondary.bd-button--tertiary:pressed {
+  -fx-border-color: bd-color--blue-25;
+  -fx-background-color: bd-color--blue-75;
+}
+
+/* DEACTIVATED */
+.bd-button.bd-button--secondary:disabled,
+.bd-button.bd-button--secondary:deactivated,
+.bd-button.bd-button--tertiary:disabled,
+.bd-button.bd-button--tertiary:deactivated {
+  -fx-border-color: bd-color--gray-80;
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-bg--secondary.bd-button--secondary:disabled,
+.bd-button.bd-bg--secondary.bd-button--secondary:deactivated,
+.bd-button.bd-bg--secondary.bd-button--tertiary:disabled,
+.bd-button.bd-bg--secondary.bd-button--tertiary:deactivated {
+  -fx-border-color: bd-color--gray-75;
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-button--secondary:disabled .bd-icon-view,
+.bd-button.bd-button--secondary:deactivated .bd-icon-view,
+.bd-button.bd-button--tertiary:disabled .bd-icon-view,
+.bd-button.bd-button--tertiary:deactivated .bd-icon-view,
+.bd-button.bd-button--secondary:disabled .bd-label,
+.bd-button.bd-button--secondary:deactivated .bd-label,
+.bd-button.bd-button--tertiary:disabled .bd-label,
+.bd-button.bd-button--tertiary:deactivated .bd-label {
+  -fx-fill: bd-color--gray-80;
+}
+
+.bd-button.bd-bg--secondary.bd-button--secondary:disabled .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--secondary:deactivated .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--tertiary:disabled .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--tertiary:deactivated .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--secondary:disabled .bd-label,
+.bd-button.bd-bg--secondary.bd-button--secondary:deactivated .bd-label,
+.bd-button.bd-bg--secondary.bd-button--tertiary:disabled .bd-label,
+.bd-button.bd-bg--secondary.bd-button--tertiary:deactivated .bd-label {
+  -fx-fill: bd-color--gray-75;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* integrated color scheme */
+/* ---------------------------------------------------------------------------- */
+.bd-button.bd-button--integrated,
+.bd-button.bd-bg--secondary.bd-button--integrated {
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-button--integrated .bd-icon-view,
+.bd-button.bd-button--integrated .bd-label {
+  -fx-fill: bd-color--black;
+}
+
+/* HOVER, FOCUSED */
+.bd-button.bd-button--integrated:hover .bd-icon-view,
+.bd-button.bd-button--integrated:hover .bd-label,
+.bd-button.bd-button--integrated:focused .bd-icon-view,
+.bd-button.bd-button--integrated:focused .bd-label {
+  -fx-fill: bd-color--blue-50;
+}
+.bd-button.bd-bg--secondary.bd-button--integrated:hover .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--integrated:hover .bd-label,
+.bd-button.bd-bg--secondary.bd-button--integrated:focused .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--integrated:focused .bd-label {
+  -fx-fill: bd-color--blue-45;
+}
+
+/* PRESSED */
+.bd-button.bd-button--integrated:pressed .bd-icon-view,
+.bd-button.bd-button--integrated:pressed .bd-label {
+  -fx-fill: bd-color--blue-40;
+}
+.bd-button.bd-bg--secondary.bd-button--integrated:pressed .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--integrated:pressed .bd-label {
+  -fx-fill: bd-color--blue-35;
+}
+
+/* DEACTIVATED */
+.bd-button.bd-button--integrated:disabled,
+.bd-button.bd-button--integrated:deactivated,
+.bd-button.bd-bg--secondary.bd-button--integrated:disabled,
+.bd-button.bd-bg--secondary.bd-button--integrated:deactivated {
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-button--integrated:disabled .bd-icon-view,
+.bd-button.bd-button--integrated:deactivated .bd-icon-view,
+.bd-button.bd-button--integrated:disabled .bd-label,
+.bd-button.bd-button--integrated:deactivated .bd-label {
+  -fx-fill: bd-color--gray-80;
+}
+.bd-button.bd-bg--secondary.bd-button--integrated:disabled .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--integrated:deactivated .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--integrated:disabled .bd-label,
+.bd-button.bd-bg--secondary.bd-button--integrated:deactivated .bd-label {
+  -fx-fill: bd-color--gray-75;
+}
+
+
+/* ---------------------------------------------------------------------------- */
+/* banner color scheme */
+/* ---------------------------------------------------------------------------- */
+.bd-button.bd-button--banner,
+.bd-button.bd-bg--secondary.bd-button--banner {
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-button--banner .bd-icon-view,
+.bd-button.bd-button--banner .bd-label,
+.bd-button.bd-bg--secondary.bd-button--banner .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--banner .bd-label {
+  -fx-fill: bd-color--white;
+}
+
+/* HOVER, FOCUSED */
+.bd-button.bd-button--banner:hover,
+.bd-button.bd-button--banner:focused,
+.bd-button.bd-bg--secondary.bd-button--banner:hover,
+.bd-button.bd-bg--secondary.bd-button--banner:focused {
+  -fx-background-color: bd-color--white-a20;
+}
+
+/* PRESSED */
+.bd-button.bd-button--banner:pressed,
+.bd-button.bd-bg--secondary.bd-button--banner:pressed {
+  -fx-background-color: bd-color--white-a30;
+}
+
+/* DEACTIVATED */
+.bd-button.bd-button--banner:disabled,
+.bd-button.bd-button--banner:deactivated,
+.bd-button.bd-bg--secondary.bd-button--banner:disabled,
+.bd-button.bd-bg--secondary.bd-button--banner:deactivated {
+  -fx-background-color: bd-color--transparent;
+}
+.bd-button.bd-button--banner:disabled .bd-icon-view,
+.bd-button.bd-button--banner:deactivated .bd-icon-view,
+.bd-button.bd-button--banner:disabled .bd-label,
+.bd-button.bd-button--banner:deactivated .bd-label,
+.bd-button.bd-bg--secondary.bd-button--banner:disabled .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--banner:deactivated .bd-icon-view,
+.bd-button.bd-bg--secondary.bd-button--banner:disabled .bd-label,
+.bd-button.bd-bg--secondary.bd-button--banner:deactivated .bd-label{
+  -fx-fill: bd-color--gray-80;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* visual ERROR feedback if both secondary and tertiary style is assigned */
+/* ---------------------------------------------------------------------------- */
+.bd-button.bd-button--secondary.bd-button--tertiary {
+  -fx-background-color: bd-color--error;
+}
+
+.bd-button.bd-bg--secondary.bd-button--secondary.bd-button--tertiary {
+  -fx-background-color: bd-color--error;
+}
+
+.bd-button .bd-tooltip .bd-label,
+.bd-button.bd-button--secondary .bd-tooltip .bd-label,
+.bd-button.bd-button--tertiary .bd-tooltip .bd-label,
+.bd-button.bd-bg--secondary .bd-tooltip .bd-label,
+.bd-button.bd-bg--secondary.bd-button--secondary .bd-tooltip .bd-label,
+.bd-button.bd-bg--secondary.bd-button--tertiary .bd-tooltip .bd-label,
+.bd-button.bd-button--banner .bd-tooltip .bd-label,
+.bd-button.bd-button--banner.bd-button--secondary .bd-tooltip .bd-label,
+.bd-button.bd-button--banner.bd-button--tertiary .bd-tooltip .bd-label {
+  -fx-fill: bd-color--black;
+}

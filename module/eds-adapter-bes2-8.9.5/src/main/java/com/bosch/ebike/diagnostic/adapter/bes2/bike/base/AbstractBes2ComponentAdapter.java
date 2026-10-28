@@ -1,0 +1,2414 @@
+package com.bosch.ebike.diagnostic.adapter.bes2.bike.base;
+
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.Bes2Gateway;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.Bes2GatewaySharedView;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2ComponentAddresses;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.Bes2UdsDataPoint;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.DtcResponse;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.KeyResponse;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse;
+import com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.UdsSession;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes2Device;
+import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BikeComponentIssue;
+import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BikeComponentIssueMetaData;
+import com.bosch.ebike.diagnostic.base.domain.service.common.issues.IssueDetailsProvider;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
+import com.bosch.ebike.diagnostic.common.common.data.EConnectedState;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
+import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
+import com.bosch.ebike.diagnostic.common.common.either.KEitherUtilsKt;
+import com.bosch.ebike.diagnostic.common.common.settings.Setting;
+import com.bosch.ebike.diagnostic.common.common.settings.Settings;
+import com.bosch.ebike.diagnostic.common.service.AbstractService;
+import com.bosch.ebike.diagnostic.common.service.CoroutineUtils;
+import com.bosch.ebike.diagnostic.common.service.IService;
+import com.bosch.ebike.diagnostic.domain.systemstate.SystemStateService;
+import com.bosch.ebike.diagnostic.domain.systemstate.context.Context;
+import com.bosch.ebike.diagnostic.service.bes2.Bes2ComponentAdapter;
+import com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentContext;
+import com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType;
+import com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel;
+import com.bosch.ebike.diagnostic.service.bes2.security.api.SecurityApi;
+import com.google.inject.Inject;
+import com.vdurmont.semver4j.Semver;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import kotlin.Lazy;
+import kotlin.LazyKt;
+import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.UShort;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.SetsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.Boxing;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.Reflection;
+import kotlin.sequences.SequencesKt;
+import kotlinbruecke.KotlinBruecke;
+import kotlinx.coroutines.CompletableJob;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.flow.FlowKt;
+import kotlinx.coroutines.flow.MutableStateFlow;
+import kotlinx.coroutines.flow.StateFlow;
+import org.apache.log4j.Level;
+import org.bouncycastle.util.encoders.Hex;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u008a\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\b&\u0018\u0000 \u00be\u0001*\b\b\u0000\u0010\u0001*\u00020\u00022\u00020\u00032\u00020\u0004:\u0002\u00be\u0001B\u001b\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b\u00a2\u0006\u0002\u0010\nJ\b\u0010~\u001a\u00020\u007fH\u0014J'\u0010\u0080\u0001\u001a\u00020\u007f2\b\u0010\u0081\u0001\u001a\u00030\u0082\u00012\b\u0010\u0083\u0001\u001a\u00030\u0084\u0001H\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0085\u0001J!\u0010\u0086\u0001\u001a\u0010\u0012\u0005\u0012\u00030\u0088\u0001\u0012\u0004\u0012\u00020\u007f0\u0087\u0001H\u0096@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J!\u0010\u008a\u0001\u001a\u0010\u0012\u0005\u0012\u00030\u0088\u0001\u0012\u0004\u0012\u00020\u007f0\u0087\u0001H\u0082@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\u0013\u0010\u008b\u0001\u001a\u00020\u007fH\u00a4@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\u0013\u0010\u008c\u0001\u001a\u00020\u007fH\u00a4@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\t\u0010\u008d\u0001\u001a\u00020\u007fH\u0014J\u0013\u0010\u008e\u0001\u001a\u00020\u007fH\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\u0013\u0010\u008f\u0001\u001a\u00020\u007fH\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\u0013\u0010\u0090\u0001\u001a\u00020\u007fH\u0082@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\t\u0010\u0091\u0001\u001a\u00020\u007fH\u0016J\f\u0010\u0092\u0001\u001a\u0005\u0018\u00010\u0082\u0001H\u0004J\u001e\u0010c\u001a\b\u0012\u0004\u0012\u00020\u00190\b2\u000e\u0010\u0093\u0001\u001a\t\u0012\u0005\u0012\u00030\u0094\u00010\bH\u0002J\u0014\u0010\u0095\u0001\u001a\u00030\u0084\u00012\b\u0010j\u001a\u0004\u0018\u00010 H$J\t\u0010\u0096\u0001\u001a\u00020\u007fH&J\t\u0010\u0097\u0001\u001a\u00020\u007fH&J\t\u0010\u0098\u0001\u001a\u00020\u007fH\u0016J5\u0010\u0099\u0001\u001a\u00020\u007f2!\b\u0002\u0010\u009a\u0001\u001a\u001a\b\u0001\u0012\u000b\u0012\t\u0012\u0004\u0012\u00020\u007f0\u009c\u0001\u0012\u0006\u0012\u0004\u0018\u00010<0\u009b\u0001H\u0004\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u009d\u0001J\t\u0010\u009e\u0001\u001a\u00020\u007fH\u0014J\u001d\u0010\u009f\u0001\u001a\u00020\u007f2\b\u0010\u00a0\u0001\u001a\u00030\u00a1\u0001H\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u00a2\u0001J\u0013\u0010\u00a3\u0001\u001a\u00020\u007fH\u0082@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J\u0013\u0010\u00a4\u0001\u001a\u00020\u007fH\u0082@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u0089\u0001J?\u0010\u00a5\u0001\u001a\u00020\u007f\"\b\b\u0001\u0010\u0001*\u00020<2\b\u0010\u00a6\u0001\u001a\u00030\u00a7\u00012\r\u0010\u00a8\u0001\u001a\b\u0012\u0004\u0012\u0002H\u00010/H\u0084@\u00f8\u0001\u0001\u00f8\u0001\u0000\u00f8\u0001\u0000\u00a2\u0006\u0006\b\u00a9\u0001\u0010\u00aa\u0001JH\u0010\u00ab\u0001\u001a\u00020\u007f\"\b\b\u0001\u0010\u0001*\u00020<2\b\u0010\u00a6\u0001\u001a\u00030\u00a7\u00012\r\u0010\u00a8\u0001\u001a\b\u0012\u0004\u0012\u0002H\u00010/2\u0007\u0010\u00ac\u0001\u001a\u0002H\u0001H\u0084@\u00f8\u0001\u0001\u00f8\u0001\u0000\u00f8\u0001\u0000\u00a2\u0006\u0006\b\u00ad\u0001\u0010\u00ae\u0001J.\u0010\u00af\u0001\u001a\u0004\u0018\u0001H\u0001\"\b\b\u0001\u0010\u0001*\u00020<2\r\u0010\u00a8\u0001\u001a\b\u0012\u0004\u0012\u0002H\u00010/H\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u00b0\u0001J\u0014\u0010\u00b1\u0001\u001a\u00020\u007f2\u000b\u0010\u00a8\u0001\u001a\u0006\u0012\u0002\b\u00030/J2\u0010\u00b1\u0001\u001a\u00020\u007f\"\b\b\u0001\u0010\u0001*\u00020<2\u000f\u0010\u00b2\u0001\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001H\u00010\f2\u000e\u0010\u00b3\u0001\u001a\t\u0012\u0004\u0012\u0002H\u00010\u00b4\u0001J\u001a\u0010\u00b5\u0001\u001a\u00020\u007f2\u0011\u0010\u00b6\u0001\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030/0@J*\u0010\u00b7\u0001\u001a\u0004\u0018\u0001H\u0001\"\b\b\u0001\u0010\u0001*\u00020<2\r\u0010\u00a8\u0001\u001a\b\u0012\u0004\u0012\u0002H\u00010/H\u0002\u00a2\u0006\u0003\u0010\u00b8\u0001J\u0013\u0010\u00b9\u0001\u001a\u00020\r2\b\u0010j\u001a\u0004\u0018\u00010 H\u0014J\u001d\u0010\u00ba\u0001\u001a\u00020\r2\b\u0010\u00bb\u0001\u001a\u00030\u00bc\u0001H\u0084@\u00f8\u0001\u0000\u00a2\u0006\u0003\u0010\u00bd\u0001R\u001a\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u001c\u0010\u0010\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00110\fX\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000fR\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00140\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u0015\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00160\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\r0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001c\u0010\u0018\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\b0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001b0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001a\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u001d0\fX\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u000fR\u0016\u0010\u001f\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010 0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010!\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010 0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\"\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010#0\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010$\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00160\fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0012\u0010%\u001a\u00028\u0000X\u00a6\u0004\u00a2\u0006\u0006\u001a\u0004\b&\u0010'R\u001a\u0010(\u001a\b\u0012\u0004\u0012\u00020\r0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b*\u0010+R\u001c\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00110)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b-\u0010+R!\u0010.\u001a\b\u0012\u0004\u0012\u00020\u00110/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\b2\u00103\u001a\u0004\b0\u00101R\u001a\u00104\u001a\b\u0012\u0004\u0012\u00020\u00140)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b5\u0010+R\u001e\u00108\u001a\u0002072\u0006\u00106\u001a\u000207@BX\u0084\u000e\u00a2\u0006\b\n\u0000\u001a\u0004\b9\u0010:R\u0014\u0010;\u001a\u00020<X\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b=\u0010>R\u0018\u0010?\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030/0@X\u0082\u0004\u00a2\u0006\u0002\n\u0000R!\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00110/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bC\u00103\u001a\u0004\bB\u00101R!\u0010D\u001a\b\u0012\u0004\u0012\u00020\u00160/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bF\u00103\u001a\u0004\bE\u00101R!\u0010G\u001a\b\u0012\u0004\u0012\u00020 0/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bI\u00103\u001a\u0004\bH\u00101R!\u0010J\u001a\b\u0012\u0004\u0012\u00020#0/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bL\u00103\u001a\u0004\bK\u00101R!\u0010M\u001a\b\u0012\u0004\u0012\u00020\u00160/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bO\u00103\u001a\u0004\bN\u00101R\u001e\u0010P\u001a\u00020Q8\u0004@\u0004X\u0085.\u00a2\u0006\u000e\n\u0000\u001a\u0004\bR\u0010S\"\u0004\bT\u0010UR\u001c\u0010V\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00160)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bW\u0010+R!\u0010X\u001a\b\u0012\u0004\u0012\u00020\u00160/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\bZ\u00103\u001a\u0004\bY\u00101R\u001c\u0010[\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\r0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b[\u0010+R\u001e\u0010\\\u001a\u00020]8\u0006@\u0006X\u0087.\u00a2\u0006\u000e\n\u0000\u001a\u0004\b^\u0010_\"\u0004\b`\u0010aR\"\u0010b\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\b0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bc\u0010+R\u001c\u0010d\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001b0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\be\u0010+R\u001a\u0010f\u001a\b\u0012\u0004\u0012\u00020\u001d0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bg\u0010+R\u001c\u0010h\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010 0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bi\u0010+R\u001c\u0010j\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010 0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bk\u0010+R!\u0010l\u001a\b\u0012\u0004\u0012\u00020 0/8BX\u0082\u0084\u0002\u00a2\u0006\f\n\u0004\bn\u00103\u001a\u0004\bm\u00101R\u0012\u0010o\u001a\u00020p8\u0002@\u0002X\u0083.\u00a2\u0006\u0002\n\u0000R\u001c\u0010q\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010#0)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\br\u0010+R\u001e\u0010s\u001a\u00020t8\u0006@\u0006X\u0087.\u00a2\u0006\u000e\n\u0000\u001a\u0004\bu\u0010v\"\u0004\bw\u0010xR\u001c\u0010y\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00160)8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\bz\u0010+R!\u0010{\u001a\b\u0012\u0004\u0012\u00020\u00160/8DX\u0084\u0084\u0002\u00a2\u0006\f\n\u0004\b}\u00103\u001a\u0004\b|\u00101R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b\u0019\n\u0005\b\u00a1\u001e0\u0001\u00a8\u0006\u00bf\u0001",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/AbstractBes2ComponentAdapter;",
+         "T",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+         "Lcom/bosch/ebike/diagnostic/common/service/AbstractService;",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/Bes2ComponentAdapter;",
+         "systemStateService",
+         "Lcom/bosch/ebike/diagnostic/domain/systemstate/SystemStateService;",
+         "dependencies",
+         "",
+         "Lcom/bosch/ebike/diagnostic/common/service/IService;",
+         "(Lcom/bosch/ebike/diagnostic/domain/systemstate/SystemStateService;Ljava/util/List;)V",
+         "_componentConnectedAndReadOut",
+         "Lkotlinx/coroutines/flow/MutableStateFlow;",
+         "",
+         "get_componentConnectedAndReadOut",
+         "()Lkotlinx/coroutines/flow/MutableStateFlow;",
+         "_componentType",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentType;",
+         "get_componentType",
+         "_connectedState",
+         "Lcom/bosch/ebike/diagnostic/common/common/data/EConnectedState;",
+         "_hardwareVersion",
+         "Lcom/vdurmont/semver4j/Semver;",
+         "_isSampleSoftware",
+         "_issues",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/common/BikeComponentIssue;",
+         "_manufacturingDate",
+         "Ljava/time/LocalDate;",
+         "_openRequestCount",
+         "",
+         "get_openRequestCount",
+         "_partNumber",
+         "",
+         "_productCode",
+         "_serialNumber",
+         "",
+         "_softwareVersion",
+         "base",
+         "getBase",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+         "componentConnectedAndReadOut",
+         "Lkotlinx/coroutines/flow/StateFlow;",
+         "getComponentConnectedAndReadOut",
+         "()Lkotlinx/coroutines/flow/StateFlow;",
+         "componentType",
+         "getComponentType",
+         "componentTypeMapping",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+         "getComponentTypeMapping",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+         "componentTypeMapping$delegate",
+         "Lkotlin/Lazy;",
+         "connectedState",
+         "getConnectedState",
+         "<set-?>",
+         "Lkotlinx/coroutines/CompletableJob;",
+         "currentReadContext",
+         "getCurrentReadContext",
+         "()Lkotlinx/coroutines/CompletableJob;",
+         "currentReadContextMutex",
+         "",
+         "getCurrentReadContextMutex",
+         "()Ljava/lang/Object;",
+         "dataPointMappings",
+         "",
+         "fblComponentTypeMapping",
+         "getFblComponentTypeMapping",
+         "fblComponentTypeMapping$delegate",
+         "fblHardwareVersionMapping",
+         "getFblHardwareVersionMapping",
+         "fblHardwareVersionMapping$delegate",
+         "fblPartNumberMapping",
+         "getFblPartNumberMapping",
+         "fblPartNumberMapping$delegate",
+         "fblSerialNumberMapping",
+         "getFblSerialNumberMapping",
+         "fblSerialNumberMapping$delegate",
+         "fblSoftwareVersionMapping",
+         "getFblSoftwareVersionMapping",
+         "fblSoftwareVersionMapping$delegate",
+         "gateway",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2GatewaySharedView;",
+         "getGateway",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2GatewaySharedView;",
+         "setGateway",
+         "(Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/Bes2GatewaySharedView;)V",
+         "hardwareVersion",
+         "getHardwareVersion",
+         "hardwareVersionMapping",
+         "getHardwareVersionMapping",
+         "hardwareVersionMapping$delegate",
+         "isSampleSoftware",
+         "issueDetailsProvider",
+         "Lcom/bosch/ebike/diagnostic/base/domain/service/common/issues/IssueDetailsProvider;",
+         "getIssueDetailsProvider",
+         "()Lcom/bosch/ebike/diagnostic/base/domain/service/common/issues/IssueDetailsProvider;",
+         "setIssueDetailsProvider",
+         "(Lcom/bosch/ebike/diagnostic/base/domain/service/common/issues/IssueDetailsProvider;)V",
+         "issues",
+         "getIssues",
+         "manufacturingDate",
+         "getManufacturingDate",
+         "openRequestCount",
+         "getOpenRequestCount",
+         "partNumber",
+         "getPartNumber",
+         "productCode",
+         "getProductCode",
+         "productCodeMapping",
+         "getProductCodeMapping",
+         "productCodeMapping$delegate",
+         "securityApi",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/security/api/SecurityApi;",
+         "serialNumber",
+         "getSerialNumber",
+         "settings",
+         "Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;",
+         "getSettings",
+         "()Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;",
+         "setSettings",
+         "(Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;)V",
+         "softwareVersion",
+         "getSoftwareVersion",
+         "softwareVersionMapping",
+         "getSoftwareVersionMapping",
+         "softwareVersionMapping$delegate",
+         "afterBaseDisconnected",
+         "",
+         "authenticate",
+         "level",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/security/api/AccessLevel;",
+         "obcDeviceType",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/obc/Bes2Device;",
+         "(Lcom/bosch/ebike/diagnostic/service/bes2/security/api/AccessLevel;Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/obc/Bes2Device;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "clearAndReadErrorMemory",
+         "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+         "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "clearErrorMemory",
+         "doFblIdentificationReading",
+         "doFblInitialization",
+         "doInit",
+         "doOnApplicationConnected",
+         "doOnBootloaderConnected",
+         "doOnComponentConnected",
+         "doShutdown",
+         "getAccessLevelForUserState",
+         "dtcResponses",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/DtcResponse;",
+         "getObcDeviceType",
+         "logComponentInformation",
+         "onBes2BikeConnected",
+         "onBes2BikeDisconnected",
+         "onComponentConnected",
+         "continuation",
+         "Lkotlin/Function1;",
+         "Lkotlin/coroutines/Continuation;",
+         "(Lkotlin/jvm/functions/Function1;)V",
+         "onComponentDisconnected",
+         "onConnectedInContext",
+         "context",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentContext;",
+         "(Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "readDatapointMappings",
+         "readErrorMemory",
+         "readFromEeprom",
+         "eepromId",
+         "Lkotlin/UShort;",
+         "mapping",
+         "readFromEeprom-_TFR7lA",
+         "(SLcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "readFromEepromWithFallback",
+         "fallback",
+         "readFromEepromWithFallback-k_pLkZQ",
+         "(SLcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "readUdsDataPoint",
+         "(Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "registerDataPoint",
+         "serviceDp",
+         "udsDefinition",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$IReadable;",
+         "registerDataPoints",
+         "mappings",
+         "resetDataPoint",
+         "(Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;)Ljava/lang/Object;",
+         "skipAuthenticate",
+         "startSession",
+         "session",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/UdsSession;",
+         "(Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/UdsSession;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+         "Companion",
+         "eds-adapter-bes2"
+   }
+)
+public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddresses> extends AbstractService implements Bes2ComponentAdapter {
+   @NotNull
+   public static final AbstractBes2ComponentAdapter.Companion Companion = new AbstractBes2ComponentAdapter.Companion(null);
+   @NotNull
+   private final SystemStateService systemStateService;
+   @Inject
+   protected Bes2GatewaySharedView gateway;
+   @Inject
+   private SecurityApi securityApi;
+   @Inject
+   public Settings settings;
+   @Inject
+   public IssueDetailsProvider issueDetailsProvider;
+   @NotNull
+   private final MutableStateFlow<EConnectedState> _connectedState;
+   @NotNull
+   private final MutableStateFlow<Boolean> _componentConnectedAndReadOut;
+   @NotNull
+   private final MutableStateFlow<Integer> _openRequestCount;
+   @NotNull
+   private final MutableStateFlow<Bes2ComponentType> _componentType;
+   @NotNull
+   private final MutableStateFlow<byte[]> _serialNumber;
+   @NotNull
+   private final MutableStateFlow<String> _productCode;
+   @NotNull
+   private final MutableStateFlow<String> _partNumber;
+   @NotNull
+   private final MutableStateFlow<LocalDate> _manufacturingDate;
+   @NotNull
+   private final MutableStateFlow<Semver> _hardwareVersion;
+   @NotNull
+   private final MutableStateFlow<Semver> _softwareVersion;
+   @NotNull
+   private final MutableStateFlow<Boolean> _isSampleSoftware;
+   @NotNull
+   private final MutableStateFlow<List<BikeComponentIssue>> _issues;
+   @NotNull
+   private final List<UdsDataPointMapping<?>> dataPointMappings;
+   @NotNull
+   private final Lazy productCodeMapping$delegate;
+   @NotNull
+   private final Lazy componentTypeMapping$delegate;
+   @NotNull
+   private final Lazy hardwareVersionMapping$delegate;
+   @NotNull
+   private final Lazy softwareVersionMapping$delegate;
+   @NotNull
+   private final Lazy fblComponentTypeMapping$delegate;
+   @NotNull
+   private final Lazy fblSoftwareVersionMapping$delegate;
+   @NotNull
+   private final Lazy fblHardwareVersionMapping$delegate;
+   @NotNull
+   private final Lazy fblSerialNumberMapping$delegate;
+   @NotNull
+   private final Lazy fblPartNumberMapping$delegate;
+   @NotNull
+   private final Object currentReadContextMutex;
+   @NotNull
+   private CompletableJob currentReadContext;
+   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractBes2ComponentAdapter.class);
+
+   public AbstractBes2ComponentAdapter(@NotNull SystemStateService systemStateService, @NotNull List<? extends IService> dependencies) {
+      super(CollectionsKt.plus(dependencies, systemStateService));
+      Intrinsics.checkNotNullParameter(systemStateService, "systemStateService");
+      Intrinsics.checkNotNullParameter(dependencies, "dependencies");
+      this.systemStateService = systemStateService;
+      this._connectedState = AbstractService.Companion.state(EConnectedState.DISCONNECTED);
+      this._componentConnectedAndReadOut = AbstractService.Companion.state(false);
+      this._openRequestCount = AbstractService.Companion.state(0);
+      this._componentType = AbstractService.Companion.state();
+      this._serialNumber = AbstractService.Companion.state();
+      this._productCode = AbstractService.Companion.state();
+      this._partNumber = AbstractService.Companion.state();
+      this._manufacturingDate = AbstractService.Companion.state();
+      this._hardwareVersion = AbstractService.Companion.state();
+      this._softwareVersion = AbstractService.Companion.state();
+      this._isSampleSoftware = AbstractService.Companion.state();
+      this._issues = AbstractService.Companion.state();
+      this.dataPointMappings = new ArrayList<>();
+      this.productCodeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.productCodeMapping$2<>(this));
+      this.componentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.componentTypeMapping$2<>(this));
+      this.hardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.hardwareVersionMapping$2<>(this));
+      this.softwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.softwareVersionMapping$2<>(this));
+      this.fblComponentTypeMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblComponentTypeMapping$2<>(this));
+      this.fblSoftwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSoftwareVersionMapping$2<>(this));
+      this.fblHardwareVersionMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblHardwareVersionMapping$2<>(this));
+      this.fblSerialNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblSerialNumberMapping$2<>(this));
+      this.fblPartNumberMapping$delegate = LazyKt.lazy(new AbstractBes2ComponentAdapter.fblPartNumberMapping$2<>(this));
+      this.currentReadContextMutex = new Object();
+      this.currentReadContext = KotlinBruecke.JobKt_Job$default(null, 1, null);
+   }
+
+   @NotNull
+   protected final Bes2GatewaySharedView getGateway() {
+      if (this.gateway != null) {
+         return this.gateway;
+      }
+
+      Intrinsics.throwUninitializedPropertyAccessException("gateway");
+      return null;
+   }
+
+   protected final void setGateway(@NotNull Bes2GatewaySharedView $set$$$) {
+      Intrinsics.checkNotNullParameter($set$$$, "<set-?>");
+      this.gateway = $set$$$;
+   }
+
+   @NotNull
+   public final Settings getSettings() {
+      if (this.settings != null) {
+         return this.settings;
+      }
+
+      Intrinsics.throwUninitializedPropertyAccessException("settings");
+      return null;
+   }
+
+   public final void setSettings(@NotNull Settings $set$$$) {
+      Intrinsics.checkNotNullParameter($set$$$, "<set-?>");
+      this.settings = $set$$$;
+   }
+
+   @NotNull
+   public final IssueDetailsProvider getIssueDetailsProvider() {
+      if (this.issueDetailsProvider != null) {
+         return this.issueDetailsProvider;
+      }
+
+      Intrinsics.throwUninitializedPropertyAccessException("issueDetailsProvider");
+      return null;
+   }
+
+   public final void setIssueDetailsProvider(@NotNull IssueDetailsProvider $set$$$) {
+      Intrinsics.checkNotNullParameter($set$$$, "<set-?>");
+      this.issueDetailsProvider = $set$$$;
+   }
+
+   @NotNull
+   public abstract T getBase();
+
+   @NotNull
+   @Override
+   public StateFlow<EConnectedState> getConnectedState() {
+      return FlowKt.asStateFlow(this._connectedState);
+   }
+
+   @NotNull
+   protected final MutableStateFlow<Boolean> get_componentConnectedAndReadOut() {
+      return this._componentConnectedAndReadOut;
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Boolean> getComponentConnectedAndReadOut() {
+      return FlowKt.asStateFlow(this._componentConnectedAndReadOut);
+   }
+
+   @NotNull
+   protected final MutableStateFlow<Integer> get_openRequestCount() {
+      return this._openRequestCount;
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Integer> getOpenRequestCount() {
+      return FlowKt.asStateFlow(this._openRequestCount);
+   }
+
+   @NotNull
+   protected final MutableStateFlow<Bes2ComponentType> get_componentType() {
+      return this._componentType;
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Bes2ComponentType> getComponentType() {
+      return FlowKt.asStateFlow(this._componentType);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<byte[]> getSerialNumber() {
+      return FlowKt.asStateFlow(this._serialNumber);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<String> getProductCode() {
+      return FlowKt.asStateFlow(this._productCode);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<String> getPartNumber() {
+      return FlowKt.asStateFlow(this._partNumber);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<LocalDate> getManufacturingDate() {
+      return FlowKt.asStateFlow(this._manufacturingDate);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Semver> getHardwareVersion() {
+      return FlowKt.asStateFlow(this._hardwareVersion);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Semver> getSoftwareVersion() {
+      return FlowKt.asStateFlow(this._softwareVersion);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Boolean> isSampleSoftware() {
+      return FlowKt.asStateFlow(this._isSampleSoftware);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<List<BikeComponentIssue>> getIssues() {
+      return FlowKt.asStateFlow(this._issues);
+   }
+
+   private final UdsDataPointMapping<String> getProductCodeMapping() {
+      Lazy var1 = this.productCodeMapping$delegate;
+      return (UdsDataPointMapping<String>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Bes2ComponentType> getComponentTypeMapping() {
+      Lazy var1 = this.componentTypeMapping$delegate;
+      return (UdsDataPointMapping<Bes2ComponentType>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Semver> getHardwareVersionMapping() {
+      Lazy var1 = this.hardwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Semver> getSoftwareVersionMapping() {
+      Lazy var1 = this.softwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Bes2ComponentType> getFblComponentTypeMapping() {
+      Lazy var1 = this.fblComponentTypeMapping$delegate;
+      return (UdsDataPointMapping<Bes2ComponentType>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Semver> getFblSoftwareVersionMapping() {
+      Lazy var1 = this.fblSoftwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<Semver> getFblHardwareVersionMapping() {
+      Lazy var1 = this.fblHardwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<byte[]> getFblSerialNumberMapping() {
+      Lazy var1 = this.fblSerialNumberMapping$delegate;
+      return (UdsDataPointMapping<byte[]>)var1.getValue();
+   }
+
+   @NotNull
+   protected final UdsDataPointMapping<String> getFblPartNumberMapping() {
+      Lazy var1 = this.fblPartNumberMapping$delegate;
+      return (UdsDataPointMapping<String>)var1.getValue();
+   }
+
+   @NotNull
+   protected final Object getCurrentReadContextMutex() {
+      return this.currentReadContextMutex;
+   }
+
+   @NotNull
+   protected final CompletableJob getCurrentReadContext() {
+      return this.currentReadContext;
+   }
+
+   public abstract void logComponentInformation();
+
+   @Override
+   protected void doInit() {
+      Collection var1 = this.dataPointMappings;
+      UdsDataPointMapping[] var2 = new UdsDataPointMapping[]{
+         new UdsDataPointMapping(this._componentType, this.getBase().getComponentType(), null, 4, null),
+         this.getSoftwareVersionMapping(),
+         this.getHardwareVersionMapping(),
+         new UdsDataPointMapping(this._serialNumber, this.getBase().getSerialNumber(), null, 4, null),
+         new UdsDataPointMapping(this._partNumber, this.getBase().getPartNumber(), null, 4, null),
+         new UdsDataPointMapping(this._manufacturingDate, this.getBase().getManufacturingDate(), null, 4, null),
+         new UdsDataPointMapping(this._isSampleSoftware, this.getBase().isSampleSoftware(), null, 4, null)
+      };
+      CollectionsKt.addAll(var1, SequencesKt.sequenceOf(var2));
+   }
+
+   @Override
+   public void doShutdown() {
+      super.doShutdown();
+      KotlinBruecke.Job_DefaultImpls_cancel$default(this.currentReadContext, null, 1, null);
+   }
+
+   public final void registerDataPoint(@NotNull UdsDataPointMapping<?> mapping) {
+      Intrinsics.checkNotNullParameter(mapping, "mapping");
+      this.dataPointMappings.add(mapping);
+   }
+
+   public final void registerDataPoints(@NotNull List<UdsDataPointMapping<?>> mappings) {
+      Intrinsics.checkNotNullParameter(mappings, "mappings");
+      CollectionsKt.addAll(this.dataPointMappings, mappings);
+   }
+
+   public final <T> void registerDataPoint(@NotNull MutableStateFlow<T> serviceDp, @NotNull Bes2UdsDataPoint.IReadable<T> udsDefinition) {
+      Intrinsics.checkNotNullParameter(serviceDp, "serviceDp");
+      Intrinsics.checkNotNullParameter(udsDefinition, "udsDefinition");
+      this.registerDataPoint(new UdsDataPointMapping(serviceDp, udsDefinition, null, 4, null));
+   }
+
+   public abstract void onBes2BikeConnected();
+
+   public void onBes2BikeDisconnected() {
+      this.onComponentDisconnected();
+   }
+
+   @NotNull
+   protected abstract Bes2Device getObcDeviceType(@Nullable String var1);
+
+   // $VF: Extended synchronized range to monitorexit
+   protected final void onComponentConnected(@NotNull Function1<? super Continuation<? super Unit>, ? extends Object> continuation) {
+      Intrinsics.checkNotNullParameter(continuation, "continuation");
+      synchronized (this.currentReadContextMutex) {
+         int $i$a$$synchronized$AbstractBes2ComponentAdapter$onComponentConnected$2 = 0;
+         Job var5 = KotlinBruecke.BuildersKt_launch$default(
+            this.getScope(),
+            this.currentReadContext.plus(this.getIo()),
+            null,
+            new AbstractBes2ComponentAdapter.onComponentConnected$2$1<>(this, continuation, null),
+            2,
+            null
+         );
+      }
+   }
+
+   public static void onComponentConnected$default(AbstractBes2ComponentAdapter var0, Function1 var1, int var2, Object var3) {
+      if (var3 != null) {
+         throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: onComponentConnected");
+      }
+
+      if ((var2 & 1) != 0) {
+         var1 = new AbstractBes2ComponentAdapter.onComponentConnected$1(null);
+      }
+
+      var0.onComponentConnected(var1);
+   }
+
+   private final Object doOnComponentConnected(Continuation<? super Unit> var1) {
+      Continuation $continuation;
+      label27: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.doOnComponentConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnComponentConnected$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label27;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.doOnComponentConnected$1<>(this, var1);
+      }
+
+      Object $result = $continuation.result;
+      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            Bes2GatewaySharedView var7 = this.getGateway();
+            Bes2UdsDataPoint.IReadable var10001 = this.getBase().getContext();
+            $continuation.L$0 = this;
+            $continuation.label = 1;
+            var10000 = var7.read(var10001, $continuation);
+            if (var10000 == var6) {
+               return var6;
+            }
+            break;
+         case 1:
+
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         case 2:
+            ResultKt.throwOnFailure($result);
+            return Unit.INSTANCE;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either context = (Either)var10000;
+      context.handleLeft(EitherUtils.log(LOGGER, "Error reading component context, assuming application mode"));
+      Object var3 = context.orElse(Bes2ComponentContext.APPLICATION);
+      Intrinsics.checkNotNullExpressionValue(var3, "context.orElse(Bes2ComponentContext.APPLICATION)");
+      Bes2ComponentContext var8 = (Bes2ComponentContext)var3;
+      $continuation.L$0 = null;
+      $continuation.label = 2;
+      return this.onConnectedInContext(var8, $continuation) == var6 ? var6 : Unit.INSTANCE;
+   }
+
+   @Nullable
+   protected final Object onConnectedInContext(@NotNull Bes2ComponentContext context, @NotNull Continuation<? super Unit> $completion) {
+      if (context == Bes2ComponentContext.BOOTLOADER) {
+         Object var3 = this.doOnBootloaderConnected($completion);
+         return var3 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var3 : Unit.INSTANCE;
+      } else {
+         Object var10000 = this.doOnApplicationConnected($completion);
+         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      }
+   }
+
+   @Nullable
+   protected final Object doOnBootloaderConnected(@NotNull Continuation<? super Unit> var1) {
+      Continuation $continuation;
+      label27: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.doOnBootloaderConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnBootloaderConnected$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label27;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.doOnBootloaderConnected$1<>(this, var1);
+      }
+
+      label22: {
+         Object $result = $continuation.result;
+         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch ($continuation.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               this._connectedState.setValue(EConnectedState.BOOTLOADER);
+               $continuation.L$0 = this;
+               $continuation.label = 1;
+               if (this.doFblInitialization($continuation) == var4) {
+                  return var4;
+               }
+               break;
+            case 1:
+
+               ResultKt.throwOnFailure($result);
+               break;
+            case 2:
+
+               ResultKt.throwOnFailure($result);
+               break label22;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         $continuation.L$0 = this;
+         $continuation.label = 2;
+         if (this.doFblIdentificationReading($continuation) == var4) {
+            return var4;
+         }
+      }
+
+      this._componentConnectedAndReadOut.setValue(Boxing.boxBoolean(true));
+      return Unit.INSTANCE;
+   }
+
+   @Nullable
+   protected abstract Object doFblInitialization(@NotNull Continuation<? super Unit> var1);
+
+   @Nullable
+   protected abstract Object doFblIdentificationReading(@NotNull Continuation<? super Unit> var1);
+
+   @Nullable
+   protected final <T> Object readFromEeprom$_TFR7lA(short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super Unit> var3) {
+      Continuation $continuation;
+      label43: {
+         if (var3 instanceof AbstractBes2ComponentAdapter.readFromEeprom$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readFromEeprom$1)var3;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label43;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.readFromEeprom$1<>(this, var3);
+      }
+
+      label47: {
+         Object $result = $continuation.result;
+         Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object var10000;
+         switch ($continuation.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               Bes2GatewaySharedView var14 = this.getGateway();
+               Bes2UdsDataPoint.IWritable var10001 = this.getBase().getEepromManagerId();
+               UShort var10002 = KotlinBruecke.UShort_box$impl((short)eepromId);
+               $continuation.L$0 = this;
+               $continuation.L$1 = mapping;
+               $continuation.label = 1;
+               var10000 = var14.write(var10001, var10002, $continuation);
+               if (var10000 == var12) {
+                  return var12;
+               }
+               break;
+            case 1:
+               mapping = (UdsDataPointMapping)$continuation.L$1;
+
+               ResultKt.throwOnFailure($result);
+               var10000 = $result;
+               break;
+            case 2:
+
+               ResultKt.throwOnFailure($result);
+               break label47;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         Either writeResult = (Either)var10000;
+         if (writeResult.isRight()) {
+            $continuation.L$0 = this;
+            $continuation.L$1 = null;
+            $continuation.label = 2;
+            if (this.readUdsDataPoint(mapping, $continuation) == var12) {
+               return var12;
+            }
+         }
+      }
+
+      MutableStateFlow $this$update$iv = this._openRequestCount;
+      int $i$f$update = 0;
+
+      Object prevValue$iv;
+      Object nextValue$iv;
+      do {
+         prevValue$iv = $this$update$iv.getValue();
+         nextValue$iv = ((Number)prevValue$iv).intValue();
+         int $i$a$$update$AbstractBes2ComponentAdapter$readFromEeprom$2 = 0;
+         nextValue$iv = Boxing.boxInt(nextValue$iv - 1);
+      } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
+
+      return Unit.INSTANCE;
+   }
+
+   @Nullable
+   protected final <T> Object readFromEepromWithFallback$k_pLkZQ(
+      short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull T fallback, @NotNull Continuation<? super Unit> var4
+   ) {
+      Continuation $continuation;
+      label24: {
+         if (var4 instanceof AbstractBes2ComponentAdapter.readFromEepromWithFallback$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readFromEepromWithFallback$1)var4;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label24;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.readFromEepromWithFallback$1<>(this, var4);
+      }
+
+      Object $result = $continuation.result;
+      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            short var10001 = (short)eepromId;
+            $continuation.L$0 = mapping;
+            $continuation.L$1 = fallback;
+            $continuation.label = 1;
+            if (this.readFromEeprom$_TFR7lA(var10001, mapping, $continuation) == var7) {
+               return var7;
+            }
+            break;
+         case 1:
+            fallback = $continuation.L$1;
+            mapping = (UdsDataPointMapping)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      if (mapping.getServiceDp().getValue() == null) {
+         mapping.getServiceDp().setValue(fallback);
+      }
+
+      return Unit.INSTANCE;
+   }
+
+   @Nullable
+   protected final Object doOnApplicationConnected(@NotNull Continuation<? super Unit> var1) {
+      Continuation $continuation;
+      label73: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.doOnApplicationConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnApplicationConnected$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label73;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.doOnApplicationConnected$1<>(this, var1);
+      }
+
+      label85: {
+         Object var7;
+         label86: {
+            label76: {
+               Object var10000;
+               label77: {
+                  Object $result = $continuation.result;
+                  var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                  switch ($continuation.label) {
+                     case 0:
+                        ResultKt.throwOnFailure($result);
+                        this._connectedState.setValue(EConnectedState.APPLICATION);
+                        UdsSession var10001 = UdsSession.EXTENDED_SESSION;
+                        $continuation.L$0 = this;
+                        $continuation.label = 1;
+                        var10000 = this.startSession(var10001, $continuation);
+                        if (var10000 == var7) {
+                           return var7;
+                        }
+                        break;
+                     case 1:
+
+                        ResultKt.throwOnFailure($result);
+                        var10000 = $result;
+                        break;
+                     case 2:
+
+                        ResultKt.throwOnFailure($result);
+                        var10000 = $result;
+                        break label77;
+                     case 3:
+                        int $i$a$$let$AbstractBes2ComponentAdapter$doOnApplicationConnected$2 = 0;
+
+                        ResultKt.throwOnFailure($result);
+                        break label76;
+                     case 4:
+
+                        ResultKt.throwOnFailure($result);
+                        break label86;
+                     case 5:
+
+                        ResultKt.throwOnFailure($result);
+                        break label85;
+                     default:
+                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                  }
+
+                  if (!(Boolean)var10000) {
+                     return Unit.INSTANCE;
+                  }
+
+                  UdsDataPointMapping var11 = this.getProductCodeMapping();
+                  $continuation.L$0 = this;
+                  $continuation.label = 2;
+                  var10000 = this.readUdsDataPoint(var11, $continuation);
+                  if (var10000 == var7) {
+                     return var7;
+                  }
+               }
+
+               String productCode = (String)var10000;
+               if (!this.skipAuthenticate(productCode)) {
+                  AccessLevel var10 = this.getAccessLevelForUserState();
+                  if (var10 != null) {
+                     AccessLevel it = var10;
+                     int $i$a$$let$AbstractBes2ComponentAdapter$doOnApplicationConnected$2 = 0;
+                     Bes2Device var10002 = this.getObcDeviceType(productCode);
+                     $continuation.L$0 = this;
+                     $continuation.label = 3;
+                     if (this.authenticate(it, var10002, $continuation) == var7) {
+                        return var7;
+                     }
+                  }
+               }
+            }
+
+            $continuation.L$0 = this;
+            $continuation.label = 4;
+            if (this.readDatapointMappings($continuation) == var7) {
+               return var7;
+            }
+         }
+
+         $continuation.L$0 = this;
+         $continuation.label = 5;
+         if (this.readErrorMemory($continuation) == var7) {
+            return var7;
+         }
+      }
+
+      this.logComponentInformation();
+      return Unit.INSTANCE;
+   }
+
+   protected boolean skipAuthenticate(@Nullable String productCode) {
+      return false;
+   }
+
+   @Nullable
+   protected final Object startSession(@NotNull UdsSession session, @NotNull Continuation<? super Boolean> var2) {
+      Continuation $continuation;
+      label20: {
+         if (var2 instanceof AbstractBes2ComponentAdapter.startSession$1) {
+            $continuation = (AbstractBes2ComponentAdapter.startSession$1)var2;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.startSession$1<>(this, var2);
+      }
+
+      Object $result = $continuation.result;
+      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            Bes2GatewaySharedView var7 = this.getGateway();
+            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getEnterSession();
+            $continuation.L$0 = session;
+            $continuation.label = 1;
+            var10000 = var7.call(var10001, session, $continuation);
+            if (var10000 == var6) {
+               return var6;
+            }
+            break;
+         case 1:
+            session = (UdsSession)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either sessionResult = (Either)var10000;
+      sessionResult.handleLeft(EitherUtils.log(LOGGER, "Error entering " + session));
+      return Boxing.boxBoolean(sessionResult.isRight());
+   }
+
+   // $VF: Irreducible bytecode was duplicated to produce valid code
+   private final Object readDatapointMappings(Continuation<? super Unit> var1) {
+      Continuation $continuation;
+      label54: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.readDatapointMappings$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readDatapointMappings$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label54;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.readDatapointMappings$1<>(this, var1);
+      }
+
+      Iterator prevValue$iv;
+      Object var15;
+      Object $result = $continuation.result;
+      var15 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      label47:
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            MutableStateFlow $this$update$iv = this._openRequestCount;
+            int $i$f$update = 0;
+
+            Object nextValue$iv;
+            do {
+               prevValue$iv = $this$update$iv.getValue();
+               nextValue$iv = ((Number)prevValue$iv).intValue();
+               int $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$2 = 0;
+               nextValue$iv = Boxing.boxInt(nextValue$iv + this.dataPointMappings.size());
+            } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
+
+            Iterable $this$forEach$iv = this.dataPointMappings;
+            $i$f$update = 0;
+            prevValue$iv = $this$forEach$iv.iterator();
+            break;
+         case 1:
+            int $i$f$forEach = 0;
+            int $i$a$$forEach$AbstractBes2ComponentAdapter$readDatapointMappings$3 = 0;
+            prevValue$iv = (Iterator)$continuation.L$1;
+
+            ResultKt.throwOnFailure($result);
+            MutableStateFlow $this$update$iv = this._openRequestCount;
+            boolean $i$f$update = false;
+
+            while (true) {
+               Object prevValue$ivx = $this$update$iv.getValue();
+               int nextValue$iv = ((Number)prevValue$ivx).intValue();
+               boolean $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$3$1 = false;
+               Integer var27 = Boxing.boxInt(nextValue$iv - 1);
+               if ($this$update$iv.compareAndSet(prevValue$ivx, var27)) {
+                  break label47;
+               }
+            }
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      while (prevValue$iv.hasNext()) {
+         Object element$iv = prevValue$iv.next();
+         UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
+         int $i$a$$forEach$AbstractBes2ComponentAdapter$readDatapointMappings$3 = 0;
+         $continuation.L$0 = this;
+         $continuation.L$1 = prevValue$iv;
+         $continuation.label = 1;
+         if (this.readUdsDataPoint(it, $continuation) == var15) {
+            return var15;
+         }
+
+         MutableStateFlow $this$update$iv = this._openRequestCount;
+         int $i$f$update = 0;
+
+         Object prevValue$ivx;
+         Object nextValue$iv;
+         do {
+            prevValue$ivx = $this$update$iv.getValue();
+            nextValue$iv = ((Number)prevValue$ivx).intValue();
+            int $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$3$1 = 0;
+            nextValue$iv = Boxing.boxInt(nextValue$iv - 1);
+         } while (!$this$update$iv.compareAndSet(prevValue$ivx, nextValue$iv));
+      }
+
+      return Unit.INSTANCE;
+   }
+
+   @Nullable
+   protected final AccessLevel getAccessLevelForUserState() {
+      boolean isLoggedIn = this.systemStateService.isLoggedInNow();
+      if (!isLoggedIn) {
+         return null;
+      }
+
+      Context userRole = this.systemStateService.getCurrentContextNow();
+      Context[] var3 = new Context[]{Context.OEM, Context.SP};
+      return SetsKt.setOf(var3).contains(userRole) ? AccessLevel.LEVEL2 : AccessLevel.LEVEL1;
+   }
+
+   @Nullable
+   protected final Object authenticate(@NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Unit> var3) {
+      Continuation $continuation;
+      label37: {
+         if (var3 instanceof AbstractBes2ComponentAdapter.authenticate$1) {
+            $continuation = (AbstractBes2ComponentAdapter.authenticate$1)var3;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label37;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.authenticate$1<>(this, var3);
+      }
+
+      Either var17;
+      label31: {
+         label40: {
+            Object $result = $continuation.result;
+            Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            switch ($continuation.label) {
+               case 0:
+                  ResultKt.throwOnFailure($result);
+                  Bes2GatewaySharedView var14 = this.getGateway();
+                  Bes2UdsDataPoint.ICallable var10001 = this.getBase().getRequestSeed();
+                  $continuation.L$0 = this;
+                  $continuation.L$1 = level;
+                  $continuation.L$2 = obcDeviceType;
+                  $continuation.label = 1;
+                  var17 = (Either)var14.call(var10001, level, $continuation);
+                  if (var17 == var10) {
+                     return var10;
+                  }
+                  break;
+               case 1:
+                  obcDeviceType = (Bes2Device)$continuation.L$2;
+                  level = (AccessLevel)$continuation.L$1;
+
+                  ResultKt.throwOnFailure($result);
+                  var17 = (Either)$result;
+                  break;
+               case 2:
+                  int $i$f$andThenKt = 0;
+                  int $i$a$$andThenKt$AbstractBes2ComponentAdapter$authenticate$5 = 0;
+
+                  ResultKt.throwOnFailure($result);
+                  var17 = (Either)$result;
+                  break label40;
+               default:
+                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+
+            var17 = var17.observeRight(AbstractBes2ComponentAdapter::authenticate$lambda$6)
+               .andThen(AbstractBes2ComponentAdapter::authenticate$lambda$7)
+               .observeRight(AbstractBes2ComponentAdapter::authenticate$lambda$8);
+            Intrinsics.checkNotNullExpressionValue(var17, "gateway\n      .call(base\u2026e, Hex.toHexString(it)) }");
+            Either $this$andThenKt$iv = var17;
+            int $i$f$andThenKt = 0;
+            if ($this$andThenKt$iv.isLeft()) {
+               var17 = $this$andThenKt$iv.coerceLeft();
+               Intrinsics.checkNotNullExpressionValue(var17, "{\n    this.coerceLeft()\n  }");
+               break label31;
+            }
+
+            byte[] it = (byte[])$this$andThenKt$iv.getRight();
+            int $i$a$$andThenKt$AbstractBes2ComponentAdapter$authenticate$5 = 0;
+            Bes2GatewaySharedView var16 = this.getGateway();
+            Bes2UdsDataPoint.ICallable var18 = this.getBase().getSendKey();
+            Intrinsics.checkNotNullExpressionValue(it, "it");
+            KeyResponse var10002 = new KeyResponse(level, it);
+            $continuation.L$0 = this;
+            $continuation.L$1 = null;
+            $continuation.L$2 = null;
+            $continuation.label = 2;
+            var17 = (Either)var16.call(var18, var10002, $continuation);
+            if (var17 == var10) {
+               return var10;
+            }
+         }
+
+         var17 = var17;
+      }
+
+      var17.handle(
+         EitherUtils.log(LOGGER, "Error in Seed&Key " + Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName()),
+         AbstractBes2ComponentAdapter::authenticate$lambda$10
+      );
+      return Unit.INSTANCE;
+   }
+
+   protected void onComponentDisconnected() {
+      CoroutineUtils.INSTANCE
+         .reinitializeJob(
+            this.currentReadContextMutex,
+            this.getSettings().get(Setting.Bes2ReadCancelTimeoutMs).longValue(),
+            new AbstractBes2ComponentAdapter.onComponentDisconnected$1(this),
+            new AbstractBes2ComponentAdapter.onComponentDisconnected$2<>(this)
+         );
+   }
+
+   protected void afterBaseDisconnected() {
+   }
+
+   @Nullable
+   protected final <T> Object readUdsDataPoint(@NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super T> var2) {
+      Continuation $continuation;
+      label24: {
+         if (var2 instanceof AbstractBes2ComponentAdapter.readUdsDataPoint$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readUdsDataPoint$1)var2;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label24;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.readUdsDataPoint$1<>(this, var2);
+      }
+
+      Object $result = $continuation.result;
+      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            if (!mapping.isSupportedByComponent(this._componentType.getValue())) {
+               return null;
+            }
+
+            Bes2GatewaySharedView var7 = this.getGateway();
+            Bes2UdsDataPoint.IReadable var10001 = mapping.getUdsDefinition();
+            $continuation.L$0 = this;
+            $continuation.L$1 = mapping;
+            $continuation.label = 1;
+            var10000 = var7.read(var10001, $continuation);
+            if (var10000 == var6) {
+               return var6;
+            }
+            break;
+         case 1:
+            mapping = (UdsDataPointMapping)$continuation.L$1;
+
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either result = ((Either)var10000)
+         .mapLeft(AbstractBes2ComponentAdapter::readUdsDataPoint$lambda$11)
+         .mapRight(AbstractBes2ComponentAdapter::readUdsDataPoint$lambda$12);
+      Intrinsics.checkNotNullExpressionValue(result, "result");
+      return KEitherUtilsKt.fromEither(result);
+   }
+
+   private final <T> T resetDataPoint(UdsDataPointMapping<T> mapping) {
+      Void defaultValue = null;
+      mapping.getServiceDp().setValue(defaultValue);
+      return (T)defaultValue;
+   }
+
+   @Nullable
+   @Override
+   public Object clearAndReadErrorMemory(@NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
+      return clearAndReadErrorMemory$suspendImpl(this, $completion);
+   }
+
+   static Object clearAndReadErrorMemory$suspendImpl(AbstractBes2ComponentAdapter $this, Continuation var1) {
+      AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1 $continuation;
+      label27: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label27;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1($this, var1);
+      }
+
+      Object $result = $continuation.result;
+      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            $continuation.L$0 = $this;
+            $continuation.label = 1;
+            var10000 = $this.clearErrorMemory($continuation);
+            if (var10000 == var5) {
+               return var5;
+            }
+            break;
+         case 1:
+            $this = (AbstractBes2ComponentAdapter)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         case 2:
+            Either clearResponse = (Either)$continuation.L$0;
+            ResultKt.throwOnFailure($result);
+            return clearResponse;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either clearResponse = (Either)var10000;
+      $continuation.L$0 = clearResponse;
+      $continuation.label = 2;
+      return $this.readErrorMemory($continuation) == var5 ? var5 : clearResponse;
+   }
+
+   private final Object readErrorMemory(Continuation<? super Unit> var1) {
+      Continuation $continuation;
+      label20: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.readErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readErrorMemory$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.readErrorMemory$1<>(this, var1);
+      }
+
+      Object $result = $continuation.result;
+      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            Bes2GatewaySharedView var5 = this.getGateway();
+            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getReadErrorMemory();
+            Unit var10002 = Unit.INSTANCE;
+            $continuation.L$0 = this;
+            $continuation.label = 1;
+            var10000 = var5.call(var10001, var10002, $continuation);
+            if (var10000 == var4) {
+               return var4;
+            }
+            break;
+         case 1:
+
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      ((Either)var10000).handle(AbstractBes2ComponentAdapter::readErrorMemory$lambda$13, AbstractBes2ComponentAdapter::readErrorMemory$lambda$14);
+      return Unit.INSTANCE;
+   }
+
+   private final Object clearErrorMemory(Continuation<? super Either<ErrorResult, Unit>> var1) {
+      Continuation $continuation;
+      label20: {
+         if (var1 instanceof AbstractBes2ComponentAdapter.clearErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.clearErrorMemory$1)var1;
+            if (($continuation.label & -2147483648) != 0) {
+               $continuation.label -= Integer.MIN_VALUE;
+               break label20;
+            }
+         }
+
+         $continuation = new AbstractBes2ComponentAdapter.clearErrorMemory$1<>(this, var1);
+      }
+
+      Object $result = $continuation.result;
+      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object var10000;
+      switch ($continuation.label) {
+         case 0:
+            ResultKt.throwOnFailure($result);
+            Bes2GatewaySharedView var5 = this.getGateway();
+            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getClearErrorMemory();
+            Unit var10002 = Unit.INSTANCE;
+            $continuation.L$0 = this;
+            $continuation.label = 1;
+            var10000 = var5.call(var10001, var10002, $continuation);
+            if (var10000 == var4) {
+               return var4;
+            }
+            break;
+         case 1:
+
+            ResultKt.throwOnFailure($result);
+            var10000 = $result;
+            break;
+         default:
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+      }
+
+      Either var6 = ((Either)var10000)
+         .observeLeft(EitherUtils.log(LOGGER, "Error clearing error memory " + Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName()));
+      Intrinsics.checkNotNullExpressionValue(var6, "gateway\n      .call(base\u2026ase::class.simpleName}\"))");
+      return var6;
+   }
+
+   private final List<BikeComponentIssue> getIssues(List<DtcResponse> dtcResponses) {
+      List var10000 = dtcResponses.stream()
+         .map(AbstractBes2ComponentAdapter::getIssues$lambda$15)
+         .map(AbstractBes2ComponentAdapter::getIssues$lambda$16)
+         .map(AbstractBes2ComponentAdapter::getIssues$lambda$17)
+         .toList();
+      Intrinsics.checkNotNullExpressionValue(var10000, "dtcResponses.stream().ma\u2026ion.BES2))\n    }.toList()");
+      return var10000;
+   }
+
+   private static final void authenticate$lambda$6(AbstractBes2ComponentAdapter this$0, SeedResponse it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      LOGGER.info("Seed&Key {} | Seed: 0x{}", Reflection.getOrCreateKotlinClass(this$0.getBase().getClass()).getSimpleName(), Hex.toHexString(it.getSeed()));
+   }
+
+   private static final Either authenticate$lambda$7(AbstractBes2ComponentAdapter this$0, Bes2Device $obcDeviceType, SeedResponse it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($obcDeviceType, "$obcDeviceType");
+      SecurityApi var10000 = this$0.securityApi;
+      if (this$0.securityApi == null) {
+         Intrinsics.throwUninitializedPropertyAccessException("securityApi");
+         var10000 = null;
+      }
+
+      return var10000.getKeyForSeed(it.getLevel(), it.getSeed(), $obcDeviceType);
+   }
+
+   private static final void authenticate$lambda$8(AbstractBes2ComponentAdapter this$0, byte[] it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      LOGGER.info("Seed&Key {} | Key: 0x{}", Reflection.getOrCreateKotlinClass(this$0.getBase().getClass()).getSimpleName(), Hex.toHexString(it));
+   }
+
+   private static final void authenticate$lambda$10(AbstractBes2ComponentAdapter this$0, Unit it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      LOGGER.info("Seed&Key {} success", Reflection.getOrCreateKotlinClass(this$0.getBase().getClass()).getSimpleName());
+   }
+
+   private static final Object readUdsDataPoint$lambda$11(UdsDataPointMapping $mapping, AbstractBes2ComponentAdapter this$0, ErrorResult e) {
+      Intrinsics.checkNotNullParameter($mapping, "$mapping");
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Level level = Intrinsics.areEqual(e, Bes2Gateway.ExclusivelyLocked.INSTANCE) ? Level.DEBUG : Level.ERROR;
+      EitherUtils.log(LOGGER, e, "Error reading data point 0x" + Integer.toHexString($mapping.getUdsDefinition().getAddress$Mh2AYeg() & 65535), level);
+      return this$0.resetDataPoint($mapping);
+   }
+
+   private static final Object readUdsDataPoint$lambda$12(UdsDataPointMapping $mapping, Object it) {
+      Intrinsics.checkNotNullParameter($mapping, "$mapping");
+      LOGGER.debug("read out {}: {}", $mapping.getUdsDefinition(), it);
+      $mapping.getServiceDp().setValue(it);
+      return it;
+   }
+
+   private static final void readErrorMemory$lambda$13(AbstractBes2ComponentAdapter this$0, ErrorResult it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      EitherUtils.log(LOGGER, "Error reading error memory " + Reflection.getOrCreateKotlinClass(this$0.getBase().getClass()).getSimpleName());
+      this$0._issues.setValue(CollectionsKt.emptyList());
+   }
+
+   private static final void readErrorMemory$lambda$14(AbstractBes2ComponentAdapter this$0, List it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      MutableStateFlow var10000 = this$0._issues;
+      Intrinsics.checkNotNullExpressionValue(it, "it");
+      var10000.setValue(this$0.getIssues(it));
+   }
+
+   private static final byte[] getIssues$lambda$15(DtcResponse it) {
+      return it.getCode();
+   }
+
+   private static final String getIssues$lambda$16(byte[] it) {
+      String var10000 = Hex.toHexString(it);
+      Intrinsics.checkNotNullExpressionValue(var10000, "toHexString(it)");
+      var10000 = var10000.toUpperCase(Locale.ROOT);
+      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+      return var10000;
+   }
+
+   private static final BikeComponentIssue getIssues$lambda$17(AbstractBes2ComponentAdapter this$0, String it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      IssueDetailsProvider var10000 = this$0.getIssueDetailsProvider();
+      Context var10001 = Context.UNKNOWN;
+      Intrinsics.checkNotNullExpressionValue(it, "it");
+      return var10000.createBikeComponentIssue(var10001, new BikeComponentIssueMetaData(it, null, 0, BikeGeneration.BES2, null, 22, null));
+   }
+
+   public static final Object access$doOnComponentConnected(AbstractBes2ComponentAdapter $this, Continuation $completion) {
+      return $this.doOnComponentConnected($completion);
+   }
+
+   public static final Object access$readDatapointMappings(AbstractBes2ComponentAdapter $this, Continuation $completion) {
+      return $this.readDatapointMappings($completion);
+   }
+
+   public static final void access$setCurrentReadContext$p(AbstractBes2ComponentAdapter $this, CompletableJob $set$$$) {
+      $this.currentReadContext = $set$$$;
+   }
+
+   public static final MutableStateFlow access$get_connectedState$p(AbstractBes2ComponentAdapter $this) {
+      return $this._connectedState;
+   }
+
+   public static final MutableStateFlow access$get_issues$p(AbstractBes2ComponentAdapter $this) {
+      return $this._issues;
+   }
+
+   public static final List access$getDataPointMappings$p(AbstractBes2ComponentAdapter $this) {
+      return $this.dataPointMappings;
+   }
+
+   public static final Object access$resetDataPoint(AbstractBes2ComponentAdapter $this, UdsDataPointMapping mapping) {
+      return $this.resetDataPoint(mapping);
+   }
+
+   public static final UdsDataPointMapping access$getProductCodeMapping(AbstractBes2ComponentAdapter $this) {
+      return $this.getProductCodeMapping();
+   }
+
+   public static final Object access$readErrorMemory(AbstractBes2ComponentAdapter $this, Continuation $completion) {
+      return $this.readErrorMemory($completion);
+   }
+
+   public static final Object access$clearErrorMemory(AbstractBes2ComponentAdapter $this, Continuation $completion) {
+      return $this.clearErrorMemory($completion);
+   }
+
+   public static final MutableStateFlow access$get_productCode$p(AbstractBes2ComponentAdapter $this) {
+      return $this._productCode;
+   }
+
+   public static final MutableStateFlow access$get_hardwareVersion$p(AbstractBes2ComponentAdapter $this) {
+      return $this._hardwareVersion;
+   }
+
+   public static final MutableStateFlow access$get_softwareVersion$p(AbstractBes2ComponentAdapter $this) {
+      return $this._softwareVersion;
+   }
+
+   public static final MutableStateFlow access$get_serialNumber$p(AbstractBes2ComponentAdapter $this) {
+      return $this._serialNumber;
+   }
+
+   public static final MutableStateFlow access$get_partNumber$p(AbstractBes2ComponentAdapter $this) {
+      return $this._partNumber;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u0016\u0010\u0003\u001a\n \u0005*\u0004\u0018\u00010\u00040\u0004X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0006",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/AbstractBes2ComponentAdapter$Companion;",
+            "",
+            "()V",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "kotlin.jvm.PlatformType",
+            "eds-adapter-bes2"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {287, 294},
+      i = {0, 0, 0, 1},
+      s = {"L$0", "L$1", "L$2", "L$0"},
+      n = {"this", "level", "obcDeviceType", "this"},
+      m = "authenticate",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class authenticate$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object L$1;
+      Object L$2;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      authenticate$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.authenticate$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.authenticate(null, null, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {350, 351},
+      i = {0, 1},
+      s = {"L$0", "L$0"},
+      n = {"$this", "clearResponse"},
+      m = "clearAndReadErrorMemory$suspendImpl",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class clearAndReadErrorMemory$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      clearAndReadErrorMemory$1(
+         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1> $completion
+      ) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return AbstractBes2ComponentAdapter.clearAndReadErrorMemory$suspendImpl(this.this$0, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 366,
+      i = 0,
+      s = "L$0",
+      n = "this",
+      m = "clearErrorMemory",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class clearErrorMemory$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      clearErrorMemory$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.clearErrorMemory$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return AbstractBes2ComponentAdapter.access$clearErrorMemory(this.this$0, this);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentType;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class componentTypeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      componentTypeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Bes2ComponentType> invoke() {
+         return new UdsDataPointMapping<>(this.this$0.get_componentType(), this.this$0.getBase().getComponentType(), null, 4, null);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {241, 242, 245, 247, 248},
+      i = {0, 1, 2, 3, 4},
+      s = {"L$0", "L$0", "L$0", "L$0", "L$0"},
+      n = {"this", "this", "this", "this", "this"},
+      m = "doOnApplicationConnected",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class doOnApplicationConnected$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      doOnApplicationConnected$1(
+         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnApplicationConnected$1> $completion
+      ) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.doOnApplicationConnected(this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {215, 216},
+      i = {0, 1},
+      s = {"L$0", "L$0"},
+      n = {"this", "this"},
+      m = "doOnBootloaderConnected",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class doOnBootloaderConnected$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      doOnBootloaderConnected$1(
+         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnBootloaderConnected$1> $completion
+      ) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.doOnBootloaderConnected(this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {200, 202},
+      i = 0,
+      s = "L$0",
+      n = "this",
+      m = "doOnComponentConnected",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class doOnComponentConnected$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      doOnComponentConnected$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.doOnComponentConnected$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return AbstractBes2ComponentAdapter.access$doOnComponentConnected(this.this$0, this);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentType;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class fblComponentTypeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Bes2ComponentType>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      fblComponentTypeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Bes2ComponentType> invoke() {
+         return new UdsDataPointMapping<>(this.this$0.get_componentType(), this.this$0.getBase().getEepromComponentType(), null, 4, null);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/vdurmont/semver4j/Semver;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class fblHardwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      fblHardwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Semver> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_hardwareVersion$p(this.this$0), this.this$0.getBase().getEepromVersion(), null, 4, null
+         );
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class fblPartNumberMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<String>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      fblPartNumberMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<String> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_partNumber$p(this.this$0), this.this$0.getBase().getEepromPartNumber(), null, 4, null
+         );
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class fblSerialNumberMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<byte[]>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      fblSerialNumberMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<byte[]> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_serialNumber$p(this.this$0), this.this$0.getBase().getEepromSerialNumber(), null, 4, null
+         );
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/vdurmont/semver4j/Semver;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class fblSoftwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      fblSoftwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Semver> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_softwareVersion$p(this.this$0), this.this$0.getBase().getEepromVersion(), null, 4, null
+         );
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/vdurmont/semver4j/Semver;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class hardwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      hardwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Semver> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_hardwareVersion$p(this.this$0), this.this$0.getBase().getHardwareVersion(), null, 4, null
+         );
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter$onComponentConnected$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003H\u008a@",
+      d2 = {"<anonymous>", "", "T", "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;"}
+   )
+   static final class onComponentConnected$1 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+      int label;
+
+      onComponentConnected$1(Continuation<? super AbstractBes2ComponentAdapter.onComponentConnected$1> $completion) {
+         super(1, $completion);
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@NotNull Continuation<?> $completion) {
+         return new AbstractBes2ComponentAdapter.onComponentConnected$1($completion);
+      }
+
+      @Nullable
+      public final Object invoke(@Nullable Continuation<? super Unit> p1) {
+         return ((AbstractBes2ComponentAdapter.onComponentConnected$1)this.create(p1)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {190, 192},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter$onComponentConnected$2$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003*\u00020\u0004H\u008a@",
+      d2 = {"<anonymous>", "", "T", "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class onComponentConnected$2$1<T extends Bes2ComponentAddresses>
+      extends SuspendLambda
+      implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      final Function1<Continuation<? super Unit>, Object> $continuation;
+
+      onComponentConnected$2$1(
+         AbstractBes2ComponentAdapter<T> $receiver,
+         Function1<? super Continuation<? super Unit>, ? extends Object> $continuation,
+         Continuation<? super AbstractBes2ComponentAdapter.onComponentConnected$2$1> $completion
+      ) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+         this.$continuation = $continuation;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         label29: {
+            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            switch (this.label) {
+               case 0:
+                  ResultKt.throwOnFailure($result);
+                  AbstractBes2ComponentAdapter var10000 = this.this$0;
+                  Continuation var10001 = this;
+                  this.label = 1;
+                  if (AbstractBes2ComponentAdapter.access$doOnComponentConnected(var10000, var10001) == var2) {
+                     return var2;
+                  }
+                  break;
+               case 1:
+                  ResultKt.throwOnFailure($result);
+                  break;
+               case 2:
+                  ResultKt.throwOnFailure($result);
+                  break label29;
+               default:
+                  throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+
+            if (((EConnectedState)AbstractBes2ComponentAdapter.access$get_connectedState$p(this.this$0).getValue()).getConnected()) {
+               Function1 var3 = this.$continuation;
+               this.label = 2;
+               if (var3.invoke(this) == var2) {
+                  return var2;
+               }
+            }
+         }
+
+         this.this$0.get_componentConnectedAndReadOut().setValue(Boxing.boxBoolean(true));
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new AbstractBes2ComponentAdapter.onComponentConnected$2$1<>(this.this$0, this.$continuation, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((AbstractBes2ComponentAdapter.onComponentConnected$2$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
+      d2 = {"<anonymous>", "", "T", "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;", "invoke"}
+   )
+   static final class onComponentDisconnected$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<Unit> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      onComponentDisconnected$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      public final void invoke() {
+         this.this$0.get_openRequestCount().setValue(0);
+         AbstractBes2ComponentAdapter.access$get_connectedState$p(this.this$0).setValue(EConnectedState.DISCONNECTED);
+         this.this$0.get_componentConnectedAndReadOut().setValue(false);
+         AbstractBes2ComponentAdapter.access$get_issues$p(this.this$0).setValue(CollectionsKt.emptyList());
+         Iterable $this$forEach$iv = AbstractBes2ComponentAdapter.access$getDataPointMappings$p(this.this$0);
+         AbstractBes2ComponentAdapter var2 = this.this$0;
+         int $i$f$forEach = 0;
+
+         for (Object element$iv : $this$forEach$iv) {
+            UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
+            int $i$a$$forEach$AbstractBes2ComponentAdapter$onComponentDisconnected$2$1 = 0;
+            AbstractBes2ComponentAdapter.access$resetDataPoint(var2, it);
+         }
+
+         AbstractBes2ComponentAdapter.access$resetDataPoint(this.this$0, AbstractBes2ComponentAdapter.access$getProductCodeMapping(this.this$0));
+         this.this$0.afterBaseDisconnected();
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class productCodeMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<String>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      productCodeMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<String> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_productCode$p(this.this$0), this.this$0.getBase().getProductCode(), null, 4, null
+         );
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 266,
+      i = 0,
+      s = "L$0",
+      n = "this",
+      m = "readDatapointMappings",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class readDatapointMappings$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object L$1;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      readDatapointMappings$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readDatapointMappings$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return AbstractBes2ComponentAdapter.access$readDatapointMappings(this.this$0, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 356,
+      i = 0,
+      s = "L$0",
+      n = "this",
+      m = "readErrorMemory",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class readErrorMemory$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      readErrorMemory$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readErrorMemory$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return AbstractBes2ComponentAdapter.access$readErrorMemory(this.this$0, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = {224, 226},
+      i = {0, 0, 1},
+      s = {"L$0", "L$1", "L$0"},
+      n = {"this", "mapping", "this"},
+      m = "readFromEeprom-_TFR7lA",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class readFromEeprom$1<T> extends ContinuationImpl {
+      Object L$0;
+      Object L$1;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      readFromEeprom$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readFromEeprom$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.readFromEeprom$_TFR7lA((short)0, null, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 233,
+      i = {0, 0},
+      s = {"L$0", "L$1"},
+      n = {"mapping", "fallback"},
+      m = "readFromEepromWithFallback-k_pLkZQ",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class readFromEepromWithFallback$1<T> extends ContinuationImpl {
+      Object L$0;
+      Object L$1;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      readFromEepromWithFallback$1(
+         AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readFromEepromWithFallback$1> $completion
+      ) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.readFromEepromWithFallback$k_pLkZQ((short)0, null, null, this);
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 323,
+      i = {0, 0},
+      s = {"L$0", "L$1"},
+      n = {"this", "mapping"},
+      m = "readUdsDataPoint",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class readUdsDataPoint$1<T> extends ContinuationImpl {
+      Object L$0;
+      Object L$1;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      readUdsDataPoint$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.readUdsDataPoint$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.readUdsDataPoint(null, this);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\b\b\u0000\u0010\u0003*\u00020\u0004H\n\u00a2\u0006\u0002\b\u0005",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/base/UdsDataPointMapping;",
+            "Lcom/vdurmont/semver4j/Semver;",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+            "invoke"
+      }
+   )
+   static final class softwareVersionMapping$2<T extends Bes2ComponentAddresses> extends Lambda implements Function0<UdsDataPointMapping<Semver>> {
+      final AbstractBes2ComponentAdapter<T> this$0;
+
+      softwareVersionMapping$2(AbstractBes2ComponentAdapter<T> $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final UdsDataPointMapping<Semver> invoke() {
+         return new UdsDataPointMapping<>(
+            AbstractBes2ComponentAdapter.access$get_softwareVersion$p(this.this$0), this.this$0.getBase().getSoftwareVersion(), null, 4, null
+         );
+      }
+   }
+
+   @DebugMetadata(
+      f = "AbstractBes2ComponentAdapter.kt",
+      l = 256,
+      i = 0,
+      s = "L$0",
+      n = "session",
+      m = "startSession",
+      c = "com.bosch.ebike.diagnostic.adapter.bes2.bike.base.AbstractBes2ComponentAdapter"
+   )
+   @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
+   static final class startSession$1<T extends Bes2ComponentAddresses> extends ContinuationImpl {
+      Object L$0;
+      Object result;
+      final AbstractBes2ComponentAdapter<T> this$0;
+      int label;
+
+      startSession$1(AbstractBes2ComponentAdapter<T> this$0, Continuation<? super AbstractBes2ComponentAdapter.startSession$1> $completion) {
+         super($completion);
+         this.this$0 = this$0;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         this.result = $result;
+         this.label |= Integer.MIN_VALUE;
+         return this.this$0.startSession(null, this);
+      }
+   }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="customerTile"
+      fillWidth="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+      prefHeight="45.0"
+      styleClass="action-area-customer" stylesheets="@BikeConfiguration.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.bikeconfiguration.CustomerTileView">
+  <children>
+    <BdText fx:id="txtCustomer" styleClass="bd-font-size--12, action-tile-customer" text="Label"></BdText>
+    <BdText fx:id="txtCustomerName" styleClass="bd-font-size--16, action-tile-customer" text="Label"/>
+  </children>
+</VBox>

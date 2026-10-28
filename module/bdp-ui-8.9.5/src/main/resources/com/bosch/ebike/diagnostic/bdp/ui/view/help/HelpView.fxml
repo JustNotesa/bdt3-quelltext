@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="helpView" prefWidth="400.0" styleClass="bd-bg--white" stylesheets="@/css/main.css"
+           xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.help.HelpView">
+  <VBox styleClass="meta-popup-sections">
+    <BdLabel fx:id="txtHelpViewHeading" styleClass="bd-font-weight--light, bd-font-size--22"/>
+
+    <VBox fx:id="lstSearchBox" spacing="10.0">
+      <BdLabel fx:id="txtSearchSectionHeading" styleClass="bd-font-size--16"/>
+      <BdLabelText fx:id="txtSearchLabel"/>
+      <BdButton fx:id="btnSearch" maxWidth="-Infinity"/>
+      <HBox spacing="5.0" alignment="CENTER_LEFT">
+        <BdIconView icon="ALERT_INFO" styleClass="bd-font-size--20"/>
+        <BdLabel fx:id="txtSearchInformation"/>
+      </HBox>
+    </VBox>
+
+    <Separator visible="${lstSearchBox.visible}" managed="${lstSearchBox.managed}"/>
+
+    <VBox fx:id="lstManual" spacing="10">
+      <BdLabel fx:id="txtManualSectionHeading" styleClass="bd-font-size--16"/>
+      <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <BdIconView fx:id="icoManual" icon="DOCUMENT_PDF" styleClass="bd-fill--blue-50, bd-font-size--20"/>
+        <BdLink fx:id="lnkManual" alignment="CENTER_LEFT"/>
+      </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <VBox fx:id="lstDtcOverview" spacing="10">
+      <BdLabel fx:id="txtDtcOverviewSectionHeading" styleClass="bd-font-size--16"/>
+      <BdDropDown fx:id="drpDtcOverviewFileLanguage"/>
+      <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <BdIconView fx:id="icoDtcOverview" icon="DOCUMENT_PDF" styleClass="bd-fill--blue-50, bd-font-size--20"/>
+        <BdLink fx:id="lnkDtcOverview" alignment="CENTER_LEFT"/>
+      </HBox>
+    </VBox>
+
+    <Separator visible="${lstDtcOverview.visible}" managed="${lstDtcOverview.managed}"/>
+
+    <VBox fx:id="lstLogFiles" spacing="10">
+      <BdLabel fx:id="txtLogFileSectionHeading" styleClass="bd-font-size--16"/>
+      <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <BdIconView fx:id="icoLogFile" icon="SAVE" styleClass="bd-fill--blue-50, bd-font-size--20"/>
+        <BdLink fx:id="lnkLogFile" alignment="CENTER_LEFT"/>
+      </HBox>
+    </VBox>
+
+    <Separator visible="${lnkTeamViewer.visible}" managed="${lnkTeamViewer.managed}"/>
+
+    <VBox fx:id="panTeamViewerLinkContainer" spacing="10">
+      <BdLabel fx:id="txtTeamViewerSectionHeading" styleClass="bd-font-size--16"/>
+      <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <BdIconView fx:id="icoTeamViewer" icon="TEAM" styleClass="bd-fill--blue-50, bd-font-size--20"/>
+        <BdLink fx:id="lnkTeamViewer" alignment="CENTER_LEFT"/>
+      </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <VBox fx:id="lstLegalNotes" spacing="10">
+      <BdLabel fx:id="txtLegalNotesSectionHeading" styleClass="bd-font-size--16"/>
+      <BdLink fx:id="lnkLegalNotes" alignment="CENTER_LEFT"/>
+    </VBox>
+
+    <Separator/>
+
+    <VBox fx:id="lstPrivacyNotes" spacing="10">
+      <BdLabel fx:id="txtPrivacyNotesSectionHeading" styleClass="bd-font-size--16"/>
+      <BdLink fx:id="lnkPrivacyNotes" alignment="CENTER_LEFT"/>
+    </VBox>
+
+  </VBox>
+  <BdButton fx:id="btnClose" StackPane.alignment="TOP_RIGHT" styleClass="popup-close-button"/>
+</StackPane>

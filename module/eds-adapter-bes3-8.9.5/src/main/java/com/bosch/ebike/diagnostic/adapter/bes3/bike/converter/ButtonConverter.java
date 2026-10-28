@@ -1,0 +1,156 @@
+package com.bosch.ebike.diagnostic.adapter.bes3.bike.converter;
+
+import com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum;
+import com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum;
+import com.bosch.ebike.diagnostic.service.bes3.bike.data.Button;
+import com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice;
+import com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonKeyCode;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\b\u0002\b\u00c6\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0005\u001a\u00020\u0006J\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0005\u001a\u00020\bJ\u0010\u0010\u0003\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0005\u001a\u00020\nJ\u001c\u0010\u0003\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u000b2\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00060\u000bJ\u000e\u0010\f\u001a\u00020\b2\u0006\u0010\u0005\u001a\u00020\u0007\u00a8\u0006\r",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/adapter/bes3/bike/converter/ButtonConverter;",
+         "",
+         "()V",
+         "fromMessageBus",
+         "Lcom/bosch/ebike/diagnostic/service/bes3/bike/data/Button;",
+         "value",
+         "Lcom/bosch/ebike/bes3/messagebus/Button;",
+         "Lcom/bosch/ebike/diagnostic/service/bes3/bike/data/ButtonDevice;",
+         "Lcom/bosch/ebike/bes3/messagebus/ButtonDeviceEnumType$ButtonDeviceEnum;",
+         "Lcom/bosch/ebike/diagnostic/service/bes3/bike/data/ButtonKeyCode;",
+         "Lcom/bosch/ebike/bes3/messagebus/ButtonKeyCodeEnumType$ButtonKeyCodeEnum;",
+         "",
+         "toMessageBus",
+         "eds-adapter-bes3"
+   }
+)
+public final class ButtonConverter {
+   @NotNull
+   public static final ButtonConverter INSTANCE = new ButtonConverter();
+
+   private ButtonConverter() {
+   }
+
+   @Nullable
+   public final List<Button> fromMessageBus(@NotNull List<com.bosch.ebike.bes3.messagebus.Button> value) {
+      Intrinsics.checkNotNullParameter(value, "value");
+      Iterable $this$map$iv = value;
+      int $i$f$map = 0;
+      Iterable $this$mapTo$iv$iv = $this$map$iv;
+      var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+      int $i$f$mapTo = 0;
+
+      for (Object item$iv$iv : $this$mapTo$iv$iv) {
+         com.bosch.ebike.bes3.messagebus.Button it = (com.bosch.ebike.bes3.messagebus.Button)item$iv$iv;
+         Collection var11 = destination$iv$iv;
+         int $i$a$$map$ButtonConverter$fromMessageBus$1 = 0;
+         var11.add(this.fromMessageBus(it));
+      }
+
+      $this$map$iv = (Iterable & List)destination$iv$iv;
+      $i$f$map = 0;
+      $this$mapTo$iv$iv = $this$map$iv;
+      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+      $i$f$mapTo = 0;
+
+      for (Object item$iv$iv : $this$mapTo$iv$iv) {
+         Button var19 = (Button)item$iv$iv;
+         Collection var21 = destination$iv$iv;
+         int $i$a$$map$ButtonConverter$fromMessageBus$2 = 0;
+         if (var19 == null) {
+            return null;
+         }
+
+         var21.add(var19);
+      }
+
+      return (List<Button>)destination$iv$iv;
+   }
+
+   @Nullable
+   public final Button fromMessageBus(@NotNull com.bosch.ebike.bes3.messagebus.Button value) {
+      Intrinsics.checkNotNullParameter(value, "value");
+      Button var10000;
+      ButtonDeviceEnum var10003 = value.getDevice();
+      Intrinsics.checkNotNullExpressionValue(var10003, "value.device");
+      ButtonDevice var10002 = this.fromMessageBus(var10003);
+      if (var10002 == null) {
+         return null;
+      }
+
+      ButtonKeyCodeEnum var10004 = value.getKeyCode();
+      Intrinsics.checkNotNullExpressionValue(var10004, "value.keyCode");
+      ButtonKeyCode var2 = this.fromMessageBus(var10004);
+      if (var2 == null) {
+         return null;
+      }
+
+      var10000 = new Button(var10002, var2);
+      return var10000;
+   }
+
+   @Nullable
+   public final ButtonDevice fromMessageBus(@NotNull ButtonDeviceEnum value) {
+      Intrinsics.checkNotNullParameter(value, "value");
+
+      return switch (ButtonConverter.WhenMappings.$EnumSwitchMapping$0[value.ordinal()]) {
+         case 1 -> ButtonDevice.REMOTE_CONTROL;
+         case 2 -> ButtonDevice.BLUETOOTH1;
+         case 3 -> ButtonDevice.BLUETOOTH2;
+         case 4 -> ButtonDevice.BLUETOOTH3;
+         case 5 -> ButtonDevice.BLUETOOTH4;
+         case 6 -> ButtonDevice.BLUETOOTH5;
+         case 7 -> ButtonDevice.BLUETOOTH6;
+         case 8 -> ButtonDevice.BLUETOOTH7;
+         case 9 -> null;
+         default -> throw new NoWhenBranchMatchedException();
+      };
+   }
+
+   @Nullable
+   public final ButtonKeyCode fromMessageBus(@NotNull ButtonKeyCodeEnum value) {
+      Intrinsics.checkNotNullParameter(value, "value");
+
+      return switch (ButtonConverter.WhenMappings.$EnumSwitchMapping$1[value.ordinal()]) {
+         case 1 -> ButtonKeyCode.LEFT;
+         case 2 -> ButtonKeyCode.RIGHT;
+         case 3 -> ButtonKeyCode.PLUS;
+         case 4 -> ButtonKeyCode.MINUS;
+         case 5 -> ButtonKeyCode.ENTER;
+         case 6 -> ButtonKeyCode.POWER;
+         case 7 -> ButtonKeyCode.MODE;
+         case 8 -> null;
+         default -> throw new NoWhenBranchMatchedException();
+      };
+   }
+
+   @NotNull
+   public final ButtonDeviceEnum toMessageBus(@NotNull ButtonDevice value) {
+      Intrinsics.checkNotNullParameter(value, "value");
+
+      return switch (ButtonConverter.WhenMappings.$EnumSwitchMapping$2[value.ordinal()]) {
+         case 1 -> ButtonDeviceEnum.REMOTE_CONTROL;
+         case 2 -> ButtonDeviceEnum.BLUETOOTH1;
+         case 3 -> ButtonDeviceEnum.BLUETOOTH2;
+         case 4 -> ButtonDeviceEnum.BLUETOOTH3;
+         case 5 -> ButtonDeviceEnum.BLUETOOTH4;
+         case 6 -> ButtonDeviceEnum.BLUETOOTH5;
+         case 7 -> ButtonDeviceEnum.BLUETOOTH6;
+         case 8 -> ButtonDeviceEnum.BLUETOOTH7;
+         default -> throw new NoWhenBranchMatchedException();
+      };
+   }
+}

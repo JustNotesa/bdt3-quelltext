@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.DependencyVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.spinner.BdSpinner?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="lightTileView" styleClass="tile-container"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.light.LightTileView">
+  <BdText fx:id="txtTitle" styleClass="tile-heading"/>
+  <DependencyVBox alignment="CENTER_RIGHT" lineIndent="10" spacing="20">
+    <BdSwitch fx:id="swLightBuildIn" backgroundType="SECONDARY"/>
+    <BdDropDown fx:id="drpLightState" backgroundType="SECONDARY"/>
+    <BdSpinner fx:id="spnLightPower" editable="true" backgroundType="SECONDARY"/>
+  </DependencyVBox>
+  <BdSwitch fx:id="swIbdEnabledSetting" backgroundType="SECONDARY"/>
+  <HBox fx:id="panDisabledInfo" VBox.vgrow="NEVER" spacing="10">
+    <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--20"/>
+    <BdLabel fx:id="txtDisabledInfo" styleClass="bd-font-size--12"/>
+  </HBox>
+</VBox>

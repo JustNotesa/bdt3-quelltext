@@ -1,0 +1,152 @@
+package com.bosch.ebike.diagnostic.communication.obc.client.modelPackage;
+
+import com.squareup.moshi.Json;
+import java.util.Locale;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\b\u0086\u0001\u0018\u0000 \r2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\rB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0004J\b\u0010\u0007\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\f\u00a8\u0006\u000e",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/communication/obc/client/modelPackage/Bes2DeviceType;",
+         "",
+         "value",
+         "",
+         "(Ljava/lang/String;ILjava/lang/String;)V",
+         "getValue",
+         "()Ljava/lang/String;",
+         "toString",
+         "bui330",
+         "bui350",
+         "bdu",
+         "bbp",
+         "bas",
+         "Companion",
+         "bdp-obc-client"
+   }
+)
+public enum Bes2DeviceType {
+   @Json(name = "device-bui330")
+   bui330("device-bui330"),
+   @Json(name = "device-bui350")
+   bui350("device-bui350"),
+   @Json(name = "device-bdu")
+   bdu("device-bdu"),
+   @Json(name = "device-bbp")
+   bbp("device-bbp"),
+   @Json(name = "device-bas")
+   bas("device-bas");
+
+   @NotNull
+   public static final Bes2DeviceType.Companion Companion = new Bes2DeviceType.Companion(null);
+   @NotNull
+   private final String value;
+   private static final Bes2DeviceType[] $VALUES = $values();
+
+   Bes2DeviceType(String value) {
+      this.value = value;
+   }
+
+   @NotNull
+   public final String getValue() {
+      return this.value;
+   }
+
+   @NotNull
+   @Override
+   public String toString() {
+      return this.value;
+   }
+
+   private static final Bes2DeviceType[] $values() {
+      return new Bes2DeviceType[]{bui330, bui350, bdu, bbp, bas};
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u0012\u0010\u0003\u001a\u0004\u0018\u00010\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0001J\u0012\u0010\u0006\u001a\u0004\u0018\u00010\u00072\b\u0010\u0005\u001a\u0004\u0018\u00010\u0001\u00a8\u0006\b",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/communication/obc/client/modelPackage/Bes2DeviceType$Companion;",
+            "",
+            "()V",
+            "decode",
+            "Lcom/bosch/ebike/diagnostic/communication/obc/client/modelPackage/Bes2DeviceType;",
+            "data",
+            "encode",
+            "",
+            "bdp-obc-client"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      @Nullable
+      public final String encode(@Nullable Object data) {
+         return data instanceof Bes2DeviceType ? String.valueOf(data) : null;
+      }
+
+      @Nullable
+      public final Bes2DeviceType decode(@Nullable Object data) {
+         Object var13;
+         if (data != null) {
+            Object it = data;
+            int $i$a$$let$Bes2DeviceType$Companion$decode$1 = 0;
+            String var10000 = String.valueOf(it).toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+            String normalizedData = var10000;
+            Object[] $this$firstOrNull$iv = Bes2DeviceType.values();
+            int $i$f$firstOrNull = 0;
+            int var7 = 0;
+            int var8 = $this$firstOrNull$iv.length;
+
+            while (true) {
+               if (var7 >= var8) {
+                  var13 = null;
+                  break;
+               }
+
+               Object element$iv;
+               label26: {
+                  element$iv = $this$firstOrNull$iv[var7];
+                  Bes2DeviceType value = (Bes2DeviceType)element$iv;
+                  int $i$a$$firstOrNull$Bes2DeviceType$Companion$decode$1$1 = 0;
+                  if (it != value) {
+                     String var10001 = String.valueOf(value).toLowerCase(Locale.ROOT);
+                     Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+                     if (!Intrinsics.areEqual(normalizedData, var10001)) {
+                        var12 = false;
+                        break label26;
+                     }
+                  }
+
+                  var12 = true;
+               }
+
+               if (var12) {
+                  var13 = element$iv;
+                  break;
+               }
+
+               var7++;
+            }
+         } else {
+            var13 = null;
+         }
+
+         return (Bes2DeviceType)var13;
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+   }
+}

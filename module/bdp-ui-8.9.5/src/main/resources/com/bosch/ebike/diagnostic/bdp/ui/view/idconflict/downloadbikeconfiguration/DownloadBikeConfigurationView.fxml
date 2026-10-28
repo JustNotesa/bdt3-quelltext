@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox alignment="CENTER" spacing="20" stylesheets="@DownloadBikeConfigurationView.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.idconflict.downloadbikeconfiguration.DownloadBikeConfigurationView">
+  <VBox alignment="CENTER">
+    <ImageView fx:id="imgResolveIdConflict"/>
+  </VBox>
+
+  <VBox alignment="CENTER" spacing="10.0">
+    <BdLabel fx:id="txtWarningPermanentIdOverwriting" styleClass="bd-font-size--16"/>
+    <BdLabel fx:id="txtServiceBookTransfer" styleClass="bd-font-size--16"/>
+    <BdCallout fx:id="coServiceBookDeactivation" id="coServiceBookDeactivation" maxWidth="650"/>
+    <HBox fx:id="additionalWarningBox" spacing="8.0">
+      <BdIconView icon="ALERT_WARNING_FILLED" styleClass="bd-font-size--30"/>
+      <BdLabel fx:id="txtAdditionalWarning" styleClass="bd-font-size--16"/>
+    </HBox>
+    <BdCheckbox fx:id="chkUserAgreement" spacing="10.0"/>
+  </VBox>
+  <BdButton fx:id="btnStartTransfer" type="PRIMARY" disable="true"/>
+</VBox>

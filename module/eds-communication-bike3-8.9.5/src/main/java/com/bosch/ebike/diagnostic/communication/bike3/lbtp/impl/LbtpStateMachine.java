@@ -1,0 +1,1902 @@
+package com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl;
+
+import com.bosch.ebike.diagnostic.common.bus.BusErrorResult.NotSupported;
+import com.bosch.ebike.diagnostic.common.common.CommonFileSystem;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult.ExceptionThrown;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
+import com.bosch.ebike.diagnostic.common.common.file.Resource;
+import com.bosch.ebike.diagnostic.common.common.settings.Settings;
+import com.bosch.ebike.diagnostic.common.service.AbstractService;
+import com.bosch.ebike.diagnostic.common.service.IService;
+import com.bosch.ebike.diagnostic.communication.bike3.Bes3CommunicationSetting;
+import com.bosch.ebike.diagnostic.communication.bike3.mcsp.api.McspDataChannel;
+import com.bosch.ebike.diagnostic.communication.bike3.mcsp.api.McspService;
+import com.bosch.ebike.diagnostic.communication.bike3.usb.api.BrcService;
+import com.github.klangfarbe.statechart.Action;
+import com.github.klangfarbe.statechart.Context;
+import com.github.klangfarbe.statechart.Event;
+import com.github.klangfarbe.statechart.Parameter;
+import com.github.klangfarbe.statechart.PseudoState;
+import com.github.klangfarbe.statechart.State;
+import com.github.klangfarbe.statechart.Statechart;
+import com.github.klangfarbe.statechart.StatechartException;
+import com.github.klangfarbe.statechart.Transition;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.file.Files;
+import java.nio.file.OpenOption;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Map.Entry;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+import kotlin.Metadata;
+import kotlin.NotImplementedError;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlinbruecke.KotlinBruecke;
+import kotlinx.coroutines.flow.FlowKt;
+import kotlinx.coroutines.flow.MutableStateFlow;
+import kotlinx.coroutines.flow.StateFlow;
+import kotlinx.coroutines.flow.StateFlowKt;
+import org.apache.commons.lang3.ArrayUtils;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Singleton
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u0080\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0012\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0017\u0018\u0000 \u007f2\u00020\u0001:\u0007\u007f\u0080\u0001\u0081\u0001\u0082\u0001B'\b\u0005\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u00a2\u0006\u0002\u0010\nJ\u0010\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020=H\u0014J?\u0010>\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u0002H@0\u0019\"\u0004\b\u0000\u0010A\"\b\b\u0001\u0010@*\u0002HA2\u0006\u0010B\u001a\u0002HA2\f\u0010C\u001a\b\u0012\u0004\u0012\u0002H@0DH\u0004\u00a2\u0006\u0002\u0010EJ\u001c\u0010F\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020G0\u00192\u0006\u0010B\u001a\u00020HH\u0002J\u001c\u0010I\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020JH\u0002J\u001c\u0010K\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020LH\u0002J\b\u0010M\u001a\u00020;H\u0002J\u001a\u0010N\u001a\u00020;2\u0006\u0010O\u001a\u00020\u00182\b\u0010P\u001a\u0004\u0018\u00010/H\u0002JF\u0010Q\u001a\u00020R\"\b\b\u0000\u0010@*\u00020=\"\u0004\b\u0001\u0010S2\f\u0010C\u001a\b\u0012\u0004\u0012\u0002H@0D2\u001e\u0010T\u001a\u001a\u0012\u0004\u0012\u0002H@\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u0002HS0\u00190\u0017H\u0002Jf\u0010Q\u001a\u00020R\"\b\b\u0000\u0010@*\u00020=\"\u0004\b\u0001\u0010S2\f\u0010C\u001a\b\u0012\u0004\u0012\u0002H@0D2\u001e\u0010T\u001a\u001a\u0012\u0004\u0012\u0002H@\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u0002HS0\u00190\u00172\u001e\u0010U\u001a\u001a\u0012\u0004\u0012\u000209\u0012\u0004\u0012\u00020H\u0012\u0004\u0012\u0002HS\u0012\u0004\u0012\u00020;0VH\u0002J\u0012\u0010W\u001a\u00020X2\b\u0010Y\u001a\u0004\u0018\u00010\u0012H\u0002J\u0012\u0010Z\u001a\u00020X2\b\u0010Y\u001a\u0004\u0018\u00010\u0012H\u0002J\u000e\u0010[\u001a\b\u0012\u0004\u0012\u00020/0.H\u0002J\u0016\u0010\\\u001a\u00020;2\u0006\u0010<\u001a\u00020J2\u0006\u0010]\u001a\u00020^J\b\u0010_\u001a\u00020;H\u0014J\b\u0010`\u001a\u00020;H\u0016J\u001c\u0010a\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u00192\u0006\u0010O\u001a\u00020\u0018H\u0002J\u0012\u0010b\u001a\u00020;2\b\u0010c\u001a\u0004\u0018\u00010^H\u0002J\b\u0010d\u001a\u00020;H\u0002J\u0016\u0010e\u001a\b\u0012\u0004\u0012\u00020/0f2\b\u0010g\u001a\u0004\u0018\u00010\u001bJ\u001b\u0010e\u001a\b\u0012\u0004\u0012\u00020/0.2\u0006\u0010O\u001a\u00020\u0018H\u0000\u00a2\u0006\u0002\bhJ\u001c\u0010i\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020jH\u0002J\u001c\u0010k\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020jH\u0002J\u001c\u0010l\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020mH\u0002J.\u0010n\u001a\u00020;2\u0006\u0010o\u001a\u00020p2\n\u0010q\u001a\u00060rj\u0002`s2\u0006\u0010t\u001a\u00020?2\b\u0010B\u001a\u0004\u0018\u00010HH\u0002J\u001a\u0010u\u001a\u00020;2\u0006\u0010v\u001a\u0002092\b\u0010B\u001a\u0004\u0018\u00010HH\u0002J\u0010\u0010w\u001a\u00020;2\b\b\u0002\u0010o\u001a\u00020pJ\u001c\u0010x\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020LH\u0002J\u001e\u0010y\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\b\u0010<\u001a\u0004\u0018\u00010jH\u0002J\u001e\u0010z\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\b\u0010<\u001a\u0004\u0018\u00010mH\u0002J\u001c\u0010{\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020|H\u0002J\u0010\u0010}\u001a\u00020;2\u0006\u0010<\u001a\u00020=H\u0014J\u001c\u0010~\u001a\u000e\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020=0\u00192\u0006\u0010<\u001a\u00020JH\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001a\u0010\u000b\u001a\u00020\fX\u0084.\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0011\u001a\u00020\u00128F\u00a2\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0012X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004\u00a2\u0006\u0002\n\u0000R4\u0010\u0016\u001a\u001c\u0012\u0004\u0012\u00020\u0018\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u0019\u0018\u00010\u0017X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u001c\u0010 \u001a\u0004\u0018\u00010\u0012X\u0080\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\u0014\"\u0004\b\"\u0010#R\u000e\u0010$\u001a\u00020%X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0012\u0010&\u001a\u0004\u0018\u00010'X\u0082\u000e\u00a2\u0006\u0004\n\u0002\u0010(R\u0012\u0010)\u001a\u0004\u0018\u00010'X\u0082\u000e\u00a2\u0006\u0004\n\u0002\u0010(R\u0010\u0010*\u001a\u0004\u0018\u00010\u001bX\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u0010\u0010+\u001a\u0004\u0018\u00010\u001bX\u0082\u000e\u00a2\u0006\u0002\n\u0000R6\u0010,\u001a*\u0012\u0004\u0012\u00020\u0018\u0012\n\u0012\b\u0012\u0004\u0012\u00020/0.0-j\u0014\u0012\u0004\u0012\u00020\u0018\u0012\n\u0012\b\u0012\u0004\u0012\u00020/0.`0X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001c\u00101\u001a\u0004\u0018\u00010\u0012X\u0080\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b2\u0010\u0014\"\u0004\b3\u0010#R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0014\u00104\u001a\u000205X\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b6\u00107R\u000e\u00108\u001a\u000209X\u0082\u000e\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0083\u0001",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine;",
+         "Lcom/bosch/ebike/diagnostic/common/service/AbstractService;",
+         "fileSystem",
+         "Lcom/bosch/ebike/diagnostic/common/common/CommonFileSystem;",
+         "settings",
+         "Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;",
+         "brcService",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/usb/api/BrcService;",
+         "mcspService",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspService;",
+         "(Lcom/bosch/ebike/diagnostic/common/common/CommonFileSystem;Lcom/bosch/ebike/diagnostic/common/common/settings/Settings;Lcom/bosch/ebike/diagnostic/communication/bike3/usb/api/BrcService;Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspService;)V",
+         "channel",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspDataChannel;",
+         "getChannel",
+         "()Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspDataChannel;",
+         "setChannel",
+         "(Lcom/bosch/ebike/diagnostic/communication/bike3/mcsp/api/McspDataChannel;)V",
+         "currentState",
+         "Lcom/github/klangfarbe/statechart/State;",
+         "getCurrentState",
+         "()Lcom/github/klangfarbe/statechart/State;",
+         "errorOccurred",
+         "getResourceCallback",
+         "Lkotlin/Function1;",
+         "",
+         "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+         "Lcom/bosch/ebike/diagnostic/common/common/file/Resource;",
+         "getGetResourceCallback",
+         "()Lkotlin/jvm/functions/Function1;",
+         "setGetResourceCallback",
+         "(Lkotlin/jvm/functions/Function1;)V",
+         "idle",
+         "getIdle$eds_communication_bike3",
+         "setIdle$eds_communication_bike3",
+         "(Lcom/github/klangfarbe/statechart/State;)V",
+         "lastBrcConnect",
+         "Ljava/time/LocalDateTime;",
+         "pullSize",
+         "",
+         "Ljava/lang/Integer;",
+         "pushSize",
+         "resourceForPull",
+         "resourceForPushs",
+         "resourcePullStatuses",
+         "Ljava/util/HashMap;",
+         "Lkotlinx/coroutines/flow/MutableStateFlow;",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/EResourcePullStatus;",
+         "Lkotlin/collections/HashMap;",
+         "sendPayload",
+         "getSendPayload$eds_communication_bike3",
+         "setSendPayload$eds_communication_bike3",
+         "statechart",
+         "Lcom/github/klangfarbe/statechart/Statechart;",
+         "getStatechart",
+         "()Lcom/github/klangfarbe/statechart/Statechart;",
+         "statechartState",
+         "Lcom/github/klangfarbe/statechart/Metadata;",
+         "acceptMessage",
+         "",
+         "msg",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+         "cast",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+         "T",
+         "T1",
+         "p",
+         "clazz",
+         "Ljava/lang/Class;",
+         "(Ljava/lang/Object;Ljava/lang/Class;)Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "castParameter",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$LbtpParameter;",
+         "Lcom/github/klangfarbe/statechart/Parameter;",
+         "checkPullMessage",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Pull;",
+         "checkPushMessage",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Push;",
+         "cleanupHandles",
+         "cleanupResourceShouldBePulledCallbacks",
+         "id",
+         "lastStatusToWrite",
+         "createAction",
+         "Lcom/github/klangfarbe/statechart/Action;",
+         "R",
+         "f",
+         "fr",
+         "Lkotlin/Function3;",
+         "createErrorTransition",
+         "Lcom/github/klangfarbe/statechart/Transition;",
+         "s",
+         "createInterruptTransition",
+         "createResourceShouldBePulledCallbacks",
+         "debugOutputFiles",
+         "data",
+         "",
+         "doInit",
+         "doShutdown",
+         "getResourceById",
+         "handleUsbMessage",
+         "byteBuffer",
+         "initStateMachine",
+         "onResourceShouldBePulled",
+         "Lkotlinx/coroutines/flow/StateFlow;",
+         "resource",
+         "onResourceShouldBePulled$eds_communication_bike3",
+         "processCompleteMessagePull",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Completed;",
+         "processCompleteMessagePush",
+         "processReceivedPayload",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Payload;",
+         "publishErrorOccurred",
+         "isError",
+         "",
+         "underlyingStackTrace",
+         "Ljava/lang/Exception;",
+         "Lkotlin/Exception;",
+         "e",
+         "publishOk",
+         "m",
+         "resetStateMachine",
+         "sendAcceptAfterPush",
+         "sendCompleteMessagePull",
+         "sendCompleteMessagePush",
+         "sendErrorMessage",
+         "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Interrupt;",
+         "sendMessage",
+         "startSendingPayload",
+         "Companion",
+         "LbtpEventProvider",
+         "LbtpParameter",
+         "LbtpStatemachineState",
+         "eds-communication-bike3"
+   }
+)
+public class LbtpStateMachine extends AbstractService {
+   @NotNull
+   public static final LbtpStateMachine.Companion Companion = new LbtpStateMachine.Companion(null);
+   @NotNull
+   private final CommonFileSystem fileSystem;
+   @NotNull
+   private final Settings settings;
+   @NotNull
+   private final BrcService brcService;
+   @NotNull
+   private final McspService mcspService;
+   @Nullable
+   private Function1<? super String, ? extends Either<ErrorResult, Resource>> getResourceCallback;
+   protected McspDataChannel channel;
+   @NotNull
+   private final Statechart statechart;
+   @NotNull
+   private com.github.klangfarbe.statechart.Metadata statechartState;
+   @Nullable
+   private State errorOccurred;
+   @Nullable
+   private State idle;
+   @Nullable
+   private State sendPayload;
+   @Nullable
+   private Resource resourceForPushs;
+   @Nullable
+   private Integer pushSize;
+   @Nullable
+   private Resource resourceForPull;
+   @Nullable
+   private Integer pullSize;
+   @NotNull
+   private final HashMap<String, MutableStateFlow<EResourcePullStatus>> resourcePullStatuses;
+   @NotNull
+   private LocalDateTime lastBrcConnect;
+   private static final Logger LOGGER = LoggerFactory.getLogger(LbtpStateMachine.class);
+   @NotNull
+   private static final ByteOrder CHANNEL_BYTE_ORDER;
+   @NotNull
+   private static final Event okEvent = new LbtpStateMachine.Companion$okEvent$1();
+   @NotNull
+   private static final Event errorEvent = new LbtpStateMachine.Companion$errorEvent$1();
+
+   @Inject
+   protected LbtpStateMachine(
+      @NotNull CommonFileSystem fileSystem, @NotNull Settings settings, @NotNull BrcService brcService, @NotNull McspService mcspService
+   ) {
+      Intrinsics.checkNotNullParameter(fileSystem, "fileSystem");
+      Intrinsics.checkNotNullParameter(settings, "settings");
+      Intrinsics.checkNotNullParameter(brcService, "brcService");
+      Intrinsics.checkNotNullParameter(mcspService, "mcspService");
+      IService[] var5 = new IService[]{brcService, mcspService};
+      super(CollectionsKt.listOf(var5));
+      this.fileSystem = fileSystem;
+      this.settings = settings;
+      this.brcService = brcService;
+      this.mcspService = mcspService;
+      this.statechart = new Statechart("LbtpStateMachine", 1, true);
+      this.statechartState = new com.github.klangfarbe.statechart.Metadata();
+      this.resourcePullStatuses = new HashMap<>();
+      LocalDateTime var10001 = LocalDateTime.now();
+      Intrinsics.checkNotNullExpressionValue(var10001, "now()");
+      this.lastBrcConnect = var10001;
+   }
+
+   @Nullable
+   public final Function1<String, Either<ErrorResult, Resource>> getGetResourceCallback() {
+      return (Function1<String, Either<ErrorResult, Resource>>)this.getResourceCallback;
+   }
+
+   public final void setGetResourceCallback(@Nullable Function1<? super String, ? extends Either<ErrorResult, Resource>> $set$$$) {
+      this.getResourceCallback = $set$$$;
+   }
+
+   @NotNull
+   protected final McspDataChannel getChannel() {
+      if (this.channel != null) {
+         return this.channel;
+      }
+
+      Intrinsics.throwUninitializedPropertyAccessException("channel");
+      return null;
+   }
+
+   protected final void setChannel(@NotNull McspDataChannel $set$$$) {
+      Intrinsics.checkNotNullParameter($set$$$, "<set-?>");
+      this.channel = $set$$$;
+   }
+
+   @NotNull
+   protected final Statechart getStatechart() {
+      return this.statechart;
+   }
+
+   @Nullable
+   public final State getIdle$eds_communication_bike3() {
+      return this.idle;
+   }
+
+   public final void setIdle$eds_communication_bike3(@Nullable State $set$$$) {
+      this.idle = $set$$$;
+   }
+
+   @Nullable
+   public final State getSendPayload$eds_communication_bike3() {
+      return this.sendPayload;
+   }
+
+   public final void setSendPayload$eds_communication_bike3(@Nullable State $set$$$) {
+      this.sendPayload = $set$$$;
+   }
+
+   @Override
+   protected void doInit() {
+      FlowKt.launchIn(FlowKt.onEach(this.brcService.getBrcCount(), new LbtpStateMachine.doInit$1(this, null)), this.getScope());
+      this.initStateMachine();
+   }
+
+   private final void initStateMachine() {
+      FlowKt.launchIn(FlowKt.onEach(this.mcspService.getConnected(), new LbtpStateMachine.initStateMachine$1(this, null)), this.getScope());
+
+      try {
+         this.setChannel(this.mcspService.getLbtpChannel());
+         this.getChannel().addReceiver(this, LbtpStateMachine::initStateMachine$lambda$0);
+         PseudoState start = new PseudoState("init", this.statechart, 1);
+         this.idle = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.Idle, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState pushReceived = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.PushReceived, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState receivePayload = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ReceivePayload, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState pullReceived = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.PullReceived, this.statechart);
+         this.sendPayload = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.SendPayload, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState sendCompletePush = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.SendComplete, this.statechart);
+         LbtpStateMachine.LbtpStatemachineState waitForCompletePush = new LbtpStateMachine.LbtpStatemachineState(
+            this, "WFC1", LbtpState.WaitForComplete, this.statechart
+         );
+         LbtpStateMachine.LbtpStatemachineState waitForCompletePull = new LbtpStateMachine.LbtpStatemachineState(
+            this, "WFC2", LbtpState.WaitForComplete, this.statechart
+         );
+         this.errorOccurred = new LbtpStateMachine.LbtpStatemachineState(this, LbtpState.ErrorOccurred, this.statechart);
+         Supplier getAllStates = LbtpStateMachine::initStateMachine$lambda$1;
+         new Transition(start, this.idle);
+         new Transition(
+            this.idle,
+            pushReceived,
+            LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Push.class),
+            this.createAction(LbtpMessage.Push.class, new LbtpStateMachine.initStateMachine$3(this), new LbtpStateMachine.initStateMachine$4(this))
+         );
+         new Transition(pushReceived, receivePayload, okEvent, this.createAction(LbtpMessage.Push.class, new LbtpStateMachine.initStateMachine$5(this)));
+         new Transition(
+            receivePayload,
+            sendCompletePush,
+            LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Payload.class),
+            this.createAction(LbtpMessage.Payload.class, new LbtpStateMachine.initStateMachine$6(this), new LbtpStateMachine.initStateMachine$7(this))
+         );
+         new Transition(
+            sendCompletePush, waitForCompletePush, okEvent, this.createAction(LbtpMessage.Payload.class, new LbtpStateMachine.initStateMachine$8(this))
+         );
+         new Transition(
+            waitForCompletePush,
+            this.idle,
+            LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Completed.class),
+            this.createAction(LbtpMessage.Completed.class, new LbtpStateMachine.initStateMachine$9(this))
+         );
+         new Transition(
+            this.idle,
+            pullReceived,
+            LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Pull.class),
+            this.createAction(LbtpMessage.Pull.class, new LbtpStateMachine.initStateMachine$10(this), new LbtpStateMachine.initStateMachine$11(this))
+         );
+         new Transition(pullReceived, this.sendPayload, okEvent, this.createAction(LbtpMessage.Pull.class, new LbtpStateMachine.initStateMachine$12(this)));
+         new Transition(
+            this.sendPayload,
+            waitForCompletePull,
+            LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Completed.class),
+            this.createAction(LbtpMessage.Completed.class, new LbtpStateMachine.initStateMachine$13(this), new LbtpStateMachine.initStateMachine$14(this))
+         );
+         new Transition(waitForCompletePull, this.idle, okEvent, this.createAction(LbtpMessage.Completed.class, new LbtpStateMachine.initStateMachine$15(this)));
+         new Transition(this.errorOccurred, this.idle, this.createAction(LbtpMessage.Interrupt.class, new LbtpStateMachine.initStateMachine$16(this)));
+         new Transition(this.idle, this.idle, errorEvent);
+         ((Stream)getAllStates.get()).filter(LbtpStateMachine::initStateMachine$lambda$2).forEach(LbtpStateMachine::initStateMachine$lambda$3);
+         ((Stream)getAllStates.get()).forEach(LbtpStateMachine::initStateMachine$lambda$4);
+         this.statechart.start(this.statechartState);
+      } catch (StatechartException var9) {
+         StatechartException e = var9;
+         LOGGER.error(var9.getMessage(), var9);
+         MutableStateFlow $this$update$iv = this.get_initializationErrors();
+         int $i$f$update = 0;
+
+         Object prevValue$iv;
+         Object nextValue$iv;
+         do {
+            prevValue$iv = $this$update$iv.getValue();
+            nextValue$iv = (List)prevValue$iv;
+            int $i$a$$update$LbtpStateMachine$initStateMachine$20 = 0;
+            nextValue$iv = CollectionsKt.plus((Collection<? extends ExceptionThrown>)nextValue$iv, new ExceptionThrown(e));
+         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
+      }
+   }
+
+   @Override
+   public void doShutdown() {
+      super.doShutdown();
+      this.statechart.shutdown();
+   }
+
+   public final void resetStateMachine(boolean isError) {
+      this.publishErrorOccurred(isError, new Exception(), StatusCode.Unknown, null);
+   }
+
+   public static void resetStateMachine$default(LbtpStateMachine var0, boolean var1, int var2, Object var3) {
+      if (var3 != null) {
+         throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: resetStateMachine");
+      }
+
+      if ((var2 & 1) != 0) {
+         var1 = true;
+      }
+
+      var0.resetStateMachine(var1);
+   }
+
+   @NotNull
+   public final StateFlow<EResourcePullStatus> onResourceShouldBePulled(@Nullable Resource resource) {
+      Intrinsics.checkNotNull(resource);
+      return this.onResourceShouldBePulled$eds_communication_bike3(resource.getId());
+   }
+
+   @NotNull
+   public final MutableStateFlow<EResourcePullStatus> onResourceShouldBePulled$eds_communication_bike3(@NotNull String id) {
+      Intrinsics.checkNotNullParameter(id, "id");
+      Object var10000 = this.resourcePullStatuses.computeIfAbsent(id, LbtpStateMachine::onResourceShouldBePulled$lambda$6);
+      Intrinsics.checkNotNullExpressionValue(var10000, "resourcePullStatuses.com\u2026ouldBePulledCallbacks() }");
+      return (MutableStateFlow<EResourcePullStatus>)var10000;
+   }
+
+   private final MutableStateFlow<EResourcePullStatus> createResourceShouldBePulledCallbacks() {
+      return StateFlowKt.MutableStateFlow(EResourcePullStatus.Waiting);
+   }
+
+   private final void cleanupResourceShouldBePulledCallbacks(String id, EResourcePullStatus lastStatusToWrite) {
+      MutableStateFlow addresses = this.resourcePullStatuses.remove(id);
+      if (lastStatusToWrite != null && addresses != null) {
+         addresses.setValue(lastStatusToWrite);
+      }
+   }
+
+   private final void handleUsbMessage(byte[] byteBuffer) {
+      Optional var5;
+      if (byteBuffer != null) {
+         byte[] it = byteBuffer;
+         int $i$a$$let$LbtpStateMachine$handleUsbMessage$msg$1 = 0;
+         LbtpMessage.Companion var10000 = LbtpMessage.Companion;
+         ByteBuffer var10001 = ByteBuffer.wrap(it);
+         Intrinsics.checkNotNullExpressionValue(var10001, "wrap(it)");
+         var5 = var10000.deserializeOptional(var10001);
+      } else {
+         var5 = null;
+      }
+
+      Optional msg = var5;
+      if (msg != null ? msg.isPresent() : false) {
+         Object var6 = msg.get();
+         Intrinsics.checkNotNullExpressionValue(var6, "msg.get()");
+         this.acceptMessage((LbtpMessage)var6);
+      } else {
+         LOGGER.error("Message parsing failed! {}", byteBuffer);
+      }
+   }
+
+   protected void sendMessage(@NotNull LbtpMessage msg) {
+      Intrinsics.checkNotNullParameter(msg, "msg");
+      LOGGER.trace("Sending msg: {} ({})", msg.getType(), msg);
+      if (this.mcspService.getConnected().getValue()) {
+         this.getChannel().sendData(msg.serialize(CHANNEL_BYTE_ORDER));
+      }
+   }
+
+   protected void acceptMessage(@NotNull LbtpMessage msg) {
+      Intrinsics.checkNotNullParameter(msg, "msg");
+      Entry var2 = LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(msg);
+      Event key = (Event)var2.getKey();
+      Parameter value = (Parameter)var2.getValue();
+      LOGGER.trace("Received msg: {} ({})", key, msg);
+      this.statechart.dispatchAsynchron(this.statechartState, key, value);
+   }
+
+   @NotNull
+   protected final <T1, T extends T1> Either<StatusCode, T> cast(T1 p, @NotNull Class<T> clazz) {
+      Intrinsics.checkNotNullParameter(clazz, "clazz");
+      if (clazz.isInstance(p)) {
+         Either var3 = Either.right(clazz.cast(p));
+         Intrinsics.checkNotNullExpressionValue(var3, "right(clazz.cast(p))");
+         return var3;
+      } else {
+         LOGGER.error("Not a {}: {}", clazz.getSimpleName(), p);
+         Either var10000 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var10000, "left(StatusCode.Unknown)");
+         return var10000;
+      }
+   }
+
+   private final Either<StatusCode, LbtpStateMachine.LbtpParameter> castParameter(Parameter p) {
+      return this.cast(p, LbtpStateMachine.LbtpParameter.class);
+   }
+
+   private final void publishOk(com.github.klangfarbe.statechart.Metadata m, Parameter p) {
+      this.statechart.dispatchAsynchron(m, okEvent, p);
+   }
+
+   private final void publishErrorOccurred(boolean isError, Exception underlyingStackTrace, StatusCode e, Parameter p) {
+      if (isError) {
+         if (p instanceof LbtpStateMachine.LbtpParameter) {
+            LOGGER.error("Error: {} ({})", e.toString(), ((LbtpStateMachine.LbtpParameter)p).getMsg());
+         } else {
+            LOGGER.error("Error: {} ({})", e.toString(), p);
+         }
+
+         LOGGER.debug("At: ", new Exception());
+         LOGGER.debug("Caused by: ", underlyingStackTrace);
+      }
+
+      this.statechart.dispatchAsynchron(this.statechartState, errorEvent, new LbtpStateMachine.LbtpParameter(new LbtpMessage.Interrupt(e)));
+   }
+
+   private final <T extends LbtpMessage, R> Action createAction(
+      Class<T> clazz,
+      Function1<? super T, ? extends Either<StatusCode, R>> f,
+      Function3<? super com.github.klangfarbe.statechart.Metadata, ? super Parameter, ? super R, Unit> fr
+   ) {
+      Exception creationStackTrace = new Exception();
+      return LbtpStateMachine::createAction$lambda$12;
+   }
+
+   private final <T extends LbtpMessage, R> Action createAction(Class<T> clazz, Function1<? super T, ? extends Either<StatusCode, R>> f) {
+      return this.createAction(clazz, f, LbtpStateMachine.createAction$2.INSTANCE);
+   }
+
+   private final Either<ErrorResult, Resource> getResourceById(String id) {
+      if (this.getResourceCallback != null) {
+         Function1 it = this.getResourceCallback;
+         int $i$a$$let$LbtpStateMachine$getResourceById$1 = 0;
+         Either var10000 = (Either)it.invoke(id);
+         if (var10000 != null) {
+            return var10000;
+         }
+      }
+
+      Either var4 = Either.left(new NotSupported(null));
+      Intrinsics.checkNotNullExpressionValue(var4, "left(BusErrorResult.NotSupported(null))");
+      return var4;
+   }
+
+   private final Either<StatusCode, LbtpMessage> checkPushMessage(LbtpMessage.Push msg) {
+      Either eitherErrorResourcePath = this.getResourceById(msg.getResourceId()).orElseTry(LbtpStateMachine::checkPushMessage$lambda$14);
+      if (eitherErrorResourcePath.isLeft()) {
+         Either var3 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var3, "left(StatusCode.Unknown)");
+         return var3;
+      } else {
+         this.resourceForPushs = (Resource)eitherErrorResourcePath.getRight();
+         Either var10000 = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
+         return var10000;
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> sendAcceptAfterPush(LbtpMessage.Push msg) {
+      this.sendMessage(new LbtpMessage.Accept(0, (Object)null));
+      Either var10000 = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
+      return var10000;
+   }
+
+   private final Either<StatusCode, LbtpMessage> processReceivedPayload(LbtpMessage.Payload msg) {
+      if (this.resourceForPushs == null) {
+         Either var5 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var5, "left(StatusCode.Unknown)");
+         return var5;
+      } else {
+         Resource var10000 = this.resourceForPushs;
+         Intrinsics.checkNotNull(this.resourceForPushs);
+         ByteBuffer var10001 = ByteBuffer.wrap(msg.getData());
+         Intrinsics.checkNotNullExpressionValue(var10001, "wrap(msg.data)");
+         ErrorResult mbError = var10000.writeBuffer(var10001);
+         this.resourceForPushs = null;
+         if (mbError != null) {
+            LOGGER.error("Error in push - write: {}", mbError);
+            Either var4 = Either.left(StatusCode.Unknown);
+            Intrinsics.checkNotNullExpressionValue(var4, "left(StatusCode.Unknown)");
+            return var4;
+         } else {
+            this.pushSize = msg.getData().length;
+            Either var3 = Either.right(msg);
+            Intrinsics.checkNotNullExpressionValue(var3, "right(msg)");
+            return var3;
+         }
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> sendCompleteMessagePush(LbtpMessage.Payload msg) {
+      if (this.pushSize == null) {
+         Either var2 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var2, "left(StatusCode.Unknown)");
+         return var2;
+      } else {
+         Integer var10003 = this.pushSize;
+         Intrinsics.checkNotNull(this.pushSize);
+         this.sendMessage(new LbtpMessage.Completed(var10003, (Object)null));
+         Either var10000 = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
+         return var10000;
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> processCompleteMessagePush(LbtpMessage.Completed msg) {
+      Integer var10000 = this.pushSize;
+      int var2 = msg.getSize$pVg5ArA();
+      Either var3;
+      if (var10000 != null && var10000 == var2) {
+         var3 = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(var3, "right(msg)");
+      } else {
+         var3 = Either.left(StatusCode.SizeMissmatch);
+         Intrinsics.checkNotNullExpressionValue(var3, "{\n      Either.left(Stat\u2026Code.SizeMissmatch)\n    }");
+      }
+
+      return var3;
+   }
+
+   private final Either<StatusCode, LbtpMessage> checkPullMessage(LbtpMessage.Pull msg) {
+      MutableStateFlow notificationAddress = this.resourcePullStatuses.get(msg.getResourceId());
+      if (notificationAddress != null) {
+         notificationAddress.setValue(EResourcePullStatus.PullReceived);
+      }
+
+      Either eitherErrorResourcePath = this.getResourceById(msg.getResourceId());
+      if (eitherErrorResourcePath.isLeft()) {
+         LOGGER.error("Resource not found: {} ({})", msg.getResourceId(), ((ErrorResult)eitherErrorResourcePath.getLeft()).toString());
+         this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
+         Either var8 = Either.left(StatusCode.UnknownResource);
+         Intrinsics.checkNotNullExpressionValue(var8, "left(StatusCode.UnknownResource)");
+         return var8;
+      } else {
+         Resource mbResourcePath = (Resource)eitherErrorResourcePath.getRight();
+         if (mbResourcePath == null) {
+            LOGGER.error("Unknown resource: {}", msg.getResourceId());
+            this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
+            Either var7 = Either.left(StatusCode.UnknownResource);
+            Intrinsics.checkNotNullExpressionValue(var7, "left(StatusCode.UnknownResource)");
+            return var7;
+         } else {
+            Long size = mbResourcePath.getSize();
+            if (size != null && size >= msg.getOffset$pVg5ArA()) {
+               this.resourceForPull = mbResourcePath;
+               LOGGER.trace("check pull OK");
+               Either var6 = Either.right(msg);
+               Intrinsics.checkNotNullExpressionValue(var6, "right(msg)");
+               return var6;
+            } else {
+               LOGGER.error("Bad size: {}", size);
+               this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
+               Either var10000 = Either.left(StatusCode.UnknownResource);
+               Intrinsics.checkNotNullExpressionValue(var10000, "left(StatusCode.UnknownResource)");
+               return var10000;
+            }
+         }
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> startSendingPayload(LbtpMessage.Pull msg) {
+      MutableStateFlow notificationAddress = this.resourcePullStatuses.get(msg.getResourceId());
+      Resource var10000 = this.resourceForPull;
+      Intrinsics.checkNotNull(this.resourceForPull);
+      Long size = var10000.getSize();
+      if (size == null) {
+         Resource var10 = this.resourceForPull;
+         Intrinsics.checkNotNull(this.resourceForPull);
+         this.cleanupResourceShouldBePulledCallbacks(var10.getId(), EResourcePullStatus.OtherError);
+         LOGGER.error("size null!");
+         Either var9 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var9, "left(StatusCode.Unknown)");
+         return var9;
+      }
+
+      this.pullSize = (int)size.longValue();
+      var10000 = this.resourceForPull;
+      Intrinsics.checkNotNull(this.resourceForPull);
+      Either bufferOrError = var10000.getContents(msg.getOffset$pVg5ArA());
+      if (bufferOrError.isLeft()) {
+         LOGGER.error("error getting contents!");
+         Resource var10001 = this.resourceForPull;
+         Intrinsics.checkNotNull(this.resourceForPull);
+         this.cleanupResourceShouldBePulledCallbacks(var10001.getId(), EResourcePullStatus.ResourceNotFound);
+         Either var8 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var8, "left(StatusCode.Unknown)");
+         return var8;
+      }
+
+      byte[] data = (byte[])bufferOrError.getRight();
+      if (notificationAddress != null) {
+         notificationAddress.setValue(EResourcePullStatus.ResourceOpened);
+      }
+
+      if (notificationAddress != null) {
+         notificationAddress.setValue(EResourcePullStatus.SendingResource);
+      }
+
+      LOGGER.info("sending data with size: {} bytes", data.length);
+      LOGGER.trace("first 50 bytes: {}", Arrays.toString(ArrayUtils.subarray(data, 0, 50)));
+      Intrinsics.checkNotNullExpressionValue(data, "data");
+      this.sendMessage(new LbtpMessage.Payload(data));
+      this.debugOutputFiles(msg, data);
+      Either var7 = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(var7, "right(msg)");
+      return var7;
+   }
+
+   public final void debugOutputFiles(@NotNull LbtpMessage.Pull msg, @NotNull byte[] data) {
+      Intrinsics.checkNotNullParameter(msg, "msg");
+      Intrinsics.checkNotNullParameter(data, "data");
+      if (this.settings.get(Bes3CommunicationSetting.DebugSaveTransferredFilesToDisk)) {
+         try {
+            Path targetDir = this.fileSystem
+               .getTemp()
+               .resolve("bdpTransferredFiles")
+               .resolve(this.lastBrcConnect.format(DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss__SSSS")));
+            Files.createDirectories(targetDir);
+            Path targetFile = targetDir.resolve(KotlinBruecke.UInt_toString$impl(msg.getOffset$pVg5ArA()) + "__" + msg.getResourceId());
+            OpenOption[] var5 = new OpenOption[]{StandardOpenOption.CREATE_NEW};
+            Files.write(targetFile, data, var5);
+            LOGGER.info("DEBUG_SAVE_TRANSFERRED_FILES_TO_DISK: wrote file {}", targetFile);
+         } catch (InterruptedException e) {
+            LOGGER.warn("DEBUG_SAVE_TRANSFERRED_FILES_TO_DISK: Interrupted saving debug output", e);
+            Thread.currentThread().interrupt();
+         } catch (Exception e) {
+            LOGGER.warn("DEBUG_SAVE_TRANSFERRED_FILES_TO_DISK: Error saving debug output", e);
+         }
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> processCompleteMessagePull(LbtpMessage.Completed msg) {
+      MutableStateFlow var10000;
+      if (this.resourceForPull != null) {
+         Resource it = this.resourceForPull;
+         int $i$a$$let$LbtpStateMachine$processCompleteMessagePull$notificationAddress$1 = 0;
+         var10000 = this.resourcePullStatuses.get(it.getId());
+      } else {
+         var10000 = null;
+      }
+
+      MutableStateFlow notificationAddress = var10000;
+      Integer var6 = this.pullSize;
+      int var3 = msg.getSize$pVg5ArA();
+      if (var6 != null && var6 == var3) {
+         if (notificationAddress != null) {
+            Resource var9 = this.resourceForPull;
+            Intrinsics.checkNotNull(this.resourceForPull);
+            this.cleanupResourceShouldBePulledCallbacks(var9.getId(), EResourcePullStatus.SendComplete);
+         }
+
+         Either var8 = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(var8, "right(msg)");
+         return var8;
+      } else {
+         if (notificationAddress != null) {
+            Resource var10001 = this.resourceForPull;
+            Intrinsics.checkNotNull(this.resourceForPull);
+            this.cleanupResourceShouldBePulledCallbacks(var10001.getId(), EResourcePullStatus.ErrorInSend);
+         }
+
+         LOGGER.error("Size missmatch: {} != {}", KotlinBruecke.UInt_box$impl(msg.getSize$pVg5ArA()), this.pullSize);
+         Either var7 = Either.left(StatusCode.SizeMissmatch);
+         Intrinsics.checkNotNullExpressionValue(var7, "left(StatusCode.SizeMissmatch)");
+         return var7;
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> sendCompleteMessagePull(LbtpMessage.Completed msg) {
+      if (this.pullSize == null) {
+         LOGGER.error("Unknown size!");
+         Either var2 = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(var2, "left(StatusCode.Unknown)");
+         return var2;
+      } else {
+         Integer var10003 = this.pullSize;
+         Intrinsics.checkNotNull(this.pullSize);
+         this.sendMessage(new LbtpMessage.Completed(var10003, (Object)null));
+         this.resourceForPull = null;
+         this.pullSize = null;
+         Either var10000 = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
+         return var10000;
+      }
+   }
+
+   private final Either<StatusCode, LbtpMessage> sendErrorMessage(LbtpMessage.Interrupt msg) {
+      this.sendMessage(msg);
+      this.cleanupHandles();
+      Either var10000 = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
+      return var10000;
+   }
+
+   private final Transition createErrorTransition(State s) {
+      return new Transition(s, this.errorOccurred, errorEvent);
+   }
+
+   private final Transition createInterruptTransition(State s) {
+      return new Transition(
+         s,
+         this.idle,
+         LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(LbtpMessage.Interrupt.class),
+         this.createAction(LbtpMessage.Interrupt.class, new LbtpStateMachine.createInterruptTransition$1(this))
+      );
+   }
+
+   @NotNull
+   public final State getCurrentState() {
+      State var10000 = this.statechartState.getData(this.statechart).currentState;
+      Intrinsics.checkNotNullExpressionValue(var10000, "statechartState.getData(statechart).currentState");
+      return var10000;
+   }
+
+   private final void cleanupHandles() {
+      this.resourceForPushs = null;
+      this.pushSize = null;
+      if (this.resourceForPull != null) {
+         Resource var10000 = this.resourceForPull;
+         Intrinsics.checkNotNull(this.resourceForPull);
+         String id = var10000.getId();
+         this.cleanupResourceShouldBePulledCallbacks(id, EResourcePullStatus.OtherError);
+      }
+
+      this.resourceForPull = null;
+      this.pullSize = null;
+   }
+
+   private static final void initStateMachine$lambda$0(LbtpStateMachine this$0, byte[] byteBuffer) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      this$0.handleUsbMessage(byteBuffer);
+   }
+
+   private static final Stream initStateMachine$lambda$1(
+      LbtpStateMachine this$0,
+      LbtpStateMachine.LbtpStatemachineState $pushReceived,
+      LbtpStateMachine.LbtpStatemachineState $receivePayload,
+      LbtpStateMachine.LbtpStatemachineState $pullReceived,
+      LbtpStateMachine.LbtpStatemachineState $sendCompletePush,
+      LbtpStateMachine.LbtpStatemachineState $waitForCompletePush,
+      LbtpStateMachine.LbtpStatemachineState $waitForCompletePull
+   ) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($pushReceived, "$pushReceived");
+      Intrinsics.checkNotNullParameter($receivePayload, "$receivePayload");
+      Intrinsics.checkNotNullParameter($pullReceived, "$pullReceived");
+      Intrinsics.checkNotNullParameter($sendCompletePush, "$sendCompletePush");
+      Intrinsics.checkNotNullParameter($waitForCompletePush, "$waitForCompletePush");
+      Intrinsics.checkNotNullParameter($waitForCompletePull, "$waitForCompletePull");
+      State[] var7 = new State[]{
+         this$0.idle,
+         $pushReceived,
+         $receivePayload,
+         $pullReceived,
+         this$0.sendPayload,
+         $sendCompletePush,
+         $waitForCompletePush,
+         $waitForCompletePull,
+         this$0.errorOccurred
+      };
+      return Stream.of(var7);
+   }
+
+   private static final boolean initStateMachine$lambda$2(LbtpStateMachine this$0, State it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      return it != this$0.idle;
+   }
+
+   private static final void initStateMachine$lambda$3(LbtpStateMachine this$0, State s) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      this$0.createErrorTransition(s);
+   }
+
+   private static final void initStateMachine$lambda$4(LbtpStateMachine this$0, State s) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      this$0.createInterruptTransition(s);
+   }
+
+   private static final MutableStateFlow onResourceShouldBePulled$lambda$6(LbtpStateMachine this$0, String it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(it, "it");
+      return this$0.createResourceShouldBePulledCallbacks();
+   }
+
+   private static final Either createAction$lambda$12$lambda$8(LbtpStateMachine this$0, Class $clazz, LbtpStateMachine.LbtpParameter it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($clazz, "$clazz");
+      LbtpMessage msg = it.getMsg();
+      return this$0.cast(msg, $clazz);
+   }
+
+   private static final Either createAction$lambda$12$lambda$9(Function1 $tmp0, LbtpMessage p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (Either)$tmp0.invoke(p0);
+   }
+
+   private static final void createAction$lambda$12$lambda$10(LbtpStateMachine this$0, Exception $creationStackTrace, Parameter $p, StatusCode e) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($creationStackTrace, "$creationStackTrace");
+      Intrinsics.checkNotNullParameter($p, "$p");
+      Intrinsics.checkNotNullParameter(e, "e");
+      this$0.publishErrorOccurred(true, $creationStackTrace, e, $p);
+   }
+
+   private static final void createAction$lambda$12$lambda$11(Function3 $fr, com.github.klangfarbe.statechart.Metadata $m, Parameter $p, Object r) {
+      Intrinsics.checkNotNullParameter($fr, "$fr");
+      Intrinsics.checkNotNullParameter($m, "$m");
+      Intrinsics.checkNotNullParameter($p, "$p");
+      $fr.invoke($m, $p, r);
+   }
+
+   private static final void createAction$lambda$12(
+      LbtpStateMachine this$0,
+      Function1 $f,
+      Class $clazz,
+      Exception $creationStackTrace,
+      Function3 $fr,
+      com.github.klangfarbe.statechart.Metadata m,
+      Parameter p
+   ) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($f, "$f");
+      Intrinsics.checkNotNullParameter($clazz, "$clazz");
+      Intrinsics.checkNotNullParameter($creationStackTrace, "$creationStackTrace");
+      Intrinsics.checkNotNullParameter($fr, "$fr");
+      Intrinsics.checkNotNullParameter(m, "m");
+      Intrinsics.checkNotNullParameter(p, "p");
+      this$0.castParameter(p)
+         .andThen(LbtpStateMachine::createAction$lambda$12$lambda$8)
+         .andThen(LbtpStateMachine::createAction$lambda$12$lambda$9)
+         .handle(LbtpStateMachine::createAction$lambda$12$lambda$10, LbtpStateMachine::createAction$lambda$12$lambda$11);
+   }
+
+   private static final Either checkPushMessage$lambda$14() {
+      String var0 = "create resource here";
+      throw new NotImplementedError("An operation is not implemented: " + var0);
+   }
+
+   public static final Logger access$getLOGGER$cp() {
+      return LOGGER;
+   }
+
+   public static final void access$setLastBrcConnect$p(LbtpStateMachine $this, LocalDateTime $set$$$) {
+      $this.lastBrcConnect = $set$$$;
+   }
+
+   public static final Either access$checkPushMessage(LbtpStateMachine $this, LbtpMessage.Push msg) {
+      return $this.checkPushMessage(msg);
+   }
+
+   public static final void access$publishOk(LbtpStateMachine $this, com.github.klangfarbe.statechart.Metadata m, Parameter p) {
+      $this.publishOk(m, p);
+   }
+
+   public static final Either access$sendAcceptAfterPush(LbtpStateMachine $this, LbtpMessage.Push msg) {
+      return $this.sendAcceptAfterPush(msg);
+   }
+
+   public static final Either access$processReceivedPayload(LbtpStateMachine $this, LbtpMessage.Payload msg) {
+      return $this.processReceivedPayload(msg);
+   }
+
+   public static final Either access$sendCompleteMessagePush(LbtpStateMachine $this, LbtpMessage.Payload msg) {
+      return $this.sendCompleteMessagePush(msg);
+   }
+
+   public static final Either access$processCompleteMessagePush(LbtpStateMachine $this, LbtpMessage.Completed msg) {
+      return $this.processCompleteMessagePush(msg);
+   }
+
+   public static final Either access$checkPullMessage(LbtpStateMachine $this, LbtpMessage.Pull msg) {
+      return $this.checkPullMessage(msg);
+   }
+
+   public static final Either access$startSendingPayload(LbtpStateMachine $this, LbtpMessage.Pull msg) {
+      return $this.startSendingPayload(msg);
+   }
+
+   public static final Either access$processCompleteMessagePull(LbtpStateMachine $this, LbtpMessage.Completed msg) {
+      return $this.processCompleteMessagePull(msg);
+   }
+
+   public static final Either access$sendCompleteMessagePull(LbtpStateMachine $this, LbtpMessage.Completed msg) {
+      return $this.sendCompleteMessagePull(msg);
+   }
+
+   public static final Either access$sendErrorMessage(LbtpStateMachine $this, LbtpMessage.Interrupt msg) {
+      return $this.sendErrorMessage(msg);
+   }
+
+   public static final void access$cleanupHandles(LbtpStateMachine $this) {
+      $this.cleanupHandles();
+   }
+
+   public static final ByteOrder access$getCHANNEL_BYTE_ORDER$cp() {
+      return CHANNEL_BYTE_ORDER;
+   }
+
+   public static final Event access$getOkEvent$cp() {
+      return okEvent;
+   }
+
+   public static final Event access$getErrorEvent$cp() {
+      return errorEvent;
+   }
+
+   static {
+      ByteOrder var10000 = ByteOrder.BIG_ENDIAN;
+      Intrinsics.checkNotNullExpressionValue(ByteOrder.BIG_ENDIAN, "BIG_ENDIAN");
+      CHANNEL_BYTE_ORDER = var10000;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u0011\u0010\u0003\u001a\u00020\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0016\u0010\u0007\u001a\n \t*\u0004\u0018\u00010\b0\bX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\u000bX\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u00020\u000bX\u0084\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\r\u00a8\u0006\u0010",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$Companion;",
+            "",
+            "()V",
+            "CHANNEL_BYTE_ORDER",
+            "Ljava/nio/ByteOrder;",
+            "getCHANNEL_BYTE_ORDER",
+            "()Ljava/nio/ByteOrder;",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "kotlin.jvm.PlatformType",
+            "errorEvent",
+            "Lcom/github/klangfarbe/statechart/Event;",
+            "getErrorEvent",
+            "()Lcom/github/klangfarbe/statechart/Event;",
+            "okEvent",
+            "getOkEvent",
+            "eds-communication-bike3"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      @NotNull
+      public final ByteOrder getCHANNEL_BYTE_ORDER() {
+         return LbtpStateMachine.access$getCHANNEL_BYTE_ORDER$cp();
+      }
+
+      @NotNull
+      protected final Event getOkEvent() {
+         return LbtpStateMachine.access$getOkEvent$cp();
+      }
+
+      @NotNull
+      protected final Event getErrorEvent() {
+         return LbtpStateMachine.access$getErrorEvent$cp();
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001\u00a8\u0006\u0002",
+      d2 = {
+            "com/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$Companion$errorEvent$1",
+            "Lcom/github/klangfarbe/statechart/Event;",
+            "eds-communication-bike3"
+      }
+   )
+   public static final class Companion$errorEvent$1 extends Event {
+      Companion$errorEvent$1() {
+         super("Error");
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001\u00a8\u0006\u0002",
+      d2 = {
+            "com/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$Companion$okEvent$1",
+            "Lcom/github/klangfarbe/statechart/Event;",
+            "eds-communication-bike3"
+      }
+   )
+   public static final class Companion$okEvent$1 extends Event {
+      Companion$okEvent$1() {
+         super("Ok");
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010&\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u00c0\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u000e0\r2\u0006\u0010\u000f\u001a\u00020\u0006J\u0016\u0010\f\u001a\u00020\u00072\u000e\u0010\u0010\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060\u0005R.\u0010\u0003\u001a\u0016\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00020\u00060\u0005\u0012\u0004\u0012\u00020\u00070\u0004X\u0080\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b\u00a8\u0006\u0011",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$LbtpEventProvider;",
+            "",
+            "()V",
+            "events",
+            "",
+            "Ljava/lang/Class;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "Lcom/github/klangfarbe/statechart/Event;",
+            "getEvents$eds_communication_bike3",
+            "()Ljava/util/Map;",
+            "setEvents$eds_communication_bike3",
+            "(Ljava/util/Map;)V",
+            "getEvent",
+            "",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "message",
+            "forMessage",
+            "eds-communication-bike3"
+      }
+   )
+   public static final class LbtpEventProvider {
+      @NotNull
+      public static final LbtpStateMachine.LbtpEventProvider INSTANCE = new LbtpStateMachine.LbtpEventProvider();
+      @NotNull
+      private static Map<Class<? extends LbtpMessage>, Event> events = new HashMap<>();
+
+      private LbtpEventProvider() {
+      }
+
+      @NotNull
+      public final Map<Class<? extends LbtpMessage>, Event> getEvents$eds_communication_bike3() {
+         return events;
+      }
+
+      public final void setEvents$eds_communication_bike3(@NotNull Map<Class<? extends LbtpMessage>, Event> $set$$$) {
+         Intrinsics.checkNotNullParameter($set$$$, "<set-?>");
+         events = $set$$$;
+      }
+
+      @NotNull
+      public final Event getEvent(@NotNull Class<? extends LbtpMessage> forMessage) {
+         Intrinsics.checkNotNullParameter(forMessage, "forMessage");
+         Object var10000 = events.computeIfAbsent(forMessage, LbtpStateMachine.LbtpEventProvider::getEvent$lambda$0);
+         Intrinsics.checkNotNullExpressionValue(var10000, "events.computeIfAbsent(f\u2026canonicalName) {}\n      }");
+         return (Event)var10000;
+      }
+
+      @NotNull
+      public final Entry<Event, Parameter> getEvent(@NotNull LbtpMessage message) {
+         Intrinsics.checkNotNullParameter(message, "message");
+         Entry var10000 = Map.entry(this.getEvent((Class<? extends LbtpMessage>)message.getClass()), new LbtpStateMachine.LbtpParameter(message));
+         Intrinsics.checkNotNullExpressionValue(var10000, "entry(getEvent(message.j\u2026, LbtpParameter(message))");
+         return var10000;
+      }
+
+      private static final Event getEvent$lambda$0(Class $forMessage, Class it) {
+         Intrinsics.checkNotNullParameter($forMessage, "$forMessage");
+         Intrinsics.checkNotNullParameter(it, "it");
+         String var2 = $forMessage.getCanonicalName();
+         return new LbtpStateMachine.LbtpEventProvider.getEvent$1$1(var2);
+      }
+
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 1,
+         xi = 48,
+         d1 = "\u0000\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001\u00a8\u0006\u0002",
+         d2 = {
+               "com/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$LbtpEventProvider$getEvent$1$1",
+               "Lcom/github/klangfarbe/statechart/Event;",
+               "eds-communication-bike3"
+         }
+      )
+      public static final class getEvent$1$1 extends Event {
+         getEvent$1$1(String $super_call_param$1) {
+            super($super_call_param$1);
+         }
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006\u00a8\u0006\u0007",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$LbtpParameter;",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "(Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;)V",
+            "getMsg",
+            "()Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "eds-communication-bike3"
+      }
+   )
+   public static final class LbtpParameter extends Parameter {
+      @NotNull
+      private final LbtpMessage msg;
+
+      public LbtpParameter(@NotNull LbtpMessage msg) {
+         super();
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         this.msg = msg;
+      }
+
+      @NotNull
+      public final LbtpMessage getMsg() {
+         return this.msg;
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0019\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u00a2\u0006\u0002\u0010\u0006B!\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u00a2\u0006\u0002\u0010\tR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\n",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine$LbtpStatemachineState;",
+            "Lcom/github/klangfarbe/statechart/State;",
+            "lbtpState",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpState;",
+            "parent",
+            "Lcom/github/klangfarbe/statechart/Context;",
+            "(Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine;Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpState;Lcom/github/klangfarbe/statechart/Context;)V",
+            "name",
+            "",
+            "(Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpStateMachine;Ljava/lang/String;Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpState;Lcom/github/klangfarbe/statechart/Context;)V",
+            "eds-communication-bike3"
+      }
+   )
+   public final class LbtpStatemachineState extends State {
+      @NotNull
+      private final LbtpState lbtpState;
+      final LbtpStateMachine this$0;
+
+      public LbtpStatemachineState(@Nullable LbtpStateMachine this$0, @NotNull String name, @Nullable LbtpState lbtpState, Context parent) {
+         super(name, parent);
+         Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
+         this.this$0 = this$0;
+         this.lbtpState = lbtpState;
+         this.setEntryAction(LbtpStateMachine.LbtpStatemachineState::_init_$lambda$0);
+      }
+
+      public LbtpStatemachineState(@NotNull LbtpStateMachine this$0, @Nullable LbtpState lbtpState, Context parent) {
+         this(this$0, lbtpState.name(), lbtpState, parent);
+         Intrinsics.checkNotNullParameter(lbtpState, "lbtpState");
+      }
+
+      private static final void _init_$lambda$0(LbtpStateMachine.LbtpStatemachineState this$0, com.github.klangfarbe.statechart.Metadata var1, Parameter var2) {
+         Intrinsics.checkNotNullParameter(this$0, "this$0");
+         LbtpStateMachine.access$getLOGGER$cp().info("Entered state: {}", this$0.lbtpState);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\u0004\b\u0001\u0010\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u0002H\u0004H\n\u00a2\u0006\u0004\b\n\u0010\u000b",
+      d2 = {
+            "<anonymous>",
+            "",
+            "T",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "R",
+            "<anonymous parameter 0>",
+            "Lcom/github/klangfarbe/statechart/Metadata;",
+            "<anonymous parameter 1>",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "<anonymous parameter 2>",
+            "invoke",
+            "(Lcom/github/klangfarbe/statechart/Metadata;Lcom/github/klangfarbe/statechart/Parameter;Ljava/lang/Object;)V"
+      }
+   )
+   static final class createAction$2<R> extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, R, Unit> {
+      public static final LbtpStateMachine.createAction$2 INSTANCE = new LbtpStateMachine.createAction$2();
+
+      createAction$2() {
+         super(3);
+      }
+
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata var1, @NotNull Parameter var2, R var3) {
+         Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
+         Intrinsics.checkNotNullParameter(var2, "<anonymous parameter 1>");
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0016\u0012\u0004\u0012\u00020\u0002\u0012\f\u0012\n \u0004*\u0004\u0018\u00010\u00030\u00030\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\n\u00a2\u0006\u0002\b\u0007",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "",
+            "kotlin.jvm.PlatformType",
+            "<name for destructuring parameter 0>",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Interrupt;",
+            "invoke"
+      }
+   )
+   static final class createInterruptTransition$1 extends Lambda implements Function1<LbtpMessage.Interrupt, Either<StatusCode, Unit>> {
+      final LbtpStateMachine this$0;
+
+      createInterruptTransition$1(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, Unit> invoke(@NotNull LbtpMessage.Interrupt var1) {
+         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
+         StatusCode statusCode = var1.component1();
+         LbtpStateMachine.access$getLOGGER$cp().error("Transmission interrupted! {}", statusCode.name());
+         LbtpStateMachine.access$cleanupHandles(this.this$0);
+         if (this.this$0.getCurrentState() == this.this$0.getSendPayload$eds_communication_bike3()) {
+            LbtpStateMachine.access$getLOGGER$cp().info("Cancelling running transfer...");
+            this.this$0.getChannel().cancelCurrentTransferByTruncating();
+         }
+
+         Either var10000 = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
+         return var10000;
+      }
+   }
+
+   @DebugMetadata(
+      f = "LbtpStateMachine.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpStateMachine$doInit$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
+      d2 = {"<anonymous>", "", "e", ""}
+   )
+   static final class doInit$1 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+      int label;
+      int I$0;
+      final LbtpStateMachine this$0;
+
+      doInit$1(LbtpStateMachine $receiver, Continuation<? super LbtpStateMachine.doInit$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               int e = this.I$0;
+               if (e != 1) {
+                  LbtpStateMachine.access$getLOGGER$cp().info("Resetting state machine due to disconnect");
+                  this.this$0.resetStateMachine(false);
+               }
+
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         LbtpStateMachine.doInit$1 var3 = new LbtpStateMachine.doInit$1(this.this$0, $completion);
+         var3.I$0 = ((Number)value).intValue();
+         return var3;
+      }
+
+      @Nullable
+      public final Object invoke(int p1, @Nullable Continuation<? super Unit> p2) {
+         return ((LbtpStateMachine.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "LbtpStateMachine.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpStateMachine$initStateMachine$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
+      d2 = {"<anonymous>", "", "connected", ""}
+   )
+   static final class initStateMachine$1 extends SuspendLambda implements Function2<Boolean, Continuation<? super Unit>, Object> {
+      int label;
+      boolean Z$0;
+      final LbtpStateMachine this$0;
+
+      initStateMachine$1(LbtpStateMachine $receiver, Continuation<? super LbtpStateMachine.initStateMachine$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               boolean connected = this.Z$0;
+               if (!connected) {
+                  LbtpStateMachine.access$getLOGGER$cp().info("Resetting state machine due to mcsp disconnect");
+                  this.this$0.resetStateMachine(false);
+               } else {
+                  LbtpStateMachine var10000 = this.this$0;
+                  LocalDateTime var10001 = LocalDateTime.now();
+                  Intrinsics.checkNotNullExpressionValue(var10001, "now()");
+                  LbtpStateMachine.access$setLastBrcConnect$p(var10000, var10001);
+               }
+
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         LbtpStateMachine.initStateMachine$1 var3 = new LbtpStateMachine.initStateMachine$1(this.this$0, $completion);
+         var3.Z$0 = (Boolean)value;
+         return var3;
+      }
+
+      @Nullable
+      public final Object invoke(boolean p1, @Nullable Continuation<? super Unit> p2) {
+         return ((LbtpStateMachine.initStateMachine$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Pull;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$10 extends Lambda implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$10(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Pull msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$checkPullMessage(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "",
+            "m",
+            "Lcom/github/klangfarbe/statechart/Metadata;",
+            "p",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "<anonymous parameter 2>",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$11 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$11(LbtpStateMachine $receiver) {
+         super(3);
+         this.this$0 = $receiver;
+      }
+
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+         Intrinsics.checkNotNullParameter(m, "m");
+         Intrinsics.checkNotNullParameter(p, "p");
+         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Pull;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$12 extends Lambda implements Function1<LbtpMessage.Pull, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$12(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Pull msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$startSendingPayload(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Completed;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$13 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$13(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Completed msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$processCompleteMessagePull(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "",
+            "m",
+            "Lcom/github/klangfarbe/statechart/Metadata;",
+            "p",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "<anonymous parameter 2>",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$14 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$14(LbtpStateMachine $receiver) {
+         super(3);
+         this.this$0 = $receiver;
+      }
+
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+         Intrinsics.checkNotNullParameter(m, "m");
+         Intrinsics.checkNotNullParameter(p, "p");
+         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Completed;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$15 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$15(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@Nullable LbtpMessage.Completed msg) {
+         return LbtpStateMachine.access$sendCompleteMessagePull(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Interrupt;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$16 extends Lambda implements Function1<LbtpMessage.Interrupt, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$16(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Interrupt msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$sendErrorMessage(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Push;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$3 extends Lambda implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$3(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Push msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$checkPushMessage(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "",
+            "m",
+            "Lcom/github/klangfarbe/statechart/Metadata;",
+            "p",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "<anonymous parameter 2>",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$4 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$4(LbtpStateMachine $receiver) {
+         super(3);
+         this.this$0 = $receiver;
+      }
+
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+         Intrinsics.checkNotNullParameter(m, "m");
+         Intrinsics.checkNotNullParameter(p, "p");
+         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Push;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$5 extends Lambda implements Function1<LbtpMessage.Push, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$5(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Push msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$sendAcceptAfterPush(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Payload;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$6 extends Lambda implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$6(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Payload msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$processReceivedPayload(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "",
+            "m",
+            "Lcom/github/klangfarbe/statechart/Metadata;",
+            "p",
+            "Lcom/github/klangfarbe/statechart/Parameter;",
+            "<anonymous parameter 2>",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$7 extends Lambda implements Function3<com.github.klangfarbe.statechart.Metadata, Parameter, LbtpMessage, Unit> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$7(LbtpStateMachine $receiver) {
+         super(3);
+         this.this$0 = $receiver;
+      }
+
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+         Intrinsics.checkNotNullParameter(m, "m");
+         Intrinsics.checkNotNullParameter(p, "p");
+         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         LbtpStateMachine.access$publishOk(this.this$0, m, p);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Payload;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$8 extends Lambda implements Function1<LbtpMessage.Payload, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$8(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@Nullable LbtpMessage.Payload msg) {
+         return LbtpStateMachine.access$sendCompleteMessagePush(this.this$0, msg);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\n\u00a2\u0006\u0002\b\u0006",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/StatusCode;",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage;",
+            "msg",
+            "Lcom/bosch/ebike/diagnostic/communication/bike3/lbtp/impl/LbtpMessage$Completed;",
+            "invoke"
+      }
+   )
+   static final class initStateMachine$9 extends Lambda implements Function1<LbtpMessage.Completed, Either<StatusCode, LbtpMessage>> {
+      final LbtpStateMachine this$0;
+
+      initStateMachine$9(LbtpStateMachine $receiver) {
+         super(1);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Either<StatusCode, LbtpMessage> invoke(@NotNull LbtpMessage.Completed msg) {
+         Intrinsics.checkNotNullParameter(msg, "msg");
+         return LbtpStateMachine.access$processCompleteMessagePush(this.this$0, msg);
+      }
+   }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="bctComponentPanelView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      styleClass="bd-spacing--module" alignment="TOP_CENTER" stylesheets="@/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctComponentPanelView">
+  <padding>
+    <Insets right="25" left="25" bottom="25"/>
+  </padding>
+  <VBox fx:id="panTileView" styleClass="bd-spacing--module-section"/>
+
+  <VBox fx:id="bctActionOutcome" styleClass="bd-spacing--module-section">
+    <Separator/>
+    <BdText fx:id="bctActionOutcomeHeading" styleClass="bd-font-size--module-section-heading"/>
+  </VBox>
+
+  <VBox fx:id="panBctProblemView" styleClass="bd-spacing--module-section">
+    <Separator/>
+  </VBox>
+
+  <VBox fx:id="bctPanDetailsView" styleClass="bd-spacing--module-section">
+    <Separator/>
+    <BdText fx:id="txtBctDetails" styleClass="bd-font-size--module-section-heading"/>
+    <BdStackPane fx:id="bctComponentDetailsViewPane"/>
+  </VBox>
+
+  <VBox fx:id="lastBctActionOutcome" styleClass="bd-spacing--module-section">
+    <Separator/>
+    <BdText fx:id="lastBctActionOutcomeHeading" styleClass="bd-font-size--module-section-heading"/>
+  </VBox>
+
+  <VBox fx:id="bbpGuarantee" styleClass="bd-spacing--module-section">
+    <Separator/>
+  </VBox>
+
+  <VBox fx:id="panBctReports">
+    <padding>
+      <Insets top="50"/>
+    </padding>
+
+    <HBox fx:id="panReportButtons" spacing="30" alignment="CENTER_LEFT">
+      <BdButton fx:id="btnCustomerReport"/>
+      <BdButton fx:id="btnExtendedReport"/>
+    </HBox>
+    <BdStackPane fx:id="panReportPreview"/>
+  </VBox>
+</VBox>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser.ProductionPopupWrapperView"
+            fx:id="panProductionPopupWrapperView"
+            stylesheets="@/css/main.css, @/com/bosch/ebike/diagnostic/bdp/ui/view/biketransfer/bes3/Bes3BikeTransferView.css"
+            style="-fx-background-color: bd-color--gray-95;">
+  <Pane fx:id="headingBanner" styleClass="bd-bike-transfer-view--heading-banner" AnchorPane.leftAnchor="0"
+        AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" prefHeight="64.0"/>
+  <HBox alignment="CENTER_LEFT" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0"
+        prefHeight="64.0">
+    <BdIconView fx:id="icoHeading" icon="BICYCLE_E_ARROWS_TOWARDS">
+      <styleClass>
+        <String fx:value="bd-font-size--38"/>
+        <String fx:value="bd-bike-transfer-view--heading-icon"/>
+      </styleClass>
+      <HBox.margin>
+        <Insets left="30"/>
+      </HBox.margin>
+    </BdIconView>
+    <BdText fx:id="txtHeading"
+            styleClass="bd-font-weight--light, bd-font-size--22, bd-bike-transfer-view--heading-text">
+      <HBox.margin>
+        <Insets left="10.0"/>
+      </HBox.margin>
+    </BdText>
+  </HBox>
+  <BdIconView fx:id="icoClose" icon="CLOSE" styleClass="bd-font-size--20"
+              style="-fx-fill: bd-color--white;-fx-cursor: hand"
+              AnchorPane.topAnchor="20.0" AnchorPane.rightAnchor="20.0"/>
+</AnchorPane>

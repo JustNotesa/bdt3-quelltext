@@ -1,0 +1,165 @@
+/*
+ * Copyright 2019 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+.configuration-tree-view {
+  -fx-padding: 0;
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-min-width: 10;
+}
+
+.configuration-tree-cell {
+  -fx-padding: 0;
+  -fx-border-insets: 0;
+  -fx-graphic-text-gap: 0;
+  -fx-background-insets: 0;
+  -fx-border-width: 0;
+}
+
+.configuration-tree-cell--elements {
+  -fx-alignment: CENTER_LEFT;
+  -fx-pref-height: 35;
+  -fx-max-height: 35;
+  -fx-spacing: 10;
+}
+
+/* arrow icon configuration */
+.configuration-tree-cell .configuration-tree-cell--arrow-icon {
+  -fx-font-size: 18;
+  -fx-fill: bd-color--black;
+  -bd-icon: FORWARD_RIGHT;
+}
+
+.configuration-tree-cell:expanded .configuration-tree-cell--arrow-icon {
+  -bd-icon: DOWN;
+}
+
+.configuration-tree-cell:leaf .configuration-tree-cell--arrow-icon {
+  -bd-icon: EMPTY;
+}
+
+.configuration-tree-cell:filter .configuration-tree-cell--arrow-icon,
+.configuration-tree-cell:empty .configuration-tree-cell--arrow-icon {
+  -bd-icon: null;
+}
+
+/* type icon configuration */
+.configuration-tree-cell .configuration-tree-cell--type-icon {
+  -fx-font-size: 24;
+  -bd-icon: null;
+  -fx-fill: bd-color--black;
+}
+
+.configuration-tree-cell:release-set .configuration-tree-cell--type-icon {
+  -bd-icon: TOOLBOX;
+}
+
+.configuration-tree-cell:folder .configuration-tree-cell--type-icon {
+  -bd-icon: FOLDER;
+}
+
+.configuration-tree-cell .configuration-tree-cell--label {
+  -fx-font-size: 14;
+  -fx-alignment: CENTER_LEFT;
+  -fx-fill: bd-color--black;
+}
+
+.configuration-tree-cell .configuration-tree-cell--edit-field {
+  -fx-alignment: CENTER_LEFT;
+  -fx-min-height: 35;
+  -fx-pref-height: 35;
+  -fx-max-height: 35;
+  -fx-border-width: 0;
+}
+
+.configuration-tree-cell .configuration-tree-cell--edit-field .inputField {
+  -fx-font-size: 14;
+  -fx-fill: bd-color--white;
+}
+
+.configuration-tree-cell:filter .configuration-tree-cell--label {
+  -fx-font-size: 18;
+}
+
+.configuration-tree-cell:brand {
+  -fx-pref-height: 50;
+  -fx-background-insets: 15 0 0 0;
+  -fx-alignment: BOTTOM_LEFT;
+}
+
+.configuration-tree-cell:brand .configuration-tree-cell--label {
+  -fx-font-size: 18;
+  -fx-fill: bd-color--blue-50;
+}
+
+.configuration-tree-cell:hover {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.configuration-tree-cell:selected {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.configuration-tree-cell:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+.configuration-tree-cell:selected .configuration-tree-cell--element {
+  -fx-fill: bd-color--white;
+}
+
+.unfocused .configuration-tree-cell:selected {
+  -fx-background-color: bd-color--gray-80;
+}
+
+.unfocused .configuration-tree-cell:selected .configuration-tree-cell--element {
+  -fx-fill: bd-color--black;
+}
+
+.configuration-tree-cell:renaming .configuration-tree-cell--edit-field {
+  -fx-padding: 0 0 0 -1;
+  -fx-background-insets: 0 0 0 -5;
+  -fx-background-color: bd-color--blue-90;
+}
+
+.configuration-tree-cell:renaming .configuration-tree-cell--edit-field .textAndStatus {
+  -fx-padding: 0 16 0 0;
+}
+
+.configuration-tree-cell:renaming .configuration-tree-cell--edit-field .inputField {
+  -fx-text-fill: bd-color--black;
+}
+
+.configuration-tree-cell:disabled {
+  -fx-background-color: transparent;
+}
+
+.configuration-tree-cell:disabled .configuration-tree-cell--element {
+  -fx-fill: bd-color--gray-70;
+}
+
+.configuration-tree-cell:clipped:selected {
+  -fx-background-color: bd-color--gray-90;
+}
+
+.configuration-tree-cell:clipped .configuration-tree-cell--element {
+  -fx-fill: bd-color--gray-70;
+}
+
+.configuration-tree-cell:empty {
+  -fx-background-color: transparent;
+}
+
+.configuration-tree-cell .tree-disclosure-node {
+  -fx-padding: 0;
+  -fx-min-width: 20;
+  -fx-pref-width: 20;
+  -fx-max-width: 20;
+}

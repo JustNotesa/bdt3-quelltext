@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox stylesheets="@/css/main.css, @StatusAreaView.css" styleClass="status-area"
+      xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.statusarea.StatusAreaView"
+      fx:id="statusAreaBox">
+  <children>
+    <ScrollPane hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+      <content>
+        <VBox styleClass="wrapper" fx:id="wrapper" id="listCompactView" prefWidth="260" maxWidth="260">
+          <children>
+            <BdButton fx:id="btnBack" backgroundType="SECONDARY" type="TERTIARY" stylesheets="@/css/backbutton.css"
+                      icon="BACK_LEFT_DOUBLE"></BdButton>
+            <HBox
+              styleClass="statusarea-header-container">
+              <children>
+                <BdText fx:id="boschComponentsHeader" id="txtHeaderBoschComponents"
+                        styleClass="statusarea-header, bd-font-size--16"
+                        text="bosch components"/>
+              </children>
+            </HBox>
+            <VBox fx:id="boschComponents" id="listBoschComponents" spacing="6">
+            </VBox>
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </children>
+</VBox>

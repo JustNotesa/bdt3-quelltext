@@ -1,0 +1,15 @@
+
+.bd-simple-popup {
+  -fx-pref-width: 550;
+  -fx-alignment: CENTER;
+  /* -fx-padding: 0; */
+  -fx-background-color: bd-color--primary-background;
+}
+
+.bd-simple-popup.bd-bg--secondary {
+  -fx-background-color: bd-color--secondary-background;
+}
+
+.bd-simple-popup .popup-agreement-checkbox {
+  -fx-padding: 0;
+}

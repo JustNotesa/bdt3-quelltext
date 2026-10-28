@@ -1,0 +1,144 @@
+* {
+  bd-box--height: 24px;
+  bd-mark--height: 14px;
+}
+
+.bd-checkbox {
+  -fx-text-alignment: left;
+  -fx-padding: 12px 0px 12px 0px;
+}
+
+.bd-checkbox .bd-checkbox-box {
+  -fx-opacity: 1.0;
+  -fx-min-height: bd-box--height;
+  -fx-pref-height: bd-box--height;
+  -fx-max-height: bd-box--height;
+  -fx-min-width: bd-box--height;
+  -fx-pref-width: bd-box--height;
+  -fx-max-width: bd-box--height;
+  -fx-background-radius: 0;
+}
+
+.bd-checkbox .box {
+  -fx-opacity: 1.0;
+  -fx-min-height: bd-box--height;
+  -fx-pref-height: bd-box--height;
+  -fx-max-height: bd-box--height;
+  -fx-min-width: bd-box--height;
+  -fx-pref-width: bd-box--height;
+  -fx-max-width: bd-box--height;
+  -fx-background-radius: 0;
+  -fx-background-color: transparent;
+}
+
+.bd-checkbox .mark {
+  -fx-opacity: 1.0;
+  -fx-shape: "M151.3,69,80,139.6,38.7,99,49,88.8l31,31.1,62-60.1Z";
+  -fx-pref-width: bd-mark--height;
+  -fx-min-width: bd-mark--height;
+  -fx-max-width: bd-mark--height;
+  -fx-pref-height: bd-mark--height;
+  -fx-min-height: bd-mark--height;
+  -fx-max-height: bd-mark--height;
+  -fx-alignment: CENTER;
+}
+
+
+.bd-checkbox .bd-checkbox-label {
+  -fx-font-size: 16px;
+  -fx-alignment: TOP_LEFT;
+}
+
+/* DEFAULT - mark */
+.bd-checkbox .bd-checkbox-box:selected .mark,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:selected .mark {
+  -fx-background-color: bd-color--white;
+}
+
+/* DEFAULT - box */
+/* not selected */
+.bd-checkbox .bd-checkbox-box {
+  -fx-background-color: bd-color--gray-60;
+}
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box {
+  -fx-background-color: bd-color--gray-55;
+}
+/* selected */
+.bd-checkbox .bd-checkbox-box:selected,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:selected {
+  -fx-background-color: bd-color--blue-50;
+}
+
+
+/* HOVERED, FOCUSED - box */
+/* not selected */
+.bd-checkbox .bd-checkbox-box:hover,
+.bd-checkbox .bd-checkbox-box:focused {
+  -fx-background-color: bd-color--gray-50;
+}
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:hover,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:focused {
+  -fx-background-color: bd-color--gray-45;
+}
+/* selected */
+.bd-checkbox .bd-checkbox-box:selected:hover,
+.bd-checkbox .bd-checkbox-box:selected:focused,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:selected:hover,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:selected:focused {
+  -fx-background-color: bd-color--blue-40;
+}
+
+/* PRESSED - box */
+/* not selected */
+.bd-checkbox .bd-checkbox-box:pressed {
+  -fx-background-color: bd-color--gray-40;
+}
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:pressed {
+  -fx-background-color: bd-color--gray-35;
+}
+/* selected */
+.bd-checkbox .bd-checkbox-box:selected:pressed,
+.bd-checkbox.bd-bg--secondary .bd-checkbox-box:selected:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+
+/* DEACTIVATED - mark */
+.bd-checkbox:disabled .bd-checkbox-box:selected .mark,
+.bd-checkbox:deactivated .bd-checkbox-box:selected .mark {
+  -fx-background-color: bd-color--gray-60;
+}
+.bd-checkbox.bd-bg--secondary:disabled .bd-checkbox-box:selected .mark,
+.bd-checkbox.bd-bg--secondary:deactivated .bd-checkbox-box:selected .mark {
+  -fx-background-color: bd-color--gray-55;
+}
+
+/* DEACTIVATED - label */
+.bd-checkbox:disabled .bd-checkbox-label,
+.bd-checkbox:deactivated .bd-checkbox-label {
+  -fx-fill: bd-color--gray-80;
+}
+.bd-checkbox.bd-bg--secondary:disabled .bd-checkbox-label,
+.bd-checkbox.bd-bg--secondary:deactivated .bd-checkbox-label {
+  -fx-fill: bd-color--gray-75;
+}
+
+/* DEACTIVATED - box */
+/* not selected */
+.bd-checkbox:disabled .bd-checkbox-box,
+.bd-checkbox:deactivated .bd-checkbox-box {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-checkbox.bd-bg--secondary:disabled .bd-checkbox-box,
+.bd-checkbox.bd-bg--secondary:deactivated .bd-checkbox-box {
+  -fx-background-color: bd-color--gray-85;
+}
+/* selected */
+.bd-checkbox:disabled .bd-checkbox-box:selected,
+.bd-checkbox:deactivated .bd-checkbox-box:selected {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-checkbox.bd-bg--secondary:disabled .bd-checkbox-box:selected,
+.bd-checkbox.bd-bg--secondary:deactivated .bd-checkbox-box:selected {
+  -fx-background-color: bd-color--gray-75;
+}

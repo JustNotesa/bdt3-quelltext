@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progressbar.BdProgressBar?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.biketransfer.BikeTransferDetailsBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="bikeTransferView"
+      prefHeight="600.0" prefWidth="1000.0" styleClass="bike-transfer-view"
+      stylesheets="@/css/main.css, @BikeTransferView.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.biketransfer.bes2.Bes2BikeTransferView">
+  <!-- Title bar -->
+  <HBox prefHeight="64.0" styleClass="bd-bg--light-blue-to-turquoise" alignment="CENTER_LEFT">
+    <BdIconView icon="BICYCLE_E" styleClass="bd-fill--white, bd-font-size--38">
+      <HBox.margin>
+        <Insets left="20.0"/>
+      </HBox.margin>
+    </BdIconView>
+    <BdText fx:id="txtToolbarTitle" styleClass="bd-font-weight--light, bd-font-size--22, bd-fill--white">
+      <HBox.margin>
+        <Insets left="20.0" top="10.0"/>
+      </HBox.margin>
+    </BdText>
+    <Region HBox.hgrow="ALWAYS"/>
+  </HBox>
+  <!-- Contents -->
+  <HBox VBox.vgrow="ALWAYS">
+    <!-- Progress pane -->
+    <VBox fx:id="panTransferProgress" styleClass="bd-bg--white, progress-pane" HBox.hgrow="ALWAYS">
+      <BdProgressBar fx:id="progressBar"/>
+      <BdCallout fx:id="coInfoText"/>
+   </VBox>
+    <Separator orientation="VERTICAL"/>
+    <!-- Details -->
+    <!-- Details pane -->
+    <BdScrollPane fx:id="panDetails" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" minWidth="340">
+      <BikeTransferDetailsBox fx:id="panDetailsBox"/>
+    </BdScrollPane>
+  </HBox>
+  <!-- Button bar -->
+  <HBox styleClass="button-bar">
+    <BdButton fx:id="btnClosePopup"/>
+  </HBox>
+</VBox>

@@ -1,0 +1,16 @@
+/* ----- font size: 1 - 70 */
+.bd-font-size--module-heading {
+  -fx-font-size: 24;
+}
+
+.bd-font-size--module-section-heading {
+  -fx-font-size: 18;
+}
+
+.bd-spacing--module {
+  -fx-spacing: 20;
+}
+
+.bd-spacing--module-section {
+  -fx-spacing: 15;
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import java.net.URL?>
+<fx:root prefHeight="470.0" prefWidth="600.0" styleClass="dragdrop, dragdrop-border--normal"
+         type="javafx.scene.layout.AnchorPane" xmlns="http://javafx.com/javafx/10.0.2-internal"
+         xmlns:fx="http://javafx.com/fxml/1">
+  <VBox fx:id="dragDropHeader" alignment="TOP_CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+        AnchorPane.topAnchor="15.0">
+    <TextFlow fx:id="dragDropTooltip" maxWidth="400.0" styleClass="bd-font-size--16" textAlignment="CENTER"/>
+  </VBox>
+  <StackPane fx:id="dragDropStackPane" AnchorPane.leftAnchor="32.0"
+             AnchorPane.rightAnchor="2.0">
+    <BdIconView fx:id="dragDropBackground" icon="CLOUD_UPLOAD" styleClass="bd-fill--light-gray, bd-font-size--110"/>
+    <ScrollPane fx:id="scrollPane">
+      <VBox fx:id="dragDropContent" prefWidth="${scrollPane.width - 50}" alignment="TOP_CENTER"/>
+    </ScrollPane>
+  </StackPane>
+
+  <AnchorPane fx:id="dragDropFooter" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0">
+    <HBox fx:id="dragDropAddFilesContainer" styleClass="text-clickable" alignment="CENTER_LEFT"
+          AnchorPane.leftAnchor="32.0">
+      <BdIconView icon="PLUS_FRAME" styleClass="bd-fill--light-blue, bd-font-size--28"/>
+      <BdText fx:id="dragDropAddFilesText" styleClass="bd-fill--light-blue, bd-font-size--16">
+        <HBox.margin>
+          <Insets left="10.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+    <HBox fx:id="dragDropInfo" alignment="TOP_CENTER" maxWidth="500.0" AnchorPane.rightAnchor="50"
+          AnchorPane.leftAnchor="50" AnchorPane.bottomAnchor="0">
+      <BdIconView icon="ALERT_INFO" styleClass="bd-fill--black, bd-font-size--28"/>
+      <TextFlow>
+        <BdText fx:id="dragDropInfoLabel" styleClass="bd-font-size--16"/>
+        <HBox.margin>
+          <Insets left="10.0"/>
+        </HBox.margin>
+      </TextFlow>
+    </HBox>
+    <HBox fx:id="dragDropImportFailure" alignment="CENTER" AnchorPane.rightAnchor="50" AnchorPane.leftAnchor="50">
+      <BdIconView icon="ALERT_ERROR_FILLED" styleClass="bd-fill--error, bd-font-size--28"/>
+      <BdText fx:id="dragDropImportFailureLabel" styleClass="import-failure-label--text-color, bd-font-size--12">
+        <HBox.margin>
+          <Insets left="10.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+  </AnchorPane>
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+    <URL value="@BdDragDrop.css"/>
+  </stylesheets>
+</fx:root>

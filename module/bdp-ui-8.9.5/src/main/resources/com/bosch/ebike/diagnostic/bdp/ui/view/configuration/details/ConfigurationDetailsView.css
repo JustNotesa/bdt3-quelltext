@@ -1,0 +1,42 @@
+.configuration-details-view {
+  -fx-min-hor-spacing: 30;
+  -fx-max-hor-spacing: 100;
+  -fx-ver-bundle-spacing: 24;
+  -fx-ver-detail-spacing: 4;
+}
+.configuration-details-view:MIN_RES {
+  -fx-min-hor-spacing: 0;
+  -fx-max-hor-spacing: 0;
+  -fx-ver-bundle-spacing: 0;
+  -fx-ver-detail-spacing: 0;
+}
+
+.configuration-details-view .bd-details-view--heading-text {
+  -fx-font-size: 14;
+}
+.configuration-details-view:MIN_RES .bd-details-view--heading-text {
+  -fx-font-size: 10;
+}
+
+.configuration-details-view .bd-details-view--detail-key-text {
+  -fx-font-size: 14;
+  -fx-fill: bd-color--black;
+}
+.configuration-details-view:MIN_RES .bd-details-view--detail-key-text {
+  -fx-font-size: 10;
+}
+
+.configuration-details-view .bd-details-view--detail-value-text {
+  -fx-font-size: 14;
+  -fx-fill: bd-color--black;
+}
+.configuration-details-view:MIN_RES .bd-details-view--detail-value-text {
+  -fx-font-size: 10;
+}
+
+.configuration-details-name {
+  -fx-font-size: 20;
+}
+.configuration-details-name:MIN_RES {
+  -fx-font-size: 13;
+}

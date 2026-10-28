@@ -1,0 +1,6 @@
+package com.bosch.ebike.diagnostic.common.common.settings.data;
+
+public enum ConfigureSource {
+   DATABASE,
+   CSV;
+}

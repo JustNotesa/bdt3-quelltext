@@ -1,0 +1,25 @@
+/*
+ * Copyright 2023 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+.bike-transfer-view {
+  -fx-background-color: bd-color--primary-background;
+  -fx-spacing: 20;
+}
+
+.progress-pane {
+  -fx-spacing: 20;
+  -fx-padding: 20 20 20 20;
+  -fx-alignment: center;
+}
+
+.button-bar {
+  -fx-padding: 10 20 20 20;
+  -fx-alignment: center;
+}

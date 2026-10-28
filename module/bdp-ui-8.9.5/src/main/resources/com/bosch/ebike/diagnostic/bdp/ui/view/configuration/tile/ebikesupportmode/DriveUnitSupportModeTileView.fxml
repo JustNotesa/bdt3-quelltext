@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdFlowPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="driveUnitSupportModeTileView" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.ebikesupportmode.DriveUnitSupportModeTileView"
+      styleClass="tile-container">
+  <BdText fx:id="txtTitle" styleClass="tile-heading"/>
+  <VBox>
+    <HBox spacing="16">
+      <BdText fx:id="txtLockModeEnable"/>
+      <BdSwitch fx:id="swLockModeEnable" backgroundType="SECONDARY"/>
+    </HBox>
+  </VBox>
+  <BdText fx:id="txtSupportModeChoice"/>
+  <BdTilesPane hgap="100" minColWidth="135" alignment="CENTER_LEFT" wrappingConcept="FLOW"
+               styleClass="bd-bg--secondary-background">
+    <BdFlowPane fx:id="bdFlowPaneContainer" alignment="TOP_LEFT" minHorSpacing="30" maxHorSpacing="50">
+    </BdFlowPane>
+  </BdTilesPane>
+  <VBox VBox.vgrow="ALWAYS" alignment="BOTTOM_LEFT" spacing="10">
+    <Separator styleClass="bd-bg--secondary"/>
+    <BdLabel fx:id="txtNoChangeMode" styleClass="bd-font-size--12"/>
+  </VBox>
+</VBox>
+
+
+

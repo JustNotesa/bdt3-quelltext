@@ -1,0 +1,21 @@
+
+.box-state {
+  -fx-spacing: 6;
+  -fx-padding: 0;
+}
+
+.icn-bike-state {
+  -fx-font-size: 18;
+}
+
+.text-bike-state {
+  -fx-font-size: 14;
+}
+
+*:connected {
+  -fx-fill: bd-color--light-green;
+}
+
+*:bootloader {
+  -fx-fill: bd-color--yellow;
+}

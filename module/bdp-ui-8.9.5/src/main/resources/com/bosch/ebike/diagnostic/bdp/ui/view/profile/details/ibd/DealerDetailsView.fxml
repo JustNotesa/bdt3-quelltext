@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelTextReadOnly?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox prefWidth="440.0" spacing="15.0"
+      styleClass="dealer-details-view, bd-bg--white" stylesheets="@DealerDetailsView.css, @/css/main.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.details.ibd.DealerDetailsView"
+      fx:id="dealerDetailsView">
+  <TextFlow>
+    <BdText fx:id="txtTitle" styleClass="bd-font-weight--bold"/>
+  </TextFlow>
+  <HBox>
+    <!-- 1st column -->
+    <VBox spacing="15.0" minWidth="240.0" maxWidth="240.0">
+      <BdLabelTextReadOnly fx:id="txtCustomerNumber"/>
+      <BdLabelTextReadOnly fx:id="txtDealerName"/>
+    </VBox>
+    <!-- 2nd column -->
+    <VBox spacing="10.0">
+      <StackPane fx:id="panCompanyLogoPlaceholder" prefWidth="200.0" prefHeight="110.0"
+                 styleClass="company-logo-placeholder">
+        <BdIconView icon="LABEL" styleClass="bd-fill--light-gray, bd-font-size--44"/>
+      </StackPane>
+      <HBox fx:id="panCompanyLogo" alignment="CENTER" minWidth="200.0" maxWidth="200.0" minHeight="110.0"
+            maxHeight="110.0">
+        <ImageView fx:id="imgCompanyLogo"/>
+      </HBox>
+      <HBox fx:id="panAddCompanyLogo" alignment="CENTER_LEFT" spacing="8.0" minHeight="28.0" maxHeight="28.0">
+        <BdIconView icon="IMAGE_GALLERY" styleClass="bd-fill--dark-blue, bd-font-size--28"/>
+        <BdLink fx:id="btnAddCompanyLogo" type="INLINE" wrapText="true"/>
+      </HBox>
+      <HBox fx:id="panRemoveCompanyLogo" alignment="CENTER_LEFT" spacing="8.0" minHeight="28.0" maxHeight="28.0">
+        <BdIconView icon="DELETE" styleClass="bd-fill--dark-blue, bd-font-size--24"/>
+        <BdLink fx:id="btnRemoveCompanyLogo" type="INLINE" wrapText="true"/>
+      </HBox>
+    </VBox>
+  </HBox>
+</VBox>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.DependencyVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.spinner.BdSpinner?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="absTileView" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.abs.AbsTileView"
+      styleClass="tile-container" stylesheets="@/css/main.css">
+  <BdText fx:id="txtTitle" styleClass="tile-heading"/>
+  <DependencyVBox fx:id="headUnitPanel" alignment="CENTER_RIGHT" lineIndent="10" spacing="20">
+    <BdSwitch fx:id="swAbsBuildIn" backgroundType="SECONDARY"/>
+    <BdSpinner fx:id="spnWheelSizeFront" editable="true" backgroundType="SECONDARY"/>
+    <BdDropDown fx:id="drpAbsCalibration" backgroundType="SECONDARY"/>
+    <BdDropDown fx:id="drpAbsBreakBaseFront" backgroundType="SECONDARY"/>
+    <BdDropDown fx:id="drpAbsBreakDiscSizeFront" backgroundType="SECONDARY"/>
+    <BdSpinner fx:id="spnBrakeHoseLengthFromMasterCylinder" editable="true" backgroundType="SECONDARY"/>
+    <BdSpinner fx:id="spnBrakeHoseLengthFromCaliper" editable="true" backgroundType="SECONDARY"/>
+  </DependencyVBox>
+  <BdCallout fx:id="coBrakeHosesWarning" type="WARNING"/>
+  <HBox fx:id="panImageContainer">
+    <ImageView fx:id="imgBrakeHose" fitWidth="100" preserveRatio="true"/>
+  </HBox>
+</VBox>

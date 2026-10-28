@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.DependencyVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labellist.BdLabelList?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltextbutton.BdLabelTextButton?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.spinner.BdSpinner?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import java.lang.Double?>
+<VBox fx:id="generalOemTileView" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.general.oem.GeneralOemTileView"
+      styleClass="tile-container">
+  <GridPane>
+    <fx:define>
+      <Double fx:id="marginOutside" fx:value="0.0"/>
+      <Double fx:id="marginInside" fx:value="30.0"/>
+      <Double fx:id="marginTitleLeft" fx:value="0.0"/>
+    </fx:define>
+    <columnConstraints>
+      <ColumnConstraints percentWidth="50"/>
+      <ColumnConstraints percentWidth="50"/>
+    </columnConstraints>
+    <BdText GridPane.columnSpan="2" fx:id="txtTitle" styleClass="tile-heading">
+      <GridPane.margin>
+        <Insets left="$marginTitleLeft" right="$marginOutside"/>
+      </GridPane.margin>
+    </BdText>
+    <VBox fx:id="leftColumn" spacing="20.0" GridPane.rowIndex="1">
+      <AnchorPane>
+        <DependencyVBox alignment="CENTER_RIGHT" lineIndent="10" spacing="20"
+                        AnchorPane.leftAnchor="$marginOutside" AnchorPane.rightAnchor="$marginInside">
+          <BdDropDown fx:id="drpBrandName" backgroundType="SECONDARY"/>
+          <BdDropDown fx:id="drpContainer" backgroundType="SECONDARY"/>
+        </DependencyVBox>
+      </AnchorPane>
+      <AnchorPane fx:id="pnlAnchorConfigName">
+        <BdLabelText fx:id="txtConfigNameLabel" backgroundType="SECONDARY" AnchorPane.leftAnchor="$marginOutside"
+                     AnchorPane.rightAnchor="$marginInside"/>
+      </AnchorPane>
+      <AnchorPane>
+        <BdLabelText fx:id="txtProductionLocationLabel" backgroundType="SECONDARY"
+                     AnchorPane.leftAnchor="$marginOutside"
+                     AnchorPane.rightAnchor="$marginInside"/>
+      </AnchorPane>
+      <AnchorPane>
+        <BdLabelTextButton fx:id="btnPartNumberLabel" AnchorPane.leftAnchor="$marginOutside"
+                           AnchorPane.rightAnchor="$marginInside"/>
+      </AnchorPane>
+      <AnchorPane>
+        <BdLabelList fx:id="lblAddedPartNumbersForConfig" AnchorPane.leftAnchor="$marginOutside"
+                     AnchorPane.rightAnchor="$marginInside"/>
+      </AnchorPane>
+    </VBox>
+    <VBox fx:id="rightColumn" spacing="16.0" GridPane.rowIndex="1" GridPane.columnIndex="1">
+      <AnchorPane>
+        <DependencyVBox alignment="CENTER_RIGHT" lineIndent="10" spacing="20"
+                        AnchorPane.leftAnchor="$marginInside" AnchorPane.rightAnchor="$marginOutside">
+          <BdDropDown fx:id="drpProductLine" backgroundType="SECONDARY"/>
+          <BdDropDown fx:id="drpModel" backgroundType="SECONDARY"/>
+          <BdDropDown fx:id="drpGears" backgroundType="SECONDARY"/>
+          <BdDropDown fx:id="drpSpeed" backgroundType="SECONDARY"/>
+        </DependencyVBox>
+      </AnchorPane>
+      <AnchorPane>
+        <BdSpinner fx:id="spnRearWheelCircumference" editable="true" backgroundType="SECONDARY"
+                   AnchorPane.leftAnchor="$marginInside" AnchorPane.rightAnchor="$marginOutside"/>
+      </AnchorPane>
+      <AnchorPane>
+        <BdSwitch fx:id="swSpApplicationRenderWithId" AnchorPane.leftAnchor="$marginInside"
+                  AnchorPane.rightAnchor="$marginOutside"/>
+      </AnchorPane>
+    </VBox>
+  </GridPane>
+  <VBox fx:id="panHint" VBox.vgrow="ALWAYS" alignment="BOTTOM_LEFT" spacing="10">
+    <Separator styleClass="bd-bg--secondary"/>
+    <BdLabel fx:id="txtMandatoryFields" styleClass="bd-font-size--12"/>
+  </VBox>
+</VBox>

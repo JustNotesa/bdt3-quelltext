@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.assistmodes.bes2.Bes2ApplicationsTable?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="bes2ApplicationsView" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@/css/main.css, @Bes2ApplicationsView.css, @Bes2ApplicationsTable.css"
+      styleClass="bes2-applications-pane"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.assistmodes.bes2.Bes2ApplicationsView">
+  <BdText fx:id="txtApplicationsHeading" styleClass="applications-heading"/>
+  <HBox spacing="10">
+    <BdIconView icon="INFO_I_FRAME" styleClass="applications-info-icon"/>
+    <BdText fx:id="txtApplicationsInfo" styleClass="applications-info-text"/>
+  </HBox>
+  <VBox styleClass="applications-table-box">
+    <BdText fx:id="txtInstalledApplicationHeading" styleClass="applications-sub-heading, bd-font-weight--bold"/>
+    <Bes2ApplicationsTable fx:id="tblInstalledApplication" styleClass="applications-table"/>
+  </VBox>
+  <VBox styleClass="applications-table-box">
+    <BdText fx:id="txtAvailableApplicationsHeading" styleClass="applications-sub-heading, bd-font-weight--bold"/>
+    <Bes2ApplicationsTable fx:id="tblAvailableApplications" styleClass="applications-table"/>
+  </VBox>
+  <HBox>
+    <Pane HBox.hgrow="ALWAYS"/>
+    <BdButton fx:id="btnTransfer" type="PRIMARY" styleClass="applications-button"/>
+  </HBox>
+</VBox>

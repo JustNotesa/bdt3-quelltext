@@ -1,0 +1,12 @@
+
+.comp-tile-pane {
+  -fx-child-min-width: 380;
+  -fx-child-min-height: 180;
+  -fx-child-max-width: 420;
+  -fx-child-max-height: 200;
+  -fx-wrapping-concept: FLOW;
+  -fx-alignment: TOP_LEFT;
+  -fx-padding: 20;
+  -fx-hgap: 20;
+  -fx-vgap: 20;
+}

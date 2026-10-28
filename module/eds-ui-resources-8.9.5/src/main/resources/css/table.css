@@ -1,0 +1,293 @@
+/*
+ * Copyright 2019 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+/* [COMPULSORY] general table properties */
+.bd-table-view {
+  -fx-background-color: bd-color--white;
+  -fx-font-size: 16px;
+  -fx-padding: 0;
+}
+
+/* styling of everything in a column (column header + cells) */
+.bd-table-view .table-column {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+}
+
+/* table header properties */
+/* styling of the entire table header row (includes filler column) */
+.bd-table-view .column-header-background {
+  -fx-background-color: transparent;
+  /* this border does include filler header node, too */
+  -fx-border-color: bd-color--black;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 6 0 6 0;
+}
+
+/* styling of the table header row over columns (excludes filler column) */
+.bd-table-view .column-header-background .nested-column-header {
+  /* separator line between header and content */
+  -fx-border-width: 0;
+  -fx-padding: 0;
+}
+
+/* styling of every single column header */
+.bd-table-view .column-header-background .nested-column-header .column-header {
+  -fx-background-color: transparent;
+  /* CAUTION: the arrow grid will interpret LEFT + RIGHT padding as RIGHT one */
+  /* CAUTION: too much LEFT padding may result in negative widths */
+  /* CAUTION: TOP and BOTTOM padding will be ignored */
+  -fx-padding: 0; /* do NOT set to anything else than 0 */
+  /* do not influence the header row height estimation with any magic values */
+  -fx-size: 1; /* minimum column header height */
+  /* separator line */
+  -fx-border-color: bd-color--gray-90;
+  -fx-border-width: 0 1 0 0;
+}
+
+.bd-table-view .column-header-background .nested-column-header .column-header .sort-order-dots-container {
+  -fx-min-width: 0;
+  -fx-min-height: 0;
+  -fx-max-width: 0;
+  -fx-max-height: 0;
+}
+
+.bd-table-view .column-header-background .nested-column-header .column-header .sort-order-dot {
+  -fx-background-color: transparent;
+  -fx-min-width: 0;
+  -fx-min-height: 0;
+  -fx-max-width: 0;
+  -fx-max-height: 0;
+}
+
+/* styling of every single column separator line */
+.bd-table-view .column-header-background .nested-column-header > Rectangle {
+  -fx-min-width: 3;
+  -fx-pref-width: 3;
+  -fx-max-width: 3;
+}
+
+.bd-table-view .column-header-background .nested-column-header > Rectangle:resizable:hover {
+  -fx-fill: bd-color--blue-90;
+}
+
+.bd-table-view .column-header-background .nested-column-header > Rectangle:resizable:pressed {
+  -fx-fill: bd-color--blue-40;
+}
+
+.bd-table-view .column-header-background .nested-column-header .column-header .label {
+  /* CAUTION: the graphics content width will only be moved (and not shortened) by any LEFT padding */
+  -fx-padding: 0; /* do NOT set to anything else */
+  -fx-alignment: TOP-LEFT;
+  /* CAUTION: instead of changing the color, do set the column text by adding a BdLabel as graphic node) */
+  -fx-text-fill: bd-color--red;
+}
+
+/* BdLabel as graphic in cells of table header row */
+.bd-table-view .column-header-background .nested-column-header .column-header .label > .bd-text,
+.bd-table-view .column-header-background .nested-column-header .column-header .label > .bd-label {
+  -fx-padding: 0 15 0 15;
+  -fx-font-size: 16px;
+}
+
+/* BdIconView as graphic in cells of table header row */
+.bd-table-view .column-header-background .nested-column-header .column-header .label > .bd-icon-view {
+  -fx-padding: 2 15 0 15;
+  -fx-font-size: 20px;
+}
+
+/* GridPane of the "sort arrow" in cells of table header row */
+.bd-table-view .column-header-background .nested-column-header .column-header > GridPane {
+  -fx-padding: 0 10 0 0;
+}
+
+.bd-table-view .table-cell {
+  /* CAUTION: the graphics content width will only be moved (and not shortened) by any LEFT padding */
+  /* CAUTION: padding will only partially be the cell content width will only partially be adapted to any RIGHT padding */
+  -fx-padding: 0;
+  -fx-alignment: TOP-LEFT; /* affects only elements with max sizes (like icons) */
+}
+
+.bd-table-view .table-cell > * {
+  -fx-padding: 20 15 20 15;
+}
+
+.bd-table-view .table-cell > .bd-label,
+.bd-table-view .table-cell > .bd-text {
+  -fx-font-size: 16px;
+}
+
+
+.bd-table-view .table-cell > .bd-icon-view {
+  -fx-font-size: 20px;
+}
+
+/* styling of table column header */
+.bd-table-view .filler {
+  -fx-background-color: transparent;
+  -fx-border-width: 0;
+}
+
+.bd-table-view .arrow:hover {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-table-view .arrow {
+  -fx-background-color: bd-color--black;
+  -fx-shape: "M96 133.7L33.2 70.8l5.6-5.6L96 122.3l57.2-57.1 5.6 5.6z";
+}
+
+/* styling of the table row itself */
+.bd-table-view .table-row-cell {
+  -fx-background-color: transparent; /* otherwise, even and odd rows are colored differently */
+  -fx-border-color: bd-color--gray-90;
+  -fx-border-width: 0 0 1 0;
+}
+
+.bd-table-view .table-row-cell:noBorder {
+  -fx-border-width: 0;
+}
+
+/* styling of the table row cells */
+.bd-table-view .table-row-cell .table-cell {
+  -fx-border-width: 0;
+  -fx-background-color: transparent;
+}
+
+/* regular user feedback of clickable cells */
+.bd-table-view .table-row-cell .table-cell:clickable > * {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-table-view .table-row-cell .table-cell:clickable:hover {
+  -fx-border-color: bd-color--blue-40;
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-table-view .table-row-cell .table-cell:clickable:pressed {
+  -fx-border-color: bd-color--blue-30;
+  -fx-background-color: bd-color--blue-80;
+}
+
+/* regular user feedback */
+.bd-table-view:selectionEnabled .table-row-cell:hover {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:no_row_hover {
+  -fx-background-color: bd-color--white;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:selected {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:cut {
+  -fx-background-color: bd-color--blue-95;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:selected .table-cell,
+.bd-table-view:selectionEnabled .table-row-cell:selected .table-cell > * {
+  -fx-fill: bd-color--white;
+  -fx-text-fill: bd-color--white;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:selected .table-cell:clickable:hover > *,
+.bd-table-view:selectionEnabled .table-row-cell:selected .table-cell:clickable:pressed > * {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-table-view:selectionEnabled .table-row-cell:cut .table-cell,
+.bd-table-view:selectionEnabled .table-row-cell:cut .table-cell > * {
+  -fx-fill: bd-color--inactive;
+  -fx-text-fill: bd-color--inactive;
+}
+
+/* if table is unfocused and row is selected*/
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:selected {
+  -fx-background-color: bd-color--gray-80;
+}
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:selected .table-cell,
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:selected .table-cell > * {
+  -fx-fill: bd-color--black;
+  -fx-text-fill: bd-color--black;
+}
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:cut {
+  -fx-background-color: bd-color--gray-95;
+}
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:cut .table-cell,
+.unfocused .bd-table-view:selectionEnabled .table-row-cell:cut .table-cell > * {
+  -fx-fill: bd-color--gray-80;
+  -fx-text-fill: bd-color--gray-80;
+}
+
+/* on table disabled */
+.bd-table-view:disabled .table-row-cell {
+  -fx-background-color: bd-color--gray-70;
+}
+
+.bd-table-view:disabled .table-row-cell:hover {
+  -fx-background-color: bd-color--gray-70;
+}
+
+.bd-table-view:disabled .table-row-cell:pressed {
+  -fx-background-color: bd-color--gray-70;
+}
+
+/* on row empty */
+.bd-table-view .table-row-cell:empty {
+  -fx-border-color: transparent;
+  -fx-background-color: transparent;
+}
+
+.bd-table-view .table-row-cell:empty:hover {
+  -fx-background-color: transparent;
+}
+
+.bd-table-view .table-row-cell:empty:selected {
+  -fx-background-color: transparent;
+}
+
+.bd-table-view .table-row-cell:empty:pressed {
+  -fx-background-color: transparent;
+}
+
+.bd-table-view .table-row-cell:empty:cut {
+  -fx-background-color: transparent;
+}
+
+.unfocused .bd-table-view .table-row-cell:empty:cut {
+  -fx-background-color: transparent;
+}
+
+/* The scroll-bar styling on primary background is defined via scrollbar.css */
+/* If styling on secondary background is needed...
+.bd-table-view.bd-bg--secondary > .virtual-flow > .scroll-bar > .thumb {
+    -fx-background-color: bd-color--secondary-scroll-bar;
+}
+*/
+
+/* headless mode */
+.bd-table-view:headlessMode .column-header-background,
+.bd-table-view:headlessMode .column-header-background * {
+  -fx-min-height: 0;
+  -fx-pref-height: 0;
+  -fx-max-height: 0;
+  -fx-opacity: 0;
+  -fx-padding: 0;
+  -fx-border-width: 0;
+}

@@ -1,0 +1,43 @@
+
+.tool-update-banner {
+  -fx-background-color: bd-color--light-blue-to-turquoise;
+}
+
+.tool-update-header {
+  -fx-font-size: 26;
+  -fx-text-alignment: CENTER;
+}
+.tool-update-description {
+  -fx-font-size: 26;
+  -fx-text-alignment: CENTER;
+}
+.tool-update-status-icon {
+  -fx-font-size: 40;
+}
+.tool-update-status-text {
+  -fx-font-size: 16;
+  -fx-alignment: CENTER;
+}
+.tool-update-detail-header {
+  -fx-font-size: 16;
+}
+.tool-update-detail-key {
+  -fx-font-size: 14;
+}
+.tool-update-detail-value {
+  -fx-font-size: 14;
+}
+
+.label {
+  -fx-wrap-text: true;
+  -fx-text-alignment: center;
+}
+
+.label.left {
+  -fx-text-alignment: left;
+}
+
+.borderLeft {
+  -fx-border-color: bd-color--gray-85;
+  -fx-border-width: 0px 0px 0px 1px;
+}

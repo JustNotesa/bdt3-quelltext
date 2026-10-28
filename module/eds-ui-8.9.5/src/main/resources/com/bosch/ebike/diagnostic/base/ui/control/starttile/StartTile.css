@@ -1,0 +1,56 @@
+.start-tile {
+  -fx-background-color: bd-color--white;
+  -fx-min-width: 380.0;
+  -fx-pref-width: 380.0;
+  -fx-max-width: 380.0;
+  -fx-min-height: 250.0;
+  -fx-pref-height: 310.0;
+  -fx-max-height: 310.0;
+}
+
+.start-tile .heading-icon {
+  -fx-font-size: 70.0;
+}
+
+.start-tile .heading-text {
+  -fx-font-size: 20.0;
+  -fx-fill: bd-color--black;
+}
+
+.start-tile .description-text {
+  -fx-font-size: 14.0;
+  -fx-fill: bd-color--black;
+}
+
+.start-tile .content {
+  -fx-padding: 30 30 0 30;
+  -fx-spacing: 30.0;
+}
+.start-tile .content:hover,
+.start-tile .content:focused {
+  -fx-background-color: bd-color--blue-90;
+}
+.start-tile .content:pressed {
+  -fx-background-color: bd-color--blue-80;
+}
+.start-tile:disabled .content,
+.start-tile:deactivated .content {
+  -fx-background-color: bd-color--gray-60;
+}
+
+.start-tile:disabled .heading-icon,
+.start-tile:disabled .heading-text,
+.start-tile:disabled .description-text,
+.start-tile:deactivated .heading-icon,
+.start-tile:deactivated .heading-text,
+.start-tile:deactivated .description-text {
+  -fx-fill: bd-color--white;
+}
+
+.start-tile .bd-button {
+  -fx-background-color: #F9F9F9;
+}
+.start-tile:disabled .bd-button,
+.start-tile:deactivated .bd-button {
+  -fx-background-color: bd-color--white;
+}

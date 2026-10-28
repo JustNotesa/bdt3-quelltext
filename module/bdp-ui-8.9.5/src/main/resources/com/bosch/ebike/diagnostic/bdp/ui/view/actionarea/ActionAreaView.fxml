@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="actionAreaView" styleClass="bd-bg--secondary-background" stylesheets="@/css/main.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.actionarea.ActionAreaView">
+  <BdScrollPane fx:id="actionScrollPane" styleClass="bd-bg--secondary" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                visible="false">
+    <content>
+      <VBox fx:id="actionContent"/>
+    </content>
+  </BdScrollPane>
+</VBox>

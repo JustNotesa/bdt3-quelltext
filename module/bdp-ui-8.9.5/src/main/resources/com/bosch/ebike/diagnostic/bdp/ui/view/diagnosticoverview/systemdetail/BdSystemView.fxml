@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox spacing="15.0" stylesheets="@/css/main.css" styleClass="bd-bg--white"
+      fx:id="systemView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.systemdetail.BdSystemView"
+      alignment="TOP_CENTER">
+  <HBox>
+    <StackPane fx:id="componentTileContainer" minWidth="0" alignment="TOP_LEFT"/>
+    <ImageView fx:id="imgSystem" fitWidth="120" preserveRatio="true"/>
+    <padding>
+      <Insets right="20" bottom="5"/>
+    </padding>
+  </HBox>
+  <VBox spacing="25.0">
+    <padding>
+      <Insets left="25.0" right="25.0"/>
+    </padding>
+    <Separator/>
+    <VBox fx:id="systemDetailsViewBox"/>
+    <VBox fx:id="supportModeTableWrapper" alignment="CENTER_LEFT" styleClass="bd-spacing--module-section">
+      <Separator/>
+      <VBox fx:id="supportModeTableContainer" alignment="CENTER_LEFT" styleClass="bd-spacing--module-section">
+        <BdLabel fx:id="txtSupportModeHeading" styleClass="bd-font-size--module-section-heading"/>
+        <HBox>
+          <BdSwitch fx:id="swInactiveModes">
+            <padding>
+              <Insets right="20"/>
+            </padding>
+          </BdSwitch>
+          <BdText fx:id="txtInactiveModes" styleClass="bd-font-size--16"/>
+        </HBox>
+      </VBox>
+      <BdText fx:id="txtSupportModeModified" styleClass="bd-font-size--16"/>
+      <Separator/>
+      <StackPane fx:id="additionalSupportModeContainer"/>
+    </VBox>
+    <Separator/>
+    <StackPane fx:id="generalStatisticsContainer"/>
+    <Separator/>
+    <StackPane fx:id="rideStatisticsContainer"/>
+  </VBox>
+</VBox>

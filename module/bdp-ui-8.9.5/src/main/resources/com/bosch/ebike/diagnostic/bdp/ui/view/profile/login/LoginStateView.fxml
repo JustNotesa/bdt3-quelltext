@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelTextReadOnly?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.textflow.BdTextFlow?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<HBox prefWidth="440.0" spacing="60.0"
+      styleClass="login-state-view, bd-bg--white" stylesheets="@LoginStateView.css, @/css/main.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.login.LoginStateView"
+      fx:id="loginStateView">
+  <VBox>
+    <BdIconView fx:id="icoLoggedOut" icon="MY_BRAND_FRAME" styleClass="bd-fill--light-blue, bd-font-size--100">
+      <children>
+        <BdIconView icon="ACTION_CROP_CIRCLE" styleClass="bd-fill--white"/>
+        <BdIconView icon="ACTION_CIRCLE" styleClass="bd-fill--light-gray"/>
+        <BdIconView icon="ACTION_QUESTIONMARK_TALL"/>
+      </children>
+    </BdIconView>
+    <BdIconView fx:id="icoLoggedIn" icon="MY_BRAND_FRAME" styleClass="bd-fill--light-gray, bd-font-size--100">
+      <children>
+        <BdIconView icon="ACTION_CROP_CIRCLE" styleClass="bd-fill--white"/>
+        <BdIconView icon="ACTION_CIRCLE" styleClass="bd-fill--light-blue"/>
+        <BdIconView icon="ACTION_CHECK_TALL" styleClass="bd-fill--white"/>
+      </children>
+    </BdIconView>
+  </VBox>
+
+  <VBox fillWidth="true">
+    <VBox fx:id="lstUserData">
+      <HBox fx:id="panNotLoggedIn">
+        <TextFlow>
+          <BdText fx:id="txtNotLoggedIn"/>
+        </TextFlow>
+        <padding>
+          <Insets top="20.0"/>
+        </padding>
+      </HBox>
+      <VBox spacing="20.0">
+        <BdLabelTextReadOnly fx:id="txtName"/>
+        <BdLabelTextReadOnly fx:id="txtPhoneNumber"/>
+        <BdLabelTextReadOnly fx:id="txtEmail"/>
+        <padding>
+          <Insets top="5.0"/>
+        </padding>
+      </VBox>
+    </VBox>
+
+    <StackPane>
+      <BdButton fx:id="btnLoginLogout" iconRight="FORWARD_RIGHT" maxLines="1" maxWidth="-1"/>
+      <padding>
+        <Insets top="20.0" bottom="5.0"/>
+      </padding>
+    </StackPane>
+
+    <HBox alignment="CENTER_LEFT" minHeight="48.0" maxHeight="48.0"> <!-- Static height req. for logged in/out-->
+      <HBox fx:id="panEditProfile" alignment="CENTER_LEFT" spacing="8.0">
+        <BdIconView icon="EDIT" styleClass="bd-fill--dark-blue, bd-font-size--28"/>
+        <BdLink fx:id="btnEditProfile" type="INLINE"/>
+      </HBox>
+    </HBox>
+    <HBox fx:id="panProfileChange" spacing="8.0">
+      <BdIconView fx:id="icoProfileChange" styleClass="bd-font-size--28"/>
+      <BdTextFlow>
+        <BdText fx:id="txtProfileChange"/>
+      </BdTextFlow>
+      <padding>
+        <Insets top="10.0"/>
+      </padding>
+    </HBox>
+  </VBox>
+</HBox>

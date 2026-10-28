@@ -1,0 +1,67 @@
+.popup-wrapper-root-pane {
+  /* keep clean space between application border and popup */
+  -fx-padding: 15.0;
+}
+
+.meta-popup-sections {
+  -fx-alignment: TOP_LEFT;
+  -fx-padding: 30 30 30 30;
+  -fx-spacing: 20;
+}
+
+.popup-sections {
+  -fx-alignment: TOP_CENTER;
+  -fx-padding: 50 30 30 30;
+  -fx-spacing: 20;
+}
+
+.popup-icon {
+  -fx-font-size: 100;
+}
+
+.popup-title-text {
+  -fx-font-size: 28;
+  -fx-text-alignment: CENTER;
+  -bd-max-lines: 2;
+}
+
+.popup-description-text {
+  -fx-font-size: 18;
+  -fx-text-alignment: LEFT;
+}
+
+.popup-normal-text {
+  -fx-font-size: 16;
+  -fx-text-alignment: LEFT;
+}
+
+.popup-normal-text-icon {
+  -fx-font-size: 20;
+}
+
+.popup-subdescription-text {
+  -fx-font-size: 18;
+  -fx-text-alignment: LEFT;
+}
+
+.popup-button-box {
+  -fx-padding: 10 0 0 0;
+  -bd-min-spacing: 20;
+  -bd-min-child-width: 180;
+}
+
+.popup-button-box > .popup-button {
+  -bd-max-lines: 1;
+  -fx-text-alignment: CENTER;
+}
+
+.popup-close-button {
+  -fx-min-height: 36; /* normally: 48 */
+  -fx-pref-height: 36; /* normally: 48 */
+  -fx-padding: 0 8 0 8; /* normally: 0 16 0 16 */
+  -bd-button-type: TERTIARY;
+}
+
+.popup-close-button .icon-left {
+  -bd-icon: CLOSE;
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<BorderPane fx:id="serviceBookView" stylesheets="@/css/main.css" styleClass="bd-bg--white"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.servicebook.ServiceBookView">
+  <top>
+    <VBox alignment="CENTER_LEFT" spacing="20" visible="${txtHeader.visible}" managed="${txtHeader.visible}">
+      <BdLabel fx:id="txtHeader" styleClass="bd-font-size--22"/>
+      <BdCallout fx:id="errorCallout" type="ERROR"/>
+      <padding>
+        <Insets left="0" right="20" top="0" bottom="20"/>
+      </padding>
+    </VBox>
+  </top>
+
+  <center>
+    <BdScrollPane fitToWidth="true">
+
+      <VBox alignment="TOP_CENTER">
+        <VBox fx:id="panConsentScreen" spacing="20" alignment="TOP_CENTER" prefWidth="800" maxWidth="800">
+          <ImageView fx:id="imgServiceBookConsent"/>
+          <BdLabel fx:id="txtConsentHeader" styleClass="bd-font-size--22" alignment="CENTER" textAlignment="CENTER"/>
+          <TextFlow fx:id="txtConsentDescriptionFlow">
+            <BdText fx:id="txtConsentDescription" styleClass="bd-font-size--16"/>
+          </TextFlow>
+          <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <BdCheckbox fx:id="chbConsentAgreement" alignment="TOP_LEFT" maxLines="0"/>
+            <VBox spacing="5.0">
+              <BdLabel fx:id="txtConsentAgreement" styleClass="bd-font-size--16"/>
+              <BdLink fx:id="lnkDataProtection" styleClass="bd-link--small" alignment="CENTER_LEFT"/>
+            </VBox>
+          </HBox>
+          <BdButton fx:id="btnConsentConfirmation"/>
+          <padding>
+            <Insets top="20" left="20" right="40"/>
+          </padding>
+        </VBox>
+
+        <VBox fx:id="panServiceBookOverview" spacing="30" fillWidth="true" alignment="CENTER_LEFT">
+          <StackPane fx:id="unsavedServiceEntriesArea"/>
+          <Separator/>
+          <StackPane fx:id="savedServiceEntriesArea"/>
+          <padding>
+            <Insets left="0" right="20" top="0" bottom="0"/>
+          </padding>
+        </VBox>
+      </VBox>
+
+    </BdScrollPane>
+  </center>
+
+  <padding>
+    <Insets left="20" right="0" top="20" bottom="20"/>
+  </padding>
+</BorderPane>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitchbutton.BdSwitchButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox xmlns="http://javafx.com/javafx"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.overview.tileoverview.TileOverviewView"
+      xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css" styleClass="bd-bg--white" spacing="10"
+      fx:id="mainBox">
+  <padding>
+    <Insets topRightBottomLeft="20"/>
+  </padding>
+  <HBox fx:id="headerBox" spacing="50">
+    <VBox fx:id="headerSubBox" spacing="10" HBox.hgrow="ALWAYS">
+      <BdCallout fx:id="coError" type="ERROR"/>
+      <BdCallout fx:id="coPcTimeWarning" type="WARNING"/>
+      <BdCallout fx:id="coWarning" type="WARNING"/>
+      <BdText fx:id="txtComment" styleClass="bd-font-size--12, bd-font-weight--light"/>
+      <TextFlow>
+        <BdText fx:id="txtTitle" styleClass="bd-font-size--32, bd-font-weight--light"/>
+        <BdText fx:id="txtChangesDetected" styleClass="bd-font-size--16, bd-font-weight--light"/>
+      </TextFlow>
+    </VBox>
+    <BdSwitchButton fx:id="productionReleaseToggleBox" alignment="CENTER_RIGHT"/>
+  </HBox>
+  <BdTilesPane fx:id="paneTiles" minColWidth="410" maxColWidth="410" vgap="20.0" hgap="20.0"/>
+</VBox>

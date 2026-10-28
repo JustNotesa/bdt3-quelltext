@@ -1,0 +1,623 @@
+
+.bd-fill--white {
+  -fx-fill: bd-color--white;
+}
+
+.bd-fill--black {
+  -fx-fill: bd-color--black;
+}
+
+.bd-fill--transparent {
+  -fx-fill: bd-color--transparent;
+}
+
+
+/* DEPRECATED - red */
+.bd-fill--red {
+  -fx-fill: bd-color--red;
+}
+
+
+/* DEPRECATED - fuchsia */
+.bd-fill--fuchsia {
+  -fx-fill: bd-color--fuchsia;
+}
+
+
+/* DEPRECATED - violet */
+.bd-fill--violet {
+  -fx-fill: bd-color--violet;
+}
+
+
+/* DEPRECATED - dark blue */
+.bd-fill--dark-blue {
+  -fx-fill: bd-color--dark-blue;
+}
+
+
+/* DEPRECATED - light blue */
+.bd-fill--light-blue {
+  -fx-fill: bd-color--light-blue;
+}
+
+
+/* DEPRECATED - turquoise */
+.bd-fill--turquoise {
+  -fx-fill: bd-color--turquoise;
+}
+
+
+/* DEPRECATED - light green */
+.bd-fill--light-green {
+  -fx-fill: bd-color--light-green;
+}
+
+
+/* DEPRECATED - dark green */
+.bd-fill--dark-green {
+  -fx-fill: bd-color--dark-green;
+}
+
+
+/* DEPRECATED - light gray */
+.bd-fill--light-gray {
+  -fx-fill: bd-color--light-gray;
+}
+
+
+/* DEPRECATED - dark gray */
+.bd-fill--dark-gray {
+  -fx-fill: bd-color--dark-gray;
+}
+
+
+/* DEPRECATED - yellow */
+.bd-fill--yellow {
+  -fx-fill: bd-color--yellow;
+}
+
+
+/* functional colors */
+.bd-fill--ok {
+  -fx-fill: bd-color--ok;
+}
+
+.bd-fill--error {
+  -fx-fill: bd-color--error;
+}
+
+.bd-fill--conflict {
+  -fx-fill: bd-color--conflict;
+}
+
+.bd-fill--warning {
+  -fx-fill: bd-color--warning;
+}
+
+.bd-fill--inactive {
+  -fx-fill: bd-color--inactive;
+}
+
+.bd-fill--line {
+  -fx-fill: bd-color--line;
+}
+
+/* background colors */
+.bd-fill--primary-background {
+  -fx-fill: bd-color--white;
+}
+
+.bd-fill--secondary-background {
+  -fx-fill: bd-color--secondary-background;
+}
+
+.bd-fill--dark--primary-background {
+  -fx-fill: bd-color--dark--primary-background;
+}
+
+.bd-fill--dark--secondary-background {
+  -fx-fill: bd-color--dark--secondary-background;
+}
+
+
+/* color gradients */
+.bd-fill--red-to-fuchsia {
+  -fx-fill: bd-color--red-to-fuchsia;
+}
+
+.bd-fill--fuchsia-to-violet {
+  -fx-fill: bd-color--fuchsia-to-violet;
+}
+
+.bd-fill--violet-to-dark-blue {
+  -fx-fill: bd-color--violet-to-dark-blue;
+}
+
+.bd-fill--dark-blue-to-light-blue {
+  -fx-fill: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-fill--light-blue-to-turquoise {
+  -fx-fill: bd-color--light-blue-to-turquoise;
+}
+
+.bd-fill--turquoise-to-light-green {
+  -fx-fill: bd-color--turquoise-to-light-green;
+}
+
+.bd-fill--light-green-to-dark-green {
+  -fx-fill: bd-color--light-green-to-dark-green;
+}
+
+.bd-fill--yellow-85-to-yellow-60 {
+  -fx-fill: bd-color--yellow-85-to-yellow-60;
+}
+
+
+/* color transparency */
+.bd-fill--white-a95 {
+  -fx-fill: bd-color--white-a95;
+}
+
+.bd-fill--white-a90 {
+  -fx-fill: bd-color--white-a90;
+}
+
+.bd-fill--white-a85 {
+  -fx-fill: bd-color--white-a85;
+}
+
+.bd-fill--white-a80 {
+  -fx-fill: bd-color--white-a80;
+}
+
+.bd-fill--white-a75 {
+  -fx-fill: bd-color--white-a75;
+}
+
+.bd-fill--white-a70 {
+  -fx-fill: bd-color--white-a70;
+}
+
+.bd-fill--white-a65 {
+  -fx-fill: bd-color--white-a65;
+}
+
+.bd-fill--white-a60 {
+  -fx-fill: bd-color--white-a60;
+}
+
+.bd-fill--white-a55 {
+  -fx-fill: bd-color--white-a55;
+}
+
+.bd-fill--white-a50 {
+  -fx-fill: bd-color--white-a50;
+}
+
+.bd-fill--white-a45 {
+  -fx-fill: bd-color--white-a45;
+}
+
+.bd-fill--white-a40 {
+  -fx-fill: bd-color--white-a40;
+}
+
+.bd-fill--white-a35 {
+  -fx-fill: bd-color--white-a35;
+}
+
+.bd-fill--white-a30 {
+  -fx-fill: bd-color--white-a30;
+}
+
+.bd-fill--white-a25 {
+  -fx-fill: bd-color--white-a25;
+}
+
+.bd-fill--white-a20 {
+  -fx-fill: bd-color--white-a20;
+}
+
+.bd-fill--white-a15 {
+  -fx-fill: bd-color--white-a15;
+}
+
+.bd-fill--white-a10 {
+  -fx-fill: bd-color--white-a10;
+}
+
+.bd-fill--white-a05 {
+  -fx-fill: bd-color--white-a05;
+}
+
+
+/* blue */
+.bd-fill--blue-95 {
+  -fx-fill: bd-color--blue-95;
+}
+
+.bd-fill--blue-90 {
+  -fx-fill: bd-color--blue-90;
+}
+
+.bd-fill--blue-85 {
+  -fx-fill: bd-color--blue-85;
+}
+
+.bd-fill--blue-80 {
+  -fx-fill: bd-color--blue-80;
+}
+
+.bd-fill--blue-75 {
+  -fx-fill: bd-color--blue-75;
+}
+
+.bd-fill--blue-70 {
+  -fx-fill: bd-color--blue-70;
+}
+
+.bd-fill--blue-65 {
+  -fx-fill: bd-color--blue-65;
+}
+
+.bd-fill--blue-60 {
+  -fx-fill: bd-color--blue-60;
+}
+
+.bd-fill--blue-55 {
+  -fx-fill: bd-color--blue-55;
+}
+
+.bd-fill--blue-50 {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-fill--blue-45 {
+  -fx-fill: bd-color--blue-45;
+}
+
+.bd-fill--blue-40 {
+  -fx-fill: bd-color--blue-40;
+}
+
+.bd-fill--blue-35 {
+  -fx-fill: bd-color--blue-35;
+}
+
+.bd-fill--blue-30 {
+  -fx-fill: bd-color--blue-30;
+}
+
+.bd-fill--blue-25 {
+  -fx-fill: bd-color--blue-25;
+}
+
+.bd-fill--blue-20 {
+  -fx-fill: bd-color--blue-20;
+}
+
+.bd-fill--blue-15 {
+  -fx-fill: bd-color--blue-15;
+}
+
+.bd-fill--blue-10 {
+  -fx-fill: bd-color--blue-10;
+}
+
+.bd-fill--blue-05 {
+  -fx-fill: bd-color--blue-05;
+}
+
+
+/* gray */
+.bd-fill--gray-95 {
+  -fx-fill: bd-color--gray-95;
+}
+
+.bd-fill--gray-90 {
+  -fx-fill: bd-color--gray-90;
+}
+
+.bd-fill--gray-85 {
+  -fx-fill: bd-color--gray-85;
+}
+
+.bd-fill--gray-80 {
+  -fx-fill: bd-color--gray-80;
+}
+
+.bd-fill--gray-75 {
+  -fx-fill: bd-color--gray-75;
+}
+
+.bd-fill--gray-70 {
+  -fx-fill: bd-color--gray-70;
+}
+
+.bd-fill--gray-65 {
+  -fx-fill: bd-color--gray-65;
+}
+
+.bd-fill--gray-60 {
+  -fx-fill: bd-color--gray-60;
+}
+
+.bd-fill--gray-55 {
+  -fx-fill: bd-color--gray-55;
+}
+
+.bd-fill--gray-50 {
+  -fx-fill: bd-color--gray-50;
+}
+
+.bd-fill--gray-45 {
+  -fx-fill: bd-color--gray-45;
+}
+
+.bd-fill--gray-40 {
+  -fx-fill: bd-color--gray-40;
+}
+
+.bd-fill--gray-35 {
+  -fx-fill: bd-color--gray-35;
+}
+
+.bd-fill--gray-30 {
+  -fx-fill: bd-color--gray-30;
+}
+
+.bd-fill--gray-25 {
+  -fx-fill: bd-color--gray-25;
+}
+
+.bd-fill--gray-20 {
+  -fx-fill: bd-color--gray-20;
+}
+
+.bd-fill--gray-15 {
+  -fx-fill: bd-color--gray-15;
+}
+
+.bd-fill--gray-10 {
+  -fx-fill: bd-color--gray-10;
+}
+
+.bd-fill--gray-05 {
+  -fx-fill: bd-color--gray-05;
+}
+
+
+/* green */
+.bd-fill--green-95 {
+  -fx-fill: bd-color--green-95;
+}
+
+.bd-fill--green-90 {
+  -fx-fill: bd-color--green-90;
+}
+
+.bd-fill--green-85 {
+  -fx-fill: bd-color--green-85;
+}
+
+.bd-fill--green-80 {
+  -fx-fill: bd-color--green-80;
+}
+
+.bd-fill--green-75 {
+  -fx-fill: bd-color--green-75;
+}
+
+.bd-fill--green-70 {
+  -fx-fill: bd-color--green-70;
+}
+
+.bd-fill--green-65 {
+  -fx-fill: bd-color--green-65;
+}
+
+.bd-fill--green-60 {
+  -fx-fill: bd-color--green-60;
+}
+
+.bd-fill--green-55 {
+  -fx-fill: bd-color--green-55;
+}
+
+.bd-fill--green-50 {
+  -fx-fill: bd-color--green-50;
+}
+
+.bd-fill--green-45 {
+  -fx-fill: bd-color--green-45;
+}
+
+.bd-fill--green-40 {
+  -fx-fill: bd-color--green-40;
+}
+
+.bd-fill--green-35 {
+  -fx-fill: bd-color--green-35;
+}
+
+.bd-fill--green-30 {
+  -fx-fill: bd-color--green-30;
+}
+
+.bd-fill--green-25 {
+  -fx-fill: bd-color--green-25;
+}
+
+.bd-fill--green-20 {
+  -fx-fill: bd-color--green-20;
+}
+
+.bd-fill--green-15 {
+  -fx-fill: bd-color--green-15;
+}
+
+.bd-fill--green-10 {
+  -fx-fill: bd-color--green-10;
+}
+
+.bd-fill--green-05 {
+  -fx-fill: bd-color--green-05;
+}
+
+
+/* yellow */
+.bd-fill--yellow-95 {
+  -fx-fill: bd-color--yellow-95;
+}
+
+.bd-fill--yellow-90 {
+  -fx-fill: bd-color--yellow-90;
+}
+
+.bd-fill--yellow-85 {
+  -fx-fill: bd-color--yellow-85;
+}
+
+.bd-fill--yellow-80 {
+  -fx-fill: bd-color--yellow-80;
+}
+
+.bd-fill--yellow-75 {
+  -fx-fill: bd-color--yellow-75;
+}
+
+.bd-fill--yellow-70 {
+  -fx-fill: bd-color--yellow-70;
+}
+
+.bd-fill--yellow-65 {
+  -fx-fill: bd-color--yellow-65;
+}
+
+.bd-fill--yellow-60 {
+  -fx-fill: bd-color--yellow-60;
+}
+
+.bd-fill--yellow-55 {
+  -fx-fill: bd-color--yellow-55;
+}
+
+.bd-fill--yellow-50 {
+  -fx-fill: bd-color--yellow-50;
+}
+
+.bd-fill--yellow-45 {
+  -fx-fill: bd-color--yellow-45;
+}
+
+.bd-fill--yellow-40 {
+  -fx-fill: bd-color--yellow-40;
+}
+
+.bd-fill--yellow-35 {
+  -fx-fill: bd-color--yellow-35;
+}
+
+.bd-fill--yellow-30 {
+  -fx-fill: bd-color--yellow-30;
+}
+
+.bd-fill--yellow-25 {
+  -fx-fill: bd-color--yellow-25;
+}
+
+.bd-fill--yellow-20 {
+  -fx-fill: bd-color--yellow-20;
+}
+
+.bd-fill--yellow-15 {
+  -fx-fill: bd-color--yellow-15;
+}
+
+.bd-fill--yellow-10 {
+  -fx-fill: bd-color--yellow-10;
+}
+
+.bd-fill--yellow-05 {
+  -fx-fill: bd-color--yellow-05;
+}
+
+
+/* red */
+.bd-fill--red-95 {
+  -fx-fill: bd-color--red-95;
+}
+
+.bd-fill--red-90 {
+  -fx-fill: bd-color--red-90;
+}
+
+.bd-fill--red-85 {
+  -fx-fill: bd-color--red-85;
+}
+
+.bd-fill--red-80 {
+  -fx-fill: bd-color--red-80;
+}
+
+.bd-fill--red-75 {
+  -fx-fill: bd-color--red-75;
+}
+
+.bd-fill--red-70 {
+  -fx-fill: bd-color--red-70;
+}
+
+.bd-fill--red-65 {
+  -fx-fill: bd-color--red-65;
+}
+
+.bd-fill--red-60 {
+  -fx-fill: bd-color--red-60;
+}
+
+.bd-fill--red-55 {
+  -fx-fill: bd-color--red-55;
+}
+
+.bd-fill--red-50 {
+  -fx-fill: bd-color--red-50;
+}
+
+.bd-fill--red-45 {
+  -fx-fill: bd-color--red-45;
+}
+
+.bd-fill--red-40 {
+  -fx-fill: bd-color--red-40;
+}
+
+.bd-fill--red-35 {
+  -fx-fill: bd-color--red-35;
+}
+
+.bd-fill--red-30 {
+  -fx-fill: bd-color--red-30;
+}
+
+.bd-fill--red-25 {
+  -fx-fill: bd-color--red-25;
+}
+
+.bd-fill--red-20 {
+  -fx-fill: bd-color--red-20;
+}
+
+.bd-fill--red-15 {
+  -fx-fill: bd-color--red-15;
+}
+
+.bd-fill--red-10 {
+  -fx-fill: bd-color--red-10;
+}
+
+.bd-fill--red-05 {
+  -fx-fill: bd-color--red-05;
+}

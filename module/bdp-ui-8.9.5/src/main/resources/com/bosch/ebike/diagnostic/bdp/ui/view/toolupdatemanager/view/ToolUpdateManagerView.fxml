@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progresscircle.BdProgressCircle?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="toolUpdateManagerView" stylesheets="@/css/main.css, @ToolUpdateManagerView.css"
+      minWidth="1200" maxWidth="1200" minHeight="650" maxHeight="650"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.toolupdatemanager.view.ToolUpdateManagerView">
+
+  <!-- Banner (top) -->
+  <HBox alignment="CENTER_LEFT" minHeight="64.0" spacing="20" styleClass="tool-update-banner">
+    <padding>
+      <Insets left="20.0"/>
+    </padding>
+    <BdIconView icon="UPDATE" styleClass="bd-fill--white, bd-font-size--40"/>
+    <BdText fx:id="txtHeader" styleClass="bd-font-weight--light, bd-font-size--26, bd-fill--white"/>
+    <StackPane alignment="TOP_RIGHT" HBox.hgrow="ALWAYS">
+      <BdButton fx:id="btnToolbarClose" icon="CLOSE" type="BANNER"/>
+    </StackPane>
+  </HBox>
+
+  <HBox VBox.vgrow="ALWAYS">
+
+    <!-- Content (center) -->
+    <VBox fx:id="contentLeftSide" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="20">
+      <padding>
+        <Insets topRightBottomLeft="40"/>
+      </padding>
+        <!-- BDP icon & description -->
+      <VBox fx:id="description" VBox.vgrow="ALWAYS" spacing="20" alignment="CENTER">
+        <ImageView fx:id="imgToolIcon" preserveRatio="true" fitHeight="128">
+          <Image url="@/images/bdp/app_icon.png"/>
+        </ImageView>
+        <BdLabel fx:id="txtDescriptionHeader" styleClass="tool-update-header, bd-font-weight--light"/>
+        <HBox maxWidth="-Infinity" spacing="10">
+          <BdIconView fx:id="icoDescription" styleClass="tool-update-status-icon, bd-font-weight--light"/>
+          <BdLabel fx:id="txtDescription" maxWidth="-Infinity" styleClass="tool-update-status-text, bd-font-weight--light"/>
+        </HBox>
+      </VBox>
+
+      <!-- progress circle -->
+      <BdProgressCircle fx:id="prgCircle" style="-fx-percent-size: 80" VBox.vgrow="ALWAYS"/>
+
+      <HBox fx:id="subDescriptionMainCallout" maxWidth="-Infinity" spacing="10">
+        <BdIconView fx:id="icoSubDescriptionMainCallout" styleClass="tool-update-status-icon, bd-font-weight--light"/>
+        <BdLabel fx:id="txtSubDescriptionMainCallout" maxWidth="-Infinity" styleClass="tool-update-status-text, bd-font-weight--light"/>
+      </HBox>
+
+      <HBox fx:id="subDescriptionSubCallout" maxWidth="-Infinity" spacing="10">
+        <BdIconView fx:id="icoSubDescriptionSubCallout" styleClass="tool-update-status-icon, bd-font-weight--light"/>
+        <BdLabel fx:id="txtSubDescriptionSubCallout" maxWidth="-Infinity" styleClass="tool-update-status-text, bd-font-weight--light"/>
+      </HBox>
+
+      <BdButtonBox>
+        <BdButton fx:id="btnUpdate" maxLines="1" type="SECONDARY"/>
+        <BdButton fx:id="btnHide" maxLines="1"/>
+      </BdButtonBox>
+    </VBox>
+
+    <Separator orientation="VERTICAL"/>
+
+    <!-- Details (right) -->
+    <VBox fx:id="contentRightSide" spacing="15" minWidth="340.0" maxWidth="340.0">
+      <padding>
+        <Insets topRightBottomLeft="20"/>
+      </padding>
+      <BdLabel fx:id="txtDetailTitle" styleClass="tool-update-detail-header"/>
+      <VBox fx:id="installedInfo">
+        <BdLabel fx:id="txtInstalledDetailTitle" styleClass="tool-update-detail-key, bd-font-weight--bold"/>
+        <BdLabel fx:id="txtInstalledDetailValue" styleClass="tool-update-detail-value"/>
+      </VBox>
+      <VBox fx:id="updateInfo" spacing="15">
+        <VBox>
+          <BdLabel fx:id="txtUpdateDetailTitle" styleClass="tool-update-detail-key, bd-font-weight--bold"/>
+          <BdLabel fx:id="txtUpdateDetailValue" styleClass="tool-update-detail-value"/>
+        </VBox>
+        <VBox fx:id="updateDetailContent"/>
+        <BdLink fx:id="lnkNextInfo" styleClass="bd-font-size--18" alignment="CENTER_LEFT"/>
+      </VBox>
+    </VBox>
+  </HBox>
+</VBox>

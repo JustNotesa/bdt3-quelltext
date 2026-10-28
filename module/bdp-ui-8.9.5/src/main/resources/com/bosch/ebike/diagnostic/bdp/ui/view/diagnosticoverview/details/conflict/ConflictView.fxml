@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox spacing="10.0" prefWidth="1300.0" xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.details.conflict.ConflictView">
+  <HBox spacing="10.0">
+    <BdIconView icon="DENIED" styleClass="bd-font-size--22, bd-fill--error"/>
+    <BdText fx:id="txtHeader" styleClass="bd-font-size--18, bd-fill--error"/>
+  </HBox>
+  <HBox spacing="5.0">
+    <TextFlow textAlignment="LEFT">
+      <BdText fx:id="txtDetails" styleClass="bd-font-size--16"/>
+    </TextFlow>
+  </HBox>
+  <HBox alignment="CENTER_RIGHT">
+    <BdButton fx:id="btnResolve" type="SECONDARY" prefWidth="250.0"/>
+  </HBox>
+</VBox>

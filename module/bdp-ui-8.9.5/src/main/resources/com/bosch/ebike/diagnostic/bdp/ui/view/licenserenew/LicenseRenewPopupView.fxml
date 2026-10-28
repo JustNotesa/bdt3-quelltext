@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="licenseRenewPopup" prefHeight="680.0" prefWidth="980.0"
+      stylesheets="@/css/main.css, @LicenseRenewPopupView.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.licenserenew.LicenseRenewPopupView">
+
+  <!-- Banner (top) -->
+  <HBox fx:id="panBanner" alignment="CENTER_LEFT" minHeight="64.0" spacing="20" styleClass="license-renew-banner">
+    <padding>
+      <Insets left="20.0"/>
+    </padding>
+    <BdIconView icon="BADGE_CHECKMARK" styleClass="bd-fill--white, bd-font-size--38"/>
+    <BdText fx:id="txtPopupHeader" styleClass="bd-font-weight--light, bd-font-size--22, bd-fill--white"/>
+    <StackPane alignment="TOP_RIGHT" HBox.hgrow="ALWAYS">
+      <BdButton fx:id="btnToolbarClose" icon="CLOSE" type="BANNER"/>
+    </StackPane>
+  </HBox>
+
+  <HBox VBox.vgrow="ALWAYS">
+
+    <!-- Content (center) -->
+    <StackPane fx:id="contentLeftSide" minWidth="730.0" HBox.hgrow="ALWAYS">
+      <padding>
+        <Insets topRightBottomLeft="40"/>
+      </padding>
+    </StackPane>
+    <Separator orientation="VERTICAL"/>
+
+    <!-- Details (right) -->
+    <VBox fx:id="contentRightSide" spacing="15" minWidth="340.0">
+      <padding>
+        <Insets topRightBottomLeft="20"/>
+      </padding>
+      <BdLabel fx:id="txtInformationDetail" styleClass="license-renew-detail-header, bd-font-weight--normal"/>
+      <VBox>
+        <BdLabel fx:id="txtInformationDongleId" styleClass="license-renew-detail-key, bd-font-weight--bold"/>
+        <BdLabel fx:id="txtDongleId" styleClass="license-renew-detail-value, bd-font-weight--normal"/>
+      </VBox>
+      <VBox>
+        <BdLabel fx:id="txtInformationUser" styleClass="license-renew-detail-key, bd-font-weight--bold"/>
+        <BdLabel fx:id="txtUser" styleClass="license-renew-detail-value, bd-font-weight--normal"/>
+      </VBox>
+    </VBox>
+  </HBox>
+</VBox>

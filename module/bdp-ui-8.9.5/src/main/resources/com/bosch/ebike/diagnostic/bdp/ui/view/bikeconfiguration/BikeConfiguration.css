@@ -1,0 +1,37 @@
+.configuration-tile {
+  -fx-padding: 10.0 10.0 10.0 10.0;
+  -fx-border-width: 1.0;
+  -fx-spacing: 10.0;
+  -fx-min-width: 250.0;
+  -fx-max-width: 450.0;
+  -fx-background-color: bd-color--white;
+  -fx-border-color: bd-color--light-gray;
+}
+
+/* if a component tile is added to the configurationtile, its border must be disabled, so overwrite the value here */
+.comp-tile {
+  -fx-border-width: 0 !important;
+  -fx-padding: 0 !important; /*since its embedded in a container with already defined padding*/
+}
+
+/* the size of the whole component tile */
+.comp-icon {
+  -fx-pref-height: 90 !important;
+}
+
+
+.hBoxConfigTiles {
+  -fx-spacing: 10.0;
+}
+
+.configuration-tile Label {
+  -fx-padding: 0.0 0.0 10.0 0.0;
+}
+
+.action-area-customer {
+  -fx-padding: 0.0 0.0 0.0 30.0;
+}
+
+.action-tile-customer {
+  -fx-fill: -highlight-color;
+}

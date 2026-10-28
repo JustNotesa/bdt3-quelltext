@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.slider.BdSlider?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="componentTileView" styleClass="tile-container" stylesheets="@/css/main.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.ibd.component.ComponentTileView">
+  <BdText fx:id="txtTitle" styleClass="tile-heading"/>
+  <BdText fx:id="txtBrightnessHeadUnit" styleClass="bd-font-size--9"/>
+  <BdSwitch fx:id="swBrightnessHeadUnitAutomatic"/>
+  <BdSlider fx:id="sldBrightnessHeadUnit"/>
+  <BdText fx:id="txtBrightnessControlUnit" styleClass="bd-font-size--9"/>
+  <BdSwitch fx:id="swBrightnessControlUnitAutomatic"/>
+  <BdSlider fx:id="sldBrightnessControlUnit"/>
+</VBox>

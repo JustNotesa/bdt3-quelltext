@@ -1,0 +1,9 @@
+
+.ticketing-button {
+  -fx-alignment: CENTER_LEFT;
+  -bd-button-type: TERTIARY;
+}
+
+.ticketing-button .iconLabelBox {
+  -fx-padding: 0 0 0 30;
+}

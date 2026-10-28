@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.StartTilePane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.startcenter.StartCenterView"
+            stylesheets="@/css/main.css"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1">
+  <top>
+    <VBox alignment="CENTER">
+      <BdCallout fx:id="coIdConflict"/>
+      <BdCallout fx:id="coLogEntryWarning" type="ERROR"/>
+      <BdCallout fx:id="coUpdateAvailable" type="WARNING"/>
+    </VBox>
+  </top>
+  <center>
+    <StartTilePane fx:id="startCenterRoot">
+    </StartTilePane>
+  </center>
+
+</BorderPane>

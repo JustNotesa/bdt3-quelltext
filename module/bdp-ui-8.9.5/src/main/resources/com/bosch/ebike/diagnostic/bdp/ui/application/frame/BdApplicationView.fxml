@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.bdp.ui.application.frame.BdApplicationFrame?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<BdApplicationFrame id="applicationFrame" fx:id="applicationFrame" stylesheets="@/css/main.css, @BdApplicationView.css"
+                    styleClass="application" xmlns="http://javafx.com/javafx/11.0.1"
+                    xmlns:fx="http://javafx.com/fxml/1"
+                    fx:controller="com.bosch.ebike.diagnostic.bdp.ui.application.frame.BdApplicationView">
+  <children>
+    <Pane styleClass="navigation-area-pane" GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+    <Pane styleClass="navigation-area-shadow-pane" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+  </children>
+</BdApplicationFrame>

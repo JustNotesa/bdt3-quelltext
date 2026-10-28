@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.textflow.BdTextFlow?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane fx:id="absConfirmedView"
+            prefHeight="750.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/10.0.2-internal"
+            xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.overview.confirmation.AbsConfirmationView"
+            styleClass="bd-bg--white">
+
+  <VBox AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40" AnchorPane.topAnchor="40" alignment="CENTER_LEFT"
+        spacing="4">
+    <HBox alignment="CENTER">
+      <BdIconView fx:id="icoHeader" icon="ALERT_WARNING_FILLED" styleClass="bd-font-size--110"/>
+    </HBox>
+    <HBox alignment="CENTER">
+      <BdText fx:id="txtHeader" styleClass="bd-font-size--32, bd-font-weight--light"/>
+      <VBox.margin>
+        <Insets top="16"/>
+      </VBox.margin>
+    </HBox>
+    <BdTextFlow>
+      <VBox.margin>
+        <Insets top="16"/>
+      </VBox.margin>
+      <BdText fx:id="txtSubHeader" styleClass="bd-font-size--20, bd-font-weight--light"/>
+    </BdTextFlow>
+    <BdText fx:id="txtValuesHeader" styleClass="bd-font-size--16, bd-font-weight--medium">
+      <VBox.margin>
+        <Insets top="30" bottom="16"/>
+      </VBox.margin>
+    </BdText>
+    <HBox spacing="4">
+      <BdText fx:id="txtFrontWheelCircumference" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtFrontWheelCircumferenceValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4">
+      <BdText fx:id="txtRearWheelCircumference" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtRearWheelCircumferenceValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4">
+      <BdText fx:id="txtBikeCategory" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtBikeCategoryValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4">
+      <BdText fx:id="txtBrakeDiscSizeFront" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtBrakeDiscSizeFrontValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4">
+      <BdText fx:id="txtBrakeFoundationFront" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtBrakeFoundationFrontValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4">
+      <BdText fx:id="txtCalibrationType" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtCalibrationTypeValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4" fx:id="brakeHoseLengthFromCaliper">
+      <BdText fx:id="txtBrakeHoseLengthFromCaliper" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtBrakeHoseLengthFromCaliperValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <HBox spacing="4" fx:id="brakeHoseLengthFromMasterCylinder">
+      <BdText fx:id="txtBrakeHoseLengthFromMasterCylinder" styleClass="bd-font-size--16"/>
+      <BdText fx:id="txtBrakeHoseLengthFromMasterCylinderValue" styleClass="bd-font-size--16"/>
+    </HBox>
+    <BdCallout fx:id="coBrakeHosesWarning" type="WARNING"/>
+    <BdCheckbox fx:id="chbParametersConfirmed" styleClass="bd-font-size--16" style="-fx-padding: 0 0 0 0;">
+      <VBox.margin>
+        <Insets top="30"/>
+      </VBox.margin>
+    </BdCheckbox>
+  </VBox>
+
+  <BdButton fx:id="btnCancel" type="SECONDARY" prefWidth="170" AnchorPane.bottomAnchor="30"
+            AnchorPane.leftAnchor="30"/>
+  <BdButton fx:id="btnContinue" type="PRIMARY" prefWidth="170" AnchorPane.bottomAnchor="30"
+            AnchorPane.rightAnchor="30"/>
+</AnchorPane>

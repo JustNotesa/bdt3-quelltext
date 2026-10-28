@@ -1,0 +1,183 @@
+
+.bd-text-area {
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 0 0 12 16;
+}
+
+.bd-text-area.no-border {
+  -fx-border-width: 0;
+}
+
+.bd-text-area.no-padding {
+  -fx-padding: 0;
+}
+
+.bd-text-area .bd-label {
+  -fx-font-size: 12;
+  -fx-padding: 5 0 0 0;
+}
+
+.bd-text-area .bd-icon-view {
+  -fx-font-size: 24;
+  -fx-padding: 16 16 4 16;
+  -bd-icon: null;
+}
+
+.bd-text-area .text-area {
+  -fx-background-color: bd-color--transparent;
+  -fx-font-size: 16;
+  -fx-padding: 14 0 0 0;
+  -fx-background-insets: 0;
+  -fx-border-insets: 0;
+  -fx-prompt-text-fill: bd-color--black;
+}
+.bd-text-area:label .text-area {
+  -fx-padding: 2 0 0 0;
+}
+
+.bd-text-area .text-area .content {
+  -fx-background-color: bd-color--transparent;
+  -fx-background-insets: 0;
+  -fx-border-insets: 0;
+}
+
+.bd-text-area .scroll-pane {
+  -fx-padding: 0;
+  -fx-background-color: bd-color--transparent;
+  -fx-hbar-policy: never;
+}
+
+/* ver scrolling active */
+.bd-text-area .scroll-pane .content {
+  -fx-padding: 0 16 0 0;
+}
+
+/* ver scrolling inactive and info or validation status icon visible */
+.bd-text-area:info .scroll-pane:fitToHeight .content,
+.bd-text-area:validated .scroll-pane:fitToHeight .content {
+  -fx-padding: 0 0 0 0;
+}
+
+/* default bd-bg--primary color scheme */
+.bd-text-area {
+  -fx-font-color: bd-color--black;
+  -fx-border-color: bd-color--black;
+}
+.bd-text-area,
+.bd-text-area.no-hover:hover,
+.bd-text-area.no-hover:focused {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-text-area.bd-bg--secondary,
+.bd-text-area.bd-bg--secondary.no-hover:hover,
+.bd-text-area.bd-bg--secondary.no-hover:focused {
+  -fx-background-color: bd-color--gray-85;
+}
+
+/* the default bd-bg--primary styling of scroll bars is specified in the scrollbar.css. The secondary background
+   styling for the scroll bar though has to be defined in the according controls */
+.bd-text-area.bd-bg--secondary .scroll-bar > .thumb {
+  -fx-background-color: bd-color--secondary-scroll-bar;
+}
+.bd-text-area.bd-bg--secondary .scroll-bar > .thumb:hover,
+.bd-text-area.bd-bg--secondary .scroll-bar > .thumb:focused {
+  -fx-background-color: bd-color--secondary-scroll-bar-hover;
+}
+.bd-text-area.bd-bg--secondary .scroll-bar > .thumb:pressed {
+  -fx-background-color: bd-color--secondary-scroll-bar-pressed;
+}
+.bd-text-area.bd-bg--secondary:disabled .scroll-bar:disabled > .thumb,
+.bd-text-area.bd-bg--secondary:deactivated .scroll-bar:disabled > .thumb {
+  -fx-background-color: bd-color--secondary-scroll-bar-disabled;
+}
+
+/* color scheme for state "hover" */
+.bd-text-area:hover {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-text-area.bd-bg--secondary:hover {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/* color scheme for "focused" */
+.bd-text-area:focused {
+  -fx-background-color: bd-color--blue-90;
+}
+.bd-text-area.bd-bg--secondary:focused {
+  -fx-background-color: bd-color--blue-85;
+}
+
+/* color scheme for state "pressed" */
+/* CAUTION: this has to be defined after "focused" to become visible */
+.bd-text-area:pressed {
+  -fx-background-color: bd-color--gray-70;
+}
+.bd-text-area.bd-bg--secondary:pressed {
+  -fx-background-color: bd-color--gray-65;
+}
+
+/* color scheme on "info" */
+.bd-text-area:info {
+  -fx-border-color: bd-color--black;
+}
+
+.bd-text-area:info .bd-icon-view {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+/* color scheme on "verified" issue */
+.bd-text-area:verified,
+.bd-text-area.bd-bg--secondary:verified {
+  -fx-border-color: bd-color--ok;
+}
+
+.bd-text-area:verified .bd-icon-view {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+/* color scheme on "warning" issue */
+.bd-text-area:warning,
+.bd-text-area.bd-bg--secondary:warning {
+  -fx-border-color: bd-color--warning;
+}
+
+.bd-text-area:warning .bd-icon-view {
+  -bd-icon: ALERT_WARNING_FILLED;
+}
+
+/* color scheme on "error" issue */
+.bd-text-area:error,
+.bd-text-area.bd-bg--secondary:error {
+  -fx-border-color: bd-color--error;
+}
+
+.bd-text-area:error .bd-icon-view {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}
+
+/* color scheme for state "disabled" or "deactivated */
+.bd-text-area:disabled,
+.bd-text-area:deactivated {
+  -fx-font-color: bd-color--gray-70;
+  -fx-border-color: bd-color--gray-70;
+  -fx-background-color: bd-color--gray-90;
+}
+
+.bd-text-area.bd-bg--secondary:disabled,
+.bd-text-area.bd-bg--secondary:deactivated {
+  -fx-font-color: bd-color--gray-65;
+  -fx-border-color: bd-color--gray-65;
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-text-area:disabled .bd-icon,
+.bd-text-area:deactivated .bd-icon,
+.bd-text-area:disabled .inputField,
+.bd-text-area:deactivated .inputField,
+.bd-text-area:disabled .bd-label,
+.bd-text-area:deactivated .bd-label {
+  -fx-fill: bd-color--gray-70;
+}

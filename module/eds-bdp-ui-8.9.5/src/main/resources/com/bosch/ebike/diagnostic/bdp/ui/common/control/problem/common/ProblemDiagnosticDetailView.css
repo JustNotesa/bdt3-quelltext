@@ -1,0 +1,36 @@
+/* Details panel */
+.problem-diagnostic--details-pane {
+  -fx-background-color: bd-color--white;
+  -fx-spacing: 10;
+  -fx-padding: 10 0 10 0;
+}
+
+/* VBox for issue description, details and solution */
+.problem-diagnostic--details-box {
+  -fx-background-color: bd-color--gray-95;
+  -fx-spacing: 10;
+  -fx-padding: 10;
+}
+
+.problem-diagnostic--details-box-background {
+  -fx-background-color: bd-color--gray-95;
+}
+
+/*GridPane for issue details (occurences) */
+.problem-diagnostic--details {
+  -fx-background-color: bd-color--gray-95;
+  -fx-padding: 10;
+  -fx-spacing: 10;
+}
+
+/* BdWebView for measures */
+.problem-diagnostic--solution {
+}
+
+/* VBox for issue description, details and solution */
+.problem-diagnostic--info-cannot-delete-box {
+  -fx-background-color: none;
+  -fx-spacing: 10;
+  -fx-padding: 10;
+}
+

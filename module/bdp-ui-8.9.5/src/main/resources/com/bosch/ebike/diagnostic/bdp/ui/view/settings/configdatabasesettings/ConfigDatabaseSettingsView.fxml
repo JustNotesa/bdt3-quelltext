@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.DependencyVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.spinner.BdSpinner?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:id="lstConfigDatabaseSettingsView"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.configdatabasesettings.ConfigDatabaseSettingsView"
+      spacing="20">
+
+  <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtPanelTitle"
+          styleClass="bd-font-size--18"/>
+
+  <BdTilesPane minColWidth="500" maxColWidth="500"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20">
+
+    <VBox fx:id="localeDbSettingsVBox" styleClass="bd-bg--secondary-background" minWidth="400.0" maxWidth="500.0"
+          spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText fx:id="txtTitleLocalDatabase" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+      <BdLabel fx:id="txtRestartRequired" styleClass="information-text, bd-font-size--16"/>
+      <BdLabelText fx:id="txtFolderPath" prefWidth="${localeDbSettingsVBox.width}"/>
+      <BdSwitch fx:id="swAutomaticallyBackupDb" styleClass="bd-font-size--16"/>
+      <BdLabelText fx:id="txtBackupPath" prefWidth="${localeDbSettingsVBox.width}"/>
+      <BdSpinner fx:id="spnMaxBackupCount" prefWidth="${localeDbSettingsVBox.width}" editable="true"
+                 backgroundType="SECONDARY"/>
+    </VBox>
+
+    <VBox styleClass="bd-bg--gray-95" fx:id="databaseServerTile" spacing="20">
+      <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+      </padding>
+
+      <BdText fx:id="txtDatabaseServerTitle" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+      <!--todo spacing?-->
+      <DependencyVBox fx:id="databaseServerSettingsDependencyVBox" alignment="CENTER_RIGHT" lineIndent="10"
+                      spacing="20">
+        <BdSwitch fx:id="swUseDatabaseServer" styleClass="bd-font-size--16"/>
+        <HBox fx:id="panKeepManufacturerLogText" spacing="16" alignment="CENTER_RIGHT">
+          <BdLabel fx:id="txtSwitchKeepManufacturerLogInDb" styleClass="bd-font-size--16" HBox.hgrow="ALWAYS"/>
+          <BdSwitch fx:id="swKeepManufacturerLogInDb" styleClass="bd-font-size--16" alignment="CENTER_RIGHT"
+                    HBox.hgrow="NEVER"/>
+        </HBox>
+        <BdDropDown fx:id="databaseFlavour" backgroundType="SECONDARY" maxWidth="520"/>
+        <BdDropDown fx:id="databaseDialect" backgroundType="SECONDARY" maxWidth="520"/>
+        <BdLabelText fx:id="lblTxtConnectionData" maxWidth="520"/>
+        <BdLabelText fx:id="lblTxtUser" maxWidth="520"/>
+        <BdLabelText fx:id="lblTxtPassword" maxWidth="520"/>
+      </DependencyVBox>
+      <HBox fx:id="checkServerConnectionContainer" styleClass="text-clickable" alignment="CENTER_LEFT">
+        <BdButton fx:id="btnCheckServerConnection" type="TERTIARY" backgroundType="SECONDARY" icon="SERVER"/>
+      </HBox>
+
+      <FlowPane hgap="3">
+        <BdText fx:id="txtLastServerResponse" styleClass="bd-font-size--12"/>
+        <BdText fx:id="dateTimeLabel" styleClass="bd-font-size--12"/>
+        <BdText fx:id="notSuccessfulTestBdText" styleClass="bd-fill--red, bd-font-size--12"/>
+        <BdText fx:id="successfulTestBdText" styleClass="bd-fill--light-green, bd-font-size--12"/>
+      </FlowPane>
+    </VBox>
+  </BdTilesPane>
+</VBox>

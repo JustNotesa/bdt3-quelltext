@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<VBox fx:id="bctActionOutcomeView" xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css" spacing="15"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctCapacityTestOutcomeView">
+  <BdCallout fx:id="capacityTestOutcomeWidgetCallout"/>
+  <StackPane fx:id="capacityTestOutcomeSuccess" ></StackPane>
+</VBox>

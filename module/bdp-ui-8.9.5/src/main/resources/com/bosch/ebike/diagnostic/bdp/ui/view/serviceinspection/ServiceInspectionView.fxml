@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.servicechecklist.InspectionListView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.serviceinspection.ServiceInspectionView"
+      stylesheets="@/css/main.css" styleClass="bd-bg--white" spacing="20" fx:id="panServiceInspection">
+  <padding>
+    <Insets top="20" left="20" right="20" bottom="20"/>
+  </padding>
+  <BdText fx:id="txtTitle" text="Serviceinspektion" styleClass="bd-font-size--22"/>
+  <VBox spacing="10">
+    <HBox spacing="30">
+      <BdButton fx:id="btnExpandAll"/>
+      <BdButton fx:id="btnCollapseAll"/>
+    </HBox>
+    <InspectionListView fx:id="inspectionListView"/>
+  </VBox>
+</VBox>

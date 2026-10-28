@@ -1,0 +1,23 @@
+/*
+ * Copyright 2022 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+.comp-tile {
+  -fx-background-color: bd-color--white;
+}
+
+.comp-tile:hover {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.comp-tile:disabled:hover,
+.comp-tile:detailview:hover
+{
+  -fx-background-color: bd-color--white;
+}

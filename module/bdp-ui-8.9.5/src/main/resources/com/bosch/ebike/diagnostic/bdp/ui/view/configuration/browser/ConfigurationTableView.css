@@ -1,0 +1,11 @@
+/* styling for details panes */
+.details_pane {
+  -fx-background-color: bd-color--white;
+  -fx-padding: 10 0 10 0;
+  -fx-border-width: 0;
+}
+
+.details_pane > * {
+  -fx-background-color: bd-color--gray-95;
+  -fx-padding: 15 15 15 15;
+}

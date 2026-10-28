@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package com.bosch.ebike.diagnostic.base.domain.hsm.blacklist;
+
+option java_multiple_files = true;
+import "google/protobuf/timestamp.proto";
+
+
+message CertificateIdentifier {
+  bytes certificateSerialNumber = 1;
+  string ownerId = 2;
+}
+message BdpBlacklist {
+  uint32 schemaVersion = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  repeated CertificateIdentifier entries = 3;
+}
+

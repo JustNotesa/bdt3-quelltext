@@ -1,0 +1,40 @@
+.bd-details-view--heading-text {
+  -fx-font-size: 16;
+}
+
+.bd-details-view--detail {
+  -fx-spacing: 10;
+}
+
+.bd-details-view--detail-key-text {
+  -fx-font-size: 16;
+  -fx-fill: bd-color--black;
+}
+
+.bd-details-view--detail-key-text:ERROR {
+  -fx-fill: bd-color--red;
+}
+
+.bd-details-view--detail-value-text {
+  -fx-font-size: 16;
+  -fx-fill: bd-color--black;
+}
+
+.bd-details-view--detail-value-text:ERROR {
+  -fx-fill: bd-color--red;
+}
+
+.bd-details-view--detail-tooltip-icon {
+  -fx-font-size: 16;
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-details-view {
+  -fx-alignment: TOP_LEFT;
+  -fx-max-columns: 3;
+  -fx-min-hor-spacing: 20.0;
+  -fx-max-hor-spacing: 100.0;
+  -fx-ver-bundle-spacing: 24.0;
+  -fx-ver-detail-spacing: 4.0;
+  -fx-max-col-width: 380;
+}

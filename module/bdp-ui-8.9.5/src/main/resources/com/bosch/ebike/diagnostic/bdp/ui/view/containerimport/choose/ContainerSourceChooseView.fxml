@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.DependencyVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+<VBox fx:id="containerSourceChooseView" alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.containerimport.choose.ContainerSourceChooseView">
+  <HBox alignment="CENTER">
+    <BdButton fx:id="btnLocal" styleClass="button-group" minWidth="300"/>
+    <BdStackPane fx:id="tooltipArea">
+      <BdButton fx:id="btnRemote" styleClass="button-group" minWidth="300"/>
+    </BdStackPane>
+    <padding>
+      <Insets bottom="30.0"/>
+    </padding>
+  </HBox>
+  <BdDragDrop fx:id="drdContainer" prefHeight="250.0" prefWidth="600.0"/>
+  <AnchorPane fx:id="downloadPanel" prefHeight="250.0">
+    <DependencyVBox spacing="15" lineWidth="0.2" lineIndent="15" AnchorPane.topAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" alignment="CENTER">
+      <BdDropDown fx:id="drpBrandName" maxWidth="450.0"/>
+      <BdDropDown fx:id="drpReleaseSet" maxWidth="420.0">
+        <VBox.margin>
+          <Insets left="30.0"/>
+        </VBox.margin>
+      </BdDropDown>
+    </DependencyVBox>
+    <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+          alignment="CENTER"> <!-- Stretch the container, not the button -->
+      <BdButton fx:id="btnDownload" type="PRIMARY" minWidth="200.0"/>
+    </VBox>
+  </AnchorPane>
+  <padding>
+    <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+  </padding>
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+    <URL value="@ContainerSourceChooseView.css"/>
+  </stylesheets>
+</VBox>

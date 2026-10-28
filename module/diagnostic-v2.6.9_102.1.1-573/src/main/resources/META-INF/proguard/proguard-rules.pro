@@ -1,0 +1,2 @@
+-keep class com.bosch.ebike.bes3.messagebus.** { *; }
+-keep enum com.bosch.ebike.bes3.messagebus.** { *; }

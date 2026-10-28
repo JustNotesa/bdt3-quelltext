@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.datepicker.internal.BdJavaFxDatePicker?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.radiobutton.BdRadioButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.bbpguarantee.BbpGuaranteeView">
+  <BdText fx:id="bbpGuaranteeHeading" styleClass="bd-font-size--module-section-heading"/>
+  <HBox>
+    <padding>
+      <Insets top="15"/>
+    </padding>
+    <VBox fx:id="bbpGuaranteeDataColumn" spacing="10" minWidth="400" prefWidth="400" maxWidth="400">
+      <padding>
+        <Insets right="50"/>
+      </padding>
+      <BdLabel fx:id="bbpGuaranteeBbpDataTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+      <BdLabel fx:id="bbpGuaranteeBbpDescription" styleClass="bd-font-size--16"/>
+      <HBox fx:id="bbpGuaranteeDatePickerInternalHbox">
+        <BdJavaFxDatePicker fx:id="bbpGuaranteeDatePickerInternal" minWidth="350"/>
+      </HBox>
+      <VBox>
+        <VBox fx:id="bbpUsageSelection">
+          <BdRadioButton fx:id="privateUsageRadioButton"/>
+          <BdRadioButton fx:id="commercialUsageRadioButton"/>
+        </VBox>
+        <BdStackPane fx:id="bctGuaranteeComponentDetailsViewPane"
+                     styleClass="bct-guarantee-component-details-view-pane"/>
+      </VBox>
+    </VBox>
+    <VBox spacing="20" HBox.hgrow="ALWAYS" alignment="TOP_RIGHT">
+      <BdLabel fx:id="bbpGuaranteeAssessmentTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+      <BdCallout fx:id="bbpGuaranteeAssessmentCallout" alignment="CENTER"/>
+      <BdLink fx:id="bbpGuaranteeConditionsLnk" alignment="CENTER_LEFT"
+              styleClass="bd-font-size--18"/> <!--alignment="CENTER_LEFT" is not redundant as the default depends on parent alignment -->
+      <BdLabel fx:id="bbpCapacityAssessmentTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+      <BdCallout fx:id="bbpCapacityAssessmentCallout" alignment="CENTER"/>
+    </VBox>
+  </HBox>
+</VBox>

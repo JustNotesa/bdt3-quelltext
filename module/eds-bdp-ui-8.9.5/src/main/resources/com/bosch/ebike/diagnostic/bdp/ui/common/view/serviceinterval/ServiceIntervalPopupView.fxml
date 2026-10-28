@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.view.serviceinterval.input.BdServiceIntervalLabelText?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<BdStackPane fx:id="serviceIntervalPopupView" prefWidth="650.0"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.view.serviceinterval.ServiceIntervalPopupView"
+             xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+             stylesheets="@/css/main.css, @ServiceintervalPopup.css">
+  <GridPane vgap="15" hgap="5" minHeight="680.0">
+    <columnConstraints>
+      <ColumnConstraints hgrow="NEVER" halignment="LEFT"/>
+      <ColumnConstraints hgrow="SOMETIMES" halignment="LEFT"/>
+      <ColumnConstraints hgrow="NEVER" halignment="RIGHT" prefWidth="130"/>
+      <ColumnConstraints hgrow="SOMETIMES" halignment="RIGHT"/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+      <RowConstraints vgrow="ALWAYS" valignment="CENTER"/>
+      <RowConstraints vgrow="NEVER" valignment="CENTER"/>
+    </rowConstraints>
+    <HBox alignment="TOP_LEFT" spacing="20" GridPane.columnSpan="4">
+      <BdIconView icon="EDIT" styleClass="bd-font-size--36, bd-fill--black"/>
+      <BdLabel fx:id="txtServiceIntervalHeader" alignment="CENTER" styleClass="bd-font-size--24" HBox.hgrow="ALWAYS"/>
+      <BdIconView fx:id="icoClose" icon="CLOSE" styleClass="bd-font-size--18, bd-light-blue" HBox.hgrow="NEVER"/>
+    </HBox>
+    <BdLabel fx:id="txtNextService" textAlignment="LEFT" styleClass="bd-font-size--16"
+             GridPane.columnSpan="4" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+    <BdText fx:id="txtCurrentKmLabel" styleClass="bd-font-size--16" GridPane.columnSpan="2"
+            GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+    <BdText fx:id="txtCurrentKmValue" text="2342432km"
+            styleClass="bd-font-size--16, bd-font-weight--bold" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+    <BdText fx:id="txtServiceAtKmLabel" styleClass="bd-font-size--16" GridPane.columnSpan="2"
+            GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+    <BdText fx:id="txtServiceAtKmValue" styleClass="bd-font-size--16, serviceAtKmTxt"
+            GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+    <HBox alignment="CENTER" fx:id="datePickerLabel" GridPane.columnIndex="0" GridPane.rowIndex="4" prefWidth="156.0">
+      <padding>
+        <Insets bottom="16"/>
+      </padding>
+    </HBox>
+    <BdServiceIntervalLabelText fx:id="txtServiceIntervalDays" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+    <BdServiceIntervalLabelText fx:id="txtServiceIntervalKm" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+    <HBox fx:id="datepickerContentHbox" alignment="TOP_RIGHT" GridPane.columnSpan="3" GridPane.rowSpan="4"
+          GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    <BdButton fx:id="btnSave" alignment="CENTER" GridPane.halignment="CENTER" GridPane.columnSpan="4"
+              GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+  </GridPane>
+  <padding>
+    <Insets top="20" right="20" bottom="20" left="20"/>
+  </padding>
+</BdStackPane>

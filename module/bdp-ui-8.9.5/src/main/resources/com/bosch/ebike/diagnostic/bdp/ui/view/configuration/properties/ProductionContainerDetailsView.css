@@ -1,0 +1,52 @@
+.productionContainerDetailsView {
+  -fx-background-color: bd-color--white;
+  -fx-padding: 20;
+}
+
+.productionContainerDetailsView .closeIcon {
+  -fx-font-size: 24;
+}
+
+.productionContainerDetailsView .brandName {
+  -fx-font-size: 18;
+  -fx-fill: bd-color--blue-50;
+  -fx-padding: 0 0 5 0;
+}
+
+.productionContainerDetailsView .releaseSetName {
+  -fx-font-size: 30;
+  -fx-padding: 0 0 24 0;
+}
+
+.productionContainerDetailsView .detailsView {
+  -fx-alignment: TOP_LEFT;
+  -fx-max-columns: 3;
+  -fx-min-hor-spacing: 30.0;
+  -fx-max-hor-spacing: 100.0;
+  -fx-ver-bundle-spacing: 24.0;
+  -fx-ver-detail-spacing: 4.0;
+  -fx-min-col-width: 250.0;
+  -fx-max-col-width: 400.0;
+  -fx-min-row-height: 100.0;
+  -fx-padding: 0;
+}
+
+.productionContainerDetailsView .detailsView .bd-details-view--heading-text {
+  -fx-font-size: 15;
+}
+
+.productionContainerDetailsView .detailsView .bd-details-view--detail {
+  -fx-spacing: 12;
+}
+
+.productionContainerDetailsView .detailsView .bd-details-view--detail-key-text {
+  -fx-font-size: 14;
+}
+
+.productionContainerDetailsView .detailsView .bd-details-view--detail-value-text {
+  -fx-font-size: 14;
+}
+
+.productionContainerDetailsView .detailsView.headerDetailsView {
+  -fx-max-columns: 1;
+}

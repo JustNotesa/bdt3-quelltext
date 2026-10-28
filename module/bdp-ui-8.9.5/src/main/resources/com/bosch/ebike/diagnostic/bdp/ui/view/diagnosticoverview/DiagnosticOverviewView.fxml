@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.DiagnosticOverviewIds?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane fx:id="panDiagnosticOverview" stylesheets="@/css/main.css"
+             xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.DiagnosticOverviewView">
+  <fx:define>
+    <DiagnosticOverviewIds fx:id="ids"/>
+  </fx:define>
+  <id>
+    <DiagnosticOverviewIds fx:constant="DIAGNOSTIC_OVERVIEW_VIEW"/>
+  </id>
+  <BdScrollPane fx:id="overviewPane" id="${ids.overviewPane}" fitToWidth="true" backgroundType="SECONDARY">
+    <VBox fx:id="overviewVBox" id="${ids.overviewVBox}" spacing="8">
+      <BdTilesPane fx:id="boschComponentTilePane" id="${ids.boschComponentTilePane}" minColWidth="430" maxColWidth="430"
+                   wrappingConcept="FLOW"
+                   alignment="TOP_LEFT" hgap="8" vgap="8"/>
+    </VBox>
+  </BdScrollPane>
+  <BdScrollPane fx:id="detailsPane" id="${ids.detailsPane}" fitToWidth="true">
+    <BorderPane styleClass="bd-bg--white">
+      <top>
+        <VBox spacing="8" alignment="CENTER_RIGHT">
+          <BdButton fx:id="btnClose" id="${ids.btnClose}" icon="CLOSE" type="TERTIARY"
+                    BorderPane.alignment="TOP_RIGHT"/>
+        </VBox>
+      </top>
+      <center>
+        <BdStackPane fx:id="componentDetails" id="${ids.componentPane}"/>
+      </center>
+    </BorderPane>
+  </BdScrollPane>
+</BdStackPane>

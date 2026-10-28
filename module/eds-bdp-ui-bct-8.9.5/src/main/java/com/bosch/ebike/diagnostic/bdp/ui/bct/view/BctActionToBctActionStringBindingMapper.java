@@ -1,0 +1,219 @@
+package com.bosch.ebike.diagnostic.bdp.ui.bct.view;
+
+import com.bosch.ebike.diagnostic.base.ui.i18n.BdPropertiesFactory;
+import com.bosch.ebike.diagnostic.base.ui.i18n.TextProperties;
+import com.bosch.ebike.diagnostic.base.ui.util.BindingUtils.ConstantBinding;
+import com.bosch.ebike.diagnostic.bdp.ui.common.util.translation.SharedProperties.TxtProperties;
+import com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction;
+import com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement;
+import com.google.inject.Inject;
+import javafx.beans.binding.StringBinding;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u000f\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0004J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\r\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\u000e\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\u000f\u001a\u00020\n2\u0006\u0010\u0010\u001a\u00020\u0011J\u000e\u0010\u0012\u001a\u00020\n2\u0006\u0010\u0010\u001a\u00020\u0011R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u000e\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0014",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/bdp/ui/bct/view/BctActionToBctActionStringBindingMapper;",
+         "",
+         "propertiesFactory",
+         "Lcom/bosch/ebike/diagnostic/base/ui/i18n/BdPropertiesFactory;",
+         "(Lcom/bosch/ebike/diagnostic/base/ui/i18n/BdPropertiesFactory;)V",
+         "bctOverviewTexts",
+         "Lcom/bosch/ebike/diagnostic/bdp/ui/bct/view/BctOverviewTexts;",
+         "sharedTxtProperties",
+         "Lcom/bosch/ebike/diagnostic/bdp/ui/common/util/translation/SharedProperties$TxtProperties;",
+         "button",
+         "Ljavafx/beans/binding/StringBinding;",
+         "bctAction",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctAction;",
+         "description",
+         "error",
+         "resultNotPresent",
+         "bctDomainElement",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctDomain$BctDomainElement;",
+         "title",
+         "Companion",
+         "eds-bdp-ui-bct"
+   }
+)
+public final class BctActionToBctActionStringBindingMapper {
+   @NotNull
+   public static final BctActionToBctActionStringBindingMapper.Companion Companion = new BctActionToBctActionStringBindingMapper.Companion(null);
+   @NotNull
+   private TxtProperties sharedTxtProperties;
+   @NotNull
+   private BctOverviewTexts bctOverviewTexts;
+   @NotNull
+   private static final Logger LOGGER;
+
+   @Inject
+   public BctActionToBctActionStringBindingMapper(@NotNull BdPropertiesFactory propertiesFactory) {
+      super();
+      Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
+      TextProperties var10001 = propertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.sharedTxtProperties = (TxtProperties)var10001;
+      var10001 = propertiesFactory.createTextProperties(BctOverviewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026verviewTexts::class.java)");
+      this.bctOverviewTexts = (BctOverviewTexts)var10001;
+   }
+
+   @NotNull
+   public final StringBinding title(@NotNull BctDomainElement bctDomainElement) {
+      Intrinsics.checkNotNullParameter(bctDomainElement, "bctDomainElement");
+      StringBinding var10000;
+      switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
+         case 1:
+            var10000 = this.bctOverviewTexts.testResultTitle();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.testResultTitle()");
+            break;
+         case 2:
+            var10000 = this.sharedTxtProperties.batteryInfo();
+            Intrinsics.checkNotNullExpressionValue(var10000, "sharedTxtProperties.batteryInfo()");
+            break;
+         case 3:
+            var10000 = this.bctOverviewTexts.availableCapacity();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.availableCapacity()");
+            break;
+         default:
+            LOGGER.warn("BctDomainElement." + bctDomainElement + " is not supported for BctAction-Outcome title.");
+            var10000 = new ConstantBinding("");
+      }
+
+      return var10000;
+   }
+
+   @NotNull
+   public final StringBinding description(@NotNull BctAction bctAction) {
+      Intrinsics.checkNotNullParameter(bctAction, "bctAction");
+      StringBinding var10000;
+      switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
+         case 1:
+            var10000 = this.bctOverviewTexts.batteryCapacityTestDescription();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.batteryCapacityTestDescription()");
+            break;
+         case 2:
+            var10000 = this.bctOverviewTexts.winterStorageDescription();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.winterStorageDescription()");
+            break;
+         default:
+            throw new NoWhenBranchMatchedException();
+      }
+
+      return var10000;
+   }
+
+   @NotNull
+   public final StringBinding button(@NotNull BctAction bctAction) {
+      Intrinsics.checkNotNullParameter(bctAction, "bctAction");
+      StringBinding var10000;
+      switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
+         case 1:
+            var10000 = this.bctOverviewTexts.startNewTest();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.startNewTest()");
+            break;
+         case 2:
+            var10000 = this.bctOverviewTexts.startNewWinterStorage();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.startNewWinterStorage()");
+            break;
+         default:
+            throw new NoWhenBranchMatchedException();
+      }
+
+      return var10000;
+   }
+
+   @NotNull
+   public final StringBinding resultNotPresent(@NotNull BctDomainElement bctDomainElement) {
+      Intrinsics.checkNotNullParameter(bctDomainElement, "bctDomainElement");
+      StringBinding var10000;
+      switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
+         case 1:
+            var10000 = this.bctOverviewTexts.testResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.testResultNotPresent()");
+            break;
+         case 2:
+            var10000 = this.bctOverviewTexts.winterStorageResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.winterStorageResultNotPresent()");
+            break;
+         case 3:
+            var10000 = this.bctOverviewTexts.capacityTestResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.capacityTestResultNotPresent()");
+            break;
+         default:
+            LOGGER.warn("BctDomainElement." + bctDomainElement + " is not supported for BctAction-Outcome resultNotPresent.");
+            var10000 = new ConstantBinding("");
+      }
+
+      return var10000;
+   }
+
+   @NotNull
+   public final StringBinding error(@NotNull BctAction bctAction) {
+      Intrinsics.checkNotNullParameter(bctAction, "bctAction");
+      StringBinding var10000;
+      switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
+         case 1:
+            var10000 = this.bctOverviewTexts.bctMeasurementErrorResult();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.bctMeasurementErrorResult()");
+            break;
+         case 2:
+            var10000 = this.bctOverviewTexts.bctDischargeErrorResult();
+            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.bctDischargeErrorResult()");
+            break;
+         default:
+            throw new NoWhenBranchMatchedException();
+      }
+
+      return var10000;
+   }
+
+   public static final Logger access$getLOGGER$cp() {
+      return LOGGER;
+   }
+
+   static {
+      Logger var10000 = LoggerFactory.getLogger(Companion.getClass());
+      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(this::class.java)");
+      LOGGER = var10000;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u0011\u0010\u0003\u001a\u00020\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006\u00a8\u0006\u0007",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/bdp/ui/bct/view/BctActionToBctActionStringBindingMapper$Companion;",
+            "",
+            "()V",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "getLOGGER",
+            "()Lorg/slf4j/Logger;",
+            "eds-bdp-ui-bct"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      @NotNull
+      public final Logger getLOGGER() {
+         return BctActionToBctActionStringBindingMapper.access$getLOGGER$cp();
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+   }
+}

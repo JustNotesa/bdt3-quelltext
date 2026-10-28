@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane fx:id="ticketingView" prefWidth="350.0" stylesheets="@TicketingView.css"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.ticketing.TicketingView"
+             xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+  <VBox spacing="5.0" alignment="CENTER_LEFT">
+    <BdLabel fx:id="txtHeading" styleClass="bd-font-weight--light, bd-font-size--22">
+      <padding>
+        <Insets top="30" right="30" left="30"/>
+      </padding>
+    </BdLabel>
+    <HBox> <!-- BdLink has no padding attribute -->
+      <BdLink fx:id="lnkServiceCaseState" type="PRIMARY" size="SMALL" alignment="CENTER_LEFT"/>
+      <padding>
+        <Insets top="10" right="30" left="30"/>
+      </padding>
+    </HBox>
+    <BdButton fx:id="btnCreateServiceCase" icon="DOCUMENT_ADD" styleClass="ticketing-button" maxWidth="Infinity"/>
+    <BdButton fx:id="btnEditServiceCase" icon="DOCUMENT_EDIT" styleClass="ticketing-button" maxWidth="Infinity"/>
+    <Separator fx:id="separator">
+      <padding>
+        <Insets top="30" right="30" left="30"/>
+      </padding>
+    </Separator>
+    <HBox fx:id="panTeamViewer"> <!-- BdLink has no padding attribute -->
+      <BdLink fx:id="lnkStartTeamViewer" type="PRIMARY" size="SMALL" alignment="CENTER_LEFT"/>
+      <padding>
+        <Insets top="20" right="30" left="30" bottom="5"/>
+      </padding>
+    </HBox>
+  </VBox>
+  <BdButton fx:id="btnClose" StackPane.alignment="TOP_RIGHT" styleClass="popup-close-button"/>
+</BdStackPane>
+ 

@@ -1,0 +1,11 @@
+.label-text-read-only {
+  -fx-spacing: 2;
+}
+
+.label-text-read-only-title {
+  -fx-font-size: 10px;
+}
+
+.label-text-read-only-value {
+  -fx-font-size: 15px;
+}

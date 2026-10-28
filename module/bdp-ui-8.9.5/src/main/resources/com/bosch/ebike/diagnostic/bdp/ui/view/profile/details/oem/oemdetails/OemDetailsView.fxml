@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.list.BdList?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<VBox prefWidth="520.0" spacing="20" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.details.oem.oemdetails.OemDetailsView"
+      stylesheets="@/css/main.css, @OemDetailsView.css" fx:id="oemDetailsView">
+  <BdLabel fx:id="txtManufacturerName" styleClass="manufacturer"/>
+  <HBox fx:id="hBox">
+    <Pane minWidth="20" HBox.hgrow="NEVER"/>
+    <BdList fx:id="lstBrands" type="UNSORTED" textSize="BIG" HBox.hgrow="ALWAYS"/>
+  </HBox>
+</VBox>

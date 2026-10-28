@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package com.bosch.ebike.diagnostic.base.domain.swsm;
+
+option java_multiple_files = true;
+import "google/protobuf/timestamp.proto";
+
+message SwSubstitutePkg {
+  uint32 schemaVersion = 1;
+  bytes privateKey = 2;            // raw bytes
+  bytes publicKey = 3;             // raw bytes
+  repeated bytes certificates = 4; // raw bytes
+}

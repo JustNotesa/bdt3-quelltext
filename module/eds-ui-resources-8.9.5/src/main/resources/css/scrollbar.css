@@ -1,0 +1,71 @@
+* {
+  bd-color--primary-scroll-bar: bd-color--gray-60;
+  bd-color--primary-scroll-bar-hover: bd-color--gray-50;
+  bd-color--primary-scroll-bar-pressed: bd-color--gray-40;
+  bd-color--primary-scroll-bar-disabled: bd-color--gray-90;
+
+  bd-color--secondary-scroll-bar: bd-color--gray-55;
+  bd-color--secondary-scroll-bar-hover: bd-color--gray-45;
+  bd-color--secondary-scroll-bar-pressed: bd-color--gray-35;
+  bd-color--secondary-scroll-bar-disabled: bd-color--gray-85;
+}
+
+/* scroll-bar styling over all controls */
+.scroll-bar {
+  -fx-padding: 0;
+  -fx-border-width: 0;
+  -fx-border-insets: 0;
+  -fx-background-insets: 0;
+  -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+  -fx-pref-width: 14px;
+}
+
+.scroll-bar:horizontal {
+  -fx-pref-height: 14px;
+}
+
+.scroll-bar > .thumb {
+  -fx-background-radius: 4px;
+  -fx-background-insets: 3px;
+}
+
+.scroll-bar:horizontal > .increment-button,
+.scroll-bar:horizontal > .decrement-button {
+  -fx-opacity: 0;
+  -fx-pref-width: 0;
+  /* CAUTION: because in the ScrollBarSkin, the minThumbLength is relative to the breadth,
+   * in horizontal scroll bars it is very important NOT to set the pref height to 0 here, too!! */
+}
+
+.scroll-bar:vertical > .increment-button,
+.scroll-bar:vertical > .decrement-button {
+  -fx-opacity: 0;
+  -fx-pref-height: 0;
+  /* CAUTION: because in the ScrollBarSkin, the minThumbLength is relative to the breadth,
+   * in vertical scroll bars it is very important NOT to set the pref width to 0 here, too!! */
+}
+
+.corner {
+  -fx-opacity: 0;
+}
+
+/* default scroll-bar coloring over all controls */
+.scroll-bar > .thumb {
+  -fx-background-color: bd-color--primary-scroll-bar;
+}
+.scroll-bar > .thumb:hover,
+.scroll-bar > .thumb:focused {
+  -fx-background-color: bd-color--primary-scroll-bar-hover;
+}
+.scroll-bar > .thumb:pressed {
+  -fx-background-color: bd-color--primary-scroll-bar-pressed;
+}
+.scroll-bar:disabled > .thumb {
+  -fx-background-color: bd-color--primary-scroll-bar-disabled;
+}
+
+/* the styling for bd-bg--secondary has to be specified in the according control (scroll bar, table, text area, ...),
+   because the class "bd-bg--secondary" will not assigned to the scroll bar but to its parent control */

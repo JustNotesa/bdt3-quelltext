@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser.bikeconnected.BikeConnectedView"
+      stylesheets="@/css/main.css, @BikeConnectedView.css" styleClass="box-state" alignment="CENTER_LEFT"
+      fx:id="bikeConnectedView">
+  <BdIconView fx:id="icoBikeStatus" icon="CONNECTION_OFF" styleClass="icn-bike-state"/>
+  <BdText fx:id="txtBikeStatus" styleClass="text-bike-state"/>
+</HBox>

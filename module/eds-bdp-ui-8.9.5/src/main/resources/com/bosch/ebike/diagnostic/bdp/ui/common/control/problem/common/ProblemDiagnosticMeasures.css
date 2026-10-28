@@ -1,0 +1,25 @@
+/* We need this particular file because the WebView needs its own CSS definitions. */
+/* If the Bosch Fonts are not loaded correctly we default to sans serif system fonts. */
+body,
+.problem-diagnostic--description,
+.problem-diagnostic--solution {
+  margin: 0;
+  padding: 0;
+  background-color: #EFF1F2;
+  font-family: "Bosch Sans Regular", "Bosch Sans", Verdana, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 32px !important;
+}
+
+b {
+  font-family: "Bosch Sans Regular", "Bosch Sans", Verdana, sans-serif;
+  font-style: normal;
+  font-weight: bold;
+}
+
+b i, i b {
+  font-family: "Bosch Sans Regular", "Bosch Sans", Verdana, sans-serif;
+  font-style: normal;
+  font-weight: bolder;
+}

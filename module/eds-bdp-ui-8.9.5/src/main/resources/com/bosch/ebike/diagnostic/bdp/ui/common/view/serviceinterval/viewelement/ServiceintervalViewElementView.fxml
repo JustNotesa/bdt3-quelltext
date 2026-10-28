@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.view.serviceinterval.input.BdServiceIntervalLabelText?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="panServiceInterval"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.view.serviceinterval.viewelement.ServiceintervalViewElementView"
+           xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
+           stylesheets="@/css/main.css, @ServiceintervalViewElement.css">
+  <VBox fx:id="lstServiceInterval" styleClass="bd-bg--white">
+    <VBox fx:id="headerDateLabelBox" minWidth="-Infinity" spacing="10.0">
+      <BdLabel fx:id="txtHeader" styleClass="bd-font-size--16"/>
+      <StackPane>
+        <VBox fillWidth="false" spacing="10.0">
+          <HBox fx:id="calendarAndDateBox" alignment="CENTER_LEFT" spacing="5.0">
+            <BdIconView fx:id="bdIconView" icon="CALENDAR" styleClass="bd-font-size--22"/>
+            <TextField styleClass="dateTextField" fx:id="date" promptText="-.-.--" editable="false"
+                       focusTraversable="false"/>
+          </HBox>
+          <HBox fx:id="serviceIntervalLabelTextBox" alignment="CENTER" spacing="20.0">
+            <BdServiceIntervalLabelText fx:id="txtDaysLabel"/>
+            <BdServiceIntervalLabelText fx:id="txtKilometresLabel"/>
+          </HBox>
+        </VBox>
+        <HBox fx:id="layer" style="-fx-background-color: rgba(255,255,255,0.5);"/>
+        <BdLabel fx:id="txtIntervalNotSet" maxWidth="-Infinity" maxHeight="-Infinity"
+                 styleClass="bd-fill--yellow-80, bd-font-size--16, intervalNotSetText"/>
+      </StackPane>
+      <padding>
+        <Insets top="10" right="10" left="10"/>
+      </padding>
+    </VBox>
+    <BdButton fx:id="btnEditServiceInterval" maxWidth="-1" type="TERTIARY" icon="EDIT" alignment="CENTER_LEFT"/>
+  </VBox>
+</StackPane>

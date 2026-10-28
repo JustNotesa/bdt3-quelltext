@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.details.BikeConfigurationDetailsView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<GridPane fx:id="oemConfigurationView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+          fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.oemconfiguration.OemConfigurationView"
+          stylesheets="@/css/main.css, @OemConfigurationView.css" styleClass="root">
+  <columnConstraints>
+    <ColumnConstraints hgrow="ALWAYS"/>
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints vgrow="NEVER"/>
+    <RowConstraints vgrow="NEVER"/>
+    <RowConstraints vgrow="NEVER"/>
+  </rowConstraints>
+  <padding>
+    <Insets bottom="0.0" left="20.0" right="20.0" top="20.0"/>
+  </padding>
+  <BdText fx:id="txtTitle" GridPane.rowIndex="0" styleClass="bd-font-size--20"/>
+  <BikeConfigurationDetailsView fx:id="viewDetails"
+                                GridPane.rowIndex="1" alignment="TOP_LEFT" maxColumns="3"
+                                minHorSpacing="30" maxHorSpacing="100"
+                                verBundleSpacing="24" verDetailSpacing="4"
+                                minColWidth="250" maxColWidth="460">
+    <padding>
+      <Insets bottom="20.0" left="0.0" right="0.0" top="20.0"/>
+    </padding>
+  </BikeConfigurationDetailsView>
+  <VBox GridPane.rowIndex="2" spacing="10">
+    <Separator/>
+    <HBox>
+      <BdButton fx:id="btnEdit" type="TERTIARY"/>
+      <BdButton fx:id="btnUpdate" type="TERTIARY"/>
+    </HBox>
+  </VBox>
+</GridPane>

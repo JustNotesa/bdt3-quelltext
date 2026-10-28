@@ -1,0 +1,36 @@
+/*
+ * Copyright 2023 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+.applications-heading {
+  -fx-font-size: 22;
+}
+
+.applications-info-icon {
+  -fx-font-size: 20;
+  -fx-fill: bd-color--black;
+  -fx-alignment: center-left;
+}
+
+.applications-info-text {
+  -fx-font-size: 16;
+  -fx-alignment: center-left;
+}
+
+.applications-sub-heading {
+  -fx-font-size: 16;
+}
+
+.applications-button {
+  -fx-alignment: center-right;
+}
+
+.applications-table-box {
+  -fx-spacing: 5;
+}

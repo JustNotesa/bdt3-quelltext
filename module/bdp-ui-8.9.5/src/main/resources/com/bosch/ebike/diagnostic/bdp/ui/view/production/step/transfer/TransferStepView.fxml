@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.production.step.transfer.TransferStepView"
+      fx:id="boxTransferStep" styleClass="production-step">
+  <StackPane fx:id="transferStepState" styleClass="production-step-state, transfer-icon-state">
+    <BdIconView id="transferStepStateIcon"/>
+  </StackPane>
+  <BdButton fx:id="btnTransfer" styleClass="production-step-control"/>
+  <BdText fx:id="txtTransferStepInstruction" styleClass="production-step-instruction, bd-font-weight--light"/>
+</HBox>

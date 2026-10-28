@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdVBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.textarea.BdTextArea?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.TextFlow?>
+<BdVBox fx:id="panConfigurationChangeRequest" spacing="20" alignment="CENTER" stylesheets="@/css/main.css"
+        xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configurationchange.request.ConfigurationChangeRequestView">
+  <BdIconView icon="SETTINGS_EDITOR" scaleX="1.2" scaleY="1.2"
+              styleClass="bd-fill--dark-blue-to-light-blue, bd-font-size--70"/>
+  <BdText fx:id="txtHeader" styleClass="bd-font-weight--light, bd-font-size--22"/>
+  <TextFlow>
+    <BdText fx:id="txtDescription" styleClass="bd-font-weight--light, bd-font-size--16"/>
+  </TextFlow>
+  <BdCallout fx:id="coError" type="ERROR" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdCallout fx:id="coBikeValidationError" type="ERROR" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdCallout fx:id="coBikeValidationWarning" type="WARNING" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <!-- ID has to be written manually, 'cause it cannot be found in th scene graph by FxRobot. Usually FX:ID should automatically overwrite ID => Bug in TextArea -->
+  <BdTextArea fx:id="requestDetailsTextArea" maxAllowedCharacters="500" minHeight="100.0" maxHeight="100.0"
+              maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdLabelText fx:id="txtInternalReferenceLabel" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdLabelText fx:id="txtEMailAddressLabel" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdLabelText fx:id="txtEMailAddressOemLabel" maxWidth="${panConfigurationChangeRequest.width}"/>
+  <BdCheckbox fx:id="chbDisclaimer"/>
+  <BdButtonBox>
+    <BdButton fx:id="btnAbort" type="SECONDARY"/>
+    <BdButton fx:id="btnSubmit"/>
+  </BdButtonBox>
+  <padding>
+    <Insets left="30.0" right="30.0" top="30.0" bottom="30.0"/>
+  </padding>
+</BdVBox>

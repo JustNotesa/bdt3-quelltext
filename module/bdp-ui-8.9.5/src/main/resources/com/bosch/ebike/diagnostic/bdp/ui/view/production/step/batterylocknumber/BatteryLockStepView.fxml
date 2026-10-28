@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.production.step.batterylocknumber.BatteryLockStepView"
+      fx:id="boxBatteryLockKeyStep" styleClass="production-step">
+  <StackPane fx:id="batteryLockKeyStepState" styleClass="production-step-state, input-icon-state">
+    <BdIconView id="icoBatteryLockKeyStepState"/>
+  </StackPane>
+  <BdLabelText fx:id="txtBatteryLockKey" styleClass="production-step-control"/>
+  <BdText fx:id="txtBatteryLockKeyStepInstruction"
+          styleClass="production-step-instruction, bd-font-weight--light"/>
+</HBox>

@@ -1,0 +1,26 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch brand guide [https://brandguide.bosch.com -> UI patterns -> Links] for more details
+ * Because the space between two elements is handled outside via spacing in the container, it shall there be defined with 16px (1rem)
+ */
+
+.separator {
+  -fx-background-color: transparent;
+}
+.separator:vertical {
+  -fx-min-width: 1px;
+  -fx-pref-width: 1px;
+  -fx-max-width: 1px;
+}
+.separator:horizontal {
+  -fx-min-height: 1px;
+  -fx-pref-height: 1px;
+  -fx-max-height: 1px;
+}
+.separator .line {
+  -fx-background-color: bd-color--gray-60;
+  -fx-border-width: 0;
+}
+.separator.bd-bg--secondary .line {
+  -fx-background-color: bd-color--gray-55;
+}

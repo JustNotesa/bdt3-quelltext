@@ -1,0 +1,33 @@
+/*
+ * Copyright 2019 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+/* regular user feedback of clickable cells */
+/*.bd-table-view .table-row-cell .table-cell:clickable > *{*/
+/*  -fx-fill: bd-color--blue-50;*/
+/*}*/
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:WARNING,
+.bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:WARNING,
+.unfocused .bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:FLASH_WARNING,
+.bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:FLASH_WARNING{
+  -fx-fill: bd-color--warning;
+}
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:ERROR,
+.bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:ERROR{
+  -fx-fill: bd-color--error;
+}
+
+.unfocused .bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:CRITICAL_ERROR,
+.bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:CRITICAL_ERROR,
+.unfocused .bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:INFO,
+.bd-table-view:selectionEnabled .table-row-cell .table-cell > BdIssueIcon:INFO{
+  -fx-fill: bd-color--black;
+}

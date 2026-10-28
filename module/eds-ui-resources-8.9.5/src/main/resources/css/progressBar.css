@@ -1,0 +1,108 @@
+.bd-progress-bar {
+  -fx-spacing: 0; /* important for proper label space scaling: must not be a constant unequal to zero */
+}
+
+.bd-progress-bar .bd-progress-bar-icon {
+  -fx-font-size: 100;
+  -fx-padding: 15 0 15 0;
+}
+
+.bd-progress-bar .bd-progress-bar-number {
+  -fx-font-size: 100;
+}
+
+.bd-progress-bar .bd-progress-bar-inner-number {
+  -fx-font-size: 25;
+}
+
+.bd-progress-bar .bd-progress-bar-percent {
+  -fx-font-size: 40;
+}
+
+.bd-progress-bar .bd-progress-bar-inner-percent {
+  -fx-font-size: 25;
+}
+
+.bd-progress-bar .bd-progress-bar-inner-description {
+  -fx-font-size: 15;
+}
+
+.bd-progress-bar .bd-progress-bar-label-box {
+  -fx-spacing: 5;
+  -fx-alignment: BOTTOM_LEFT;
+}
+
+.bd-progress-bar .bd-progress-bar-inner-number-percentage-box {
+  -fx-padding: 0 0 0 5;
+  -fx-alignment: BOTTOM_LEFT;
+}
+
+.bd-progress-bar .bd-progress-bar-inner-label-box {
+  -fx-spacing: 10;
+  -fx-fill-height: false;
+  -fx-alignment: BOTTOM_LEFT;
+}
+
+.bd-progress-bar:PASSIVE .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:PASSIVE .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--gray-70;
+}
+
+.bd-progress-bar:STATIC_ACTIVE .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:STATIC_ACTIVE .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-progress-bar:ACTIVE .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:ACTIVE .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-progress-bar:ERROR .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:ERROR .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--red-to-fuchsia;
+}
+
+.bd-progress-bar:WARNING .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:WARNING .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--yellow-85-to-yellow-60;
+}
+
+.bd-progress-bar:SUCCESS .bd-progress-bar-scale-pane > .bd-icon-view,
+.bd-progress-bar:SUCCESS .bd-progress-bar-scale-pane > * > .bd-text {
+  -fx-fill: bd-color--light-green-to-dark-green;
+}
+
+.bd-progress-bar .bd-progress-bar-bar {
+  -fx-min-height: 20;
+  -fx-alignment: CENTER_LEFT;
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-progress-bar .bd-progress-bar-bar-fill {
+  -fx-alignment: CENTER_LEFT;
+}
+
+.bd-progress-bar:PASSIVE .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--gray-70;
+}
+
+.bd-progress-bar:STATIC_ACTIVE .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--blue-50;
+}
+
+.bd-progress-bar:ACTIVE .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-progress-bar:ERROR .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--red-to-fuchsia;
+}
+
+.bd-progress-bar:WARNING .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--yellow-85-to-yellow-60;
+}
+
+.bd-progress-bar:SUCCESS .bd-progress-bar-bar-fill {
+  -fx-background-color: bd-color--light-green-to-dark-green;
+}

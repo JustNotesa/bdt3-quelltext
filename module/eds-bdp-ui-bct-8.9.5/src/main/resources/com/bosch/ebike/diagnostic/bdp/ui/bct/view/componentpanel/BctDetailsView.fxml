@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import javafx.scene.layout.StackPane?>
+<StackPane fx:id="panDetailsView" styleClass="configscreen" xmlns:fx="http://javafx.com/fxml/1"
+           stylesheets="@/css/main.css, @BctDetailsView.css" xmlns="http://javafx.com/javafx/11.0.1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctDetailsView">
+</StackPane>

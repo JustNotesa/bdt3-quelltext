@@ -1,0 +1,64 @@
+.component-update-details--row-minified {
+  -fx-padding: 5 5 5 5;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--light-gray;
+  -fx-hgap: 0;
+}
+
+.component-update-details--row {
+  -fx-padding: 5 10 5 0;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--light-gray;
+  -fx-hgap: 10;
+}
+
+.component-update-details--row-expanded {
+  -fx-padding: 10 5 10 0;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--light-gray;
+  -fx-hgap: 10;
+  -fx-vgap: 0;
+}
+
+.component-update-details--cell-hbox {
+  -fx-alignment: CENTER_LEFT;
+  -fx-fill-width: true;
+  -fx-spacing: 10;
+  -fx-padding: 0;
+}
+
+.component-update-details--param-spacer {
+  -fx-min-height: 10;
+  -fx-max-height: 10;
+}
+
+.component-update-details--icon {
+  -fx-font-size: 24;
+}
+
+.component-update-details--icon:warning {
+  -fx-fill: bd-color--warning;
+}
+
+.component-update-details--icon:error {
+  -fx-fill: bd-color--error;
+}
+
+.component-update-details--text {
+  -fx-font-size: 16;
+}
+
+.component-update-details--text:warning {
+  -fx-fill: bd-color--warning;
+}
+
+.component-update-details--text:error {
+  -fx-fill: bd-color--error;
+}
+
+.component-update-details--text:disabled > * {
+  -fx-fill: bd-color--light-gray;
+}
+
+
+

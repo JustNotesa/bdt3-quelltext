@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import javafx.scene.layout.HBox?>
+<HBox fx:id="actionTile" stylesheets="@/css/main.css"
+      xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.actionarea.tile.ActionTileView">
+  <BdButton fx:id="actionButton" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT"/>
+</HBox>

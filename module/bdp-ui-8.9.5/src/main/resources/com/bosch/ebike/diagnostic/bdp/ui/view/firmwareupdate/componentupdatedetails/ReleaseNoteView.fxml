@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<BdScrollPane xmlns="http://javafx.com/javafx"
+              xmlns:fx="http://javafx.com/fxml"
+              fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdatedetails.ReleaseNoteView"
+              stylesheets="@/css/main.css, @ReleaseNoteView.css" maxHeight="360" fitToWidth="true" hbarPolicy="NEVER"
+              fx:id="releaseNoteView">
+  <VBox fx:id="releaseNoteVbox">
+    <BdLabel fx:id="txtUpdateVersionLabel" styleClass="version-info--text, bd-font-weight--bold"/>
+  </VBox>
+</BdScrollPane>

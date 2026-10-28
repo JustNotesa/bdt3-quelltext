@@ -1,0 +1,23 @@
+/*
+ * Copyright 2019 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+.bd-tooltip {
+  -fx-background: bd-color--white;
+  -fx-text-fill: bd-color--black;
+  -fx-background-color: bd-color--white;
+  -fx-background-radius: 0px;
+  -fx-background-insets: 0;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.75), 8, 0, 0, 0);
+  -fx-font-size: 16;
+}
+
+.bd-tooltip--content {
+  -fx-padding: 0.625em 0.8125em 0.625em 0.8125em;
+}

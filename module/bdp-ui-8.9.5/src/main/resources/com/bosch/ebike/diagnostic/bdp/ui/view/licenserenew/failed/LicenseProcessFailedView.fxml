@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="licenseProcessFailed"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" stylesheets="@../LicenseRenewPopupView.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.licenserenew.failed.LicenseProcessFailedView">
+
+  <StackPane VBox.vgrow="ALWAYS">
+    <VBox spacing="50" alignment="CENTER">
+      <BdIconView icon="CLOUD" styleClass="license-renew-sub-icon, bd-fill--light-gray">
+        <BdIconView icon="DENIED" styleClass="license-renew-icon, bd-fill--error"/>
+      </BdIconView>
+      <VBox spacing="10">
+        <BdLabel fx:id="txtProcessFailedHeader" styleClass="license-renew-header, bd-font-weight--light"/>
+        <BdLabel fx:id="txtProcessFailed" styleClass="license-renew-description, bd-font-weight--light"/>
+      </VBox>
+    </VBox>
+  </StackPane>
+
+  <VBox spacing="20">
+    <HBox spacing="10">
+      <BdIconView icon="ALERT_WARNING_FILLED" styleClass="license-renew-hint-icon"/>
+      <BdLabel fx:id="txtUSBWarningFailed" styleClass="license-renew-hint-text, bd-font-weight--light"/>
+    </HBox>
+    <HBox spacing="10">
+      <BdIconView icon="ALERT_INFO" styleClass="license-renew-hint-icon"/>
+      <BdLabel fx:id="txtProcessFailedMessage" styleClass="license-renew-hint-text, bd-font-weight--light"/>
+    </HBox>
+    <StackPane minHeight="40"/>
+  </VBox>
+
+  <HBox>
+    <BdButton fx:id="btnProcessFailedCancel" type="SECONDARY" prefWidth="200.0"/>
+    <StackPane HBox.hgrow="ALWAYS"/>
+    <BdButton fx:id="btnProcessFailedTryAgain" prefWidth="200.0"/>
+  </HBox>
+</VBox>

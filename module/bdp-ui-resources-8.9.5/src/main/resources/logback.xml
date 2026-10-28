@@ -1,0 +1,101 @@
+<configuration>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+      <evaluator class="ch.qos.logback.classic.boolex.OnMarkerEvaluator">
+        <!-- filter BES2COMM log -->
+        <marker>BES2COMM</marker>
+      </evaluator>
+      <onMatch>DENY</onMatch>
+      <onMismatch>ACCEPT</onMismatch>
+    </filter>
+    <encoder>
+      <pattern>%d{"yyyy-MM-dd HH:mm:ss,SSS"} %-7level %msg - %logger:%line [%thread]\n</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+      <evaluator class="ch.qos.logback.classic.boolex.OnMarkerEvaluator">
+        <!-- filter BES2COMM log -->
+        <marker>BES2COMM</marker>
+      </evaluator>
+      <onMatch>DENY</onMatch>
+      <onMismatch>ACCEPT</onMismatch>
+    </filter>
+    <encoder>
+      <pattern>%d{"yyyy-MM-dd HH:mm:ss,SSS"} %-7level %msg - %logger:%line [%thread]\n</pattern>
+    </encoder>
+    <file>${PROGRAMDATA}/BoschDiagnosticTool3/logs/e-Bike_BDP.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <!--   rollover daily -->
+      <fileNamePattern>${PROGRAMDATA}/BoschDiagnosticTool3/logs/e-Bike_BDP-%d{yyyy-MM-dd}.%i.log.zip</fileNamePattern>
+      <!--   each file should be at most 10MB, keep 90 days worth of history, but at most 100MB -->
+      <maxFileSize>10MB</maxFileSize>
+      <maxHistory>90</maxHistory>
+      <totalSizeCap>100MB</totalSizeCap>
+      <cleanHistoryOnStart>true</cleanHistoryOnStart>
+    </rollingPolicy>
+  </appender>
+
+  <appender name="SYSLOG" class="ch.qos.logback.classic.net.SyslogAppender">
+    <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+      <evaluator class="ch.qos.logback.classic.boolex.OnMarkerEvaluator">
+        <!-- filter BES2COMM log -->
+        <marker>BES2COMM</marker>
+      </evaluator>
+      <onMatch>DENY</onMatch>
+      <onMismatch>ACCEPT</onMismatch>
+    </filter>
+    <syslogHost>127.0.0.1</syslogHost>
+    <facility>LOCAL1</facility>
+    <port>10514</port>
+    <!-- include %exception in message instead of allowing default multiline stack trace -->
+    <throwableExcluded>false</throwableExcluded>
+    <suffixPattern>%thread: %logger:%line - %msg</suffixPattern>
+  </appender>
+
+  <appender name="BES2COMM" class="ch.qos.logback.core.FileAppender">
+    <append>false</append>
+    <encoder>
+      <pattern>%d{"yyyy-MM-dd HH:mm:ss,SSS"}: %msg\n</pattern>
+    </encoder>
+    <immediateFlush>true</immediateFlush>
+    <file>${PROGRAMDATA}/BoschDiagnosticTool3/logs/bes2communication.log</file>
+    <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+      <evaluator class="ch.qos.logback.classic.boolex.OnMarkerEvaluator">
+        <!-- only BES2COMM log -->
+        <marker>BES2COMM</marker>
+      </evaluator>
+      <onMatch>ACCEPT</onMatch>
+      <onMismatch>DENY</onMismatch>
+    </filter>
+  </appender>
+
+  <!-- fine grained logging control per class -->
+  <!-- Set to DEBUG to log sql prepared statements -->
+  <logger name="org.hibernate.SQL" level="INFO"/>
+  <!-- Set to TRACE to log inserted values -->
+  <logger name="org.hibernate.type.descriptor.sql" level="INFO"/>
+  <logger name="com.bosch.ebike.diagnostic.base.domain.service.bike.subcomponents.ComponentParticipant" level="INFO"/>
+  <logger name="org.springframework.statemachine.support.LifecycleObjectSupport" level="WARN"/>
+  <!-- Log more communication at the moment for hardware integration -->
+  <logger name="com.bosch.ebike.diagnostic.base.domain.communication" level="INFO"/>
+  <logger name="com.bosch.ebike.diagnostic.feature.bikecommunication" level="INFO"/>
+  <logger name="com.bosch.ebike.messagebus" level="INFO"/>
+  <logger name="com.bosch.ebike.diagnostic.base.domain.bike.communication.mcsp" level="INFO"/>
+  <!-- Enable next line in order to see network logs -->
+  <logger name="javax.net.ssl" level="ERROR"/>
+  <!-- Only log errors if the control webserivce is used -->
+  <logger name="com.bosch.ebike.diagnosis.bdpcontrolwebservice" level="ERROR"/>
+  <!-- Activate debug level in reporting lib temporarily to get better logs for possible failures on saving reports -->
+  <logger name="com.bosch.ebike.diagnostic.bdp.ui.view.report" level="INFO"/>
+  <!-- Activate debug level in uds communication package temporarily for detailed communication logs for BES2 components -->
+  <logger name="com.bosch.ebike.diagnostic.adapter.bes2.communication.uds" level="INFO"/>
+  <logger name="org.hibernate.orm.incubating" level="ERROR"/>
+  <root level="INFO">
+    <appender-ref ref="STDOUT"/>
+    <appender-ref ref="FILE"/>
+    <appender-ref ref="SYSLOG"/>
+    <appender-ref ref="BES2COMM"/>
+  </root>
+</configuration>

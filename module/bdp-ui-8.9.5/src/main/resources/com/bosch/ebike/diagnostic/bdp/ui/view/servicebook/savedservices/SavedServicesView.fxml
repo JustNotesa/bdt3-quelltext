@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="savedServicesView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           stylesheets="@/css/main.css, @../table/ServiceBookTable.css"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.servicebook.savedservices.SavedServicesView">
+  <VBox fx:id="panSavedServicesBox" spacing="20" fillWidth="true">
+    <BdLabel fx:id="txtHeader" styleClass="bd-font-size--18"/>
+    <BdCallout fx:id="coSavedServicesState"/>
+    <StackPane fx:id="panSavedServices"/>
+    <HBox alignment="CENTER_RIGHT">
+      <BdButton fx:id="btnDeleteAllServices"/>
+    </HBox>
+  </VBox>
+</StackPane>

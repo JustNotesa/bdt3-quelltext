@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane fx:id="bctActionTimeoutPopup" xmlns="http://javafx.com/javafx"
+            stylesheets="@/css/main.css, @BctActionTimeoutPopup.css"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.bctactiontimeoutpopup.BctActionTimeoutPopupView"
+            prefHeight="400.0" prefWidth="600.0">
+  <VBox AnchorPane.topAnchor="20.0"
+        AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.bottomAnchor="20.0">
+    <HBox alignment="CENTER">
+      <BdLabel fx:id="lblRemainingTime" styleClass="bd-action-timeout-number"></BdLabel>
+      <BdLabel fx:id="lblRemainingTimeUnit" styleClass="bd-action-timeout-unit"></BdLabel>
+    </HBox>
+    <HBox alignment="CENTER">
+      <BdLabel fx:id="lblTitle" styleClass="bd-action-timeout-title"></BdLabel>
+    </HBox>
+    <HBox alignment="CENTER">
+      <BdLabel fx:id="lblDescription" styleClass="bd-action-timeout-description"></BdLabel>
+    </HBox>
+    <HBox alignment="CENTER">
+      <BdButton fx:id="btnCancelNow"/>
+    </HBox>
+
+  </VBox>
+</AnchorPane>

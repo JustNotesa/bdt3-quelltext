@@ -1,0 +1,5 @@
+.list-view .scroll-bar {
+  -fx-pref-width: 0px;
+  -fx-min-width: 0px;
+  -fx-max-width: 0px;
+}

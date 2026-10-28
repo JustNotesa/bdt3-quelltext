@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.details.BdDetailsView?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane fx:id="rootPane" prefWidth="1120.0"
+             xmlns="http://javafx.com/javafx/10.0.2-internal"
+             xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css, @ProductionContainerDetailsView.css"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.properties.ProductionContainerDetailsView">
+  <!-- in a BdPopupView, no padding is assignable to the root node -->
+  <BdStackPane fx:id="contentPane" styleClass="productionContainerDetailsView">
+    <VBox fx:id="contentBox" styleClass="contentBox" spacing="15">
+      <BdLabel fx:id="brandName" styleClass="brandName"/>
+      <BdLabel fx:id="releaseSetName" styleClass="releaseSetName"/>
+      <BdDetailsView fx:id="headerDetailsView" styleClass="detailsView, headerDetailsView"/>
+
+      <BdDetailsView fx:id="detailsView" styleClass="detailsView" showSeparator="true"/>
+    </VBox>
+    <BdIconView fx:id="closeIcon" icon="CLOSE" styleClass="closeIcon, text-clickable"/>
+  </BdStackPane>
+</BdStackPane>

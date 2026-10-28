@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.checkbox.BdCheckbox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="loginView" alignment="CENTER" prefWidth="600.0" styleClass="background"
+      stylesheets="@/css/main.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.login.LoginView">
+  <VBox spacing="20.0">
+    <VBox alignment="CENTER" spacing="20.0">
+      <BdIconView id="icoLogin" icon="MY_BRAND_FRAME" styleClass="bd-fill--light-blue, bd-font-size--100">
+        <children>
+          <BdIconView icon="ACTION_CROP_CIRCLE" styleClass="bd-fill--white"/>
+          <BdIconView icon="ACTION_CIRCLE" styleClass="bd-fill--light-gray"/>
+          <BdIconView icon="ACTION_QUESTIONMARK_TALL"/>
+        </children>
+      </BdIconView>
+
+      <HBox alignment="CENTER">
+        <BdLabel fx:id="txtTitle" styleClass="bd-font-size--28"/>
+      </HBox>
+    </VBox>
+
+    <BdLabel fx:id="txtDescription" styleClass="bd-font-size--18"/>
+    <BdLabel fx:id="txtDescriptionIfNoLicense" styleClass="bd-font-size--18"/>
+
+    <BdLink fx:id="lnkPrivacyNote" styleClass="bd-font-size--18" alignment="CENTER_LEFT"/>
+    <BdCheckbox fx:id="chkRemainSignedIn"/>
+
+    <BdButtonBox styleClass="popup-button-box">
+      <BdButton fx:id="btnCancel" type="SECONDARY"/>
+      <BdButton fx:id="btnSignIn"/>
+    </BdButtonBox>
+    <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+    </padding>
+  </VBox>
+</VBox>

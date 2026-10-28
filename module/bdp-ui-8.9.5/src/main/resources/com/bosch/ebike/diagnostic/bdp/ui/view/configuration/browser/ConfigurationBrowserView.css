@@ -1,0 +1,48 @@
+.box-configuration {
+  -fx-spacing: 5;
+  -fx-padding: 20;
+  -fx-background-color: bd-color--primary-background;
+}
+
+.box-filter {
+  -fx-spacing: 20;
+  -fx-padding: 0;
+}
+
+.box-browse {
+  -fx-spacing: 20;
+  -fx-padding: 20 0 0 0;
+}
+
+.box-tree {
+  -fx-padding: 0;
+}
+
+.resizable-separator-vertical {
+  -fx-cursor: default;
+}
+
+.resizable-separator-vertical:hover,
+.resizable-separator-vertical:pressed {
+  -fx-cursor: e-resize;
+}
+
+.box-action {
+  -fx-spacing: 10;
+  -fx-padding: 20;
+  -fx-background-color: bd-color--gray-95;
+}
+
+*:connected {
+  -fx-fill: bd-color--light-green;
+}
+
+.text-title {
+  -fx-font-size: 30;
+}
+
+.progress-spinner-icon {
+  -bd-icon: REFRESH_FILLED;
+  -fx-font-size: 20;
+  -fx-fill: bd-color--light-blue;
+}

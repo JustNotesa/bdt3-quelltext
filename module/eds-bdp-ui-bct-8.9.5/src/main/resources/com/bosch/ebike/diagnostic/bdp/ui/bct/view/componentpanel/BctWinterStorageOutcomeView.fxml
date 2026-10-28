@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.WinterStorageWidget?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctWinterStorageOutcomeView">
+  <VBox fx:id="bctWinterStorageWidgetColumn" spacing="10">
+    <padding>
+      <Insets right="50"/>
+    </padding>
+    <BdLabel fx:id="bctWinterStorageWidgetTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+    <WinterStorageWidget fx:id="winterStorageWidget" stylesheets="@BctWinterStorageOutcomeView.css"/>
+  </VBox>
+  <VBox spacing="20" HBox.hgrow="ALWAYS">
+    <BdLabel fx:id="bctWinterStorageCalloutTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+    <BdCallout fx:id="bctWinterStorageCallout" alignment="CENTER"/>
+  </VBox>
+
+</HBox>

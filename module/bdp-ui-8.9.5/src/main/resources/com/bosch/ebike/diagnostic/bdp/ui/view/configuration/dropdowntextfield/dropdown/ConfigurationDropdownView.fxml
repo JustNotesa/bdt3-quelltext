@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="configurationDropDownView" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+      minWidth="-Infinity" prefWidth="350.0"
+      stylesheets="@/css/main.css, @ConfigurationDropdownView.css"
+      styleClass="bd-bg--white" xmlns="http://javafx.com/javafx/8.0.171"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.dropdowntextfield.dropdown.ConfigurationDropdownView">
+  <StackPane fx:id="topMatchesHeadPane" styleClass="listHeaderPane">
+    <BdText fx:id="txtTopMatchesHead" styleClass="listHeaderText, bd-font-weight--bold"/>
+  </StackPane>
+  <VBox fx:id="topMatchesBody"/>
+  <StackPane fx:id="lastUsedHeadPane" styleClass="listHeaderPane">
+    <BdText fx:id="txtLastUsedHead" styleClass="listHeaderText, bd-font-weight--bold"/>
+  </StackPane>
+  <VBox fx:id="lastUsedBody"/>
+  <HBox fx:id="detailedSearchItem" styleClass="detailedSearchItem">
+    <BdText fx:id="txtDetailedSearch"/>
+    <BdIconView icon="FORWARD_RIGHT"/>
+  </HBox>
+</VBox>

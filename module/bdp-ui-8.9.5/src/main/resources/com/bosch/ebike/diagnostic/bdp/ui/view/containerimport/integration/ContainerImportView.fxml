@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.containerimport.integration.ContainerImportView">
+  <VBox fx:id="containerImportView" alignment="TOP_CENTER" spacing="5">
+    <children>
+      <BdIconView icon="TOOLBOX" styleClass="bd-fill--dark-blue-to-light-blue, bd-font-size--70">
+        <VBox.margin>
+          <Insets top="30.0"/>
+        </VBox.margin>
+      </BdIconView>
+      <BdText fx:id="txtTitle" styleClass="bd-font-size--24">
+        <VBox.margin>
+          <Insets bottom="10.0"/>
+        </VBox.margin>
+      </BdText>
+      <BdStackPane alignment="TOP_CENTER" fx:id="dynamicScheduledViews"/>
+    </children>
+    <stylesheets>
+      <URL value="@/css/main.css"/> <!-- Ignore that IntelliJ cannot resolve '@/css/main.css', SceneBuilder does -->
+    </stylesheets>
+  </VBox>
+
+  <BdButton fx:id="btnClose" StackPane.alignment="TOP_RIGHT" styleClass="popup-close-button"/>
+</StackPane>
+

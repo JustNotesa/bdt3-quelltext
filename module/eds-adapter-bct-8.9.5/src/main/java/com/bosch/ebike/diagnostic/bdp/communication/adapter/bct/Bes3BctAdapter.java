@@ -1,0 +1,934 @@
+package com.bosch.ebike.diagnostic.bdp.communication.adapter.bct;
+
+import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.common.BctIssue;
+import com.bosch.ebike.diagnostic.base.domain.framework.util.threading.Sleeper;
+import com.bosch.ebike.diagnostic.base.domain.service.common.issues.IssueIdToComponentIssueMapper;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.Bes3BctProtocol;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctIssue;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctStatus;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.BctCommand;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.BctQuery;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.BctRuntime;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.BctTrigger;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.Bes3BctDatamining;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.EmptyQueryPayload;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.QueryPayload;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.query.QueryPayloadsKt;
+import com.bosch.ebike.diagnostic.communication.bct.bes3.response.BctResponse;
+import com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctDatamining;
+import com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError;
+import com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError;
+import com.bosch.ebike.diagnostic.domain.bct.api.communication.BctInterface;
+import com.bosch.ebike.diagnostic.domain.bct.api.communication.BctStatusInfo;
+import com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction;
+import com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement;
+import com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctProductCode;
+import com.bosch.ebike.diagnostic.domain.bct.api.mapper.BctErrorToComponentIssueMapper;
+import com.bosch.ebike.diagnostic.domain.bct.api.status.BctGeneralStatus;
+import com.bosch.ebike.diagnostic.domain.bct.api.status.BctOperationStatus;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.UUID;
+import kotlin.ExperimentalStdlibApi;
+import kotlin.ExperimentalUnsignedTypes;
+import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
+import kotlin.Pair;
+import kotlin.UInt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.JvmField;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.Ref.BooleanRef;
+import kotlin.jvm.internal.Ref.ObjectRef;
+import kotlinbruecke.KotlinBruecke;
+import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.retry.RetryContext;
+import org.springframework.retry.RetryException;
+import org.springframework.retry.support.RetryTemplate;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u00bc\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 ^2\u00020\u0001:\u0001^B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u00a2\u0006\u0002\u0010\bJ\u0014\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\rH\u0016JA\u0010\u0010\u001a\u00020\u00112\u000e\u0010\u0012\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u00132\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\r2\u0006\u0010\u0017\u001a\u00020\u0018H\u0002\u00f8\u0001\u0000\u00f8\u0001\u0001\u00a2\u0006\u0004\b\u0019\u0010\u001aJ\u0016\u0010\u001b\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\rH\u0016J\"\u0010\u001c\u001a\u0014\u0012\u0004\u0012\u00020\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00140\u001d0\r2\u0006\u0010\u001e\u001a\u00020\u000fH\u0016J \u0010\u001f\u001a\u001a\u0012\u0004\u0012\u00020\u000e\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\u00160 0\rH\u0016J\u0014\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u0010%\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020&0\rH\u0016J\u0014\u0010'\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010(\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u001a\u0010)\u001a\u0014\u0012\u0004\u0012\u00020\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00140\u001d0\rH\u0016J\u0014\u0010*\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020+0\rH\u0016J\u0014\u0010,\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010-\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u0010.\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u0010/\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u00100\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\b\u00101\u001a\u000202H\u0016J\u0014\u00103\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\b\u00104\u001a\u000205H\u0016J\u0014\u00106\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u00107\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u00108\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u00109\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010:\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010;\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\b\u0010<\u001a\u00020\u000fH\u0016J\r\u0010=\u001a\u00020\u000fH\u0000\u00a2\u0006\u0002\b>J\u0010\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020#H\u0002J!\u0010A\u001a\u00020\u000f2\u0012\u0010B\u001a\u000e\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020D0CH\u0000\u00a2\u0006\u0002\bEJ\r\u0010F\u001a\u00020\u000fH\u0000\u00a2\u0006\u0002\bGJ\u0014\u0010H\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010I\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\rH\u0016J\u0014\u0010J\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u0010K\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00160\rH\u0016J\u0014\u0010L\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\rH\u0016J@\u0010M\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u0002HN0\r\"\u0004\b\u0000\u0010N2\u0006\u0010O\u001a\u00020P2\b\b\u0002\u0010Q\u001a\u00020R2\u0012\u0010S\u001a\u000e\u0012\u0004\u0012\u00020T\u0012\u0004\u0012\u0002HN0CH\u0002J\u001c\u0010U\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020#0\r2\u0006\u0010O\u001a\u00020PH\u0002J\u001c\u0010V\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\r2\u0006\u0010W\u001a\u00020XH\u0016J\u001c\u0010Y\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\r2\u0006\u0010W\u001a\u00020XH\u0016J\u001c\u0010Z\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\r2\u0006\u0010Z\u001a\u00020[H\u0002J\u001a\u0010\\\u001a\u0004\u0018\u00010#2\u0006\u0010O\u001a\u00020P2\u0006\u0010]\u001a\u00020TH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b\u00a1\u001e0\u0001\n\u0002\b\u0019\u00a8\u0006_",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/bdp/communication/adapter/bct/Bes3BctAdapter;",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctInterface;",
+         "bes3BctProtocol",
+         "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/Bes3BctProtocol;",
+         "issueIdToComponentIssueMapper",
+         "Lcom/bosch/ebike/diagnostic/base/domain/service/common/issues/IssueIdToComponentIssueMapper;",
+         "sleeper",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/util/threading/Sleeper;",
+         "(Lcom/bosch/ebike/diagnostic/communication/bct/bes3/Bes3BctProtocol;Lcom/bosch/ebike/diagnostic/base/domain/service/common/issues/IssueIdToComponentIssueMapper;Lcom/bosch/ebike/diagnostic/base/domain/framework/util/threading/Sleeper;)V",
+         "retryTemplate",
+         "Lorg/springframework/retry/support/RetryTemplate;",
+         "kotlin.jvm.PlatformType",
+         "connectBattery",
+         "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctError;",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;",
+         "createSpecificBctActionIssue",
+         "",
+         "issues",
+         "",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/common/BctIssue;",
+         "value",
+         "",
+         "fixIssueId",
+         "Lkotlin/UInt;",
+         "createSpecificBctActionIssue-jXDDuk8",
+         "(Ljava/util/List;Lcom/bosch/ebike/diagnostic/common/common/either/Either;I)V",
+         "deleteAllIssues",
+         "getBctActionIssues",
+         "",
+         "status",
+         "getBctMiningData",
+         "Ljava/util/EnumMap;",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/adapter/BctDatamining;",
+         "getBootloaderVersionBbp",
+         "",
+         "getDisconnectTimeout",
+         "getFullChargeCycles",
+         "",
+         "getHwVersionBbp",
+         "getHwVersionBct",
+         "getIssues",
+         "getLastBikeId",
+         "Ljava/util/UUID;",
+         "getManufacturingDateBbp",
+         "getMeasuredCapacity",
+         "getNomCapacity",
+         "getPartNumberBbp",
+         "getPartNumberBct",
+         "getProductCode",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctDomain$BctProductCode;",
+         "getProductCodeBbp",
+         "getProductName",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctDomain$BctDomainElement;",
+         "getProductNameBbp",
+         "getRemainingRuntimeDischarge",
+         "getRemainingRuntimeMeasurement",
+         "getSerialNumberBbp",
+         "getSerialNumberBct",
+         "getSoc",
+         "getStatus",
+         "getStatusRetried",
+         "getStatusRetried$eds_adapter_bct",
+         "getStatusWithAdditionalErrorString",
+         "errorMessage",
+         "getStatusWithout",
+         "without",
+         "Lkotlin/Function1;",
+         "",
+         "getStatusWithout$eds_adapter_bct",
+         "getStatusWithoutLastCommandInProgress",
+         "getStatusWithoutLastCommandInProgress$eds_adapter_bct",
+         "getSwVersionBbp",
+         "getSwVersionBct",
+         "getTotalRuntimeDischarge",
+         "getTotalRuntimeMeasurement",
+         "reinitBattery",
+         "sendCommand",
+         "R",
+         "command",
+         "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/query/BctCommand;",
+         "queryPayload",
+         "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/query/QueryPayload;",
+         "responsePayloadMapper",
+         "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;",
+         "sendCommandWithEmptyQueryPayload",
+         "startBctAction",
+         "bctAction",
+         "Lcom/bosch/ebike/diagnostic/domain/bct/api/data/BctAction;",
+         "stopBctAction",
+         "trigger",
+         "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/query/BctTrigger;",
+         "validateResponse",
+         "response",
+         "Companion",
+         "eds-adapter-bct"
+   }
+)
+@ExperimentalUnsignedTypes
+@ExperimentalStdlibApi
+public final class Bes3BctAdapter implements BctInterface {
+   @NotNull
+   public static final Bes3BctAdapter.Companion Companion = new Bes3BctAdapter.Companion(null);
+   @NotNull
+   private final Bes3BctProtocol bes3BctProtocol;
+   @NotNull
+   private final IssueIdToComponentIssueMapper issueIdToComponentIssueMapper;
+   @NotNull
+   private final Sleeper sleeper;
+   private final RetryTemplate retryTemplate;
+   @JvmField
+   @NotNull
+   public static final Logger LOGGER;
+   public static final long TRIGGER_COMMAND_DELAY_MS = 200L;
+   public static final long GET_STATUS_BACK_OFF_MS = 150L;
+   public static final int GET_STATUS_MAX_ATTEMPTS = 7;
+   public static final int BCT_ACTION_ISSUE_PREFIX = 11259904;
+   public static final int CAPACITY_MEASUREMENT_ISSUE_ID = 11262976;
+   public static final int WINTER_STORAGE_ISSUE_ID = 11263232;
+   @NotNull
+   public static final String GET_STATUS_RETRY_MSG = "Retry BCT.getStatus";
+
+   public Bes3BctAdapter(
+      @NotNull Bes3BctProtocol bes3BctProtocol, @NotNull IssueIdToComponentIssueMapper issueIdToComponentIssueMapper, @NotNull Sleeper sleeper
+   ) {
+      super();
+      Intrinsics.checkNotNullParameter(bes3BctProtocol, "bes3BctProtocol");
+      Intrinsics.checkNotNullParameter(issueIdToComponentIssueMapper, "issueIdToComponentIssueMapper");
+      Intrinsics.checkNotNullParameter(sleeper, "sleeper");
+      this.bes3BctProtocol = bes3BctProtocol;
+      this.issueIdToComponentIssueMapper = issueIdToComponentIssueMapper;
+      this.sleeper = sleeper;
+      this.retryTemplate = RetryTemplate.builder().maxAttempts(7).fixedBackoff(150L).retryOn(RetryException.class).build();
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getSerialNumberBct() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_SERIAL_NUMBER_BCT);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getHwVersionBct() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_HARDWARE_VERSION_BCT);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getSwVersionBct() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_SOFTWARE_VERSION_BCT);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getPartNumberBct() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_PART_NUMBER_BCT);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getSerialNumberBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_SERIAL_NUMBER_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getManufacturingDateBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_MANUFACTURING_DATE_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getNomCapacity() {
+      return sendCommand$default(this, BctCommand.GET_NOM_CAPACITY, null, Bes3BctAdapter.getNomCapacity$1.INSTANCE, 2, null);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getPartNumberBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_PART_NUMBER_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getProductCodeBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_PRODUCT_CODE_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getProductNameBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_PRODUCT_NAME_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getSwVersionBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_APPLICATION_VERSION_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getBootloaderVersionBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_BOOTLOADER_VERSION_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, String> getHwVersionBbp() {
+      return this.sendCommandWithEmptyQueryPayload(BctCommand.GET_HARDWARE_VERSION_BBP);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, UUID> getLastBikeId() {
+      return sendCommand$default(this, BctCommand.GET_LAST_BIKE_ID, null, Bes3BctAdapter.getLastBikeId$1.INSTANCE, 2, null);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Double> getFullChargeCycles() {
+      return sendCommand$default(this, BctCommand.GET_FULL_CHARGE_CYCLES, null, Bes3BctAdapter.getFullChargeCycles$1.INSTANCE, 2, null);
+   }
+
+   @NotNull
+   @Override
+   public BctStatusInfo getStatus() {
+      Either response = sendCommand$default(this, BctCommand.GET_STATUS, null, Bes3BctAdapter.getStatus$response$1.INSTANCE, 2, null);
+      BctStatusInfo var2;
+      if (response.isRight()) {
+         Bes3StatusMapper.Companion var10000 = Bes3StatusMapper.Companion;
+         Object var10001 = response.getRight();
+         Intrinsics.checkNotNullExpressionValue(var10001, "response.right");
+         var2 = var10000.getCompleteStatus((Bes3BctStatus)var10001);
+      } else {
+         var2 = ((BctError)response.getLeft()).getStatus();
+      }
+
+      return var2;
+   }
+
+   @NotNull
+   public final BctStatusInfo getStatusWithout$eds_adapter_bct(@NotNull Function1<? super BctStatusInfo, Boolean> without) {
+      Intrinsics.checkNotNullParameter(without, "without");
+      BctStatusInfo var2 = this.getStatus();
+      BctStatusInfo var10000 = !without.invoke(var2) ? var2 : null;
+      if (var10000 == null) {
+         LOGGER.info("Retry BCT.getStatus");
+         Unit it = Unit.INSTANCE;
+         int $i$a$$let$Bes3BctAdapter$getStatusWithout$1 = 0;
+         throw new RetryException("Retry BCT.getStatus");
+      } else {
+         return var10000;
+      }
+   }
+
+   @NotNull
+   public final BctStatusInfo getStatusWithoutLastCommandInProgress$eds_adapter_bct() {
+      return this.getStatusWithout$eds_adapter_bct(Bes3BctAdapter.getStatusWithoutLastCommandInProgress$1.INSTANCE);
+   }
+
+   @NotNull
+   public final BctStatusInfo getStatusRetried$eds_adapter_bct() {
+      Object var10000 = this.retryTemplate.execute(Bes3BctAdapter::getStatusRetried$lambda$1, Bes3BctAdapter::getStatusRetried$lambda$2);
+      Intrinsics.checkNotNullExpressionValue(var10000, "retryTemplate.execute(Re\u2026NEXPECTED_RESPONSE)\n    }");
+      return (BctStatusInfo)var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, BctStatusInfo> connectBattery() {
+      Either response = this.trigger(BctTrigger.CONNECT_BATTERY);
+      BctStatusInfo status = this.getStatus();
+      if (response.isRight()) {
+         Either var3 = Either.right(status);
+         Intrinsics.checkNotNullExpressionValue(var3, "right(status)");
+         return var3;
+      } else {
+         Either var10000 = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(var10000, "left(BctError(status))");
+         return var10000;
+      }
+   }
+
+   private final Either<BctError, Unit> trigger(BctTrigger trigger) {
+      Either response = this.sendCommand(BctCommand.TRIGGER, trigger, Bes3BctAdapter.trigger$response$1.INSTANCE);
+      this.sleeper.threadSleep(200L);
+      return response;
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Unit> reinitBattery() {
+      return this.trigger(BctTrigger.REINITIALISATION);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Unit> startBctAction(@NotNull BctAction bctAction) {
+      Intrinsics.checkNotNullParameter(bctAction, "bctAction");
+
+      BctTrigger trigger = switch (Bes3BctAdapter.WhenMappings.$EnumSwitchMapping$0[bctAction.ordinal()]) {
+         case 1 -> BctTrigger.START_MEASUREMENT;
+         case 2 -> BctTrigger.START_DISCHARGE;
+         default -> throw new NoWhenBranchMatchedException();
+      };
+      return this.trigger(trigger);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Unit> stopBctAction(@NotNull BctAction bctAction) {
+      Intrinsics.checkNotNullParameter(bctAction, "bctAction");
+
+      BctTrigger trigger = switch (Bes3BctAdapter.WhenMappings.$EnumSwitchMapping$0[bctAction.ordinal()]) {
+         case 1 -> BctTrigger.STOP_MEASUREMENT;
+         case 2 -> BctTrigger.STOP_DISCHARGE;
+         default -> throw new NoWhenBranchMatchedException();
+      };
+      return this.trigger(trigger);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, List<BctIssue>> getIssues() {
+      Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.getIssues$1.INSTANCE, 2, null)
+         .mapRight(Bes3BctAdapter::getIssues$lambda$6);
+      Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026}.filterNotNull()\n      }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, EnumMap<BctDatamining, Integer>> getBctMiningData() {
+      EnumMap retValue = new EnumMap<>(BctDatamining.class);
+      ObjectRef error = new ObjectRef();
+      error.element = (T)(new BctError(
+         new BctStatusInfo(
+            BctGeneralStatus.UNKNOWN_HW_STATUS,
+            BctOperationStatus.UNKNOWN_HW_STATUS,
+            BctProtocolError.UNKNOWN_HW_ERROR,
+            "Initial Error - should never be thrown"
+         )
+      ));
+      BooleanRef isError = new BooleanRef();
+      Object[] $this$forEach$iv = Bes3BctDatamining.values();
+      int $i$f$forEach = 0;
+      int var6 = 0;
+
+      for (int var7 = $this$forEach$iv.length; var6 < var7; var6++) {
+         Object element$iv = $this$forEach$iv[var6];
+         Bes3BctDatamining bes3BctDatamining = (Bes3BctDatamining)element$iv;
+         int $i$a$$forEach$Bes3BctAdapter$getBctMiningData$1 = 0;
+         if (bes3BctDatamining != Bes3BctDatamining.UNKNOWN) {
+            this.sendCommand(
+                  BctCommand.READ_BCT_MINING_DATA, QueryPayloadsKt.createQueryPayload(bes3BctDatamining.asInt()), Bes3BctAdapter.getBctMiningData$1$1.INSTANCE
+               )
+               .mapRight(Bes3BctAdapter::getBctMiningData$lambda$9$lambda$7)
+               .mapLeft(Bes3BctAdapter::getBctMiningData$lambda$9$lambda$8);
+         }
+      }
+
+      Either var10000;
+      if (isError.element) {
+         var10000 = Either.left(error.element);
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      left(error)\n    }");
+      } else {
+         var10000 = Either.right(retValue);
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      right(retValue)\n    }");
+      }
+
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, List<BctIssue>> getBctActionIssues(@NotNull BctStatusInfo status) {
+      Intrinsics.checkNotNullParameter(status, "status");
+      if (status.getGeneralStatus() != BctGeneralStatus.OK) {
+         LOGGER.error("getBctActionIssues not possible in this state: {}", status.getGeneralStatus());
+         Either var13 = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(var13, "left(BctError(status))");
+         return var13;
+      }
+
+      if (status.getOperationStatus() != BctOperationStatus.MEASUREMENT_ERROR && status.getOperationStatus() != BctOperationStatus.DISCHARGE_ERROR) {
+         Either var12 = Either.right(CollectionsKt.emptyList());
+         Intrinsics.checkNotNullExpressionValue(var12, "right(emptyList())");
+         return var12;
+      }
+
+      BctIssue[] var3 = new BctIssue[1];
+      UInt var4 = status.getBctProtocolError();
+      var4 = (UInt)Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper.INSTANCE.invoke(var4);
+      IssueIdToComponentIssueMapper var5 = this.issueIdToComponentIssueMapper;
+      int p0 = KotlinBruecke.UInt_unbox$impl(var4);
+      byte var9 = 0;
+      BctIssue[] var8 = var3;
+      int $i$a$$let$Bes3BctAdapter$getBctActionIssues$issues$1 = 0;
+      BctIssue var10 = IssueIdToComponentIssueMapper.map$VpqY9s0$default(var5, p0, (short)0, new Object[0], 2, null);
+      var8[var9] = var10;
+      List issues = CollectionsKt.mutableListOf(var3);
+      if (status.getOperationStatus() == BctOperationStatus.MEASUREMENT_ERROR) {
+         this.createSpecificBctActionIssue$jXDDuk8(issues, this.getMeasuredCapacity(), 11262976);
+      }
+
+      if (status.getOperationStatus() == BctOperationStatus.DISCHARGE_ERROR) {
+         this.createSpecificBctActionIssue$jXDDuk8(issues, this.getSoc(), 11263232);
+      }
+
+      Either var10000 = Either.right(CollectionsKt.filterNotNull(issues));
+      Intrinsics.checkNotNullExpressionValue(var10000, "right(issues.filterNotNull())");
+      return var10000;
+   }
+
+   private final void createSpecificBctActionIssue$jXDDuk8(List<BctIssue> issues, Either<BctError, Integer> value, int fixIssueId) {
+      value.handleRight(Bes3BctAdapter::createSpecificBctActionIssue_jXDDuk8$lambda$10);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getTotalRuntimeMeasurement() {
+      return this.sendCommand(BctCommand.GET_RUNTIME, BctRuntime.TOTAL_RUNTIME_MEASUREMENT, Bes3BctAdapter.getTotalRuntimeMeasurement$1.INSTANCE);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getRemainingRuntimeMeasurement() {
+      return this.sendCommand(BctCommand.GET_RUNTIME, BctRuntime.REMAINING_RUNTIME_MEASUREMENT, Bes3BctAdapter.getRemainingRuntimeMeasurement$1.INSTANCE);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getTotalRuntimeDischarge() {
+      return this.sendCommand(BctCommand.GET_RUNTIME, BctRuntime.TOTAL_RUNTIME_DISCHARGE, Bes3BctAdapter.getTotalRuntimeDischarge$1.INSTANCE);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getRemainingRuntimeDischarge() {
+      return this.sendCommand(BctCommand.GET_RUNTIME, BctRuntime.REMAINING_RUNTIME_DISCHARGE, Bes3BctAdapter.getRemainingRuntimeDischarge$1.INSTANCE);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getDisconnectTimeout() {
+      return this.sendCommand(BctCommand.GET_RUNTIME, BctRuntime.DISCONNECT_TIMEOUT, Bes3BctAdapter.getDisconnectTimeout$1.INSTANCE);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getMeasuredCapacity() {
+      return sendCommand$default(this, BctCommand.GET_MEAS_CAPACITY, null, Bes3BctAdapter.getMeasuredCapacity$1.INSTANCE, 2, null);
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, Integer> getSoc() {
+      Either soc = sendCommand$default(this, BctCommand.GET_DISPLAY_SOC, null, Bes3BctAdapter.getSoc$soc$1.INSTANCE, 2, null);
+      return soc.isLeft() && ((BctError)soc.getLeft()).getStatus().getGeneralStatus() == BctGeneralStatus.COMMAND_REFUSED
+         ? sendCommand$default(this, BctCommand.GET_SOC, null, Bes3BctAdapter.getSoc$1.INSTANCE, 2, null)
+         : soc;
+   }
+
+   @NotNull
+   @Override
+   public BctDomainElement getProductName() {
+      return BctDomainElement.BCT;
+   }
+
+   @NotNull
+   @Override
+   public BctProductCode getProductCode() {
+      return BctProductCode.BCT3990;
+   }
+
+   private final Either<BctError, String> sendCommandWithEmptyQueryPayload(BctCommand command) {
+      return sendCommand$default(this, command, null, Bes3BctAdapter.sendCommandWithEmptyQueryPayload$1.INSTANCE, 2, null);
+   }
+
+   private final synchronized <R> Either<BctError, R> sendCommand(
+      BctCommand command, QueryPayload queryPayload, Function1<? super BctResponse, ? extends R> responsePayloadMapper
+   ) {
+      BctQuery query = new BctQuery(command, queryPayload);
+      BctResponse response = this.bes3BctProtocol.send(query);
+      Logger var10000 = LOGGER;
+      Object[] var6 = new Object[]{command, queryPayload, response};
+      var10000.debug("BDP ---> BCT: send command {} with Payload: {}. Response: {}", var6);
+      Either var13;
+      if (response.isError()) {
+         LOGGER.error("BDP <--- BCT: ERROR while trying to " + command);
+         var13 = Either.left(
+            command == BctCommand.GET_STATUS
+               ? new BctError(Bes3StatusMapper.Companion.getCompleteStatus(response.payloadAsStatus()))
+               : this.getStatusWithAdditionalErrorString(response.payloadAsString())
+         );
+         Intrinsics.checkNotNullExpressionValue(var13, "{\n      LOGGER.error(\"BD\u2026payloadAsString()))\n    }");
+      } else {
+         String validationMessage = this.validateResponse(command, response);
+         if (validationMessage != null) {
+            LOGGER.error(validationMessage);
+            Either var14 = Either.left(
+               new BctError(
+                  new BctStatusInfo(
+                     BctGeneralStatus.UNKNOWN_HW_STATUS, BctOperationStatus.UNKNOWN_HW_STATUS, BctProtocolError.UNEXPECTED_RESPONSE, validationMessage
+                  )
+               )
+            );
+            Intrinsics.checkNotNullExpressionValue(var14, "left(BctError(\n         \u2026     validationMessage)))");
+            return var14;
+         }
+
+         Either responsePayload;
+         try {
+            Object responsePayloadx = responsePayloadMapper.invoke(response);
+            LOGGER.debug("BDP <--- BCT: (no error) reply: {}", responsePayloadx);
+            responsePayload = Either.right(responsePayloadx);
+         } catch (IllegalArgumentException e) {
+            LOGGER.error("Something went wrong while mapping BCT response.", e);
+            responsePayload = Either.left(this.getStatusWithAdditionalErrorString(String.valueOf(e.getMessage())));
+         }
+
+         Either var11 = responsePayload;
+         Intrinsics.checkNotNullExpressionValue(var11, "{\n      val validationMe\u2026)\n        }\n      }\n    }");
+         var13 = var11;
+      }
+
+      return var13;
+   }
+
+   static Either sendCommand$default(Bes3BctAdapter var0, BctCommand var1, QueryPayload var2, Function1 var3, int var4, Object var5) {
+      if ((var4 & 2) != 0) {
+         var2 = EmptyQueryPayload.INSTANCE;
+      }
+
+      return var0.sendCommand(var1, var2, var3);
+   }
+
+   private final String validateResponse(BctCommand command, BctResponse response) {
+      if (command.asInt() != response.commandId()) {
+         return "Response commandId " + response.commandId() + " is different from query commandId " + command.asInt();
+      }
+
+      if (command.getResponsePayloadSize() != null) {
+         Integer var10000 = command.getResponsePayloadSize();
+         int var3 = response.getPayload().length;
+         if (var10000 == null) {
+            return "Expected payload size is "
+               + command.getResponsePayloadSize()
+               + " but Response payload size is "
+               + response.getPayload().length
+               + " for BctCommand "
+               + command;
+         }
+
+         if (var10000 != var3) {
+            return "Expected payload size is "
+               + command.getResponsePayloadSize()
+               + " but Response payload size is "
+               + response.getPayload().length
+               + " for BctCommand "
+               + command;
+         }
+      }
+
+      return null;
+   }
+
+   private final BctError getStatusWithAdditionalErrorString(String errorMessage) {
+      BctStatusInfo status = this.getStatus();
+      return new BctError(new BctStatusInfo(status.getGeneralStatus(), status.getOperationStatus(), status.getBctProtocolError(), errorMessage));
+   }
+
+   @NotNull
+   @Override
+   public Either<BctError, BctStatusInfo> deleteAllIssues() {
+      Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.deleteAllIssues$1.INSTANCE, 2, null)
+         .observeLeft(Bes3BctAdapter::deleteAllIssues$lambda$11)
+         .mapRight(Bes3BctAdapter::deleteAllIssues$lambda$18);
+      Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026     latestStatus\n      }");
+      return var10000;
+   }
+
+   private static final BctStatusInfo getStatusRetried$lambda$1(Bes3BctAdapter this$0, RetryContext it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      return this$0.getStatusWithoutLastCommandInProgress$eds_adapter_bct();
+   }
+
+   private static final BctStatusInfo getStatusRetried$lambda$2(RetryContext it) {
+      return new BctStatusInfo(
+         BctGeneralStatus.STUCK_IN_LAST_COMMAND, BctOperationStatus.BCT_NOT_RESPONSIVE, BctProtocolError.UNEXPECTED_RESPONSE, null, 8, null
+      );
+   }
+
+   private static final BctIssue getIssues$lambda$6$lambda$5$lambda$3(BctErrorToComponentIssueMapper $tmp0, BctError p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (BctIssue)$tmp0.invoke(p0);
+   }
+
+   private static final BctIssue getIssues$lambda$6$lambda$5$lambda$4(Bes3BctAdapter this$0, Bes3BctIssue right) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      return this$0.issueIdToComponentIssueMapper.map$VpqY9s0(right.getIssueId$pVg5ArA(), right.getNumberOfOccurrences$Mh2AYeg());
+   }
+
+   private static final List getIssues$lambda$6(Bes3BctAdapter this$0, Integer num) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullExpressionValue(num, "num");
+      int var2 = num;
+      ArrayList var3 = new ArrayList(var2);
+
+      for (int var4 = 0; var4 < var2; var4++) {
+         int var5 = var4;
+         int it = var5;
+         ArrayList var8 = var3;
+         int $i$a$$MutableList$Bes3BctAdapter$getIssues$2$1 = 0;
+         var8.add(
+            Either.fromEither(
+               this$0.sendCommand(BctCommand.READ_ISSUE, QueryPayloadsKt.createQueryPayload(it), Bes3BctAdapter.getIssues$2$1$1.INSTANCE)
+                  .map(Bes3BctAdapter::getIssues$lambda$6$lambda$5$lambda$3, Bes3BctAdapter::getIssues$lambda$6$lambda$5$lambda$4)
+            )
+         );
+      }
+
+      return CollectionsKt.filterNotNull(var3);
+   }
+
+   private static final Unit getBctMiningData$lambda$9$lambda$7(Bes3BctDatamining $bes3BctDatamining, EnumMap $retValue, BooleanRef $isError, Pair it) {
+      Intrinsics.checkNotNullParameter($bes3BctDatamining, "$bes3BctDatamining");
+      Intrinsics.checkNotNullParameter($retValue, "$retValue");
+      Intrinsics.checkNotNullParameter($isError, "$isError");
+      if ($bes3BctDatamining == it.getFirst()) {
+         $retValue.put(Bes3BctDataminingMapper.Companion.getDatamining((Bes3BctDatamining)it.getFirst()), it.getSecond());
+      } else {
+         LOGGER.error("Datamining Request error, asked for {} but got {}", $bes3BctDatamining, it.getFirst());
+         $isError.element = true;
+      }
+
+      return Unit.INSTANCE;
+   }
+
+   private static final Unit getBctMiningData$lambda$9$lambda$8(ObjectRef $error, BooleanRef $isError, BctError it) {
+      Intrinsics.checkNotNullParameter($error, "$error");
+      Intrinsics.checkNotNullParameter($isError, "$isError");
+      LOGGER.error("Error when requesting datamining: {}", it);
+      Intrinsics.checkNotNullExpressionValue(it, "it");
+      $error.element = (T)it;
+      $isError.element = true;
+      return Unit.INSTANCE;
+   }
+
+   private static final void createSpecificBctActionIssue_jXDDuk8$lambda$10(List $issues, Bes3BctAdapter this$0, int $fixIssueId, Integer it) {
+      Intrinsics.checkNotNullParameter($issues, "$issues");
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      IssueIdToComponentIssueMapper var10001 = this$0.issueIdToComponentIssueMapper;
+      Object[] var4 = new Object[1];
+      Intrinsics.checkNotNullExpressionValue(it, "it");
+      var4[0] = it;
+      $issues.add(var10001.map$VpqY9s0($fixIssueId, (short)1, var4));
+   }
+
+   private static final void deleteAllIssues$lambda$11(BctError it) {
+      LOGGER.error("Can't deleteAllIssues. Command GET_NUMBER_OF_ISSUES failed : " + it.getStatus());
+   }
+
+   private static final void deleteAllIssues$lambda$18$lambda$17$lambda$12(int $index, BctError bctError) {
+      LOGGER.error("Command DELETE_ISSUE failed at index: " + $index + ". " + bctError.getStatus());
+   }
+
+   private static final void deleteAllIssues$lambda$18$lambda$17$lambda$16(Bes3BctAdapter this$0, ObjectRef $latestStatus, int $index, Unit it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($latestStatus, "$latestStatus");
+      BctStatusInfo var5 = this$0.getStatusRetried$eds_adapter_bct();
+      BctStatusInfo status = var5;
+      int $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
+      $latestStatus.element = (T)status;
+      var5 = var5;
+      status = var5;
+      $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
+      BctStatusInfo var4 = status.getGeneralStatus() == BctGeneralStatus.STUCK_IN_LAST_COMMAND ? var5 : null;
+      if (var4 != null) {
+         status = var4;
+         $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
+         LOGGER.error("DELETE_ISSUE is STUCK_IN_LAST_COMMAND at index: " + $index + ". " + status);
+      }
+   }
+
+   private static final BctStatusInfo deleteAllIssues$lambda$18(Bes3BctAdapter this$0, Integer numberOfIssues) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      ObjectRef latestStatus = new ObjectRef();
+      Intrinsics.checkNotNullExpressionValue(numberOfIssues, "numberOfIssues");
+      int var3 = numberOfIssues;
+
+      for (int var4 = 0; var4 < var3; var4++) {
+         int it = var4;
+         int $i$a$$repeat$Bes3BctAdapter$deleteAllIssues$3$1 = 0;
+         int index = numberOfIssues - it - 1;
+         this$0.sendCommand(BctCommand.DELETE_ISSUE, QueryPayloadsKt.createQueryPayload(index), Bes3BctAdapter.deleteAllIssues$3$1$1.INSTANCE)
+            .observeLeft(Bes3BctAdapter::deleteAllIssues$lambda$18$lambda$17$lambda$12)
+            .handleRight(Bes3BctAdapter::deleteAllIssues$lambda$18$lambda$17$lambda$16);
+      }
+
+      return (BctStatusInfo)latestStatus.element;
+   }
+
+   static {
+      Logger var10000 = LoggerFactory.getLogger(Bes3BctAdapter.class);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(Bes3BctAdapter::class.java)");
+      LOGGER = var10000;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0011B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u0019\u0010\u0003\u001a\u00020\u0004X\u0086T\u00f8\u0001\u0000\u00f8\u0001\u0001\u00f8\u0001\u0002\u00a2\u0006\u0004\n\u0002\u0010\u0005R\u0019\u0010\u0006\u001a\u00020\u0004X\u0086T\u00f8\u0001\u0000\u00f8\u0001\u0001\u00f8\u0001\u0002\u00a2\u0006\u0004\n\u0002\u0010\u0005R\u000e\u0010\u0007\u001a\u00020\bX\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0086T\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0086T\u00a2\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u00020\u000e8\u0006X\u0087\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\bX\u0086T\u00a2\u0006\u0002\n\u0000R\u0019\u0010\u0010\u001a\u00020\u0004X\u0086T\u00f8\u0001\u0000\u00f8\u0001\u0001\u00f8\u0001\u0002\u00a2\u0006\u0004\n\u0002\u0010\u0005\u0082\u0002\u000f\n\u0002\b\u0019\n\u0005\b\u00a1\u001e0\u0001\n\u0002\b!\u00a8\u0006\u0012",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/bdp/communication/adapter/bct/Bes3BctAdapter$Companion;",
+            "",
+            "()V",
+            "BCT_ACTION_ISSUE_PREFIX",
+            "Lkotlin/UInt;",
+            "I",
+            "CAPACITY_MEASUREMENT_ISSUE_ID",
+            "GET_STATUS_BACK_OFF_MS",
+            "",
+            "GET_STATUS_MAX_ATTEMPTS",
+            "",
+            "GET_STATUS_RETRY_MSG",
+            "",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "TRIGGER_COMMAND_DELAY_MS",
+            "WINTER_STORAGE_ISSUE_ID",
+            "BctProtocolErrorToBctActionIssueIdMapper",
+            "eds-adapter-bct"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 1,
+         xi = 48,
+         d1 = "\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u00c6\u0002\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0004J!\u0010\u0005\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0002H\u0096\u0002\u00f8\u0001\u0000\u00f8\u0001\u0001\u00f8\u0001\u0002\u00a2\u0006\u0004\b\u0007\u0010\b\u00f8\u0001\u0002\u0082\u0002\u000f\n\u0002\b!\n\u0005\b\u00a1\u001e0\u0001\n\u0002\b\u0019\u00a8\u0006\t",
+         d2 = {
+               "Lcom/bosch/ebike/diagnostic/bdp/communication/adapter/bct/Bes3BctAdapter$Companion$BctProtocolErrorToBctActionIssueIdMapper;",
+               "Lkotlin/Function1;",
+               "Lcom/bosch/ebike/diagnostic/domain/bct/api/adapter/BctProtocolError;",
+               "Lkotlin/UInt;",
+               "()V",
+               "invoke",
+               "bctProtocolError",
+               "invoke-OGnWXxg",
+               "(Lcom/bosch/ebike/diagnostic/domain/bct/api/adapter/BctProtocolError;)I",
+               "eds-adapter-bct"
+         }
+      )
+      public static final class BctProtocolErrorToBctActionIssueIdMapper implements Function1<BctProtocolError, UInt> {
+         @NotNull
+         public static final Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper INSTANCE = new Bes3BctAdapter.Companion.BctProtocolErrorToBctActionIssueIdMapper();
+
+         private BctProtocolErrorToBctActionIssueIdMapper() {
+         }
+
+         public int invoke$OGnWXxg(@NotNull BctProtocolError bctProtocolError) {
+            Intrinsics.checkNotNullParameter(bctProtocolError, "bctProtocolError");
+            return KotlinBruecke.UInt_constructor$impl(11259904 + KotlinBruecke.UInt_constructor$impl(bctProtocolError.ordinal()));
+         }
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
+      d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
+   )
+   static final class deleteAllIssues$3$1$1 extends Lambda implements Function1<BctResponse, Unit> {
+      public static final Bes3BctAdapter.deleteAllIssues$3$1$1 INSTANCE = new Bes3BctAdapter.deleteAllIssues$3$1$1();
+
+      deleteAllIssues$3$1$1() {
+         super(1);
+      }
+
+      public final void invoke(@NotNull BctResponse it) {
+         Intrinsics.checkNotNullParameter(it, "it");
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
+      d2 = {
+            "<anonymous>",
+            "",
+            "it",
+            "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;",
+            "invoke",
+            "(Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;)Ljava/lang/Double;"
+      }
+   )
+   static final class getFullChargeCycles$1 extends Lambda implements Function1<BctResponse, Double> {
+      public static final Bes3BctAdapter.getFullChargeCycles$1 INSTANCE = new Bes3BctAdapter.getFullChargeCycles$1();
+
+      getFullChargeCycles$1() {
+         super(1);
+      }
+
+      @NotNull
+      public final Double invoke(@NotNull BctResponse it) {
+         Intrinsics.checkNotNullParameter(it, "it");
+         return it.payloadAsInt() / 10.0;
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0010\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0004\b\u0004\u0010\u0005",
+      d2 = {
+            "<anonymous>",
+            "",
+            "it",
+            "Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;",
+            "invoke",
+            "(Lcom/bosch/ebike/diagnostic/domain/bct/api/communication/BctStatusInfo;)Ljava/lang/Boolean;"
+      }
+   )
+   static final class getStatusWithoutLastCommandInProgress$1 extends Lambda implements Function1<BctStatusInfo, Boolean> {
+      public static final Bes3BctAdapter.getStatusWithoutLastCommandInProgress$1 INSTANCE = new Bes3BctAdapter.getStatusWithoutLastCommandInProgress$1();
+
+      getStatusWithoutLastCommandInProgress$1() {
+         super(1);
+      }
+
+      @NotNull
+      public final Boolean invoke(@NotNull BctStatusInfo it) {
+         Intrinsics.checkNotNullParameter(it, "it");
+         return it.getGeneralStatus() == BctGeneralStatus.LAST_COMMAND_STILL_IN_PROGRESS;
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n\u00a2\u0006\u0002\b\u0004",
+      d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/communication/bct/bes3/response/BctResponse;", "invoke"}
+   )
+   static final class trigger$response$1 extends Lambda implements Function1<BctResponse, Unit> {
+      public static final Bes3BctAdapter.trigger$response$1 INSTANCE = new Bes3BctAdapter.trigger$response$1();
+
+      trigger$response$1() {
+         super(1);
+      }
+
+      public final void invoke(@NotNull BctResponse it) {
+         Intrinsics.checkNotNullParameter(it, "it");
+      }
+   }
+}

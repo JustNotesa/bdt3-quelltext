@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.radiobutton.BdRadioButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.productionsettings.ProductionSettingsView"
+      stylesheets="@/css/main.css, @ProductionSettingsView.css"
+      fx:id="lstProductionSettingsView" spacing="20">
+
+  <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtPanelTitle" text="Produktionseinstellungen"
+          styleClass="bd-font-size--18"/>
+
+  <BdTilesPane fx:id="subpaneGrid" minColWidth="500" maxColWidth="500"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20">
+
+    <VBox fx:id="lstGeneralSettings" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtGeneralSettingsTitle" text="Allgemein"
+              styleClass="bd-font-weight--bold"/>
+
+      <BdLabelText fx:id="txtGeneralSettingsProductionLineLabel" backgroundType="SECONDARY"
+                   prefWidth="${lstGeneralSettings.width}"/>
+
+      <TextFlow>
+        <BdText fx:id="txtGeneralSettingsInfo"/>
+      </TextFlow>
+
+      <VBox spacing="30" minHeight="112" alignment="CENTER_LEFT">
+        <BdSwitch fx:id="swGeneralSettingsProductionOnStart" styleClass="bd-switch--no-max-lines"/>
+        <BdSwitch fx:id="swGeneralSettingsProductionStartCenter" styleClass="bd-switch--no-max-lines"/>
+      </VBox>
+    </VBox>
+
+    <VBox fx:id="lstShortenedFlashing" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtShortenedFlashingTitle"
+              styleClass="bd-font-weight--bold"/>
+      <BdLabel fx:id="txtShortenedFlashingInfo" styleClass="bd-font-size--16" alignment="CENTER_LEFT"/>
+      <BdSwitch fx:id="swShortenedFlashing" styleClass="bd-font-size--16"/>
+    </VBox>
+
+    <VBox fx:id="lstConfigurationSettings" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtConfigurationSettingsTitle" text="Konfigurationswahl"
+              styleClass="bd-font-weight--bold"/>
+
+      <VBox minHeight="48" alignment="CENTER_LEFT">
+        <BdSwitch fx:id="swConfigurationSettingsSearchByArticleNumber"/>
+      </VBox>
+
+      <VBox fx:id="configurationSettingsSearchByArticleNumberOptionsBox" spacing="10">
+        <BdRadioButton fx:id="rbtnConfigurationSettingsSearchInDatabase"/>
+
+        <BdRadioButton fx:id="rbtnConfigurationSettingsSearchInExcel"/>
+
+        <BdLabelText fx:id="txtConfigurationSettingsLocationLabel" backgroundType="SECONDARY"
+                     prefWidth="${lstConfigurationSettings.width}"/>
+      </VBox>
+
+      <VBox minHeight="48" alignment="CENTER_LEFT">
+        <BdSwitch fx:id="swConfigurationSettingsSerial"/>
+      </VBox>
+    </VBox>
+
+    <VBox fx:id="lstLogSettings" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtLogSettingsTitle" text="Protokollierung"
+              styleClass="bd-font-weight--bold"/>
+      <BdLabelText fx:id="txtLogSettingsLocationLabel" backgroundType="SECONDARY" prefWidth="${lstLogSettings.width}"/>
+      <BdButton fx:id="btnSettingsOpenLocationContainer" icon="DIRECTORY"/>
+      <VBox fx:id="lstSaveLogInCloudOption" minHeight="48" alignment="CENTER_LEFT">
+        <BdSwitch fx:id="swLogSettingsSaveLogCloud"/>
+      </VBox>
+
+      <HBox fx:id="panLastLogInCloudSection" spacing="5">
+        <children>
+          <BdText fx:id="txtLatestTimeStamp" styleClass="bd-font-size--12"/>
+          <BdText fx:id="txtLatestLogTimeStamp" styleClass="bd-font-size--12"/>
+          <BdText fx:id="txtSuccessfulLog" styleClass="bd-fill--light-green, bd-font-size--12"/>
+        </children>
+      </HBox>
+    </VBox>
+
+    <VBox fx:id="lstAbsWssTestSettings" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText strokeType="OUTSIDE" strokeWidth="0.0" fx:id="txtAbsWssTestSettingsTitle" text="ABS Montagetest"
+              styleClass="bd-font-weight--bold"/>
+      <BdLabel fx:id="txtAbsWssTestInProduction" styleClass="bd-font-size--16" alignment="CENTER_LEFT"/>
+      <BdSwitch fx:id="swAbsWssTestInProductionForFrontWheel" styleClass="bd-font-size--16"/>
+      <BdSwitch fx:id="swAbsWssTestInProductionForRearWheel" styleClass="bd-font-size--16"/>
+      <BdSwitch fx:id="swAbsWssTestInProductionAllowProgrammingIfFailed" styleClass="bd-font-size--16">
+        <VBox.margin>
+          <Insets top="20"/>
+        </VBox.margin>
+      </BdSwitch>
+    </VBox>
+  </BdTilesPane>
+</VBox>

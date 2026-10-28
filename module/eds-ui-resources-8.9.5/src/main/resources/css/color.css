@@ -1,0 +1,194 @@
+/* 
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch color guideline [https://brandguide.bosch.com -> Basic elements -> Colors] for more details
+ */
+
+* {
+  bd-color--white: #FFFFFF;
+  bd-color--black: #000000;
+  bd-color--transparent: transparent;
+
+  /* DEPRECATED - red */
+  bd-color--red: #EA0016;
+
+  /* DEPRECATED - fuchsia */
+  bd-color--fuchsia: #B90276;
+
+  /* DEPRECATED - violet */
+  bd-color--violet: #50237F;
+
+  /* DEPRECATED - dark blue */
+  bd-color--dark-blue: #005691;
+
+  /* DEPRECATED - light blue */
+  bd-color--light-blue: #008ECF;
+
+  /* DEPRECATED - turquoise */
+  bd-color--turquoise: #00A8B0;
+
+  /* DEPRECATED - light green */
+  bd-color--light-green: #78BE20;
+
+  /* DEPRECATED - dark green */
+  bd-color--dark-green: #006249;
+
+  /* DEPRECATED - light gray */
+  bd-color--light-gray: #BFC0C2;
+
+  /* DEPRECATED - dark gray */
+  bd-color--dark-gray: #525F6B;
+
+  /* DEPRECATED - yellow */
+  bd-color--yellow: #FCAF17;
+
+  /* color gradients */
+  bd-color--red-to-fuchsia: linear-gradient(to right, bd-color--red, bd-color--fuchsia);
+  bd-color--fuchsia-to-violet: linear-gradient(to right, bd-color--fuchsia, bd-color--violet);
+  bd-color--violet-to-dark-blue: linear-gradient(to right, bd-color--violet, bd-color--dark-blue);
+  bd-color--dark-blue-to-light-blue: linear-gradient(to right, bd-color--dark-blue, bd-color--light-blue);
+  bd-color--light-blue-to-turquoise: linear-gradient(to right, bd-color--light-blue, bd-color--turquoise);
+  bd-color--turquoise-to-light-green: linear-gradient(to right, bd-color--turquoise, bd-color--light-green);
+  bd-color--light-green-to-dark-green: linear-gradient(to right, bd-color--light-green, bd-color--dark-green);
+  bd-color--yellow-85-to-yellow-60: linear-gradient(to right, bd-color--yellow-85, bd-color--yellow-60);
+
+  /* color transparency */
+  bd-color--white-a95: rgba(255, 255, 255, 0.95);
+  bd-color--white-a90: rgba(255, 255, 255, 0.90);
+  bd-color--white-a85: rgba(255, 255, 255, 0.85);
+  bd-color--white-a80: rgba(255, 255, 255, 0.80);
+  bd-color--white-a75: rgba(255, 255, 255, 0.75);
+  bd-color--white-a70: rgba(255, 255, 255, 0.70);
+  bd-color--white-a65: rgba(255, 255, 255, 0.65);
+  bd-color--white-a60: rgba(255, 255, 255, 0.60);
+  bd-color--white-a55: rgba(255, 255, 255, 0.55);
+  bd-color--white-a50: rgba(255, 255, 255, 0.50);
+  bd-color--white-a45: rgba(255, 255, 255, 0.45);
+  bd-color--white-a40: rgba(255, 255, 255, 0.40);
+  bd-color--white-a35: rgba(255, 255, 255, 0.35);
+  bd-color--white-a30: rgba(255, 255, 255, 0.30);
+  bd-color--white-a25: rgba(255, 255, 255, 0.25);
+  bd-color--white-a20: rgba(255, 255, 255, 0.20);
+  bd-color--white-a15: rgba(255, 255, 255, 0.15);
+  bd-color--white-a10: rgba(255, 255, 255, 0.10);
+  bd-color--white-a05: rgba(255, 255, 255, 0.05);
+
+  /* BDP Brandguide Colors */
+  bd-color--blue-95: #E8F1FF;
+  bd-color--blue-90: #D1E4FF;
+  bd-color--blue-85: #B8D6FF;
+  bd-color--blue-80: #9DC9FF;
+  bd-color--blue-75: #7EBDFF;
+  bd-color--blue-70: #56B0FF;
+  bd-color--blue-65: #00A4FD;
+  bd-color--blue-60: #0096E8;
+  bd-color--blue-55: #0088D4;
+  bd-color--blue-50: #007BC0;
+  bd-color--blue-45: #006EAD;
+  bd-color--blue-40: #00629A;
+  bd-color--blue-35: #005587;
+  bd-color--blue-30: #004975;
+  bd-color--blue-25: #003E64;
+  bd-color--blue-20: #003253;
+  bd-color--blue-15: #002742;
+  bd-color--blue-10: #001D33;
+  bd-color--blue-05: #001222;
+
+  bd-color--gray-95: #EFF1F2;
+  bd-color--gray-90: #E0E2E5;
+  bd-color--gray-85: #D0D4D8;
+  bd-color--gray-80: #C1C7CC;
+  bd-color--gray-75: #B2B9C0;
+  bd-color--gray-70: #A4ABB3;
+  bd-color--gray-65: #979EA4;
+  bd-color--gray-60: #8A9097;
+  bd-color--gray-55: #7D8389;
+  bd-color--gray-50: #71767C;
+  bd-color--gray-45: #656A6F;
+  bd-color--gray-40: #595E62;
+  bd-color--gray-35: #4E5256;
+  bd-color--gray-30: #43464A;
+  bd-color--gray-25: #383B3E;
+  bd-color--gray-20: #2E3033;
+  bd-color--gray-15: #232628;
+  bd-color--gray-10: #1A1C1D;
+  bd-color--gray-05: #101112;
+
+  bd-color--green-95: #E2F5E7;
+  bd-color--green-90: #B8EFC9;
+  bd-color--green-85: #9BE4B3;
+  bd-color--green-80: #86D7A2;
+  bd-color--green-75: #72CA92;
+  bd-color--green-70: #5EBD82;
+  bd-color--green-65: #4AB073;
+  bd-color--green-60: #37A264;
+  bd-color--green-55: #219557;
+  bd-color--green-50: #00884A;
+  bd-color--green-45: #007A42;
+  bd-color--green-40: #006C3A;
+  bd-color--green-35: #005F32;
+  bd-color--green-30: #00512A;
+  bd-color--green-25: #004523;
+  bd-color--green-20: #00381B;
+  bd-color--green-15: #002C14;
+  bd-color--green-10: #00210E;
+  bd-color--green-05: #001507;
+
+  bd-color--yellow-95: #FFEFD1;
+  bd-color--yellow-90: #FFDF95;
+  bd-color--yellow-85: #FFCF00;
+  bd-color--yellow-80: #EEC100;
+  bd-color--yellow-75: #DEB300;
+  bd-color--yellow-70: #CDA600;
+  bd-color--yellow-65: #BD9900;
+  bd-color--yellow-60: #AD8C00;
+  bd-color--yellow-55: #9E7F00;
+  bd-color--yellow-50: #8F7300;
+  bd-color--yellow-45: #806700;
+  bd-color--yellow-40: #725B00;
+  bd-color--yellow-35: #644F00;
+  bd-color--yellow-30: #564400;
+  bd-color--yellow-25: #493900;
+  bd-color--yellow-20: #3C2E00;
+  bd-color--yellow-15: #2F2400;
+  bd-color--yellow-10: #231A00;
+  bd-color--yellow-05: #171000;
+
+  bd-color--red-95: #FFECEC;
+  bd-color--red-90: #FFD9D9;
+  bd-color--red-85: #FFC6C6;
+  bd-color--red-80: #FFB2B2;
+  bd-color--red-75: #FF9D9D;
+  bd-color--red-70: #FF8787;
+  bd-color--red-65: #FF6E6F;
+  bd-color--red-60: #FF5152;
+  bd-color--red-55: #FF2124;
+  bd-color--red-50: #ED0007;
+  bd-color--red-45: #D50005;
+  bd-color--red-40: #BE0004;
+  bd-color--red-35: #A80003;
+  bd-color--red-30: #920002;
+  bd-color--red-25: #7D0002;
+  bd-color--red-20: #680001;
+  bd-color--red-15: #540001;
+  bd-color--red-10: #410000;
+  bd-color--red-05: #2D0000;
+
+  /* functional colors */
+  bd-color--ok: bd-color--green-50;
+  bd-color--error: bd-color--red-50;
+  bd-color--conflict: bd-color--red-65;
+  bd-color--warning: bd-color--yellow-85;
+  bd-color--inactive: bd-color--light-gray;
+  bd-color--line: bd-color--gray-60;
+
+  /* background colors */
+  bd-color--primary-background: bd-color--white;
+  bd-color--secondary-background: bd-color--gray-95;
+  bd-color--dark--primary-background: bd-color--gray-10;
+  bd-color--dark--secondary-background: bd-color--gray-05;
+}
+
+/* IMPORTANT: please do NOT add a bd-bg--primary here (see https://dev-bosch.com/confluence/x/WYW4B) */
+.bd-bg--secondary {
+  -fx-background-color: bd-color--secondary-background;
+}

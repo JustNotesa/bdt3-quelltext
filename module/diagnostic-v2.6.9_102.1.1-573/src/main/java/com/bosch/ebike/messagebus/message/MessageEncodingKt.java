@@ -1,0 +1,190 @@
+package com.bosch.ebike.messagebus.message;
+
+import com.bosch.ebike.messagebus.constants.MessageType;
+import com.bosch.ebike.messagebus.constants.ResponseMessageStatusCode;
+import com.bosch.ebike.messagebus.internal.Address;
+import com.bosch.ebike.messagebus.internal.BitManipulationExtensionKt;
+import com.google.protobuf.MessageLite;
+import java.util.ArrayList;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.NotImplementedError;
+import kotlin.UByte;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlinbruecke.KotlinBruecke;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 2,
+   xi = 48,
+   d1 = "\u0000F\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a!\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002\u00f8\u0001\u0000\u001a\u0019\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0000\u001a@\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\b\u001a\u00020\t2%\u0010\u000b\u001a!\u0012\u0013\u0012\u00110\r\u00a2\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00110\fj\u0002`\u0012H\u0002\u00f8\u0001\u0000\u001a\u0019\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0000\u001a\u0019\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0000\u001a\u0019\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0000\u001a\u0018\u0010\u0016\u001a\u00020\u00022\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010\u0017\u001a<\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\t2'\b\u0002\u0010\u000b\u001a!\u0012\u0013\u0012\u00110\r\u00a2\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00110\fj\u0002`\u0012\u00f8\u0001\u0000\u001a\n\u0010\u0019\u001a\u00020\u001a*\u00020\t*@\u0010\u001b\"\u001d\u0012\u0013\u0012\u00110\r\u00a2\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00110\f2\u001d\u0012\u0013\u0012\u00110\r\u00a2\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00110\f\u0082\u0002\u0004\n\u0002\b\u0019\u00a8\u0006\u001c",
+   d2 = {
+         "encodeAddress",
+         "",
+         "Lkotlin/UByte;",
+         "address",
+         "Lcom/bosch/ebike/messagebus/internal/Address;",
+         "setMSB",
+         "",
+         "encodeDestinationAddress",
+         "message",
+         "Lcom/bosch/ebike/messagebus/message/Message;",
+         "encodePayload",
+         "payloadWrapper",
+         "Lkotlin/Function1;",
+         "",
+         "Lkotlin/ParameterName;",
+         "name",
+         "value",
+         "Lcom/google/protobuf/MessageLite;",
+         "Lcom/bosch/ebike/messagebus/message/PayloadWrapper;",
+         "encodeSourceAddress",
+         "encodeStatus",
+         "encodeTypeAndSequenceNumber",
+         "getMessageTypeByte",
+         "(Lcom/bosch/ebike/messagebus/message/Message;)B",
+         "encodeMessage",
+         "getMessageType",
+         "Lcom/bosch/ebike/messagebus/constants/MessageType;",
+         "PayloadWrapper",
+         "MessageBus"
+   }
+)
+public final class MessageEncodingKt {
+   @NotNull
+   public static final List<UByte> encodeMessage(@NotNull Message $this$encodeMessage, @NotNull Function1<Object, ? extends MessageLite> payloadWrapper) {
+      Intrinsics.checkNotNullParameter($this$encodeMessage, "<this>");
+      Intrinsics.checkNotNullParameter(payloadWrapper, "payloadWrapper");
+      List encodedMessage = new ArrayList();
+      if (getMessageType($this$encodeMessage) == MessageType.NOTIFY) {
+         encodedMessage.addAll(encodeSourceAddress($this$encodeMessage));
+         encodedMessage.addAll(encodePayload($this$encodeMessage, payloadWrapper));
+      } else {
+         encodedMessage.addAll(encodeSourceAddress($this$encodeMessage));
+         encodedMessage.addAll(encodeDestinationAddress($this$encodeMessage));
+         encodedMessage.addAll(encodeTypeAndSequenceNumber($this$encodeMessage));
+         encodedMessage.addAll(encodeStatus($this$encodeMessage));
+         encodedMessage.addAll(encodePayload($this$encodeMessage, payloadWrapper));
+      }
+
+      return encodedMessage;
+   }
+
+   public static List encodeMessage$default(Message var0, Function1 var1, int var2, Object var3) {
+      if ((var2 & 1) != 0) {
+         var1 = MessageEncodingKt.encodeMessage$1.INSTANCE;
+      }
+
+      return encodeMessage(var0, var1);
+   }
+
+   private static final List<UByte> encodeSourceAddress(Message message) {
+      boolean isNotificationMessage = MessageType.NOTIFY == getMessageType(message);
+      Address source = message.getSource();
+      return encodeAddress(source, isNotificationMessage);
+   }
+
+   private static final List<UByte> encodeDestinationAddress(Message message) {
+      Address destination = message instanceof Directed ? ((Directed)message).getDestination() : null;
+      return destination == null
+         ? new ArrayList<>()
+         : encodeAddress(destination, !(message instanceof ResponseMessage) || ((ResponseMessage)message).getStatusCode() == ResponseMessageStatusCode.SUCCESS);
+   }
+
+   private static final List<UByte> encodeTypeAndSequenceNumber(Message message) {
+      byte typeNibble = getMessageTypeByte(message);
+      byte seqNibble = message instanceof Sequential ? ((Sequential)message).getSequenceNumber$w2LRezQ() : 0;
+      UByte[] var3 = new UByte[]{KotlinBruecke.UByte_box$impl(BitManipulationExtensionKt.makeFromNibbles$YVftJsw(typeNibble, seqNibble))};
+      return CollectionsKt.mutableListOf(var3);
+   }
+
+   private static final List<UByte> encodeStatus(Message message) {
+      if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
+         UByte[] var1 = new UByte[]{KotlinBruecke.UByte_box$impl(((ResponseMessage)message).getStatusCode().getValue$w2LRezQ())};
+         return CollectionsKt.mutableListOf(var1);
+      } else {
+         return new ArrayList<>();
+      }
+   }
+
+   private static final List<UByte> encodePayload(Message message, Function1<Object, ? extends MessageLite> payloadWrapper) {
+      if (message instanceof Payloaded) {
+         Object var2 = ((Payloaded)message).getPayload();
+         if (var2 != null) {
+            Object it = var2;
+            int $i$a$$let$MessageEncodingKt$encodePayload$1 = 0;
+            if (it instanceof Unit) {
+               return new ArrayList<>();
+            }
+
+            MessageLite wrapped = (MessageLite)payloadWrapper.invoke(it);
+            byte[] var10000 = wrapped.toByteArray();
+            Intrinsics.checkNotNullExpressionValue(var10000, "wrapped.toByteArray()");
+            return CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var10000)));
+         }
+      }
+
+      return new ArrayList<>();
+   }
+
+   private static final List<UByte> encodeAddress(Address address, boolean setMSB) {
+      short encodedAddress = address.build$Mh2AYeg();
+      byte addressHighByte = KotlinBruecke.UByte_constructor$impl(
+         (byte)BitManipulationExtensionKt.ushr$vckuEUM(KotlinBruecke.UShort_constructor$impl((short)(encodedAddress & -256)), 8)
+      );
+      byte addressLowByte = KotlinBruecke.UByte_constructor$impl(
+         (byte)KotlinBruecke.UShort_constructor$impl((short)(encodedAddress & KotlinBruecke.UShort_constructor$impl((short)255)))
+      );
+      if (setMSB) {
+         addressHighByte = BitManipulationExtensionKt.setMSB$7apg3OU(addressHighByte);
+      }
+
+      UByte[] var5 = new UByte[]{KotlinBruecke.UByte_box$impl(addressHighByte), KotlinBruecke.UByte_box$impl(addressLowByte)};
+      return CollectionsKt.mutableListOf(var5);
+   }
+
+   @NotNull
+   public static final MessageType getMessageType(@NotNull Message $this$getMessageType) {
+      Intrinsics.checkNotNullParameter($this$getMessageType, "<this>");
+      Message var1 = $this$getMessageType;
+      MessageType var10000;
+      if (var1 instanceof ReadMessage) {
+         var10000 = MessageType.READ;
+      } else if (var1 instanceof ReadResponseMessage) {
+         var10000 = MessageType.READ_RESPONSE;
+      } else if (var1 instanceof NotifyMessage) {
+         var10000 = MessageType.NOTIFY;
+      } else if (var1 instanceof WriteMessage) {
+         var10000 = MessageType.WRITE;
+      } else if (var1 instanceof WriteResponseMessage) {
+         var10000 = MessageType.WRITE_RESPONSE;
+      } else if (var1 instanceof SubscribeMessage) {
+         var10000 = MessageType.SUBSCRIBE;
+      } else if (var1 instanceof SubscribeResponseMessage) {
+         var10000 = MessageType.SUBSCRIBE_RESPONSE;
+      } else if (var1 instanceof UnSubscribeMessage) {
+         var10000 = MessageType.UNSUBSCRIBE;
+      } else if (var1 instanceof UnSubscribeResponseMessage) {
+         var10000 = MessageType.UNSUBSCRIBE_RESPONSE;
+      } else if (var1 instanceof RpcCallMessage) {
+         var10000 = MessageType.RPC;
+      } else {
+         if (!(var1 instanceof RpcResponseMessage)) {
+            String var2 = "Encoding messages of type " + $this$getMessageType.getClass() + " is not supported yet.";
+            throw new NotImplementedError("An operation is not implemented: " + var2);
+         }
+
+         var10000 = MessageType.RPC_RESPONSE;
+      }
+
+      return var10000;
+   }
+
+   private static final byte getMessageTypeByte(Message message) {
+      return getMessageType(message).getValue$w2LRezQ();
+   }
+}

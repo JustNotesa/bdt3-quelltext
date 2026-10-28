@@ -1,0 +1,54 @@
+.component-update-step-view {
+  -fx-spacing: 30.0;
+  -fx-alignment: CENTER;
+}
+
+.component-update-step-view .component-update-step-view-status-box {
+  -fx-spacing: 10.0;
+  -fx-alignment: CENTER;
+}
+
+.component-update-step-view .component-update-step-view-status-icon {
+  -fx-font-size: 28;
+}
+
+.component-update-step-view .component-update-step-view-status-text {
+  -fx-font-size: 16;
+}
+
+.component-update-step-view-status-icon:INFO {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+.component-update-step-view-status-icon:WARNING {
+  -bd-icon: ALERT_WARNING_FILLED;
+}
+
+.component-update-step-view-status-icon:ERROR {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}
+
+.component-update-step-view-status-icon:SUCCESS {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+.component-update-step-view-status-icon:SHORTENED_SUCCESS {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--blue-35;
+}
+
+.component-update-step-view-shortened-flashing-pane {
+  -fx-background-color: bd-color--blue-50;
+  -fx-alignment: CENTER;
+  -fx-border-radius: 16.5;
+  -fx-background-radius: 16.5;
+  -fx-padding: 6 15 6 15;
+}
+
+.component-update-step-view-shortened-flashing-label {
+  -fx-fill: bd-color--white;
+  -fx-font-size: 16;
+}

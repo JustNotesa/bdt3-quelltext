@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.webview.BdWebView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="panMain" styleClass="problem-diagnostic--details-pane"
+      stylesheets="@/css/main.css, @ProblemDiagnosticDetailView.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.control.problem.common.ProblemDiagnosticDetailView">
+
+  <HBox fx:id="panWide" spacing="10">
+    <VBox fx:id="panLeft" spacing="10" prefWidth="10000" HBox.hgrow="ALWAYS">
+      <VBox fx:id="panDescription" styleClass="problem-diagnostic--details-box" VBox.vgrow="ALWAYS">
+        <BdText fx:id="txtLabelDescription" styleClass="bd-font-weight--bold"/>
+        <BdWebView fx:id="descriptionWebView" minHeight="-Infinity" alignment="TOP_LEFT"/>
+      </VBox>
+      <VBox fx:id="panDetails" styleClass="problem-diagnostic--details">
+        <HBox spacing="60">
+          <BdLabel fx:id="txtLabelOccurenceCount" HBox.hgrow="ALWAYS"/>
+          <BdText fx:id="txtOccurenceCount" styleClass="bd-font-weight--bold"/>
+        </HBox>
+        <HBox spacing="60">
+          <BdLabel fx:id="txtLabelLastOccurence" HBox.hgrow="ALWAYS"/>
+          <BdText fx:id="txtLastOccurence" styleClass="bd-font-weight--bold"/>
+        </HBox>
+      </VBox>
+    </VBox>
+    <VBox fx:id="panRight" spacing="10" prefWidth="10000" HBox.hgrow="ALWAYS"
+          styleClass="problem-diagnostic--details-box-background">
+      <VBox fx:id="panSolution" styleClass="problem-diagnostic--details-box">
+        <BdText fx:id="txtLabelMeasures" styleClass="bd-font-weight--bold"/>
+        <BdWebView fx:id="measuresWebView" minHeight="-Infinity" alignment="TOP_LEFT"
+                   styleClass="problem-diagnostic--solution"/>
+      </VBox>
+      <VBox fx:id="panCannotDelete" styleClass="problem-diagnostic--info-cannot-delete-box">
+        <HBox spacing="10">
+          <BdIconView icon="ALERT_INFO" styleClass="bd-font-size--20"/>
+          <BdText fx:id="txtCannotDeleteIssue" styleClass="bd-font-size--16"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </HBox>
+
+</VBox>

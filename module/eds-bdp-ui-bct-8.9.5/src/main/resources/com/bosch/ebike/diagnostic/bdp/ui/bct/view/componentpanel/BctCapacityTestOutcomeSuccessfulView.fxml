@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.bct.control.batteryinformation.BdBatteryInformation?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.componentpanel.BctCapacityTestOutcomeSuccessfulView">
+  <HBox minWidth="400" prefWidth="400" maxWidth="400" spacing="20">
+    <padding>
+      <Insets right="50"/>
+    </padding>
+    <VBox spacing="10">
+      <BdLabel fx:id="bctCapacityTestNominalTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+      <HBox VBox.vgrow="ALWAYS"/>
+      <BdBatteryInformation fx:id="bctCapacityTestNominalWidget" stylesheets="@BctWinterStorageOutcomeView.css"/>
+    </VBox>
+    <VBox spacing="10">
+      <BdLabel fx:id="bctCapacityTestResultTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+      <HBox VBox.vgrow="ALWAYS"/>
+      <BdBatteryInformation fx:id="bctCapacityTestResultWidget"/>
+    </VBox>
+  </HBox>
+  <VBox spacing="20" HBox.hgrow="ALWAYS">
+    <BdLabel fx:id="bctCapacityTestCalloutTitle" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+    <BdCallout fx:id="bctCapacityTestFinishedCallout"/>
+    <BdCallout fx:id="bctCapacityTestFinishedValueCallout"/>
+  </VBox>
+</HBox>

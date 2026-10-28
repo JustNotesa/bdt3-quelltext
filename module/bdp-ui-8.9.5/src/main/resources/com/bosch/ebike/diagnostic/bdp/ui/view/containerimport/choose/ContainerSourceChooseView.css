@@ -1,0 +1,8 @@
+.bd-button:unselected {
+  -fx-background-color: bd-color--gray-95;
+}
+
+.bd-button:unselected .bd-icon-view,
+.bd-button:unselected .bd-label {
+  -fx-fill: bd-color--black;
+}

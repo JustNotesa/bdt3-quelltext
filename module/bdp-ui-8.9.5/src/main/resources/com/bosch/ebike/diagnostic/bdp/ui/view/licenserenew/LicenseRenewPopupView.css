@@ -1,0 +1,49 @@
+
+.license-renew-banner {
+  -fx-background-color: bd-color--light-blue;
+}
+.license-renew-banner:RENEW {
+  -fx-background-color: bd-color--light-blue;
+}
+.license-renew-banner:SUCCESS {
+  -fx-background-color: bd-color--turquoise-to-light-green;
+}
+.license-renew-banner:CLOUD_FAILED {
+  -fx-background-color: bd-color--red-to-fuchsia;
+}
+.license-renew-banner:DONGLE_STOLEN {
+  -fx-background-color: bd-color--red-to-fuchsia;
+}
+.license-renew-banner:HSM_ERROR {
+  -fx-background-color: bd-color--red-to-fuchsia;
+}
+
+.license-renew-icon {
+  -fx-font-size: 140;
+}
+.license-renew-sub-icon {
+  -fx-font-size: 89;
+}
+.license-renew-header {
+  -fx-font-size: 26;
+  -fx-text-alignment: CENTER;
+}
+.license-renew-description {
+  -fx-font-size: 16;
+  -fx-text-alignment: CENTER;
+}
+.license-renew-hint-icon {
+  -fx-font-size: 22;
+}
+.license-renew-hint-text {
+  -fx-font-size: 16;
+}
+.license-renew-detail-header {
+  -fx-font-size: 16;
+}
+.license-renew-detail-key {
+  -fx-font-size: 14;
+}
+.license-renew-detail-value {
+  -fx-font-size: 14;
+}

@@ -1,0 +1,237 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch checkbox guideline [https://brandguide.bosch.com -> UI patterns -> Checkbox] for more details
+ */
+
+.bd-switch {
+  -fx-alignment: center;
+}
+
+.bd-switch .bd-switch-label {
+  -fx-alignment: center;
+}
+
+.bd-switch--no-max-lines > * > .bd-label {
+  -bd-max-lines: 0;
+}
+
+/* OUTER FORM */
+
+/* enabled */
+
+.bd-switch .bd-switch-button {
+  -fx-background-color: bd-color--gray-60;
+  -fx-alignment: center;
+  -fx-background-radius: 20;
+  -fx-border-radius: 20;
+  -fx-min-width: 48px; /* 3rem */
+  -fx-max-width: 48px; /* 3rem */
+  -fx-min-height: 24px; /* 1.5rem */
+  -fx-max-height: 24px; /* 1.5rem */
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button {
+  -fx-background-color: bd-color--gray-55;
+}
+
+.bd-switch:selected .bd-switch-button {
+  -fx-background-color: bd-color--blue-50;
+}
+
+.bd-switch.bd-bg--secondary:selected .bd-switch-button {
+  -fx-background-color: bd-color--blue-50;
+}
+
+/* disabled */
+
+.bd-switch:disabled .bd-switch-button,
+.bd-switch:deactivated .bd-switch-button {
+  -fx-background-color: bd-color--gray-90;
+}
+
+.bd-switch.bd-bg--secondary:disabled .bd-switch-button,
+.bd-switch.bd-bg--secondary:deactivated .bd-switch-button {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-switch:selected:disabled .bd-switch-button,
+.bd-switch:selected:deactivated .bd-switch-button {
+  -fx-background-color: bd-color--gray-80;
+}
+
+.bd-switch.bd-bg--secondary:selected:disabled .bd-switch-button,
+.bd-switch.bd-bg--secondary:selected:deactivated .bd-switch-button {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/* hover */
+
+.bd-switch .bd-switch-button:hover {
+  -fx-background-color: bd-color--gray-50;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:hover {
+  -fx-background-color: bd-color--gray-45;
+}
+
+.bd-switch:selected .bd-switch-button:hover {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-switch.bd-bg--secondary:selected .bd-switch-button:hover {
+  -fx-background-color: bd-color--blue-40;
+}
+
+/* pressed */
+
+.bd-switch .bd-switch-button:pressed {
+  -fx-background-color: bd-color--gray-40;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:pressed {
+  -fx-background-color: bd-color--gray-35;
+}
+
+.bd-switch:selected .bd-switch-button:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+.bd-switch.bd-bg--secondary:selected .bd-switch-button:pressed {
+  -fx-background-color: bd-color--blue-30;
+}
+
+/* focused */
+
+.bd-switch:focused .bd-switch-button {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-switch.bd-bg--secondary:focused .bd-switch-button {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.bd-switch:selected:focused .bd-switch-button {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-switch.bd-bg--secondary:selected:focused .bd-switch-button {
+  -fx-background-color: bd-color--blue-35;
+}
+
+/* HANDLE */
+
+/* enabled */
+
+.bd-switch .bd-switch-button .button {
+  -fx-background-color: bd-color--white;
+  -fx-background-radius: 5em;
+  -fx-background-insets: none;
+  -fx-min-height: 20px; /* 1,25rem */
+  -fx-max-height: 20px; /* 1,25rem */
+  -fx-min-width: 20px;
+  -fx-max-width: 20px;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch .bd-switch-button:selected .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:selected .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+/* disabled */
+
+.bd-switch .bd-switch-button:disabled .button {
+  -fx-background-color: bd-color--gray-70;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:disabled .button {
+  -fx-background-color: bd-color--gray-65;
+  -fx-opacity: 1;
+}
+
+.bd-switch .bd-switch-button:selected:disabled .button {
+  -fx-background-color: bd-color--gray-60;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:selected:disabled .button {
+  -fx-background-color: bd-color--gray-55;
+  -fx-opacity: 1;
+}
+
+/* hovered */
+
+.bd-switch .bd-switch-button:hover .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:hover .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch .bd-switch-button:selected:hover .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:selected:hover .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+/* pressed */
+
+.bd-switch .bd-switch-button:pressed .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:pressed .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch .bd-switch-button:selected:pressed .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:selected:pressed .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+/* focused */
+
+.bd-switch .bd-switch-button:focused .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:focused .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch .bd-switch-button:selected:focused .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}
+
+.bd-switch.bd-bg--secondary .bd-switch-button:selected:focused .button {
+  -fx-background-color: bd-color--white;
+  -fx-opacity: 1;
+}

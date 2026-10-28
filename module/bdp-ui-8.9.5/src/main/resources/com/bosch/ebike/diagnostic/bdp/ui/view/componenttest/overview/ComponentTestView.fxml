@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<BdStackPane fx:id="panComponentTest" stylesheets="@/css/main.css"
+             xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+             fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.componenttest.overview.ComponentTestView">
+  <BdScrollPane fx:id="detailsScrollPane" fitToWidth="true" backgroundType="SECONDARY">
+    <VBox spacing="10" fx:id="lstDetailView"/>
+  </BdScrollPane>
+
+  <BdScrollPane fx:id="overviewScrollPane" fitToWidth="true" backgroundType="SECONDARY">
+    <VBox fx:id="lstComponentTest">
+      <VBox fx:id="lstRemote" visible="${remoteTilesPane.visible}">
+        <BdText fx:id="txtHeaderRemote" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="remoteTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstDriveUnit" visible="${driveUnitTilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtHeaderDriveUnit" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="driveUnitTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstBatteryPack1" visible="${batteryPack1TilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtHeaderBatteryPack1" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="batteryPack1TilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstBatteryPack2" visible="${batteryPack2TilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtHeaderBatteryPack2" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="batteryPack2TilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstAbs" visible="${absTilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtHeaderAbs" styleClass="bd-font-size--18">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="absTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+
+      <VBox fx:id="lstConnectivityModule" visible="${connectivityModuleTilesPane.visible}">
+        <VBox.margin>
+          <Insets top="10"/>
+        </VBox.margin>
+        <BdText fx:id="txtHeaderConnectivityModule" styleClass="bd-font-size--18" text="connectivityModuleTilesPane.">
+          <VBox.margin>
+            <Insets left="20" bottom="10"/>
+          </VBox.margin>
+        </BdText>
+        <BdTilesPane fx:id="connectivityModuleTilesPane" minRowHeight="180" minColWidth="370" maxColWidth="370"
+                     wrappingConcept="FLOW" alignment="TOP_LEFT" vgap="8" hgap="8"/>
+      </VBox>
+    </VBox>
+  </BdScrollPane>
+</BdStackPane>

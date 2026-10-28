@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import java.net.URL?>
+<VBox fx:id="configurationChangeTransmissionSuccessView" spacing="30" alignment="CENTER" prefHeight="500.0"
+      prefWidth="500" minWidth="400" maxWidth="600"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configurationchange.success.ConfigurationChangeTransmissionSuccessView">
+  <BdIconView icon="SETTINGS_EDITOR" styleClass="bd-fill--dark-blue-to-light-blue, bd-font-size--70" scaleX="1.2"
+              scaleY="1.2"/>
+  <BdText fx:id="txtHeader" styleClass="bd-font-weight--light, bd-font-size--22"/>
+  <TextFlow>
+    <BdText fx:id="txtEmailIsSentTo" styleClass="bd-font-weight--light, bd-font-size--16"/>
+  </TextFlow>
+  <VBox alignment="CENTER_LEFT">
+    <BdText fx:id="txtEmailAddress" styleClass="bd-font-size--16, bd-font-weight--bold"/>
+  </VBox>
+  <TextFlow>
+    <BdText fx:id="txtContactOemServiceIdIs" styleClass="bd-font-weight--light, bd-font-size--16"/>
+  </TextFlow>
+  <HBox alignment="CENTER" spacing="10">
+    <BdText fx:id="txtServiceId" styleClass="bd-font-size--22, bd-font-weight--bold"/>
+    <BdButton fx:id="btnCopy" type="TERTIARY" styleClass="bd-font-size--22" icon="DOCUMENT_COPY"/>
+  </HBox>
+  <BdButton fx:id="btnClose" prefWidth="200.0"/>
+  <padding>
+    <Insets top="30" left="30" right="30" bottom="30"/>
+  </padding>
+  <stylesheets>
+    <URL value="@/css/main.css"/> <!-- Ignore that IntelliJ cannot resolve '@/css/main.css', SceneBuilder does -->
+  </stylesheets>
+</VBox>

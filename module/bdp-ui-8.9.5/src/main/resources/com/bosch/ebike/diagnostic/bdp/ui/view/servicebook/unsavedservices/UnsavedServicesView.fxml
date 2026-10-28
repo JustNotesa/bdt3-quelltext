@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.badge.BdBadge?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="unsavedServicesView" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           stylesheets="@/css/main.css, @../table/UnsavedServicesTable.css"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.servicebook.unsavedservices.UnsavedServicesView">
+  <VBox spacing="20" fillWidth="true">
+    <StackPane maxWidth="-Infinity">
+      <BdLabel fx:id="txtHeader" styleClass="bd-font-size--18"/>
+      <BdBadge fx:id="txtHeaderBadge" indentX="12" indentY="12"/>
+    </StackPane>
+    <StackPane fx:id="panUnsavedServices"/>
+    <HBox alignment="CENTER_RIGHT">
+      <BdButtonBox minSpacing="10">
+        <BdButton fx:id="btnDiscardServices"/>
+        <BdButton fx:id="btnEnterServices"/>
+      </BdButtonBox>
+    </HBox>
+    <padding>
+      <Insets left="0" right="0" top="5" bottom="0"/>
+    </padding>
+  </VBox>
+</StackPane>

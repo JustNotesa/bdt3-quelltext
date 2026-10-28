@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<AnchorPane minWidth="300.0" maxWidth="400.0" prefWidth="340.0" styleClass="container, bd-bg--secondary-background"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css"
+            fx:id="changeRequestTileView"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.cloudservice.tile.changerequest.ChangeRequestTileView">
+  <VBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.rightAnchor="20" AnchorPane.leftAnchor="20">
+    <BdLabel fx:id="txtTitle" styleClass="bd-font-size--16">
+      <VBox.margin>
+        <Insets top="15"/>
+      </VBox.margin>
+    </BdLabel>
+    <VBox>
+      <BdLabelText fx:id="txtCaseNumberLabel" prefWidth="360">
+        <VBox.margin>
+          <Insets bottom="20" top="15"/>
+        </VBox.margin>
+      </BdLabelText>
+    </VBox>
+    <HBox alignment="CENTER">
+      <BdButton fx:id="btnLoadRequest" type="PRIMARY" prefWidth="180" maxLines="1"/>
+    </HBox>
+    <HBox fx:id="panInfoBox" prefWidth="400">
+      <BdIconView fx:id="icoInfo" icon="I_CIRCLE" styleClass="bd-font-size--20">
+        <HBox.margin>
+          <Insets top="3"/>
+        </HBox.margin>
+      </BdIconView>
+      <VBox alignment="CENTER_LEFT">
+        <TextFlow>
+          <BdText fx:id="txtInfo"/>
+          <padding>
+            <Insets left="8"/>
+          </padding>
+        </TextFlow>
+      </VBox>
+      <padding>
+        <Insets top="20" bottom="30"/>
+      </padding>
+    </HBox>
+  </VBox>
+</AnchorPane>
+

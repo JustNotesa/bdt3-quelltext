@@ -1,0 +1,50 @@
+.bd-progress-circle {
+}
+
+.bd-progress-circle > .stroke-color {
+  -fx-fill: bd-color--gray-85;
+}
+
+.bd-progress-circle > .inner-color {
+  -fx-fill: bd-color--white;
+}
+
+.bd-progress-circle:ACTIVE > .text-color {
+  -fx-fill: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-progress-circle:PASSIVE > .text-color {
+  -fx-fill: bd-color--gray-85;
+}
+
+.bd-progress-circle:ERRONEOUS > .text-color {
+  -fx-fill: bd-color--red-to-fuchsia;
+}
+
+.bd-progress-circle:COMPLETE > .text-color {
+  -fx-fill: bd-color--light-green-to-dark-green;
+}
+
+.bd-progress-circle:WARNING > .text-color {
+  -fx-fill: bd-color--yellow-85-to-yellow-60;
+}
+
+.bd-progress-circle:ACTIVE > .progress-color {
+  -fx-fill: bd-color--dark-blue-to-light-blue;
+}
+
+.bd-progress-circle:PASSIVE > .progress-color {
+  -fx-fill: bd-color--gray-85;
+}
+
+.bd-progress-circle:ERRONEOUS > .progress-color {
+  -fx-fill: bd-color--red-to-fuchsia;
+}
+
+.bd-progress-circle:COMPLETE > .progress-color {
+  -fx-fill: bd-color--light-green-to-dark-green;
+}
+
+.bd-progress-circle:WARNING > .progress-color {
+  -fx-fill: bd-color--yellow-85-to-yellow-60;
+}

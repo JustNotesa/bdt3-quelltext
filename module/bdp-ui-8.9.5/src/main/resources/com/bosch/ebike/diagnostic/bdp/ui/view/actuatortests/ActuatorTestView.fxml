@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.textarea.BdTextArea?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import java.lang.Double?>
+<BorderPane fx:id="actuatorTestView"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.actuatortests.ActuatorTestView"
+            styleClass="bd-bg--white"
+            minHeight="-Infinity">
+  <fx:define>
+    <Double fx:id="textAreaHeight" fx:value="132.0"/>
+    <Double fx:id="textInsetLeftRight" fx:value="10.0"/>
+    <Double fx:id="spaceBelow" fx:value="20.0"/>
+  </fx:define>
+  <top>
+    <BdButton fx:id="btnClose" type="TERTIARY" icon="CLOSE" BorderPane.alignment="CENTER_RIGHT"/>
+  </top>
+  <center>
+    <GridPane fx:id="pnlContent" hgap="20.0" BorderPane.alignment="CENTER">
+      <columnConstraints>
+        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES"/>
+        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES"/>
+      </columnConstraints>
+      <rowConstraints>
+        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
+        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
+        <RowConstraints minHeight="10.0"/>
+        <RowConstraints minHeight="10.0"/>
+        <RowConstraints minHeight="0.0"/>
+        <RowConstraints minHeight="10.0"/>
+        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
+        <RowConstraints minHeight="10.0" vgrow="SOMETIMES"/>
+      </rowConstraints>
+      <children>
+        <BdLabel fx:id="txtTitle" styleClass="bd-font-size--32">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </BdLabel>
+        <ImageView fx:id="imgViewImage" fitWidth="320.0" preserveRatio="true" GridPane.columnIndex="1"
+                   GridPane.rowIndex="0" GridPane.rowSpan="4" GridPane.halignment="RIGHT">
+        </ImageView>
+        <BdLabel fx:id="txtSubtitle" GridPane.rowIndex="1" styleClass="bd-font-size--16">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </BdLabel>
+        <BdLabel fx:id="txtDescription" GridPane.rowIndex="2" styleClass="bd-font-size--16">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </BdLabel>
+        <BdButton fx:id="btnTest" GridPane.rowIndex="3">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </BdButton>
+        <VBox fx:id="lstAdditionalContent" GridPane.rowIndex="4">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </VBox>
+        <VBox fx:id="lstTable" GridPane.rowIndex="5" GridPane.columnIndex="0" GridPane.columnSpan="2">
+          <GridPane.margin>
+            <Insets bottom="$spaceBelow"/>
+          </GridPane.margin>
+        </VBox>
+        <BdLabel fx:id="txtNoteTitle" GridPane.columnSpan="2" GridPane.rowIndex="6"
+                 styleClass="bd-font-size--16, bd-font-weight--bold">
+          <GridPane.margin>
+            <Insets left="$textInsetLeftRight" right="$textInsetLeftRight" bottom="10.0"/>
+          </GridPane.margin>
+        </BdLabel>
+        <BdTextArea fx:id="txtNote" styleClass="bd-font-size--16" prefHeight="$textAreaHeight"
+                    maxHeight="$textAreaHeight" minHeight="$textAreaHeight" GridPane.columnSpan="2"
+                    GridPane.rowIndex="7"/>
+      </children>
+      <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="0.0"/>
+      </padding>
+    </GridPane>
+  </center>
+</BorderPane>

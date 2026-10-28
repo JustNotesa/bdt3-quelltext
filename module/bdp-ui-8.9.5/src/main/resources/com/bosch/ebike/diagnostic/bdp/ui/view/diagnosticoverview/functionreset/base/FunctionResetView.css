@@ -1,0 +1,20 @@
+.functionreset-view {
+  -fx-background-color: bd-color--white;
+}
+
+.functionreset-view--heading-banner {
+  -fx-background-color: bd-color--light-blue-to-turquoise;
+}
+
+.functionreset-view--heading-icon {
+  -fx-fill: bd-color--white;
+}
+
+.functionreset-view--heading-text {
+  -fx-fill: bd-color--white;
+}
+
+.functionreset-view--progress-circle {
+  -fx-radius: 140;
+  -fx-percent-size: 80;
+}

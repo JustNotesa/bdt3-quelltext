@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="dongleStolen" alignment="CENTER"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" stylesheets="@../LicenseRenewPopupView.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.licenserenew.donglestolen.DongleStolenView">
+
+  <StackPane VBox.vgrow="ALWAYS">
+    <VBox spacing="50" alignment="CENTER">
+      <BdIconView icon="USB_STICK" styleClass="license-renew-sub-icon, bd-fill--light-gray">
+        <BdIconView icon="DENIED" styleClass="license-renew-icon, bd-fill--error"/>
+      </BdIconView>
+      <VBox spacing="10">
+        <BdLabel fx:id="txtProcessFailedHeader" styleClass="license-renew-header, bd-font-weight--light"/>
+        <BdLabel fx:id="lblProcessFailedMessage" styleClass="license-renew-description, bd-font-weight--light"/>
+      </VBox>
+    </VBox>
+  </StackPane>
+
+  <BdButton fx:id="btnClose" prefWidth="200.0"/>
+</VBox>
+

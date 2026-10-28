@@ -1,0 +1,39 @@
+.distance-bar {
+  -fx-bar-fill: #DEDEE0;
+}
+
+.energy-bar-off {
+  -fx-bar-fill: #000000;
+}
+
+.energy-bar-mode1 {
+  -fx-bar-fill: #5A8D18;
+}
+
+.energy-bar-mode2 {
+  -fx-bar-fill: #006A9A;
+}
+
+.energy-bar-mode3 {
+  -fx-bar-fill: #3B1A5E;
+}
+
+.energy-bar-mode4 {
+  -fx-bar-fill: #A90010;
+}
+
+.energy-bar-other {
+  -fx-bar-fill: #FCAE17;
+}
+
+.value-text {
+  -fx-font-weight: bolder;
+}
+
+.chart-plot-background {
+  -fx-background-color: bd-color--white;
+}
+
+.chart-horizontal-zero-line {
+  -fx-stroke: transparent;
+}

@@ -1,0 +1,1158 @@
+package com.bosch.ebike.diagnostic.feature.diagnostic.overview;
+
+import com.bosch.ebike.bes3.messagebus.BleConnectionStateEnumType.BleConnectionStateEnum;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.Diagnosable;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.SettableBikeDataPoint;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.CanEShift;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Component;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ThirdPartyComponent;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.Battery;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.ConnectModule;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.DriveUnit;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.HeadUnit;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.PrimaryBattery;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Components.RemoteControl;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ble.BleDevice;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.ble.BoschBleDevice;
+import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo;
+import com.bosch.ebike.diagnostic.bdp.domain.service.releaseset.ComponentUpdateCheckStatus;
+import com.bosch.ebike.diagnostic.common.bus.Bus;
+import com.bosch.ebike.diagnostic.common.bus.DataPoint;
+import com.bosch.ebike.diagnostic.common.bus.legacy.BusFlowKt;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult.Interrupted;
+import com.bosch.ebike.diagnostic.common.common.data.EConnectedState;
+import com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
+import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
+import com.bosch.ebike.diagnostic.common.service.AbstractService;
+import com.bosch.ebike.diagnostic.domain.common.productname.ProductName;
+import com.bosch.ebike.diagnostic.feature.releaseset.IbdUpdateComponentId;
+import com.bosch.ebike.diagnostic.feature.releaseset.IbdUpdateReleaseSetInfo;
+import com.bosch.ebike.diagnostic.feature.releaseset.IbdUpdateReleaseSetInfoBes3;
+import com.bosch.ebike.diagnostic.feature.releaseset.api.ReleaseSetServiceBes3;
+import com.bosch.ebike.diagnostic.feature.util.Bes3FallbackTypeVariant;
+import com.bosch.ebike.diagnostic.service.bes3.Bes3BaseBikeInformationService;
+import com.bosch.ebike.diagnostic.service.bes3.Bes3BusBikeInformationService;
+import com.bosch.ebike.diagnostic.service.bes3.Bes3ProductNameService;
+import com.bosch.ebike.diagnostic.service.bes3.IbdUpdateComponentIdBes3;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import kotlin.Metadata;
+import kotlin.NotImplementedError;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.flow.Flow;
+import kotlinx.coroutines.flow.FlowKt;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Singleton
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u0096\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 <2\u00020\u00012\b\u0012\u0004\u0012\u00020\u00030\u0002:\u0001<B'\b\u0007\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u00a2\u0006\u0002\u0010\fJ\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J<\u0010 \u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020!2\u001a\u0010\"\u001a\u0016\u0012\u0004\u0012\u00020$\u0012\f\b\u0001\u0012\b\u0012\u0004\u0012\u00020%0\u00130#2\u000e\u0010&\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'H\u0002J$\u0010)\u001a\u00020\u001d2\n\u0010\u001e\u001a\u0006\u0012\u0002\b\u00030*2\u000e\u0010&\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'H\u0002J\b\u0010+\u001a\u00020,H\u0014J\u0010\u0010-\u001a\u00020.2\u0006\u0010\u001e\u001a\u00020/H\u0002J\u0016\u00100\u001a\b\u0012\u0004\u0012\u00020\u00140\u00122\u0006\u00101\u001a\u00020\u0003H\u0016J\u0010\u00102\u001a\u00020(2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\u0016\u00103\u001a\u00020(2\f\u00104\u001a\b\u0012\u0004\u0012\u00020(05H\u0002J\u0014\u00106\u001a\u00020(2\n\u00107\u001a\u0006\u0012\u0002\b\u00030*H\u0002J\b\u00108\u001a\u00020(H\u0002J*\u00109\u001a\u00020\u00142\u0006\u0010\u001e\u001a\u00020/2\u001a\u0010\"\u001a\u0016\u0012\u0004\u0012\u00020$\u0012\f\b\u0001\u0012\b\u0012\u0004\u0012\u00020%0\u00130#J\u000e\u0010:\u001a\u00020(*\u0004\u0018\u00010;H\u0002R\u0011\u0010\u0004\u001a\u00020\u0005\u00a2\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R \u0010\u0011\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00140\u00130\u0012X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u001c\u0010\u0017\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00180\u00128VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b\u0019\u0010\u0016R\u0011\u0010\b\u001a\u00020\t\u00a2\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006=",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewSourceBes3;",
+         "Lcom/bosch/ebike/diagnostic/common/service/AbstractService;",
+         "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewSource;",
+         "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewComponentIdBes3;",
+         "bes3Bike",
+         "Lcom/bosch/ebike/diagnostic/service/bes3/Bes3BusBikeInformationService;",
+         "bus",
+         "Lcom/bosch/ebike/diagnostic/common/bus/Bus;",
+         "productNameService",
+         "Lcom/bosch/ebike/diagnostic/service/bes3/Bes3ProductNameService;",
+         "releaseSetService",
+         "Lcom/bosch/ebike/diagnostic/feature/releaseset/api/ReleaseSetServiceBes3;",
+         "(Lcom/bosch/ebike/diagnostic/service/bes3/Bes3BusBikeInformationService;Lcom/bosch/ebike/diagnostic/common/bus/Bus;Lcom/bosch/ebike/diagnostic/service/bes3/Bes3ProductNameService;Lcom/bosch/ebike/diagnostic/feature/releaseset/api/ReleaseSetServiceBes3;)V",
+         "getBes3Bike",
+         "()Lcom/bosch/ebike/diagnostic/service/bes3/Bes3BusBikeInformationService;",
+         "getBus",
+         "()Lcom/bosch/ebike/diagnostic/common/bus/Bus;",
+         "configuredComponents",
+         "Lkotlinx/coroutines/flow/Flow;",
+         "",
+         "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewComponent;",
+         "getConfiguredComponents",
+         "()Lkotlinx/coroutines/flow/Flow;",
+         "odometer",
+         "",
+         "getOdometer",
+         "getProductNameService",
+         "()Lcom/bosch/ebike/diagnostic/service/bes3/Bes3ProductNameService;",
+         "createBleDevice",
+         "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/Bes3DiagnosticOverviewComponent;",
+         "comp",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ble/BleDevice;",
+         "createComponent",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Component;",
+         "releaseSetInfo",
+         "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;",
+         "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfo;",
+         "removeAction",
+         "Lkotlin/Function0;",
+         "",
+         "createThirdPartyDevice",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/ThirdPartyComponent;",
+         "doInit",
+         "",
+         "fallbackTypeVariant",
+         "Lcom/bosch/ebike/diagnostic/common/common/data/TypeVariant$TYPE_VARIANT;",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/Diagnosable;",
+         "getOverviewFlow",
+         "base",
+         "removeBleDevice",
+         "removeComponent",
+         "wasSeen",
+         "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/SettableBikeDataPoint;",
+         "removeThirdPartyComponent",
+         "thirdPartyDevice",
+         "resetBatteryCount",
+         "toDiagnosticComponent",
+         "isConnected",
+         "Lcom/bosch/ebike/bes3/messagebus/BleConnectionStateEnumType$BleConnectionStateEnum;",
+         "Companion",
+         "bdp-feature"
+   }
+)
+public final class DiagnosticOverviewSourceBes3 extends AbstractService implements DiagnosticOverviewSource<DiagnosticOverviewComponentIdBes3> {
+   @NotNull
+   public static final DiagnosticOverviewSourceBes3.Companion Companion = new DiagnosticOverviewSourceBes3.Companion(null);
+   @NotNull
+   private final Bes3BusBikeInformationService bes3Bike;
+   @NotNull
+   private final Bus bus;
+   @NotNull
+   private final Bes3ProductNameService productNameService;
+   @NotNull
+   private final ReleaseSetServiceBes3 releaseSetService;
+   @NotNull
+   private final Flow<List<DiagnosticOverviewComponent>> configuredComponents;
+   private static final Logger LOGGER = LoggerFactory.getLogger(DiagnosticOverviewSourceBes3.class);
+
+   @Inject
+   public DiagnosticOverviewSourceBes3(
+      @NotNull Bes3BusBikeInformationService bes3Bike,
+      @NotNull Bus bus,
+      @NotNull Bes3ProductNameService productNameService,
+      @NotNull ReleaseSetServiceBes3 releaseSetService
+   ) {
+      super(CollectionsKt.listOf(bes3Bike));
+      Intrinsics.checkNotNullParameter(bes3Bike, "bes3Bike");
+      Intrinsics.checkNotNullParameter(bus, "bus");
+      Intrinsics.checkNotNullParameter(productNameService, "productNameService");
+      Intrinsics.checkNotNullParameter(releaseSetService, "releaseSetService");
+      this.bes3Bike = bes3Bike;
+      this.bus = bus;
+      this.productNameService = productNameService;
+      this.releaseSetService = releaseSetService;
+      Flow $this$flatMapLatest$iv = this.bes3Bike.getConfiguredComponents();
+      int $i$f$flatMapLatest = 0;
+      this.configuredComponents = FlowKt.transformLatest($this$flatMapLatest$iv, new DiagnosticOverviewSourceBes3$special$$inlined$flatMapLatest$1(null, this));
+   }
+
+   @NotNull
+   public final Bes3BusBikeInformationService getBes3Bike() {
+      return this.bes3Bike;
+   }
+
+   @NotNull
+   public final Bus getBus() {
+      return this.bus;
+   }
+
+   @NotNull
+   public final Bes3ProductNameService getProductNameService() {
+      return this.productNameService;
+   }
+
+   @NotNull
+   @Override
+   public Flow<List<DiagnosticOverviewComponent>> getConfiguredComponents() {
+      return this.configuredComponents;
+   }
+
+   @NotNull
+   public final DiagnosticOverviewComponent toDiagnosticComponent(
+      @NotNull Diagnosable comp, @NotNull Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>> releaseSetInfo
+   ) {
+      Intrinsics.checkNotNullParameter(comp, "comp");
+      Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
+      Diagnosable var3 = comp;
+      if (var3 instanceof Component) {
+         Diagnosable var5 = comp;
+         return Intrinsics.areEqual(var5, HeadUnit.INSTANCE)
+            ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$1(this))
+            : (
+               Intrinsics.areEqual(var5, ConnectModule.INSTANCE)
+                  ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$2(this))
+                  : (
+                     Intrinsics.areEqual(var5, PrimaryBattery.INSTANCE)
+                        ? this.createComponent((Component)comp, releaseSetInfo, null)
+                        : (
+                           var5 instanceof Battery
+                              ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$3(this))
+                              : this.createComponent((Component)comp, releaseSetInfo, null)
+                        )
+                  )
+            );
+      }
+
+      if (var3 instanceof BleDevice) {
+         return this.createBleDevice((BleDevice)comp);
+      }
+
+      if (var3 instanceof ThirdPartyComponent) {
+         return this.createThirdPartyDevice((ThirdPartyComponent<?>)comp, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$4(this, comp));
+      }
+
+      String var4 = "implement this diagnosable: " + comp;
+      throw new NotImplementedError("An operation is not implemented: " + var4);
+   }
+
+   private final boolean removeThirdPartyComponent(ThirdPartyComponent<?> thirdPartyDevice) {
+      Either var3;
+      try {
+         var3 = this.bus
+            .rpcAsyncNative(thirdPartyDevice.getMethods().getRemove(), Unit.INSTANCE)
+            .get()
+            .mapRight(DiagnosticOverviewSourceBes3::removeThirdPartyComponent$lambda$2);
+      } catch (InterruptedException e) {
+         var3 = Either.left(new Interrupted(null));
+      }
+
+      Either result = var3;
+      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + thirdPartyDevice + ")")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026yDevice)\")).orElse(false)");
+      return (Boolean)var10000;
+   }
+
+   private final boolean removeComponent(SettableBikeDataPoint<Boolean> wasSeen) {
+      Either var3;
+      try {
+         var3 = this.bus.<Boolean, Boolean>rpcAsyncNative(wasSeen.getSet(), false).get().mapRight(DiagnosticOverviewSourceBes3::removeComponent$lambda$3);
+      } catch (InterruptedException e) {
+         var3 = Either.left(new Interrupted(null));
+      }
+
+      Either result = var3;
+      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + wasSeen + ")")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026wasSeen)\")).orElse(false)");
+      return (Boolean)var10000;
+   }
+
+   private final boolean resetBatteryCount() {
+      Either var2;
+      try {
+         var2 = this.bus
+            .rpcAsyncNative(RemoteControl.INSTANCE.getDataPoints().getMaximumBatteriesAvailableAtSomePoint().getSet(), 0)
+            .get()
+            .mapRight(DiagnosticOverviewSourceBes3::resetBatteryCount$lambda$4);
+      } catch (InterruptedException e) {
+         var2 = Either.left(new Interrupted(null));
+      }
+
+      Either result = var2;
+      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error resetting battery count")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026ry count\")).orElse(false)");
+      return (Boolean)var10000;
+   }
+
+   private final boolean removeBleDevice(BleDevice comp) {
+      Either result = this.bus.rpcSync(comp.getMethods().getUnbookmark()).mapRight(DiagnosticOverviewSourceBes3::removeBleDevice$lambda$5);
+      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing bleDevice " + comp)).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026ce $comp\")).orElse(false)");
+      return (Boolean)var10000;
+   }
+
+   private final Bes3DiagnosticOverviewComponent createComponent(
+      Component comp, Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>> releaseSetInfo, Function0<Boolean> removeAction
+   ) {
+      Bes3DiagnosticOverviewComponent var10000;
+      Diagnosable var10002 = comp;
+      TYPE_VARIANT var10003 = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (var10003 == null) {
+         var10003 = this.fallbackTypeVariant(comp);
+      }
+
+      List var4;
+      boolean var10004;
+      String var10006;
+      ProductName var10007;
+      label22: {
+         var10004 = EConnectedState.Companion.isConnected(this.bus.read(comp.getDataPoints().getConnectedState()));
+         var10006 = this.bus.read(comp.getDataPoints().getProductCode());
+         var10007 = this.productNameService.getProductNameNow(comp);
+         Set var10008 = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (var10008 != null) {
+            var4 = CollectionsKt.toList(var10008);
+            if (var4 != null) {
+               break label22;
+            }
+         }
+
+         var4 = CollectionsKt.emptyList();
+      }
+
+      List var10009 = this.bus.read(comp.getDataPoints().getIssues());
+      if (var10009 == null) {
+         var10009 = CollectionsKt.emptyList();
+      }
+
+      boolean var10010 = Companion.isUpdateAvailable(releaseSetInfo, comp);
+      String var10011 = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (var10011 == null) {
+         var10011 = "";
+      }
+
+      var10000 = new Bes3DiagnosticOverviewComponent(
+         var10002, var10003, var10004, removeAction, var10006, var10007, var4, var10009, var10010, var10011
+      );
+      return var10000;
+   }
+
+   private final Bes3DiagnosticOverviewComponent createBleDevice(BleDevice comp) {
+      Diagnosable var10000 = comp;
+      TYPE_VARIANT var10001 = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (var10001 == null) {
+         var10001 = this.fallbackTypeVariant(comp);
+      }
+
+      boolean var10002 = this.isConnected(this.bus.read(comp.getDataPoints().getConnectionState()));
+      Function0 var10003 = new DiagnosticOverviewSourceBes3.createBleDevice$1(this, comp);
+      String var10004;
+      if ((comp instanceof BoschBleDevice ? (BoschBleDevice)comp : null) != null) {
+         Function0 var7 = var10003;
+         boolean var6 = var10002;
+         TYPE_VARIANT var5 = var10001;
+         Diagnosable var4 = var10000;
+         int $i$a$$let$DiagnosticOverviewSourceBes3$createBleDevice$2 = 0;
+         String var8 = this.bus.read(((BoschBleDevice)comp).getDataPoints().getProductCode());
+         var10000 = var4;
+         var10001 = var5;
+         var10002 = var6;
+         var10003 = var7;
+         var10004 = var8;
+      } else {
+         var10004 = null;
+      }
+
+      List var19;
+      ProductName var10005;
+      label26: {
+         var10005 = this.productNameService.getProductNameNow(comp);
+         Set var10006 = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (var10006 != null) {
+            var19 = CollectionsKt.toList(var10006);
+            if (var19 != null) {
+               break label26;
+            }
+         }
+
+         var19 = CollectionsKt.emptyList();
+      }
+
+      List var10007 = CollectionsKt.emptyList();
+      String var10009 = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (var10009 == null) {
+         var10009 = "";
+      }
+
+      String var9 = var10009;
+      boolean var10 = false;
+      List var11 = var10007;
+      List var12 = var19;
+      ProductName var13 = var10005;
+      String var14 = var10004;
+      Function0 var15 = var10003;
+      boolean var16 = var10002;
+      TYPE_VARIANT var17 = var10001;
+      Diagnosable var18 = var10000;
+      return new Bes3DiagnosticOverviewComponent(var18, var17, var16, var15, var14, var13, var12, var11, var10, var9);
+   }
+
+   private final Bes3DiagnosticOverviewComponent createThirdPartyDevice(ThirdPartyComponent<?> comp, Function0<Boolean> removeAction) {
+      Bes3DiagnosticOverviewComponent var10000;
+      Diagnosable var10002 = comp;
+      TYPE_VARIANT var10003 = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (var10003 == null) {
+         var10003 = TYPE_VARIANT.THIRD_PARTY_DEVICE_UNKNOWN;
+      }
+
+      boolean var3;
+      List var4;
+      ProductName var10007;
+      label21: {
+         Boolean var10004 = this.bus.read(comp.getDataPoints().getIsConnected());
+         var3 = var10004 != null ? var10004 : false;
+         var10007 = this.productNameService.getProductNameNow(comp);
+         Set var10008 = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (var10008 != null) {
+            var4 = CollectionsKt.toList(var10008);
+            if (var4 != null) {
+               break label21;
+            }
+         }
+
+         var4 = CollectionsKt.emptyList();
+      }
+
+      List var10009 = CollectionsKt.emptyList();
+      String var10011 = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (var10011 == null) {
+         var10011 = "";
+      }
+
+      var10000 = new Bes3DiagnosticOverviewComponent(var10002, var10003, var3, removeAction, null, var10007, var4, var10009, false, var10011);
+      return var10000;
+   }
+
+   private final boolean isConnected(BleConnectionStateEnum $this$isConnected) {
+      return $this$isConnected == BleConnectionStateEnum.BLE_CONNECTED;
+   }
+
+   private final TYPE_VARIANT fallbackTypeVariant(Diagnosable comp) {
+      return Bes3FallbackTypeVariant.INSTANCE.getFallbackTypeVariant(comp);
+   }
+
+   @NotNull
+   public Flow<DiagnosticOverviewComponent> getOverviewFlow(@NotNull DiagnosticOverviewComponentIdBes3 base) {
+      Intrinsics.checkNotNullParameter(base, "base");
+      List dataPointsToSubscribe = CollectionsKt.toMutableList(
+         CollectionsKt.plus(Companion.getConnectedDps(base.getBase()), base.getBase().getDataPoints().getRuntimeStates())
+      );
+      return FlowKt.flowCombine(
+         BusFlowKt.busFlow(this.bus, dataPointsToSubscribe, new DiagnosticOverviewSourceBes3.getOverviewFlow$1(null)),
+         this.releaseSetService.getAvailableReleaseSets(),
+         new DiagnosticOverviewSourceBes3.getOverviewFlow$2(this, base, null)
+      );
+   }
+
+   @NotNull
+   @Override
+   public Flow<Long> getOdometer() {
+      return BusFlowKt.busFlow(
+         this.bus, CollectionsKt.listOf(DriveUnit.INSTANCE.getDataPoints().getOdometer()), new DiagnosticOverviewSourceBes3.odometer$1(this, null)
+      );
+   }
+
+   @Override
+   protected void doInit() {
+   }
+
+   private static final Boolean removeThirdPartyComponent$lambda$2(Unit it) {
+      return true;
+   }
+
+   private static final Boolean removeComponent$lambda$3(Boolean it) {
+      return true;
+   }
+
+   private static final Boolean resetBatteryCount$lambda$4(Integer it) {
+      return true;
+   }
+
+   private static final Boolean removeBleDevice$lambda$5(Unit it) {
+      return true;
+   }
+
+   public static final Logger access$getLOGGER$cp() {
+      return LOGGER;
+   }
+
+   public static final boolean access$removeComponent(DiagnosticOverviewSourceBes3 $this, SettableBikeDataPoint wasSeen) {
+      return $this.removeComponent(wasSeen);
+   }
+
+   public static final boolean access$resetBatteryCount(DiagnosticOverviewSourceBes3 $this) {
+      return $this.resetBatteryCount();
+   }
+
+   public static final boolean access$removeThirdPartyComponent(DiagnosticOverviewSourceBes3 $this, ThirdPartyComponent thirdPartyDevice) {
+      return $this.removeThirdPartyComponent(thirdPartyDevice);
+   }
+
+   public static final boolean access$removeBleDevice(DiagnosticOverviewSourceBes3 $this, BleDevice comp) {
+      return $this.removeBleDevice(comp);
+   }
+
+   public static final ReleaseSetServiceBes3 access$getReleaseSetService$p(DiagnosticOverviewSourceBes3 $this) {
+      return $this.releaseSetService;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u0018\u0010\u0006\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\b0\u00072\u0006\u0010\t\u001a\u00020\nJ*\u0010\u000b\u001a\u00020\f2\u001a\u0010\r\u001a\u0016\u0012\u0004\u0012\u00020\u000f\u0012\f\b\u0001\u0012\b\u0012\u0004\u0012\u00020\u00100\u00070\u000e2\u0006\u0010\u0011\u001a\u00020\u0012R\u0016\u0010\u0003\u001a\n \u0005*\u0004\u0018\u00010\u00040\u0004X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0013",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewSourceBes3$Companion;",
+            "",
+            "()V",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "kotlin.jvm.PlatformType",
+            "getConnectedDps",
+            "",
+            "Lcom/bosch/ebike/diagnostic/common/bus/DataPoint;",
+            "base",
+            "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/Diagnosable;",
+            "isUpdateAvailable",
+            "",
+            "releaseSetInfo",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;",
+            "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfo;",
+            "component",
+            "Lcom/bosch/ebike/diagnostic/base/domain/framework/bus/addresses/bike/components/Component;",
+            "bdp-feature"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      @NotNull
+      public final List<DataPoint<?>> getConnectedDps(@NotNull Diagnosable base) {
+         Intrinsics.checkNotNullParameter(base, "base");
+         Diagnosable var2 = base;
+         List var10000;
+         if (var2 instanceof Component) {
+            DataPoint[] var3 = new DataPoint[]{
+               ((Component)base).getDataPoints().getComponentConnectedAndFullyReadOut(), ((Component)base).getDataPoints().getIssuesReadOut()
+            };
+            var10000 = CollectionsKt.listOf(var3);
+         } else if (var2 instanceof BleDevice) {
+            DataPoint[] var4 = new DataPoint[]{
+               ((BleDevice)base).getDataPoints().getReadingDataFromDevice(), ((BleDevice)base).getDataPoints().getConnectionState()
+            };
+            var10000 = CollectionsKt.listOf(var4);
+         } else {
+            var10000 = var2 instanceof CanEShift ? CollectionsKt.listOf(((CanEShift)base).getDataPoints().getFullInfo()) : CollectionsKt.emptyList();
+         }
+
+         return var10000;
+      }
+
+      public final boolean isUpdateAvailable(
+         @NotNull Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>> releaseSetInfo, @NotNull Component component
+      ) {
+         Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
+         Intrinsics.checkNotNullParameter(component, "component");
+         Object var3 = releaseSetInfo.mapRight(DiagnosticOverviewSourceBes3.Companion::isUpdateAvailable$lambda$0)
+            .observeLeft(DiagnosticOverviewSourceBes3.Companion::isUpdateAvailable$lambda$1)
+            .orElse(false);
+         Intrinsics.checkNotNullExpressionValue(var3, "component: Component): B\u2026it)\n      }.orElse(false)");
+         return (Boolean)var3;
+      }
+
+      private static final Boolean isUpdateAvailable$lambda$0(Function1 $tmp0, Object p0) {
+         Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+         return (Boolean)$tmp0.invoke(p0);
+      }
+
+      private static final void isUpdateAvailable$lambda$1(ComponentUpdateCheckStatus it) {
+         DiagnosticOverviewSourceBes3.access$getLOGGER$cp().debug("Could not check for available bes3 component updates. ComponentUpdateCheckStatus: {}", it);
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 3,
+         xi = 48,
+         d1 = "\u0000\u0016\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u00012\u001a\u0010\u0003\u001a\u0016\u0012\u0004\u0012\u00020\u0005 \u0002*\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u00040\u0004H\n\u00a2\u0006\u0004\b\u0006\u0010\u0007",
+         d2 = {
+               "<anonymous>",
+               "",
+               "kotlin.jvm.PlatformType",
+               "ibdUpdateInfos",
+               "",
+               "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfo;",
+               "invoke",
+               "(Ljava/util/List;)Ljava/lang/Boolean;"
+         }
+      )
+      static final class isUpdateAvailable$1 extends Lambda implements Function1<List<? extends IbdUpdateReleaseSetInfo>, Boolean> {
+         final Component $component;
+
+         isUpdateAvailable$1(Component $component) {
+            super(1);
+            this.$component = $component;
+         }
+
+         public final Boolean invoke(List<? extends IbdUpdateReleaseSetInfo> ibdUpdateInfos) {
+            Intrinsics.checkNotNullExpressionValue(ibdUpdateInfos, "ibdUpdateInfos");
+            var $this$any$iv = ibdUpdateInfos;
+            Component var3 = this.$component;
+            int $i$f$any = 0;
+            boolean var13;
+            if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
+               var13 = false;
+            } else {
+               Iterator var5 = $this$any$iv.iterator();
+
+               while (true) {
+                  if (!var5.hasNext()) {
+                     var13 = false;
+                     break;
+                  }
+
+                  Object element$iv = var5.next();
+                  IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfo)element$iv;
+                  int $i$a$$any$DiagnosticOverviewSourceBes3$Companion$isUpdateAvailable$1$1 = 0;
+                  Either var10000 = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
+                  Function1 var9 = DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1.INSTANCE;
+                  Either var12 = var10000.andThen(new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(var9));
+                  var9 = DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2.INSTANCE;
+                  Object var10 = var12.<Object>andThen(new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(var9))
+                     .mapRight(DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1::invoke$lambda$1$lambda$0)
+                     .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp(), "Could not resolve release set info"))
+                     .orElse(false);
+                  Intrinsics.checkNotNullExpressionValue(var10, "component: Component): B\u2026           .orElse(false)");
+                  if ((Boolean)var10) {
+                     var13 = true;
+                     break;
+                  }
+               }
+            }
+
+            return var13;
+         }
+
+         private static final Boolean invoke$lambda$1$lambda$0(Function1 $tmp0, Object p0) {
+            Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+            return (Boolean)$tmp0.invoke(p0);
+         }
+
+         @Metadata(
+            mv = {1, 7, 1},
+            k = 3,
+            xi = 48,
+            d1 = "\u0000\u0014\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001aF\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004 \u0003*\"\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00010\u00012\u000e\u0010\u0005\u001a\n \u0003*\u0004\u0018\u00010\u00040\u0004H\n\u00a2\u0006\u0002\b\u0006",
+            d2 = {
+                  "<anonymous>",
+                  "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+                  "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+                  "kotlin.jvm.PlatformType",
+                  "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfo;",
+                  "it",
+                  "invoke"
+            }
+         )
+         static final class $1$1 extends Lambda implements Function1<IbdUpdateReleaseSetInfo, Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo>> {
+            public static final DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1 INSTANCE = new DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$1();
+
+            $1$1() {
+               super(1);
+            }
+
+            public final Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo> invoke(IbdUpdateReleaseSetInfo it) {
+               return it.getWithoutSamegradesExceptComponentInBootloaderMode();
+            }
+         }
+
+         @Metadata(
+            mv = {1, 7, 1},
+            k = 3,
+            xi = 48,
+            d1 = "\u0000$\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u008e\u0001\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00122\b\u0001\u0012.\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006 \u0003*\u0016\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0018\u00010\u00040\u0004 \u0003*F\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00122\b\u0001\u0012.\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006 \u0003*\u0016\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0018\u00010\u00040\u0004\u0018\u00010\u00010\u00012\u000e\u0010\b\u001a\n \u0003*\u0004\u0018\u00010\t0\tH\n\u00a2\u0006\u0002\b\n",
+            d2 = {
+                  "<anonymous>",
+                  "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+                  "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+                  "kotlin.jvm.PlatformType",
+                  "",
+                  "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateComponentId;",
+                  "",
+                  "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/obc/IbdVersionInfo;",
+                  "it",
+                  "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfo;",
+                  "invoke"
+            }
+         )
+         static final class $1$2
+            extends Lambda
+            implements Function1<IbdUpdateReleaseSetInfo, Either<ErrorResult, ? extends Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>>> {
+            public static final DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2 INSTANCE = new DiagnosticOverviewSourceBes3.Companion.isUpdateAvailable$1.$1$2();
+
+            $1$2() {
+               super(1);
+            }
+
+            public final Either<ErrorResult, ? extends Map<IbdUpdateComponentId, List<IbdVersionInfo>>> invoke(IbdUpdateReleaseSetInfo it) {
+               return it.getComponentClassification(false);
+            }
+         }
+
+         @Metadata(
+            mv = {1, 7, 1},
+            k = 3,
+            xi = 48,
+            d1 = "\u0000\u001e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u000122\u0010\u0003\u001a.\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006 \u0002*\u0016\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0018\u00010\u00040\u0004H\n\u00a2\u0006\u0004\b\b\u0010\t",
+            d2 = {
+                  "<anonymous>",
+                  "",
+                  "kotlin.jvm.PlatformType",
+                  "it",
+                  "",
+                  "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateComponentId;",
+                  "",
+                  "Lcom/bosch/ebike/diagnostic/base/domain/framework/datamodel/obc/IbdVersionInfo;",
+                  "invoke",
+                  "(Ljava/util/Map;)Ljava/lang/Boolean;"
+            }
+         )
+         static final class $1$3 extends Lambda implements Function1<Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>>, Boolean> {
+            final Component $component;
+
+            $1$3(Component $component) {
+               super(1);
+               this.$component = $component;
+            }
+
+            public final Boolean invoke(Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>> it) {
+               List var10000 = (List)it.get(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(this.$component)));
+               return var10000 != null ? !var10000.isEmpty() : false;
+            }
+         }
+      }
+   }
+
+   @DebugMetadata(
+      f = "DiagnosticOverviewSourceBes3.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewSourceBes3$configuredComponents$1$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class configuredComponents$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+
+      configuredComponents$1$1(Continuation<? super DiagnosticOverviewSourceBes3.configuredComponents$1$1> $completion) {
+         super(2, $completion);
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new DiagnosticOverviewSourceBes3.configuredComponents$1$1($completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((DiagnosticOverviewSourceBes3.configuredComponents$1$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "DiagnosticOverviewSourceBes3.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewSourceBes3$configuredComponents$1$2"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0018\u0010\u0003\u001a\u0014\u0012\u0004\u0012\u00020\u0005\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00010\u00042\u0006\u0010\u0007\u001a\u00020\bH\u008a@",
+      d2 = {
+            "<anonymous>",
+            "",
+            "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewComponent;",
+            "releaseSetInfo",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;",
+            "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfoBes3;",
+            "<anonymous parameter 1>",
+            ""
+      }
+   )
+   static final class configuredComponents$1$2
+      extends SuspendLambda
+      implements Function3<Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>>, Unit, Continuation<? super List<? extends DiagnosticOverviewComponent>>, Object> {
+      int label;
+      Object L$0;
+      final List<Diagnosable> $diagnosables;
+      final DiagnosticOverviewSourceBes3 this$0;
+
+      configuredComponents$1$2(
+         List<? extends Diagnosable> $diagnosables,
+         DiagnosticOverviewSourceBes3 $receiver,
+         Continuation<? super DiagnosticOverviewSourceBes3.configuredComponents$1$2> $completion
+      ) {
+         super(3, $completion);
+         this.$diagnosables = $diagnosables;
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               Either releaseSetInfo = (Either)this.L$0;
+               Iterable $this$map$iv = this.$diagnosables;
+               DiagnosticOverviewSourceBes3 var4 = this.this$0;
+               int $i$f$map = 0;
+               Iterable $this$mapTo$iv$iv = $this$map$iv;
+               var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
+               int $i$f$mapTo = 0;
+
+               for (Object item$iv$iv : $this$mapTo$iv$iv) {
+                  Diagnosable it = (Diagnosable)item$iv$iv;
+                  Collection var13 = destination$iv$iv;
+                  int $i$a$$map$DiagnosticOverviewSourceBes3$configuredComponents$1$2$1 = 0;
+                  var13.add(var4.toDiagnosticComponent(it, releaseSetInfo));
+               }
+
+               return (List)destination$iv$iv;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @Nullable
+      public final Object invoke(
+         @NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p1,
+         @NotNull Unit p2,
+         @Nullable Continuation<? super List<? extends DiagnosticOverviewComponent>> p3
+      ) {
+         DiagnosticOverviewSourceBes3.configuredComponents$1$2 var4 = new DiagnosticOverviewSourceBes3.configuredComponents$1$2(
+            this.$diagnosables, this.this$0, p3
+         );
+         var4.L$0 = p1;
+         return var4.invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
+      d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
+   )
+   static final class createBleDevice$1 extends Lambda implements Function0<Boolean> {
+      final DiagnosticOverviewSourceBes3 this$0;
+      final BleDevice $comp;
+
+      createBleDevice$1(DiagnosticOverviewSourceBes3 $receiver, BleDevice $comp) {
+         super(0);
+         this.this$0 = $receiver;
+         this.$comp = $comp;
+      }
+
+      @NotNull
+      public final Boolean invoke() {
+         return DiagnosticOverviewSourceBes3.access$removeBleDevice(this.this$0, this.$comp);
+      }
+   }
+
+   @DebugMetadata(
+      f = "DiagnosticOverviewSourceBes3.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewSourceBes3$getOverviewFlow$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class getOverviewFlow$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+
+      getOverviewFlow$1(Continuation<? super DiagnosticOverviewSourceBes3.getOverviewFlow$1> $completion) {
+         super(2, $completion);
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new DiagnosticOverviewSourceBes3.getOverviewFlow$1($completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((DiagnosticOverviewSourceBes3.getOverviewFlow$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "DiagnosticOverviewSourceBes3.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewSourceBes3$getOverviewFlow$2"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b0\u00070\u0005H\u008a@",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/feature/diagnostic/overview/DiagnosticOverviewComponent;",
+            "<anonymous parameter 0>",
+            "",
+            "releaseSetInfo",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/bdp/domain/service/releaseset/ComponentUpdateCheckStatus;",
+            "",
+            "Lcom/bosch/ebike/diagnostic/feature/releaseset/IbdUpdateReleaseSetInfoBes3;"
+      }
+   )
+   static final class getOverviewFlow$2
+      extends SuspendLambda
+      implements Function3<Unit, Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>>, Continuation<? super DiagnosticOverviewComponent>, Object> {
+      int label;
+      Object L$0;
+      final DiagnosticOverviewSourceBes3 this$0;
+      final DiagnosticOverviewComponentIdBes3 $base;
+
+      getOverviewFlow$2(
+         DiagnosticOverviewSourceBes3 $receiver,
+         DiagnosticOverviewComponentIdBes3 $base,
+         Continuation<? super DiagnosticOverviewSourceBes3.getOverviewFlow$2> $completion
+      ) {
+         super(3, $completion);
+         this.this$0 = $receiver;
+         this.$base = $base;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               Either releaseSetInfo = (Either)this.L$0;
+               return this.this$0.toDiagnosticComponent(this.$base.getBase(), releaseSetInfo);
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @Nullable
+      public final Object invoke(
+         @NotNull Unit p1,
+         @NotNull Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> p2,
+         @Nullable Continuation<? super DiagnosticOverviewComponent> p3
+      ) {
+         DiagnosticOverviewSourceBes3.getOverviewFlow$2 var4 = new DiagnosticOverviewSourceBes3.getOverviewFlow$2(this.this$0, this.$base, p3);
+         var4.L$0 = p2;
+         return var4.invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "DiagnosticOverviewSourceBes3.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewSourceBes3$odometer$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class odometer$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Long>, Object> {
+      int label;
+      final DiagnosticOverviewSourceBes3 this$0;
+
+      odometer$1(DiagnosticOverviewSourceBes3 $receiver, Continuation<? super DiagnosticOverviewSourceBes3.odometer$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               return this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOdometer());
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new DiagnosticOverviewSourceBes3.odometer$1(this.this$0, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Long> p2) {
+         return ((DiagnosticOverviewSourceBes3.odometer$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
+      d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
+   )
+   static final class toDiagnosticComponent$1 extends Lambda implements Function0<Boolean> {
+      final DiagnosticOverviewSourceBes3 this$0;
+
+      toDiagnosticComponent$1(DiagnosticOverviewSourceBes3 $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Boolean invoke() {
+         return DiagnosticOverviewSourceBes3.access$removeComponent(this.this$0, RemoteControl.INSTANCE.getDataPoints().getHeadUnitAvailableAtSomePoint());
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
+      d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
+   )
+   static final class toDiagnosticComponent$2 extends Lambda implements Function0<Boolean> {
+      final DiagnosticOverviewSourceBes3 this$0;
+
+      toDiagnosticComponent$2(DiagnosticOverviewSourceBes3 $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Boolean invoke() {
+         return DiagnosticOverviewSourceBes3.access$removeComponent(this.this$0, RemoteControl.INSTANCE.getDataPoints().getConnectModuleAvailableAtSomePoint());
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
+      d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
+   )
+   static final class toDiagnosticComponent$3 extends Lambda implements Function0<Boolean> {
+      final DiagnosticOverviewSourceBes3 this$0;
+
+      toDiagnosticComponent$3(DiagnosticOverviewSourceBes3 $receiver) {
+         super(0);
+         this.this$0 = $receiver;
+      }
+
+      @NotNull
+      public final Boolean invoke() {
+         return DiagnosticOverviewSourceBes3.access$resetBatteryCount(this.this$0);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0004\b\u0002\u0010\u0003",
+      d2 = {"<anonymous>", "", "invoke", "()Ljava/lang/Boolean;"}
+   )
+   static final class toDiagnosticComponent$4 extends Lambda implements Function0<Boolean> {
+      final DiagnosticOverviewSourceBes3 this$0;
+      final Diagnosable $comp;
+
+      toDiagnosticComponent$4(DiagnosticOverviewSourceBes3 $receiver, Diagnosable $comp) {
+         super(0);
+         this.this$0 = $receiver;
+         this.$comp = $comp;
+      }
+
+      @NotNull
+      public final Boolean invoke() {
+         return DiagnosticOverviewSourceBes3.access$removeThirdPartyComponent(this.this$0, (ThirdPartyComponent)this.$comp);
+      }
+   }
+}

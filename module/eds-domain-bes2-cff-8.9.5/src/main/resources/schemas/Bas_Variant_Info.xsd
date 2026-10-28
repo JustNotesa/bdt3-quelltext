@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<xsd:schema targetNamespace="http://www.bosch-ebike.de/cff/v2" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns="http://www.bosch-ebike.de/cff/v2" elementFormDefault="qualified">
+
+  <xsd:element name="bas-variant-info">
+    <xsd:complexType>
+      <xsd:annotation>
+        <xsd:documentation>
+          Root element of variant information.
+
+          Intension:
+          Describes the available variants of BAS100.
+          Info is stored in a XML file.
+          The file is part of a cff2/3 container.
+          eBike Diagnostic SW uses content of XML file to provide variant selection to the user.
+        </xsd:documentation>
+      </xsd:annotation>
+      <xsd:sequence>
+        <xsd:element name="bas-parameter-reply" type="BasParameterReplyType" minOccurs="1"
+                     maxOccurs="unbounded"></xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+
+
+  <xsd:simpleType name="VersionType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}"></xsd:pattern>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+
+  <xsd:complexType name="DataType">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="signature-id" type="xsd:string"></xsd:attribute>
+        <xsd:attribute name="signature-type">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:enumeration
+                value="SHA256withRSA1024">
+              </xsd:enumeration>
+              <xsd:enumeration value=""></xsd:enumeration>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="signature-salt"
+                       type="xsd:string">
+        </xsd:attribute>
+        <xsd:attribute name="signature-value"
+                       type="xsd:string">
+        </xsd:attribute>
+        <xsd:attribute name="crc32" type="xsd:string"></xsd:attribute>
+        <xsd:attribute name="content-format" use="required">
+          <xsd:simpleType>
+            <xsd:restriction base="xsd:string">
+              <xsd:minLength value="1"></xsd:minLength>
+            </xsd:restriction>
+          </xsd:simpleType>
+        </xsd:attribute>
+        <xsd:attribute name="key-id" type="xsd:string"
+                       use="optional">
+        </xsd:attribute>
+        <xsd:attribute name="key-type" type="xsd:string"
+                       use="optional">
+        </xsd:attribute>
+        <xsd:attribute name="key-iv" type="xsd:base64Binary"></xsd:attribute>
+        <xsd:attribute name="fbl-signature-value"
+                       type="xsd:string">
+        </xsd:attribute>
+        <xsd:attribute name="fbl-encryption"
+                       type="xsd:boolean">
+        </xsd:attribute>
+        <xsd:attribute name="fbl-block-sizes" type="xsd:string"></xsd:attribute>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+
+  <xsd:complexType name="BasParameterReplyType">
+    <xsd:annotation>
+      <xsd:documentation>Defines a single BAS variant.
+
+        BASParameterReplyType is similar to DuParamterReplyType (see Container_File_Format_v2_Schema.xsd).
+
+        Attributes:
+        - "base_name" describes the variant and will be used to display if nothing else is specified in
+        'parameter-description'.
+        - "minWheelSize" and "maxWheelSize" are important because they define the range of the wheel size for which the
+        variant is valid.
+
+        Note: hereditary element 'data' is not used.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent>
+      <xsd:extension base="ParameterReplyType">
+        <xsd:sequence>
+          <xsd:element name="parameter-description" type="ParameterDescriptionType" minOccurs="1" maxOccurs="unbounded">
+            <xsd:annotation>
+              <xsd:documentation>Describes the variant.
+
+                Attribute "base_name":
+                - is used to define a unique name for the variant.
+                - the value will be used if there is no element name for a desired language
+
+                Elements 'name' contain the translation of base_name in the defined language.
+
+              </xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="name" type="xsd:string" use="required"></xsd:attribute>
+        <xsd:attribute name="minWheelSize" use="required"
+                       type="xsd:int">
+        </xsd:attribute>
+        <xsd:attribute name="maxWheelSize" type="xsd:int"
+                       use="required">
+        </xsd:attribute>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+
+
+  <xsd:complexType name="ParameterRequestType">
+    <xsd:attribute name="par-type" type="xsd:string"
+                   use="required">
+    </xsd:attribute>
+    <xsd:attribute name="par-id" type="xsd:string" use="required"></xsd:attribute>
+    <xsd:attribute name="par-version" type="VersionType"
+                   use="required">
+    </xsd:attribute>
+    <xsd:attribute name="par-variant" type="ParameterVariantType"
+                   use="required">
+    </xsd:attribute>
+  </xsd:complexType>
+
+  <xsd:complexType name="ParameterReplyType">
+    <xsd:complexContent>
+      <xsd:extension base="ParameterRequestType">
+        <xsd:sequence>
+          <xsd:element name="data" type="DataType"
+                       minOccurs="0">
+          </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="par-min-required-version" type="VersionType" use="optional"></xsd:attribute>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+
+
+  <xsd:simpleType name="ParameterVariantType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"></xsd:minLength>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+
+  <xsd:complexType name="ParameterDescriptionType">
+    <xsd:annotation>
+      <xsd:documentation>Used to describe the content of the parameter type in detail.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="name" type="NameType" minOccurs="0"
+                   maxOccurs="unbounded">
+      </xsd:element>
+    </xsd:sequence>
+
+  </xsd:complexType>
+
+  <xsd:complexType name="NameType">
+    <xsd:annotation>
+      <xsd:documentation>Contains the name of the parameter in the defined language.
+        Attribute "language":
+        - 3-char short for the language identifier (ISO 639.2)
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="language" type="xsd:string">
+          <xsd:annotation>
+            <xsd:documentation></xsd:documentation>
+          </xsd:annotation>
+        </xsd:attribute>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+</xsd:schema>

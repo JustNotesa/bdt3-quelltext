@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.*?>
+<?import javafx.scene.layout.*?>
+<VBox id="panApplicationCallout" fx:id="panApplicationCallout" stylesheets="@/css/main.css"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.control.callout.BdApplicationCalloutView" spacing="10"
+      alignment="TOP_CENTER">
+
+  <BdCallout fx:id="coPkiWarning" id="coPkiWarning"/>
+  <BdCallout fx:id="coBatteryBootloader" id="coBatteryBootloader"/>
+</VBox>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdFlowPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.remotesupportmode.RemoteSupportModeTileView"
+      styleClass="tile-container" stylesheets="@/css/main.css" fx:id="remoteSupportModeTileView">
+  <BdLabel fx:id="txtTitle" styleClass="tile-heading" maxLines="3"/>
+  <BdFlowPane VBox.vgrow="ALWAYS" fx:id="pnlRemoteSupportModes" alignment="TOP_LEFT" minHorSpacing="30"
+              maxHorSpacing="50" minColWidth="150" maxColWidth="200" maxColumns="2"/>
+  <HBox fx:id="startupAssistMode">
+    <BdDropDown fx:id="drpStartupAssistMode" backgroundType="SECONDARY"/>
+  </HBox>
+  <HBox VBox.vgrow="NEVER" spacing="10">
+    <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--20"/>
+    <BdLabel fx:id="txtOneToFourMode" styleClass="bd-font-size--12"/>
+  </HBox>
+</VBox>

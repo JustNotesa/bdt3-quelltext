@@ -1,0 +1,796 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * More Bosch Icons under http://brandguide.bosch.com --> "Basic elements" --> "Fonts & typography" --> "Bosch Icon"
+ * Download the Bosch Icon Font and open the icon overview PDF. Search for the unicode "[xxx]" of the particular icon you want to use
+ * and add it via "\u[xxx]".
+ *
+ * The icons are ordered by the UNICODE code.
+ */
+
+.bd-icon--empty {
+  -bd-icon: EMPTY;
+}
+
+.bd-icon--abort-frame {
+  -bd-icon: ABORT_FRAME;
+}
+
+.bd-icon--alert-error {
+  -bd-icon: ALERT_ERROR;
+}
+
+.bd-icon--alert-error-filled {
+  -bd-icon: ALERT_ERROR_FILLED;
+}
+
+.bd-icon--alert-success {
+  -bd-icon: ALERT_SUCCESS;
+}
+
+.bd-icon--alert-success-filled {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+}
+
+.bd-icon--alert-warning {
+  -bd-icon: ALERT_WARNING;
+}
+
+.bd-icon--arrow-up-frame {
+  -bd-icon: ARROW_UP_FRAME;
+}
+
+.bd-icon--back-left {
+  -bd-icon: BACK_LEFT;
+}
+
+.bd-icon--back-left-double {
+  -bd-icon: BACK_LEFT_DOUBLE;
+}
+
+.bd-icon--back-menu {
+  -bd-icon: BACK_MENU;
+}
+
+.bd-icon--badge-checkmark {
+  -bd-icon: BADGE_CHECKMARK;
+}
+
+.bd-icon--battery-0 {
+  -bd-icon: BATTERY_0;
+}
+
+.bd-icon--battery-fail {
+  -bd-icon: BATTERY_FAIL;
+}
+
+.bd-icon--battery-loading {
+  -bd-icon: BATTERY_LOADING;
+}
+
+.bd-icon--bicycle-e {
+  -bd-icon: BICYCLE_E;
+}
+
+.bd-icon--bluetooth {
+  -bd-icon: BLUETOOTH;
+}
+
+.bd-icon--calendar {
+  -bd-icon: CALENDAR;
+}
+
+.bd-icon--checkmark {
+  -bd-icon: CHECKMARK;
+}
+
+.bd-icon--circle-abs {
+  -bd-icon: CIRCLE_ABS;
+}
+
+.bd-icon--clipboard {
+  -bd-icon: CLIPBOARD;
+}
+
+.bd-icon--clipboard-checkmark {
+  -bd-icon: CLIPBOARD_CHECKMARK;
+}
+
+.bd-icon--clipboard-list {
+  -bd-icon: CLIPBOARD_LIST;
+}
+
+.bd-icon--clock-stop {
+  -bd-icon: CLOCK_STOP;
+}
+
+.bd-icon--close {
+  -bd-icon: CLOSE;
+}
+
+.bd-icon--cloud {
+  -bd-icon: CLOUD;
+}
+
+.bd-icon--cloud-download {
+  -bd-icon: CLOUD_DOWNLOAD;
+}
+
+.bd-icon--cloud-upload {
+  -bd-icon: CLOUD_UPLOAD;
+}
+
+.bd-icon--configuration {
+  -bd-icon: CONFIGURATION;
+}
+
+.bd-icon--connection-off {
+  -bd-icon: CONNECTION_OFF;
+}
+
+.bd-icon--connection-on {
+  -bd-icon: CONNECTION_ON;
+}
+
+.bd-icon--customerservice {
+  -bd-icon: CUSTOMERSERVICE;
+}
+
+.bd-icon--data-loss {
+  -bd-icon: DATA_LOSS;
+}
+
+.bd-icon--delete {
+  -bd-icon: DELETE;
+}
+
+.bd-icon--denied {
+  -bd-icon: DENIED;
+}
+
+.bd-icon--directory {
+  -bd-icon: DIRECTORY;
+}
+
+.bd-icon--document {
+  -bd-icon: DOCUMENT;
+}
+
+.bd-icon--document-add {
+  -bd-icon: DOCUMENT_ADD;
+}
+
+.bd-icon--document-copy {
+  -bd-icon: DOCUMENT_COPY;
+}
+
+.bd-icon--document-edit {
+  -bd-icon: DOCUMENT_EDIT;
+}
+
+.bd-icon--document-pdf {
+  -bd-icon: DOCUMENT_PDF;
+}
+
+.bd-icon--document-save-to {
+  -bd-icon: DOCUMENT_SAVE_TO;
+}
+
+.bd-icon--dot {
+  -bd-icon: DOT;
+}
+
+.bd-icon--down {
+  -bd-icon: DOWN;
+}
+
+.bd-icon--grid-view {
+  -bd-icon: GRID_VIEW;
+}
+
+.bd-icon--dragdrop {
+  -bd-icon: DRAGDROP;
+}
+
+.bd-icon--e-charging {
+  -bd-icon: E_CHARGING;
+}
+
+.bd-icon--edit {
+  -bd-icon: EDIT;
+}
+
+.bd-icon--export {
+  -bd-icon: EXPORT;
+}
+
+.bd-icon--first-aid {
+  -bd-icon: FIRST_AID;
+}
+
+.bd-icon--flask {
+  -bd-icon: FLASK;
+}
+
+.bd-icon--folder {
+  -bd-icon: FOLDER;
+}
+
+.bd-icon--folder-open {
+  -bd-icon: FOLDER_OPEN;
+}
+
+.bd-icon--forward-right {
+  -bd-icon: FORWARD_RIGHT;
+}
+
+.bd-icon--forward-right-double {
+  -bd-icon: FORWARD_RIGHT_DOUBLE;
+}
+
+.bd-icon--game-controller {
+  -bd-icon: GAME_CONTROLLER;
+}
+
+.bd-icon--globe {
+  -bd-icon: GLOBE;
+}
+
+.bd-icon--health {
+  -bd-icon: HEALTH;
+}
+
+.bd-icon--hierarchy {
+  -bd-icon: HIERARCHY;
+}
+
+.bd-icon--history {
+  -bd-icon: HISTORY;
+}
+
+.bd-icon--home {
+  -bd-icon: HOME;
+}
+
+.bd-icon--image-gallery {
+  -bd-icon: IMAGE_GALLERY;
+}
+
+.bd-icon--import {
+  -bd-icon: IMPORT;
+}
+
+.bd-icon--industry {
+  -bd-icon: INDUSTRY;
+}
+
+.bd-icon--info-i {
+  -bd-icon: INFO_I;
+}
+
+.bd-icon--info-i-frame {
+  -bd-icon: INFO_I_FRAME;
+}
+
+.bd-icon--keys {
+  -bd-icon: KEYS;
+}
+
+.bd-icon--label {
+  -bd-icon: LABEL;
+}
+
+.bd-icon--led {
+  -bd-icon: LED;
+}
+
+.bd-icon--less-minimize {
+  -bd-icon: LESS_MINIMIZE;
+}
+
+.bd-icon--lightbulb {
+  -bd-icon: LIGHTBULB;
+}
+
+.bd-icon--lion {
+  -bd-icon: LION;
+}
+
+.bd-icon--lock-closed {
+  -bd-icon: LOCK_CLOSED;
+}
+
+.bd-icon--lock-open {
+  -bd-icon: LOCK_OPEN;
+}
+
+.bd-icon--login {
+  -bd-icon: LOGIN;
+}
+
+.bd-icon--mechanic {
+  -bd-icon: MECHANIC;
+}
+
+.bd-icon--moon {
+  -bd-icon: MOON;
+}
+
+.bd-icon--my-brand-frame {
+  -bd-icon: MY_BRAND_FRAME;
+}
+
+.bd-icon--plane-top {
+  -bd-icon: PLANE_TOP;
+}
+
+.bd-icon--play {
+  -bd-icon: PLAY;
+}
+
+.bd-icon--plus {
+  -bd-icon: PLUS;
+}
+
+.bd-icon--plus-minus {
+  -bd-icon: PLUS_MINUS;
+  -fx-scale-x: 0.75;
+  -fx-scale-y: 0.75;
+}
+
+.bd-icon--plus-frame {
+  -bd-icon: PLUS_FRAME;
+}
+
+.bd-icon--problem-frame {
+  -bd-icon: PROBLEM_FRAME;
+}
+
+.bd-icon--question-frame {
+  -bd-icon: QUESTION_FRAME;
+}
+
+.bd-icon--refresh {
+  -bd-icon: REFRESH;
+}
+
+.bd-icon--refresh-cloud {
+  -bd-icon: REFRESH_CLOUD;
+}
+
+.bd-icon--reset {
+  -bd-icon: RESET;
+}
+
+.bd-icon--route {
+  -bd-icon: ROUTE;
+}
+
+.bd-icon--save {
+  -bd-icon: SAVE;
+}
+
+.bd-icon--scissors {
+  -bd-icon: SCISSORS;
+}
+
+.bd-icon--search {
+  -bd-icon: SEARCH;
+}
+
+.bd-icon--sensor {
+  -bd-icon: SENSOR;
+}
+
+.bd-icon--server {
+  -bd-icon: SERVER;
+}
+
+.bd-icon--service-agent {
+  -bd-icon: SERVICE_AGENT;
+}
+
+.bd-icon--settings {
+  -bd-icon: SETTINGS;
+}
+
+.bd-icon--settings-attention {
+  -bd-icon: SETTINGS_ATTENTION;
+}
+
+.bd-icon--settings-editor {
+  -bd-icon: SETTINGS_EDITOR;
+}
+
+.bd-icon--smartphone-disabled-light {
+  -bd-icon: SMARTPHONE_DISABLED_LIGHT;
+}
+
+.bd-icon--standby {
+  -bd-icon: STANDBY;
+}
+
+.bd-icon--start-play-frame {
+  -bd-icon: START_PLAY_FRAME;
+}
+
+.bd-icon--stop {
+  -bd-icon: STOP;
+}
+
+.bd-icon--stop-frame {
+  -bd-icon: STOP_FRAME;
+}
+
+.bd-icon--sun {
+  -bd-icon: SUN;
+}
+
+.bd-icon--sun-half-filled {
+  -bd-icon: SUN_HALF_FILLED;
+}
+
+.bd-icon--sun-off-disabled-bold {
+  -bd-icon: SUN_OFF_DISABLED_BOLD;
+}
+
+.bd-icon--team {
+  -bd-icon: TEAM;
+}
+
+.bd-icon--ticket {
+  -bd-icon: TICKET;
+}
+
+.bd-icon--thumb-down {
+  -bd-icon: THUMB_DOWN;
+}
+
+.bd-icon--thumb-up {
+  -bd-icon: THUMB_UP;
+}
+
+.bd-icon--toolbox {
+  -bd-icon: TOOLBOX;
+}
+
+.bd-icon--touch-pit {
+  -bd-icon: TOUCH_PIT;
+}
+
+.bd-icon--up {
+  -bd-icon: UP;
+}
+
+.bd-icon--usb-stick {
+  -bd-icon: USB_STICK;
+}
+
+.bd-icon--user-run-bag {
+  -bd-icon: USER_RUN_BAG;
+}
+
+.bd-icon--watch-off-disabled-light {
+  -bd-icon: WATCH_OFF_DISABLED_LIGHT;
+}
+
+.bd-icon--watch-on {
+  -bd-icon: WATCH_ON;
+}
+
+.bd-icon--worldwideweb {
+  -bd-icon: WORLDWIDEWEB;
+}
+
+.bd-icon--wrench {
+  -bd-icon: WRENCH;
+}
+
+.bd-icon--wrench-change {
+  -bd-icon: WRENCH_CHANGE;
+}
+
+.bd-icon--print {
+  -bd-icon: PRINT;
+}
+
+/* SVG paths */
+.bd-icon--action-circle {
+  -bd-icon: ACTION_CIRCLE;
+}
+
+.bd-icon--action-circle-crop-02gu {
+  -bd-icon: ACTION_CIRCLE_CROP_02GU;
+}
+
+.bd-icon--action-circle-crop-04gu {
+  -bd-icon: ACTION_CIRCLE_CROP_04GU;
+}
+
+.bd-icon--action-circle-crop-06gu {
+  -bd-icon: ACTION_CIRCLE_CROP_06GU;
+}
+
+.bd-icon--action-circle-crop-08gu {
+  -bd-icon: ACTION_CIRCLE_CROP_08GU;
+}
+
+.bd-icon--action-circle-crop-10gu {
+  -bd-icon: ACTION_CIRCLE_CROP_10GU;
+}
+
+.bd-icon--action-circle-crop-12gu {
+  -bd-icon: ACTION_CIRCLE_CROP_12GU;
+}
+
+.bd-icon--action-circle-crop-14gu {
+  -bd-icon: ACTION_CIRCLE_CROP_14GU;
+}
+
+.bd-icon--action-circle-frame {
+  -bd-icon: ACTION_CIRCLE_FRAME;
+}
+
+.bd-icon--action-crop-circle {
+  -bd-icon: ACTION_CROP_CIRCLE;
+}
+
+/* action shapes */
+.bd-icon--action-arrow-down-tall {
+  -bd-icon: ACTION_ARROW_DOWN_TALL;
+}
+
+.bd-icon--action-caution {
+  -bd-icon: ACTION_CAUTION;
+}
+
+.bd-icon--action-caution-tall {
+  -bd-icon: ACTION_CAUTION_TALL;
+}
+
+.bd-icon--action-check {
+  -bd-icon: ACTION_CHECK;
+}
+
+.bd-icon--action-check-tall {
+  -bd-icon: ACTION_CHECK_TALL;
+}
+
+.bd-icon--action-cross {
+  -bd-icon: ACTION_CROSS;
+}
+
+.bd-icon--action-minus {
+  -bd-icon: ACTION_MINUS;
+}
+
+.bd-icon--action-plus {
+  -bd-icon: ACTION_PLUS;
+}
+
+.bd-icon--action-questionmark {
+  -bd-icon: ACTION_QUESTIONMARK;
+}
+
+.bd-icon--action-questionmark-tall {
+  -bd-icon: ACTION_QUESTIONMARK_TALL;
+}
+
+/* regular base shapes */
+.bd-icon--book-service-wrench-add {
+  -bd-icon: BOOK_SERVICE_WRENCH_ADD;
+}
+
+.bd-icon--book-service-wrench {
+  -bd-icon: BOOK_SERVICE_WRENCH;
+}
+
+.bd-icon--book-service-wrench-refresh {
+  -bd-icon: BOOK_SERVICE_WRENCH_REFRESH;
+}
+
+.bd-icon--circle {
+  -bd-icon: CIRCLE;
+}
+
+.bd-icon--circle-frame {
+  -bd-icon: CIRCLE_FRAME;
+}
+
+.bd-icon--square {
+  -bd-icon: SQUARE;
+}
+
+.bd-icon--square-frame {
+  -bd-icon: SQUARE_FRAME;
+}
+
+.bd-icon--placeholder {
+  -bd-icon: PLACEHOLDER;
+}
+
+/* BDP specific shapes */
+.bd-icon--desktop-application-play {
+  -bd-icon: DESKTOP_APPLICATION_PLAY;
+}
+
+.bd-icon--production-hide {
+  -bd-icon: PRODUCTION_HIDE;
+}
+
+.bd-icon--wrench-arrows {
+  -bd-icon: WRENCH_ARROWS;
+}
+
+.bd-icon--missing-software {
+  -bd-icon: MISSING_SOFTWARE;
+}
+
+.bd-icon--bike-with-usb-icon {
+  -bd-icon: BIKE_WITH_USB_ICON;
+}
+
+/* BDP specific filled shapes */
+.bd-icon--alert-flash-filled {
+  -bd-icon: ALERT_FLASH_FILLED;
+}
+
+.bd-icon--cloud-download-filled {
+  -bd-icon: CLOUD_DOWNLOAD_FILLED;
+}
+
+.bd-icon--refresh-filled {
+  -bd-icon: REFRESH_FILLED;
+}
+
+/* official shapes not yet available via Bosch Icon Font  */
+.bd-icon--alert-info {
+  -bd-icon: ALERT_INFO;
+}
+
+.bd-icon--alert-info-filled {
+  -bd-icon: ALERT_INFO_FILLED;
+}
+
+.bd-icon--alert-warning-triangle {
+  -bd-icon: ALERT_WARNING_TRIANGLE;
+}
+
+.bd-icon--alert-warning-exclamation-mark {
+  -bd-icon: ALERT_WARNING_EXCLAMATION_MARK;
+}
+
+.bd-icon--battery-analysis {
+  -bd-icon: BATTERY_ANALYSIS;
+}
+
+.bd-icon--battery-ice {
+  -bd-icon: BATTERY_ICE;
+}
+
+.bd-icon--battery-refresh {
+  -bd-icon: BATTERY_REFRESH;
+}
+
+.bd-icon--battery-information-symbol {
+  -bd-icon: BATTERY_INFORMATION_SYMBOL;
+}
+
+.bd-icon--bct-symbol {
+  -bd-icon: BCT_SYMBOL;
+}
+
+.bd-icon--bct-with-usb-icon {
+  -bd-icon: BCT_WITH_USB_ICON;
+}
+
+.bd-icon--bicycle-e-arrows-away {
+  -bd-icon: BICYCLE_E_ARROWS_AWAY;
+}
+
+.bd-icon--bicycle-e-arrows-towards {
+  -bd-icon: BICYCLE_E_ARROWS_TOWARDS;
+}
+
+.bd-icon--toolbox-add {
+  -bd-icon: TOOLBOX_ADD;
+}
+
+.bd-icon--i-circle {
+  -bd-icon: I_CIRCLE;
+}
+
+.bd-icon--spinner-fill {
+  -bd-icon: SPINNER_FILL;
+}
+
+
+/* Tool update */
+.bd-icon--update-state-caution {
+  -bd-icon: UPDATE_STATE_CAUTION;
+}
+
+.bd-icon--update {
+  -bd-icon: UPDATE;
+}
+
+.bd-icon--update-state-base {
+  -bd-icon: UPDATE_STATE_BASE;
+}
+
+.bd-icon--update-state-circle {
+  -bd-icon: UPDATE_STATE_CIRCLE;
+}
+
+.bd-icon--update-state-arrow {
+  -bd-icon: UPDATE_STATE_ARROW;
+}
+
+.bd-icon--update-state-arrow-1 {
+  -bd-icon: UPDATE_STATE_ARROW_1;
+}
+
+.bd-icon--update-state-arrow-2 {
+  -bd-icon: UPDATE_STATE_ARROW_2;
+}
+
+.bd-icon--update-state-arrow-3 {
+  -bd-icon: UPDATE_STATE_ARROW_3;
+}
+
+.bd-icon--update-state-arrow-4 {
+  -bd-icon: UPDATE_STATE_ARROW_4;
+}
+
+.bd-icon--update-state-arrow-5 {
+  -bd-icon: UPDATE_STATE_ARROW_5;
+}
+
+.bd-icon--car-light-parking {
+  -bd-icon: CAR_LIGHT_PARKING;
+}
+
+.bd-icon--revolution-rpm {
+  -bd-icon: REVOLUTION_RPM;
+}
+
+.bd-icon--glasses {
+  -bd-icon: GLASSES;
+}
+
+.bd-icon--clipboard-plus {
+  -bd-icon: CLIPBOARD_PLUS;
+}
+
+.bd-icon--speedometer-high {
+  -bd-icon: SPEEDOMETER_HIGH;
+}
+
+.bd-icon--signal-very-low {
+  -bd-icon: SIGNAL_VERY_LOW;
+}
+
+.bd-icon--signal-low {
+  -bd-icon: SIGNAL_LOW;
+}
+
+.bd-icon--signal-half {
+  -bd-icon: SIGNAL_HALF;
+}
+
+.bd-icon--signal-high {
+  -bd-icon: SIGNAL_HIGH;
+}
+
+.bd-icon--signal-full {
+  -bd-icon: SIGNAL_FULL;
+}
+
+
+/* Layered */
+.bd-icon--alert-warning-filled {
+  -bd-icon: ALERT_WARNING_FILLED;
+}
+
+.bd-icon--component-update-warning-color {
+  -bd-icon: "COMPONENT_UPDATE_WARNING_COLOR";
+}

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.radiobutton.BdRadioButton?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.details.BdDetailsView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1" stylesheets="@BaseSettingsTextStyle.css, @/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.basesettings.BaseSettingsView"
+      fx:id="baseSettingsViewRoot" spacing="20" prefHeight="-Infinity">
+
+  <BdText strokeType="OUTSIDE" strokeWidth="0.0"
+          fx:id="txtBasicSettings" styleClass="bd-font-size--18"/>
+
+  <BdTilesPane minColWidth="500" maxColWidth="500"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20">
+
+    <VBox fx:id="lstGeneral" styleClass="bd-bg--secondary-background" spacing="20" VBox.vgrow="NEVER">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdLabel fx:id="txtGeneral" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+      <VBox minHeight="48" managed="${swAutomaticOption.visible}" visible="${swAutomaticOption.visible}"
+            alignment="CENTER_LEFT">
+        <BdSwitch fx:id="swAutomaticOption" styleClass="bd-font-size--16" minHeight="48"/>
+      </VBox>
+      <VBox fx:id="dropDownVBox" fillWidth="false" spacing="20">
+        <BdDropDown fx:id="drpUnitOfMeasure" backgroundType="SECONDARY" prefWidth="${dropDownVBox.width}"/>
+        <BdDropDown fx:id="drpTemperature" backgroundType="SECONDARY" prefWidth="${dropDownVBox.width}"/>
+        <BdDropDown fx:id="drpLanguage" backgroundType="SECONDARY" prefWidth="${dropDownVBox.width}"/>
+        <HBox fx:id="panRecommendToolRestart" spacing="10.0" alignment="TOP_LEFT" minHeight="48.0">
+          <BdIconView icon="I_CIRCLE" styleClass="bd-fill--black, bd-font-size--24"/>
+          <BdLabel fx:id="txtRecommendToolRestart" styleClass="bd-font-size--16"/>
+        </HBox>
+      </VBox>
+    </VBox>
+
+    <VBox fx:id="lstInternetConnection" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText fx:id="txtInternetConnection" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+
+      <HBox>
+        <VBox spacing="20">
+          <BdButton fx:id="btnConnectionTest" styleClass="bd-font-size--16" backgroundType="SECONDARY"
+                    type="TERTIARY" icon="GLOBE"/>
+          <FlowPane hgap="3">
+            <BdText fx:id="txtLastTest" styleClass="bd-font-size--12"/>
+            <BdText fx:id="txtDateTime" styleClass="bd-font-size--12"/>
+            <BdText fx:id="txtNotSuccessfulTest" styleClass="bd-fill--red, bd-font-size--12"/>
+            <BdText fx:id="txtSuccessfulTest" styleClass="bd-fill--light-green, bd-font-size--12"/>
+            <BdText fx:id="txtPendingTest" styleClass="bd-fill--blue-45, bd-font-size--12"/>
+          </FlowPane>
+        </VBox>
+      </HBox>
+      <VBox alignment="CENTER">
+        <HBox alignment="CENTER" HBox.hgrow="ALWAYS">
+          <BdRadioButton fx:id="rbtnNoProxy" HBox.hgrow="ALWAYS"/>
+          <BdRadioButton fx:id="rbtnManuelProxy" HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <HBox>
+          <BdRadioButton fx:id="rbtnSystemProxy" HBox.hgrow="ALWAYS"/>
+        </HBox>
+      </VBox>
+      <VBox fx:id="labelTextVBox" fillWidth="false" spacing="20">
+        <BdLabelText fx:id="txtAddress" prefWidth="${labelTextVBox.width}"/>
+        <BdLabelText fx:id="txtPort" prefWidth="${labelTextVBox.width}"/>
+        <BdLabelText fx:id="txtUser" prefWidth="${labelTextVBox.width}"/>
+        <BdLabelText fx:id="txtPassword" prefWidth="${labelTextVBox.width}"/>
+      </VBox>
+    </VBox>
+
+    <VBox fx:id="lstCertificate" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets left="20" top="20" right="20" bottom="20"/>
+      </padding>
+
+      <BdText fx:id="txtUpdateVersion" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+      <VBox spacing="20" fx:id="certificateBox">
+        <BdDetailsView fx:id="securityModuleDetailsView" verDetailSpacing="20"/>
+        <HBox fx:id="certificateWarningBox" spacing="7">
+          <BdIconView icon="ALERT_ERROR_FILLED" styleClass="bd-fill--red, bd-font-size--20"/>
+          <BdText fx:id="txtCertificateWarning" styleClass="bd-fill--red, bd-font-size--16"/>
+        </HBox>
+        <BdButton fx:id="btnRenewCert" type="PRIMARY" icon="BADGE_CHECKMARK"/>
+      </VBox>
+
+      <Separator fx:id="sepCertificateVersion"/>
+
+      <VBox spacing="20">
+        <FlowPane hgap="3">
+          <BdText fx:id="txtVersion" text="BDP Version" styleClass="bd-font-weight--bold,bd-font-size--16"/>
+        </FlowPane>
+        <FlowPane hgap="3">
+          <BdText fx:id="txtBoschDiagnosticTool" styleClass="bd-font-size--16"/>
+          <BdText fx:id="txtVersionNameLabel" text="Version 1.3" styleClass="bd-font-size--16"/>
+        </FlowPane>
+        <FlowPane hgap="3">
+          <BdText fx:id="txtIssueFile" styleClass="bd-font-size--16" text="issueFileBdText"/>
+          <BdText fx:id="txtIssueFileVersion" text="Issue-File-Version 0.0.1" styleClass="bd-font-size--16"/>
+        </FlowPane>
+      </VBox>
+
+      <HBox fx:id="updateBdpBox">
+        <BdButton fx:id="txtUpdateManager" styleClass="bd-font-size--16" type="TERTIARY" icon="WRENCH_ARROWS"/>
+      </HBox>
+    </VBox>
+
+  </BdTilesPane>
+</VBox>

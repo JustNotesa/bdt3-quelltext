@@ -1,0 +1,20 @@
+
+.status-area {
+  -fx-background-color: bd-color--gray-95;
+}
+
+
+.scroll-pane {
+  -fx-background-color: bd-color--gray-95 !important;
+}
+
+.statusarea-header-container {
+  -fx-padding: 16 0 0 15;
+}
+
+.statusarea-header {
+  -fx-fill: -dark-gray;
+}
+
+
+

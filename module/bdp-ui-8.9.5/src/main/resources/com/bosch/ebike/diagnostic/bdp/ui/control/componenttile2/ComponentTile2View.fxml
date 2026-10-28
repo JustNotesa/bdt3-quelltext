@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdFlowPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.polygon.BdTilePolygon?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css, @ComponentTile2View.css"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.control.componenttile2.ComponentTile2View"
+            fx:id="anchorPane">
+  <BdTilePolygon fx:id="statePolygon" AnchorPane.topAnchor="0" AnchorPane.rightAnchor="0"
+                 AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"/>
+  <VBox AnchorPane.topAnchor="16" AnchorPane.leftAnchor="24" spacing="10">
+    <VBox fx:id="vBoxTitleSubtitle" spacing="10">
+      <BdLabel fx:id="txtComponentTitle" styleClass="bd-font-size--24, bd-font-weight--light"/>
+      <BdLabel fx:id="txtComponentSubtitle" styleClass="bd-font-size--18, bd-font-weight--light"/>
+      <BdButton fx:id="btnStatusUpdate" type="TERTIARY" icon="CLOUD_DOWNLOAD" alignment="CENTER_LEFT"/>
+    </VBox>
+    <VBox fillWidth="false">
+      <BdFlowPane fx:id="specialStatesPane" alignment="TOP_LEFT" minHorSpacing="10" verDetailSpacing="20"
+                  minColWidth="200" maxColumns="3" minHeight="92" prefHeight="92" maxHeight="92"/>
+    </VBox>
+  </VBox>
+  <VBox fx:id="statusIcons" alignment="CENTER_LEFT" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="20"
+        AnchorPane.rightAnchor="20" fillWidth="false">
+    <HBox fx:id="statusIconPane" alignment="CENTER" AnchorPane.bottomAnchor="16" AnchorPane.leftAnchor="24"
+          spacing="12">
+      <BdIconView fx:id="icoValid" icon="ALERT_SUCCESS_FILLED" styleClass="bd-fill--ok"/>
+      <BdIconView fx:id="icoUnprogrammed" icon="SETTINGS_ATTENTION"/>
+      <BdIconView fx:id="icoCriticalError" icon="ALERT_ERROR_FILLED" styleClass="bd-fill--black"/>
+      <BdIconView fx:id="icoError" icon="ALERT_ERROR_FILLED" styleClass="bd-fill--error"/>
+      <BdIconView fx:id="icoWarning" icon="ALERT_WARNING_FILLED"/>
+      <BdIconView fx:id="icoInfo" icon="ALERT_INFO"/>
+      <BdIconView fx:id="icoUpdateAvailable" icon="COMPONENT_UPDATE_WARNING_COLOR"/>
+      <BdIconView fx:id="icoBluetooth" icon="CIRCLE" styleClass="bd-fill--blue-50">
+        <BdIconView icon="BLUETOOTH" styleClass="bd-fill--white" scaleX="0.5" scaleY="0.5"/>
+      </BdIconView>
+    </HBox>
+  </VBox>
+  <VBox AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="0" fillWidth="true">
+    <BdButton fx:id="btnAssistance" type="TERTIARY" icon="QUESTION_FRAME" alignment="CENTER_LEFT" maxWidth="200"/>
+    <BdButton fx:id="btnRemove" type="TERTIARY" icon="DELETE" alignment="CENTER_LEFT" maxWidth="180"/>
+  </VBox>
+  <HBox fx:id="imageContainer" alignment="TOP_RIGHT" AnchorPane.rightAnchor="24" AnchorPane.topAnchor="16">
+    <ImageView fx:id="imgComponent" fitWidth="120" preserveRatio="true"/>
+  </HBox>
+  <HBox fx:id="statePane" spacing="10" AnchorPane.rightAnchor="24" AnchorPane.bottomAnchor="16"
+        alignment="CENTER_RIGHT">
+    <BdIconView fx:id="icoState" icon="ALERT_ERROR" styleClass="bd-font-size--24, bd-fill--white"/>
+    <BdText fx:id="txtState" styleClass="bd-font-size--16, bd-fill--white"/>
+  </HBox>
+</AnchorPane>

@@ -1,0 +1,149 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch radiobutton guideline [https://brandguide.bosch.com -> UI patterns -> Radiobutton] for more details
+ */
+
+/* general properties */
+.bd-radiobutton {
+  -fx-padding: 12px 0px 12px 0px; /* 0.75rem = 12px -- 1rem = 16px*/
+  -fx-label-padding: 0 8px 0 8px;
+}
+
+.bd-radiobutton .labelBox {
+  -fx-text-alignment: center;
+  -fx-spacing: 10;
+}
+
+.bd-radiobutton-button {
+  -fx-opacity: 1.0;
+  -fx-min-height: 24px; /* 1.5rem = 24px */
+  -fx-pref-height: 24px; /* 1.5rem = 24px */
+  -fx-max-height: 24px; /* 1.5rem = 24px */
+  -fx-min-width: 24px; /* 1.5rem = 24px */
+  -fx-pref-width: 24px; /* 1.5rem = 24px */
+  -fx-max-width: 24px; /* 1.5rem = 24px */
+}
+
+.bd-radiobutton-button .radio {
+  -fx-opacity: 1.0;
+  -fx-background-insets: none;
+  -fx-min-height: 24px; /* 1.5rem = 24px */
+  -fx-pref-height: 24px; /* 1.5rem = 24px */
+  -fx-max-height: 24px; /* 1.5rem = 24px */
+  -fx-min-width: 24px; /* 1.5rem = 24px */
+  -fx-pref-width: 24px; /* 1.5rem = 24px */
+  -fx-max-width: 24px; /* 1.5rem = 24px */
+}
+
+.bd-radiobutton-button .dot {
+  -fx-opacity: 1.0;
+  -fx-background-insets: none;
+  -fx-min-height: 12px; /* 0.75rem = 12px */
+  -fx-pref-height: 12px; /* 0.75rem = 12px */
+  -fx-max-height: 12px; /* 0.75rem = 12px */
+  -fx-min-width: 12px; /* 0.75rem = 12px */
+  -fx-pref-width: 12px; /* 0.75rem = 12px */
+  -fx-max-width: 12px; /* 0.75rem = 12px */
+}
+
+.bd-radiobutton-label {
+  -fx-opacity: 1.0;
+  -fx-alignment: CENTER;
+  -fx-fill: bd-color--black;
+}
+
+
+/* DEFAULT - dot */
+.bd-radiobutton .bd-radiobutton-button:selected .dot,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:selected .dot {
+  -fx-background-color: bd-color--white;
+}
+
+/* DEFAULT - radio */
+/* not selected */
+.bd-radiobutton .bd-radiobutton-button .radio {
+  -fx-background-color: bd-color--gray-60;
+}
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button .radio {
+  -fx-background-color: bd-color--gray-55;
+}
+/* selected */
+.bd-radiobutton .bd-radiobutton-button:selected .radio,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:selected .radio {
+  -fx-background-color: bd-color--blue-50;
+}
+
+
+/* HOVERED - radio */
+/* not selected */
+.bd-radiobutton .bd-radiobutton-button:hover .radio,
+.bd-radiobutton .bd-radiobutton-button:focused .radio {
+  -fx-background-color: bd-color--gray-50;
+}
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:hover .radio,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:focused .radio {
+  -fx-background-color: bd-color--gray-45;
+}
+/* selected */
+.bd-radiobutton .bd-radiobutton-button:selected:hover .radio,
+.bd-radiobutton .bd-radiobutton-button:selected:focused .radio,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:selected:hover .radio,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:selected:focused .radio {
+  -fx-background-color: bd-color--blue-40;
+}
+
+
+/* PRESSED - radio */
+/* not selected */
+.bd-radiobutton .bd-radiobutton-button:pressed .radio {
+  -fx-background-color: bd-color--gray-40;
+}
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:pressed .radio {
+  -fx-background-color: bd-color--gray-35;
+}
+/* selected */
+.bd-radiobutton .bd-radiobutton-button:selected:pressed .radio,
+.bd-radiobutton.bd-bg--secondary .bd-radiobutton-button:selected:pressed .radio {
+  -fx-background-color: bd-color--blue-30;
+}
+
+
+/* DEACTIVATED - dot */
+.bd-radiobutton:disabled .bd-radiobutton-button:selected .dot,
+.bd-radiobutton:deactivated .bd-radiobutton-button:selected .dot {
+  -fx-background-color: bd-color--gray-60;
+}
+.bd-radiobutton.bd-bg--secondary:disabled .bd-radiobutton-button:selected .dot,
+.bd-radiobutton.bd-bg--secondary:deactivated .bd-radiobutton-button:selected .dot {
+  -fx-background-color: bd-color--gray-55;
+}
+
+/* DEACTIVATED - label */
+.bd-radiobutton:disabled .bd-radiobutton-label,
+.bd-radiobutton:deactivated .bd-radiobutton-label {
+  -fx-fill: bd-color--gray-80;
+}
+.bd-radiobutton.bd-bg--secondary:disabled .bd-radiobutton-label,
+.bd-radiobutton.bd-bg--secondary:deactivated .bd-radiobutton-label {
+  -fx-fill: bd-color--gray-75;
+}
+
+/* DEACTIVATED - radio */
+/* not selected */
+.bd-radiobutton:disabled .bd-radiobutton-button .radio,
+.bd-radiobutton:deactivated .bd-radiobutton-button .radio {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-radiobutton.bd-bg--secondary:disabled .bd-radiobutton-button .radio,
+.bd-radiobutton.bd-bg--secondary:deactivated .bd-radiobutton-button .radio {
+  -fx-background-color: bd-color--gray-85;
+}
+/* selected */
+.bd-radiobutton:disabled .bd-radiobutton-button:selected .radio,
+.bd-radiobutton:deactivated .bd-radiobutton-button:selected .radio {
+  -fx-background-color: bd-color--gray-80;
+}
+.bd-radiobutton.bd-bg--secondary:disabled .bd-radiobutton-button:selected .radio,
+.bd-radiobutton.bd-bg--secondary:deactivated .bd-radiobutton-button:selected .radio {
+  -fx-background-color: bd-color--gray-75;
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.table.BdTable?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.popup.assistmode.AssistModeTransferSummaryPopupIds?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefHeight="600" prefWidth="1000"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.popup.assistmode.bes2.Bes2AssistModeTransferSummaryView">
+  <fx:define>
+    <AssistModeTransferSummaryPopupIds fx:id="ids"/>
+  </fx:define>
+  <id>
+    <AssistModeTransferSummaryPopupIds fx:constant="ROOT"/>
+  </id>
+  <top>
+    <AnchorPane id="${ids.pnlTop}" prefHeight="64.0" styleClass="bd-bg--light-blue-to-turquoise">
+      <HBox id="${ids.pnlTopBackground}" alignment="CENTER_LEFT" AnchorPane.topAnchor="12" AnchorPane.leftAnchor="25.0">
+        <BdIconView id="${ids.icoBike}" icon="BICYCLE_E_ARROWS_TOWARDS" styleClass="bd-fill--white, bd-font-size--38"/>
+        <BdText fx:id="txtTitle" id="${ids.txtTitle}"
+                styleClass="bd-font-weight--light, bd-font-size--22, bd-fill--white">
+          <HBox.margin>
+            <Insets left="25.0"/>
+          </HBox.margin>
+        </BdText>
+      </HBox>
+      <BdIconView fx:id="icoClose" id="${ids.imgClose}" icon="CLOSE" styleClass="bd-fill--white, bd-font-size--20"
+                  AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0"/>
+    </AnchorPane>
+  </top>
+
+  <!-- Overview -->
+  <center>
+    <VBox id="${ids.lstCenter}" spacing="20">
+      <BdTable fx:id="tblModes" id="${ids.tblModes}"/>
+      <BdCallout fx:id="calInfo" id="${ids.calInfo}" type="INFO"/>
+      <BorderPane.margin>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+      </BorderPane.margin>
+    </VBox>
+  </center>
+
+  <!-- Buttons -->
+  <bottom>
+    <BdButtonBox id="${ids.pnlBottom}">
+      <BdButton fx:id="btnCancel" id="${ids.btnCancel}"/>
+      <BdButton fx:id="btnStartTransfer" id="${ids.btnStartTransfer}"/>
+      <BorderPane.margin>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="0.0"/>
+      </BorderPane.margin>
+    </BdButtonBox>
+  </bottom>
+</BorderPane>

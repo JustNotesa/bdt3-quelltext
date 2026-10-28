@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.dragdrop.BdDragDrop?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane fx:id="configurationImportView" prefHeight="615.0" prefWidth="757.0"
+            xmlns="http://javafx.com/javafx/10.0.2-internal"
+            xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css, @ConfigurationImportView.css"
+            styleClass="bd-bg--white"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.oemimport.ConfigurationImportView">
+  <BdIconView fx:id="icoClose" icon="CLOSE" styleClass="text-clickable, bd-font-size--24"
+              AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0"/>
+  <VBox alignment="CENTER" AnchorPane.topAnchor="60.0" AnchorPane.rightAnchor="0" AnchorPane.leftAnchor="0">
+    <BdIconView icon="IMPORT" styleClass="bd-fill--dark-blue, bd-font-size--70"/>
+    <BdText fx:id="txtConfigurationImport" styleClass="bd-font-weight--light, bd-font-size--36"/>
+  </VBox>
+  <BdDragDrop fx:id="drdConfiguration" AnchorPane.bottomAnchor="100" AnchorPane.topAnchor="190"
+              AnchorPane.rightAnchor="30" AnchorPane.leftAnchor="30"/>
+  <BdScrollPane fx:id="filesContainer" AnchorPane.bottomAnchor="100" AnchorPane.topAnchor="190"
+                AnchorPane.rightAnchor="30" AnchorPane.leftAnchor="30">
+    <padding>
+      <Insets left="50" right="50" top="20" bottom="20"/>
+    </padding>
+    <VBox fx:id="dragDropContent" alignment="CENTER"/>
+  </BdScrollPane>
+  <HBox fx:id="failedFilesContainer" AnchorPane.bottomAnchor="75" AnchorPane.leftAnchor="30" alignment="CENTER">
+    <BdIconView icon="ALERT_ERROR_FILLED" styleClass="bd-fill--error, bd-font-size--22"/>
+    <BdText fx:id="txtFailedFiles" styleClass="bd-fill--error, bd-font-size--12">
+      <HBox.margin>
+        <Insets left="10"/>
+      </HBox.margin>
+    </BdText>
+  </HBox>
+  <HBox AnchorPane.bottomAnchor="30" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+        alignment="CENTER">
+    <BdButton fx:id="btnCancel" prefWidth="250" type="SECONDARY">
+      <HBox.margin>
+        <Insets right="50.0"/>
+      </HBox.margin>
+    </BdButton>
+    <HBox fx:id="startButtonWrapper" fillHeight="false">
+      <BdButton fx:id="btnStart" prefWidth="250" type="PRIMARY"/>
+      <HBox.margin>
+        <Insets left="50.0"/>
+      </HBox.margin>
+    </HBox>
+    <BdButton fx:id="btnAbort" type="TERTIARY" icon="CLOSE"/>
+    <BdButton fx:id="btnComplete" type="PRIMARY"/>
+  </HBox>
+</AnchorPane>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<StackPane fx:id="panProfile" fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.ProfileView"
+           stylesheets="@/css/main.css" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+  <VBox styleClass="meta-popup-sections">
+    <BdLabel fx:id="txtTitle" styleClass="bd-font-weight--light, bd-font-size--22"/>
+    <VBox fx:id="lstEmbeddedViews" spacing="15.0"/>
+    <padding>
+      <Insets topRightBottomLeft="30"/>
+    </padding>
+  </VBox>
+  <BdButton fx:id="btnClose" StackPane.alignment="TOP_RIGHT" styleClass="popup-close-button"/>
+</StackPane>

@@ -1,0 +1,80 @@
+#!/bin/bash
+# Übersetzt die Quellen in module/.
+#
+#   bauen.sh                 Alles in einem javac-Lauf (nur Fremdbibliotheken auf dem Klassenpfad),
+#                            danach je Modul ein Jar in bau/jars/ – Ersatz für die Bosch-Jars.
+#   bauen.sh --einzeln [m…]  Jedes Modul für sich gegen die vorbereiteten Bosch-Jars (bau/vorbereitet).
+#                            Fehler bleiben so im jeweiligen Modul; Berichte in bau/einzeln/<modul>.err
+set -e
+HIER="$(cd "$(dirname "$0")" && pwd)"
+PROJEKT="$(cd "$HIER/.." && pwd)"
+LIB="$(cd "$PROJEKT/../../entpackt/app/lib" && pwd)"
+JDK=/opt/homebrew/opt/openjdk@17/bin
+NIEDRIG="$HOME/.claude/tools/niedrig.sh"; [ -x "$NIEDRIG" ] || NIEDRIG=""
+JAVAC_OPT=(-nowarn -encoding UTF-8 -proc:none -parameters -g -Xmaxerrs 100000 --release 17)
+
+# Fremdbibliotheken (ohne Bosch-Jars, ohne leere JavaFX-Platzhalter)
+FREMD=""
+for j in "$LIB"/*.jar; do
+  b=$(basename "$j" .jar)
+  case "$b" in javafx-*-17.0.2) continue;; esac
+  grep -qx "$b" "$HIER/module.txt" && continue
+  FREMD="$FREMD:$j"
+done
+FREMD=${FREMD#:}
+
+bruecke() {
+  mkdir -p "$PROJEKT/bau/bruecke"
+  $JDK/javac "${JAVAC_OPT[@]}" -cp "$FREMD" -d "$PROJEKT/bau/bruecke" \
+    $(find "$PROJEKT/module/kotlin-bruecke/src/main/java" -name '*.java')
+}
+
+if [ "$1" = "--einzeln" ]; then
+  shift
+  MODULE=${*:-$(cat "$HIER/module.txt")}
+  bruecke
+  mkdir -p "$PROJEKT/bau/einzeln"
+  for m in $MODULE; do
+    (
+      CP="$FREMD:$PROJEKT/bau/bruecke"
+      for j in "$PROJEKT"/bau/vorbereitet/*.jar; do [ "$(basename "$j" .jar)" = "$m" ] || CP="$CP:$j"; done
+      out="$PROJEKT/bau/einzeln/$m"; rm -rf "$out"; mkdir -p "$out"
+      find "$PROJEKT/module/$m/src/main/java" -name '*.java' > "$out.dateien" 2>/dev/null || true
+      [ -s "$out.dateien" ] || { : > "$out.err"; exit 0; }
+      $NIEDRIG $JDK/javac "${JAVAC_OPT[@]}" -cp "$CP" -d "$out" @"$out.dateien" > "$out.err" 2>&1 || true
+    ) &
+    while [ "$(jobs -r | wc -l)" -ge 6 ]; do sleep 0.3; done
+  done
+  wait
+  summe=0
+  for m in $MODULE; do
+    n=$(grep -c ': error:' "$PROJEKT/bau/einzeln/$m.err" || true)
+    summe=$((summe + n)); printf '%6d  %s\n' "$n" "$m"
+  done | sort -n
+  echo "Fehler gesamt: $(cat "$PROJEKT"/bau/einzeln/*.err | grep -c ': error:' || true)"
+  exit 0
+fi
+
+# Gesamtbau
+rm -rf "$PROJEKT/bau/klassen" "$PROJEKT/bau/jars"; mkdir -p "$PROJEKT/bau/klassen" "$PROJEKT/bau/jars"
+find "$PROJEKT/module" -path '*/src/main/java/*' -name '*.java' > "$PROJEKT/bau/alle-dateien.txt"
+echo "Übersetze $(wc -l < "$PROJEKT/bau/alle-dateien.txt") Dateien …"
+if ! $NIEDRIG $JDK/javac -J-Xmx6g "${JAVAC_OPT[@]}" -cp "$FREMD" -d "$PROJEKT/bau/klassen" \
+     @"$PROJEKT/bau/alle-dateien.txt" > "$PROJEKT/bau/gesamt.err" 2>&1; then
+  echo "Fehler: $(grep -c ': error:' "$PROJEKT/bau/gesamt.err") (siehe bau/gesamt.err)"; exit 1
+fi
+
+# Je Modul ein Jar: Klassen laut Klassenliste des vorbereiteten Jars, dazu die Ressourcen
+for m in $(cat "$HIER/module.txt") kotlin-bruecke; do
+  liste="$PROJEKT/bau/jars/$m.klassen"
+  if [ "$m" = kotlin-bruecke ]; then
+    (cd "$PROJEKT/bau/klassen" && find kotlinbruecke -name '*.class') > "$liste"
+  else
+    unzip -Z1 "$PROJEKT/bau/vorbereitet/$m.jar" | grep '\.class$' > "$liste"
+  fi
+  ( cd "$PROJEKT/bau/klassen" && $JDK/jar cf "$PROJEKT/bau/jars/$m.jar" @"$liste" )
+  res="$PROJEKT/module/$m/src/main/resources"
+  [ -d "$res" ] && ( cd "$res" && $JDK/jar uf "$PROJEKT/bau/jars/$m.jar" $(find . -type f ! -path './META-INF/MANIFEST.MF' | sed 's|^\./||') )
+  rm "$liste"
+done
+echo "Fertig: $(ls "$PROJEKT"/bau/jars/*.jar | wc -l) Jars in bau/jars/"

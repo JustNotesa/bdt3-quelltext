@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdBoschLogo?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<StackPane fx:id="panApplicationMenu" xmlns="http://javafx.com/javafx/10.0.2-internal"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.application.menu.ApplicationMenuView">
+  <GridPane fx:id="navigationArea">
+    <columnConstraints>
+      <ColumnConstraints fx:id="homeMenuConstraints" hgrow="NEVER" maxWidth="260.0" minWidth="260.0" prefWidth="260.0"/>
+      <ColumnConstraints hgrow="ALWAYS"/>
+      <ColumnConstraints fx:id="metaMenuConstraints" maxWidth="325.0" prefWidth="325.0"/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="-1" vgrow="NEVER"/>
+      <RowConstraints maxHeight="1.0" minHeight="1.0" prefHeight="1.0" vgrow="NEVER"/>
+      <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="-1" vgrow="SOMETIMES"/>
+    </rowConstraints>
+
+    <HBox fx:id="homeNavigationMenu" GridPane.columnIndex="0" GridPane.rowIndex="0" fillHeight="true">
+      <StackPane alignment="CENTER_LEFT">
+        <padding>
+          <Insets left="16.0"/>
+        </padding>
+        <BdBoschLogo/>
+      </StackPane>
+      <StackPane HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <HBox fx:id="mainNavigationMenu" styleClass="navigation-pane" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+    <HBox fx:id="metaNavigationMenu" styleClass="meta-navigation-pane" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+    <Pane prefHeight="1.0" style="-fx-background-color: -regular-gray;" GridPane.columnIndex="0" GridPane.columnSpan="3"
+          GridPane.rowIndex="1"/>
+    <HBox fx:id="subNavigationMenu" styleClass="navigation-pane" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+  </GridPane>
+</StackPane>

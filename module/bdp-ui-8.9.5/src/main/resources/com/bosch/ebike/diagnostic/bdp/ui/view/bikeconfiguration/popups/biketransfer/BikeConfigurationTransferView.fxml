@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progressbar.BdProgressBar?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import java.lang.String?>
+<StackPane prefHeight="600" prefWidth="1000.0" styleClass="bd-bike-transfer-view"
+           stylesheets="@/css/main.css, @BikeConfigurationTransferView.css" xmlns="http://javafx.com/javafx/11.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.bikeconfiguration.popups.biketransfer.BikeConfigurationTransferView"
+           fx:id="bikeConfigurationTransferView">
+  <GridPane fx:id="gridPane">
+    <columnConstraints>
+      <ColumnConstraints hgrow="ALWAYS" prefWidth="340.0"/>
+      <ColumnConstraints hgrow="NEVER" prefWidth="340.0"/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="64.0" vgrow="NEVER"/>
+      <RowConstraints prefHeight="370.0" vgrow="ALWAYS"/>
+      <RowConstraints prefHeight="50" vgrow="NEVER"/>
+      <RowConstraints prefHeight="100" vgrow="NEVER"/>
+
+    </rowConstraints>
+    <Separator orientation="VERTICAL" GridPane.columnIndex="1" GridPane.rowSpan="4"/>
+    <Pane fx:id="headingBanner" styleClass="bd-bike-transfer-view--heading-banner" GridPane.columnSpan="2"/>
+    <HBox alignment="CENTER_LEFT" GridPane.vgrow="NEVER">
+      <GridPane.margin>
+        <Insets left="15.0"/>
+      </GridPane.margin>
+      <BdIconView fx:id="icoHeading" icon="BICYCLE_E_ARROWS_TOWARDS">
+        <styleClass>
+          <String fx:value="bd-font-size--38"/>
+          <String fx:value="bd-bike-transfer-view--heading-icon"/>
+        </styleClass>
+      </BdIconView>
+      <BdText fx:id="txtHeading"
+              styleClass="bd-font-weight--light, bd-font-size--22, bd-bike-transfer-view--heading-text"
+              text="headingText">
+        <HBox.margin>
+          <Insets left="10.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+    <VBox fx:id="lstInternalReferenceAndProgress" GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="20">
+      <BdLabel fx:id="txtInternalReference" styleClass="bd-font-size--16" VBox.vgrow="NEVER" maxLines="3"
+               minHeight="40" maxWidth="${lstInternalReferenceAndProgress.width - 40}">
+        <VBox.margin>
+          <Insets top="20" left="20" right="20"/>
+        </VBox.margin>
+      </BdLabel>
+      <StackPane fx:id="stackPaneProgress" VBox.vgrow="ALWAYS">
+        <BdProgressBar fx:id="progressBar" prefHeight="240.0" maxHeight="-Infinity" VBox.vgrow="ALWAYS">
+          <StackPane.margin>
+            <Insets left="20" right="20"/>
+          </StackPane.margin>
+        </BdProgressBar>
+        <BdIconView fx:id="icoPassiveBicycle" icon="BICYCLE_E_ARROWS_TOWARDS"
+                    styleClass="bd-fill--light-blue-to-turquoise, bd-font-size--150"/>
+      </StackPane>
+    </VBox>
+
+    <VBox fx:id="detailsVBox" styleClass="bd-bike-transfer-view--config-changes" GridPane.columnIndex="1"
+          maxHeight="510" maxWidth="340" GridPane.rowIndex="1" GridPane.rowSpan="3" spacing="10">
+      <!-- maxHeight: 510 = sum(rowConstraints[1..4].prefHeight) - 10 -->
+      <BdText fx:id="txtConfigChanges" styleClass="bd-bike-transfer-view--config-changes-heading"/>
+      <ScrollPane fx:id="detailsPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+        <VBox fx:id="vBoxBikeConfiguration"/>
+      </ScrollPane>
+    </VBox>
+    <HBox fx:id="statusBox" fillHeight="false" alignment="CENTER" maxHeight="-Infinity" HBox.hgrow="ALWAYS"
+          GridPane.rowIndex="2">
+
+      <HBox spacing="10.0" fillHeight="false" alignment="CENTER" maxHeight="-Infinity" HBox.hgrow="ALWAYS">
+        <HBox.margin>
+          <Insets bottom="20.0" left="20.0" right="20.0"/>
+        </HBox.margin>
+        <BdIconView fx:id="icoStatus" styleClass="bd-font-size--42"/>
+        <TextFlow HBox.hgrow="NEVER">
+          <BdText fx:id="txtStatus" styleClass="bd-font-size--16, bd-bike-transfer-view--status-text">
+          </BdText>
+        </TextFlow>
+      </HBox>
+    </HBox>
+    <HBox fx:id="buttonBox" alignment="TOP_CENTER" GridPane.rowIndex="3">
+      <HBox.margin>
+        <Insets bottom="30.0" left="15.0" right="15.0"/>
+      </HBox.margin>
+      <StackPane>
+        <BdButton fx:id="btnClose" alignment="CENTER"/>
+        <BdButton fx:id="btnStart" alignment="CENTER"/>
+      </StackPane>
+    </HBox>
+    <StackPane GridPane.columnIndex="1">
+      <BdIconView fx:id="icoClose" icon="CLOSE" styleClass="closeIcon, text-clickable" StackPane.alignment="TOP_RIGHT"/>
+    </StackPane>
+  </GridPane>
+</StackPane>

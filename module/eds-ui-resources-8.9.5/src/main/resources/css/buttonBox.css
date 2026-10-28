@@ -1,0 +1,8 @@
+
+.bd-button-box {
+  -fx-background-color: bd-color--primary-background;
+}
+
+.bd-button-box.bd-bg--secondary {
+  -fx-background-color: bd-color--secondary-background;
+}

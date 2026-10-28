@@ -1,0 +1,6 @@
+
+.progress-spinner-icon {
+  -bd-icon: REFRESH_FILLED;
+  -fx-font-size: 30;
+  -fx-fill: bd-color--light-blue;
+}

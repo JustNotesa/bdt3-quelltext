@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.details.BdDetailsView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<VBox id="viewBctComponentDetails" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.bct.view.details.BctComponentDetailsView"
+      spacing="15" stylesheets="@/css/main.css, @BctComponentDetailsView.css">
+  <BdText fx:id="heading" styleClass="bd-font-size--18"/>
+  <BdDetailsView fx:id="bctDetailsView" styleClass="bct-component-details-view">
+    <VBox.margin>
+      <Insets>
+        <bottom>50</bottom>
+      </Insets>
+    </VBox.margin>
+  </BdDetailsView>
+</VBox>

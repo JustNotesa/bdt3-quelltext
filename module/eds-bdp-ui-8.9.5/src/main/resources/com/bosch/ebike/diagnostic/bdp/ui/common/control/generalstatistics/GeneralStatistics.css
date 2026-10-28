@@ -1,0 +1,6 @@
+.general-statistic-table {
+  -fx-alignment: TOP_LEFT;
+  -fx-max-columns: 1;
+  -fx-ver-detail-spacing: 4.0;
+  -fx-max-col-width: 450;
+}

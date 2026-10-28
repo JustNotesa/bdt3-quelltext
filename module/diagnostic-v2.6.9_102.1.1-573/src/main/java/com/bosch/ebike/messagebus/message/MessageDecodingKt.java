@@ -1,0 +1,275 @@
+package com.bosch.ebike.messagebus.message;
+
+import com.bosch.ebike.messagebus.constants.MessageType;
+import com.bosch.ebike.messagebus.constants.ResponseMessageStatusCode;
+import com.bosch.ebike.messagebus.internal.Address;
+import com.bosch.ebike.messagebus.internal.BitManipulationExtensionKt;
+import com.google.protobuf.MessageLite;
+import java.util.Arrays;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.NotImplementedError;
+import kotlin.UByte;
+import kotlin.collections.CollectionsKt;
+import kotlin.collections.UCollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function3;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.Charsets;
+import kotlinbruecke.KotlinBruecke;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 2,
+   xi = 48,
+   d1 = "\u0000l\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\u001a\u001d\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0002\u00f8\u0001\u0001\u00f8\u0001\u0000\u00a2\u0006\u0004\b\n\u0010\u000b\u001a\u001d\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\rH\u0002\u00f8\u0001\u0001\u00f8\u0001\u0000\u00a2\u0006\u0004\b\u000f\u0010\u0010\u001a\u001d\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u000e\u001a\u00020\rH\u0002\u00f8\u0001\u0001\u00f8\u0001\u0000\u00a2\u0006\u0004\b\u0013\u0010\u0014\u001a\u001e\u0010\u0015\u001a\u00020\t2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0017H\u0002\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010\u0018\u001a\u001e\u0010\u0019\u001a\u00020\t2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0017H\u0002\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010\u0018\u001a\u001e\u0010\u001a\u001a\u00020\r2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0017H\u0002\u00f8\u0001\u0000\u00a2\u0006\u0002\u0010\u001b\u001a\u001d\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\rH\u0002\u00f8\u0001\u0001\u00f8\u0001\u0000\u00a2\u0006\u0004\b\u001f\u0010 \u001a\u0019\u0010\u001c\u001a\u00020\u001d2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0017H\u0002\u00f8\u0001\u0000\u001a%\u0010!\u001a\u00020\t2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010#\u001a\u00020\rH\u0002\u00f8\u0001\u0001\u00f8\u0001\u0000\u00a2\u0006\u0004\b$\u0010%\u001a\u0010\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020)H\u0002\u001aI\u0010*\u001a\u00020+*\b\u0012\u0004\u0012\u00020\r0\u00172\u001e\u0010,\u001a\u001a\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u00020)0-2\u0014\b\u0002\u00100\u001a\u000e\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020'01\u00f8\u0001\u0000\u001a\u0015\u00102\u001a\u000203*\b\u0012\u0004\u0012\u00020\r0\u0017H\u0000\u00f8\u0001\u0000\"\u0013\u0010\u0000\u001a\u00020\u0001X\u0082T\u00f8\u0001\u0000\u00a2\u0006\u0004\n\u0002\u0010\u0002\"\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T\u00a2\u0006\u0002\n\u0000\"\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T\u00a2\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b\u0019\n\u0005\b\u00a1\u001e0\u0001\u00a8\u00064",
+   d2 = {
+         "ADDRESS_MASK_BIT",
+         "Lkotlin/UInt;",
+         "I",
+         "SEQUENCE_MASK_BIT",
+         "",
+         "TYPE_MASK_BIT",
+         "decodeAddress",
+         "Lcom/bosch/ebike/messagebus/internal/Address;",
+         "rawFullAddress",
+         "Lkotlin/UShort;",
+         "decodeAddress-xj2QHRw",
+         "(S)Lcom/bosch/ebike/messagebus/internal/Address;",
+         "decodeSequenceNumber",
+         "Lkotlin/UByte;",
+         "byte",
+         "decodeSequenceNumber-7apg3OU",
+         "(B)B",
+         "decodeType",
+         "Lcom/bosch/ebike/messagebus/constants/MessageType;",
+         "decodeType-7apg3OU",
+         "(B)Lcom/bosch/ebike/messagebus/constants/MessageType;",
+         "getRawDestinationAddress",
+         "rawData",
+         "",
+         "(Ljava/util/List;)S",
+         "getRawSourceAddress",
+         "getRawTypeAndSequence",
+         "(Ljava/util/List;)B",
+         "getStatusCode",
+         "Lcom/bosch/ebike/messagebus/constants/ResponseMessageStatusCode;",
+         "rawStatusCode",
+         "getStatusCode-7apg3OU",
+         "(B)Lcom/bosch/ebike/messagebus/constants/ResponseMessageStatusCode;",
+         "makeRawFullAddress",
+         "highAddress",
+         "lowAddress",
+         "makeRawFullAddress-YVftJsw",
+         "(BB)S",
+         "unWrap",
+         "",
+         "messageLite",
+         "Lcom/google/protobuf/MessageLite;",
+         "decodeToMessage",
+         "Lcom/bosch/ebike/messagebus/message/Message;",
+         "decodePayload",
+         "Lkotlin/Function3;",
+         "",
+         "",
+         "unwrapPayload",
+         "Lkotlin/Function1;",
+         "decodeToString",
+         "",
+         "MessageBus"
+   }
+)
+public final class MessageDecodingKt {
+   private static final int ADDRESS_MASK_BIT = 32767;
+   private static final int SEQUENCE_MASK_BIT = 15;
+   private static final int TYPE_MASK_BIT = 240;
+
+   private static final Object unWrap(MessageLite messageLite) {
+      return TypeUtilsKt.unwrap(messageLite);
+   }
+
+   @NotNull
+   public static final Message decodeToMessage(
+      @NotNull List<UByte> $this$decodeToMessage,
+      @NotNull Function3<? super Address, ? super Boolean, byte[], ? extends MessageLite> decodePayload,
+      @NotNull Function1<? super MessageLite, ? extends Object> unwrapPayload
+   ) {
+      Intrinsics.checkNotNullParameter($this$decodeToMessage, "<this>");
+      Intrinsics.checkNotNullParameter(decodePayload, "decodePayload");
+      Intrinsics.checkNotNullParameter(unwrapPayload, "unwrapPayload");
+      List rawData = $this$decodeToMessage;
+      short rawSource = getRawSourceAddress($this$decodeToMessage);
+      Address source = decodeAddress$xj2QHRw(rawSource);
+      if (BitManipulationExtensionKt.isMSBSet$xj2QHRw(rawSource)) {
+         byte[] var22;
+         if ($this$decodeToMessage.size() > 2) {
+            byte[] var21 = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, 2));
+            var22 = Arrays.copyOf(var21, var21.length);
+            Intrinsics.checkNotNullExpressionValue(var22, "copyOf(this, size)");
+         } else {
+            var22 = new byte[0];
+         }
+
+         byte[] payloadData = var22;
+         Object payload = unwrapPayload.invoke(decodePayload.invoke(source, true, payloadData));
+         return new NotifyMessage<>(payload, source);
+      } else {
+         short rawDestination = getRawDestinationAddress($this$decodeToMessage);
+         byte rawTypeAndSequence = getRawTypeAndSequence($this$decodeToMessage);
+         MessageType type = decodeType$7apg3OU(rawTypeAndSequence);
+         Address destination = decodeAddress$xj2QHRw(rawDestination);
+         byte sequenceNumber = decodeSequenceNumber$7apg3OU(rawTypeAndSequence);
+         ResponseMessageStatusCode statusCode = ResponseMessageStatusCode.SUCCESS;
+         Object payload = null;
+         boolean isMSBSet = BitManipulationExtensionKt.isMSBSet$xj2QHRw(rawDestination);
+         if (MessageTypeExtensionsKt.isResponse(type)) {
+            statusCode = isMSBSet ? ResponseMessageStatusCode.SUCCESS : getStatusCode(rawData);
+         }
+
+         if (MessageTypeExtensionsKt.hasPayload(type)) {
+            int payloadDataOffset = 5;
+            if (MessageTypeExtensionsKt.isResponse(type) && !isMSBSet) {
+               payloadDataOffset++;
+            }
+
+            byte[] var19;
+            if ($this$decodeToMessage.size() > payloadDataOffset) {
+               byte[] var10000 = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, payloadDataOffset));
+               var19 = Arrays.copyOf(var10000, var10000.length);
+               Intrinsics.checkNotNullExpressionValue(var19, "copyOf(this, size)");
+            } else {
+               var19 = new byte[0];
+            }
+
+            byte[] payloadData = var19;
+            payload = unwrapPayload.invoke(
+               decodePayload.invoke(MessageTypeExtensionsKt.isResponse(type) ? source : destination, MessageTypeExtensionsKt.isResponse(type), payloadData)
+            );
+         }
+
+         Message var20;
+         switch (MessageDecodingKt.WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
+            case 1:
+               var20 = new ReadMessage(destination, sequenceNumber, source, null);
+               break;
+            case 2:
+               var20 = new ReadResponseMessage(payload, destination, statusCode, sequenceNumber, source, null);
+               break;
+            case 3:
+               var20 = new WriteMessage(payload, destination, sequenceNumber, source, null);
+               break;
+            case 4:
+               var20 = new WriteResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               break;
+            case 5:
+               var20 = new SubscribeMessage(destination, sequenceNumber, source, null);
+               break;
+            case 6:
+               var20 = new SubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               break;
+            case 7:
+               var20 = new UnSubscribeMessage(destination, sequenceNumber, source, null);
+               break;
+            case 8:
+               var20 = new UnSubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               break;
+            case 9:
+               var20 = new RpcCallMessage(source, destination, payload, sequenceNumber, null);
+               break;
+            case 10:
+               var20 = new RpcResponseMessage(source, destination, payload, sequenceNumber, statusCode, null);
+               break;
+            default:
+               String var16 = "Decoding of message type " + type + " is not supported yet.";
+               throw new NotImplementedError("An operation is not implemented: " + var16);
+         }
+
+         return var20;
+      }
+   }
+
+   public static Message decodeToMessage$default(List var0, Function3 var1, Function1 var2, int var3, Object var4) {
+      if ((var3 & 2) != 0) {
+         var2 = MessageDecodingKt.decodeToMessage$1.INSTANCE;
+      }
+
+      return decodeToMessage(var0, var1, var2);
+   }
+
+   private static final short getRawSourceAddress(List<UByte> rawData) {
+      byte highAddress = KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(0));
+      byte lowAddress = KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(1));
+      return makeRawFullAddress$YVftJsw(highAddress, lowAddress);
+   }
+
+   private static final short getRawDestinationAddress(List<UByte> rawData) {
+      byte highAddress = KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(2));
+      byte lowAddress = KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(3));
+      return makeRawFullAddress$YVftJsw(highAddress, lowAddress);
+   }
+
+   private static final byte getRawTypeAndSequence(List<UByte> rawData) {
+      return KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(4));
+   }
+
+   private static final short makeRawFullAddress$YVftJsw(byte highAddress, byte lowAddress) {
+      return KotlinBruecke.UShort_constructor$impl(
+         (short)(
+            BitManipulationExtensionKt.shl$vckuEUM(KotlinBruecke.UShort_constructor$impl((short)(highAddress & 0xFF)), 8)
+               | KotlinBruecke.UShort_constructor$impl((short)(lowAddress & 0xFF))
+         )
+      );
+   }
+
+   private static final Address decodeAddress$xj2QHRw(short rawFullAddress) {
+      short rawAddress = KotlinBruecke.UShort_constructor$impl((short)(rawFullAddress & KotlinBruecke.UShort_constructor$impl((short)32767)));
+      return Address.Companion.fromRawAddress$xj2QHRw(rawAddress);
+   }
+
+   private static final byte decodeSequenceNumber$7apg3OU(byte byte_) {
+      return KotlinBruecke.UByte_constructor$impl((byte)(byte_ & KotlinBruecke.UByte_constructor$impl((byte)15)));
+   }
+
+   private static final MessageType decodeType$7apg3OU(byte byte_) {
+      byte rawType = BitManipulationExtensionKt.shr$0ky7B_Q(
+         KotlinBruecke.UByte_constructor$impl((byte)(byte_ & KotlinBruecke.UByte_constructor$impl((byte)240))), 4
+      );
+      return MessageType.Companion.fromValue$7apg3OU(rawType);
+   }
+
+   private static final ResponseMessageStatusCode getStatusCode(List<UByte> rawData) {
+      return getStatusCode$7apg3OU(KotlinBruecke.UByte_unbox$impl((UByte)rawData.get(5)));
+   }
+
+   private static final ResponseMessageStatusCode getStatusCode$7apg3OU(byte rawStatusCode) {
+      return ResponseMessageStatusCode.Companion.fromValue$7apg3OU(rawStatusCode);
+   }
+
+   @NotNull
+   public static final String decodeToString(@NotNull List<UByte> $this$decodeToString) {
+      Intrinsics.checkNotNullParameter($this$decodeToString, "<this>");
+      byte[] bAry = new byte[$this$decodeToString.size()];
+      Iterable $this$forEachIndexed$iv = $this$decodeToString;
+      int $i$f$forEachIndexed = 0;
+      int index$iv = 0;
+
+      for (Object item$iv : $this$forEachIndexed$iv) {
+         int var7 = index$iv++;
+         if (var7 < 0) {
+            CollectionsKt.throwIndexOverflow();
+         }
+
+         byte uByte = KotlinBruecke.UByte_unbox$impl((UByte)item$iv);
+         int index = var7;
+         int $i$a$$forEachIndexed$MessageDecodingKt$decodeToString$1 = 0;
+         bAry[index] = uByte;
+      }
+
+      return new String(bAry, Charsets.UTF_8);
+   }
+
+   public static final Object access$unWrap(MessageLite messageLite) {
+      return unWrap(messageLite);
+   }
+}

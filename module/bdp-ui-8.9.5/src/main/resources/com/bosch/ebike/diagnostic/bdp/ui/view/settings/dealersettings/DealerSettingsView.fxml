@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@DealerSettingsStyle.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.settings.dealersettings.DealerSettingsView"
+      fx:id="panDealerSettings" spacing="20">
+  <BdText fx:id="txtDealerSettings" styleClass="bd-font-size--18"/>
+  <BdTilesPane minColWidth="500" maxColWidth="500"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20">
+    <VBox fx:id="licenseDeviceNameVBox" styleClass="bd-bg--secondary-background" spacing="20">
+      <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+      </padding>
+      <BdText fx:id="txtLicenseAssignment" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+      <BdLabelText fx:id="deviceNameLabelText" backgroundType="SECONDARY" maxWidth="Infinity"/>
+      <BdButton fx:id="btnSendToDealerPortal"/>
+      <Separator styleClass="bd-bg--secondary"/>
+      <BdLabel fx:id="dealerPortalInformationLabel" styleClass="bd-font-size--14"/>
+      <BdLink fx:id="dealerPortalLink" type="PRIMARY" size="SMALL"/>
+    </VBox>
+  </BdTilesPane>
+</VBox>

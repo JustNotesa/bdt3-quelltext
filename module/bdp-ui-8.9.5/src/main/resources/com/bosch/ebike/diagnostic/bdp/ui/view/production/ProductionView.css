@@ -1,0 +1,196 @@
+.productionView .production-view-box {
+  -fx-spacing: 10;
+}
+.productionView:MIN_RES .production-view-box {
+  -fx-spacing: 5;
+}
+
+.productionView .production-step {
+  -fx-spacing: 20;
+  -fx-padding: 0 20 0 0;
+  -fx-background-color: bd-color--white;
+  -fx-alignment: center-left;
+}
+.productionView:MIN_RES .production-step {
+  -fx-spacing: 10;
+  -fx-padding: 0 5 0 0;
+}
+
+.productionView .production-step-instruction {
+  -fx-font-size: 21;
+}
+.productionView:MIN_RES .production-step-instruction {
+  -fx-font-size: 18;
+}
+
+.production-step-instruction:IDLE {
+  -fx-fill: bd-color--light-gray;
+}
+
+.production-step-instruction:INVALID {
+  -fx-fill: bd-color--red;
+}
+
+.production-step-instruction:FOCUSED {
+  -fx-fill: bd-color--light-blue;
+}
+
+.productionView .production-step-state {
+  -fx-min-width: 80;
+  -fx-pref-width: 80;
+  -fx-pref-height: 80;
+}
+.productionView:MIN_RES .production-step-state {
+  -fx-min-width: 50;
+  -fx-pref-width: 50;
+  -fx-pref-height: 50;
+}
+
+.production-step-state {
+  -fx-background-color: bd-color--white;
+}
+
+.production-step-state:IDLE {
+  -fx-background-color: bd-color--light-gray;
+}
+
+.production-step-state:IDLE_MANDATORY {
+  -fx-background-color: bd-color--light-gray;
+}
+
+.production-step-state:MANDATORY {
+  -fx-background-color: bd-color--yellow;
+}
+
+.production-step-state:VALID {
+  -fx-background-color: bd-color--light-green;
+}
+
+.production-step-state:INVALID {
+  -fx-background-color: bd-color--red;
+}
+
+.production-step-state:FOCUSED {
+  -fx-background-color: bd-color--blue-55;
+}
+
+.production-step-state:HOVER {
+  -fx-background-color: bd-color--blue-75;
+}
+
+.productionView .production-step-state > BdIconView {
+  -fx-font-size: 32;
+  -fx-fill: bd-color--white;
+}
+.productionView:MIN_RES .production-step-state > BdIconView {
+  -fx-font-size: 25;
+}
+
+.production-step-state:IDLE > BdIconView {
+  -bd-icon: null;
+}
+
+.production-step-state:IDLE_MANDATORY > BdIconView {
+  -bd-icon: EDIT;
+}
+
+.production-step-state:MANDATORY > BdIconView {
+  -bd-icon: EDIT;
+}
+
+.production-step-state:VALID > BdIconView {
+  -bd-icon: CHECKMARK;
+}
+
+.input-icon-state > BdIconView {
+  -bd-icon: EDIT;
+}
+
+.transfer-icon-state > BdIconView {
+  -bd-icon: BICYCLE_E_ARROWS_TOWARDS;
+}
+
+.abs-icon-state > BdIconView {
+  -bd-icon: CIRCLE_ABS;
+}
+
+.abs-icon-state:IDLE_MANDATORY > BdIconView {
+  -bd-icon: CIRCLE_ABS;
+}
+
+.abs-icon-state:MANDATORY > BdIconView {
+  -bd-icon: CIRCLE_ABS;
+}
+
+.abs-icon-state:VALID > BdIconView {
+  -bd-icon: CIRCLE_ABS;
+}
+
+.ble-icon-state > BdIconView {
+  -bd-icon: BLUETOOTH;
+}
+
+.ble-icon-state:IDLE_MANDATORY > BdIconView {
+  -bd-icon: BLUETOOTH;
+}
+
+.ble-icon-state:MANDATORY > BdIconView {
+  -bd-icon: BLUETOOTH;
+}
+
+.ble-icon-state:VALID > BdIconView {
+  -bd-icon: BLUETOOTH;
+}
+
+.productionView .production-step-control {
+  -fx-pref-width: 350;
+  -fx-min-width: 350;
+}
+.productionView:MIN_RES .production-step-control {
+  -fx-pref-width: 250;
+  -fx-min-width: 250;
+}
+
+.productionView .production-step-text {
+  -fx-font-size: 16;
+}
+.productionView:MIN_RES .production-step-text {
+  -fx-font-size: 12;
+}
+
+.productionView:MIN_RES .bd-button {
+  -fx-min-height: 40;
+  -fx-max-height: 40;
+  -fx-padding: 0 8 0 8;
+}
+
+.productionView:MIN_RES .bd-button .bd-label {
+  -fx-font-size: 12;
+}
+
+.productionView:MIN_RES .bd-text-field {
+  -fx-min-height: 40;
+  -fx-max-height: 40;
+}
+
+.productionView:MIN_RES .bd-text-field .inputField {
+  -fx-font-size: 12;
+}
+
+.productionView .abs-step-view {
+  -fx-spacing: 10;
+  -fx-padding: 15 0 15 0;
+}
+.productionView:MIN_RES .abs-step-view {
+  -fx-spacing: 5;
+  -fx-padding: 0 0 0 0;
+}
+
+.productionView .ble-step-view {
+  -fx-spacing: 10;
+  -fx-padding: 15 0 15 0;
+}
+.productionView:MIN_RES .ble-step-view {
+  -fx-spacing: 5;
+  -fx-padding: 5 0 5 0;
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<HBox fx:id="tilesBox" styleClass="component-update-status-tiles-view"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@ComponentUpdateStatusTile.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdate.componentupdatestatus.ComponentUpdateStatusTilesView"/>

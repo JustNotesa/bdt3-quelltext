@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<HBox fx:id="boxAbsStep" styleClass="production-step"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.production.step.abs.AbsStepView">
+  <StackPane fx:id="absStepState" styleClass="production-step-state, abs-icon-state">
+    <BdIconView/>
+  </StackPane>
+  <VBox styleClass="production-step-control, abs-step-view" alignment="CENTER_LEFT">
+    <HBox fx:id="boxFrontWssTest">
+      <BdText fx:id="txtFrontWheel" styleClass="production-step-text"/>
+      <Pane HBox.hgrow="ALWAYS"/>
+      <BdText fx:id="txtFrontWheelState" styleClass="production-step-text, bd-font-weight--bold"/>
+    </HBox>
+    <HBox fx:id="boxRearWssTest">
+      <BdText fx:id="txtRearWheel" styleClass="production-step-text"/>
+      <Pane HBox.hgrow="ALWAYS"/>
+      <BdText fx:id="txtRearWheelState" styleClass="production-step-text, bd-font-weight--bold"/>
+    </HBox>
+  </VBox>
+  <BdText fx:id="txtAbsStepInstruction" styleClass="production-step-instruction, bd-font-weight--light"/>
+</HBox>

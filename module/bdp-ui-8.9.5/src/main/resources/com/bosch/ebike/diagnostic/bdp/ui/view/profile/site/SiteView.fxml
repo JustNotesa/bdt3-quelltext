@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelTextReadOnly?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox prefWidth="440.0" spacing="15.0"
+      styleClass="site-view, bd-bg--white" stylesheets="@SiteView.css, @/css/main.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.site.SiteView"
+      fx:id="siteView">
+  <TextFlow>
+    <BdText fx:id="txtTitle" styleClass="bd-font-weight--bold"/>
+  </TextFlow>
+  <BdLabelTextReadOnly fx:id="txtStreet" maxWidth="440.0"/>
+  <HBox spacing="10.0">
+    <BdLabelTextReadOnly fx:id="txtPostcode" minWidth="120.0" maxWidth="120.0"/>
+    <BdLabelTextReadOnly fx:id="txtCity" maxWidth="310.0"/>
+  </HBox>
+  <BdLabelTextReadOnly fx:id="txtPhoneNumber" maxWidth="440.0"/>
+  <BdLabelTextReadOnly fx:id="txtEMail" maxWidth="440.0"/>
+  <BdLabelTextReadOnly fx:id="txtWebPage" maxWidth="440.0"/>
+</VBox>

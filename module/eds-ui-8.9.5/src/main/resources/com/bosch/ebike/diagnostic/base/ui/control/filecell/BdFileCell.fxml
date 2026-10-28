@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<!-- maxWidth: Want to center element in container, so suppress stretching! (450+10+22) -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+<fx:root prefHeight="60.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+         type="javafx.scene.layout.VBox" stylesheets="@/css/main.css">
+  <AnchorPane fx:id="fileDetailsContainer">
+    <BdText fx:id="txtFileName" styleClass="bd-font-size--16" AnchorPane.leftAnchor="0" AnchorPane.bottomAnchor="0"/>
+    <BdText fx:id="txtFileStatus" styleClass="bd-font-size--14" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"/>
+  </AnchorPane>
+  <AnchorPane>
+    <HBox fx:id="progressParent" alignment="CENTER_LEFT" prefHeight="25.0" AnchorPane.rightAnchor="0"
+          AnchorPane.leftAnchor="0">
+      <ProgressBar fx:id="prgFile" prefHeight="4.0" progress="0.0"/>
+      <BdIconView fx:id="icoDelete" icon="DELETE" styleClass="bd-fill--light-blue, bd-font-size--22, cell-clickable">
+        <HBox.margin>
+          <Insets left="20.0"/>
+        </HBox.margin>
+      </BdIconView>
+      <BdIconView fx:id="icoCancel" icon="ABORT_FRAME"
+                  styleClass="bd-fill--light-blue, bd-font-size--22, cell-clickable">
+        <HBox.margin>
+          <Insets left="20.0"/>
+        </HBox.margin>
+      </BdIconView>
+      <BdIconView fx:id="icoRetry" icon="REFRESH" styleClass="bd-fill--light-blue, bd-font-size--22, cell-clickable">
+        <HBox.margin>
+          <Insets left="20.0"/>
+        </HBox.margin>
+      </BdIconView>
+      <BdIconView fx:id="icoError" icon="ALERT_ERROR_FILLED" styleClass="bd-fill--error, bd-font-size--22">
+        <HBox.margin>
+          <Insets left="20.0"/>
+        </HBox.margin>
+      </BdIconView>
+    </HBox>
+  </AnchorPane>
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+    <URL value="@BdFileCell.css"/>
+  </stylesheets>
+</fx:root>

@@ -1,0 +1,11 @@
+.service-book-table {
+  -fx-font-size: 16;
+}
+
+.service-book-table .column-type .bd-icon-label {
+  -fx-spacing: 20;
+}
+
+.service-book-table .column-type .bd-icon-label .bd-icon-view {
+  -fx-font-size: 24;
+}

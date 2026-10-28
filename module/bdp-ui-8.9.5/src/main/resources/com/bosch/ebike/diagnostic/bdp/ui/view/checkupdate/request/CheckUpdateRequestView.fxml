@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import java.net.URL?>
+<VBox fx:id="checkUpdateRequestView" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.checkupdate.request.CheckUpdateRequestView"
+      spacing="20" alignment="CENTER" prefHeight="400" prefWidth="500"
+      minWidth="400" maxWidth="600">
+  <BdIconView icon="REFRESH_CLOUD" scaleX="1.2" scaleY="1.2"
+              styleClass="bd-fill--dark-blue-to-light-blue, bd-font-size--70"/>
+  <BdText fx:id="txtHeader" styleClass="bd-font-weight--light, bd-font-size--22"/>
+  <TextFlow>
+    <BdText fx:id="txtDescription" styleClass="bd-font-weight--light, bd-font-size--16"/>
+  </TextFlow>
+  <BdLabelText fx:id="txtTransactionId" maxWidth="${checkUpdateRequestView.width}"/>
+  <HBox alignment="CENTER" spacing="60">
+    <BdButton fx:id="btnAbort" type="SECONDARY" prefWidth="200.0"/>
+    <BdButton fx:id="btnSubmit" prefWidth="200.0"/>
+    <padding>
+      <Insets top="20.0"/>
+    </padding>
+  </HBox>
+  <padding>
+    <Insets left="20.0" right="20.0"/>
+  </padding>
+  <stylesheets>
+    <URL value="@/css/main.css"/> <!-- Ignore that IntelliJ cannot resolve '@/css/main.css', SceneBuilder does -->
+  </stylesheets>
+</VBox>

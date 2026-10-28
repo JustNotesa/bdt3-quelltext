@@ -1,0 +1,204 @@
+package com.bosch.ebike.messagebus.gateway;
+
+import com.bosch.ebike.messagebus.constants.ResponseMessageStatusCode;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u0018\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0002\u0004\u0005B\u0007\b\u0004\u00a2\u0006\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007\u00a8\u0006\b",
+   d2 = {
+         "Lcom/bosch/ebike/messagebus/gateway/Result;",
+         "T",
+         "",
+         "()V",
+         "Failure",
+         "Success",
+         "Lcom/bosch/ebike/messagebus/gateway/Result$Failure;",
+         "Lcom/bosch/ebike/messagebus/gateway/Result$Success;",
+         "MessageBus"
+   }
+)
+public abstract class Result<T> {
+   private Result() {
+   }
+
+   public Result(DefaultConstructorMarker $constructor_marker) {
+      this();
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u00a2\u0006\u0002\u0010\u0005J\t\u0010\b\u001a\u00020\u0004H\u00c6\u0003J\u0019\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0004H\u00c6\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rH\u00d6\u0003J\t\u0010\u000e\u001a\u00020\u000fH\u00d6\u0001J\t\u0010\u0010\u001a\u00020\u0011H\u00d6\u0001R\u0011\u0010\u0003\u001a\u00020\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007\u00a8\u0006\u0012",
+      d2 = {
+            "Lcom/bosch/ebike/messagebus/gateway/Result$Failure;",
+            "T",
+            "Lcom/bosch/ebike/messagebus/gateway/Result;",
+            "statusCode",
+            "Lcom/bosch/ebike/messagebus/constants/ResponseMessageStatusCode;",
+            "(Lcom/bosch/ebike/messagebus/constants/ResponseMessageStatusCode;)V",
+            "getStatusCode",
+            "()Lcom/bosch/ebike/messagebus/constants/ResponseMessageStatusCode;",
+            "component1",
+            "copy",
+            "equals",
+            "",
+            "other",
+            "",
+            "hashCode",
+            "",
+            "toString",
+            "",
+            "MessageBus"
+      }
+   )
+   public static final class Failure<T> extends Result<T> {
+      @NotNull
+      private final ResponseMessageStatusCode statusCode;
+
+      public Failure(@NotNull ResponseMessageStatusCode statusCode) {
+         super(null);
+         Intrinsics.checkNotNullParameter(statusCode, "statusCode");
+         this.statusCode = statusCode;
+      }
+
+      @NotNull
+      public final ResponseMessageStatusCode getStatusCode() {
+         return this.statusCode;
+      }
+
+      @NotNull
+      public final ResponseMessageStatusCode component1() {
+         return this.statusCode;
+      }
+
+      @NotNull
+      public final Result.Failure<T> copy(@NotNull ResponseMessageStatusCode statusCode) {
+         Intrinsics.checkNotNullParameter(statusCode, "statusCode");
+         return new Result.Failure<>(statusCode);
+      }
+
+      public static Result.Failure copy$default(Result.Failure var0, ResponseMessageStatusCode var1, int var2, Object var3) {
+         if ((var2 & 1) != 0) {
+            var1 = var0.statusCode;
+         }
+
+         return var0.copy(var1);
+      }
+
+      @NotNull
+      @Override
+      public String toString() {
+         return "Failure(statusCode=" + this.statusCode + ")";
+      }
+
+      @Override
+      public int hashCode() {
+         return this.statusCode.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object other) {
+         if (this == other) {
+            return true;
+         }
+
+         if (!(other instanceof Result.Failure)) {
+            return false;
+         }
+
+         Result.Failure var2 = (Result.Failure)other;
+         return this.statusCode == var2.statusCode;
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000&\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u00a2\u0006\u0002\u0010\u0004J\u000e\u0010\b\u001a\u00028\u0001H\u00c6\u0003\u00a2\u0006\u0002\u0010\u0006J\u001e\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u0001H\u00c6\u0001\u00a2\u0006\u0002\u0010\nJ\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u00d6\u0003J\t\u0010\u000f\u001a\u00020\u0010H\u00d6\u0001J\t\u0010\u0011\u001a\u00020\u0012H\u00d6\u0001R\u0013\u0010\u0003\u001a\u00028\u0001\u00a2\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006\u00a8\u0006\u0013",
+      d2 = {
+            "Lcom/bosch/ebike/messagebus/gateway/Result$Success;",
+            "T",
+            "Lcom/bosch/ebike/messagebus/gateway/Result;",
+            "value",
+            "(Ljava/lang/Object;)V",
+            "getValue",
+            "()Ljava/lang/Object;",
+            "Ljava/lang/Object;",
+            "component1",
+            "copy",
+            "(Ljava/lang/Object;)Lcom/bosch/ebike/messagebus/gateway/Result$Success;",
+            "equals",
+            "",
+            "other",
+            "",
+            "hashCode",
+            "",
+            "toString",
+            "",
+            "MessageBus"
+      }
+   )
+   public static final class Success<T> extends Result<T> {
+      private final T value;
+
+      public Success(T value) {
+         super(null);
+         this.value = (T)value;
+      }
+
+      public final T getValue() {
+         return this.value;
+      }
+
+      public final T component1() {
+         return this.value;
+      }
+
+      @NotNull
+      public final Result.Success<T> copy(T value) {
+         return new Result.Success<>((T)value);
+      }
+
+      public static Result.Success copy$default(Result.Success var0, Object var1, int var2, Object var3) {
+         if ((var2 & 1) != 0) {
+            var1 = var0.value;
+         }
+
+         return var0.copy(var1);
+      }
+
+      @NotNull
+      @Override
+      public String toString() {
+         return "Success(value=" + this.value + ")";
+      }
+
+      @Override
+      public int hashCode() {
+         return this.value == null ? 0 : this.value.hashCode();
+      }
+
+      @Override
+      public boolean equals(@Nullable Object other) {
+         if (this == other) {
+            return true;
+         }
+
+         if (!(other instanceof Result.Success)) {
+            return false;
+         }
+
+         Result.Success var2 = (Result.Success)other;
+         return Intrinsics.areEqual(this.value, var2.value);
+      }
+   }
+}

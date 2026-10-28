@@ -1,0 +1,129 @@
+/*the navigation-tile-base is the disconnected and deactivated state*/
+.navigation-tile-base {
+  -fx-background-color: transparent;
+  -fx-border-style: solid;
+  -fx-border-width: 1 1 1 1;
+  -fx-border-color: bd-color--gray-80;
+  -fx-spacing: 10;
+  -fx-padding: 0 10 0 0;
+  -fx-alignment: CENTER;
+}
+
+.navigation-tile-base BdText,
+.navigation-tile-base BdLabel {
+  -fx-fill: bd-color--gray-80;
+}
+
+/*connected and deactivated, only text differs*/
+.navigation-tile-base.connected-state BdText,
+.navigation-tile-base.connected-state BdLabel {
+  -fx-fill: bd-color--black;
+}
+
+/*connected and active, also define pseudostates selected and hover for this state*/
+.navigation-tile-base.connected-state.active-state {
+  -fx-background-color: bd-color--white;
+  -fx-border-style: solid;
+  -fx-border-width: 1 1 1 1;
+  -fx-border-color: bd-color--white;
+}
+
+.navigation-tile-base.connected-state.active-state:selected {
+  -fx-background-color: bd-color--blue-85;
+  -fx-border-color: transparent bd-color--blue-40 transparent transparent;
+}
+
+.navigation-tile-base.connected-state.active-state:selected:hover {
+  -fx-background-color: bd-color--blue-85;
+  -fx-border-color: transparent bd-color--blue-40 transparent transparent;
+}
+
+.navigation-tile-base.connected-state.active-state:hover {
+  -fx-background-color: bd-color--blue-85;
+  -fx-border-color: bd-color--blue-85;
+}
+
+.navigation-tile-base.connected-state.active-state BdText,
+.navigation-tile-base.connected-state.active-state BdLabel {
+  -fx-fill: bd-color--black;
+}
+
+/*disconnected and active state*/
+.navigation-tile-base.active-state {
+  -fx-background-color: bd-color--gray-90;
+  -fx-border-style: solid;
+  -fx-border-width: 1 1 1 1;
+  -fx-border-color: bd-color--gray-90;
+}
+
+.navigation-tile-base.active-state BdText,
+.navigation-tile-base.active-state BdLabel {
+  -fx-fill: bd-color--white;
+}
+
+
+/*
+These are the icons which are shown in priority. icons at the end of the file have the highest priority.
+How to use predefined classes for this
+ */
+/**
+Styleclasses for the outer BdIconView
+ */
+.navigation-tile-state-ok {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+.navigation-tile-state-unprogrammed {
+  -bd-icon: SETTINGS_ATTENTION;
+  -fx-fill: bd-color--black;
+}
+
+.navigation-tile-state-information {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+.navigation-tile-state-warning {
+  -bd-icon: ALERT_WARNING_FILLED;
+}
+
+.navigation-tile-state-update {
+  -bd-icon: COMPONENT_UPDATE_WARNING_COLOR;
+  -fx-fill: bd-color--warning;
+}
+
+.navigation-tile-state-error {
+  -bd-icon: CLOUD_DOWNLOAD;
+  -fx-fill: bd-color--red;
+}
+
+.navigation-tile-state-critical {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--black;
+}
+
+.navigation-tile-state-not-connected {
+  -bd-icon: ABORT_FRAME;
+  -fx-fill: bd-color--gray-80
+}
+
+.navigation-tile-state-idle {
+  -bd-icon: EDIT;
+  -fx-fill: bd-color--black;
+}
+
+.navigation-tile-state-running {
+  -bd-icon: PLAY;
+  -fx-fill: bd-color--black;
+}
+
+.navigation-tile-state-finished {
+  -bd-icon: CHECKMARK;
+  -fx-fill: bd-color--light-green;
+}
+
+.navigation-tile-state-error {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="panComponentPanel" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      styleClass="bd-spacing--module"
+      alignment="TOP_CENTER"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.componentpanel.ComponentPanelView"
+      stylesheets="@/css/main.css, @ComponentPanelView.css">
+  <VBox fx:id="panTileView" styleClass="bd-spacing--module-section">
+    <padding>
+      <Insets right="25"/>
+    </padding>
+  </VBox>
+  <Separator maxWidth="${panTileView.width - 40}" visible="${panProblemBleView.visible}"
+             managed="${panProblemBleView.visible}"/>
+  <!-- not in case of BLE devices due to missing error response. -->
+  <VBox fx:id="panProblemBleView" styleClass="bd-spacing--module-section">
+    <HBox spacing="5.0" alignment="CENTER_LEFT">
+      <BdIconView icon="ALERT_INFO" styleClass="bd-font-size--16"/>
+      <BdLabel fx:id="txtProblemBleText" styleClass="bd-font-size--16"/>
+    </HBox>
+    <padding>
+      <Insets right="25" left="25"/>
+    </padding>
+  </VBox>
+
+  <Separator maxWidth="${panTileView.width - 40}" visible="${panStateInfos.visible}"
+             managed="${panStateInfos.visible}"/>
+  <VBox fx:id="panStateInfos" fillWidth="true" styleClass="bd-spacing--module-section">
+    <padding>
+      <Insets right="25" left="25"/>
+    </padding>
+  </VBox>
+  <Separator maxWidth="${panTileView.width - 40}" visible="${panIdConflict.visible}"
+             managed="${panIdConflict.visible}"/>
+  <VBox fx:id="panIdConflict" styleClass="bd-spacing--module-section">
+    <padding>
+      <Insets right="25" left="25"/>
+    </padding>
+  </VBox>
+  <Separator maxWidth="${panTileView.width - 40}" visible="${panProblemView.visible}"
+             managed="${panProblemView.visible}"/>
+  <VBox fx:id="panProblemView" styleClass="bd-spacing--module-section">
+    <padding>
+      <Insets right="25" left="25"/>
+    </padding>
+  </VBox>
+
+  <Separator maxWidth="${panTileView.width - 40}" visible="${panDetailsView.visible}"
+             managed="${panDetailsView.visible}"/>
+  <VBox fx:id="panDetailsView" styleClass="bd-spacing--module-section">
+    <padding>
+      <Insets right="25" left="25"/>
+    </padding>
+    <BdText fx:id="txtDetails" styleClass="bd-font-size--module-section-heading"/>
+    <BdStackPane fx:id="componentDetailsViewPane"/>
+  </VBox>
+</VBox>

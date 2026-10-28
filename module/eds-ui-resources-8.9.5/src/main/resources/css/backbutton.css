@@ -1,0 +1,17 @@
+.bd-button, .bd-button:hover, .bd-button:pressed,
+.bd-button:focused {
+  -fx-background-color: transparent;
+}
+
+.bd-button .bd-icon-view,
+.bd-button .bd-label {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-button .bd-icon-view:hover, .bd-button .bd-label:hover {
+  -fx-fill: bd-color--blue-75;
+}
+
+.bd-button .bd-icon-view:pressed, .bd-button .bd-label:pressed {
+  -fx-fill: bd-color--blue-40;
+}

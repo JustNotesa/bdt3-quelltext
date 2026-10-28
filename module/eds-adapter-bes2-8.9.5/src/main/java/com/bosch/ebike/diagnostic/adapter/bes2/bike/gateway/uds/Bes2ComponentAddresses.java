@@ -1,0 +1,830 @@
+package com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds;
+
+import com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentContext;
+import com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType;
+import com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.vdurmont.semver4j.Semver;
+import java.time.LocalDate;
+import java.util.List;
+import kotlin.Metadata;
+import kotlin.UShort;
+import kotlin.Unit;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u009e\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\n\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001B\u0017\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0005R \u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\b0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u001d\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\r\u0010\nR\u001d\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\nR\u001d\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\nR\u001a\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0016R \u0010\u001a\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\nR\u001d\u0010\u001c\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\nR\u001d\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\nR\u0017\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00140\u0013\u00a2\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0016R\u001a\u0010\"\u001a\b\u0012\u0004\u0012\u00020$0#\u00f8\u0001\u0000\u00a2\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0017\u0010'\u001a\b\u0012\u0004\u0012\u00020(0\u0013\u00a2\u0006\b\n\u0000\u001a\u0004\b)\u0010\u0016R\u0017\u0010*\u001a\b\u0012\u0004\u0012\u00020\b0\u0013\u00a2\u0006\b\n\u0000\u001a\u0004\b+\u0010\u0016R\u0017\u0010,\u001a\b\u0012\u0004\u0012\u00020-0\u0013\u00a2\u0006\b\n\u0000\u001a\u0004\b.\u0010\u0016R \u0010/\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b0\u0010\nR\u001d\u00101\u001a\u000e\u0012\u0004\u0012\u000202\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b3\u0010\nR \u00104\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\f0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b5\u0010\nR\u0017\u00106\u001a\b\u0012\u0004\u0012\u00020\b0#\u00a2\u0006\b\n\u0000\u001a\u0004\b7\u0010&R\u001d\u00108\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b9\u0010\nR\u001a\u0010:\u001a\b\u0012\u0004\u0012\u00020-0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b;\u0010\u0016R\u0017\u0010<\u001a\b\u0012\u0004\u0012\u00020=0\u0013\u00a2\u0006\b\n\u0000\u001a\u0004\b<\u0010\u0016R\u001a\u0010>\u001a\b\u0012\u0004\u0012\u00020?0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b@\u0010\u0016R\u0012\u0010A\u001a\u00020(X\u00a6\u0004\u00a2\u0006\u0006\u001a\u0004\bB\u0010CR\u001a\u0010D\u001a\b\u0012\u0004\u0012\u00020(0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\bE\u0010\u0016R\u001d\u0010F\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bG\u0010\nR\u001a\u0010H\u001a\b\u0012\u0004\u0012\u00020(0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\bI\u0010\u0016R#\u0010J\u001a\u0014\u0012\u0004\u0012\u00020\f\u0012\n\u0012\b\u0012\u0004\u0012\u00020L0K0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bM\u0010\nR \u0010N\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\b0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\bO\u0010\nR \u0010P\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\b0\u0007X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\bQ\u0010\nR\u001d\u0010R\u001a\u000e\u0012\u0004\u0012\u00020S\u0012\u0004\u0012\u00020T0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bU\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\bV\u0010WR\u001d\u0010X\u001a\u000e\u0012\u0004\u0012\u00020Y\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bZ\u0010\nR\u001a\u0010[\u001a\b\u0012\u0004\u0012\u00020\b0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b\\\u0010\u0016R\u001a\u0010]\u001a\b\u0012\u0004\u0012\u00020-0\u0013X\u0096\u0004\u00a2\u0006\b\n\u0000\u001a\u0004\b^\u0010\u0016R\u001d\u0010_\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\b`\u0010\nR\u001d\u0010a\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bb\u0010\nR\u001d\u0010c\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\f0\u0007\u00a2\u0006\b\n\u0000\u001a\u0004\bd\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\be\u0010W\u0082\u0001\u0004fghi\u0082\u0002\u0004\n\u0002\b\u0019\u00a8\u0006j",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2ComponentAddresses;",
+         "",
+         "txId",
+         "",
+         "rxId",
+         "(SS)V",
+         "checkMemory",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$CallableDp;",
+         "",
+         "getCheckMemory",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$CallableDp;",
+         "checkProgrammingDependencies",
+         "",
+         "getCheckProgrammingDependencies",
+         "checkProgrammingPreconditions",
+         "getCheckProgrammingPreconditions",
+         "clearErrorMemory",
+         "getClearErrorMemory",
+         "componentType",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$ReadableDp;",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentType;",
+         "getComponentType",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$ReadableDp;",
+         "context",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/data/Bes2ComponentContext;",
+         "getContext",
+         "disableRxAndTx",
+         "getDisableRxAndTx",
+         "dtcSettingOff",
+         "getDtcSettingOff",
+         "dtcSettingOn",
+         "getDtcSettingOn",
+         "eepromComponentType",
+         "getEepromComponentType",
+         "eepromManagerId",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$WritableDp;",
+         "Lkotlin/UShort;",
+         "getEepromManagerId",
+         "()Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2UdsDataPoint$WritableDp;",
+         "eepromPartNumber",
+         "",
+         "getEepromPartNumber",
+         "eepromSerialNumber",
+         "getEepromSerialNumber",
+         "eepromVersion",
+         "Lcom/vdurmont/semver4j/Semver;",
+         "getEepromVersion",
+         "enableRxAndTx",
+         "getEnableRxAndTx",
+         "enterSession",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/UdsSession;",
+         "getEnterSession",
+         "eraseMemory",
+         "getEraseMemory",
+         "fingerprint",
+         "getFingerprint",
+         "hardReset",
+         "getHardReset",
+         "hardwareVersion",
+         "getHardwareVersion",
+         "isSampleSoftware",
+         "",
+         "manufacturingDate",
+         "Ljava/time/LocalDate;",
+         "getManufacturingDate",
+         "name",
+         "getName",
+         "()Ljava/lang/String;",
+         "partNumber",
+         "getPartNumber",
+         "prepareProgramming",
+         "getPrepareProgramming",
+         "productCode",
+         "getProductCode",
+         "readErrorMemory",
+         "",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/DtcResponse;",
+         "getReadErrorMemory",
+         "requestDownload",
+         "getRequestDownload",
+         "requestDownloadEncrypted",
+         "getRequestDownloadEncrypted",
+         "requestSeed",
+         "Lcom/bosch/ebike/diagnostic/service/bes2/security/api/AccessLevel;",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/SeedResponse;",
+         "getRequestSeed",
+         "getRxId",
+         "()S",
+         "sendKey",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/KeyResponse;",
+         "getSendKey",
+         "serialNumber",
+         "getSerialNumber",
+         "softwareVersion",
+         "getSoftwareVersion",
+         "testerPresent",
+         "getTesterPresent",
+         "transferData",
+         "getTransferData",
+         "transferExit",
+         "getTransferExit",
+         "getTxId",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2Uds$BAS;",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2Uds$BBP;",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2Uds$BDU;",
+         "Lcom/bosch/ebike/diagnostic/adapter/bes2/bike/gateway/uds/Bes2Uds$BUI;",
+         "eds-adapter-bes2"
+   }
+)
+public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds.BBP, Bes2Uds.BDU, Bes2Uds.BUI {
+   private final short txId;
+   private final short rxId;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Bes2ComponentType> componentType;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<byte[]> serialNumber;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Bes2ComponentContext> context;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<String> productCode;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<String> partNumber;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Semver> hardwareVersion;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Semver> softwareVersion;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<LocalDate> manufacturingDate;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Boolean> isSampleSoftware;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<UdsSession, Unit> enterSession;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> testerPresent;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<AccessLevel, SeedResponse> requestSeed;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<KeyResponse, Unit> sendKey;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> dtcSettingOn;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> dtcSettingOff;
+   @NotNull
+   private final Bes2UdsDataPoint.WritableDp<UShort> eepromManagerId;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Semver> eepromVersion;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<byte[]> eepromSerialNumber;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<String> eepromPartNumber;
+   @NotNull
+   private final Bes2UdsDataPoint.ReadableDp<Bes2ComponentType> eepromComponentType;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, List<DtcResponse>> readErrorMemory;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> clearErrorMemory;
+   @NotNull
+   private final Bes2UdsDataPoint.WritableDp<byte[]> fingerprint;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<byte[], Unit> eraseMemory;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<byte[], byte[]> requestDownload;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<byte[], byte[]> requestDownloadEncrypted;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<byte[], Unit> transferData;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> transferExit;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<byte[], byte[]> checkMemory;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> checkProgrammingDependencies;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> hardReset;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> enableRxAndTx;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> disableRxAndTx;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> prepareProgramming;
+   @NotNull
+   private final Bes2UdsDataPoint.CallableDp<Unit, Unit> checkProgrammingPreconditions;
+
+   private Bes2ComponentAddresses(short txId, short rxId) {
+      this.txId = txId;
+      this.rxId = rxId;
+      Bes2UdsDataPoint.Companion this_$iv = Bes2UdsDataPoint.Companion;
+      Bes2ComponentAddresses $this$CallableDp$iv = this;
+      String name$iv = "componentType";
+      short address$iv = 608;
+      Bes2UdsDataType type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
+      int $i$f$ReadableDp$DZ5xr6s = 0;
+      int $i$f$jacksonTypeRef = 0;
+      this.componentType = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "serialNumber";
+      address$iv = 578;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "context";
+      address$iv = 1281;
+      type$iv = Bes2UdsDataType.ComponentContext.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.context = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "productCode";
+      address$iv = 23420;
+      type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.productCode = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "partNumber";
+      address$iv = 562;
+      type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.partNumber = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "hardwareVersion";
+      address$iv = 545;
+      type$iv = Bes2UdsDataType.Version.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "softwareVersion";
+      address$iv = 544;
+      type$iv = Bes2UdsDataType.Version.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "manufacturingDate";
+      address$iv = 546;
+      type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.manufacturingDate = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "isSampleSoftware";
+      address$iv = -8555;
+      type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.isSampleSoftware = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "enterSession";
+      byte[] var122 = new byte[]{16};
+      byte[] var123 = var122;
+      type$iv = Bes2UdsDataType.Session.INSTANCE;
+      Bes2UdsDataType retType$iv = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      int $i$f$jacksonTypeRefx = 0;
+      TypeReference var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$1();
+      $i$f$jacksonTypeRefx = 0;
+      this.enterSession = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var123, type$iv, var10007, retType$iv, new Bes2ComponentAddresses$special$$inlined$CallableDp$2(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "testerPresent";
+      byte[] var124 = new byte[]{62, 0};
+      byte[] var125 = var124;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType retType$ivx = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$3();
+      $i$f$jacksonTypeRefx = 0;
+      this.testerPresent = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var125, type$iv, var10007, retType$ivx, new Bes2ComponentAddresses$special$$inlined$CallableDp$4(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "requestSeed";
+      byte[] var126 = new byte[]{39};
+      byte[] var127 = var126;
+      type$iv = Bes2UdsDataType.UdsAccessLevelSeedRequest.INSTANCE;
+      Bes2UdsDataType var212 = Bes2UdsDataType.UdsSeedResponse.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$5();
+      $i$f$jacksonTypeRefx = 0;
+      this.requestSeed = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var127, type$iv, var10007, var212, new Bes2ComponentAddresses$special$$inlined$CallableDp$6(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "sendKey";
+      byte[] var128 = new byte[]{39};
+      byte[] var129 = var128;
+      type$iv = Bes2UdsDataType.UdsAccessLevelKeyResponse.INSTANCE;
+      Bes2UdsDataType var213 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$7();
+      $i$f$jacksonTypeRefx = 0;
+      this.sendKey = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var129, type$iv, var10007, var213, new Bes2ComponentAddresses$special$$inlined$CallableDp$8(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "dtcSettingOn";
+      byte[] var130 = new byte[]{-123, 1, -1, -1, -1};
+      byte[] var131 = var130;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var214 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$9();
+      $i$f$jacksonTypeRefx = 0;
+      this.dtcSettingOn = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var131, type$iv, var10007, var214, new Bes2ComponentAddresses$special$$inlined$CallableDp$10(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "dtcSettingOff";
+      byte[] var132 = new byte[]{-123, 2, -1, -1, -1};
+      byte[] var133 = var132;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var215 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$11();
+      $i$f$jacksonTypeRefx = 0;
+      this.dtcSettingOff = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var133, type$iv, var10007, var215, new Bes2ComponentAddresses$special$$inlined$CallableDp$12(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eepromManagerId";
+      address$iv = 391;
+      type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.eepromManagerId = new Bes2UdsDataPoint.WritableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$WritableDp$DZ5xr6s$1(), null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eepromVersion";
+      address$iv = 392;
+      type$iv = Bes2UdsDataType.Version.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.eepromVersion = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$1(), 4, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eepromSerialNumber";
+      address$iv = 392;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.eepromSerialNumber = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$2(), 4, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eepromPartNumber";
+      address$iv = 392;
+      type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.eepromPartNumber = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$3(), 4, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eepromComponentType";
+      address$iv = 392;
+      type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.eepromComponentType = new Bes2UdsDataPoint.ReadableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$4(), 4, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "readErrorMemory";
+      byte[] var139 = new byte[]{25, 2, 8};
+      byte[] var140 = var139;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var221 = Bes2UdsDataType.UdsDtcResponse.INSTANCE;
+      $i$f$jacksonTypeRef = 3;
+      $i$f$jacksonTypeRefx = 0;
+      int $i$f$jacksonTypeRefxx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$13();
+      $i$f$jacksonTypeRefxx = 0;
+      this.readErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var140, type$iv, var10007, var221, new Bes2ComponentAddresses$special$$inlined$CallableDp$14(), $i$f$jacksonTypeRef
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "clearErrorMemory";
+      byte[] var141 = new byte[]{20, -1, -1, -1};
+      byte[] var142 = var141;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType retType$ivxx = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$15();
+      $i$f$jacksonTypeRefx = 0;
+      this.clearErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var142, type$iv, var10007, retType$ivxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$16(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "fingerprint";
+      address$iv = -3750;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$ReadableDp$DZ5xr6s = 0;
+      $i$f$jacksonTypeRef = 0;
+      this.fingerprint = new Bes2UdsDataPoint.WritableDp<>(
+         name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$WritableDp$DZ5xr6s$2(), null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "eraseMemory";
+      byte[] var144 = new byte[]{49, 1, -1, 0, 68};
+      byte[] var145 = var144;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType var224 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$17();
+      $i$f$jacksonTypeRefx = 0;
+      this.eraseMemory = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var145, type$iv, var10007, var224, new Bes2ComponentAddresses$special$$inlined$CallableDp$18(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "requestDownload";
+      byte[] var146 = new byte[]{52, 0, 68};
+      byte[] var147 = var146;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType var225 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$19();
+      $i$f$jacksonTypeRefx = 0;
+      this.requestDownload = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var147, type$iv, var10007, var225, new Bes2ComponentAddresses$special$$inlined$CallableDp$20(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "requestDownloadEncrypted";
+      byte[] var148 = new byte[]{52, 1, 68};
+      byte[] var149 = var148;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType var226 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$21();
+      $i$f$jacksonTypeRefx = 0;
+      this.requestDownloadEncrypted = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var149, type$iv, var10007, var226, new Bes2ComponentAddresses$special$$inlined$CallableDp$22(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "transferData";
+      byte[] var150 = new byte[]{54};
+      byte[] var151 = var150;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType retType$ivxxx = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$23();
+      $i$f$jacksonTypeRefx = 0;
+      this.transferData = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var151, type$iv, var10007, retType$ivxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$24(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "transferExit";
+      byte[] var152 = new byte[]{55};
+      byte[] var153 = var152;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType retType$ivxxxx = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$25();
+      $i$f$jacksonTypeRefx = 0;
+      this.transferExit = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var153, type$iv, var10007, retType$ivxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$26(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "checkMemory";
+      byte[] var154 = new byte[]{49, 1, 2, 2};
+      byte[] var155 = var154;
+      type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType var229 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$27();
+      $i$f$jacksonTypeRefx = 0;
+      this.checkMemory = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var155, type$iv, var10007, var229, new Bes2ComponentAddresses$special$$inlined$CallableDp$28(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "checkProgrammingDependencies";
+      byte[] var156 = new byte[]{49, 1, -1, 1};
+      byte[] var157 = var156;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var230 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$29();
+      $i$f$jacksonTypeRefx = 0;
+      this.checkProgrammingDependencies = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var157, type$iv, var10007, var230, new Bes2ComponentAddresses$special$$inlined$CallableDp$30(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "hardReset";
+      byte[] var158 = new byte[]{17, 1};
+      byte[] var159 = var158;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType retType$ivxxxxx = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$31();
+      $i$f$jacksonTypeRefx = 0;
+      this.hardReset = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var159, type$iv, var10007, retType$ivxxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$32(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "enableRxAndTx";
+      byte[] var160 = new byte[]{40, 0, 3};
+      byte[] var161 = var160;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var232 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$33();
+      $i$f$jacksonTypeRefx = 0;
+      this.enableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var161, type$iv, var10007, var232, new Bes2ComponentAddresses$special$$inlined$CallableDp$34(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "disableRxAndTx";
+      byte[] var162 = new byte[]{40, 3, 3};
+      byte[] var163 = var162;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var233 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$35();
+      $i$f$jacksonTypeRefx = 0;
+      this.disableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var163, type$iv, var10007, var233, new Bes2ComponentAddresses$special$$inlined$CallableDp$36(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "prepareProgramming";
+      byte[] var164 = new byte[]{49, 1, -30, 2};
+      byte[] var165 = var164;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var234 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$37();
+      $i$f$jacksonTypeRefx = 0;
+      this.prepareProgramming = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var165, type$iv, var10007, var234, new Bes2ComponentAddresses$special$$inlined$CallableDp$38(), 0, 128, null
+      );
+      this_$iv = Bes2UdsDataPoint.Companion;
+      $this$CallableDp$iv = this;
+      name$iv = "checkProgrammingPreconditions";
+      byte[] var166 = new byte[]{49, 1, 2, 3};
+      byte[] var167 = var166;
+      type$iv = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType var235 = Bes2UdsDataType.Void.INSTANCE;
+      $i$f$jacksonTypeRef = 0;
+      $i$f$jacksonTypeRefx = 0;
+      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$39();
+      $i$f$jacksonTypeRefx = 0;
+      this.checkProgrammingPreconditions = new Bes2UdsDataPoint.CallableDp<>(
+         name$iv, $this$CallableDp$iv, var167, type$iv, var10007, var235, new Bes2ComponentAddresses$special$$inlined$CallableDp$40(), 0, 128, null
+      );
+   }
+
+   public final short getTxId() {
+      return this.txId;
+   }
+
+   public final short getRxId() {
+      return this.rxId;
+   }
+
+   @NotNull
+   public abstract String getName();
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<Bes2ComponentType> getComponentType() {
+      return this.componentType;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<byte[]> getSerialNumber() {
+      return this.serialNumber;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<Bes2ComponentContext> getContext() {
+      return this.context;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<String> getProductCode() {
+      return this.productCode;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<String> getPartNumber() {
+      return this.partNumber;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<Semver> getHardwareVersion() {
+      return this.hardwareVersion;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<Semver> getSoftwareVersion() {
+      return this.softwareVersion;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.ReadableDp<LocalDate> getManufacturingDate() {
+      return this.manufacturingDate;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.ReadableDp<Boolean> isSampleSoftware() {
+      return this.isSampleSoftware;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<UdsSession, Unit> getEnterSession() {
+      return this.enterSession;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getTesterPresent() {
+      return this.testerPresent;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<AccessLevel, SeedResponse> getRequestSeed() {
+      return this.requestSeed;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<KeyResponse, Unit> getSendKey() {
+      return this.sendKey;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getDtcSettingOn() {
+      return this.dtcSettingOn;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getDtcSettingOff() {
+      return this.dtcSettingOff;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.WritableDp<UShort> getEepromManagerId() {
+      return this.eepromManagerId;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.ReadableDp<Semver> getEepromVersion() {
+      return this.eepromVersion;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.ReadableDp<byte[]> getEepromSerialNumber() {
+      return this.eepromSerialNumber;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.ReadableDp<String> getEepromPartNumber() {
+      return this.eepromPartNumber;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.ReadableDp<Bes2ComponentType> getEepromComponentType() {
+      return this.eepromComponentType;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, List<DtcResponse>> getReadErrorMemory() {
+      return this.readErrorMemory;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getClearErrorMemory() {
+      return this.clearErrorMemory;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.WritableDp<byte[]> getFingerprint() {
+      return this.fingerprint;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<byte[], Unit> getEraseMemory() {
+      return this.eraseMemory;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<byte[], byte[]> getRequestDownload() {
+      return this.requestDownload;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<byte[], byte[]> getRequestDownloadEncrypted() {
+      return this.requestDownloadEncrypted;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<byte[], Unit> getTransferData() {
+      return this.transferData;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getTransferExit() {
+      return this.transferExit;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<byte[], byte[]> getCheckMemory() {
+      return this.checkMemory;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getCheckProgrammingDependencies() {
+      return this.checkProgrammingDependencies;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getHardReset() {
+      return this.hardReset;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<Unit, Unit> getEnableRxAndTx() {
+      return this.enableRxAndTx;
+   }
+
+   @NotNull
+   public Bes2UdsDataPoint.CallableDp<Unit, Unit> getDisableRxAndTx() {
+      return this.disableRxAndTx;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getPrepareProgramming() {
+      return this.prepareProgramming;
+   }
+
+   @NotNull
+   public final Bes2UdsDataPoint.CallableDp<Unit, Unit> getCheckProgrammingPreconditions() {
+      return this.checkProgrammingPreconditions;
+   }
+
+   public Bes2ComponentAddresses(short txId, short rxId, DefaultConstructorMarker $constructor_marker) {
+      this(txId, rxId);
+   }
+}

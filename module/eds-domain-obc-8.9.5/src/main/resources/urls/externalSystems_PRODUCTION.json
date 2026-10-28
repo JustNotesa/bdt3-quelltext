@@ -1,0 +1,71 @@
+{
+  "version" : "0.16.0",
+  "pki" : "PRODUCTION",
+  "urls" : {
+    "LOGIN" : {
+      "scheme" : "https",
+      "host" : "p9.authz.bosch.com",
+      "path" : ""
+    },
+    "KMS_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "api.connected-biking.cloud",
+      "path" : "kms-facade"
+    },
+    "OBC_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "api.connected-biking.cloud",
+      "path" : "bdp"
+    },
+    "BES2_OBC_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "bes2-rmb.connected-biking.cloud",
+      "path" : ""
+    },
+    "OBC_CONTAINER_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "api.connected-biking.cloud",
+      "path" : "bike-configuration"
+    },
+    "BDP_UPDATE_BUCKET_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "bdp-software-update.prod.connected-biking.cloud",
+      "path" : ""
+    },
+    "OBC_CORE_BASEPATH" : {
+      "scheme" : "https",
+      "host" : "api.connected-biking.cloud",
+      "path" : "partner"
+    },
+    "DEALER_PORTAL_HOME_FALLBACK" : {
+      "scheme" : "https",
+      "host" : "www.bosch-ebike.net",
+      "path" : ""
+    },
+    "DEALER_PORTAL_URLS" : {
+      "scheme" : "https",
+      "host" : "bosch-ebike-partner.force.com",
+      "path" : "services/apexrest/bdp-urls"
+    },
+    "GOOGLE_ANALYTICS_URLS" : {
+      "scheme" : "https",
+      "host" : "www.google-analytics.com",
+      "path" : ""
+    },
+    "FIELD_DATA" : {
+      "scheme" : "https",
+      "host" : "field-data.prod.connected-biking.cloud",
+      "path" : ""
+    },
+    "OBC_DIGITAL_SERVICE_BOOK" : {
+      "scheme" : "https",
+      "host" : "service-book.prod.connected-biking.cloud",
+      "path" : ""
+    },
+    "HSM_BASEPAH" : {
+      "scheme" : "https",
+      "host" : "hsm.prod.connected-biking.cloud",
+      "path" : ""
+    }
+  }
+}

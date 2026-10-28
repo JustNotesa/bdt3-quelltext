@@ -1,0 +1,824 @@
+{
+  "$schema" : "http://json-schema.org/draft-06/schema#",
+  "$id" : "http://trive.me/schemas/document.json#",
+  "title" : "Document",
+  "description" : "JSON containing document information",
+  "type" : "object",
+  "required" : [
+    "header",
+    "content"
+  ],
+  "properties" : {
+    "fontfamily" : {
+      "type" : "string"
+    },
+    "header" : {
+      "description" : "headline with date and tool version",
+      "type" : "object",
+      "required" : [
+        "headline",
+        "logo"
+      ],
+      "properties" : {
+        "headline" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "logo" : {
+          "type" : "string",
+          "pattern" : "data:image/png;base64,"
+        }
+      }
+    },
+    "content" : {
+      "description" : "content of pdf",
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "required" : [
+          "type"
+        ],
+        "oneOf" : [
+          {
+            "required" : [
+              "type",
+              "title"
+            ],
+            "properties" : {
+              "type" : {
+                "type" : "string",
+                "enum" : [
+                  "title"
+                ]
+              },
+              "title" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "subtitle1" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "subtitle2" : {
+                "type" : "string",
+                "minLength" : 1
+              }
+            }
+          },
+          {
+            "$ref" : "#/definitions/table"
+          },
+          {
+            "$ref" : "#/definitions/component"
+          },
+          {
+            "$ref" : "#/definitions/supportmodes"
+          },
+          {
+            "$ref" : "#/definitions/statistics"
+          },
+          {
+            "$ref" : "#/definitions/textblock"
+          },
+          {
+            "$ref" : "#/definitions/inspectionresult"
+          },
+          {
+            "$ref" : "#/definitions/testprotocol"
+          },
+          {
+            "$ref" : "#/definitions/textnote"
+          },
+          {
+            "$ref" : "#/definitions/callout"
+          },
+          {
+            "$ref" : "#/definitions/battery-charge-table"
+          },
+          {
+            "$ref" : "#/definitions/battery-charge"
+          },
+          {
+            "$ref" : "#/definitions/colored-text-icon"
+          }
+        ]
+      }
+    }
+  },
+  "definitions" : {
+    "subheadline" : {
+      "required" : [
+        "type",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "subheadline"
+          ]
+        },
+        "text" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "line" : {
+          "type" : "string",
+          "enum" : [
+            "continuous",
+            "dashed",
+            "none"
+          ]
+        },
+        "image_left" : {
+          "type" : "string",
+          "pattern" : "data:image/png;base64,"
+        },
+        "image_right" : {
+          "type" : "string",
+          "pattern" : "data:image/png;base64,"
+        },
+        "special_state" : {
+          "type" : "string",
+          "minLength" : 1
+        }
+      }
+    },
+    "table" : {
+      "required" : [
+        "type",
+        "rows"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "table"
+          ]
+        },
+        "header" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "rows" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "columns"
+            ],
+            "properties" : {
+              "moreWidth" : {
+                "type" : "boolean"
+              },
+              "columns" : {
+                "type" : "array",
+                "minItems" : 2,
+                "items" : {
+                  "oneOf" : [
+                    {
+                      "type" : "object",
+                      "required" : [
+                        "type"
+                      ],
+                      "oneOf" : [
+                        {
+                          "$ref" : "#/definitions/table"
+                        },
+                        {
+                          "$ref" : "#/definitions/subheadline"
+                        },
+                        {
+                          "$ref" : "#/definitions/address"
+                        },
+                        {
+                          "$ref" : "#/definitions/contactinfo"
+                        },
+                        {
+                          "$ref" : "#/definitions/colored-text-icon"
+                        },
+                        {
+                          "$ref" : "#/definitions/battery-charge-table"
+                        }
+                      ]
+                    },
+                    {
+                      "type" : "string"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contactinfo" : {
+      "required" : [
+        "type",
+        "rows"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "contactinfo"
+          ]
+        },
+        "rows" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "type",
+              "value"
+            ],
+            "properties" : {
+              "type" : {
+                "$ref" : "#/definitions/editable"
+              },
+              "value" : {
+                "$ref" : "#/definitions/editable"
+              }
+            }
+          }
+        }
+      }
+    },
+    "address" : {
+      "required" : [
+        "type",
+        "name",
+        "street",
+        "city"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "address"
+          ]
+        },
+        "name" : {
+          "$ref" : "#/definitions/editable"
+        },
+        "street" : {
+          "$ref" : "#/definitions/editable"
+        },
+        "city" : {
+          "$ref" : "#/definitions/editable"
+        }
+      }
+    },
+    "editable" : {
+      "type" : "object",
+      "required" : [
+        "text"
+      ],
+      "properties" : {
+        "text" : {
+          "type" : "string"
+        },
+        "editable" : {
+          "type" : "boolean"
+        }
+      }
+    },
+    "component" : {
+      "required" : [
+        "type",
+        "properties"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "component"
+          ]
+        },
+        "properties" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "type"
+            ],
+            "oneOf" : [
+              {
+                "$ref" : "#/definitions/table"
+              },
+              {
+                "$ref" : "#/definitions/subheadline"
+              },
+              {
+                "$ref" : "#/definitions/updateblock"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "supportmodes" : {
+      "required" : [
+        "type",
+        "supportModeTable",
+        "miscellaneous"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "supportmodes"
+          ]
+        },
+        "supportModeTable" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "type"
+            ],
+            "oneOf" : [
+              {
+                "$ref" : "#/definitions/table"
+              },
+              {
+                "$ref" : "#/definitions/subheadline"
+              },
+              {
+                "$ref" : "#/definitions/updateblock"
+              }
+            ]
+          }
+        },
+        "miscellaneous" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "type"
+            ],
+            "oneOf" : [
+              {
+                "$ref" : "#/definitions/table"
+              },
+              {
+                "$ref" : "#/definitions/subheadline"
+              },
+              {
+                "$ref" : "#/definitions/updateblock"
+              }
+            ]
+          }
+        },
+        "supportModeTextNote" : {
+          "$ref" : "#/definitions/textnote"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "updateblock" : {
+      "required" : [
+        "type",
+        "subheadline",
+        "table"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "updateblock"
+          ]
+        },
+        "subheadline" : {
+          "$ref" : "#/definitions/subheadline"
+        },
+        "table" : {
+          "$ref" : "#/definitions/table"
+        }
+      }
+    },
+    "statistics" : {
+      "required" : [
+        "type",
+        "subheadline",
+        "chart"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "statistics"
+          ]
+        },
+        "subheadline" : {
+          "$ref" : "#/definitions/subheadline"
+        },
+        "text" : {
+          "$ref" : "#/definitions/text"
+        },
+        "table" : {
+          "$ref" : "#/definitions/table"
+        },
+        "chart" : {
+          "$ref" : "#/definitions/chart"
+        }
+      }
+    },
+    "text" : {
+      "required" : [
+        "type",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "text"
+          ]
+        },
+        "text" : {
+          "type" : "string",
+          "minLength" : 1
+        }
+      }
+    },
+    "chart" : {
+      "required" : [
+        "type",
+        "image_width",
+        "image_height",
+        "image"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "chart"
+          ]
+        },
+        "image_width" : {
+          "type" : "integer"
+        },
+        "image_height" : {
+          "type" : "integer"
+        },
+        "image" : {
+          "type" : "string",
+          "pattern" : "data:image/png;base64,"
+        }
+      }
+    },
+    "inspectionresult" : {
+      "required" : [
+        "type",
+        "subheadline",
+        "checktable"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "inspectionresult"
+          ]
+        },
+        "subheadline" : {
+          "$ref" : "#/definitions/subheadline"
+        },
+        "checktable" : {
+          "type" : "object",
+          "required" : [
+            "type",
+            "header",
+            "rows"
+          ],
+          "properties" : {
+            "type" : {
+              "type" : "string",
+              "enum" : [
+                "checktable"
+              ]
+            },
+            "header" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "rows" : {
+              "type" : "array",
+              "items" : {
+                "type" : "object",
+                "required" : [
+                  "description",
+                  "OK",
+                  "NOK",
+                  "repaired"
+                ],
+                "properties" : {
+                  "description" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "OK" : {
+                    "type" : "boolean"
+                  },
+                  "NOK" : {
+                    "type" : "boolean"
+                  },
+                  "repaired" : {
+                    "type" : "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "testDescription" : {
+      "type" : "object",
+      "required" : [
+        "type",
+        "content"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "testDescription"
+          ]
+        },
+        "content" : {
+          "type" : "string",
+          "minLength" : 1
+        }
+      }
+    },
+    "testtable" : {
+      "type" : "object",
+      "required" : [
+        "type",
+        "rows"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "testtable"
+          ]
+        },
+        "header" : {
+          "type" : "array",
+          "minItems" : 1,
+          "items" : {
+            "type" : "string"
+          }
+        },
+        "rows" : {
+          "type" : "array",
+          "minItems" : 1,
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "value",
+              "result"
+            ],
+            "properties" : {
+              "label" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "key" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "value" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "result" : {
+                "type" : "string",
+                "enum" : [
+                  "SUCCESS",
+                  "FAILURE",
+                  "SKIPPED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "note" : {
+      "type" : "object",
+      "required" : [
+        "type",
+        "key",
+        "content"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "note"
+          ]
+        },
+        "key" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "content" : {
+          "type" : "string",
+          "minLength" : 1
+        }
+      }
+    },
+    "testprotocol" : {
+      "required" : [
+        "type",
+        "subheadline",
+        "tests"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "testprotocol"
+          ]
+        },
+        "subheadline" : {
+          "$ref" : "#/definitions/subheadline"
+        },
+        "tests" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "testtable"
+            ],
+            "properties" : {
+              "testDescription" : {
+                "$ref" : "#/definitions/testDescription"
+              },
+              "testtable" : {
+                "$ref" : "#/definitions/testtable"
+              },
+              "note" : {
+                "$ref" : "#/definitions/note"
+              }
+            }
+          }
+        }
+      }
+    },
+    "textblock" : {
+      "required" : [
+        "type",
+        "subheadline",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "textblock"
+          ]
+        },
+        "subheadline" : {
+          "$ref" : "#/definitions/subheadline"
+        },
+        "text" : {
+          "$ref" : "#/definitions/text"
+        }
+      }
+    },
+    "textnote" : {
+      "required" : [
+        "type",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "textnote"
+          ]
+        },
+        "text" : {
+          "$ref" : "#/definitions/editable"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "callout" : {
+      "required" : [
+        "type",
+        "level",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "callout"
+          ]
+        },
+        "level" : {
+          "type" : "string",
+          "enum" : [
+            "ERROR"
+          ]
+        },
+        "text" : {
+          "$ref" : "#/definitions/editable"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "battery-charge-table" : {
+      "required" : [
+        "type",
+        "charges"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "battery-charge-table"
+          ]
+        },
+        "charges" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "required" : [
+              "type"
+            ],
+            "oneOf" : [
+              {
+                "$ref" : "#/definitions/battery-charge"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties" : false
+    },
+    "colored-text-icon" : {
+      "required" : [
+        "type",
+        "level",
+        "text"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "colored-text-icon"
+          ]
+        },
+        "level" : {
+          "type" : "string",
+          "enum" : [
+            "ERROR", "SUCCESS"
+          ]
+        },
+        "text" : {
+          "type" : "string"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "battery-charge" : {
+      "required" : [
+        "type",
+        "capacityPercentage",
+        "capacityWh",
+        "title",
+        "isGrey"
+      ],
+      "properties" : {
+        "type" : {
+          "type" : "string",
+          "enum" : [
+            "battery-charge"
+          ]
+        },
+        "capacityPercentage" : {
+          "type" : "integer"
+        },
+        "capacityWh" : {
+          "type" : "string"
+        },
+        "title" : {
+          "type" : "string"
+        },
+        "isGrey" : {
+          "type" : "boolean"
+        }
+      },
+      "additionalProperties" : false
+    }
+  }
+}

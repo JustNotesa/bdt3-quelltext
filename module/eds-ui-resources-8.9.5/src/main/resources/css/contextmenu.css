@@ -1,0 +1,84 @@
+/* ---------------------------------------------------------------------------- */
+/* Menu scheme                                                                  */
+/* ---------------------------------------------------------------------------- */
+.bd-context-menu {
+  -fx-border-width: 0px;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* Menu item scheme                                                             */
+/* ---------------------------------------------------------------------------- */
+.bd-context-menu-item {
+  -fx-padding: 12px 16px 12px 16px;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-context-menu-item:focused,
+.bd-context-menu-item:hover {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-context-menu-item:pressed {
+  -fx-background-color: bd-color--blue-80;
+}
+
+.bd-context-menu-item:disabled {
+  -fx-opacity: 1;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-context-menu-item--items {
+  -fx-spacing: 12;
+}
+
+.bd-context-menu-item .bd-context-menu-item--icon {
+  -fx-font-size: 24;
+}
+
+.bd-context-menu-item .bd-context-menu-item--label {
+  -fx-font-size: 14;
+  -fx-alignment: CENTER;
+}
+
+.bd-context-menu-item .bd-context-menu-item--item {
+  -fx-fill: bd-color--blue-50;
+}
+
+.bd-context-menu-item:focused .bd-context-menu-item--item,
+.bd-context-menu-item:hover .bd-context-menu-item--item {
+  -fx-fill: bd-color--black;
+}
+
+.bd-context-menu-item:disabled .bd-context-menu-item--item {
+  -fx-fill: bd-color--blue-80;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* secondary color scheme                                                       */
+/* ---------------------------------------------------------------------------- */
+.bd-context-menu-item.bd-bg--secondary:focused,
+.bd-context-menu-item.bd-bg--secondary:hover {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.bd-context-menu-item.bd-bg--secondary:pressed {
+  -fx-background-color: bd-color--blue-75;
+}
+
+.bd-context-menu-item.bd-bg--secondary:disabled {
+  -fx-opacity: 1;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-context-menu-item.bd-bg--secondary .bd-context-menu-item--item {
+  -fx-fill: bd-color--blue-45;
+}
+
+.bd-context-menu-item.bd-bg--secondary:focused .bd-context-menu-item--item,
+.bd-context-menu-item.bd-bg--secondary:hover .bd-context-menu-item--item {
+  -fx-fill: bd-color--black;
+}
+
+.bd-context-menu-item.bd-bg--secondary:disabled .bd-context-menu-item--item {
+  -fx-fill: bd-color--blue-75;
+}

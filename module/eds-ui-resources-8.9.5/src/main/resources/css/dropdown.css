@@ -1,0 +1,322 @@
+/* ---------------------------------------------------------------------------- */
+/* primary characteristics */
+/* ---------------------------------------------------------------------------- */
+.bd-dropdown {
+  -fx-min-height: 48px;
+  -fx-pref-height: 48px;
+  -fx-max-height: 48px;
+  -fx-border-color: transparent;
+  -fx-border-width: 0 0 1 0;
+  -fx-border-style: solid;
+}
+
+.bd-dropdown .wrapper .label {
+  -fx-font-size: 12;
+  -fx-fill: bd-color--black;
+  -bd-max-lines: 1;
+  -bd-prefer-no-ellipsis: true;
+}
+
+.bd-dropdown .wrapper .placeholder {
+  -fx-font-size: 16;
+  -fx-fill: bd-color--black;
+  -bd-max-lines: 1;
+  -fx-alignment: CENTER_LEFT;
+}
+
+.bd-dropdown .wrapper .cellLabel {
+  -fx-font-size: 16;
+  -fx-fill: bd-color--black;
+  -bd-max-lines: 1;
+  -fx-alignment: CENTER_LEFT;
+}
+
+.bd-dropdown .wrapper .arrowIcon {
+  -fx-fill: bd-color--black;
+  -fx-font-size: 20;
+}
+
+.bd-dropdown .wrapper .arrowIconPane {
+  -fx-min-width: 48px;
+}
+
+/* disable default javafx arrow button */
+.bd-dropdown .wrapper .arrow-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+  -fx-min-height: 0;
+  -fx-pref-height: 0;
+  -fx-max-height: 0;
+  -fx-min-width: 0;
+  -fx-pref-width: 0;
+  -fx-max-width: 0;
+}
+
+.bd-dropdown .wrapper .arrow {
+  -fx-shape: null;
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+  -fx-min-height: 0;
+  -fx-pref-height: 0;
+  -fx-max-height: 0;
+  -fx-min-width: 0;
+  -fx-pref-width: 0;
+  -fx-max-width: 0;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* javaFx combobox */
+/* ---------------------------------------------------------------------------- */
+bd-dropdown .wrapper .comboBoxWrapper {
+  -fx-max-height: 48;
+}
+
+.bd-dropdown:label .wrapper .comboBoxWrapper {
+  -fx-max-height: 30
+}
+
+.bd-dropdown .wrapper .bd-combobox {
+  -fx-border-color: transparent;
+  -fx-border-width: 0;
+  -fx-border-radius: 0;
+  -fx-border-style: none;
+  -fx-background-color: transparent;
+  -fx-font-size: 16;
+  -fx-alignment: CENTER-LEFT;
+  -fx-max-height: 48;
+}
+
+.bd-dropdown:label .wrapper .bd-combobox {
+  -fx-alignment: TOP-LEFT;
+  -fx-max-height: 30
+}
+
+.bd-dropdown .wrapper .bd-combobox > .list-cell {
+  -fx-padding: 0 0 0 16;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-width: 1;
+  -fx-border-radius: 0;
+  -fx-border-style: solid;
+  -fx-background-insets: 0;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view > .virtual-flow {
+  -fx-border-width: 0;
+  -fx-border-radius: 0;
+  -fx-border-color: transparent;
+  -fx-background-color: transparent;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view > .virtual-flow > .clipped-container {
+  -fx-background-color: transparent;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell {
+  -fx-border-style: solid;
+  -fx-border-radius: 0;
+  -fx-border-width: 1;
+  -fx-font-size: 16;
+  -fx-pref-height: 50;
+  -fx-padding: 0 0 0 14;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* validation states depending on primary and secondary background */
+/* ---------------------------------------------------------------------------- */
+.bd-dropdown .wrapper .stateIcon {
+  -fx-font-size: 20;
+}
+
+.bd-dropdown .wrapper .stateIconPane {
+  -fx-padding: 0 0 0 0;
+}
+
+.bd-dropdown:info .wrapper .stateIconPane,
+.bd-dropdown:validated .wrapper .stateIconPane {
+  -fx-padding: 0 0 0 14;
+}
+
+.bd-dropdown:validated {
+  -fx-border-width: 0 0 1 0;
+}
+
+/* info state */
+.bd-dropdown:info .wrapper .stateIcon {
+  -bd-icon: ALERT_INFO;
+  -fx-fill: bd-color--black;
+}
+
+/* verified state */
+.bd-dropdown:verified .wrapper .stateIcon {
+  -bd-icon: ALERT_SUCCESS_FILLED;
+  -fx-fill: bd-color--ok;
+}
+
+.bd-dropdown:verified:focused, .bd-dropdown.bd-bg--secondary:verified:focused,
+.bd-dropdown:verified:hover, .bd-dropdown.bd-bg--secondary:verified:hover,
+.bd-dropdown:verified, .bd-dropdown.bd-bg--secondary:verified {
+  -fx-border-color: bd-color--ok;
+}
+
+/* warning state */
+.bd-dropdown:warning .wrapper .stateIcon {
+  -bd-icon: ALERT_WARNING_FILLED;
+  -fx-fill: bd-color--warning;
+}
+
+.bd-dropdown:warning:focused, .bd-dropdown.bd-bg--secondary:warning:focused,
+.bd-dropdown:warning:hover, .bd-dropdown.bd-bg--secondary:warning:hover,
+.bd-dropdown:warning, .bd-dropdown.bd-bg--secondary:warning {
+  -fx-border-color: bd-color--warning;
+}
+
+/* error state */
+.bd-dropdown:error .wrapper .stateIcon {
+  -bd-icon: ALERT_ERROR_FILLED;
+  -fx-fill: bd-color--error;
+}
+
+.bd-dropdown:error:focused, .bd-dropdown.bd-bg--secondary:error:focused,
+.bd-dropdown:error:hover, .bd-dropdown.bd-bg--secondary:error:hover,
+.bd-dropdown:error, .bd-dropdown.bd-bg--secondary:error {
+  -fx-border-color: bd-color--error;
+}
+
+/* ---------------------------------------------------------------------------- */
+/* control states (hover, pressed, focused, disabled) depending on primary and secondary background */
+/* ---------------------------------------------------------------------------- */
+.bd-dropdown {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-dropdown.bd-bg--secondary {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell {
+  -fx-border-color: bd-color--white;
+  -fx-text-fill: bd-color--black;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-90;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-90, 10, 0.0, 0.0, 0.0);
+}
+.bd-dropdown.bd-bg--secondary .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-85;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-85, 10, 0.0, 0.0, 0.0);
+}
+
+/* selected */
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:focused {
+  -fx-background-color: bd-color--gray-90;
+  -fx-border-color: bd-color--gray-90;
+}
+.bd-dropdown.bd-bg--secondary .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:focused {
+  -fx-background-color: bd-color--gray-85;
+  -fx-border-color: bd-color--gray-85;
+}
+
+/* hover */
+
+.bd-dropdown:hover {
+  -fx-background-color: bd-color--gray-80;
+  -fx-border-color: bd-color--gray-80;
+}
+.bd-dropdown.bd-bg--secondary:hover {
+  -fx-background-color: bd-color--gray-75;
+  -fx-border-color: bd-color--gray-75;
+}
+
+.bd-dropdown:hover .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-80;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-80, 10, 0.0, 0.0, 0.0);
+}
+.bd-dropdown.bd-bg--secondary:hover .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-75;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-75, 10, 0.0, 0.0, 0.0);
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:hover {
+  -fx-background-color: bd-color--gray-80;
+  -fx-border-color: bd-color--gray-80;
+}
+.bd-dropdown.bd-bg--secondary .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:hover {
+  -fx-background-color: bd-color--gray-75;
+  -fx-border-color: bd-color--gray-75;
+}
+
+/* pressed */
+
+.bd-dropdown:pressed {
+  -fx-background-color: bd-color--gray-70;
+  -fx-border-color: bd-color--gray-70;
+}
+.bd-dropdown:pressed .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-70;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-70, 10, 0.0, 0.0, 0.0);
+}
+
+.bd-dropdown.bd-bg--secondary:pressed {
+  -fx-background-color: bd-color--gray-65;
+  -fx-border-color: bd-color--gray-65;
+}
+.bd-dropdown.bd-bg--secondary:pressed .wrapper .bd-combobox > .combo-box-popup .list-view {
+  -fx-border-color: bd-color--gray-65;
+  -fx-effect: dropshadow(gaussian, bd-color--gray-65, 10, 0.0, 0.0, 0.0);
+}
+
+.bd-dropdown .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:pressed {
+  -fx-background-color: bd-color--gray-70;
+  -fx-border-color: bd-color--gray-70;
+}
+.bd-dropdown.bd-bg--secondary .wrapper .bd-combobox > .combo-box-popup > .list-view .list-cell:pressed {
+  -fx-background-color: bd-color--gray-65;
+  -fx-border-color: bd-color--gray-65;
+}
+
+/* focused */
+
+.bd-dropdown:focused {
+  -fx-background-color: bd-color--blue-90;
+  -fx-border-color: bd-color--blue-90;
+}
+.bd-dropdown.bd-bg--secondary:focused {
+  -fx-background-color: bd-color--blue-85;
+  -fx-border-color: bd-color--blue-85;
+}
+
+/* deactivated */
+
+.bd-dropdown:disabled,
+.bd-dropdown:deactivated {
+  -fx-background-color: bd-color--gray-90;
+}
+.bd-dropdown.bd-bg--secondary:disabled,
+.bd-dropdown.bd-bg--secondary:deactivated {
+  -fx-background-color: bd-color--gray-85;
+}
+
+.bd-dropdown:disabled .wrapper .label,
+.bd-dropdown:disabled .wrapper .placeholder,
+.bd-dropdown:disabled .wrapper .stateIcon,
+.bd-dropdown:disabled .wrapper .arrowIcon,
+.bd-dropdown:deactivated .wrapper .label,
+.bd-dropdown:deactivated .wrapper .placeholder,
+.bd-dropdown:deactivated .wrapper .stateIcon,
+.bd-dropdown:deactivated .wrapper .arrowIcon {
+  -fx-fill: bd-color--gray-70;
+}
+.bd-dropdown.bd-bg--secondary:disabled .wrapper .label,
+.bd-dropdown.bd-bg--secondary:disabled .wrapper .placeholder,
+.bd-dropdown.bd-bg--secondary:disabled .wrapper .stateIcon,
+.bd-dropdown.bd-bg--secondary:disabled .wrapper .arrowIcon,
+.bd-dropdown.bd-bg--secondary:deactivated .wrapper .label,
+.bd-dropdown.bd-bg--secondary:deactivated .wrapper .placeholder,
+.bd-dropdown.bd-bg--secondary:deactivated .wrapper .stateIcon,
+.bd-dropdown.bd-bg--secondary:deactivated .wrapper .arrowIcon {
+  -fx-fill: bd-color--gray-65;
+}

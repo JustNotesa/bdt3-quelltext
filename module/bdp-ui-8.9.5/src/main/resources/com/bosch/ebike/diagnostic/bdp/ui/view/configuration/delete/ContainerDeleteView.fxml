@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane fx:id="containerDeleteView" maxWidth="720" prefWidth="720.0" prefHeight="480.0"
+            xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@/css/main.css, @ContainerDeleteView.css"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.delete.ContainerDeleteView">
+  <top>
+    <HBox alignment="CENTER_RIGHT">
+      <BdButton fx:id="btnClose" type="TERTIARY" icon="CLOSE"/>
+    </HBox>
+  </top>
+  <center>
+    <VBox spacing="20">
+      <padding>
+        <Insets left="30" right="30"/>
+      </padding>
+      <VBox alignment="CENTER" spacing="10">
+        <BdIconView icon="DELETE" styleClass="bd-font-size--72, bd-fill--fuchsia-to-violet"/>
+        <BdText fx:id="txtTitle" styleClass="bd-font-size--24"/>
+      </VBox>
+      <VBox alignment="CENTER_LEFT" spacing="10">
+        <BdText fx:id="txtConfirm" styleClass="bd-font-size--14"/>
+        <BdText fx:id="txtItem" styleClass="bd-font-size--16, bd-fill--dark-blue">
+          <VBox.margin>
+            <Insets left="10"/>
+          </VBox.margin>
+        </BdText>
+        <HBox fx:id="panWarning" alignment="CENTER_LEFT" spacing="10">
+          <BdIconView icon="ALERT_INFO_FILLED" styleClass="bd-font-size--28, bd-fill--red"/>
+          <BdText fx:id="txtWarning" styleClass="bd-font-size--14"/>
+        </HBox>
+        <Pane VBox.vgrow="ALWAYS"/>
+        <BdButton fx:id="btnExport" type="TERTIARY" icon="EXPORT">
+          <VBox.margin>
+            <Insets left="-10"/>
+          </VBox.margin>
+        </BdButton>
+      </VBox>
+    </VBox>
+  </center>
+  <bottom>
+    <HBox>
+      <padding>
+        <Insets top="30" bottom="30" left="30" right="30"/>
+      </padding>
+      <BdButton fx:id="btnDelete" type="SECONDARY" prefWidth="200"/>
+      <Pane HBox.hgrow="ALWAYS"/>
+      <BdButton fx:id="btnCancel" type="PRIMARY" prefWidth="200"/>
+    </HBox>
+  </bottom>
+</BorderPane>
+ 

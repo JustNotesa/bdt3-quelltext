@@ -1,0 +1,79 @@
+
+.inspectionListView .bd-label {
+  -fx-font-size: 16;
+}
+
+.inspectionListView .expandBtnCell {
+  -fx-spacing: 0;
+  -fx-padding: 0 10 0 10;
+}
+
+.inspectionListView .categoryTxtCell {
+  -fx-spacing: 0;
+  -fx-padding: 0 10 0 10;
+}
+
+.inspectionListView .categoryImgCell {
+  -fx-spacing: 0;
+  -fx-padding: 0 10 0 10;
+}
+
+.inspectionListView .descriptionTxtCell {
+  -fx-spacing: 0;
+  -fx-padding: 0 10 0 10;
+}
+
+.inspectionListView .categoryCompleteCell {
+  -fx-spacing: 10;
+  -fx-padding: 0 10 0 10;
+}
+
+.inspectionListView .checksCell {
+  -fx-spacing: 25;
+  -fx-padding: 0 20 0 20;
+  -fx-fill-height: false;
+  -fx-alignment: TOP_RIGHT;
+}
+
+.inspectionListView .checksIconsCell {
+  -fx-padding: 5 20 5 20;
+}
+
+.inspectionListView:verScroll .checksIconsCell {
+  -fx-padding: 5 34 5 20;
+}
+
+.cellBoldUnderline {
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--black;
+}
+
+.cellBoldUnderline > *,
+.cellBoldTopline > *,
+.cellUnderline > *,
+.cellTopline > * {
+  -fx-alignment: center-left;
+}
+
+.cellUnderline > StackPane {
+  -fx-padding: 12 0 12 0;
+  -fx-alignment: top-center;
+}
+
+.cellUnderline {
+  -fx-border-width: 0 0 1 0;
+  -fx-border-color: bd-color--light-gray;
+}
+
+.cellBoldTopline {
+  -fx-border-width: 1 0 0 0;
+  -fx-border-color: bd-color--black;
+}
+.cellBoldTopline .description {
+  -fx-padding: 0 10 0 0;
+}
+
+.cellTopline {
+  -fx-border-width: 1 0 0 0;
+  -fx-border-color: bd-color--light-gray;
+}

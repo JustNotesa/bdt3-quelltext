@@ -1,0 +1,15 @@
+.bd-dropdown--combo-box {
+  -fx-background-color: white;
+}
+
+.tile-container {
+  -fx-background-color: bd-color--secondary-background;
+  -fx-padding: 20;
+  -fx-spacing: 20;
+  -fx-vgap: 20;
+}
+
+.tile-heading {
+  -fx-font-size: 18;
+  -fx-padding: 0 0 10 0;
+}

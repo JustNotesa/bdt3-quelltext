@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdResizeNode?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.progressspinner.ProgressSpinnerSingleIcon?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser.ConfigurationTableView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tree.ConfigurationTreeView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+<StackPane fx:id="panConfigurationBrowser"
+           xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser.ConfigurationBrowserView">
+  <VBox fx:id="mainBox" styleClass="box-configuration" fillWidth="true">
+    <HBox styleClass="box-filter" alignment="CENTER_LEFT">
+      <BdText fx:id="txtTitle" styleClass="text-title, bd-font-weight--light" HBox.hgrow="ALWAYS"/>
+      <HBox fx:id="filterBox" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+        <BdLabelText fx:id="nameFilter" prefWidth="400"/>
+        <BdSwitch fx:id="swCompatible" styleClass="bd-switch" visible="false" managed="false"/>
+        <BdText fx:id="txtCompatible" visible="false" managed="false"/>
+      </HBox>
+    </HBox>
+    <BdCallout fx:id="coLicenseWarning" type="ERROR"/>
+    <BdCallout fx:id="coPcTimeWarning" type="WARNING"/>
+    <HBox styleClass="box-browse" VBox.vgrow="SOMETIMES">
+      <BdResizeNode fx:id="resizeNode" styleClass="resize-node" minWidth="-Infinity">
+        <ConfigurationTreeView fx:id="trvConfiguration" styleClass="box-tree">
+          <StackPane.margin>
+            <Insets right="10.0"/>
+          </StackPane.margin>
+        </ConfigurationTreeView>
+        <StackPane fx:id="panSeparatorVertical" styleClass="resizable-separator-vertical" maxWidth="5" prefWidth="5" minWidth="5"
+              StackPane.alignment="CENTER_RIGHT">
+          <Separator fx:id="separatorVertical" orientation="VERTICAL"/>
+        </StackPane>
+      </BdResizeNode>
+      <VBox HBox.hgrow="ALWAYS" spacing="20">
+        <BdButton fx:id="btnNewConfiguration" type="SECONDARY" icon="DOCUMENT_ADD"/>
+        <ConfigurationTableView fx:id="tblConfiguration" VBox.vgrow="ALWAYS"/>
+        <Separator/>
+        <HBox spacing="20" alignment="CENTER_LEFT">
+          <BdText fx:id="txtConfigsAmount" styleClass="bd-font-weight--light" textAlignment="CENTER"/>
+          <Separator/>
+          <BdText fx:id="txtSelectedConfigsAmount" styleClass="bd-font-weight--light" textAlignment="CENTER"/>
+          <ProgressSpinnerSingleIcon fx:id="progressSpinnerSingleIcon"/>
+        </HBox>
+      </VBox>
+    </HBox>
+  </VBox>
+  <stylesheets>
+    <URL value="@/css/main.css"/>
+    <URL value="@ConfigurationBrowserView.css"/>
+    <URL value="@../tree/ConfigurationTreeView.css"/>
+  </stylesheets>
+</StackPane>

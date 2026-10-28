@@ -1,0 +1,27 @@
+
+.system-overview-tile {
+  -fx-background-color: bd-color--white;
+  -fx-alignment: CENTER_LEFT;
+  -fx-padding: 16 24 16 24;
+}
+
+.system-overview-tile VBox {
+  -fx-spacing: 10;
+}
+
+.system-overview-tile:hover,
+.system-overview-tile:disabled:hover {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.system-overview-tile .title {
+  -fx-font-size: 24;
+}
+
+.system-overview-tile .subtitle {
+  -fx-font-size: 18;
+}
+
+.system-overview-tile .update-icon {
+  -fx-font-size: 36;
+}

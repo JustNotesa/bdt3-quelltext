@@ -1,0 +1,13 @@
+@import "ServiceBookTable.css";
+
+.unsaved-services-table .column-action {
+  -fx-alignment: CENTER;
+}
+
+.unsaved-services-table .column-pdf {
+  -fx-alignment: CENTER;
+}
+
+.unsaved-services-table .virtual-flow {
+  -fx-background-color: bd-color--secondary-background;
+}

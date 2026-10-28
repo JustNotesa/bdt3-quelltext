@@ -1,0 +1,9 @@
+/* ----- badge */
+.bd-badge .badge-circle {
+  -fx-fill: bd-color--warning;
+}
+
+.bd-badge .badge-text {
+  -fx-fill: bd-color--black;
+  -fx-font-size: 10;
+}

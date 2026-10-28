@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.table.BdExpandableTable?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="problemDiagnosticView" spacing="10.0" style="-fx-background-color: bd-color--white;"
+      stylesheets="@/css/main.css" fillWidth="true"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.control.problem.common.ProblemView">
+  <BdText fx:id="txtHeadingProblemDiagnostic" styleClass="bd-font-size--18"/>
+  <BdExpandableTable fx:id="tableView" disableSelection="true"/>
+  <StackPane>
+    <BdButton fx:id="btnDelete" type="TERTIARY"/>
+  </StackPane>
+</VBox>

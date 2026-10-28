@@ -1,0 +1,30 @@
+.scroll-pane {
+  -fx-skin: "com.bosch.ebike.diagnostic.base.ui.control.ScrollPaneScaleFixSkin";
+  -fx-padding: 0;
+  -fx-background-color: bd-color--primary-background;
+}
+
+.scroll-pane > .viewport {
+  -fx-background-color: transparent;
+}
+
+/* styling for primary background */
+.scroll-pane {
+  -fx-background-color: bd-color--primary-background;
+}
+
+/* the styling of the scroll for primary background is defined within scrollbar.css */
+
+/* styling for secondary background */
+.scroll-pane.bd-bg--secondary {
+  -fx-background-color: bd-color--secondary-background;
+}
+
+.scroll-pane.bd-bg--secondary > .scroll-bar > .thumb {
+  -fx-background-color: bd-color--secondary-scroll-bar;
+}
+
+.scroll-pane:focused {
+  -fx-background-radius: 0;
+  -fx-background-insets: 0;
+}

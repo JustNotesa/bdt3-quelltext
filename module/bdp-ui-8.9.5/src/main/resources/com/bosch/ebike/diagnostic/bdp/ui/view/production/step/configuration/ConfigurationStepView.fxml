@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.details.ConfigurationDetailsView?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.view.configuration.dropdowntextfield.ConfigurationDropdownTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.production.step.configuration.ConfigurationStepView"
+      fx:id="boxConfigurationStep"
+      stylesheets="@/css/main.css, @../../ProductionView.css"
+      styleClass="production-step">
+  <StackPane fx:id="configurationStepState" styleClass="production-step-state, input-icon-state">
+    <BdIconView id="configurationStepStateIcon"/>
+  </StackPane>
+  <VBox fx:id="boxConfigurationArea" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+    <HBox styleClass="production-step">
+      <ConfigurationDropdownTextField fx:id="drpConfiguration" styleClass="production-step-control"/>
+      <BdText fx:id="txtConfigurationStepInstruction"
+              styleClass="production-step-instruction, bd-font-weight--light"/>
+    </HBox>
+    <VBox fx:id="boxConfigurationDetails" styleClass="bd-font-size--16" spacing="10.0">
+      <padding>
+        <Insets bottom="10.0" top="10.0"/>
+      </padding>
+      <BdText fx:id="txtConfigurationDetailsName" styleClass="configuration-details-name, bd-font-weight--bold"/>
+      <ConfigurationDetailsView fx:id="configurationDetailsView" alignment="TOP_LEFT"
+                                styleClass="configuration-details-view"/>
+    </VBox>
+  </VBox>
+</HBox>

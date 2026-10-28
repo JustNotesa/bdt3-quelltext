@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2022 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BdScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+              hbarPolicy="NEVER" styleClass="bd-bg--secondary" stylesheets="@ActionBar.css"
+              fx:controller="com.bosch.ebike.diagnostic.bdp.ui.common.control.actionbar.ActionBarView">
+  <VBox fx:id="lstContent" spacing="10.0">
+    <StackPane fx:id="panServiceInterval"/>
+    <VBox fx:id="lstDynamicContent" spacing="10"/>
+    <Separator styleClass="bd-bg--secondary"/>
+    <BdButton fx:id="btnCollapse" styleClass="collapsible-item" backgroundType="SECONDARY"/>
+  </VBox>
+</BdScrollPane>

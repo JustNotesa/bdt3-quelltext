@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.TextFlow?>
+<HBox prefWidth="440.0" spacing="10.0"
+      styleClass="service-partner-view, bd-bg--white" stylesheets="@ServicePartnerView.css, @/css/main.css"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.profile.partner.ServicePartnerView"
+      fx:id="servicePartnerView">
+  <HBox minWidth="140.0" maxWidth="140.0" alignment="CENTER_LEFT">
+    <TextFlow>
+      <BdText fx:id="txtTitle" styleClass="bd-font-weight--bold"/>
+    </TextFlow>
+  </HBox>
+  <TextFlow>
+    <BdText fx:id="txtValue"/>
+  </TextFlow>
+</HBox>

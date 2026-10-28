@@ -1,0 +1,1449 @@
+package com.bosch.ebike.diagnostic.domain.hsm.impl;
+
+import com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbControlService;
+import com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbEventData;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult.ExceptionThrown;
+import com.bosch.ebike.diagnostic.common.common.ErrorResult.Interrupted;
+import com.bosch.ebike.diagnostic.common.common.either.Either;
+import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
+import com.bosch.ebike.diagnostic.common.common.util.ByteUtils;
+import com.bosch.ebike.diagnostic.common.service.AbstractService;
+import com.bosch.ebike.diagnostic.domain.crypto.CertificateVerifier;
+import com.bosch.ebike.diagnostic.domain.crypto.InvalidationIssue;
+import com.bosch.ebike.diagnostic.domain.crypto.ValidationResult;
+import com.bosch.ebike.diagnostic.domain.crypto.CertificateVerifier.KnownRoot;
+import com.bosch.ebike.diagnostic.domain.hsm.Dongle;
+import com.bosch.ebike.diagnostic.domain.hsm.Hsm;
+import com.bosch.ebike.diagnostic.domain.hsm.HsmDriver;
+import com.bosch.ebike.diagnostic.domain.hsm.HsmDriverProvider;
+import com.bosch.ebike.diagnostic.domain.hsm.Session;
+import com.bosch.ebike.diagnostic.domain.hsm.api.HsmService;
+import com.bosch.ebike.diagnostic.domain.securitymodule.api.SecurityModuleRegistry;
+import com.bosch.ebike.diagnostic.domain.securitymodule.api.UpdateableSecurityModule;
+import com.bosch.obc.bes.commons.cvc.CvcDecoder;
+import com.bosch.obc.bes.commons.cvc.CvcEncoder;
+import com.bosch.obc.bes.commons.cvc.model.Bes3Certificate;
+import com.bosch.obc.bes.commons.cvc.model.CertificateRolesAndPermissions;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+import kotlin.Metadata;
+import kotlin.Pair;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jdk7.AutoCloseableKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.text.Charsets;
+import kotlinbruecke.KotlinBruecke;
+import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.flow.FlowKt;
+import kotlinx.coroutines.flow.MutableSharedFlow;
+import kotlinx.coroutines.flow.MutableStateFlow;
+import kotlinx.coroutines.flow.SharedFlow;
+import kotlinx.coroutines.flow.StateFlow;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Singleton
+@Metadata(
+   mv = {1, 7, 1},
+   k = 1,
+   xi = 48,
+   d1 = "\u0000\u00b4\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000 Z2\u00020\u00012\u00020\u0002:\u0001ZB/\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u000e\u0010\u0005\u001a\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u00a2\u0006\u0002\u0010\u000bJ\u0016\u00105\u001a\b\u0012\u0004\u0012\u000202012\u0006\u00106\u001a\u000207H\u0002J\b\u00108\u001a\u00020\u000eH\u0014J\"\u00109\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00100:2\f\u00106\u001a\b\u0012\u0004\u0012\u00020201H\u0002J\"\u0010<\u001a\u0014\u0012\u0004\u0012\u00020;\u0012\n\u0012\b\u0012\u0004\u0012\u000202010:2\u0006\u0010=\u001a\u00020\u0019H\u0002J\u0014\u0010>\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u0002070:H\u0016J\u0010\u0010>\u001a\u0002072\u0006\u0010?\u001a\u000202H\u0002J\u0010\u0010@\u001a\u00020\u00142\u0006\u0010?\u001a\u000202H\u0002J\u0014\u0010A\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u0002020:H\u0016J\u0014\u0010B\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00140:H\u0016J\u0014\u0010C\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00140:H\u0016J\u0014\u0010D\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00190:H\u0016J\u0014\u0010E\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u0002070:H\u0016J\u0014\u0010F\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020G0:H\u0016J\u0014\u0010H\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00100:H\u0016J\u001c\u0010H\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00100:2\u0006\u0010=\u001a\u00020\u0019H\u0002J\u001a\u0010I\u001a\u0014\u0012\u0004\u0012\u00020;\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u0010010:H\u0016J\u0010\u0010(\u001a\u00020\u00142\u0006\u0010?\u001a\u000202H\u0002J\u0010\u0010J\u001a\u00020\u00192\u0006\u0010?\u001a\u000202H\u0002J\u0010\u0010K\u001a\u0004\u0018\u0001072\u0006\u0010?\u001a\u000202J\u0014\u0010L\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00190:H\u0016J\u0014\u0010M\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u00190:H\u0002J\u0014\u0010N\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020O0:H\u0016J\u0010\u0010P\u001a\u00020\u000e2\u0006\u0010Q\u001a\u00020RH\u0002J\b\u0010S\u001a\u00020\u000eH\u0002J/\u0010T\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020\u000e0:2\u0006\u0010=\u001a\u00020\u00192\f\u00106\u001a\b\u0012\u0004\u0012\u00020201H\u0000\u00a2\u0006\u0002\bUJ\b\u0010V\u001a\u00020\u000eH\u0002J\u0014\u0010W\u001a\u000e\u0012\u0004\u0012\u00020;\u0012\u0004\u0012\u00020X0:H\u0016J\b\u0010Y\u001a\u00020XH\u0002R\u0014\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\rX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\rX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0013X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0014\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\u0013X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00100\u0013X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u0016\u0010\u0018\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00190\u0013X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001a\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u000e0\u001b8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001a\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00100\u001b8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b!\u0010\u001dR\u001a\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00100\u001b8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b#\u0010\u001dR\u0016\u0010\u0005\u001a\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0006X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001c\u0010&\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140'8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b(\u0010)R\u0017\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00160'8F\u00a2\u0006\u0006\u001a\u0004\b*\u0010)R\u001c\u0010+\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00100'8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b,\u0010)R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004\u00a2\u0006\u0002\n\u0000R\u001c\u0010-\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00190'8VX\u0096\u0004\u00a2\u0006\u0006\u001a\u0004\b.\u0010)R#\u0010/\u001a\u0014\u0012\u0004\u0012\u00020\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002020100\u00a2\u0006\b\n\u0000\u001a\u0004\b3\u00104R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006[",
+   d2 = {
+         "Lcom/bosch/ebike/diagnostic/domain/hsm/impl/HsmServiceImpl;",
+         "Lcom/bosch/ebike/diagnostic/common/service/AbstractService;",
+         "Lcom/bosch/ebike/diagnostic/domain/hsm/api/HsmService;",
+         "usb",
+         "Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/api/UsbControlService;",
+         "driverProvider",
+         "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriverProvider;",
+         "certificateVerifier",
+         "Lcom/bosch/ebike/diagnostic/domain/crypto/CertificateVerifier;",
+         "securityModuleRegistry",
+         "Lcom/bosch/ebike/diagnostic/domain/securitymodule/api/SecurityModuleRegistry;",
+         "(Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/api/UsbControlService;Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriverProvider;Lcom/bosch/ebike/diagnostic/domain/crypto/CertificateVerifier;Lcom/bosch/ebike/diagnostic/domain/securitymodule/api/SecurityModuleRegistry;)V",
+         "_clearDongles",
+         "Lkotlinx/coroutines/flow/MutableSharedFlow;",
+         "",
+         "_dongleAdded",
+         "Lcom/bosch/ebike/diagnostic/domain/hsm/Dongle;",
+         "_dongleRemoved",
+         "_expirationDate",
+         "Lkotlinx/coroutines/flow/MutableStateFlow;",
+         "Ljava/time/ZonedDateTime;",
+         "_isAvailable",
+         "",
+         "_role",
+         "_serialNumber",
+         "",
+         "clearDongles",
+         "Lkotlinx/coroutines/flow/SharedFlow;",
+         "getClearDongles",
+         "()Lkotlinx/coroutines/flow/SharedFlow;",
+         "decoder",
+         "Lcom/bosch/obc/bes/commons/cvc/CvcDecoder;",
+         "dongleAdded",
+         "getDongleAdded",
+         "dongleRemoved",
+         "getDongleRemoved",
+         "encoder",
+         "Lcom/bosch/obc/bes/commons/cvc/CvcEncoder;",
+         "expirationDate",
+         "Lkotlinx/coroutines/flow/StateFlow;",
+         "getExpirationDate",
+         "()Lkotlinx/coroutines/flow/StateFlow;",
+         "isAvailable",
+         "role",
+         "getRole",
+         "serialNumber",
+         "getSerialNumber",
+         "serialToDongleCache",
+         "",
+         "",
+         "Lcom/bosch/obc/bes/commons/cvc/model/Bes3Certificate;",
+         "getSerialToDongleCache",
+         "()Ljava/util/Map;",
+         "decodeChain",
+         "certificateChain",
+         "",
+         "doInit",
+         "dongleFromCertificateChain",
+         "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+         "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+         "getCertificateChain",
+         "sn",
+         "getCertificateSerialNumber",
+         "certificate",
+         "getCreationDate",
+         "getCurrentDongleCertificate",
+         "getDongleCreationDate",
+         "getDongleExpirationDate",
+         "getDongleOwnerId",
+         "getDonglePermissionList",
+         "getDongleRoot",
+         "Lcom/bosch/ebike/diagnostic/domain/crypto/CertificateVerifier$KnownRoot;",
+         "getDongleType",
+         "getDongles",
+         "getOwnerId",
+         "getPermissionList",
+         "getSerialNumber1",
+         "getSingularDongle",
+         "getUpdateableSm",
+         "Lcom/bosch/ebike/diagnostic/domain/securitymodule/api/UpdateableSecurityModule;",
+         "handleUsbEvent",
+         "e",
+         "Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/api/UsbEventData;",
+         "initDongles",
+         "replaceDongleCacheEntry",
+         "replaceDongleCacheEntry$eds_domain_hsm",
+         "updateDataPoints",
+         "validateCertificate",
+         "Lcom/bosch/ebike/diagnostic/domain/crypto/ValidationResult;",
+         "validateCurrentCertificateChain",
+         "Companion",
+         "eds-domain-hsm"
+   }
+)
+public final class HsmServiceImpl extends AbstractService implements HsmService {
+   @NotNull
+   public static final HsmServiceImpl.Companion Companion = new HsmServiceImpl.Companion(null);
+   @NotNull
+   private final UsbControlService usb;
+   @NotNull
+   private final HsmDriverProvider<?, ?> driverProvider;
+   @NotNull
+   private final CertificateVerifier certificateVerifier;
+   @NotNull
+   private final SecurityModuleRegistry securityModuleRegistry;
+   @NotNull
+   private final CvcDecoder decoder;
+   @NotNull
+   private final CvcEncoder encoder;
+   @NotNull
+   private final Map<String, List<Bes3Certificate>> serialToDongleCache;
+   @NotNull
+   private final MutableStateFlow<Boolean> _isAvailable;
+   @NotNull
+   private final MutableStateFlow<Dongle> _role;
+   @NotNull
+   private final MutableStateFlow<String> _serialNumber;
+   @NotNull
+   private final MutableStateFlow<ZonedDateTime> _expirationDate;
+   @NotNull
+   private final MutableSharedFlow<Dongle> _dongleAdded;
+   @NotNull
+   private final MutableSharedFlow<Dongle> _dongleRemoved;
+   @NotNull
+   private final MutableSharedFlow<Unit> _clearDongles;
+   private static final Logger LOGGER = LoggerFactory.getLogger(HsmServiceImpl.class);
+
+   @Inject
+   public HsmServiceImpl(
+      @NotNull UsbControlService usb,
+      @NotNull HsmDriverProvider<?, ?> driverProvider,
+      @NotNull CertificateVerifier certificateVerifier,
+      @NotNull SecurityModuleRegistry securityModuleRegistry
+   ) {
+      super(CollectionsKt.listOf(usb));
+      Intrinsics.checkNotNullParameter(usb, "usb");
+      Intrinsics.checkNotNullParameter(driverProvider, "driverProvider");
+      Intrinsics.checkNotNullParameter(certificateVerifier, "certificateVerifier");
+      Intrinsics.checkNotNullParameter(securityModuleRegistry, "securityModuleRegistry");
+      this.usb = usb;
+      this.driverProvider = driverProvider;
+      this.certificateVerifier = certificateVerifier;
+      this.securityModuleRegistry = securityModuleRegistry;
+      this.decoder = new CvcDecoder();
+      this.encoder = new CvcEncoder();
+      this.serialToDongleCache = new LinkedHashMap<>();
+      this._isAvailable = AbstractService.Companion.state(false);
+      this._role = AbstractService.Companion.state();
+      this._serialNumber = AbstractService.Companion.state();
+      this._expirationDate = AbstractService.Companion.state();
+      this._dongleAdded = AbstractService.Companion.event();
+      this._dongleRemoved = AbstractService.Companion.event();
+      this._clearDongles = AbstractService.Companion.event();
+   }
+
+   @NotNull
+   public final Map<String, List<Bes3Certificate>> getSerialToDongleCache() {
+      return this.serialToDongleCache;
+   }
+
+   @NotNull
+   public final StateFlow<Boolean> isAvailable() {
+      return FlowKt.asStateFlow(this._isAvailable);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<Dongle> getRole() {
+      return FlowKt.asStateFlow(this._role);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<String> getSerialNumber() {
+      return FlowKt.asStateFlow(this._serialNumber);
+   }
+
+   @NotNull
+   @Override
+   public StateFlow<ZonedDateTime> getExpirationDate() {
+      return FlowKt.asStateFlow(this._expirationDate);
+   }
+
+   @NotNull
+   @Override
+   public SharedFlow<Dongle> getDongleAdded() {
+      return FlowKt.asSharedFlow(this._dongleAdded);
+   }
+
+   @NotNull
+   @Override
+   public SharedFlow<Dongle> getDongleRemoved() {
+      return FlowKt.asSharedFlow(this._dongleRemoved);
+   }
+
+   @NotNull
+   @Override
+   public SharedFlow<Unit> getClearDongles() {
+      return FlowKt.asSharedFlow(this._clearDongles);
+   }
+
+   @Override
+   protected void doInit() {
+      this.securityModuleRegistry.addSecurityModuleModule(new HsmSecurityModuleModule(this, this.driverProvider, this.isAvailable(), 0, 8, null));
+      FlowKt.launchIn(FlowKt.onEach(this.usb.getUsbEvent(), new HsmServiceImpl.doInit$1(this, null)), this.getScope());
+      this.updateDataPoints();
+      this.initDongles();
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, Dongle> getDongleType() {
+      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getDongleType$lambda$0);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026ng -> getDongleType(sn) }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, KnownRoot> getDongleRoot() {
+      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getDongleRoot$lambda$1).andThen(HsmServiceImpl::getDongleRoot$lambda$2);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026certificateChain)\n      }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, ZonedDateTime> getDongleExpirationDate() {
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleExpirationDate$lambda$3);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, byte[]> getCertificateSerialNumber() {
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getCertificateSerialNumber$lambda$4);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026Number(certificate)\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, ZonedDateTime> getDongleCreationDate() {
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleCreationDate$lambda$5);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, byte[]> getDonglePermissionList() {
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDonglePermissionList$lambda$6);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026e) ?: byteArrayOf()\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, String> getDongleOwnerId() {
+      Either var10000 = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::getDongleOwnerId$lambda$7);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026wnerId(certificate)\n    }");
+      return var10000;
+   }
+
+   private final String getOwnerId(Bes3Certificate certificate) {
+      byte[] ownerId = certificate.getBody().getOwnerId();
+      return new String(ownerId, Charsets.UTF_8);
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, ValidationResult> validateCertificate() {
+      AbstractService this_$iv = this;
+      int $i$f$safeWrap = 0;
+      int $i$f$safe = 0;
+
+      Either var7;
+      try {
+         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
+         int $i$a$$safeWrap$HsmServiceImpl$validateCertificate$1 = 0;
+         Either var12 = Either.right(this.validateCurrentCertificateChain());
+         Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
+         var7 = var12;
+      } catch (InterruptedException e$iv$iv) {
+         Thread.currentThread().interrupt();
+         String msg$iv$iv = "call was interrupted";
+         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+         Either var11 = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         var7 = var11;
+      } catch (Throwable e$iv$iv) {
+         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         var7 = var10000;
+      }
+
+      return var7;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, List<Dongle>> getDongles() {
+      Either var10000 = this.usb.getUsbSerialNumbers((short)4176, (short)48).andThen(HsmServiceImpl::getDongles$lambda$10);
+      Intrinsics.checkNotNullExpressionValue(var10000, "usb.getUsbSerialNumbers(\u2026istCollectDirect())\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, UpdateableSecurityModule> getUpdateableSm() {
+      Either var10000 = this.getSingularDongle().andThen(HsmServiceImpl::getUpdateableSm$lambda$12);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026teSession))\n      }\n    }");
+      return var10000;
+   }
+
+   @NotNull
+   public final Either<ErrorResult, Unit> replaceDongleCacheEntry$eds_domain_hsm(@NotNull String sn, @NotNull List<Bes3Certificate> certificateChain) {
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
+      AbstractService this_$iv = this;
+      int $i$f$safeWrap = 0;
+      int $i$f$safe = 0;
+
+      Either var9;
+      try {
+         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
+         int $i$a$$safeWrap$HsmServiceImpl$replaceDongleCacheEntry$1 = 0;
+         this.serialToDongleCache.replace(sn, certificateChain);
+         this.updateDataPoints();
+         Either var14 = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(var14, "right(actual())");
+         var9 = var14;
+      } catch (InterruptedException e$iv$iv) {
+         Thread.currentThread().interrupt();
+         String msg$iv$iv = "call was interrupted";
+         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
+         Either var13 = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(var13, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         var9 = var13;
+      } catch (Throwable e$iv$iv) {
+         AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
+         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         var9 = var10000;
+      }
+
+      return var9;
+   }
+
+   @NotNull
+   @Override
+   public synchronized Either<ErrorResult, String> getSerialNumber1() {
+      Either var10000 = this.driverProvider.get(null).andThen(HsmServiceImpl::getSerialNumber1$lambda$14);
+      Intrinsics.checkNotNullExpressionValue(var10000, "driverProvider.get(null)\u2026en d.deviceInfoSerial } }");
+      return var10000;
+   }
+
+   private final synchronized ValidationResult validateCurrentCertificateChain() {
+      Either chain = this.getSingularDongle().andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$15);
+      Either deviceCert = chain.mapRight(HsmServiceImpl::validateCurrentCertificateChain$lambda$16);
+      Either validationResult = chain.andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$17)
+         .and(
+            deviceCert.and(this.driverProvider.get(null).andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$18))
+               .andThen(HsmServiceImpl::validateCurrentCertificateChain$lambda$20)
+         );
+      ValidationResult var10000;
+      if (validationResult.isRight()) {
+         var10000 = ValidationResult.VALID;
+      } else {
+         ErrorResult cause = (ErrorResult)validationResult.getLeft();
+         if (cause instanceof InvalidationIssue) {
+            var10000 = ((InvalidationIssue)cause).getCause();
+         } else {
+            EitherUtils.log(LOGGER, cause);
+            var10000 = ValidationResult.INVALID;
+         }
+      }
+
+      return var10000;
+   }
+
+   @Nullable
+   public final byte[] getPermissionList(@NotNull Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      CertificateRolesAndPermissions rolesAndPermissions = certificate.getBody().getRolesAndPermissions();
+      return rolesAndPermissions != null ? rolesAndPermissions.getPermissionList() : null;
+   }
+
+   private final ZonedDateTime getCreationDate(Bes3Certificate certificate) {
+      LocalDate localDate = certificate.getBody().getCreationDay();
+      ZonedDateTime var10000 = localDate.atStartOfDay(ZoneOffset.UTC);
+      Intrinsics.checkNotNullExpressionValue(var10000, "localDate.atStartOfDay(ZoneOffset.UTC)");
+      return var10000;
+   }
+
+   private final List<Bes3Certificate> decodeChain(byte[] certificateChain) {
+      return this.decoder.decodeList(certificateChain);
+   }
+
+   private final byte[] getCertificateSerialNumber(Bes3Certificate certificate) {
+      return certificate.getBody().getSerialNumber();
+   }
+
+   private final void handleUsbEvent(UsbEventData e) {
+      if (e.getUsbDevice().getPid() == 48 && e.getUsbDevice().getVid() == 4176) {
+         LOGGER.info("HSM connection state change: '{}'", e);
+         Dongle dongleType = null;
+         if (e.getEventType().getValue()) {
+            String var10001 = e.getUsbDevice().getSerialNumber();
+            Intrinsics.checkNotNullExpressionValue(var10001, "e.usbDevice.serialNumber");
+            dongleType = this.getDongleType(var10001).orElse(null);
+         } else {
+            if (e.getUsbDevice().getSerialNumber() == null) {
+               KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$2(this, null), 1, null);
+               return;
+            }
+
+            String var4 = e.getUsbDevice().getSerialNumber();
+            Intrinsics.checkNotNullExpressionValue(var4, "e.usbDevice.serialNumber");
+            dongleType = this.getDongleType(var4).orElse(null);
+            if (dongleType == null) {
+               KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$1(this, null), 1, null);
+               return;
+            }
+
+            this.serialToDongleCache.remove(e.getUsbDevice().getSerialNumber());
+         }
+
+         if (dongleType != null) {
+            if (e.getEventType().getValue()) {
+               KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$3(this, dongleType, null), 1, null);
+            } else {
+               KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$4(this, dongleType, null), 1, null);
+            }
+         }
+
+         this.updateDataPoints();
+      }
+   }
+
+   private final Either<ErrorResult, String> getSingularDongle() {
+      List dongles = this.usb
+         .getUsbSerialNumbers((short)4176, (short)48)
+         .observeLeft(EitherUtils.log(LOGGER, "Error getting serial numbers from USB"))
+         .orElse(Stream.of())
+         .toList();
+      Either var10000;
+      if (dongles.size() < 1) {
+         var10000 = Either.left(Hsm.Errors.NoDongle.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Hsm.Errors.NoDongle)\n    }");
+      } else if (dongles.size() > 1) {
+         var10000 = Either.left(Hsm.Errors.MultipleDongles.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Hsm.\u2026rs.MultipleDongles)\n    }");
+      } else {
+         Either var2 = Either.right(dongles.get(0));
+         Intrinsics.checkNotNullExpressionValue(var2, "{\n      Either.right(dongles[0])\n    }");
+         var10000 = var2;
+      }
+
+      return var10000;
+   }
+
+   private final void updateDataPoints() {
+      Either dongle = this.getSingularDongle();
+      Dongle role = (Dongle)dongle.andThen(HsmServiceImpl::updateDataPoints$lambda$21).orElse(null);
+      this._role.setValue(role);
+      this._isAvailable.setValue(role != null);
+      String serialNumber = this.getSerialNumber1().orElse(null);
+      this._serialNumber.setValue(serialNumber);
+      ZonedDateTime expirationDate = this.getCurrentDongleCertificate().mapRight(HsmServiceImpl::updateDataPoints$lambda$22).orElse(null);
+      this._expirationDate.setValue(expirationDate);
+   }
+
+   @NotNull
+   @Override
+   public Either<ErrorResult, Bes3Certificate> getCurrentDongleCertificate() {
+      Either var10000 = this.getSingularDongle()
+         .andThen(HsmServiceImpl::getCurrentDongleCertificate$lambda$23)
+         .mapRight(HsmServiceImpl::getCurrentDongleCertificate$lambda$24);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026e> -> cvc[cvc.size - 1] }");
+      return var10000;
+   }
+
+   private final void initDongles() {
+      KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.initDongles$1(this, null), 1, null);
+   }
+
+   private final Either<ErrorResult, Dongle> getDongleType(String sn) {
+      Either var10000 = this.getCertificateChain(sn).andThen(HsmServiceImpl::getDongleType$lambda$25);
+      Intrinsics.checkNotNullExpressionValue(var10000, "getCertificateChain(sn).\u2026n(certificateChain)\n    }");
+      return var10000;
+   }
+
+   private final synchronized Either<ErrorResult, List<Bes3Certificate>> getCertificateChain(String sn) {
+      List cachedResult = this.serialToDongleCache.get(sn);
+      if (cachedResult != null) {
+         Either var10000 = Either.right(cachedResult);
+         Intrinsics.checkNotNullExpressionValue(var10000, "right(cachedResult)");
+         return var10000;
+      } else {
+         Either liveResult = this.driverProvider
+            .get(sn)
+            .andThen(HsmServiceImpl::getCertificateChain$lambda$26)
+            .mapRight(HsmServiceImpl::getCertificateChain$lambda$27);
+         liveResult.handle(EitherUtils.log(LOGGER, "Error fetching certificate chain from HSM"), HsmServiceImpl::getCertificateChain$lambda$28);
+         Intrinsics.checkNotNullExpressionValue(liveResult, "liveResult");
+         return liveResult;
+      }
+   }
+
+   private final Either<ErrorResult, Dongle> dongleFromCertificateChain(List<Bes3Certificate> certificateChain) {
+      Bes3Certificate oemCertificate = (Bes3Certificate)certificateChain.get(certificateChain.size() - 1);
+      byte[] ownerId = oemCertificate.getBody().getOwnerId();
+      if (ownerId.length == 0) {
+         Either var6 = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(var6, "left(Hsm.Errors.InvalidCertificate)");
+         return var6;
+      } else {
+         LOGGER.info("Certificate expires at: {}", ByteUtils.lazyString(HsmServiceImpl::dongleFromCertificateChain$lambda$29));
+         if (ownerId[0] == (byte)79) {
+            Either var5 = Either.right(Dongle.OEM);
+            Intrinsics.checkNotNullExpressionValue(var5, "right(Dongle.OEM)");
+            return var5;
+         } else if (ownerId[0] == (byte)83) {
+            Either var4 = Either.right(Dongle.SP);
+            Intrinsics.checkNotNullExpressionValue(var4, "right(Dongle.SP)");
+            return var4;
+         } else {
+            Either var10000 = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(var10000, "left(Hsm.Errors.InvalidCertificate)");
+            return var10000;
+         }
+      }
+   }
+
+   private final ZonedDateTime getExpirationDate(Bes3Certificate certificate) {
+      LocalDate localDate = certificate.getBody().getExpirationDay();
+      ZonedDateTime var10000 = localDate.atStartOfDay(ZoneOffset.UTC);
+      Intrinsics.checkNotNullExpressionValue(var10000, "localDate.atStartOfDay(ZoneOffset.UTC)");
+      return var10000;
+   }
+
+   private static final Either getDongleType$lambda$0(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getDongleType(sn);
+   }
+
+   private static final Either getDongleRoot$lambda$1(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getCertificateChain(sn);
+   }
+
+   private static final Either getDongleRoot$lambda$2(HsmServiceImpl this$0, List certificateChain) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
+      return this$0.certificateVerifier.validateCertificateChain(certificateChain);
+   }
+
+   private static final ZonedDateTime getDongleExpirationDate$lambda$3(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      return this$0.getExpirationDate(certificate);
+   }
+
+   private static final byte[] getCertificateSerialNumber$lambda$4(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      return this$0.getCertificateSerialNumber(certificate);
+   }
+
+   private static final ZonedDateTime getDongleCreationDate$lambda$5(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      return this$0.getCreationDate(certificate);
+   }
+
+   private static final byte[] getDonglePermissionList$lambda$6(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      byte[] var10000 = this$0.getPermissionList(certificate);
+      if (var10000 == null) {
+         var10000 = new byte[0];
+      }
+
+      return var10000;
+   }
+
+   private static final String getDongleOwnerId$lambda$7(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      return this$0.getOwnerId(certificate);
+   }
+
+   private static final Either getDongles$lambda$10$lambda$9(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getDongleType(sn);
+   }
+
+   private static final Either getDongles$lambda$10(HsmServiceImpl this$0, Stream result) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(result, "result");
+      return result.map(HsmServiceImpl::getDongles$lambda$10$lambda$9).collect(EitherUtils.listCollectDirect());
+   }
+
+   private static final UpdateableSecurityModule getUpdateableSm$lambda$12$lambda$11(Function1 $tmp0, Object p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (UpdateableSecurityModule)$tmp0.invoke(p0);
+   }
+
+   private static final Either getUpdateableSm$lambda$12(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Either var10000 = this$0.driverProvider.get(sn);
+      Function1 var2 = HsmServiceImpl.getUpdateableSm$1$1.INSTANCE;
+      return var10000.<Object>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(var2)).mapRight(HsmServiceImpl::getUpdateableSm$lambda$12$lambda$11);
+   }
+
+   private static final Either getSerialNumber1$lambda$14(Function1 $tmp0, Object p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (Either)$tmp0.invoke(p0);
+   }
+
+   private static final Either validateCurrentCertificateChain$lambda$15(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getCertificateChain(sn);
+   }
+
+   private static final Bes3Certificate validateCurrentCertificateChain$lambda$16(List c) {
+      Intrinsics.checkNotNullExpressionValue(c, "c");
+      return CollectionsKt.last(c);
+   }
+
+   private static final Either validateCurrentCertificateChain$lambda$17(HsmServiceImpl this$0, List certificateChain) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      return this$0.certificateVerifier.validateCertificateChain(certificateChain);
+   }
+
+   private static final Either validateCurrentCertificateChain$lambda$18(Function1 $tmp0, Object p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (Either)$tmp0.invoke(p0);
+   }
+
+   private static final Either validateCurrentCertificateChain$lambda$20(HsmServiceImpl this$0, Pair var1) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Bes3Certificate certificate = (Bes3Certificate)var1.component1();
+      HsmDriver.WithSession session = (HsmDriver.WithSession)var1.component2();
+      var var4 = session;
+      Throwable var5 = null;
+
+      try {
+         HsmDriver.WithSession it = var4;
+         int $i$a$$use$HsmServiceImpl$validateCurrentCertificateChain$validationResult$3$1 = 0;
+         return this$0.certificateVerifier.validateCertificateAgainstDevice(certificate, session);
+      } catch (Throwable var11) {
+         var5 = var11;
+         throw var11;
+      } finally {
+         AutoCloseableKt.closeFinally(var4, var5);
+      }
+   }
+
+   private static final Either updateDataPoints$lambda$21(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getDongleType(sn);
+   }
+
+   private static final ZonedDateTime updateDataPoints$lambda$22(HsmServiceImpl this$0, Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificate, "certificate");
+      return this$0.getExpirationDate(certificate);
+   }
+
+   private static final Either getCurrentDongleCertificate$lambda$23(HsmServiceImpl this$0, String sn) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(sn, "sn");
+      return this$0.getCertificateChain(sn);
+   }
+
+   private static final Bes3Certificate getCurrentDongleCertificate$lambda$24(List cvc) {
+      Intrinsics.checkNotNullParameter(cvc, "cvc");
+      return (Bes3Certificate)cvc.get(cvc.size() - 1);
+   }
+
+   private static final Either getDongleType$lambda$25(HsmServiceImpl this$0, List certificateChain) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
+      return this$0.dongleFromCertificateChain(certificateChain);
+   }
+
+   private static final Either getCertificateChain$lambda$26(Function1 $tmp0, Object p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (Either)$tmp0.invoke(p0);
+   }
+
+   private static final List getCertificateChain$lambda$27(HsmServiceImpl this$0, byte[] certificateChain) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
+      return this$0.decodeChain(certificateChain);
+   }
+
+   private static final void getCertificateChain$lambda$28(HsmServiceImpl this$0, String $sn, List it) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($sn, "$sn");
+      Map var10000 = this$0.serialToDongleCache;
+      Intrinsics.checkNotNullExpressionValue(it, "it");
+      var10000.put($sn, it);
+   }
+
+   private static final String dongleFromCertificateChain$lambda$29(HsmServiceImpl this$0, Bes3Certificate $oemCertificate) {
+      Intrinsics.checkNotNullParameter(this$0, "this$0");
+      Intrinsics.checkNotNullParameter($oemCertificate, "$oemCertificate");
+      return this$0.getExpirationDate($oemCertificate).toString();
+   }
+
+   public static final void access$handleUsbEvent(HsmServiceImpl $this, UsbEventData e) {
+      $this.handleUsbEvent(e);
+   }
+
+   public static final MutableSharedFlow access$get_clearDongles$p(HsmServiceImpl $this) {
+      return $this._clearDongles;
+   }
+
+   public static final MutableSharedFlow access$get_dongleAdded$p(HsmServiceImpl $this) {
+      return $this._dongleAdded;
+   }
+
+   public static final MutableSharedFlow access$get_dongleRemoved$p(HsmServiceImpl $this) {
+      return $this._dongleRemoved;
+   }
+
+   public static final CvcDecoder access$getDecoder$p(HsmServiceImpl $this) {
+      return $this.decoder;
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 1,
+      xi = 48,
+      d1 = "\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002R\u0016\u0010\u0003\u001a\n \u0005*\u0004\u0018\u00010\u00040\u0004X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0006",
+      d2 = {
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/impl/HsmServiceImpl$Companion;",
+            "",
+            "()V",
+            "LOGGER",
+            "Lorg/slf4j/Logger;",
+            "kotlin.jvm.PlatformType",
+            "eds-domain-hsm"
+      }
+   )
+   public static final class Companion {
+      private Companion() {
+      }
+
+      public Companion(DefaultConstructorMarker $constructor_marker) {
+         this();
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = {},
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$doInit$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u008a@",
+      d2 = {"<anonymous>", "", "it", "Lcom/bosch/ebike/diagnostic/base/domain/communication/usb/api/UsbEventData;"}
+   )
+   static final class doInit$1 extends SuspendLambda implements Function2<UsbEventData, Continuation<? super Unit>, Object> {
+      int label;
+      Object L$0;
+      final HsmServiceImpl this$0;
+
+      doInit$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.doInit$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               UsbEventData it = (UsbEventData)this.L$0;
+               HsmServiceImpl.access$handleUsbEvent(this.this$0, it);
+               return Unit.INSTANCE;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         HsmServiceImpl.doInit$1 var3 = new HsmServiceImpl.doInit$1(this.this$0, $completion);
+         var3.L$0 = value;
+         return var3;
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull UsbEventData p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.doInit$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001aB\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004 \u0003* \u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00010\u00012\u0016\u0010\u0005\u001a\u0012\u0012\u0002\b\u0003 \u0003*\b\u0012\u0002\b\u0003\u0018\u00010\u00060\u0006H\n\u00a2\u0006\u0002\b\u0007",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+            "kotlin.jvm.PlatformType",
+            "",
+            "driver",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+            "invoke"
+      }
+   )
+   static final class getCertificateChain$liveResult$1 extends Lambda implements Function1<HsmDriver<?>, Either<ErrorResult, byte[]>> {
+      public static final HsmServiceImpl.getCertificateChain$liveResult$1 INSTANCE = new HsmServiceImpl.getCertificateChain$liveResult$1();
+
+      getCertificateChain$liveResult$1() {
+         super(1);
+      }
+
+      public final Either<ErrorResult, byte[]> invoke(HsmDriver<?> driver) {
+         var var2 = driver;
+         Throwable var3 = null;
+
+         try {
+            HsmDriver it = var2;
+            int $i$a$$use$HsmServiceImpl$getCertificateChain$liveResult$1$1 = 0;
+            return driver.withBaseSession().andThen(HsmServiceImpl.getCertificateChain$liveResult$1::invoke$lambda$1$lambda$0);
+         } catch (Throwable var8) {
+            var3 = var8;
+            throw var8;
+         } finally {
+            AutoCloseableKt.closeFinally(var2, var3);
+         }
+      }
+
+      private static final Either invoke$lambda$1$lambda$0(Function1 $tmp0, Object p0) {
+         Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+         return (Either<ErrorResult, byte[]>)$tmp0.invoke(p0);
+      }
+
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 3,
+         xi = 48,
+         d1 = "\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001aB\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004 \u0003* \u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00010\u000126\u0010\u0005\u001a2 \u0003*\u0018\u0018\u00010\u0006R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\b0\b0\u00070\u0006R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\b0\b0\u0007H\n\u00a2\u0006\u0002\b\t",
+         d2 = {
+               "<anonymous>",
+               "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+               "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+               "kotlin.jvm.PlatformType",
+               "",
+               "it",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver$WithSession;",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/Session;",
+               "invoke"
+         }
+      )
+      static final class $1$1 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, Either<ErrorResult, byte[]>> {
+         public static final HsmServiceImpl.getCertificateChain$liveResult$1.$1$1 INSTANCE = new HsmServiceImpl.getCertificateChain$liveResult$1.$1$1();
+
+         $1$1() {
+            super(1);
+         }
+
+         public final Either<ErrorResult, byte[]> invoke(HsmDriver<? extends Session>.WithSession it) {
+            return it.getCertificateChain();
+         }
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001aB\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004 \u0003* \u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00010\u00012\u0016\u0010\u0005\u001a\u0012\u0012\u0002\b\u0003 \u0003*\b\u0012\u0002\b\u0003\u0018\u00010\u00060\u0006H\n\u00a2\u0006\u0002\b\u0007",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+            "kotlin.jvm.PlatformType",
+            "",
+            "d",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+            "invoke"
+      }
+   )
+   static final class getSerialNumber1$1 extends Lambda implements Function1<HsmDriver<?>, Either<ErrorResult, String>> {
+      public static final HsmServiceImpl.getSerialNumber1$1 INSTANCE = new HsmServiceImpl.getSerialNumber1$1();
+
+      getSerialNumber1$1() {
+         super(1);
+      }
+
+      public final Either<ErrorResult, String> invoke(HsmDriver<?> d) {
+         var var2 = d;
+         Throwable var3 = null;
+
+         try {
+            HsmDriver it = var2;
+            int $i$a$$use$HsmServiceImpl$getSerialNumber1$1$1 = 0;
+            return d.getDeviceInfoSerial();
+         } catch (Throwable var9) {
+            var3 = var9;
+            throw var9;
+         } finally {
+            AutoCloseableKt.closeFinally(var2, var3);
+         }
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0096\u0001\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00126\b\u0001\u00122 \u0003*\u0018\u0018\u00010\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u00050\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u0005 \u0003*J\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00126\b\u0001\u00122 \u0003*\u0018\u0018\u00010\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u00050\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u0005\u0018\u00010\u00010\u00012\u0016\u0010\u0007\u001a\u0012\u0012\u0002\b\u0003 \u0003*\b\u0012\u0002\b\u0003\u0018\u00010\u00050\u0005H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+            "kotlin.jvm.PlatformType",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver$WithSession;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/Session;",
+            "it",
+            "invoke"
+      }
+   )
+   static final class getUpdateableSm$1$1
+      extends Lambda
+      implements Function1<HsmDriver<?>, Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession>> {
+      public static final HsmServiceImpl.getUpdateableSm$1$1 INSTANCE = new HsmServiceImpl.getUpdateableSm$1$1();
+
+      getUpdateableSm$1$1() {
+         super(1);
+      }
+
+      public final Either<ErrorResult, ? extends HsmDriver<? extends Session>.WithSession> invoke(HsmDriver<?> it) {
+         return it.withUpdateSession();
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u000126\u0010\u0003\u001a2 \u0002*\u0018\u0018\u00010\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0002*\u0004\u0018\u00010\u00060\u00060\u00050\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0002*\u0004\u0018\u00010\u00060\u00060\u0005H\n\u00a2\u0006\u0002\b\u0007",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/domain/securitymodule/api/UpdateableSecurityModule;",
+            "kotlin.jvm.PlatformType",
+            "updateSession",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver$WithSession;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/Session;",
+            "invoke"
+      }
+   )
+   static final class getUpdateableSm$1$2 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, UpdateableSecurityModule> {
+      final HsmServiceImpl this$0;
+      final String $sn;
+
+      getUpdateableSm$1$2(HsmServiceImpl $receiver, String $sn) {
+         super(1);
+         this.this$0 = $receiver;
+         this.$sn = $sn;
+      }
+
+      public final UpdateableSecurityModule invoke(HsmDriver<? extends Session>.WithSession updateSession) {
+         HsmServiceImpl var10002 = this.this$0;
+         CvcDecoder var10003 = HsmServiceImpl.access$getDecoder$p(this.this$0);
+         String var10004 = this.$sn;
+         Intrinsics.checkNotNullExpressionValue(this.$sn, "sn");
+         Intrinsics.checkNotNullExpressionValue(updateSession, "updateSession");
+         return new HsmUpdateableSecurityModule(var10002, var10003, var10004, updateSession);
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = 231,
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$handleUsbEvent$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class handleUsbEvent$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final HsmServiceImpl this$0;
+
+      handleUsbEvent$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.handleUsbEvent$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit var10001 = Unit.INSTANCE;
+               Continuation var10002 = this;
+               this.label = 1;
+               if (var10000.emit(var10001, var10002) == var2) {
+                  return var2;
+               }
+               break;
+            case 1:
+               ResultKt.throwOnFailure($result);
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new HsmServiceImpl.handleUsbEvent$1(this.this$0, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.handleUsbEvent$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = 236,
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$handleUsbEvent$2"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class handleUsbEvent$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final HsmServiceImpl this$0;
+
+      handleUsbEvent$2(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.handleUsbEvent$2> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit var10001 = Unit.INSTANCE;
+               Continuation var10002 = this;
+               this.label = 1;
+               if (var10000.emit(var10001, var10002) == var2) {
+                  return var2;
+               }
+               break;
+            case 1:
+               ResultKt.throwOnFailure($result);
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new HsmServiceImpl.handleUsbEvent$2(this.this$0, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.handleUsbEvent$2)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = 241,
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$handleUsbEvent$3"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class handleUsbEvent$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final HsmServiceImpl this$0;
+      final Dongle $dongleType;
+
+      handleUsbEvent$3(HsmServiceImpl $receiver, Dongle $dongleType, Continuation<? super HsmServiceImpl.handleUsbEvent$3> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+         this.$dongleType = $dongleType;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               MutableSharedFlow var10000 = HsmServiceImpl.access$get_dongleAdded$p(this.this$0);
+               Dongle var10001 = this.$dongleType;
+               Continuation var10002 = this;
+               this.label = 1;
+               if (var10000.emit(var10001, var10002) == var2) {
+                  return var2;
+               }
+               break;
+            case 1:
+               ResultKt.throwOnFailure($result);
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new HsmServiceImpl.handleUsbEvent$3(this.this$0, this.$dongleType, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.handleUsbEvent$3)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = 243,
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$handleUsbEvent$4"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class handleUsbEvent$4 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final HsmServiceImpl this$0;
+      final Dongle $dongleType;
+
+      handleUsbEvent$4(HsmServiceImpl $receiver, Dongle $dongleType, Continuation<? super HsmServiceImpl.handleUsbEvent$4> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+         this.$dongleType = $dongleType;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               MutableSharedFlow var10000 = HsmServiceImpl.access$get_dongleRemoved$p(this.this$0);
+               Dongle var10001 = this.$dongleType;
+               Continuation var10002 = this;
+               this.label = 1;
+               if (var10000.emit(var10001, var10002) == var2) {
+                  return var2;
+               }
+               break;
+            case 1:
+               ResultKt.throwOnFailure($result);
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new HsmServiceImpl.handleUsbEvent$4(this.this$0, this.$dongleType, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.handleUsbEvent$4)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @DebugMetadata(
+      f = "HsmServiceImpl.kt",
+      l = 283,
+      i = {},
+      s = {},
+      n = {},
+      m = "invokeSuspend",
+      c = "com.bosch.ebike.diagnostic.domain.hsm.impl.HsmServiceImpl$initDongles$1"
+   )
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u008a@",
+      d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}
+   )
+   static final class initDongles$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+      int label;
+      final HsmServiceImpl this$0;
+
+      initDongles$1(HsmServiceImpl $receiver, Continuation<? super HsmServiceImpl.initDongles$1> $completion) {
+         super(2, $completion);
+         this.this$0 = $receiver;
+      }
+
+      @Nullable
+      @Override
+      public final Object invokeSuspend(@NotNull Object $result) {
+         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         switch (this.label) {
+            case 0:
+               ResultKt.throwOnFailure($result);
+               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit var10001 = Unit.INSTANCE;
+               Continuation var10002 = this;
+               this.label = 1;
+               if (var10000.emit(var10001, var10002) == var2) {
+                  return var2;
+               }
+               break;
+            case 1:
+               ResultKt.throwOnFailure($result);
+               break;
+            default:
+               throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+         }
+
+         return Unit.INSTANCE;
+      }
+
+      @NotNull
+      @Override
+      public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
+         return new HsmServiceImpl.initDongles$1(this.this$0, $completion);
+      }
+
+      @Nullable
+      public final Object invoke(@NotNull CoroutineScope p1, @Nullable Continuation<? super Unit> p2) {
+         return ((HsmServiceImpl.initDongles$1)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
+      }
+   }
+
+   @Metadata(
+      mv = {1, 7, 1},
+      k = 3,
+      xi = 48,
+      d1 = "\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u0092\u0001\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00124\u00122 \u0003*\u0018\u0018\u00010\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u00050\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u0005 \u0003*H\u0012\f\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u00124\u00122 \u0003*\u0018\u0018\u00010\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u00050\u0004R\u0012\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00060\u00060\u0005\u0018\u00010\u00010\u00012\u0016\u0010\u0007\u001a\u0012\u0012\u0002\b\u0003 \u0003*\b\u0012\u0002\b\u0003\u0018\u00010\u00050\u0005H\n\u00a2\u0006\u0002\b\b",
+      d2 = {
+            "<anonymous>",
+            "Lcom/bosch/ebike/diagnostic/common/common/either/Either;",
+            "Lcom/bosch/ebike/diagnostic/common/common/ErrorResult;",
+            "kotlin.jvm.PlatformType",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver$WithSession;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+            "Lcom/bosch/ebike/diagnostic/domain/hsm/Session;",
+            "it",
+            "invoke"
+      }
+   )
+   static final class validateCurrentCertificateChain$validationResult$2
+      extends Lambda
+      implements Function1<HsmDriver<?>, Either<ErrorResult, HsmDriver<? extends Session>.WithSession>> {
+      public static final HsmServiceImpl.validateCurrentCertificateChain$validationResult$2 INSTANCE = new HsmServiceImpl.validateCurrentCertificateChain$validationResult$2();
+
+      validateCurrentCertificateChain$validationResult$2() {
+         super(1);
+      }
+
+      public final Either<ErrorResult, HsmDriver<? extends Session>.WithSession> invoke(HsmDriver<?> it) {
+         return it.withBaseSession().mapRight(HsmServiceImpl.validateCurrentCertificateChain$validationResult$2::invoke$lambda$0);
+      }
+
+      private static final HsmDriver.WithSession invoke$lambda$0(Function1 $tmp0, Object p0) {
+         Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+         return (HsmDriver.WithSession)$tmp0.invoke(p0);
+      }
+
+      @Metadata(
+         mv = {1, 7, 1},
+         k = 3,
+         xi = 48,
+         d1 = "\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a2 \u0004*\u0018\u0018\u00010\u0001R\u0012\u0012\u000e\b\u0001\u0012\n \u0004*\u0004\u0018\u00010\u00030\u00030\u00020\u0001R\u0012\u0012\u000e\b\u0001\u0012\n \u0004*\u0004\u0018\u00010\u00030\u00030\u000226\u0010\u0005\u001a2 \u0004*\u0018\u0018\u00010\u0001R\u0012\u0012\u000e\b\u0001\u0012\n \u0004*\u0004\u0018\u00010\u00030\u00030\u00020\u0001R\u0012\u0012\u000e\b\u0001\u0012\n \u0004*\u0004\u0018\u00010\u00030\u00030\u0002H\n\u00a2\u0006\u0002\b\u0006",
+         d2 = {
+               "<anonymous>",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver$WithSession;",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/HsmDriver;",
+               "Lcom/bosch/ebike/diagnostic/domain/hsm/Session;",
+               "kotlin.jvm.PlatformType",
+               "it",
+               "invoke"
+         }
+      )
+      static final class $1 extends Lambda implements Function1<HsmDriver<? extends Session>.WithSession, HsmDriver<? extends Session>.WithSession> {
+         public static final HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.$1 INSTANCE = new HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.$1();
+
+         $1() {
+            super(1);
+         }
+
+         public final HsmDriver<? extends Session>.WithSession invoke(HsmDriver<? extends Session>.WithSession it) {
+            return it;
+         }
+      }
+   }
+}

@@ -1,0 +1,47 @@
+
+.bd-bike-transfer-view {
+  -fx-prefWidth: 1000.0;
+  -fx-prefHeight: 600.0;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-bike-transfer-view--details-heading {
+  -fx-font-size: 16;
+}
+
+.bd-bike-transfer-view--detail-description {
+  -fx-font-size: 14;
+}
+
+.bd-bike-transfer-view--details-value {
+  -fx-font-size: 14;
+}
+
+.bd-bike-transfer-view--heading-banner {
+  -fx-background-color: bd-color--light-blue-to-turquoise;
+}
+
+.bd-bike-transfer-view--heading-icon {
+  -fx-fill: bd-color--white;
+}
+
+.bd-bike-transfer-view--heading-text {
+  -fx-fill: bd-color--white;
+}
+
+.bd-bike-transfer-view--progress-circle {
+  -fx-radius: 140;
+  -fx-percent-size: 80;
+}
+
+.bd-bike-transfer-view--status-text {
+  -fx-fill: bd-color--black;
+}
+
+.bd-bike-transfer-view--notification-icon {
+  -fx-fill: bd-color--warning;
+}
+
+.bd-bike-transfer-view--notification-text {
+  -fx-fill: bd-color--black;
+}

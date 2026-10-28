@@ -1,0 +1,23 @@
+.bd-action-timeout-number {
+  -fx-font-size: 125;
+  -fx-font-family: "Bosch Sans Bold";
+  -fx-fill: bd-color--red;
+}
+
+.bd-action-timeout-unit {
+  -fx-font-size: 50;
+  -fx-font-family: "Bosch Sans Bold";
+  -fx-fill: bd-color--red;
+  -fx-alignment: BOTTOM_LEFT;
+  -fx-padding: 0 0 20 0;
+}
+
+.bd-action-timeout-title {
+  -fx-font-size: 20;
+  -fx-font-family: "Bosch Sans Regular";
+  -fx-padding: -10 0 20 0;
+}
+
+.bd-action-timeout-description {
+  -fx-padding: 0 0 50 0;
+}

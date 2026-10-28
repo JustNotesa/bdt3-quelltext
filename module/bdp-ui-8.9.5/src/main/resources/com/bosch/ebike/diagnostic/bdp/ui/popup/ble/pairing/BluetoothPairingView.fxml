@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdScrollPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.common.control.progressspinner.ProgressSpinnerSingleIcon?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.popup.ble.pairing.BluetoothDeviceTable?>
+<?import com.bosch.ebike.diagnostic.bdp.ui.popup.ble.pairing.BluetoothPairingPopupIds?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane fx:id="bluetoothPairing" stylesheets="@/css/main.css, @BluetoothPairingView.css"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            maxWidth="920"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.popup.ble.pairing.BluetoothPairingView">
+  <fx:define>
+    <BluetoothPairingPopupIds fx:id="ids"/>
+  </fx:define>
+  <id>
+    <BluetoothPairingPopupIds fx:constant="ROOT"/>
+  </id>
+  <!-- top -->
+  <top>
+    <BdButton fx:id="btnClose" BorderPane.alignment="CENTER_RIGHT"/>
+  </top>
+
+  <!-- center -->
+  <center>
+    <VBox spacing="20">
+      <BorderPane.margin>
+        <Insets left="30" right="30"/>
+      </BorderPane.margin>
+      <VBox spacing="10" alignment="CENTER">
+        <BdIconView icon="BLUETOOTH" styleClass="popup-icon, bd-fill--light-blue"/>
+        <BdLabel fx:id="txtTitle" styleClass="bd-font-weight--light, popup-title-text"/>
+        <HBox spacing="30">
+          <!-- bookmarked devices -->
+          <VBox spacing="10">
+            <BdLabel fx:id="txtBookmark" styleClass="bd-font-weight--light, popup-normal-text"/>
+            <BdLabelText fx:id="txtDevice1" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice2" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice3" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice4" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice5" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice6" minWidth="400"/>
+            <BdLabelText fx:id="txtDevice7" minWidth="400"/>
+          </VBox>
+          <!-- separator -->
+          <Separator fx:id="dynamicScanBoxSeparator" orientation="VERTICAL"/>
+          <!-- device search -->
+          <VBox spacing="10" fx:id="dynamicScanBox">
+            <HBox>
+              <BdLabel fx:id="txtScan" styleClass="bd-font-weight--light, popup-normal-text"/>
+              <Region HBox.hgrow="ALWAYS"/>
+              <ProgressSpinnerSingleIcon fx:id="progressSpinnerSingleIcon"/>
+            </HBox>
+            <BdLabelText fx:id="txtFilter" minWidth="400"/>
+            <BdScrollPane maxHeight="255" hbarPolicy="NEVER">
+              <BluetoothDeviceTable fx:id="tblOnlineDevices"/>
+            </BdScrollPane>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <HBox alignment="CENTER">
+              <BdButton fx:id="btnAddDevices"/>
+            </HBox>
+          </VBox>
+        </HBox>
+      </VBox>
+      <BdButton fx:id="btnBluetoothGuide"/>
+      <Separator/>
+    </VBox>
+  </center>
+
+  <!-- Buttons -->
+  <bottom>
+    <BdButtonBox styleClass="popup-button-box">
+      <BorderPane.margin>
+        <Insets top="10" right="30" bottom="30" left="30"/>
+      </BorderPane.margin>
+      <BdButton fx:id="btnCancel"/>
+      <BdButton fx:id="btnSave"/>
+    </BdButtonBox>
+  </bottom>
+</BorderPane>

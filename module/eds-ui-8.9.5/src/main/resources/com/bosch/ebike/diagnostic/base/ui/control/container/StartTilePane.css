@@ -1,0 +1,9 @@
+
+.start-tile-pane {
+  -fx-wrapping-concept: COMPACT;
+  -fx-resize-concept: TOGGLE;
+  -fx-alignment: CENTER;
+  -fx-padding: 20;
+  -fx-hgap: 20;
+  -fx-vgap: 20;
+}

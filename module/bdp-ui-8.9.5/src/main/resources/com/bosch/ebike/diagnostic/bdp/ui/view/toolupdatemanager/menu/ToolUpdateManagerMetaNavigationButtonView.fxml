@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.layout.HBox?>
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" stylesheets="@/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.toolupdatemanager.menu.ToolUpdateManagerMetaNavigationButtonView">
+  <children>
+    <BdIconView fx:id="iconUpdateAvailable" icon="UPDATE_STATE_BASE" styleClass="bd-menu-icon, bd-font-size--22">
+      <BdIconView icon="UPDATE_STATE_CIRCLE" styleClass="bd-fill--warning"/>
+      <BdIconView icon="UPDATE_STATE_CAUTION" styleClass="bd-fill--white"/>
+    </BdIconView>
+    <BdIconView fx:id="iconDownloading" icon="UPDATE_STATE_BASE" styleClass="bd-menu-icon, bd-font-size--22">
+      <children>
+        <BdIconView icon="UPDATE_STATE_CIRCLE" styleClass="bd-fill--light-blue"/>
+        <BdIconView fx:id="updateArrow" icon="UPDATE_STATE_ARROW" styleClass="bd-fill--white"/>
+        <BdIconView fx:id="updateArrow1" icon="UPDATE_STATE_ARROW_1" styleClass="bd-fill--white"/>
+        <BdIconView fx:id="updateArrow2" icon="UPDATE_STATE_ARROW_2" styleClass="bd-fill--white"/>
+        <BdIconView fx:id="updateArrow3" icon="UPDATE_STATE_ARROW_3" styleClass="bd-fill--white"/>
+        <BdIconView fx:id="updateArrow4" icon="UPDATE_STATE_ARROW_4" styleClass="bd-fill--white"/>
+        <BdIconView fx:id="updateArrow5" icon="UPDATE_STATE_ARROW_5" styleClass="bd-fill--white"/>
+      </children>
+    </BdIconView>
+    <BdIconView fx:id="iconUpdateDownloadFinished" icon="UPDATE" styleClass="bd-menu-icon, bd-font-size--22"/>
+  </children>
+</HBox>

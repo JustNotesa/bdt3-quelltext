@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.configuration.tile.driveunitassistmodes.ActiveAssistModeTileView"
+      styleClass="tile-container" stylesheets="@/css/main.css" fx:id="activeSupportModeTileView">
+  <BdText fx:id="txtTitle" styleClass="tile-heading"/>
+  <BdText fx:id="txtActiveSupportModes" styleClass="bd-font-size-20"/>
+</VBox>

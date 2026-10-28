@@ -1,0 +1,42 @@
+/*
+ * CAUTION: Please do not import this stylesheet directly but rather indirect via "/css/main.css"
+ * See Bosch brand guide [https://brandguide.bosch.com -> UI patterns -> Listen] for more details
+ * Because the space between two elements is handled outside via spacing in the container, it shall there be defined with 16px (1rem)
+ */
+
+/* [COMPULSORY] general list properties */
+.bd-list {
+  -fx-background-color: transparent;
+  -fx-border-style: none;
+  -fx-border-width: 0px;
+  -fx-font-size: 14px;
+}
+
+.bd-list:big {
+  -fx-font-size: 16px;
+}
+
+.bd-list .list-cell {
+  -fx-padding: 0 0 16 0;
+}
+
+.bd-list:big .list-cell {
+  -fx-padding: 0 0 20 0;
+}
+
+.bd-list .list-cell:even {
+  -fx-background-color: transparent;
+}
+
+.bd-list .list-cell:odd {
+  -fx-background-color: transparent;
+}
+
+.bd-list .bd-list--check .list-cell {
+  -fx-font-size: 16px;
+}
+
+.bd-list:big .bd-list--check .list-cell {
+  -fx-font-size: 20px;
+}
+

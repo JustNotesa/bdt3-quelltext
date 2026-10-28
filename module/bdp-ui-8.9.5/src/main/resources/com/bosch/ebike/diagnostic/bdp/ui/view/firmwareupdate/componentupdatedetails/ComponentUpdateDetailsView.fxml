@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="componentUpdateDetailsView"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/11.0.1"
+      stylesheets="@/css/main.css, @ComponentUpdateDetailsView.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdatedetails.ComponentUpdateDetailsView">
+  <GridPane fx:id="detailsRowMinified" styleClass="component-update-details--row-minified">
+    <columnConstraints>
+      <ColumnConstraints minWidth="70.0" maxWidth="70.0" halignment="LEFT"/>
+      <ColumnConstraints halignment="LEFT"/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints valignment="CENTER"/>
+    </rowConstraints>
+    <ImageView fx:id="imgComponentImageMinified" styleClass="component-update-details--image" fitHeight="40.0"
+               fitWidth="40.0" preserveRatio="true" pickOnBounds="true" GridPane.columnIndex="0"/>
+    <BdLabel fx:id="txtComponentTextMinified" styleClass="component-update-details--text" GridPane.columnIndex="1"
+             alignment="CENTER_LEFT" maxWidth="200" maxLines="1"/>
+  </GridPane>
+  <GridPane fx:id="detailsRow" styleClass="component-update-details--row">
+    <columnConstraints>
+      <ColumnConstraints minWidth="110.0" maxWidth="110.0"/>
+      <ColumnConstraints prefWidth="200.0"/>
+      <ColumnConstraints hgrow="ALWAYS"/>
+      <ColumnConstraints prefWidth="300.0"/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints/>
+    </rowConstraints>
+    <HBox fx:id="componentImageAndDetailsToggleBox" styleClass="component-update-details--cell-hbox"
+          GridPane.columnIndex="0">
+      <Region HBox.hgrow="ALWAYS"/>
+      <ImageView fx:id="imgComponent" styleClass="component-update-details--image" fitHeight="55.0" fitWidth="55.0"
+                 preserveRatio="true" pickOnBounds="true"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <BdIconView fx:id="icoToggleDetails" icon="FORWARD_RIGHT" styleClass="component-update-details--icon">
+        <cursor>
+          <Cursor fx:constant="HAND"/>
+        </cursor>
+      </BdIconView>
+    </HBox>
+    <HBox fx:id="componentBox" styleClass="component-update-details--cell-hbox" GridPane.columnIndex="1">
+      <BdLabel fx:id="txtComponent" styleClass="component-update-details--text"/>
+    </HBox>
+    <HBox fx:id="versionBox" styleClass="component-update-details--cell-hbox" GridPane.columnIndex="2">
+      <BdIconView fx:id="icoVersion" icon="COMPONENT_UPDATE_WARNING_COLOR" styleClass="bd-font-size--36"/>
+      <BdText fx:id="txtVersion" styleClass="component-update-details--text"/>
+    </HBox>
+    <HBox fx:id="inputRequiredNoteBox" styleClass="component-update-details--cell-hbox" GridPane.columnIndex="3">
+      <BdIconView fx:id="icoInputRequired" icon="EDIT" styleClass="component-update-details--icon"/>
+      <BdText fx:id="txtInputRequiredNote" styleClass="component-update-details--text"/>
+    </HBox>
+  </GridPane>
+  <GridPane fx:id="detailsRowExpanded" styleClass="component-update-details--row-expanded" VBox.vgrow="NEVER">
+    <columnConstraints>
+      <ColumnConstraints/>
+      <ColumnConstraints/>
+      <ColumnConstraints/>
+    </columnConstraints>
+    <rowConstraints>
+      <RowConstraints/>
+      <RowConstraints/>
+    </rowConstraints>
+    <VBox fx:id="releaseNoteContentBox" GridPane.columnIndex="1"/>
+    <BdLabel fx:id="txtDetailsInputRequiredReason"
+             styleClass="component-update-details--text, bd-font-weight--bold"
+             GridPane.columnIndex="2"/>
+    <StackPane fx:id="paramSpacer" styleClass="component-update-details--param-spacer" GridPane.columnIndex="1"
+               GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+  </GridPane>
+</VBox>

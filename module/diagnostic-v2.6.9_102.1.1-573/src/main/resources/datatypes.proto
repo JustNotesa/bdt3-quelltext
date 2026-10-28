@@ -1,0 +1,3648 @@
+/**
+ * @file kt_datatypes.proto
+ * @author Automatically generated with love by the eBike DSL Team
+ * @version <not set> (eBike DSL platform)
+ *
+ * @brief Data types for an eBike System
+ *
+ * @copyright Copyright 2020 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ **/
+
+syntax = "proto3";
+
+package com.bosch.ebike.bes3.messagebus;
+
+option java_multiple_files = true;
+
+import "google/protobuf/descriptor.proto";
+
+extend google.protobuf.FieldOptions {
+  string fieldDescription    = 50200;
+
+  uint32 normalizationFactor = 50201;
+  float normalizationOffset  = 50202;
+  string normalizationType   = 50203;
+
+  uint32 stringMaxLength     = 50204;
+
+  uint32 arraySize           = 50205;
+  uint32 arrayMaxSize        = 50206;
+
+  uint32 rawSize             = 50207;
+  uint32 rawMaxSize          = 50208;
+}
+
+/** Definition for the alarm feature enabled configuration. */
+message AlarmFeatureEnabledConfiguration {
+  /** Indicates whether the alarm feature is enabled or not. */
+  bool alarm_feature_enabled = 1;
+  /**
+   * Nonce for the next configuration container created.
+   *  After a successful container installation, this number must be updated to a new random number.
+   */
+  Nonce nonce = 2;
+}
+
+/**
+ * Alert template
+ * String= long string
+ * sStr = short string
+ */
+message AlertTemplateEnumType {
+  enum AlertTemplateEnum {
+    DEFAULT = 0;
+    CENTERED = 1;
+    DEFAULT_PLUS_HORIZONTAL_ICON = 2;
+    BANNER_ICON_LEFT = 3;
+  }
+}
+
+/** Altitude graph number of available samples */
+message AltitudeGraphNumberOfAvailableSamples {
+  uint32 value = 1;
+}
+
+/** Represents a position in the altitude graph */
+message AltitudeGraphPosition {
+  /** Normalized horizontal position */
+  uint32 horizontal = 1;
+  /** Normalized vertical position */
+  uint32 vertical = 2;
+}
+
+/** The altitude graph request sent to the app */
+message AltitudeGraphRequest {
+  /** Sample range */
+  AltitudeGraphSampleRangeEnumType.AltitudeGraphSampleRangeEnum sample_range = 1;
+  /** Maximum number of samples capable to display */
+  uint32 sample_amount = 2;
+  /** Maximum normalized value of a sample (depends on screen tile height) */
+  uint32 sample_amplitude = 3;
+  /** First sample index for the custom range */
+  optional uint32 first_sample_index = 4;
+  /** Last sample index for the custom range */
+  optional uint32 last_sample_index = 5;
+}
+
+/** The altitude graph response sent from the app */
+message AltitudeGraphResponse {
+  /** Horizontal axis scale */
+  AltitudeGraphScale horizontal_scale = 1;
+  /** Vertical axis scale */
+  AltitudeGraphScale vertical_scale = 2;
+  /** Altitude samples */
+  AltitudeGraphSamples samples = 3;
+  /** Rider position */
+  AltitudeGraphPosition rider_position = 4;
+  /**
+   * Total number of available altitude samples for the requested range (AltitudeGraphRequest::sampleRange):
+   *   All - total number of available altitudes (past + future) for the trip
+   *   Past - denominator in fraction for specifying horizontal span of the altitudes,
+   *          where numerator is AltitudeGraphRequest::sampleAmount
+   *   Custom - not used
+   */
+  optional uint32 samples_total = 5;
+}
+
+/** Altitude graph sample range */
+message AltitudeGraphSampleRangeEnumType {
+  enum AltitudeGraphSampleRangeEnum {
+    ALL = 0;
+    PAST = 1;
+    CUSTOM = 2;
+  }
+}
+
+/** Altitude graph samples */
+message AltitudeGraphSamples {
+  repeated uint32 value = 1 [ (arrayMaxSize) = 120 ];
+}
+
+/** The scaling specification for the altitude graph */
+message AltitudeGraphScale {
+  /** Scale low value */
+  sint32 low_value = 1;
+  /** Scale high value */
+  sint32 high_value = 2;
+  /** Scale unit */
+  AltitudeGraphScaleUnitEnumType.AltitudeGraphScaleUnitEnum scale_unit = 3;
+}
+
+/** The different possible types of units for the graph scale */
+message AltitudeGraphScaleUnitEnumType {
+  enum AltitudeGraphScaleUnitEnum {
+    METERS = 0;
+    KILOMETERS = 1;
+    FEET = 2;
+    MILES = 3;
+  }
+}
+
+/** Structure for ABS event and time stamp */
+message AntiLockBrakeSystemEvent {
+  /** ABS control type */
+  AntiLockBrakeSystemTypeEnumType.AntiLockBrakeSystemTypeEnum type = 1;
+  /** Time of last ABS control event */
+  Timestamp timestamp = 2;
+}
+
+/** Features Properties of AntiLockBrakeSystem in Release 3.x.x */
+message AntiLockBrakeSystemFeaturePropertiesRelease3 {
+  /** Bike Speed Provider */
+  bool bike_speed_provider = 1;
+  /** Anti Lock Brake System Signal Lamp */
+  bool signal_lamp_control = 2;
+  /** Error Detection */
+  bool error_detection = 3;
+  /** Error Storage */
+  bool error_storage = 4;
+  /** Component Network Status */
+  bool component_network_status = 6;
+  /** Versioning */
+  bool versioning = 7;
+  /** Component Locking */
+  bool component_locking = 8;
+  /** ABS defined assistance mode (DAM) switch */
+  bool anti_lock_brake_system_defined_assistance_mode_switch = 9;
+  /** User Data Storage */
+  bool user_data_storage = 10;
+}
+
+/** Features Properties of AntiLockBrakeSystem in Release 4.x.x */
+message AntiLockBrakeSystemFeaturePropertiesRelease4 {
+  bool central_information_visualization = 1;
+}
+
+/** Static Feature Properties of Anti Lock Brake System */
+message AntiLockBrakeSystemStaticFeatureProperties {
+  /** BAS is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 1;
+}
+
+/** ABS control types */
+message AntiLockBrakeSystemTypeEnumType {
+  enum AntiLockBrakeSystemTypeEnum {
+    NO_EVENT = 0;
+    NORMAL_BRAKE = 1;
+    G_C = 4;
+    W_S_C = 5;
+    R_L_C = 6;
+  }
+}
+
+/** Application can be identified uniquely via config ID and version. */
+message ApplicationIdentifier {
+  /** Config ID format :TBBBxxxxxR */
+  ConfigId config_id = 1;
+  uint32 config_version = 2;
+}
+
+/** Array of four ActiveAssistModeIdentifiers */
+message ArrayOf4ActiveAssistModeIdentifier {
+  repeated ConfigId value = 1 [ (arraySize) = 4 ];
+}
+
+/** Array of five uint32 */
+message ArrayOf5Uint32 {
+  repeated uint32 value = 1 [ (arraySize) = 5 ];
+}
+
+/** Array of eight nullable ApplicationIdentifier */
+message ArrayOf8AssistModeIdentifier {
+  repeated ApplicationIdentifier value = 1 [ (arrayMaxSize) = 8 ];
+}
+
+/** Array of eight uint32 */
+message ArrayOf8Uint32 {
+  repeated uint32 value = 1 [ (arraySize) = 8 ];
+}
+
+/** Assistance mode information as defined in EB-ARCH-442 */
+message AssistModeInformation {
+  ApplicationIdentifier identifier = 1;
+  /** Short name */
+  string name_short = 2 [ (stringMaxLength) = 10 ];
+  /** Long name */
+  string name_long = 3 [ (stringMaxLength) = 40 ];
+  /** Color as RRGGBBAA, where AA is always 0xFF */
+  uint32 color = 4;
+  /** Position of the assistance mode, i. e. indicating, whether the assistance mode can be selected during ride with Active UI and on which position. */
+  AssistModePositionEnumType.AssistModePositionEnum assist_mode_position = 5;
+  /** Indicates, whether the mode can be modified by rider (UDAM). */
+  bool user_adjustable = 6;
+  /** Indicates, whether the mode has been modified by rider (UDAM). */
+  bool user_adjusted = 7;
+}
+
+message AssistModeInformationNullable {
+  optional AssistModeInformation value = 1;
+}
+
+/** Array of five strings of length 40 */
+message AssistModeLongNames {
+  repeated string value = 1 [
+    (arraySize) = 5,
+    (stringMaxLength) = 40
+  ];
+}
+
+/** Assistance mode position: could have also been modeled by integer, however, an enum is better readable especially in the "notSelected"-case */
+message AssistModePositionEnumType {
+  enum AssistModePositionEnum {
+    ASSIST_MODE_NOT_SELECTED = 0;
+    ASSIST_MODE_POSITION0 = 1;
+    ASSIST_MODE_POSITION1 = 2;
+    ASSIST_MODE_POSITION2 = 3;
+    ASSIST_MODE_POSITION3 = 4;
+    ASSIST_MODE_POSITION4 = 5;
+  }
+}
+
+/** Array of five strings of length 10 */
+message AssistModeShortNames {
+  repeated string value = 1 [
+    (arraySize) = 5,
+    (stringMaxLength) = 10
+  ];
+}
+
+/** Assistance mode statistics */
+message AssistModeStatistics {
+  /** The distance in meters in this assist mode */
+  uint32 distance = 1;
+  /** The consumed energy in Wh in this assist mode */
+  uint32 consumed_energy = 2;
+}
+
+message AssistModeStatisticsNullable {
+  optional AssistModeStatistics value = 1;
+}
+
+message AutomaticActivityResetEnumMessage {
+  AutomaticActivityResetEnumType.AutomaticActivityResetEnum value = 1;
+}
+
+/** Automatic activity reset options */
+message AutomaticActivityResetEnumType {
+  enum AutomaticActivityResetEnum {
+    TWO_HOURS_WITHOUT_BIKE_MOVEMENT = 0;
+    FOUR_HOURS_WITHOUT_BIKE_MOVEMENT = 1;
+    MIDNIGHT = 2;
+    SEVEN_DAYS_AFTER_START_OF_ACTIVITY = 3;
+  }
+}
+
+/** List of available button descriptors */
+message AvailableButtonDescriptors {
+  repeated ButtonDeviceDescriptor value = 1 [ (arrayMaxSize) = 8 ];
+}
+
+message BackendEnvironmentEnumMessage {
+  BackendEnvironmentEnumType.BackendEnvironmentEnum value = 1;
+}
+
+/** Configurable backend environment. This applies to all URIs the BCM is communicating with. */
+message BackendEnvironmentEnumType {
+  enum BackendEnvironmentEnum {
+    DEV = 0;
+    Q_A = 1;
+    STAGE = 2;
+    PROD = 3;
+  }
+}
+
+message BatteryChargingStatusEnumMessage {
+  BatteryChargingStatusEnumType.BatteryChargingStatusEnum value = 1;
+}
+
+/** Enumeration for the internal battery charging status */
+message BatteryChargingStatusEnumType {
+  enum BatteryChargingStatusEnum {
+    NOT_CHARGING = 0;
+    CHARGING = 1;
+    CHARGE_FULL = 2;
+  }
+}
+
+/** BBP System Feature Properties - Static Features DataPoint type. */
+message BatteryFeaturePropertiesRelease1 {
+  bool capacity_limitation = 1;
+  bool estimated_charging_time_calculation = 2;
+  bool multi_battery_support = 3;
+  bool component_locking_support = 4;
+  bool user_data_storage = 5;
+  bool component_deactivation = 6;
+}
+
+/** Feature Properties for BBP in Release 4 */
+message BatteryFeaturePropertiesRelease4 {
+  bool central_information_visualization = 1;
+  bool prevent_shutdown = 2;
+  bool service_charge = 3;
+}
+
+/** Static Feature Properties of Battery */
+message BatteryStaticFeatureProperties {
+  /** BBP is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 1;
+}
+
+message BatteryStatusEnumMessage {
+  BatteryStatusEnumType.BatteryStatusEnum value = 1;
+}
+
+/** Enumeration for the internal battery status */
+message BatteryStatusEnumType {
+  enum BatteryStatusEnum {
+    CHARGE_GOOD = 0;
+    NEED_CHARGE = 1;
+    CRITICAL = 2;
+    DEFECTIVE = 3;
+  }
+}
+
+/**
+ * Alarmfeature configuration settings for connect module.
+ *
+ * This struct is intended to be extendable with new entries without being a
+ * breaking change. As such all entries are required to be nullable, and are
+ * prefered to have a well defined default value matching proto3 syntax
+ * default values.
+ * A nulled value shall be interpreted as "no change" by BCM on a write, and
+ * shall be interpreted as not applicable / not implemented when read (with
+ * graceful handling).
+ * This also implies that a writer may choose to not set all values, by
+ * nulling them, and these will be interpreted as no change.
+ *
+ * The full set of parameters will be processed atomically.
+ *
+ * An extension to this struct shall be considered as a backwards compatible
+ * change (minor version number change).
+ * Removing or changing any of this description shall by default be
+ * considered a breaking change (major version number change).
+ */
+message BcmAlarmFeatureSettings {
+  optional BcmBooleanSettingWithDefaultEnumType.BcmBooleanSettingWithDefaultEnum local_alarm_on_significant_movement = 1;
+  optional BcmBooleanSettingWithDefaultEnumType.BcmBooleanSettingWithDefaultEnum local_alarm_on_movement = 2;
+}
+
+/** Boolean setting with support for setting specific entry to implmentation default. */
+message BcmBooleanSettingWithDefaultEnumType {
+  enum BcmBooleanSettingWithDefaultEnum {
+    IMPLEMENTATION_DEFAULT = 0;
+    ENABLED = 1;
+    DISABLED = 2;
+  }
+}
+
+/**
+ * Structure for bike category configuration.
+ * The bike category is a safety parameter therefore a checksum is necessary
+ */
+message BikeCategoryConfiguration {
+  /** Bike category */
+  BikeCategoryEnumType.BikeCategoryEnum category = 1;
+  /** Checksum */
+  uint32 checksum = 2;
+}
+
+message BikeCategoryEnumMessage {
+  BikeCategoryEnumType.BikeCategoryEnum value = 1;
+}
+
+/** Enum for Bike Categories */
+message BikeCategoryEnumType {
+  enum BikeCategoryEnum {
+    BIKE_CATEGORY_NOT_CONFIGURED = 0;
+    CITY = 1;
+    TREKKING = 2;
+    M_T_B_TOUR = 3;
+    M_T_B_TRAIL = 4;
+    ROAD = 5;
+    GRAVEL = 6;
+    KIDS = 7;
+    CARGO = 8;
+    FLEET = 9;
+    OTHERS = 10;
+    E_CARGO_LONG_TAIL = 11;
+  }
+}
+
+message BikeLightConfigurationEnumMessage {
+  BikeLightConfigurationEnumType.BikeLightConfigurationEnum value = 1;
+}
+
+/** The enum describes the possibilities of the bike light behavior after start up and during ride. */
+message BikeLightConfigurationEnumType {
+  enum BikeLightConfigurationEnum {
+    LIGHT_ALWAYS_OFF = 0;
+    LIGHT_ALWAYS_ON = 1;
+    LIGHT_ON_AFTER_STARTUP = 2;
+    LIGHT_OFF_AFTER_STARTUP = 3;
+    USE_LIGHT_STATUS_AT_SHUTDOWN = 4;
+  }
+}
+
+/** Bike light configuration, which is set by the OEM. */
+message BikeLightConfigurationOem {
+  /** The enum describes the possibilities of the bike light behavior after start up and during ride. */
+  BikeLightConfigurationEnumType.BikeLightConfigurationEnum bike_light_configuration = 1;
+  /** A boolean indicating if a bike light is available. */
+  bool bike_light_available_oem = 2;
+  /** A boolean indicating if the IBD/rider has the right to modify the bike light configuration. */
+  bool bike_light_configurable = 3;
+}
+
+/** Data of BLE battery service */
+message BleBatteryService {
+  /**
+   * Battery level
+   * See https://www.bluetooth.com/wp-content/uploads/Sitecore-Media-Library/Gatt/Xml/Characteristics/org.bluetooth.characteristic.battery_level.xml for details
+   */
+  uint32 battery_level = 1;
+}
+
+message BleBatteryServiceNullable {
+  optional BleBatteryService value = 1;
+}
+
+/** Data of BLE device information service */
+message BleBoschDeviceInformationService {
+  /**
+   * Manufacturing Date
+   * Format: dd.mm.yyyy
+   */
+  optional string manufacturing_date = 1 [ (stringMaxLength) = 10 ];
+  /**
+   * Hardware/Software Version
+   * Format: xxx.yyy.zzz
+   */
+  optional ShortVersion hardware_software_version = 2;
+  /** Bootloader Software Version */
+  optional BleString20 bootloader_software_version = 3;
+  /** Product Code */
+  optional ProductCode product_code = 4;
+}
+
+message BleBoschDeviceInformationServiceNullable {
+  optional BleBoschDeviceInformationService value = 1;
+}
+
+/** A single BLE button event */
+message BleButtonEvent {
+  /** Type of the button event */
+  BleButtonEventTypeEnumType.BleButtonEventTypeEnum type = 1;
+  /** Button of the button event */
+  Button button = 2;
+  /** powerCycleTime at the time of button event happening */
+  uint32 timestamp = 3;
+}
+
+/** Types of BLE button events */
+message BleButtonEventTypeEnumType {
+  enum BleButtonEventTypeEnum {
+    BLE_BUTTON_PRESS = 0;
+    BLE_BUTTON_RELEASE = 1;
+    BLE_BUTTON_HOLD = 2;
+  }
+}
+
+/** A BLE Peripheral device address. */
+message BleCentralBookmarkParameter {
+  /**
+   * Bluetooth MAC address
+   * It will be either the Public or the Random Static Address.
+   * Resolvable Random Private Addresses are handled internally for bonded devices.
+   */
+  MacAddress ble_address = 1;
+  /** The device address type. */
+  optional BleDeviceAddressTypeEnumType.BleDeviceAddressTypeEnum ble_address_type = 2;
+  /** BLE peripheral profile(s) the device supports. */
+  repeated BleCentralPeripheralProfileEnumType.BleCentralPeripheralProfileEnum peripheral_type = 3 [ (arrayMaxSize) = 32 ];
+  /**
+   * The device id.
+   * It is used to identifier devices.
+   * It can also be used as a key lookup for devices that need to be authenticated.
+   */
+  optional BleDeviceId device_id = 4;
+}
+
+/** The BLE database type for BRC in Central role. */
+message BleCentralDatabase {
+  repeated BleCentralPeripheralIdentifier value = 1 [ (arrayMaxSize) = 32 ];
+}
+
+/** Change event for battery service of a BLE peripheral device */
+message BleCentralPeripheralBatteryServiceChanged {
+  /** BLE peripheral identifier */
+  BleCentralPeripheralIdentifier ble_peripheral_identifier = 1;
+  /** BLE peripheral connection data */
+  BleBatteryService ble_battery_service = 2;
+}
+
+/** The configuration of the BLE Peripheral device. */
+message BleCentralPeripheralConfigurationData {
+  /** The bookmark parameters of the device. */
+  BleCentralBookmarkParameter bookmark_parameter = 1;
+  /**
+   * The name of the device.
+   * It might change over the lifetime of the device (Peripheral).
+   */
+  optional BleDeviceName name = 2;
+  /**
+   * Automatic reconnection flag.
+   * If set to true (default), the BRC will always (indefinitely) try to connect to the bookmarked device, as long as it is powered on.
+   * If set to false, the BRC will only try to connect to the bookmarked device once, after power on and only for a specific amount of time (timeout).
+   * It might change over the lifetime of the device (Peripheral).
+   */
+  bool automatic_reconnect = 3;
+}
+
+/** Change event for the configuration data of BLE Peripheral device. */
+message BleCentralPeripheralConfigurationDataChanged {
+  /** BLE peripheral identifier */
+  BleCentralPeripheralIdentifier ble_peripheral_identifier = 1;
+  /** BLE peripheral connection data */
+  BleCentralPeripheralConfigurationData ble_peripheral_configuration_data = 2;
+}
+
+message BleCentralPeripheralConfigurationDataNullable {
+  optional BleCentralPeripheralConfigurationData value = 1;
+}
+
+/** Connection Data for a connection to a BLE Peripheral device. */
+message BleCentralPeripheralConnectionData {
+  /** The connection state. */
+  BleConnectionStateEnumType.BleConnectionStateEnum connection_state = 1;
+  /**
+   * BLE connection parameters
+   * They might change over the lifetime of the device (Peripheral).
+   */
+  optional BleConnectionParameters ble_connection_parameters = 2;
+}
+
+/** Change event for connection data for a connection to a BLE peripheral device */
+message BleCentralPeripheralConnectionDataChanged {
+  /** BLE peripheral identifier */
+  BleCentralPeripheralIdentifier ble_peripheral_identifier = 1;
+  /** BLE peripheral connection data */
+  BleCentralPeripheralConnectionData ble_peripheral_connection_data = 2;
+}
+
+message BleCentralPeripheralConnectionDataNullable {
+  optional BleCentralPeripheralConnectionData value = 1;
+}
+
+/** BLE peripheral identifier */
+message BleCentralPeripheralIdentifier {
+  uint32 value = 1;
+}
+
+message BleCentralPeripheralIdentifierNullable {
+  optional BleCentralPeripheralIdentifier value = 1;
+}
+
+/** Change event for the initialization state of a Peripheral device */
+message BleCentralPeripheralInitializationStateChanged {
+  /** BLE Peripheral identifier */
+  BleCentralPeripheralIdentifier ble_peripheral_identifier = 1;
+  /** The initialization state of the Peripheral device. */
+  BleCentralPeripheralInitializationStateEnumType.BleCentralPeripheralInitializationStateEnum ble_peripheral_initialization_state = 2;
+}
+
+message BleCentralPeripheralInitializationStateEnumMessageNullable {
+  optional BleCentralPeripheralInitializationStateEnumType.BleCentralPeripheralInitializationStateEnum value = 1;
+}
+
+/** The initialization state of a Peripheral device. */
+message BleCentralPeripheralInitializationStateEnumType {
+  enum BleCentralPeripheralInitializationStateEnum {
+    WAITING_FOR_DISCOVERY = 0;
+    WAITING_FOR_INITIALIZATION = 1;
+    PERIPHERAL_INITIALIZED = 2;
+    AUTHENTICATION_ERROR = 3;
+  }
+}
+
+/**
+ * BLE peripheral type.
+ * Important: There might be more peripheral types added in the future.
+ */
+message BleCentralPeripheralProfileEnumType {
+  enum BleCentralPeripheralProfileEnum {
+    BLE_BOSCH_HEAD_UNIT = 0;
+    BLE_BOSCH_REMOTE_CONTROL = 1;
+    BLE_HEART_RATE = 2;
+    BLE_E_SHIFT = 3;
+  }
+}
+
+/** Change event for RSSI of a BLE peripheral device */
+message BleCentralPeripheralRssiChanged {
+  /** BLE peripheral identifier */
+  BleCentralPeripheralIdentifier ble_peripheral_identifier = 1;
+  /** Current RSSI of the device. */
+  BleRssi rssi = 2;
+}
+
+/** The BLE Scan Filter(s). */
+message BleCentralScanFilters {
+  /**
+   * The Peripheral profiles to filter for.
+   * At least one entry (BleCentralPeripheralProfile) has to be given.
+   */
+  repeated BleCentralPeripheralProfileEnumType.BleCentralPeripheralProfileEnum types = 1 [ (arrayMaxSize) = 32 ];
+  /**
+   * The RSSI threshold.
+   * Deactivated filter value: 127 (0x7F)
+   */
+  BleRssi rssi_threshold = 2;
+  /** Filter for a pairing flag being available and set in the Bosch eBike Manufacturer Specific Advertising Data. */
+  bool bosch_pairing_flag = 3;
+}
+
+/** A scan result of a BLE scan. */
+message BleCentralScanResult {
+  /** The bookmark parameters, that can be used to bookmark the device. */
+  BleCentralBookmarkParameter bookmark_parameter = 1;
+  /** True, if a pairing flag is set and available in the Bosch eBike Manufacturer Specific Advertising Data. */
+  bool bosch_pairing_flag = 2;
+  /** Name of the device. */
+  optional BleDeviceName name = 3;
+  /** Current RSSI of the device. */
+  BleRssi rssi = 4;
+}
+
+/** The BLE Connection Parameters */
+message BleConnectionParameters {
+  /** Interval between two consecutive connection events. Unit: ms */
+  uint32 connection_interval = 1 [
+    (normalizationFactor) = 1000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Number of consecutive connection events that the Peripheral is allowed to skip/ignore. */
+  uint32 slave_latency = 2;
+  /** Maximum time between two received data packets before the connection is considered lost. Unit: ms */
+  uint32 supervision_timeout = 3;
+}
+
+/** BLE connection state */
+message BleConnectionStateEnumType {
+  enum BleConnectionStateEnum {
+    BLE_DISCONNECTED = 0;
+    BLE_SCANNING_OR_ADVERTISING = 1;
+    BLE_CONNECTING = 2;
+    BLE_CONNECTED = 3;
+  }
+}
+
+/** BLE Device Address Type state */
+message BleDeviceAddressTypeEnumType {
+  enum BleDeviceAddressTypeEnum {
+    BLE_DEVICE_ADDRESS_TYPE_RANDOM_STATIC = 0;
+    BLE_DEVICE_ADDRESS_TYPE_PUBLIC = 1;
+  }
+}
+
+/** A BLE Device ID. */
+message BleDeviceId {
+  /** The vendor id. */
+  uint32 vendor_id = 1;
+  /** The component id. */
+  uint32 component_id = 2;
+}
+
+/** Data of BLE device information service */
+message BleDeviceInformationService {
+  /** Manufacturer Name */
+  optional BleString20 manufacturer_name = 1;
+  /** Model Number */
+  optional BleString20 model_number = 2;
+  /** Serial Number */
+  optional BleString20 serial_number = 3;
+  /** Hardware Revision */
+  optional BleString20 hardware_revision = 4;
+  /** Firmware Revision */
+  optional BleString20 firmware_revision = 5;
+  /** Software Revision */
+  optional BleString20 software_revision = 6;
+  /** System ID */
+  optional BleDeviceInformationServiceSystemId system_id = 7;
+  /** PnP ID */
+  optional BleDeviceInformationServicePnPId pn_p_id = 8;
+}
+
+message BleDeviceInformationServiceNullable {
+  optional BleDeviceInformationService value = 1;
+}
+
+/**
+ * PnP ID
+ * See https://www.bluetooth.com/wp-content/uploads/Sitecore-Media-Library/Gatt/Xml/Characteristics/org.bluetooth.characteristic.pnp_id.xml for details
+ */
+message BleDeviceInformationServicePnPId {
+  /** Vendor ID Source */
+  uint32 vendor_id_source = 1;
+  /** Vendor ID */
+  uint32 vendor_id = 2;
+  /** Product ID */
+  uint32 product_id = 3;
+  /** Product Version */
+  uint32 product_version = 4;
+}
+
+/**
+ * System ID
+ * See https://www.bluetooth.com/wp-content/uploads/Sitecore-Media-Library/Gatt/Xml/Characteristics/org.bluetooth.characteristic.system_id.xml for details
+ */
+message BleDeviceInformationServiceSystemId {
+  /** Manufacturer Identifier */
+  uint64 manufacturer_identifier = 1;
+  /** Organizationally Unique Identifier */
+  uint32 organizationally_unique_identifier = 2;
+}
+
+/** A BLE device name. */
+message BleDeviceName {
+  /** The name of the device. */
+  string name = 1 [ (stringMaxLength) = 30 ];
+  /**
+   * A boolean type to signalize whether the name is complete or not.
+   * True, if the name is the complete name.
+   * False, if the name was shortened.
+   */
+  bool is_complete = 2;
+}
+
+/**
+ * An entry of the BLE Peripheral database.
+ * Perspective: The Peripheral role of the BRC. An entry reflects a connected Central.
+ */
+message BlePeripheralDatabaseEntry {
+  /** The Bluetooth MAC address. */
+  MacAddress ble_address = 1;
+  /**
+   * The name of the device.
+   * Most devices support up to 29 bytes to place name information in the Advertising / Scan Response Data.
+   */
+  string name = 2 [ (stringMaxLength) = 29 ];
+  /** Current RSSI of the device. */
+  sint32 rssi = 3;
+  /** Flag if device is currently connected. */
+  bool connected = 4;
+  /** Connection Initiator (OEM/IBD/EC) */
+  string connection_initiator = 5 [ (stringMaxLength) = 3 ];
+}
+
+message BlePeripheralDatabaseEntryNullable {
+  optional BlePeripheralDatabaseEntry value = 1;
+}
+
+/**
+ * The BLE RSSI value.
+ * Range: -127 to +20
+ * Unit: dBm
+ * RSSI not available / invalid: 127 (0x7F)
+ */
+message BleRssi {
+  sint32 value = 1;
+}
+
+/** A standard BLE string with a max. length of 20 bytes (max. with 23 bytes ATT MTU). */
+message BleString20 {
+  string value = 1 [ (stringMaxLength) = 20 ];
+}
+
+message BooleanMessage {
+  bool value = 1;
+}
+
+/** Bootloader error state containing four uint16 error codes */
+message BootloaderErrorState {
+  bytes value = 1 [ (rawSize) = 8 ];
+}
+
+/** Bootloader error states */
+message BootloaderErrorStates {
+  BootloaderErrorState remote_control_bootloader_error_state = 1;
+  BootloaderErrorState head_unit_bootloader_error_state = 2;
+  BootloaderErrorState connect_module_bootloader_error_state = 3;
+  BootloaderErrorState anti_lock_brake_system_bootloader_error_state = 4;
+  BootloaderErrorState drive_unit_bootloader_error_state = 5;
+  BootloaderErrorState battery_pack1_bootloader_error_state = 6;
+  BootloaderErrorState battery_pack2_bootloader_error_state = 7;
+}
+
+/** Brightness configuration */
+message BrightnessConfiguration {
+  /** Automatic brightness control enabled */
+  bool automatic_enabled = 1;
+  /** Base brightness for automatic control in levels [-5;+5], 0 being the default */
+  sint32 automatic_base_brightness = 2;
+  /** Brightness for manual control in levels [-5;+5], 0 being the default */
+  sint32 manual_brightness = 3;
+}
+
+/** Build information of a specific software */
+message BuildInformation {
+  /** The hostname of the device on which the build of the software was executed */
+  string build_hostname = 1 [ (stringMaxLength) = 16 ];
+  /** The username of the device on which the build of the software was executed */
+  string build_username = 2 [ (stringMaxLength) = 16 ];
+  /** The build number of the software */
+  string build_number = 3 [ (stringMaxLength) = 5 ];
+  /** The time of build of the software in UTC, format 2020-01-31 15:30:58 */
+  string build_time = 4 [ (stringMaxLength) = 19 ];
+  /** The compiler which was used to build the software */
+  string build_compiler = 5 [ (stringMaxLength) = 20 ];
+  /** The build type (debug/release) of the software */
+  string build_type = 6 [ (stringMaxLength) = 8 ];
+}
+
+/** Describes a button of a particular device */
+message Button {
+  /** Unique identifier of the device which provided the button event, e.g. BRC or MAC address of BLE remote */
+  ButtonDeviceEnumType.ButtonDeviceEnum device = 1;
+  /** Key code of the button event */
+  ButtonKeyCodeEnumType.ButtonKeyCodeEnum key_code = 2;
+}
+
+/** Content of the buttons on a head unit alert */
+message ButtonContent {
+  string text = 1 [ (stringMaxLength) = 15 ];
+  IconIdEnumType.IconIdEnum icon_id = 2;
+}
+
+/** Maps a device identifier to a ButtonDevice enum value */
+message ButtonDeviceDescriptor {
+  ButtonDeviceEnumType.ButtonDeviceEnum device = 1;
+  string identifier = 2 [ (stringMaxLength) = 12 ];
+}
+
+message ButtonDeviceEnumMessage {
+  ButtonDeviceEnumType.ButtonDeviceEnum value = 1;
+}
+
+/** Button devices */
+message ButtonDeviceEnumType {
+  enum ButtonDeviceEnum {
+    REMOTE_CONTROL = 0;
+    BLUETOOTH1 = 1;
+    BLUETOOTH2 = 2;
+    BLUETOOTH3 = 3;
+    BLUETOOTH4 = 4;
+    BLUETOOTH5 = 5;
+    BLUETOOTH6 = 6;
+    BLUETOOTH7 = 7;
+  }
+}
+
+/** A single button event */
+message ButtonEvent {
+  /** Type of the button event */
+  ButtonEventTypeEnumType.ButtonEventTypeEnum type = 1;
+  /** Button of the button event */
+  Button button = 2;
+  /** powerCycleTime at the time of button event happening */
+  uint32 timestamp = 3;
+}
+
+/** Types of button events */
+message ButtonEventTypeEnumType {
+  enum ButtonEventTypeEnum {
+    PRESS = 0;
+    LONG_PRESS = 1;
+    SHORT_RELEASE = 2;
+    LONG_RELEASE = 3;
+    REPEAT = 4;
+    EXTRA_LONG_PRESS = 5;
+    EXTRA_LONG_RELEASE = 6;
+  }
+}
+
+/** Key codes */
+message ButtonKeyCodeEnumType {
+  enum ButtonKeyCodeEnum {
+    LEFT = 0;
+    RIGHT = 1;
+    PLUS = 2;
+    MINUS = 3;
+    ENTER = 4;
+    POWER = 5;
+    MODE = 6;
+  }
+}
+
+/** Buzzer Parameters */
+message BuzzerParams {
+  /** Buzzer Status type */
+  bool status = 1;
+  /** Buzzer Frequency */
+  uint32 frequency = 2;
+  /** Buzzer Duty Cycle */
+  uint32 duty_cycle = 3;
+}
+
+/** A Category configuration is made up of a number of views. */
+message CategoryConfiguration {
+  /** Category configuration ID */
+  CategoryConfigurationId id = 1;
+  /** List of views for this category configuration */
+  repeated ViewLayout views = 2 [ (arrayMaxSize) = 3 ];
+}
+
+/** Id for a category configuration */
+message CategoryConfigurationId {
+  uint32 value = 1;
+}
+
+/** Type for a CVC certificate */
+message Certificate {
+  bytes value = 1 [ (rawMaxSize) = 240 ];
+}
+
+message CertificateNullable {
+  optional Certificate value = 1;
+}
+
+/** Definition for the componet lock certificate chain */
+message ComponentLockCertificateChain {
+  /**
+   * The token certificate authority of the unlock chain.
+   * This certificate should be written/updated each time the
+   * component lock gets activated. (via *.componentLockConfiguration)
+   */
+  Certificate token_certificate_authority = 1;
+  /**
+   * The certificate authority of the unlock certificate.
+   * This certificate should be written/updated each time the
+   * component lock gets activated. (via *.componentLockConfiguration)
+   */
+  Certificate unlock_certificate_authority = 2;
+  /**
+   * The certificate used for verification of unlock tokens.
+   * This certificate should be written/updated each time the
+   * component lock gets activated (via *.componentLockConfiguration).
+   */
+  Certificate unlock_certificate = 3;
+}
+
+/** Definition for the component lock configuration. */
+message ComponentLockConfiguration {
+  /**
+   * Indicates whether the lock feature is enabled or not.
+   *
+   * If the lock feature is enabled, the component starts in locked state
+   * and needs to be unlocked before it can provide full functionality.
+   */
+  bool component_lock_feature_enabled = 1;
+  /**
+   * Freshness of the unlock token.
+   * The freshness counter value can be incremented to invalidate already issued unlock tokens
+   * (e.g. in context of bike/component sharing).
+   */
+  uint32 unlock_token_freshness_counter = 2;
+  /**
+   * Nonce for the next configuration container created.
+   *  After a successful container download, this number must be incremented by the component.
+   */
+  Nonce nonce = 3;
+}
+
+/** Status of software update of one eBike component */
+message ComponentSoftwareUpdateStatus {
+  /** Component update state */
+  ComponentUpdateStateEnumType.ComponentUpdateStateEnum update_state = 1;
+  /** Component update step */
+  ComponentUpdateStepEnumType.ComponentUpdateStepEnum update_step = 2;
+  /** Component update progress */
+  uint32 update_progress = 3;
+  /** Component update error */
+  ComponentUpdateErrorEnumType.ComponentUpdateErrorEnum update_error = 4;
+  /** UDS service request in case of an UDS request or response error */
+  UdsServiceRequest uds_service_request = 5;
+  /** UDS response code in case of a negative UDS response */
+  uint32 uds_response_code = 6;
+}
+
+/** Definition of component state */
+message ComponentState {
+  /** Network status component state - context */
+  ComponentStateContextEnumType.ComponentStateContextEnum component_state_context = 1;
+  /** Network status component state - system state */
+  ComponentStateSystemStateEnumType.ComponentStateSystemStateEnum component_state_system_state = 2;
+  /** Network status component state - pre charge */
+  ComponentStatePreChargeStateEnumType.ComponentStatePreChargeStateEnum component_state_pre_charge_state = 3;
+}
+
+/** Component State Context */
+message ComponentStateContextEnumType {
+  enum ComponentStateContextEnum {
+    UNINITIALIZED_CONTEXT = 0;
+    BOOTLOADER = 1;
+    APPLICATION = 2;
+  }
+}
+
+/** Component State PreCharge State */
+message ComponentStatePreChargeStateEnumType {
+  enum ComponentStatePreChargeStateEnum {
+    UNINITIALIZED_PRE_CHARGE = 0;
+    NONE_PRE_CHARGE = 1;
+    POWER_OFF = 2;
+    IN_PRE_CHARGE = 3;
+    PRE_CHARGE_FINISHED = 4;
+  }
+}
+
+/** Component State System State */
+message ComponentStateSystemStateEnumType {
+  enum ComponentStateSystemStateEnum {
+    UNINITIALIZED_SYSTEM_STATE = 0;
+    NORMAL = 1;
+    SW_INSTALLATION = 2;
+  }
+}
+
+/** Update error for struct ComponentSoftwareUpdateStatus */
+message ComponentUpdateErrorEnumType {
+  enum ComponentUpdateErrorEnum {
+    NO_UPDATE_ERROR = 0;
+    UNKNOWN_UPDATE_ERROR = 1;
+    SOFTWARE_INSTALLATION_STATE = 2;
+    CONTAINER_SIGNATURE = 3;
+    INSTALLED_TARGET_VERSION = 4;
+    REMOTE_PROCEDURE_CALL = 5;
+    CAN_TX_QUEUE_FULL = 6;
+    UDS_REQUEST_GENERAL = 7;
+    UDS_REQUEST_PARAMETER = 8;
+    UDS_RESPONSE_GENERAL = 9;
+    UDS_NEGATIVE_RESPONSE_CODE = 10;
+    UDS_RESPONSE_LENGTH = 11;
+    UDS_RESPONSE_PARAMETER = 12;
+    DEVIATION_FROM_ORIGINAL_UPDATE_PLAN = 13;
+  }
+}
+
+/** Update state for struct ComponentSoftwareUpdateStatus */
+message ComponentUpdateStateEnumType {
+  enum ComponentUpdateStateEnum {
+    COMPONENT_NOT_AVAILABLE = 0;
+    UPDATE_NOT_AVAILABLE = 1;
+    UPDATE_PENDING = 2;
+    UPDATE_RUNNING = 3;
+    UPDATE_FINISHED_SUCCESSFULLY = 4;
+    UPDATE_FINISHED_ERROR = 5;
+  }
+}
+
+/** Update steps for struct ComponentSoftwareUpdateStatus */
+message ComponentUpdateStepEnumType {
+  enum ComponentUpdateStepEnum {
+    UNKNOWN_UPDATE_STEP = 0;
+    START_PROGRAMMING_SESSION = 1;
+    ERASE_MEMORY = 2;
+    PROGRAM = 3;
+    VERIFY = 4;
+    CONFIGURE = 5;
+  }
+}
+
+/** Config ID format :TBBBxxxxxR */
+message ConfigId {
+  string value = 1 [ (stringMaxLength) = 10 ];
+}
+
+/** A configuration backup record */
+message ConfigurationBackupRecord {
+  bytes value = 1 [ (rawMaxSize) = 238 ];
+}
+
+message ConfigurationBackupRecordNullable {
+  optional ConfigurationBackupRecord value = 1;
+}
+
+message ConfigurationContainerInstallationOnRemoteControlStatusEnumMessage {
+  ConfigurationContainerInstallationOnRemoteControlStatusEnumType.ConfigurationContainerInstallationOnRemoteControlStatusEnum value = 1;
+}
+
+/** Status of configuration container installation on remote control */
+message ConfigurationContainerInstallationOnRemoteControlStatusEnumType {
+  enum ConfigurationContainerInstallationOnRemoteControlStatusEnum {
+    INSTALLATION_NOT_TRIGGERED_YET = 0;
+    INSTALLATION_ONGOING = 1;
+    INSTALLATION_COMPLETED = 2;
+    INSTALLATION_FAILED = 3;
+  }
+}
+
+/** Type of configurationContainers lbtp data point */
+message ConfigurationContainers {
+  repeated uint32 value = 1;
+}
+
+/** Feature Properties for BCM in Release 4 */
+message ConnectModuleFeaturePropertiesRelease4 {
+  bool central_information_visualization = 1;
+}
+
+/** Static Feature Properties of Connect Module */
+message ConnectModuleStaticFeatureProperties {
+  /** BCM is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 1;
+}
+
+/** Location coordinate comprised of a latitude and longitude value */
+message Coordinate {
+  /** Longitude value for the given coordinates. Range is from -180° to +180°. */
+  sint32 longitude = 1 [
+    (normalizationFactor) = 1000000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Latitude for the given coordinates. Range is from -90° to +90°. */
+  sint32 latitude = 2 [
+    (normalizationFactor) = 1000000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** Two-letter country code as defined by ISO 3166-1 alpha-2. */
+message Country {
+  string value = 1 [ (stringMaxLength) = 2 ];
+}
+
+/** Date in DD.MM.YYYY format */
+message DateDDMMYYYY {
+  string value = 1 [ (stringMaxLength) = 10 ];
+}
+
+/** Predicted lower dead center timestamps for eShift */
+message DeadCenterTimestamps {
+  repeated uint32 value = 1 [ (arrayMaxSize) = 2 ];
+}
+
+/** Information about 3rd party component, its vendor, serial and modelname */
+message DeviceInformation {
+  /** Name of the manufacturer */
+  optional string manufacturer_name = 1 [ (stringMaxLength) = 20 ];
+  /** Product name */
+  optional string product_name = 2 [ (stringMaxLength) = 20 ];
+  /** Serial number */
+  optional string serial_number = 3 [ (stringMaxLength) = 20 ];
+  /** Software version */
+  optional string software_version = 4 [ (stringMaxLength) = 20 ];
+  /** Hardware version */
+  optional string hardware_version = 5 [ (stringMaxLength) = 20 ];
+}
+
+message DeviceInformationNullable {
+  optional DeviceInformation value = 1;
+}
+
+/** Diagnostic commands for information manager */
+message DiagnosticCommandEnumType {
+  enum DiagnosticCommandEnum {
+    BLOCK_REPORTING = 0;
+    UNBLOCK_REPORTING = 1;
+    DELETE_ALL_ISSUES = 2;
+    DELETE_ISSUE = 3;
+    GET_ISSUE_COUNT = 4;
+    READ_ISSUE_BY_NUMBER = 5;
+    READ_ISSUE_BY_KEY = 6;
+    READ_ACTIVE_VISUALIZATION_EVENT = 7;
+  }
+}
+
+/** Return values for diagnostic commands */
+message DiagnosticReturnValueEnumType {
+  enum DiagnosticReturnValueEnum {
+    SUCCESS = 0;
+    DOES_NOT_EXIST = 1;
+    UNKNOWN_ISSUE = 2;
+    FAILURE = 3;
+    INVALID_ISSUE_COUNT = 4;
+    NO_ACCESS = 5;
+    UNKNOWN_COMMAND = 6;
+  }
+}
+
+message DownloadRequestReturnEnumMessage {
+  DownloadRequestReturnEnumType.DownloadRequestReturnEnum value = 1;
+}
+
+/** Return values for downloadSoftwareUpdateManifest and downloadConfigurationContainer */
+message DownloadRequestReturnEnumType {
+  enum DownloadRequestReturnEnum {
+    ACCEPTED = 0;
+    NOT_ACCEPTED = 1;
+    ALREADY_AVAILABLE = 2;
+  }
+}
+
+message DownloadStatusEnumMessage {
+  DownloadStatusEnumType.DownloadStatusEnum value = 1;
+}
+
+/** Status of a software update download or a configuration container download */
+message DownloadStatusEnumType {
+  enum DownloadStatusEnum {
+    NEVER_DOWNLOADED_OR_CALLED_CANCEL = 0;
+    DOWNLOADS_PENDING = 1;
+    LAST_DOWNLOAD_SUCCESSFUL = 2;
+    RESOURCE_INVALID = 3;
+    FILESYSTEM_ERROR = 4;
+    FILESYSTEM_CORRUPTED = 5;
+    LAST_DOWNLOAD_FAILED = 6;
+  }
+}
+
+/** Feature Properties of DriveUnit in Release 1 */
+message DriveUnitFeaturePropertiesRelease1 {
+  /** Walk Assist */
+  bool walk_assist = 1;
+  /** Component Locking Support */
+  bool component_locking_support = 2;
+  /** Bike Light Supplier */
+  bool bike_light_supplier = 3;
+  /** User Data Storage */
+  bool user_data_storage = 4;
+  /** Crash Detection */
+  bool crash_detection = 5;
+}
+
+/** Feature Properties of DriveUnit in Release 2 */
+message DriveUnitFeaturePropertiesRelease2 {
+  /** Shift Recommendation */
+  bool shift_recommendation = 1;
+}
+
+/** Feature Properties of DriveUnit in Release 3 */
+message DriveUnitFeaturePropertiesRelease3 {
+  /** Service Charge */
+  bool service_charge = 1;
+  /** Region Information */
+  bool region_information = 2;
+}
+
+/** Feature Properties for DriveUnit in Release 4 */
+message DriveUnitFeaturePropertiesRelease4 {
+  /** Central management of issue visualization */
+  bool central_information_visualization = 1;
+}
+
+/** Static Feature Properties of Drive Unit */
+message DriveUnitStaticFeatureProperties {
+  /** BDU is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 1;
+  /** BDU is equipped with an inertial measurement unit. */
+  bool inertial_measurement_unit = 2;
+  /** EShift support */
+  bool eshift = 3;
+}
+
+/** Indicates the state of control of dynamic buttons by the active UI. */
+message DynamicButtonControlByActiveUiState {
+  /** Indicates whether plus and minus buttons are controlled by BRC (false) or active UI (true). */
+  bool plus_minus_button_control = 1;
+  /** Indicates whether mode button is controlled by BRC (false) or active UI (true). */
+  bool mode_button_control = 2;
+}
+
+/** Information about a type of connected eShift */
+message EShiftAvailable {
+  /** Flag informing if CAN eShift is connected */
+  bool can = 1;
+  /** Flag informing if BLE eShift is connected */
+  bool ble = 2;
+}
+
+/** Information what type of eShift component was connected at any point in the past */
+message EShiftAvailableAtSomePoint {
+  /** Flag informing if CAN eShift was connected in the past */
+  bool can = 1;
+  /** Flag informing if BLE eShift was connected in the past */
+  bool ble = 2;
+  /** BleCentralPeripheralIdentifier of connected eShift */
+  optional BleCentralPeripheralIdentifier ble_central_peripheral_identifier = 3;
+}
+
+/** Easter Egg */
+message EasterEgg {
+  string value = 1 [ (stringMaxLength) = 247 ];
+}
+
+/** Input parameters for executeInformationManagerCommand (RPC datapoint on all embedded components) */
+message ExecuteInformationManagerCommandParameters {
+  /** Requested command */
+  DiagnosticCommandEnumType.DiagnosticCommandEnum command = 1;
+  /** Issue ID */
+  IssueId issue_id = 2;
+  /** Entry number */
+  uint32 entry_number = 3;
+}
+
+/** Return values for executeInformationManagerCommand (RPC datapoint on all embedded components) */
+message ExecuteInformationManagerCommandReturn {
+  /** Returned data frame */
+  IssueDataFrame data_frame = 1;
+  /** Returned parameters */
+  ExecuteInformationManagerCommandParameters execute_information_manager_command_parameters = 2;
+  /** Response information */
+  DiagnosticReturnValueEnumType.DiagnosticReturnValueEnum return_value = 3;
+  /** Number of stored entries */
+  uint32 entry_count = 4;
+}
+
+/**
+ * The extended bike speed structure with separated bike speed for
+ * primary and secondary speed source.
+ */
+message ExtendedBikeSpeed {
+  /** The bike speed based on primary speed source */
+  uint32 primary = 1 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** The bike speed based on secondary speed source */
+  uint32 secondary = 2 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/**
+ * Head unit alert definition
+ * All stings are shown as they are. Should be localized.
+ */
+message FeatureStreamingAlert {
+  /** id used in the featureStreamingAlertResponse. */
+  uint32 alert_id = 1;
+  optional AlertTemplateEnumType.AlertTemplateEnum alert_template = 2;
+  /** A number of strings that will be displayed according to the template */
+  repeated string short_strings = 3 [
+    (arrayMaxSize) = 4,
+    (stringMaxLength) = 15
+  ];
+  /** A number of strings that will be displayed according to the template */
+  repeated string long_strings = 4 [
+    (arrayMaxSize) = 2,
+    (stringMaxLength) = 60
+  ];
+  /** A number of icons that will be displayed according to the template */
+  repeated IconIdEnumType.IconIdEnum icon_ids = 5 [ (arrayMaxSize) = 6 ];
+  /** Null for not showing the button */
+  optional ButtonContent primary_button = 6;
+  /** Null for not showing the button */
+  optional ButtonContent secondary_button = 7;
+  /**
+   * A Timeout time
+   * Unit: second
+   * NULL for no timeout
+   * Zero to dismiss previously received alert with given id
+   */
+  optional uint32 timeout = 8;
+}
+
+message FeatureStreamingAlertNullable {
+  optional FeatureStreamingAlert value = 1;
+}
+
+/**
+ * Head unit alert definition
+ * All stings are shown as they are. Should be localized.
+ */
+message FeatureStreamingAlertResponse {
+  /** id used provided in FeatureStreamingAlert */
+  uint32 alert_id = 1;
+  FeatureStreamingAlertResponseTypeEnumType.FeatureStreamingAlertResponseTypeEnum response_type = 2;
+}
+
+/** Response when feature streaming alert times out, a button is pressed, or an error occured. */
+message FeatureStreamingAlertResponseTypeEnumType {
+  enum FeatureStreamingAlertResponseTypeEnum {
+    PRIMARY_BUTTON_PRESSED = 0;
+    SECONDARY_BUTTON_PRESSED = 1;
+    TIMEOUT = 2;
+    UNKNOWN_ERROR = 3;
+    TEMPLATE_ERROR = 4;
+    ICON_ERROR = 5;
+    TEXT_ERROR = 6;
+  }
+}
+
+/** Feature streaming capabilities */
+message FeatureStreamingCapabilities {
+  oneof FeatureStreamingCapabilitiesUnion {
+    /** View stripe capabilities that determine which view stripe configurations are possible for the device. */
+    ViewStripeCapabilities as_view_stripe_capabilities = 1;
+    /** Trail navigation capabilities. */
+    TrailNavigationCapabilities as_trail_navigation_capabilities = 2;
+  }
+}
+
+message FeatureStreamingKindEnumMessage {
+  FeatureStreamingKindEnumType.FeatureStreamingKindEnum value = 1;
+}
+
+/** Feature streaming kind type */
+message FeatureStreamingKindEnumType {
+  enum FeatureStreamingKindEnum {
+    TRAIL_NAVIGATION = 0;
+    VIEW_STRIPE = 1;
+  }
+}
+
+/** An option is an action that can be performed on a connected phone. */
+message FeatureStreamingOption {
+  /**
+   * Id of option. The same id may be used by multiple option, either in the
+   * same group or in different groups. If an option is selected on the head
+   * unit, the id is written to the featureStreamingOptionResponse data point
+   * of the mobile app.
+   */
+  uint32 option_id = 1;
+  /** Option text */
+  string text = 2 [ (stringMaxLength) = 10 ];
+  /** Option icon */
+  HeadUnitIconEnumType.HeadUnitIconEnum icon = 3;
+}
+
+/** Group of zero or more options that tiles can associate with */
+message FeatureStreamingOptionGroup {
+  /** Id of optiongroup */
+  uint32 option_group_id = 1;
+  /**
+   * Text for group. Only shown if option panel contains multiple groups
+   * and group is not empty.
+   */
+  string text = 2 [ (stringMaxLength) = 40 ];
+  /**
+   * Icon for group. Only shown if option panel contains multiple groups
+   * and group is not empty.
+   */
+  HeadUnitIconEnumType.HeadUnitIconEnum icon = 3;
+  /**
+   * Array of options. May be empty, in case group is not needed anymore or
+   * the actions are no longer available. Groups without options are not
+   * shown on the head unit.
+   */
+  repeated FeatureStreamingOption options = 4 [ (arrayMaxSize) = 10 ];
+}
+
+/** Content and metadata for feature streamed tile */
+message FeatureStreamingTile {
+  /** Id of tile */
+  uint32 tile_id = 1;
+  /** Tile content (i.e. templates and values) */
+  FeatureStreamingTileContent content = 2;
+  /**
+   * If phone is not connected, content may automatically be replaced by,
+   * placeholder content after specified duration, starting from the time
+   * the tile data was received.
+   */
+  uint32 time_to_live = 3;
+  /** Id of FeatureStreamingOptionGroup associated with tile. */
+  uint32 option_group_id = 4;
+}
+
+/** The content of a FeatureStreamingTile. */
+message FeatureStreamingTileContent {
+  /** Tile content ID */
+  uint32 id = 1;
+  FeatureStreamingTileTemplateEnumType.FeatureStreamingTileTemplateEnum tile_template = 2;
+  repeated string short_strings = 3 [
+    (arrayMaxSize) = 6,
+    (stringMaxLength) = 15
+  ];
+  repeated string long_strings = 4 [
+    (arrayMaxSize) = 2,
+    (stringMaxLength) = 60
+  ];
+  repeated HeadUnitIconEnumType.HeadUnitIconEnum icons = 5 [ (arrayMaxSize) = 6 ];
+}
+
+/** Feature streaming tile data */
+message FeatureStreamingTileData {
+  oneof FeatureStreamingTileDataUnion {
+    FeatureStreamingTileContent as_feature_streaming_tile_content = 1;
+    TrailNavigationTileContent as_trail_navigation_tile_content = 2;
+  }
+}
+
+/** Placeholder content for feature streaming tile */
+message FeatureStreamingTilePlaceholder {
+  /** Id of tile */
+  uint32 tile_id = 1;
+  /** Tile content (template and values) */
+  FeatureStreamingTileContent placeholder_content = 2;
+}
+
+/** Feature streaming response */
+message FeatureStreamingTileResponse {
+  oneof FeatureStreamingTileResponseUnion {
+    uint32 as_feature_streaming = 1;
+    TrailNavigationTileContentResponseEnumType.TrailNavigationTileContentResponseEnum as_trail_navigation = 2;
+  }
+}
+
+/**
+ * Templates for tile content
+ * Str = long string
+ * sStr = short string
+ */
+message FeatureStreamingTileTemplateEnumType {
+  enum FeatureStreamingTileTemplateEnum {
+    ICON_AND_TEXTS = 0;
+    ICON = 1;
+    FORECAST = 2;
+    NAVIGATION = 3;
+  }
+}
+
+/** Feature streaming tiles of interest */
+message FeatureStreamingTilesOfInterest {
+  repeated uint32 value = 1 [ (arrayMaxSize) = 8 ];
+}
+
+/** Fractional number representation with uint8 type */
+message FractionUint8 {
+  uint32 numerator = 1;
+  uint32 denominator = 2;
+}
+
+/** Cadence setpoint ui/ux enhancement parameter allowing active UI to know limits in advance before requesting any cadence setpoint */
+message GearCadenceLimits {
+  /** Minimum applicable cadence setpoint */
+  uint32 lower_limit = 1;
+  /** Maximum applicable cadence setpoint */
+  uint32 upper_limit = 2;
+  /** Default (minimum) step size for cadence changes */
+  uint32 step_size = 3;
+  /** Optional larger step size for faster cadence changes */
+  optional uint32 step_size_large = 4;
+}
+
+message GearCadenceLimitsNullable {
+  optional GearCadenceLimits value = 1;
+}
+
+/** Gearing representation in either predefined discrete gears or resulting gearing ratio */
+message GearOrRatio {
+  /** Discrete gear number */
+  optional uint32 gear = 1;
+  /** Gear ratio */
+  optional uint32 ratio = 2 [
+    (normalizationFactor) = 1000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** Physical gear properties */
+message GearProperties {
+  /** Mechanical type of the gear */
+  GearTypeEnumType.GearTypeEnum gear_type = 1;
+  /** Number of discrete gears or ratio, for continuous/infinite ratios the value is nulled */
+  optional uint32 number_of_gears = 2;
+}
+
+message GearPropertiesNullable {
+  optional GearProperties value = 1;
+}
+
+/** The enum describes the different physial gear device possibilities */
+message GearTypeEnumType {
+  enum GearTypeEnum {
+    R_D = 0;
+    H_U_B = 1;
+    C_V_T = 2;
+  }
+}
+
+/** git information of a specific software */
+message GitInformation {
+  /** The git SHA1 */
+  string git_sha1 = 1 [ (stringMaxLength) = 40 ];
+  /** The git describe */
+  string git_describe = 2 [ (stringMaxLength) = 64 ];
+  /** The git refspec */
+  string git_refspec = 3 [ (stringMaxLength) = 64 ];
+  /** The git tag */
+  string git_tag = 4 [ (stringMaxLength) = 64 ];
+}
+
+/** Features Properties of Head unit in Release 1 */
+message HeadUnitFeaturePropertiesRelease1 {
+  bool pedelec_signal_lamp = 1;
+  bool speed_signal_lamp = 2;
+  bool speed_bike_speed_visualization = 3;
+  bool abs_dam_switch_user_interface = 4;
+}
+
+/** Features Properties of Head unit in Release 2 */
+message HeadUnitFeaturePropertiesRelease2 {
+  /** Key Device */
+  bool key_device = 1;
+}
+
+/** Features Properties of Head unit in Release 3 */
+message HeadUnitFeaturePropertiesRelease3 {
+  /** Service Charge */
+  bool service_charge = 1;
+  /** Detection of buttons */
+  bool detection_of_available_buttons = 2;
+}
+
+/** Features Properties of Head unit in Release 4 */
+message HeadUnitFeaturePropertiesRelease4 {
+  /** Trail navigation */
+  bool trail_navigation = 1;
+  /** Central information visualization */
+  bool central_information_visualization = 2;
+}
+
+/** Enumerates the icons usable in feature streaming */
+message HeadUnitIconEnumType {
+  enum HeadUnitIconEnum {
+    BIKE = 0;
+    WARNING = 1;
+    INCOMING_CALL = 2;
+    HANG_UP_CALL = 3;
+  }
+}
+
+/** Static Feature Properties of Head Unit */
+message HeadUnitStaticFeatureProperties {
+  /** BHU is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 1;
+  /** True if the BHU supports playing sound patterns */
+  bool play_sound = 2;
+  /** True if the BHU supports screen customization */
+  bool customization_of_screens = 3;
+}
+
+message HeartRateStatusEnumMessage {
+  HeartRateStatusEnumType.HeartRateStatusEnum value = 1;
+}
+
+/** Status of heart rate monitoring. */
+message HeartRateStatusEnumType {
+  enum HeartRateStatusEnum {
+    DEVICE_UNAVAILABLE = 0;
+    DEVICE_SET_UP = 1;
+    DEVICE_CONNECTED = 2;
+  }
+}
+
+/** Icon ids */
+message IconIdEnumType {
+  enum IconIdEnum {
+    ICON1 = 0;
+    WARNING_ICON = 1;
+    DIRECTION_MERGE_LEFT_ICON = 2;
+    DIRECTION_FORK_LEFT_ICON = 3;
+    DIRECTION_INVALID_SLIGHT_LEFT_ICON = 4;
+    DIRECTION_ARRIVE_RIGHT_ICON = 5;
+    DIRECTION_ON_RAMP_SHARP_RIGHT_ICON = 6;
+    DIRECTION_DEPART_STRAIGHT_ICON = 7;
+    DIRECTION_ROUNDABOUT_SHARP_RIGHT_ICON = 8;
+    DIRECTION_CONTINUE_LEFT_ICON = 9;
+    DIRECTION_OFF_RAMP_SLIGHT_LEFT_ICON = 10;
+    DIRECTION_ROTARY_LEFT_ICON = 11;
+    DIRECTION_TURN_SHARP_RIGHT_ICON = 12;
+    DIRECTION_CLOSE_ICON = 13;
+    DIRECTION_ARRIVE_STRAIGHT_ICON = 14;
+    DIRECTION_ROTARY_ICON = 15;
+    DIRECTION_INVALID_STRAIGHT_ICON = 16;
+    DIRECTION_MERGE_STRAIGHT_ICON = 17;
+    DIRECTION_ROTARY_SHARP_LEFT_ICON = 18;
+    DIRECTION_ROTARY_RIGHT_ICON = 19;
+    DIRECTION_OFF_RAMP_LEFT_ICON = 20;
+    DIRECTION_NOTIFICATION_SLIGHT_RIGHT_ICON = 21;
+    DIRECTION_ROUNDABOUT_SLIGHT_LEFT_ICON = 22;
+    DIRECTION_INVALID_UTURN_ICON = 23;
+    DIRECTION_ROUNDABOUT_SHARP_LEFT_ICON = 24;
+    DIRECTION_END_OF_ROAD_LEFT_ICON = 25;
+    DIRECTION_NEW_NAME_SHARP_RIGHT_ICON = 26;
+    DIRECTION_ROUNDABOUT_STRAIGHT_ICON = 27;
+    DIRECTION_OFF_RAMP_SLIGHT_RIGHT_ICON = 28;
+    DIRECTION_FORK_RIGHT_ICON = 29;
+    DIRECTION_ROTARY_SLIGHT_LEFT_ICON = 30;
+    DIRECTION_CONTINUE_SLIGHT_LEFT_ICON = 31;
+    DIRECTION_NOTIFICATION_SHARP_LEFT_ICON = 32;
+    DIRECTION_ON_RAMP_RIGHT_ICON = 33;
+    DIRECTION_OFF_RAMP_RIGHT_ICON = 34;
+    DIRECTION_ARRIVE_ICON = 35;
+    DIRECTION_ROUNDABOUT_LEFT_ICON = 36;
+    DIRECTION_TURN_SLIGHT_LEFT_ICON = 37;
+    DIRECTION_TURN_RIGHT_ICON = 38;
+    DIRECTION_FORK_SLIGHT_LEFT_ICON = 39;
+    DIRECTION_UPDOWN_ICON = 40;
+    DIRECTION_DEPART_RIGHT_ICON = 41;
+    DIRECTION_INVALID_ICON = 42;
+    DIRECTION_FLAG_ICON = 43;
+    DIRECTION_TURN_LEFT_ICON = 44;
+    DIRECTION_NOTIFICAITON_RIGHT_ICON = 45;
+    DIRECTION_ROTARY_SLIGHT_RIGHT_ICON = 46;
+    DIRECTION_ON_RAMP_SHARP_LEFT_ICON = 47;
+    DIRECTION_FORK_STRAIGHT_ICON = 48;
+    DIRECTION_NOTIFICATION_SLIGHT_LEFT_ICON = 49;
+    DIRECTION_DEPART_ICON = 50;
+    DIRECTION_ROTARY_STRAIGHT_ICON = 51;
+    DIRECTION_INVALID_RIGHT_ICON = 52;
+    DIRECTION_NOTIFICATION_LEFT_ICON = 53;
+    DIRECTION_NOTIFICATION_STRAIGHT_ICON = 54;
+    DIRECTION_TURN_SLIGHT_RIGHT_ICON = 55;
+    DIRECTION_NEW_NAME_STRAIGHT_ICON = 56;
+    DIRECTION_NEW_NAME_RIGHT_ICON = 57;
+    DIRECTION_MERGE_SLIGHT_RIGHT_ICON = 58;
+    DIRECTION_UTURN_ICON = 59;
+    DIRECTION_MERGE_RIGHT_ICON = 60;
+    DIRECTION_ON_RAMP_LEFT_ICON = 61;
+    DIRECTION_ON_RAMP_SLIGHT_LEFT_ICON = 62;
+    DIRECTION_INVALID_SLIGHT_RIGHT_ICON = 63;
+    DIRECTION_MERGE_SLIGHT_LEFT_ICON = 64;
+    DIRECTION_ROTARY_SHARP_RIGHT_ICON = 65;
+    DIRECTION_CONTINUE_RIGHT_ICON = 66;
+    DIRECTION_ON_RAMP_SLIGHT_RIGHT_ICON = 67;
+    DIRECTION_TURN_STRAIGHT_ICON = 68;
+    DIRECTION_TURN_SHARP_LEFT_ICON = 69;
+    DIRECTION_CONTINUE_STRAIGHT_ICON = 70;
+    DIRECTION_END_OF_ROAD_RIGHT_ICON = 71;
+    DIRECTION_ROUNDABOUT_RIGHT_ICON = 72;
+    DIRECTION_CONTINUE_ICON = 73;
+    DIRECTION_CONTINUE_SLIGHT_RIGHT_ICON = 74;
+    DIRECTION_CONTINUE_UTURN_ICON = 75;
+    DIRECTION_FORK_ICON = 76;
+    DIRECTION_INVALID_LEFT_ICON = 77;
+    DIRECTION_NOTIFICAITON_SHARP_RIGHT_ICON = 78;
+    DIRECTION_ARRIVE_LEFT_ICON = 79;
+    DIRECTION_NEW_NAME_SHARP_LEFT_ICON = 80;
+    DIRECTION_NEW_NAME_SLIGHT_LEFT_ICON = 81;
+    DIRECTION_FORK_SLIGHT_RIGHT_ICON = 82;
+    DIRECTION_ROUNDABOUT_ICON = 83;
+    DIRECTION_NEW_NAME_SLIGHT_RIGHT_ICON = 84;
+    DIRECTION_NEW_NAME_LEFT_ICON = 85;
+    DIRECTION_ROUNDABOUT_SLIGHT_RIGHT_ICON = 86;
+    DIRECTION_ON_RAMP_STRAIGHT_ICON = 87;
+    DIRECTION_DEPART_LEFT_ICON = 88;
+    LOCATOR_ICON = 89;
+    NO_GPS_ICON = 90;
+  }
+}
+
+/**
+ * Structure for available applications (Product/GearShift/RegioSpeed)
+ * Writable via configuration container
+ */
+message IdentifierAvailableApplication {
+  /** Config ID format :TBBBxxxxxR */
+  ConfigId config_id = 1;
+  uint32 config_version = 2;
+  string name = 3 [ (stringMaxLength) = 40 ];
+}
+
+message InstallConfigurationContainersReturnEnumMessage {
+  InstallConfigurationContainersReturnEnumType.InstallConfigurationContainersReturnEnum value = 1;
+}
+
+/** Return values for installConfigurationContainers */
+message InstallConfigurationContainersReturnEnumType {
+  enum InstallConfigurationContainersReturnEnum {
+    CONFIGURATION_STARTED = 0;
+    NO_CONFIGURATION_CONTAINER_AVAILABLE = 1;
+    MINIMUM_RELEASE_ID_CHECK_FAILED = 2;
+    CONFIGURATION_INSTALLATION_STATE_PRECONDITIONS_UNFULFILLED = 3;
+    CONFIGURATION_CONTAINER_NOT_READABLE = 4;
+    CONFIGURATION_COMPONENT_INFO_NOT_RECENTLY_UPDATED = 6;
+    CONFIGURATION_COMPONENT_INFORMATION_NOT_READY = 7;
+  }
+}
+
+/** Input parameters for installSoftwareUpdate */
+message InstallSoftwareUpdateParameters {
+  /**
+   * Specifies whether update should be always installed without checking the software versions.
+   * If true, the update will be installed regardless of versions, which allows downgrades and reinstallation of same versions.
+   * If false, the update will be installed if any of the following is true:
+   * 1. Installing the update would upgrade the software and/or bootloader of one or more connected components, and not downgrade the software and/or bootloader of any connected component.
+   * 2. The update contains one or more compatible CCF containers.
+   */
+  bool force_installation = 1;
+}
+
+message InstallSoftwareUpdateReturnEnumMessage {
+  InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum value = 1;
+}
+
+/** Return values for installSoftwareUpdate */
+message InstallSoftwareUpdateReturnEnumType {
+  enum InstallSoftwareUpdateReturnEnum {
+    INSTALLATION_STARTED = 0;
+    NO_CONTAINER_AVAILABLE = 1;
+    SOFTWARE_VERSION_CHECK_FAILED = 2;
+    HARDWARE_SOFTWARE_VERSION_CHECK_FAILED = 3;
+    BOOTLOADER_SOFTWARE_VERSION_CHECK_FAILED = 4;
+    SOFTWARE_INSTALLATION_STATE_PRECONDITIONS_UNFULFILLED = 5;
+    CONTAINER_NOT_READABLE = 6;
+    SOFTWARE_UPDATE_COMPONENT_INFORMATION_NOT_READY = 7;
+    UPDATE_PLAN_INCONSISTENT = 8;
+    SOFTWARE_UPDATE_COMPONENT_INFO_NOT_RECENTLY_UPDATED = 9;
+  }
+}
+
+message Int16Message {
+  sint32 value = 1;
+}
+
+message Int16NormFactor10Message {
+  sint32 value = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Int16NullableMessage {
+  optional sint32 value = 1;
+}
+
+message Int32Message {
+  sint32 value = 1;
+}
+
+message Int8Message {
+  sint32 value = 1;
+}
+
+message InternalBatteryStateOfChargeForUpdateStateEnumMessage {
+  InternalBatteryStateOfChargeForUpdateStateEnumType.InternalBatteryStateOfChargeForUpdateStateEnum value = 1;
+}
+
+/** Internal battery state of charge enumeration */
+message InternalBatteryStateOfChargeForUpdateStateEnumType {
+  enum InternalBatteryStateOfChargeForUpdateStateEnum {
+    UNAVAILABLE = 0;
+    SUFFICIENT_FOR_UPDATE = 1;
+    INSUFFICIENT_FOR_UPDATE = 2;
+  }
+}
+
+/** Issue Data frame */
+message IssueDataFrame {
+  /** Optional snapshot data attached to an issue */
+  IssueSnapshot snapshot = 1;
+  /** Timestamp of storage */
+  Timestamp timestamp = 2;
+  /** Total number of occurences */
+  uint32 activation_count = 3;
+}
+
+/** Issue event */
+message IssueEvent {
+  /** Issue Id */
+  IssueId issue_id = 1;
+  /** Optional snapshot data */
+  IssueSnapshot snapshot = 2;
+  /** Timestamp of storage */
+  Timestamp time_stamp = 3;
+}
+
+/** Issue Id */
+message IssueId {
+  uint32 value = 1;
+}
+
+/** Optional snaphot data of an issue */
+message IssueSnapshot {
+  bytes value = 1 [ (rawMaxSize) = 30 ];
+}
+
+/** Issue types TODO(BIT-2881) remove Im prefix after BIT-2881 is resolved */
+message IssueTypeEnumType {
+  enum IssueTypeEnum {
+    IM_INFORMATION = 0;
+    IM_WARNING = 1;
+    IM_ERROR = 2;
+    IM_CRITICAL_ERROR = 3;
+  }
+}
+
+/** Issue Visualization Event */
+message IssueVisualizationEvent {
+  /** Issue Id */
+  IssueId issue_id = 1;
+  /** Issue Type */
+  IssueTypeEnumType.IssueTypeEnum issue_type = 3;
+  /** Description text reference */
+  uint32 description = 4;
+  /** Countermeasure text reference */
+  uint32 countermeasure = 5;
+}
+
+message IssueVisualizationEventNullable {
+  optional IssueVisualizationEvent value = 1;
+}
+
+message KeyDeviceStatusEnumMessage {
+  KeyDeviceStatusEnumType.KeyDeviceStatusEnum value = 1;
+}
+
+/** Key device status */
+message KeyDeviceStatusEnumType {
+  enum KeyDeviceStatusEnum {
+    UNKNOWN = 0;
+    ACTIVE = 1;
+    INACTIVE = 2;
+    NOT_SUPPORTED = 3;
+    TOKEN_CONTAINER_NOT_FOUND = 4;
+    UNLOCK_ERROR = 5;
+  }
+}
+
+/**
+ * Language used within the eBike system
+ * This is an IETF BCP 47 language tag as defined in https://tools.ietf.org/html/bcp47
+ * Only the subset language (shortest ISO 639 code), region (ISO 3166-1 code), and
+ * script (ISO 15924 code) are supported. Valid examples are en (English),
+ * fr-CA (French as used in Canada), zh-Hans (Chinese written with Simplified script)
+ */
+message Language {
+  string value = 1 [ (stringMaxLength) = 11 ];
+}
+
+message LcdTestModeEnumMessage {
+  LcdTestModeEnumType.LcdTestModeEnum value = 1;
+}
+
+/** A state of the LCD test, used to control the test itself */
+message LcdTestModeEnumType {
+  enum LcdTestModeEnum {
+    LCD_TEST_OFF = 0;
+    LCD_TEST_RED = 1;
+    LCD_TEST_GREEN = 2;
+    LCD_TEST_BLUE = 3;
+    LCD_TEST_WHITE = 4;
+  }
+}
+
+/** List of buttons */
+message ListOfButtons {
+  repeated Button value = 1 [ (arrayMaxSize) = 40 ];
+}
+
+/** List of issue Ids */
+message ListOfIssueIds {
+  repeated IssueId value = 1 [ (arrayMaxSize) = 20 ];
+}
+
+/** Speed and location information */
+message Location {
+  /** The coordinate for this location. */
+  optional Coordinate coordinate = 1;
+  /** The altitude above the WGS84 ellipsoid for this location [m]. */
+  optional sint32 altitude = 2 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** The speed value [km/h] */
+  optional uint32 speed = 3 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Horizontal accuracy of coordinate [m]. */
+  optional uint32 horizontal_accuracy = 4 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Accuracy of the altitude value [m]. */
+  optional sint32 altitude_accuracy = 5 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Accuracy of the speed value in [km/h]. */
+  optional sint32 speed_accuracy = 6 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Timestamp of the last known location. This is always in UTC and counts milliseconds since 1.1.1970. */
+  TimestampInMilliseconds timestamp = 7;
+}
+
+message LocationNullable {
+  optional Location value = 1;
+}
+
+/** A MAC address */
+message MacAddress {
+  bytes value = 1 [ (rawSize) = 6 ];
+}
+
+/**
+ * The maximum available motor power structure.
+ * The given values are related to pedal crank.
+ */
+message MaximumAvailableMotorPower {
+  /** The maximum available motor power of the DriveUnit */
+  uint32 product_line = 1;
+  /**
+   * The maximum available motor power of all available assist modes.
+   * The value is the minimum of the maximum available motor power of
+   * the DriveUnit and the maximum available motor power of all
+   * available assist modes.
+   */
+  uint32 available_assist_modes = 2;
+  /**
+   * The maximum available motor power of the currently selected assist mode.
+   * The value is the minimum of the maximum available motor power of
+   * the DriveUnit and the maximum available motor power of the currently
+   * selected assist mode.
+   */
+  uint32 selected_assist_mode = 3;
+}
+
+/**
+ * The maximum available motor torque structure.
+ * The given values are related to pedal crank.
+ */
+message MaximumAvailableMotorTorque {
+  /** The maximum available motor torque of the DriveUnit */
+  sint32 product_line = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /**
+   * The maximum available motor torque of all available assist modes.
+   * The value is the minimum of the maximum available motor torque of
+   * the DriveUnit and the maximum available motor torque of all
+   * available assist modes.
+   */
+  sint32 available_assist_modes = 2 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /**
+   * The maximum available motor torque of the currently selected assist mode.
+   * The value is the minimum of the maximum available motor torque of
+   * the DriveUnit and the maximum available motor torque of the currently
+   * selected assist mode.
+   */
+  sint32 selected_assist_mode = 3 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** Duration of some event, in seconds. */
+message MobileAppDuration {
+  uint32 value = 1;
+}
+
+/** Feature Properties for Mobile App in Release 4 */
+message MobileAppFeaturePropertiesRelease4 {
+  bool central_information_visualization = 1;
+  /**
+   * Feature property for mobileApp heart rate support. Initially, this will only be
+   * available for Apple Watch users on iOS. This affects availability of the
+   * heartRate and heartRateStatus data points.
+   */
+  bool heart_rate = 2;
+}
+
+message MobileAppNavigationStatusEnumMessage {
+  MobileAppNavigationStatusEnumType.MobileAppNavigationStatusEnum value = 1;
+}
+
+/**
+ * The status of navigation in the app. Used to communicate whether a navigation has
+ * been started or finished.
+ */
+message MobileAppNavigationStatusEnumType {
+  enum MobileAppNavigationStatusEnum {
+    NO_NAVIGATION = 0;
+    ONGOING = 1;
+    DESTINATION_REACHED = 2;
+  }
+}
+
+/** Modem firmware version */
+message ModemFirmwareVersion {
+  string value = 1 [ (stringMaxLength) = 32 ];
+}
+
+message ModemFirmwareVersionNullable {
+  optional ModemFirmwareVersion value = 1;
+}
+
+/** Structure for motor power configuration (configurable by OEM and SP) */
+message MotorPowerConfiguration {
+  /** Peak motor power in W (mechanical) */
+  uint32 peak_motor_power = 1;
+  /** Continuous rated motor power in W (mechanical) */
+  uint32 continuous_rated_motor_power = 2;
+}
+
+message MultiPurposePortConfigurationEnumMessage {
+  MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum value = 1;
+}
+
+/** The enum describes the possible multi purpose port configurations */
+message MultiPurposePortConfigurationEnumType {
+  enum MultiPurposePortConfigurationEnum {
+    UNUSED = 0;
+    THIRD_PARTY = 1;
+    LIGHT = 2;
+  }
+}
+
+/** Number used once */
+message Nonce {
+  uint64 value = 1;
+}
+
+/** Structure for the OEM multi purpose port configuration */
+message OemMultiPurposePortConfiguration {
+  /** Multi purpose port configuration of OEM */
+  MultiPurposePortConfigurationEnumType.MultiPurposePortConfigurationEnum multi_purpose_port_configuration = 1;
+  bool multi_purpose_port_configurable_by_ibd = 2;
+}
+
+/** Structure for the OEM port configuration */
+message OemPortConfiguration {
+  /** Low power port configuration of OEM */
+  bool oem_low_power_port_active = 1;
+  /** Configurability of low power port by IBD */
+  bool low_power_port_configurable_by_ibd = 2;
+  /** High power port configuration of OEM */
+  bool oem_high_power_port_active = 3;
+  /** Configurability of high power port by IBD */
+  bool high_power_port_configurable_by_ibd = 4;
+}
+
+/** Structure for the OEM speed source configuration */
+message OemSpeedSourceConfiguration {
+  /** Main speed source */
+  SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum oem_speed_source = 1;
+  /** Second speed source necessary */
+  bool oem_second_speed_source_required = 2;
+  /** Second speed source for S-Pedelecs - must be different to main source */
+  SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum oem_second_speed_source = 3;
+  /** Configurability of main speed source by IBD */
+  bool speed_source_configurable_by_ibd = 4;
+}
+
+/** Overall status of software update of all eBike components */
+message OverallUpdateStateEnumType {
+  enum OverallUpdateStateEnum {
+    SYSTEM_UPDATE_NOT_RUNNING = 0;
+    SYSTEM_UPDATE_RUNNING = 1;
+    SYSTEM_UPDATE_FINISHED_SUCCESSFULLY = 2;
+    SYSTEM_UPDATE_FINISHED_ERROR = 3;
+  }
+}
+
+/** Input parameters for overwriteSoftwareUpdateFinalizeBehaviour */
+message OverwriteSoftwareUpdateFinalizeBehaviourParameters {
+  /** Time to delay final action in s */
+  uint32 delay = 1;
+  /** Final action */
+  SoftwareUpdateFinalActionEnumType.SoftwareUpdateFinalActionEnum final_action = 2;
+}
+
+/** Part number */
+message PartNumber {
+  string value = 1 [ (stringMaxLength) = 13 ];
+}
+
+/**
+ * Struct containing necessary information for BHU to play sound pattern.
+ * Pattern can either be specified as one of the predefined tones in enum 'SoundPattern',
+ * or as a custom pattern specified as an array of tones (frequency/duration pairs)
+ */
+message PlaySound {
+  /** The pattern of the sound event */
+  SoundPatternEnumType.SoundPatternEnum pattern = 1;
+  /** Optional custom pattern made up of sequence of tones */
+  optional Tones custom_pattern = 2;
+}
+
+/** Product Code */
+message ProductCode {
+  string value = 1 [ (stringMaxLength) = 7 ];
+}
+
+/** Product Name */
+message ProductName {
+  string value = 1;
+}
+
+/** Production line */
+message ProductionLine {
+  string value = 1 [ (stringMaxLength) = 2 ];
+}
+
+/** Production plant code */
+message ProductionPlantCode {
+  string value = 1 [ (stringMaxLength) = 3 ];
+}
+
+/** Type of reachableRange data point */
+message ReachableRangeType {
+  repeated uint32 value = 1 [ (arraySize) = 4 ];
+}
+
+/** Structure for the wheel circumference limits, which can be set by the rider. */
+message RearWheelCircumferenceUserLimits {
+  /** Minimum value in mm. */
+  uint32 minimum_circumference = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Maximum value in mm. */
+  uint32 maximum_circumference = 2 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message RefreshSoftwareInstallationComponentInformationStatusEnumMessage {
+  RefreshSoftwareInstallationComponentInformationStatusEnumType.RefreshSoftwareInstallationComponentInformationStatusEnum value = 1;
+}
+
+/** Refresh software installation component information status */
+message RefreshSoftwareInstallationComponentInformationStatusEnumType {
+  enum RefreshSoftwareInstallationComponentInformationStatusEnum {
+    REFRESH_COMPONENT_INFO_NOT_RECENTLY_UPDATED = 0;
+    REFRESH_COMPONENT_INFO_ONGOING = 1;
+    REFRESH_COMPONENT_INFO_FINISHED = 2;
+  }
+}
+
+message RegioSpeedConfigurationEnumMessage {
+  RegioSpeedConfigurationEnumType.RegioSpeedConfigurationEnum value = 1;
+}
+
+/**
+ * The enum describes the possible types of regio/speed application
+ *  currently installed on the bike.
+ */
+message RegioSpeedConfigurationEnumType {
+  enum RegioSpeedConfigurationEnum {
+    UNSPECIFIED = 0;
+    EUROPE_AUSTRALIA25KMH = 1;
+    USA_CANADA_NEW_ZEALAND20MPH = 2;
+    JAPAN24KMH = 3;
+    SOUTH_KOREA25KMH = 4;
+    TAIWAN25KMH = 5;
+    EUROPE45KMH = 6;
+    USA28MPH = 7;
+    EUROPE_ATHLETE25KMH = 8;
+    USA_ATHLETE20MPH = 9;
+  }
+}
+
+/** Features Properties of Remote Control in Release 1 */
+message RemoteControlFeaturePropertiesRelease1 {
+  /** Pedelec signal lamp */
+  bool pedelec_signal_lamp = 1;
+  /** Speed signal lamp */
+  bool speed_signal_lamp = 2;
+  /** Speed bike speed visualization */
+  bool speed_bike_speed_visualization = 3;
+  /** Speed Display */
+  bool speed_display = 4;
+  /** Component Locking */
+  bool component_locking = 5;
+  /** DEPRECATED: BLE Component Pairing */
+  bool ble_component_pairing = 6;
+  /** Activity Tracking */
+  bool activity_tracking = 7;
+  /** User Data Storage */
+  bool user_data_storage = 8;
+}
+
+/** Features Properties of Remote Control in Release 2 */
+message RemoteControlFeaturePropertiesRelease2 {
+  /** System Locking */
+  bool system_locking = 1;
+}
+
+/** Features Properties of Remote Control in Release 3 */
+message RemoteControlFeaturePropertiesRelease3 {
+  /** Connect Module Availability */
+  bool connect_module_availability = 1;
+  /** Anti Lock Brake System Availability */
+  bool anti_lock_brake_system_availability = 2;
+  /** Connect Module UDS identification */
+  bool connect_module_uds_indentification = 3;
+  /** Anti Lock Brake System UDS identification */
+  bool anti_lock_brake_system_uds_indentification = 4;
+  /** Root certificate read out */
+  bool root_certificate_readout = 5;
+  /** Service Charge */
+  bool service_charge = 6;
+  /** Maximum Rider Power */
+  bool maximum_rider_power = 7;
+}
+
+/** Features Properties of Remote Control in Release 4 */
+message RemoteControlFeaturePropertiesRelease4 {
+  /** Support of BLE central role */
+  bool ble_central_role = 1;
+  /** Use of peripherals 'device information service' when BRC is in central role */
+  bool ble_central_device_information_service = 2;
+  /** Use of peripherals 'battery service' when BRC is in central role */
+  bool ble_central_battery_service = 3;
+  /** Use of peripherals 'bosch device information service' when BRC is in central role */
+  bool ble_central_bosch_device_information_service = 4;
+  /** Connection data of peripherals when BRC is in central role */
+  bool ble_central_connect_data = 5;
+  /** Plus and minus buttons can be provided to active UI also during riding */
+  bool plus_minus_button_during_riding = 6;
+  /** Central information visualization */
+  bool central_information_visualization = 7;
+  /** Informs BDP and Mobile if radio scan can be used to connect towards a 3rd party peripherals. */
+  bool ble_central_scanning_available = 8;
+}
+
+/** Static Feature Properties of Remote Control */
+message RemoteControlStaticFeatureProperties {
+  /** BRC is able to control motor support in BDU. */
+  bool control_motor_support = 1;
+  /** System is capable of entering and leaving snooze mode. */
+  bool snooze = 2;
+  /** BRC is able to provide current heart rate and its status. */
+  bool heart_rate = 3;
+  /** BRC is able to provide average and maximum heart rate. */
+  bool average_and_maximum_heart_rate = 4;
+  /** BRC is able to route traffic from batteries in a dual battery system to App or BDP. */
+  bool dual_battery_routing = 5;
+  /** BRC is able to update a dual battery system. */
+  bool dual_battery_software_update = 6;
+  /** BRC is able to to provide a list of issues reported in the current power cycle. */
+  bool power_cycle_issue_list = 7;
+  /** BRC supports extended dynamic button control. E.g. Mode button can also be requested on supporting variants. */
+  bool extended_dynamic_button_control = 8;
+  /** EShift support */
+  bool eshift = 9;
+  /** BRC will accept RemoteProcedureCalls for overwriteSoftwareUpdateFinalizeBehaviour at any time before or during the installation. */
+  bool sw_update_final_behaviour_persistent = 10;
+}
+
+message RemoteControlWakeupReasonEnumMessage {
+  RemoteControlWakeupReasonEnumType.RemoteControlWakeupReasonEnum value = 1;
+}
+
+/** Wakeup reasons */
+message RemoteControlWakeupReasonEnumType {
+  enum RemoteControlWakeupReasonEnum {
+    NONE_REASON = 0;
+    USB_POWER = 1;
+    EBIKE_POWER = 2;
+    RTC_ALARM = 3;
+    ON_BUTTON_PRESS = 4;
+    RESET = 5;
+    WATCHDOG_RESET = 6;
+  }
+}
+
+/** Input parameters for reportIssue */
+message ReportIssueParameters {
+  /** Issue Id */
+  IssueId issue_id = 1;
+  /** Optional snapshot data */
+  IssueSnapshot snapshot = 2;
+  /** Optional Timestamp of storage */
+  optional Timestamp timestamp = 3;
+}
+
+/** Shutdown request type and reason */
+message RequestShutdownParams {
+  /** Shutdown type */
+  ShutdownTypeEnumType.ShutdownTypeEnum shutdown_type = 1;
+  /** Shut down reason */
+  ShutdownReasonEnumType.ShutdownReasonEnum shutdown_reason = 2;
+}
+
+/** Input parameters for resetLastStoredTime */
+message ResetLastStoredTimeParameters {
+  /** Timestamp to what time should be reset to */
+  Timestamp timestamp = 1;
+  /** Nonce to avoid replay attacks. Value must be the same as the current value lastStoredTimeResetNonce. */
+  uint32 nonce = 2;
+}
+
+/** Ride statistics */
+message RideStatistics {
+  /** Total consumed motor energy in Wh */
+  uint32 consumed_energy_motor_support = 1;
+  /** Consumed energy of other consumers in Wh */
+  uint32 consumed_energy_others = 2;
+  /** Last reset timestamp */
+  Timestamp last_reset_timestamp = 3;
+  /** Total distance in m since last reset */
+  uint32 total_distance = 4;
+  /** Total distance in m in off mode since last reset */
+  uint32 total_distance_in_off_mode = 5;
+}
+
+/**
+ * Structure for short string (max size 11) for safety relevant parameters,
+ * which need to be secured by a crc16 checksum (CCITT)
+ */
+message SafeShortString {
+  string type = 1 [ (stringMaxLength) = 11 ];
+  uint32 checksum = 2;
+}
+
+/**
+ * Structure with uint16 for safety relevant parameters,
+ * which need to be secured by a crc16 checksum (CCITT)
+ */
+message SafeUint16 {
+  uint32 value = 1;
+  uint32 checksum = 2;
+}
+
+/**
+ * Structure with uint16 for safety relevant parameters
+ * with a norm factor of 10, which need to be secured by
+ * a crc16 checksum (CCITT)
+ */
+message SafeUint16NormFactor10 {
+  uint32 value = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  uint32 checksum = 2;
+}
+
+/** Serial number. */
+message SerialNumber {
+  string value = 1 [ (stringMaxLength) = 25 ];
+}
+
+message ServiceChargeStateEnumMessage {
+  ServiceChargeStateEnumType.ServiceChargeStateEnum value = 1;
+}
+
+/** Service Charge States Declaration */
+message ServiceChargeStateEnumType {
+  enum ServiceChargeStateEnum {
+    SERVICE_CHARGE_NOT_ACTIVE = 0;
+    SERVICE_CHARGE_ACTIVE = 1;
+    SERIVCE_CHARGE_SO_C_LOW = 2;
+    SERIVCE_CHARGE_TIMEOUT = 3;
+    SERIVCE_CHARGE_BATTERY_CRITICAL_ERROR = 4;
+  }
+}
+
+/** Service Due information */
+message ServiceDue {
+  /** Point in time in UTC after service is due. This is a unix timestamp (seconds since 1.1.1970). */
+  optional Timestamp timestamp = 1;
+  /** Odometer value after which service is due. Odometer value is in meter. */
+  optional uint32 odometer = 2;
+}
+
+message SetAsKeyDeviceResponseEnumMessage {
+  SetAsKeyDeviceResponseEnumType.SetAsKeyDeviceResponseEnum value = 1;
+}
+
+/** Response type for SetAsKeyDevice datapoints */
+message SetAsKeyDeviceResponseEnumType {
+  enum SetAsKeyDeviceResponseEnum {
+    UNKNOWN = 0;
+    UNKNOWN_ERROR = 1;
+    SUCCESS = 2;
+    NOT_SUPPORTED = 3;
+    TOKEN_CONTAINER_NOT_FOUND = 4;
+    PERSISTENCE_ERROR = 5;
+  }
+}
+
+/** Structure containing the Uuid and the UDAMs to control the UDAMs stored in the drive unit. */
+message SetUdamValuesParameters {
+  /** Unique Id of the assistance mode */
+  ConfigId config_id = 1;
+  /** Structure of the UDAMs */
+  UdamParams udam_parameters = 2;
+}
+
+message ShiftRecommendationEnumMessage {
+  ShiftRecommendationEnumType.ShiftRecommendationEnum value = 1;
+}
+
+/** The enum describes the status of the shift recommendation */
+message ShiftRecommendationEnumType {
+  enum ShiftRecommendationEnum {
+    NO_SHIFT_RECOMMENDED = 0;
+    SHIFT_UP_RECOMMENDED = 1;
+    SHIFT_DOWN_RECOMMENDED = 2;
+  }
+}
+
+/** Shift request for eShift component */
+message ShiftRequest {
+  /** Target gear or ratio */
+  GearOrRatio gear_or_ratio = 1;
+  /** Optional target timestamp */
+  optional uint32 target_timestamp = 2;
+}
+
+/** 'Short' version, meaning xxx.xxx.xxx. */
+message ShortVersion {
+  string value = 1 [ (stringMaxLength) = 11 ];
+}
+
+message ShutdownReasonEnumMessage {
+  ShutdownReasonEnumType.ShutdownReasonEnum value = 1;
+}
+
+/** The reason for the battery shutdown. */
+message ShutdownReasonEnumType {
+  enum ShutdownReasonEnum {
+    NO_SHUTDOWN_REQUESTED = 0;
+    REMOTE_CONTROL_UPDATE_COMPLETED = 1;
+    REMOTE_CONTROL_POWER_BUTTON = 2;
+    REMOTE_CONTROL_BLE_SHUTDOWN_REQUEST = 3;
+    REMOTE_CONTROL_USB_SHUTDOWN_REQUEST = 4;
+    REMOTE_CONTROL_SYSTEM_INACTIVITY = 5;
+    HEAD_UNIT_DETACH = 6;
+    HEAD_UNIT_POWER_BUTTON = 7;
+    BATTERY_POWER_BUTTON = 8;
+    BATTERY_EMPTY = 9;
+    BATTERY_REMOVAL = 10;
+    BATTERY_CHARGE_COMPLETED = 11;
+    CHARGER_DETACH = 12;
+    BATTERY_SERVICE_CHARGE_COMPLETED = 13;
+    REMOTE_CONTROL_UPDATE_FAILED = 14;
+    DRIVE_UNIT_EMERGENCY_SHUTDOWN = 15;
+    REMOTE_CONTROL_EMERGENCY_SHUTDOWN = 16;
+    REMOTE_CONTROL49_DAYS_SHUTDOWN = 17;
+    CONNECT_MODULE_THEFT_EVENT_END = 18;
+    BATTERY_EMERGENCY_SHUTDOWN = 19;
+    BATTERY_SERVICE_CHARGE_TIMEOUT = 20;
+    BATTERY_SERVICE_CHARGE_SO_C_LOW = 21;
+    REMOTE_CONTROL_RESTART_REQUESTED = 22;
+  }
+}
+
+/** The type of the present shutdown request. */
+message ShutdownTypeEnumType {
+  enum ShutdownTypeEnum {
+    SHUTDOWN = 0;
+    RESTART = 1;
+  }
+}
+
+/** SignalLampControl structure */
+message SignalLampControl {
+  SignalLampModeEnumType.SignalLampModeEnum mode = 1;
+  uint32 alive_counter = 2;
+}
+
+/** Signal lamp hash with alive counter */
+message SignalLampHashWithAliveCounter {
+  /** 32-bit hash value */
+  uint32 hash = 1;
+  /** 4-bit alive counter, increased every 100 ms */
+  uint32 alive_counter = 2;
+}
+
+/** SignalLampMode enumeration */
+message SignalLampModeEnumType {
+  enum SignalLampModeEnum {
+    O_F_F = 0;
+    O_N = 1;
+    STARTUP = 2;
+  }
+}
+
+/** A token signature as contained in a UnlockTokenContainer parameter */
+message Signature {
+  /**
+   * An Unlock Token signature shall be the the 64 byte Ed25519 signature over the SHA512 hash created over the serialized Protocol Buffer.
+   * The signature creation procedure shall be performed using a CVC signed by the Unlock_CA.
+   * Type: Signature Size is always 64 byte
+   */
+  bytes signature = 1 [ (rawSize) = 64 ];
+}
+
+message SnoozeStateEnumMessage {
+  SnoozeStateEnumType.SnoozeStateEnum value = 1;
+}
+
+/** Indicates Snooze State and its requirments to leave it */
+message SnoozeStateEnumType {
+  enum SnoozeStateEnum {
+    SNOOZE_OFF = 0;
+    SNOOZE_ON_UNTIL_POWER_BUTTON_PRESS = 1;
+    SNOOZE_ON_UNTIL_ANY_BUTTON_PRESS = 2;
+  }
+}
+
+message SoftwareUpdateAvailableForInstallationEnumMessage {
+  SoftwareUpdateAvailableForInstallationEnumType.SoftwareUpdateAvailableForInstallationEnum value = 1;
+}
+
+/** Software update available for installation */
+message SoftwareUpdateAvailableForInstallationEnumType {
+  enum SoftwareUpdateAvailableForInstallationEnum {
+    SOFTWARE_PACKAGE_NOT_DOWNLOADED = 0;
+    SOFTWARE_PACKAGE_GATHERING_COMPONENT_INFORMATION_ONGOING = 1;
+    SOFTWARE_PACKAGE_NOT_READABLE = 2;
+    SOFTWARE_PACKAGE_INCOMPATIBLE = 3;
+    SOFTWARE_PACKAGE_COMPONENTS_ALREADY_UP_TO_DATE = 4;
+    SOFTWARE_PACKAGE_DOWNGRADE = 5;
+    SOFTWARE_PACKAGE_UPDATE_AVAILABLE = 6;
+  }
+}
+
+/** Final action after software update */
+message SoftwareUpdateFinalActionEnumType {
+  enum SoftwareUpdateFinalActionEnum {
+    KEEP_DEFAULT_ACTION = 0;
+    SHUTDOWN_SYSTEM = 1;
+    REBOOT_SYSTEM = 2;
+  }
+}
+
+/** Type of softwareUpdateManifests lbtp data point */
+message SoftwareUpdateManifests {
+  repeated uint32 value = 1;
+}
+
+/** Status of software update */
+message SoftwareUpdateStatus {
+  OverallUpdateStateEnumType.OverallUpdateStateEnum overall_state = 1;
+  /** Overall progress in percent */
+  uint32 overall_progress = 2;
+  /** Remote Control update status */
+  ComponentSoftwareUpdateStatus remote_control_update_status = 3;
+  /** Head Unit update status */
+  ComponentSoftwareUpdateStatus head_unit_update_status = 4;
+  /** Connect Module update status */
+  ComponentSoftwareUpdateStatus connect_module_update_status = 5;
+  /** Anti-lock Brake System update status */
+  ComponentSoftwareUpdateStatus anti_lock_brake_system_update_status = 6;
+  /** Drive Unit Update Status */
+  ComponentSoftwareUpdateStatus drive_unit_update_status = 7;
+  /** First Battery Pack update status */
+  ComponentSoftwareUpdateStatus battery_pack1_update_status = 8;
+  /** Second Battery Pack update status */
+  ComponentSoftwareUpdateStatus battery_pack2_update_status = 9;
+}
+
+/** Type of softwareUpdates lbtp data point */
+message SoftwareUpdates {
+  repeated uint32 value = 1;
+}
+
+/** Software version */
+message SoftwareVersion {
+  string value = 1 [ (stringMaxLength) = 62 ];
+}
+
+/** The different sound patterns that can be played with the buzzer */
+message SoundPatternEnumType {
+  enum SoundPatternEnum {
+    UNKNOWN = 0;
+    NEGATIVE = 1;
+    TURN_INSTRUCTION = 2;
+    DEVIATION_FROM_ROUTE = 3;
+    ARRIVAL_AT_DESTINATION = 4;
+    INCOMING_CALL = 5;
+    POSITIVE = 6;
+    CUSTOM = 7;
+  }
+}
+
+/** The sound request structure */
+message SoundRequest {
+  /** Type of the sound request */
+  SoundRequestTypeEnumType.SoundRequestTypeEnum sound_request_type = 1;
+  /** The type of sound to play */
+  SoundTypeEnumType.SoundTypeEnum sound_type = 2;
+  /** Requested repetitions to play */
+  uint32 repetitions = 3;
+}
+
+message SoundRequestReturnValueEnumMessage {
+  SoundRequestReturnValueEnumType.SoundRequestReturnValueEnum value = 1;
+}
+
+/** Return value of the sound request RPC */
+message SoundRequestReturnValueEnumType {
+  enum SoundRequestReturnValueEnum {
+    SOUND_REQUEST_SUCCESS = 0;
+    SOUND_REQUEST_ERROR = 1;
+    SOUND_REQUEST_ERROR_HIGHER_PRIORITY = 2;
+  }
+}
+
+/** The enum describes the possibilities of requesting a sound from the DriveUnit */
+message SoundRequestTypeEnumType {
+  enum SoundRequestTypeEnum {
+    PLAY = 0;
+    PLAY_ON_SHUTDOWN = 1;
+    CANCEL_PLAY = 2;
+    CANCEL_PLAY_ON_SHUTDOWN = 3;
+  }
+}
+
+/**
+ * The sound status structure.
+ * The sound type represents the type of the currently played sound.
+ * If the remaining repetitions is equal to 0, no sound is being played
+ */
+message SoundStatus {
+  /** The type of sound to play */
+  SoundTypeEnumType.SoundTypeEnum sound_type = 1;
+  /** Remaining repetitions to play */
+  uint32 remaining_repetitions = 2;
+}
+
+/** The enum describes the available sounds on the DriveUnit */
+message SoundTypeEnumType {
+  enum SoundTypeEnum {
+    UNLOCK = 0;
+    CONNECT_MODULE_SIGNIFICANT_MOVE = 1;
+    CRASH_ALARM = 2;
+    LOCK = 3;
+    CRITICAL_ERROR = 4;
+    SAFETY_LAMP_ON_DUE_TO_ERROR = 5;
+    CONNECT_MODULE_MOVEMENT = 6;
+    POSITIVE_CONFIRMATION = 7;
+  }
+}
+
+message SoundsVolumeLevelEnumMessage {
+  SoundsVolumeLevelEnumType.SoundsVolumeLevelEnum value = 1;
+}
+
+/** The different sound levels */
+message SoundsVolumeLevelEnumType {
+  enum SoundsVolumeLevelEnum {
+    UNKNOWN = 0;
+    OFF = 1;
+    LOW = 2;
+    MEDIUM = 3;
+    HIGH = 4;
+  }
+}
+
+/** Structure for the speed manipulation status */
+message SpeedManipulationStatus {
+  /** Indicates, whether speed manipulation has been detected. */
+  bool status = 1;
+  /** Nonce for resetting the speed manipulation. The number is needed to create the fitting configuration container. */
+  uint32 nonce = 2;
+}
+
+/** Structure for the speed range of the BDU */
+message SpeedRange {
+  /** Minimum speed for motor support */
+  uint32 minimum_speed = 1 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Maximum speed for motor support */
+  uint32 maximum_speed = 2 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message SpeedSourceConfigurationEnumMessage {
+  SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum value = 1;
+}
+
+/** Enum for speed source configuration */
+message SpeedSourceConfigurationEnumType {
+  enum SpeedSourceConfigurationEnum {
+    SPEED_SOURCE_NOT_CONFIGURED = 0;
+    RIM_MAGNET = 1;
+    REED = 2;
+    ABS_FRONT = 3;
+    ABS_REAR = 4;
+    CADENCE = 5;
+  }
+}
+
+/** Configuration of the start assist mode of the OEM. */
+message StartAssistModeConfigurationOem {
+  /** Start Assist mode position. */
+  StartAssistModePositionEnumType.StartAssistModePositionEnum start_assist_mode_position = 1;
+  /** Allowance for the IBD/rider to configure the start mode position. */
+  bool start_assist_mode_position_configurable = 2;
+}
+
+message StartAssistModePositionEnumMessage {
+  StartAssistModePositionEnumType.StartAssistModePositionEnum value = 1;
+}
+
+/** Assistance mode position after system start: could have also been modeled by integer, however, an enum is better readable especially in the "Last used mode"-case */
+message StartAssistModePositionEnumType {
+  enum StartAssistModePositionEnum {
+    START_ASSIST_MODE_NOT_CONFIGURED = 0;
+    START_ASSIST_MODE_LAST_USED = 1;
+    START_ASSIST_MODE_POSITION0 = 2;
+    START_ASSIST_MODE_POSITION1 = 3;
+    START_ASSIST_MODE_POSITION2 = 4;
+    START_ASSIST_MODE_POSITION3 = 5;
+    START_ASSIST_MODE_POSITION4 = 6;
+  }
+}
+
+message StatusbarCustomizationEnumMessage {
+  StatusbarCustomizationEnumType.StatusbarCustomizationEnum value = 1;
+}
+
+/** The possible values that can be displayed on the statusbar */
+message StatusbarCustomizationEnumType {
+  enum StatusbarCustomizationEnum {
+    SOC = 0;
+    CLOCK = 1;
+    BIKE_SPEED = 2;
+  }
+}
+
+/**
+ * Input parameters for storeConfigurationBackupRecordParameters
+ *
+ * Entries are deleted from slot if record is null.
+ */
+message StoreConfigurationBackupRecordParameters {
+  uint32 slot = 1;
+  optional ConfigurationBackupRecord record = 2;
+}
+
+message String15Message {
+  string value = 1 [ (stringMaxLength) = 15 ];
+}
+
+message String200Message {
+  string value = 1 [ (stringMaxLength) = 200 ];
+}
+
+message String30Message {
+  string value = 1 [ (stringMaxLength) = 30 ];
+}
+
+message String35Message {
+  string value = 1 [ (stringMaxLength) = 35 ];
+}
+
+message String35NullableMessage {
+  optional string value = 1 [ (stringMaxLength) = 35 ];
+}
+
+message String36Message {
+  string value = 1 [ (stringMaxLength) = 36 ];
+}
+
+message String40Message {
+  string value = 1 [ (stringMaxLength) = 40 ];
+}
+
+message String50Message {
+  string value = 1 [ (stringMaxLength) = 50 ];
+}
+
+/** Type of supportedLanguages data point */
+message SupportedLanguagesType {
+  repeated Language value = 1 [ (arrayMaxSize) = 20 ];
+}
+
+message SystemOperationModeEnumMessage {
+  SystemOperationModeEnumType.SystemOperationModeEnum value = 1;
+}
+
+/** System operation mode status */
+message SystemOperationModeEnumType {
+  enum SystemOperationModeEnum {
+    UNINITIALIZED_MODE = 0;
+    UNKNOWN_MODE = 1;
+    NORMAL_MODE = 2;
+    SERVICE_CHARGE_MODE = 3;
+    THEFT_DETECTED_MODE = 4;
+    SOFTWARE_INSTALLATION_MODE = 5;
+    DIAGNOSIS_MODE = 6;
+  }
+}
+
+message TestResultEnumMessage {
+  TestResultEnumType.TestResultEnum value = 1;
+}
+
+/** Assembly result enumeration with common states */
+message TestResultEnumType {
+  enum TestResultEnum {
+    FAILED = 0;
+    PASSED = 1;
+    PENDING = 2;
+    INCOMPLETE = 3;
+  }
+}
+
+/** Describes the size and id (what to show) of a tile */
+message Tile {
+  TileSize tile_size = 1;
+  TileIdEnumType.TileIdEnum tile_id = 2;
+}
+
+/** Maps TileId to its minimum size */
+message TileIdCapabilities {
+  TileIdEnumType.TileIdEnum type = 1;
+  TileSize minimum_size = 2;
+}
+
+/**
+ * Ids of tiles, reflecting the data they present
+ * Values representing a plain datapoint should have the same integer id as that datapoint
+ * Values representing aggregation of datapoints (such as SpeedSnail) should have integer id above 0xf800
+ * TODO: Add FeatureStreamingTile1-50
+ */
+message TileIdEnumType {
+  enum TileIdEnum {
+    NONE = 0;
+    BATTERY_SYSTEM_STATE_OF_CHARGE_FOR_RIDER = 188;
+    ANTI_LOCK_BRAKE_SYSTEM_ABS_MODE = 2313;
+    ANTI_LOCK_BRAKE_SYSTEM_BRAKE_DURATION_OF_LAST_BRAKE_EVENT = 2351;
+    ANTI_LOCK_BRAKE_SYSTEM_BRAKE_DISTANCE_OF_LAST_BRAKE_EVENT = 2352;
+    DRIVE_UNIT_ODOMETER = 6168;
+    DRIVE_UNIT_DISPLAYED_BIKE_SPEED = 6189;
+    DRIVE_UNIT_REACHABLE_RANGE = 6231;
+    REMOTE_CONTROL_HEART_RATE = 8462;
+    REMOTE_CONTROL_DURATION_WITHOUT_STOPS_OF_ACTIVITY = 8771;
+    REMOTE_CONTROL_AVERAGE_SPEED = 8774;
+    REMOTE_CONTROL_MAXIMUM_SPEED = 8775;
+    REMOTE_CONTROL_AVERAGE_CADENCE = 8776;
+    REMOTE_CONTROL_AVERAGE_RIDER_POWER = 8778;
+    REMOTE_CONTROL_CALORIES_CONSUMED = 8785;
+    MOBILE_APP_ALTITUDE = 16517;
+    MOBILE_APP_MAXIMUM_ALTITUDE = 16518;
+    MOBILE_APP_ASCENT = 16519;
+    MOBILE_APP_STATE_OF_CHARGE = 16521;
+    MOBILE_APP_NAVIGATION_DISTANCE_TO_DESTINATION = 16535;
+    MOBILE_APP_NAVIGATION_ETA = 16536;
+    MOBILE_APP_NAVIGATION_TIME_TO_DESTINATION = 16537;
+    TRIP_DISTANCE = 63489;
+    REACHABLE_RANGE_OVERVIEW = 63490;
+    SPEED_SNAIL = 63491;
+    CADENCE_MOTIVATOR = 63493;
+    POWER_MOTIVATOR = 63494;
+    TRAIL_NAVIGATION = 63495;
+    CURRENT_TIME = 63496;
+  }
+}
+
+/** Size of a tile */
+message TileSize {
+  /** Horizontal tile size */
+  FractionUint8 width = 1;
+  /** Vertical tile size */
+  FractionUint8 height = 2;
+}
+
+/** Maps a FeatureStreamingTileTemplate to its minimum size */
+message TileTemplateCapabilities {
+  FeatureStreamingTileTemplateEnumType.FeatureStreamingTileTemplateEnum tile_template = 1;
+  TileSize minimum_size = 2;
+}
+
+message TimeFormatEnumMessage {
+  TimeFormatEnumType.TimeFormatEnum value = 1;
+}
+
+/** Time Format */
+message TimeFormatEnumType {
+  enum TimeFormatEnum {
+    HOUR24 = 0;
+    HOUR12 = 1;
+  }
+}
+
+/** Time Zone */
+message TimeZone {
+  string value = 1 [ (stringMaxLength) = 32 ];
+}
+
+/** Timestamp in UTC. Counts seconds since 1.1.1970. */
+message Timestamp {
+  sint64 value = 1;
+}
+
+/** Timestamp in UTC. Counts milliseconds since 1.1.1970. */
+message TimestampInMilliseconds {
+  sint64 value = 1 [
+    (normalizationFactor) = 1000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message TimestampNullable {
+  optional Timestamp value = 1;
+}
+
+/** Struct representing a single tone */
+message Tone {
+  /** The frequency of the tone. If frequency is 0 the tone will be silent. */
+  uint32 frequency = 1;
+  /** The duration of the tone */
+  uint32 duration = 2;
+}
+
+/** Sequence of tones */
+message Tones {
+  repeated Tone value = 1 [ (arrayMaxSize) = 10 ];
+}
+
+/** Torque reduction request parameter from eShift */
+message TorqueReduction {
+  /** Timestamp when to execute the request in [ms] */
+  uint32 start_time = 1;
+  /** Duration how long to keep the torque reduced in [ms] */
+  uint32 duration = 2;
+  /** Maximum allowed torque limit in [Nm] */
+  uint32 torque_limit = 3;
+}
+
+/** BHU trail navigation capabilities */
+message TrailNavigationCapabilities {
+  /** Number of map tiles */
+  uint32 map_tile_count = 1;
+  /** Size of the square map tile side in pixels */
+  uint32 map_tile_size = 2;
+  /** Visible area on the display */
+  TrailNavigationVisibleArea visible_area = 3;
+}
+
+/** Trail navigation configuration */
+message TrailNavigationConfiguration {
+  /** Color in 32-bit RRGGBBAA format */
+  uint32 background_color = 1;
+  TrailNavigationLayerStyles layer_styles = 2;
+}
+
+/** Layer style */
+message TrailNavigationLayerStyle {
+  /** Color in 32-bit RRGGBBAA format */
+  uint32 color = 1;
+  /**
+   * Width in pixels to be used for the line shape.
+   * If not provided then polygon shape is used.
+   */
+  optional uint32 line_width = 2;
+}
+
+/** Array of layer styles */
+message TrailNavigationLayerStyles {
+  repeated TrailNavigationLayerStyle value = 1 [ (arrayMaxSize) = 5 ];
+}
+
+/**
+ * A layer is a container for shapes that are to be drawn in a specific style defined for that layer.
+ * Examples for a layer are the active trail, streets, buildings, bodies of water or green areas.
+ */
+message TrailNavigationMapLayer {
+  /** An index into the drawing styles (see TrailNavigationConfiguration) */
+  uint32 style_index = 1;
+  /** An array of shapes */
+  TrailNavigationMapShapes shapes = 2;
+}
+
+/** Map point relative coordinates, where origin is left top map tile corner */
+message TrailNavigationMapPoint {
+  /** X coordinate */
+  uint32 x = 1;
+  /** Y coordinate */
+  uint32 y = 2;
+}
+
+/** Trail navigation map scale */
+message TrailNavigationMapScale {
+  /**
+   * The map scaling factor in percent.
+   * Examples:
+   *    50  = 1:2 = zoomed out by 2 times
+   *    200 = 2:1 = zoomed in by 2 times
+   *    100 = 1:1 = no zooming
+   */
+  uint32 scale = 1;
+  /** The zooming animation duration [ms] */
+  uint32 duration = 2;
+}
+
+/** Map tile shape */
+message TrailNavigationMapShape {
+  repeated TrailNavigationMapPoint value = 1 [ (arrayMaxSize) = 22 ];
+}
+
+/** Array of map tile shapes */
+message TrailNavigationMapShapes {
+  repeated TrailNavigationMapShape value = 1 [ (arrayMaxSize) = 4 ];
+}
+
+/**
+ * Initializes trail navigation map tile
+ * Used for invalidating content and setting a new position for a specific map tile
+ */
+message TrailNavigationMapTile {
+  /** Map tile index (0 .. 8) */
+  uint32 index = 1;
+  /** Tile position */
+  TrailNavigationPosition position = 2;
+}
+
+/**
+ * Map tile content
+ * Used for adding content to a specific map tile
+ */
+message TrailNavigationMapTileContent {
+  /** Map tile index (0 .. 8) */
+  uint32 index = 1;
+  TrailNavigationMapLayer layer = 2;
+}
+
+/** Array of map tiles to initialize */
+message TrailNavigationMapTiles {
+  repeated TrailNavigationMapTile value = 1 [ (arrayMaxSize) = 9 ];
+}
+
+/** Position in global coordinates */
+message TrailNavigationPosition {
+  /** X coordinate */
+  uint32 x = 1;
+  /** Y coordinate */
+  uint32 y = 2;
+}
+
+/** Trail navigation position update */
+message TrailNavigationPositionUpdate {
+  /** The current position of the rider, in global coordinates */
+  TrailNavigationPosition current_position = 1;
+  /** The estimated next position of the rider, in global coordinates */
+  TrailNavigationPosition next_position = 2;
+  /** The estimated time [ms] to move from current to next position */
+  uint32 move_time = 3;
+  /** The chord point for curve tessellation */
+  optional TrailNavigationPosition chord_position = 4;
+}
+
+/** Trail navigation tile content */
+message TrailNavigationTileContent {
+  oneof TrailNavigationTileContentUnion {
+    TrailNavigationMapTiles as_map_tiles = 1;
+    TrailNavigationMapTileContent as_map_tile_content = 2;
+    TrailNavigationPositionUpdate as_position_update = 3;
+    TrailNavigationConfiguration as_configuration = 4;
+    TrailNavigationMapScale as_map_scale = 5;
+  }
+}
+
+/** Trail navigation tile content response */
+message TrailNavigationTileContentResponseEnumType {
+  enum TrailNavigationTileContentResponseEnum {
+    STATUS_UNINITIALIZED = 0;
+    STATUS_SUCCESS = 1;
+    STATUS_NOT_CONFIGURED = 2;
+    STATUS_UNSUPPORTED = 3;
+    STATUS_ERROR = 4;
+  }
+}
+
+/** Trail navigation visible area */
+message TrailNavigationVisibleArea {
+  /** Width of the visible area in pixels */
+  uint32 width = 1;
+  /** Height of the visible area in pixels */
+  uint32 height = 2;
+  /** X relative coordinate in the area of the rider */
+  sint32 x = 3;
+  /** Y relative coordinate in the area of the rider */
+  sint32 y = 4;
+}
+
+/** Definition for the transportation mode configuration. */
+message TransportationModeConfiguration {
+  /** Indicates whether the BCM is in transportation mode or not */
+  bool transportation_mode = 1;
+  /**
+   * Nonce for the next configuration container created.
+   *  After a successful container installation, this number must be updated to a new random number.
+   */
+  Nonce nonce = 2;
+}
+
+/** Definition for the trigger alert RPC */
+message TriggerAlert {
+  /**
+   * The trigger alert event.
+   * The component shall execute its defined behavior according to
+   * the set alert type, if the corresponding user setting is enabled.
+   */
+  TriggerAlertTypeEnumType.TriggerAlertTypeEnum trigger_alert_type = 1;
+  /** Setting if called component shall enable sound reaction. */
+  bool sound_enabled = 2;
+  /** Setting if called component shall enable light reaction. */
+  bool light_enabled = 3;
+}
+
+/** The type of the alert */
+message TriggerAlertTypeEnumType {
+  enum TriggerAlertTypeEnum {
+    MOVEMENT = 0;
+    SIGNIFICANT_MOVEMENT = 1;
+  }
+}
+
+/** Input parameters for triggerSystemShutdown */
+message TriggerSystemShutdownParameters {
+  /** Shutdown parameters for shutdown request to system */
+  RequestShutdownParams shutdown_parameters = 1;
+  /** Force shutdown of component even if system sends no prepare shutdown */
+  bool force_component_shutdown = 2;
+}
+
+/** Structure for tuning detection */
+message TuningDetectionInformation {
+  /** Tuning detection flag */
+  bool tuning_detection_flag = 1;
+  /** Tuning detection counter */
+  uint32 tuning_detection_counter = 2;
+}
+
+/** Structure containing the limits of the UDAM parameters */
+message UdamLimits {
+  UdamParams udam_maximum_values = 1;
+  UdamParams udam_minimum_values = 2;
+}
+
+/** Structure containing the UDAM parameters (user defined assistance modes) */
+message UdamParams {
+  /** Factor on the assist level of the selected assist mode */
+  uint32 assist_level = 1 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Typically between 0Nm and 100Nm */
+  uint32 maximum_motor_torque = 2;
+  /** Factor on the agility of the assist mode */
+  uint32 acceleration_response = 3 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+  /** Maximum speed of motor support in km/h (end of speed rampdown) */
+  uint32 maximum_bike_speed = 4 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** UDS Identification data */
+message UdsIdentificationData {
+  /** The product code of the component */
+  ProductCode product_code = 1;
+  /** The application software version of the component */
+  SoftwareVersion software_version = 2;
+  /** The hardware software version of the component */
+  ShortVersion hardware_software_version = 3;
+  /** The bootloader software version of the component */
+  SoftwareVersion bootloader_software_version = 4;
+  /** The serial number of the component */
+  SerialNumber serial_number = 5;
+}
+
+/** UDS service request with up to four bytes */
+message UdsServiceRequest {
+  repeated uint32 value = 1 [ (arraySize) = 4 ];
+}
+
+message UiComponentEnumMessage {
+  UiComponentEnumType.UiComponentEnum value = 1;
+}
+
+/** Components that can act as active ui */
+message UiComponentEnumType {
+  enum UiComponentEnum {
+    REMOTE_CONTROL_UI_COMPONENT = 0;
+    HEAD_UNIT_UI_COMPONENT = 1;
+    MOBILE_APP_UI_COMPONENT = 2;
+  }
+}
+
+/** Ui Information Parameters */
+message UiInfoParams {
+  /** UiInfo Screen Type */
+  UiInfoTypesEnumType.UiInfoTypesEnum screen_type = 1;
+  /** UiInfo param1 */
+  uint32 param1 = 2;
+  /** UiInfo param2 */
+  optional uint32 param2 = 3;
+}
+
+/** Ui Information Screen Types */
+message UiInfoTypesEnumType {
+  enum UiInfoTypesEnum {
+    INVALID = 0;
+    ALERT = 1;
+    SCREEN = 2;
+    MENU = 3;
+    OPTION_MENU = 4;
+    ASSISTANCE_MODE = 5;
+  }
+}
+
+message Uint16Message {
+  uint32 value = 1;
+}
+
+message Uint16NormFactor1000Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 1000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Uint16NormFactor100Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Uint16NormFactor10Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Uint16NullableMessage {
+  optional uint32 value = 1;
+}
+
+message Uint32Message {
+  uint32 value = 1;
+}
+
+message Uint32NormFactor1000Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 1000,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Uint32NormFactor10Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message Uint64Message {
+  uint64 value = 1;
+}
+
+message Uint8Message {
+  uint32 value = 1;
+}
+
+message Uint8NormFactor10Message {
+  uint32 value = 1 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+message UnitEnumMessage {
+  UnitEnumType.UnitEnum value = 1;
+}
+
+/** Units */
+message UnitEnumType {
+  enum UnitEnum {
+    METRIC = 0;
+    IMPERIAL = 1;
+  }
+}
+
+/** The actual unlock token as contained in a UnlockTokenContainer parameter */
+message UnlockToken {
+  /** The serial number of the component to be unlocked */
+  SerialNumber serial_number = 1;
+  /** The part number component to be unlocked */
+  PartNumber part_number = 2;
+  /** The expiration time for this token */
+  Timestamp expiration_time = 3;
+  /** The freshness count */
+  uint32 freshness_count = 4;
+}
+
+/** Container for an unlock token together with its signature */
+message UnlockTokenContainer {
+  /** The actual unlock token */
+  UnlockToken unlock_token = 1;
+  /** The token digital signature */
+  Signature signature = 2;
+}
+
+message UsbEnumerationStateEnumMessage {
+  UsbEnumerationStateEnumType.UsbEnumerationStateEnum value = 1;
+}
+
+/** USB enumeration state */
+message UsbEnumerationStateEnumType {
+  enum UsbEnumerationStateEnum {
+    NEVER_STARTED_OR_RESET = 0;
+    SUCCESSFUL = 1;
+    UNSUCCESSFUL_OR_HOST_EJECTED_DEVICE = 2;
+  }
+}
+
+/**
+ * UUID as defined RFC 4122 (https://tools.ietf.org/html/rfc4122).
+ * This is the 16-bytes binary representation.
+ */
+message Uuid {
+  bytes value = 1 [ (rawSize) = 16 ];
+}
+
+message UuidNullable {
+  optional Uuid value = 1;
+}
+
+/** Vector of up to five strings of length 15 */
+message VectorOf5StringsWithLength15 {
+  repeated string value = 1 [
+    (arrayMaxSize) = 5,
+    (stringMaxLength) = 15
+  ];
+}
+
+/**
+ * Describes how the tiles are placed in a view. The tiles are placed in order from top to bottom, left to right.
+ * Example of a ViewLayout:
+ * {Tile1, Tile2, Tile3, Tile4}
+ * +-------------+
+ * |             |
+ * |    Tile1    |
+ * |             |
+ * +------+------+
+ * |Tile2 |      |
+ * +------+ Tile3|
+ * |Tile4 |      |
+ * +------+------+
+ */
+message ViewLayout {
+  repeated Tile value = 1 [ (arrayMaxSize) = 8 ];
+}
+
+/** View stripe capabilities. Provided by the head unit to inform the phone about capabilities. */
+message ViewStripeCapabilities {
+  /** Maximum number of categories that can be shown in the view stripe. */
+  uint32 maximum_category_count = 1;
+  /** Maximum number of views in category. */
+  uint32 maximum_views_per_category_count = 2;
+  /** Maximum number of tiles in view. */
+  uint32 maximum_tiles_per_view_count = 3;
+  /** Defines the minimum tile size supported */
+  TileSize minimum_tile_size = 4;
+  /**
+   * Maps supported tile templates to their minimum tile sizes
+   * Tile Templates that are not inside this array supports all sizes.
+   */
+  repeated TileTemplateCapabilities supported_tile_template_capabilities = 5 [ (arrayMaxSize) = 14 ];
+  /** Maps supported tile ids to their minimum tile sizes. */
+  repeated TileIdCapabilities supported_tile_id_capabilities = 6 [ (arrayMaxSize) = 13 ];
+  /** Maximum number of option groups. */
+  uint32 maximum_option_group_count = 7;
+}
+
+/**
+ * View stripe configuration. Arrangement of categories in a horizontal stripe. Views are provided by categories.
+ * Each element in the Array represents a CategoryConfiguration ID in the stripe.
+ */
+message ViewStripeConfiguration {
+  repeated CategoryConfigurationId value = 1 [ (arrayMaxSize) = 64 ];
+}
+
+/** Issue types that can be visualized by a UI device */
+message VisualizableIssueTypes {
+  repeated IssueTypeEnumType.IssueTypeEnum value = 1 [ (arrayMaxSize) = 4 ];
+}
+
+message WakeupReasonEnumMessage {
+  WakeupReasonEnumType.WakeupReasonEnum value = 1;
+}
+
+/** The component which initiates a battery wakeup, shall provide a reason for the wakeup. */
+message WakeupReasonEnumType {
+  enum WakeupReasonEnum {
+    UNKNOWN_REASON = 0;
+    BATTERY_POWER_BUTTON_PRESS = 1;
+    REMOTE_CONTROL_POWER_BUTTON_PRESS = 2;
+    USB_WAKE_UP = 3;
+    HEAD_UNIT_POWER_BUTTON_PRESS = 4;
+    HEAD_UNIT_SOCKET_ATTACH = 5;
+    CONNECT_MODULE_THEFT_DETECTED = 6;
+    CHARGER_ATTACH = 7;
+    REMOTE_CONTROL_CONTROL_SERVICE_CHARGE = 8;
+    CONNECT_MODULE_SERVICE_CHARGE = 9;
+    REMOTE_CONTROL_INTERNAL_RESET = 10;
+    REMOTE_CONTROL_EBIKE_POWER = 11;
+    CAPACITY_TESTER_ATTACH = 12;
+  }
+}
+
+/** Walk Assist configuration. */
+message WalkAssistConfiguration {
+  /** A boolean indicating if the walk assist is enabled. */
+  bool enabled = 1;
+  /** Maximum bike speed of the walk assist. */
+  uint32 maximum_speed = 2 [
+    (normalizationFactor) = 100,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** Walk assist configuration for the OEM. */
+message WalkAssistConfigurationOem {
+  /** General configuration of the walk assist. */
+  WalkAssistConfiguration walk_assist_configuration = 1;
+  /** Allowance for the IBD/rider to modify the walk assist. */
+  bool walk_assist_configurable = 2;
+}
+
+/** Structure for the walk assist control data point */
+message WalkAssistControl {
+  /** Actively request walk assist. */
+  bool request = 1;
+  /** Instantly terminate walk assist */
+  bool terminate = 2;
+}
+
+/** Enum for the walk assist state */
+message WalkAssistStateEnumType {
+  enum WalkAssistStateEnum {
+    WALK_ASSIST_OFF = 0;
+    WAITING_FOR_MOVEMENT = 1;
+    WAITING_FOR_BUTTON_PRESS = 2;
+    WALK_ASSIST_ACTIVE = 3;
+  }
+}
+
+/** Structure for the walk assist status */
+message WalkAssistStatus {
+  /** Current state of the walk assist */
+  WalkAssistStateEnumType.WalkAssistStateEnum state = 1;
+  /** Countdown of the current walk assist state in seconds (maximum 25.5s) */
+  uint32 countdown = 2 [
+    (normalizationFactor) = 10,
+    (normalizationOffset) = 0,
+    (normalizationType) = "double"
+  ];
+}
+
+/** Structure for wheel speed signal including valitidy flag */
+message WheelSpeedWithValidity {
+  uint32 value = 1;
+  bool validity = 2;
+}

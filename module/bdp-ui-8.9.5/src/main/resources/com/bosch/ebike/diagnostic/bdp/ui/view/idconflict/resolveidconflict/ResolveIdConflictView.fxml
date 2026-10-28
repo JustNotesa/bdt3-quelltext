@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.progressbar.BdProgressBar?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="resolveConflictView" style="-fx-padding: 20 0 20 0" spacing="40" alignment="CENTER"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.idconflict.resolveidconflict.ResolveIdConflictView">
+  <BdProgressBar fx:id="progressBar" prefHeight="200.0"/>
+  <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+    <BdCallout fx:id="coInfoIdChangeAndServiceBookTransfer"/>
+    <BdCallout fx:id="coInfoIdChangeAndServiceBookDeactivation"/>
+    <BdCallout fx:id="coIdConflictWarningDisconnection"/>
+    <BdCallout fx:id="coWarningRecoverServiceBooks"/>
+    <BdCallout fx:id="coInfoCompletion"/>
+    <BdCallout fx:id="coInfoFailure"/>
+  </VBox>
+  <BdButton fx:id="btnClose" type="PRIMARY"/>
+</VBox>

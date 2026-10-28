@@ -1,0 +1,113 @@
+/*-------------- enabled --------------*/
+.bd-slider .slider .sliderlabel {
+  -fx-fill: bd-color--black;
+}
+
+.bd-slider .slider .thumb {
+  -fx-background-color: bd-color--blue-50;
+  -fx-pref-width: 24px;
+  -fx-pref-height: 24px;
+  -fx-effect: none;
+}
+
+.bd-slider .slider .left-track {
+  -fx-background-color: bd-color--blue-50;
+  -fx-pref-height: 2px;
+}
+
+.bd-slider .slider .track {
+  -fx-background-color: bd-color--light-gray;
+  -fx-pref-height: 2px;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0.0;
+}
+
+/*-------------- focused --------------*/
+.bd-slider .slider:focused .thumb, .bd-slider .slider:focused .left-track {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-slider .slider:focused .track {
+  -fx-background-color: bd-color--gray-80;
+}
+
+/*-------------- hovered --------------*/
+.bd-slider .slider:hover .thumb, .bd-slider .slider:hover .left-track {
+  -fx-background-color: bd-color--blue-40;
+}
+
+.bd-slider .slider:hover .track {
+  -fx-background-color: bd-color--gray-80;
+}
+
+/*-------------- pressed --------------*/
+.bd-slider .slider:pressed .thumb, .bd-slider .slider:pressed .left-track {
+  -fx-background-color: bd-color--blue-30;
+}
+
+.bd-slider .slider:pressed .track {
+  -fx-background-color: bd-color--gray-80;
+}
+
+/*-------------- disabled --------------*/
+.bd-slider .slider:disabled {
+  -fx-opacity: 1;
+}
+
+.bd-slider .slider:disabled .thumb, .bd-slider .slider:disabled .left-track {
+  -fx-background-color: bd-color--blue-90;
+}
+
+.bd-slider .slider:disabled .track {
+  -fx-background-color: #DDE0E3;
+}
+
+
+/*-------------------------------------------------------------
+                   SecondaryBackground
+ --------------------------------------------------------------*/
+
+.bd-slider.bd-bg--secondary .slider .thumb, .bd-slider.bd-bg--secondary .slider .left-track {
+  -fx-background-color: bd-color--blue-45;
+}
+
+.bd-slider.bd-bg--secondary .slider .track {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/*-------------- focused --------------*/
+.bd-slider.bd-bg--secondary .slider:focused .thumb, .bd-slider.bd-bg--secondary .slider:focused .left-track {
+  -fx-background-color: bd-color--blue-35;
+}
+
+.bd-slider.bd-bg--secondary .slider:focused .track {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/*-------------- hovered --------------*/
+.bd-slider.bd-bg--secondary .slider:hover .thumb, .bd-slider.bd-bg--secondary .slider:hover .left-track {
+  -fx-background-color: bd-color--blue-35;
+}
+
+.bd-slider.bd-bg--secondary .slider:hover .track {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/*-------------- pressed --------------*/
+.bd-slider.bd-bg--secondary .slider:pressed .thumb, .bd-slider.bd-bg--secondary .slider:pressed .left-track {
+  -fx-background-color: bd-color--blue-25;
+}
+
+.bd-slider.bd-bg--secondary .slider:pressed .track {
+  -fx-background-color: bd-color--gray-75;
+}
+
+/*-------------- disabled --------------*/
+.bd-slider.bd-bg--secondary .slider:disabled .thumb, .bd-slider.bd-bg--secondary .slider:disabled .left-track {
+  -fx-background-color: bd-color--blue-85;
+}
+
+.bd-slider.bd-bg--secondary .slider:disabled .track {
+  -fx-background-color: bd-color--gray-75;
+}
+

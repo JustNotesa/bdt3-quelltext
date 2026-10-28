@@ -1,0 +1,11 @@
+.table-bluetooth > TableHeaderRow {
+  -fx-max-height: 0;
+  -fx-pref-height: 0;
+  -fx-min-height: 0;
+}
+
+.progress-spinner-icon {
+  -bd-icon: REFRESH;
+  -fx-font-size: 24;
+  -fx-fill: bd-color--light-blue;
+}

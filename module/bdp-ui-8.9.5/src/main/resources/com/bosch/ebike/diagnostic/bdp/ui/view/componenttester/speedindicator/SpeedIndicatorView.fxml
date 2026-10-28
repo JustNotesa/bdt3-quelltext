@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane prefHeight="360.0" prefWidth="360.0"
+            xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@/css/main.css"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.componenttester.speedindicator.SpeedIndicatorView">
+  <VBox alignment="CENTER" AnchorPane.bottomAnchor="40" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+        AnchorPane.rightAnchor="0">
+    <BdIconView scaleX="6" scaleY="6" icon="REVOLUTION_RPM" styleClass="bd-font-size--50, bd-fill--gray-95"
+                prefHeight="270.0" prefWidth="270.0"/>
+  </VBox>
+  <VBox alignment="CENTER" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+    <BdText fx:id="speedText" styleClass="bd-font-size--60, bd-font-weight--bold" scaleX="1.8" scaleY="1.8" text="35"/>
+    <VBox prefHeight="20"/>
+    <BdText fx:id="speedUnityMeasureText" styleClass="bd-font-size--27, bd-font-weight--bold"/>
+    <HBox fx:id="testSuccessfulContainer" prefHeight="100" alignment="CENTER">
+      <BdIconView icon="ALERT_SUCCESS_FILLED" styleClass="bd-font-size--40, bd-fill--ok"/>
+      <BdText fx:id="testSuccessfulText" styleClass="bd-font-size--30"/>
+    </HBox>
+  </VBox>
+  <VBox alignment="CENTER" AnchorPane.topAnchor="0" AnchorPane.rightAnchor="0">
+    <BdButton fx:id="btnPopupClose" icon="CLOSE" type="TERTIARY"/>
+    <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+  </VBox>
+</AnchorPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.buttonbox.BdButtonBox?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.labeltext.BdLabelText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.link.BdLink?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="licensePopupView" prefWidth="600" stylesheets="@/css/main.css"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.license.LicensePopUpView"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+  <VBox styleClass="popup-sections">
+    <BdIconView icon="BADGE_CHECKMARK" styleClass="popup-icon, bd-fill--dark-blue-to-light-blue"/>
+    <BdLabel fx:id="txtTitle" styleClass="popup-title-text, bd-font-weight--light"/>
+    <BdLabel fx:id="txtDescription" styleClass="popup-description-text, bd-font-weight--light"/>
+    <BdLabel fx:id="txtLineTwo" styleClass="bd-font-weight--medium,bd-font-size--16"/>
+    <BdLabelText fx:id="txtFieldInput" prefWidth="350"/>
+    <VBox fx:id="lstReasons" alignment="TOP_LEFT" spacing="15">
+      <HBox fx:id="pnlOptionOne" spacing="10" alignment="TOP_LEFT">
+        <BdIconView icon="CIRCLE" styleClass="bd-font-size--10">
+          <padding>
+            <Insets top="5"/>
+          </padding>
+        </BdIconView>
+        <BdLabel fx:id="txtReasonOne" styleClass="bd-font-size--16"/>
+      </HBox>
+      <HBox fx:id="pnlOptionTwo" spacing="10" alignment="TOP_LEFT">
+        <BdIconView icon="CIRCLE" styleClass="bd-font-size--10">
+          <padding>
+            <Insets top="5"/>
+          </padding>
+        </BdIconView>
+        <BdLabel fx:id="txtReasonTwo" styleClass="bd-font-size--16"/>
+      </HBox>
+    </VBox>
+    <HBox spacing="10" alignment="TOP_LEFT">
+      <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--30" translateY="1"/>
+      <VBox spacing="20">
+        <BdLabel fx:id="txtInfo" styleClass="bd-font-size--16"/>
+        <BdLink fx:id="lnkInfo" type="INLINE"/>
+        <padding>
+          <Insets bottom="20"/>
+        </padding>
+      </VBox>
+      <padding>
+        <Insets top="10"/>
+      </padding>
+    </HBox>
+    <BdButtonBox styleClass="popup-button-box">
+      <BdButton fx:id="btnShutdown" type="SECONDARY"/>
+      <BdButton fx:id="btnOk"/>
+      <BdButton fx:id="btnLogout"/>
+    </BdButtonBox>
+    <padding>
+      <Insets top="50" right="30" bottom="30" left="30"/>
+    </padding>
+  </VBox>
+</VBox>

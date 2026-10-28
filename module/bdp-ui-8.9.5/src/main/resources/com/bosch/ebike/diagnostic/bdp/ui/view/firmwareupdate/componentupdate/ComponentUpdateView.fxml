@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<AnchorPane fx:id="componentUpdateView" stylesheets="@/css/main.css, @ComponentUpdateView.css"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.firmwareupdate.componentupdate.ComponentUpdateView">
+  <AnchorPane prefHeight="64.0" styleClass="bd-bg--light-blue-to-turquoise" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0">
+    <HBox alignment="CENTER_LEFT" AnchorPane.topAnchor="12" AnchorPane.leftAnchor="25.0">
+      <BdIconView icon="CLOUD_DOWNLOAD" styleClass="bd-fill--white, bd-font-size--38"/>
+      <BdText fx:id="txtToolbarTitle" styleClass="bd-font-weight--light, bd-font-size--22, bd-fill--white"
+              text="Aktualisierung">
+        <HBox.margin>
+          <Insets left="25.0"/>
+        </HBox.margin>
+      </BdText>
+    </HBox>
+    <BdButton fx:id="btnToolbarClose" icon="CLOSE" type="BANNER" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0"/>
+  </AnchorPane>
+
+  <!-- Overview -->
+  <StackPane fx:id="componentOverviewPanel" styleClass="bd-bg--white" AnchorPane.topAnchor="90.0"
+             AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.bottomAnchor="20.0"/>
+
+  <!-- UpdateStep -->
+  <StackPane fx:id="componentUpdateStepPanel" styleClass="bd-bg--white" AnchorPane.topAnchor="90.0"
+             AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.bottomAnchor="20.0"/>
+
+</AnchorPane>

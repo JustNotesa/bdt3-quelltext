@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~  Copyright 2021 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~  This source code is copyright protected and proprietary
+  ~  to Robert Bosch GmbH. Only those rights that have been
+  ~  explicitly granted to you by Robert Bosch GmbH in written
+  ~  form may be exercised. All other rights remain with
+  ~  Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.base.BdStackPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdLabel?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="resolveIdConflictPopupView" prefWidth="1000.0" styleClass="bd-bg--white" stylesheets="@/css/main.css"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.idconflict.ResolveIdConflictPopupView">
+
+  <!-- toolbar -->
+  <HBox minHeight="75.0" style="-fx-padding: 0 0 0 25" styleClass="bd-bg--light-blue-to-turquoise">
+    <HBox alignment="CENTER" spacing="15" HBox.hgrow="ALWAYS">
+      <BdIconView id="icoDenied" icon="DENIED" styleClass="bd-font-size--30, bd-fill--white"/>
+      <BdLabel fx:id="txtHeader" alignment="CENTER_LEFT" styleClass="bd-font-size--24, bd-fill--white"
+               HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <BdButton fx:id="btnClose" icon="CLOSE" type="BANNER"/>
+  </HBox>
+
+  <!-- content -->
+  <HBox>
+    <BdStackPane fx:id="panContent" alignment="TOP_CENTER" HBox.hgrow="ALWAYS" style="-fx-padding: 25 25 25 25"/>
+    <Separator fx:id="panSideBarSeparator" orientation="VERTICAL"/>
+    <!-- side bar -->
+    <VBox fx:id="panSideBar" spacing="10" maxWidth="340.0" style="-fx-padding: 40 25 25 25">
+      <BdLabel fx:id="txtUpdate" styleClass="bd-font-size--18"/>
+      <VBox spacing="5">
+        <BdLabel fx:id="txtComponents" styleClass="bd-font-size--14, bd-font-weight--bold"/>
+        <Separator/>
+        <HBox spacing="10" style="-fx-padding: 0 0 0 5">
+          <ImageView fx:id="imgComponentBrc" fitHeight="36.0" preserveRatio="true"/>
+          <BdLabel fx:id="txtComponentBrc" alignment="CENTER_LEFT" styleClass="bd-font-size--14"/>
+        </HBox>
+        <Separator/>
+      </VBox>
+      <BdLabel fx:id="txtChanges" style="-fx-padding: 30 0 0 0" styleClass="bd-font-size--18"/>
+      <BdLabel fx:id="txtBoschComponentId" styleClass="bd-font-size--14, bd-font-weight--bold"/>
+      <VBox>
+        <BdLabel fx:id="txtOldIdHeader" styleClass="bd-font-size--14"/>
+        <BdLabel fx:id="txtOldIdValue" styleClass="bd-font-size--14" style="-bd-prefer-no-word-split: false"/>
+      </VBox>
+      <VBox>
+        <BdLabel fx:id="txtNewIdHeader" styleClass="bd-font-size--14, bd-font-weight--bold"/>
+        <BdLabel fx:id="txtNewIdValue" styleClass="bd-font-size--14, bd-font-weight--bold"
+                 style="-bd-prefer-no-word-split: false"/>
+      </VBox>
+    </VBox>
+  </HBox>
+
+</VBox>

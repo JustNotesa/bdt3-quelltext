@@ -1,0 +1,20 @@
+
+.bddatepicker-label {
+  -fx-border-color: transparent transparent bd-color--black transparent;
+  -fx-background-color: bd-color--gray-95;
+}
+
+.bddatepicker-label:NOTVALID {
+  -fx-border-color: transparent transparent bd-color--red transparent;
+}
+
+.bddatepicker-label-textfield {
+  /*inner text should have no padding on the left*/
+  -fx-padding: 0px 0px 0px 0px;
+  -fx-font-size: 16px;
+  -fx-background-color: bd-color--gray-95;
+}
+
+.bddatepicker-label-textfield:NOTVALID {
+  -fx-text-fill: bd-color--red;
+}

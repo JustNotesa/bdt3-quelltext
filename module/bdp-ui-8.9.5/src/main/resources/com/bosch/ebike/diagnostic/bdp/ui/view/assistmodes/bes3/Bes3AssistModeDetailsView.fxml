@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  ~ Copyright 2023 Robert Bosch GmbH. All rights reserved.
+  ~
+  ~ This source code is copyright protected and proprietary
+  ~ to Robert Bosch GmbH. Only those rights that have been
+  ~ explicitly granted to you by Robert Bosch GmbH in written
+  ~ form may be exercised. All other rights remain with
+  ~ Robert Bosch GmbH.
+  -->
+<?import com.bosch.ebike.diagnostic.base.ui.control.badge.BdBadge?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.BdText?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.button.BdButton?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.callout.BdCallout?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.container.BdTilesPane?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.dropdown.BdDropDown?>
+<?import com.bosch.ebike.diagnostic.base.ui.control.icon.BdIconView?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+<VBox fx:id="bikeAssistModeDetailsView" styleClass="bes3-assist-modes-pane"
+      xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bosch.ebike.diagnostic.bdp.ui.view.assistmodes.bes3.Bes3AssistModeDetailsView"
+      stylesheets="@Bes3AssistModesTable.css">
+  <HBox spacing="100" alignment="BOTTOM_LEFT">
+    <BdText fx:id="txtBikeAssistModesDetailsHeader" styleClass="bd-font-size--22"/>
+  </HBox>
+  <BdTilesPane fx:id="bdTilesPane" maxColWidth="150" prefWidth="150"
+               wrappingConcept="FLOW" alignment="TOP_LEFT" hgap="20" vgap="20"/>
+  <Separator/>
+
+  <HBox spacing="10" alignment="BASELINE_LEFT">
+    <StackPane maxWidth="-Infinity">
+      <BdText fx:id="txtAdditionalAssistModes" styleClass="bd-font-size--20"/>
+      <BdBadge fx:id="badgeInstallableAssistModes" indentX="12" indentY="12"/>
+    </StackPane>
+  </HBox>
+  <HBox alignment="BOTTOM_LEFT" managed="${drpReleaseSetChooser.visible}">
+    <BdDropDown fx:id="drpReleaseSetChooser" prefWidth="500"/>
+  </HBox>
+  <HBox prefWidth="400">
+    <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--20"/>
+    <TextFlow>
+      <BdText fx:id="txtAdditionalAssistModesHint"/>
+      <padding>
+        <Insets left="8"/>
+      </padding>
+    </TextFlow>
+    <padding>
+      <Insets top="5" bottom="5"/>
+    </padding>
+  </HBox>
+
+  <HBox spacing="10" alignment="BASELINE_LEFT">
+    <BdText fx:id="txtAvailableAssistModes" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+  </HBox>
+  <BdCallout fx:id="warningCloudNotReachable"/>
+  <StackPane fx:id="panAvailableAssistModes">
+
+  </StackPane>
+  <HBox prefWidth="400" fx:id="hintNoAdditionalModiAvailable" style="-fx-background-color: #f2f3f5;" alignment="CENTER">
+    <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--20">
+      <HBox.margin>
+        <Insets top="1"/>
+      </HBox.margin>
+    </BdIconView>
+    <TextFlow>
+      <BdText fx:id="txtNoAdditionalModiAvailable"/>
+      <padding>
+        <Insets left="8"/>
+      </padding>
+    </TextFlow>
+    <padding>
+      <Insets top="25" bottom="25"/>
+    </padding>
+  </HBox>
+
+  <HBox spacing="10" alignment="BASELINE_LEFT">
+    <BdText fx:id="txtInstalledAssistModes" styleClass="bd-font-weight--bold, bd-font-size--16"/>
+  </HBox>
+
+  <StackPane fx:id="panInstalledAssistModes">
+
+
+  </StackPane>
+  <HBox prefWidth="400" fx:id="hintNoInstalledAssistModesAvailable" style="-fx-background-color: #f2f3f5;"
+        alignment="CENTER">
+    <BdIconView icon="I_CIRCLE" styleClass="bd-font-size--20">
+      <HBox.margin>
+        <Insets top="1"/>
+      </HBox.margin>
+    </BdIconView>
+    <TextFlow>
+      <BdText fx:id="txtNoInstalledAssistModesAvailable"/>
+      <padding>
+        <Insets left="8"/>
+      </padding>
+    </TextFlow>
+    <padding>
+      <Insets top="25" bottom="25"/>
+    </padding>
+  </HBox>
+
+
+  <VBox spacing="20" fillWidth="true">
+    <BdCallout fx:id="warningMaxAssistModesExceeded"/>
+    <HBox alignment="CENTER_RIGHT">
+      <BdButton fx:id="btnTransferToBiker" type="PRIMARY"/>
+    </HBox>
+  </VBox>
+
+</VBox>

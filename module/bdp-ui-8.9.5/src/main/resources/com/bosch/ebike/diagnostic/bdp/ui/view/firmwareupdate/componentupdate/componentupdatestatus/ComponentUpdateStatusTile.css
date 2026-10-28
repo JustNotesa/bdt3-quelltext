@@ -1,0 +1,70 @@
+.bd-component-update-status-tile {
+  -fx-spacing: 5;
+  -fx-pref-width: 100;
+  -fx-background-color: bd-color--white;
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-image-pane {
+  -fx-opacity: 1.0;
+  -fx-pref-width: 50;
+  -fx-pref-height: 50;
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-progress-pane {
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-progress-text-box {
+  -fx-spacing: 3;
+  -fx-padding: 0 0 -6 0;
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-progress-text-number {
+  -fx-font-size: 20;
+  -fx-translate-y: -3;
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-progress-text-percent-symbol {
+  -fx-font-size: 10;
+  -fx-translate-y: -6;
+}
+
+.bd-component-update-status-tile .bd-component-update-status-tile-progress-icon {
+  -fx-font-size: 20;
+}
+
+.bd-component-update-status-tile:PASSIVE .bd-component-update-status-tile-image-pane {
+  -fx-opacity: 0.5;
+}
+
+.bd-component-update-status-tile:ACTIVE .bd-component-update-status-tile-image-pane,
+.bd-component-update-status-tile:ERROR .bd-component-update-status-tile-image-pane,
+.bd-component-update-status-tile:WARNING .bd-component-update-status-tile-image-pane,
+.bd-component-update-status-tile:SUCCESS .bd-component-update-status-tile-image-pane {
+  -fx-opacity: 1.0;
+}
+
+.bd-component-update-status-tile:PASSIVE .bd-component-update-status-tile-progress-text-number,
+.bd-component-update-status-tile:PASSIVE .bd-component-update-status-tile-progress-text-percent-symbol {
+  -fx-fill: bd-color--gray-70;
+}
+
+.bd-component-update-status-tile:ACTIVE .bd-component-update-status-tile-progress-text-number,
+.bd-component-update-status-tile:ACTIVE .bd-component-update-status-tile-progress-text-percent-symbol {
+  -fx-fill: bd-color--black;
+}
+
+.bd-component-update-status-tile:ERROR .bd-component-update-status-tile-progress-text-number,
+.bd-component-update-status-tile:ERROR .bd-component-update-status-tile-progress-text-percent-symbol,
+.bd-component-update-status-tile:ERROR .bd-component-update-status-tile-progress-icon {
+  -fx-fill: bd-color--error;
+}
+
+.bd-component-update-status-tile:WARNING .bd-component-update-status-tile-progress-text-number,
+.bd-component-update-status-tile:WARNING .bd-component-update-status-tile-progress-text-percent-symbol {
+  -fx-fill: bd-color--warning;
+}
+
+.bd-component-update-status-tile:SUCCESS .bd-component-update-status-tile-progress-text-number,
+.bd-component-update-status-tile:SUCCESS .bd-component-update-status-tile-progress-text-percent-symbol {
+  -fx-fill: bd-color--black;
+}

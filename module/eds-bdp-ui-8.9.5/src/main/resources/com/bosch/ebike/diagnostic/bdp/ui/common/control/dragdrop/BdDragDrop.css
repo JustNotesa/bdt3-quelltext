@@ -1,0 +1,20 @@
+.dragdrop {
+  -fx-border-style: segments(6, 7) line-cap round;
+  -fx-border-width: 1;
+}
+
+.dragdrop-border--normal {
+  -fx-border-color: bd-color--line;
+}
+
+.dragdrop-border--active {
+  -fx-border-color: bd-color--light-blue;
+}
+
+.dragdrop-border--failure {
+  -fx-border-color: bd-color--error;
+}
+
+.import-failure-label--text-color {
+  -fx-text-fill: bd-color--error;
+}

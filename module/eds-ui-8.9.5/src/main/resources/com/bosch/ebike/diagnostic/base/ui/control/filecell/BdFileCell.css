@@ -1,0 +1,46 @@
+/*
+ * Copyright 2020 Robert Bosch GmbH. All rights reserved.
+ *
+ * This source code is copyright protected and proprietary
+ * to Robert Bosch GmbH. Only those rights that have been
+ * explicitly granted to you by Robert Bosch GmbH in written
+ * form may be exercised. All other rights remain with
+ * Robert Bosch GmbH.
+ */
+
+
+.progress-bar > .track {
+  -fx-background-color: bd-color--gray-90;
+  -fx-background-radius: 0;
+}
+
+.progress-bar .bar {
+  -fx-background-color: bd-color--dark-blue-to-light-blue;
+  -fx-padding: 0;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+.progress-bar-error > .track {
+  -fx-background-color: bd-color--gray-90;
+  -fx-background-radius: 0;
+}
+
+.progress-bar-error .bar {
+  -fx-background-color: bd-color--red-to-fuchsia;
+  -fx-padding: 0;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+
+}
+
+.progress-bar-complete .bar {
+  -fx-background-color: bd-color--light-green-to-dark-green;
+  -fx-padding: 0;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+.cell-clickable {
+  -fx-cursor: hand;
+}
