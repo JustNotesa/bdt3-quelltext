@@ -390,7 +390,7 @@ final var dp$f379 = dp;
       return result;
    }
 
-   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled"). Kotlin-Quelle sinngemäß:
+   // REKONSTRUIERT aus Bytecode. Kotlin-Quelle sinngemäß:
    //   safeWrap { val stamp = mutex.tryReadLock(); if (stamp == 0L) return left(ExclusivelyLocked)
    //              try { block() } finally { mutex.unlockRead(stamp) } }
    // Exception-Table: finally (any) um block.invoke bzw. throwOnFailure beim Fortsetzen; InterruptedException/Throwable

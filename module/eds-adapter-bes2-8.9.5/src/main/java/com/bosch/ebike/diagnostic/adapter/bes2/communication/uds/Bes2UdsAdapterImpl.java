@@ -164,7 +164,7 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
       return var10000;
    }
 
-   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor). Kotlin-Quelle sinngemäß:
+   // REKONSTRUIERT aus Bytecode. Kotlin-Quelle sinngemäß:
    //   requestMutex.withLock {
    //      yield()
    //      LOGGER.debug("UDS message: 0x{} >>> 0x{}", ...)

@@ -8,7 +8,7 @@ und verhält sich **genau wie der Original-Bytecode**.
   → Protobuf neu generiert → `nacharbeiten.py`. Der größte Teil war ursprünglich **Kotlin**; deshalb sieht man
   `Intrinsics.checkNotNull…`, `Companion`, `$i$a$…`-Hilfsvariablen, Coroutine-Zustandsmaschinen (`label`, `L$0`).
 - Vorbereitete Bytecode-Jars (Quelle der Wahrheit): `bau/vorbereitet/<modul>.jar`. Bytecode ansehen:
-  `/opt/homebrew/opt/openjdk@17/bin/javap -c -p -l -s -cp bau/vorbereitet/<modul>.jar 'paket.Klasse$Inner'`
+  `/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/javap -c -p -l -s -cp bau/vorbereitet/<modul>.jar 'paket.Klasse$Inner'`
 - Lesehilfe: das alte Kotlin-artige Decompilat unter `../java/<modul>/` (gleicher Paketpfad, `.kt`/`.java`) zeigt
   oft die Absicht (Kotlin-Syntax, Default-Argumente, `when`, `?.`). Nicht kompilierbar, aber gut lesbar.
 - In `bdp-ui`, `eds-bdp-ui`, `eds-bdp-ui-bct`, `eds-bdp-ui-browser` liegen unter `src/main/resources/**/*.kt`

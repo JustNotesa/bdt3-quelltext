@@ -9,9 +9,15 @@ set -e
 HIER="$(cd "$(dirname "$0")" && pwd)"
 PROJEKT="$(cd "$HIER/.." && pwd)"
 LIB="$(cd "$PROJEKT/../../entpackt/app/lib" && pwd)"
-JDK=/opt/homebrew/opt/openjdk@17/bin
+# JDK suchen: Java 17 bevorzugt, sonst ein neueres (übersetzt wird ohnehin mit --release 17)
+JDK=""
+for k in /opt/homebrew/opt/openjdk@17/bin "$(/usr/libexec/java_home -v 17 2>/dev/null)/bin" \
+         "$(/usr/libexec/java_home -v 21 2>/dev/null)/bin" /opt/homebrew/opt/openjdk/bin; do
+  [ -x "$k/javac" ] && { JDK="$k"; break; }
+done
+[ -n "$JDK" ] || { echo "FEHLER: kein javac gefunden (Java 17 oder neuer nötig)" >&2; exit 2; }
 NIEDRIG="$HOME/.claude/tools/niedrig.sh"; [ -x "$NIEDRIG" ] || NIEDRIG=""
-JAVAC_OPT=(-nowarn -encoding UTF-8 -proc:none -parameters -g -Xmaxerrs 100000 --release 17)
+JAVAC_OPT=(-J-Duser.language=en -J-Duser.country=US -nowarn -encoding UTF-8 -proc:none -parameters -g -Xmaxerrs 100000 --release 17)
 
 # Fremdbibliotheken (ohne Bosch-Jars, ohne leere JavaFX-Platzhalter)
 FREMD=""
@@ -43,7 +49,10 @@ if [ "$1" = "--einzeln" ]; then
       out="$PROJEKT/bau/einzeln/$m"; rm -rf "$out"; mkdir -p "$out"
       find "$PROJEKT/module/$m/src/main/java" -name '*.java' > "$out.dateien" 2>/dev/null || true
       [ -s "$out.dateien" ] || { : > "$out.err"; exit 0; }
-      $NIEDRIG $JDK/javac "${JAVAC_OPT[@]}" -cp "$CP" -d "$out" @"$out.dateien" > "$out.err" 2>&1 || true
+      if ! $NIEDRIG $JDK/javac "${JAVAC_OPT[@]}" -cp "$CP" -d "$out" @"$out.dateien" > "$out.err" 2>&1; then
+        # javac gescheitert, aber ohne "error:"-Zeile (z.B. nicht startbar) -> als Fehler zählen
+        grep -q ': error:' "$out.err" || echo "$m: error: javac lief nicht durch: $(head -c 300 "$out.err")" >> "$out.err"
+      fi
     ) &
     while [ "$(jobs -r | wc -l)" -ge 6 ]; do sleep 0.3; done
   done
@@ -51,6 +60,13 @@ if [ "$1" = "--einzeln" ]; then
   summe=0
   for m in $MODULE; do
     n=$(grep -c ': error:' "$PROJEKT/bau/einzeln/$m.err" || true)
+    if [ "$n" -eq 0 ] && [ -s "$PROJEKT/bau/einzeln/$m.dateien" ]; then
+      # Fehlende Klassen gegenüber dem Original; reine javac-Hilfsklassen ($SwitchMap$) zählen nicht
+      fehlend=$(comm -23 <(unzip -Z1 "$PROJEKT/bau/vorbereitet/$m.jar" | grep '\.class$' | sort) \
+                         <(cd "$PROJEKT/bau/einzeln/$m" && find . -name '*.class' | sed 's|^\./||' | sort) |
+        while read -r k; do unzip -p "$PROJEKT/bau/vorbereitet/$m.jar" "$k" | grep -q 'SwitchMap' || echo "$k"; done)
+      [ -z "$fehlend" ] || { echo "$m: error: Klassen fehlen: $(echo $fehlend | head -c 400)" >> "$PROJEKT/bau/einzeln/$m.err"; n=1; }
+    fi
     summe=$((summe + n)); printf '%6d  %s\n' "$n" "$m"
   done | sort -n
   echo "Fehler gesamt: $(cat "$PROJEKT"/bau/einzeln/*.err | grep -c ': error:' || true)"

@@ -591,7 +591,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       return this.callInfoManager(rpcParam, withRole, $completion);
    }
 
-   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor).
+   // REKONSTRUIERT aus Bytecode.
    // Kotlin-Absicht:
    //   LOGGER.info("new connected state for ${this::class.simpleName}: $newConnected")
    //   val connectedInApplication = newConnected == APPLICATION
@@ -721,7 +721,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       return Unit.INSTANCE;
    }
 
-   // REKONSTRUIERT aus Bytecode (Vineflower: "Couldn't be decompiled", FinallyProcessor).
+   // REKONSTRUIERT aus Bytecode.
    // Kotlin-Absicht:
    //   LOGGER.info("new use case for ${this::class.simpleName}: $newUseCase")
    //   cacheMutex.withLock {
