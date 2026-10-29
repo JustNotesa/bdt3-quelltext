@@ -18,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
    mv = {1, 7, 1},
    k = 1,
    xi = 48,
-   d1 = "\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bÆ\u0018\u0002\u0000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002\u0008\u0002\u0008\u0006\u0003",
+   d1 = "\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bÆ\u0002\u0018\u0002\u00182\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002¨\u0006\u0003",
    d2 = {
          "Lcom/bosch/ebike/diagnostic/service/bes3/bikesession/BikeSession$Closing$SubState$Closing;",
          "Lcom/bosch/ebike/diagnostic/service/bes3/bikesession/BikeSession$Closing$SubState;",
