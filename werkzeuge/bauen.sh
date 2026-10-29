@@ -82,6 +82,11 @@ if ! $NIEDRIG $JDK/javac -J-Xmx6g "${JAVAC_OPT[@]}" -cp "$FREMD" -d "$PROJEKT/ba
   echo "Fehler: $(grep -c ': error:' "$PROJEKT/bau/gesamt.err") (siehe bau/gesamt.err)"; exit 1
 fi
 
+# Was Java-Quelltext nicht ausdrücken kann, im Bytecode nachtragen (Klasse im Default-Paket als Annotationswert)
+$JDK/java -cp "$LIB/byte-buddy-1.12.18.jar" "$HIER/AnnotationNachtragen.java" \
+  "$PROJEKT/bau/klassen/com/bosch/ebike/diagnostic/base/domain/communication/usb/api/UsbControlService.class" \
+  'Lcom/google/inject/ImplementedBy;' 'LUsbControlServiceImpl;'
+
 # Je Modul ein Jar: Klassen laut Klassenliste des vorbereiteten Jars, dazu die Ressourcen
 for m in $(cat "$HIER/module.txt") kotlin-bruecke; do
   liste="$PROJEKT/bau/jars/$m.klassen"
