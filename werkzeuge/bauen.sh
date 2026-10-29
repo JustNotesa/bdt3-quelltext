@@ -88,10 +88,19 @@ for m in $(cat "$HIER/module.txt") kotlin-bruecke; do
   if [ "$m" = kotlin-bruecke ]; then
     (cd "$PROJEKT/bau/klassen" && find kotlinbruecke -name '*.class') > "$liste"
   else
-    unzip -Z1 "$PROJEKT/bau/vorbereitet/$m.jar" | grep '\.class$' > "$liste"
+    # Alle übersetzten Klassen, deren äußere Klasse im Original-Jar liegt (javac benennt Hilfsklassen
+    # wie $WhenMappings/$SwitchMap anders als kotlinc)
+    unzip -Z1 "$PROJEKT/bau/vorbereitet/$m.jar" | grep '\.class$' | sed 's/\$.*//; s/\.class$//' | sort -u > "$liste.aussen"
+    (cd "$PROJEKT/bau/klassen" && find . -name '*.class' | sed 's|^\./||') |
+      awk -v a="$liste.aussen" 'BEGIN{while((getline l<a)>0)k[l]=1} {o=$0; sub(/\$.*/,"",o); sub(/\.class$/,"",o); if(o in k)print}' > "$liste"
+    rm "$liste.aussen"
   fi
-  ( cd "$PROJEKT/bau/klassen" && $JDK/jar cf "$PROJEKT/bau/jars/$m.jar" @"$liste" )
   res="$PROJEKT/module/$m/src/main/resources"
+  if [ -s "$liste" ]; then
+    ( cd "$PROJEKT/bau/klassen" && $JDK/jar cf "$PROJEKT/bau/jars/$m.jar" @"$liste" )
+  else  # reines Ressourcen-Modul
+    ( cd "$res" && $JDK/jar cf "$PROJEKT/bau/jars/$m.jar" -C "$res" . ) ; rm "$liste"; continue
+  fi
   [ -d "$res" ] && ( cd "$res" && $JDK/jar uf "$PROJEKT/bau/jars/$m.jar" $(find . -type f ! -path './META-INF/MANIFEST.MF' | sed 's|^\./||') )
   rm "$liste"
 done
