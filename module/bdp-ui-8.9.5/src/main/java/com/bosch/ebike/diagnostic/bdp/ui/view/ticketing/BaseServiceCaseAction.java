@@ -22,7 +22,9 @@ import com.google.inject.Inject;
 import com.vdurmont.semver4j.Semver;
 import de.saxsys.mvvmfx.utils.commands.Action;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.net.URI;
+import java.net.URL;
 import java.util.Map;
 import java.util.function.Consumer;
 import javafx.beans.property.ObjectProperty;
@@ -270,12 +272,36 @@ public abstract class BaseServiceCaseAction extends Action {
          String bdpVersion = this.getBdpVersion();
          AccessToken token = this.getAccessToken();
          EmbeddedBrowserParams browserParams = new EmbeddedBrowserParams(
-            uri.toURL(), "bdp/" + bdpVersion, token != null ? token.encodedForm() : null, BaseServiceCaseAction::handleServiceCaseUri$lambda$2
+            uriToUrl(uri), "bdp/" + bdpVersion, token != null ? token.encodedForm() : null, BaseServiceCaseAction::handleServiceCaseUri$lambda$2
          );
          this.uiExecutor.execute(() -> handleServiceCaseUri$lambda$3(this, browserParams));
       } else {
-         this.browserStarter.browseTo(uri);
+         browseToUri(uri);
       }
+   }
+
+   // Kotlin: URI.toURL() wirft MalformedURLException ungeprueft weiter; handleServiceCaseUri hat im Bytecode
+   // keine Exception-Tabelle -> Ausnahme hier unveraendert weiterreichen.
+   private static URL uriToUrl(URI uri) {
+      try {
+         return uri.toURL();
+      } catch (MalformedURLException e) {
+         throw BaseServiceCaseAction.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   // Kotlin: BrowserStarter.browseTo wirft IOException ungeprueft weiter (keine Exception-Tabelle im Bytecode).
+   private void browseToUri(URI uri) {
+      try {
+         this.browserStarter.browseTo(uri);
+      } catch (IOException e) {
+         throw BaseServiceCaseAction.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 
    private final String getBdpVersion() {

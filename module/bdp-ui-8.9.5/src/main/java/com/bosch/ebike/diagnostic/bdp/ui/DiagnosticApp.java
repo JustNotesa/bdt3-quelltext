@@ -439,8 +439,8 @@ public class DiagnosticApp extends Application {
 
    private void setTitleAndSubscribe(Stage primaryStage) {
       this.createTitle(primaryStage);
-      this.mixin.subscribeToDataPoint(CurrentRole.INSTANCE, r -> Platform.runLater(() -> this.createTitle(primaryStage)));
-      this.mixin.subscribeToDataPoint(CustomUrlsAreBeingUsed.INSTANCE, customUrlsAreBeingUsed -> Platform.runLater(() -> this.createTitle(primaryStage)));
+      this.mixin.subscribeToDataPoint(CurrentRole.INSTANCE, (Consumer<RoleType>) r -> Platform.runLater(() -> this.createTitle(primaryStage)));
+      this.mixin.subscribeToDataPoint(CustomUrlsAreBeingUsed.INSTANCE, (Consumer<Boolean>) customUrlsAreBeingUsed -> Platform.runLater(() -> this.createTitle(primaryStage)));
    }
 
    private void createTitle(Stage primaryStage) {

@@ -22,7 +22,7 @@ import kotlin.comparisons.ComparisonsKt;
          "kotlin/comparisons/ComparisonsKt__ComparisonsKt$compareBy$2"
    }
 )
-public final class ReportsErrorCodesFormatter$createErrorCodeData$$inlined$sortedBy$1<T> implements Comparator {
+public final class ReportsErrorCodesFormatter$createErrorCodeData$$inlined$sortedBy$1<T> implements Comparator<T> {
    @Override
    public final int compare(T a, T b) {
       Issue obj = (Issue)a;

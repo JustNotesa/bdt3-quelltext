@@ -19,8 +19,11 @@ import kotlin.ExperimentalUnsignedTypes;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.PropertyReference1Impl;
+import kotlin.reflect.KProperty1;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -156,7 +159,7 @@ public final class ReportsDealerFormatter {
          Object var4 = this.mixin
             .getBus()
             .rpcSync(GetLatestBdpVersionInfo.INSTANCE, Unit.INSTANCE)
-            .mapRight(ReportsDealerFormatter::isUpdateAvailable$lambda$0)
+            .mapRight(p -> isUpdateAvailable$lambda$0(isUpdateAvailable$updateAvailable$1.INSTANCE, p))
             .orElse(false);
          Intrinsics.checkNotNullExpressionValue(var4, "mixin.bus\n        .rpcSy\u2026e)\n        .orElse(false)");
          boolean updateAvailable = (Boolean)var4;
@@ -169,8 +172,24 @@ public final class ReportsDealerFormatter {
       return (Boolean)var5.getSecond();
    }
 
-   private static final Boolean isUpdateAvailable$lambda$0(LatestBdpVersionInfo p0) {
-      return p0.getUpdateAvailable();
+   // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz BdpVersion.LatestBdpVersionInfo::updateAvailable
+   // (PropertyReference1Impl-Ableitung mit INSTANCE); der Lambda-Rumpf ruft die Referenz als Function1 auf.
+   private static final Boolean isUpdateAvailable$lambda$0(KProperty1 $tmp0, LatestBdpVersionInfo p0) {
+      Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
+      return (Boolean)((Function1)$tmp0).invoke(p0);
+   }
+
+   static final class isUpdateAvailable$updateAvailable$1 extends PropertyReference1Impl {
+      public static final ReportsDealerFormatter.isUpdateAvailable$updateAvailable$1 INSTANCE = new ReportsDealerFormatter.isUpdateAvailable$updateAvailable$1();
+
+      isUpdateAvailable$updateAvailable$1() {
+         super(LatestBdpVersionInfo.class, "updateAvailable", "getUpdateAvailable()Z", 0);
+      }
+
+      @Override
+      public Object get(Object p0) {
+         return ((LatestBdpVersionInfo)p0).getUpdateAvailable();
+      }
    }
 
    @Metadata(

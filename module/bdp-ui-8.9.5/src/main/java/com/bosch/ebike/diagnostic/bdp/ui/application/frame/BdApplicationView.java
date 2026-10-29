@@ -64,6 +64,7 @@ import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.WeakChangeListener;
+import javafx.collections.ListChangeListener;
 import javafx.css.CssParser;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -428,7 +429,7 @@ public class BdApplicationView extends BdApplicationFrame implements FxmlView<Bd
    protected void initialize() {
       this.images = this.propertiesFactory.createImageProperties(BdApplicationView.ImgProperties.class);
       BdApplicationFrame.RowArea.DECORATION.addNode(this.applicationFrame, this.createDecorationPane());
-      CssParser.errorsProperty().addListener(c -> {
+      CssParser.errorsProperty().addListener((ListChangeListener<CssParser.ParseError>) c -> {
          while (c.next()) {
             if (c.wasAdded()) {
                c.getAddedSubList().forEach(e -> LOGGER.error("CSS Error: {}", e));

@@ -632,14 +632,14 @@ public abstract class BikeDataI18n<POJO> {
 
    protected void updateBindingsFromState() {
       boolean hasMultiPurposePort = this.hasMultiPurposePort();
-      List detailsWithoutMpp = List.of(
+      List<Detail<?>> detailsWithoutMpp = List.of(
          LowPowerPortStatus.INSTANCE, LowPowerPortConfigurableIbd.INSTANCE, HighPowerPortStatus.INSTANCE, HighPowerPortConfigurableIbd.INSTANCE
       );
       detailsWithoutMpp.forEach(it -> {
          this.getDetail(it).visibleProperty().set(!hasMultiPurposePort);
          this.getDetail(it).managedProperty().set(!hasMultiPurposePort);
       });
-      List detailsWithMpp = List.of(
+      List<Detail<?>> detailsWithMpp = List.of(
          com.bosch.ebike.diagnostic.bdp.ui.data.detail.Detail.MultiPurposePortStatus.INSTANCE, MultiPurposePortConfigurableIbd.INSTANCE
       );
       detailsWithMpp.forEach(it -> {

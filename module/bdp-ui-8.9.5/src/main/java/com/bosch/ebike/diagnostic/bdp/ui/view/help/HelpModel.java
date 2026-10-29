@@ -2,7 +2,7 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.help;
 
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.urls.ExternalSystemUrl;
 import com.bosch.ebike.diagnostic.bdp.ui.browser.BrowserStarter;
-import com.bosch.ebike.diagnostic.bdp.ui.common.view.BdModuleModel;
+import com.bosch.ebike.diagnostic.bdp.ui.common.view.BdModel;
 import com.bosch.ebike.diagnostic.bdp.ui.util.ExternalSystemUrlResolver;
 import com.bosch.ebike.diagnostic.common.common.language.BdLanguage;
 import com.bosch.ebike.diagnostic.common.common.settings.Setting;
@@ -94,7 +94,23 @@ import org.slf4j.LoggerFactory;
          "bdp-ui"
    }
 )
-public final class HelpModel extends BdModuleModel {
+// ABWEICHUNG von der Original-Hierarchie (Java kann den Original-Bytecode nicht ausdrücken):
+// Im Original-Bytecode existieren zwei Methoden mit demselben Namen und unterschiedlichem
+// Deskriptor – die geerbte `BdModuleModel.isLoggedInProperty()LReadOnlyObjectProperty;` und die
+// eigene (aus dem Kotlin-Original `val isLoggedInProperty: BooleanProperty`)
+// `HelpModel.isLoggedInProperty()LBooleanProperty;`. Die JVM erlaubt das (der Rückgabetyp gehört
+// zum Deskriptor), Java nicht: Java erlaubt keine zwei Methoden, die sich nur im Rückgabetyp
+// unterscheiden, und eine Überschreibung verlangt einen subtype Rückgabetyp. In JavaFX 17 ist
+// `BooleanProperty` außerdem KEIN `ReadOnlyObjectProperty<Boolean>` (seit JavaFX 9 erweitert
+// `Property<T>` nur noch `ReadOnlyProperty<T>`), die Vererbung von `BdModuleModel` also auch keine
+// kovariante Überschreibung. Deshalb erbt HelpModel hier von `BdModel` (der Elternklasse von
+// `BdModuleModel`) statt von `BdModuleModel` selbst; die eigene API bleibt unverändert
+// (`isLoggedInProperty()` liefert wie im Original-Bytecode ein `BooleanProperty`).
+// Verlust: die von `BdModuleModel` geerbten Member `isLoggedIn()`, `currentRoleProperty()`,
+// `getCurrentRole()` sowie dessen Abonnements auf die Datenpunkte `CurrentRole`/`IsLoggedIn`
+// (HelpModel nutzt diese nicht – der Login-Zustand kommt laut Kotlin-Original aus
+// `systemStateService.isLoggedIn` in die eigene Property).
+public final class HelpModel extends BdModel {
    @NotNull
    public static final HelpModel.Companion Companion = new HelpModel.Companion(null);
    @NotNull
@@ -161,13 +177,11 @@ public final class HelpModel extends BdModuleModel {
    }
 
    /**
-    * Der Bytecode enthält hier zwei Methoden mit demselben Namen und unterschiedlichen
-    * Deskriptoren: die geerbte {@code BdModuleModel.isLoggedInProperty()} liefert
-    * {@code ReadOnlyObjectProperty<Boolean>}, die eigene {@code BooleanProperty}. Da
-    * {@code BooleanProperty} ein {@code ReadOnlyObjectProperty<Boolean>} ist, ist das in
-    * Java eine kovariante Rückgabe-Überschreibung – die Sichtbarkeit muss daher wie im
-    * Original-Bytecode {@code public} bleiben. Name, Parameter und Deskriptor
-    * ({@code ()Ljavafx/beans/property/BooleanProperty;}) bleiben unverändert.
+    * Eigenes Property aus dem Kotlin-Original ({@code val isLoggedInProperty: BooleanProperty}).
+    * Name, Parameter, Sichtbarkeit und Deskriptor
+    * ({@code ()Ljavafx/beans/property/BooleanProperty;}) entsprechen dem Original-Bytecode.
+    * Zum Namenskonflikt mit der geerbten {@code BdModuleModel.isLoggedInProperty()} siehe die
+    * Bemerkung an der Klassendeklaration.
     */
    @NotNull
    public final BooleanProperty isLoggedInProperty() {

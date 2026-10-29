@@ -95,7 +95,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
       @Named("CoroutineScope_DefaultScope") CoroutineScope scope,
       @Named("Dispatcher_JavaFX") CoroutineDispatcher javaFx
    ) {
-      this.componentFlow = componentFlow;
+      this.componentFlow = (Flow<DiagnosticOverviewComponent>)(Object)componentFlow;
       this.sharedProperties = sharedProperties;
       this.scope = scope;
       this.javaFx = javaFx;
@@ -247,7 +247,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
             this.this$0, $completion
          );
          var3.L$0 = value;
-         return var3;
+         return (Continuation<Unit>)(Object)var3;
       }
 
       @Nullable

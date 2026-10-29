@@ -3,8 +3,10 @@ package com.bosch.ebike.diagnostic.bdp.ui.view.actuatortests.controller;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.DeviceIdentifier;
 import com.bosch.ebike.diagnostic.service.bes3.bike.data.Button;
 import com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice;
+import com.google.common.cache.LoadingCache;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -90,7 +92,7 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
                   int $i$a$$firstOrNull$ButtonTestModel$startPolling$2$1 = 0;
                   boolean var10000;
                   if (this.$isBle$inlined && button.getDevice() != ButtonDevice.REMOTE_CONTROL) {
-                     Integer var20 = this.this$0.getBrcButtonDeviceToDeviceIdCache().get(button.getDevice());
+                     Integer var20 = ButtonTestModel$startPolling$$inlined$map$1$$2.cacheGet(this.this$0.getBrcButtonDeviceToDeviceIdCache(), button.getDevice());
                      int var18 = this.this$0.getDeviceId(this.$deviceIdentifier$inlined);
                      var10000 = var20 != null && var20 == var18;
                   } else {
@@ -122,5 +124,20 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
       }
 
       return Unit.INSTANCE;
+   }
+
+   // Kotlin: LoadingCache.get wirft ExecutionException ungeprueft weiter; emit hat im Bytecode keine
+   // Exception-Tabelle -> Ausnahme hier unveraendert weiterreichen.
+   private static Integer cacheGet(LoadingCache<ButtonDevice, Integer> cache, ButtonDevice device) {
+      try {
+         return cache.get(device);
+      } catch (ExecutionException e) {
+         throw ButtonTestModel$startPolling$$inlined$map$1$$2.<RuntimeException>sneakyThrow(e);
+      }
+   }
+
+   @SuppressWarnings("unchecked")
+   private static <E extends Throwable> E sneakyThrow(Throwable e) throws E {
+      throw (E)e;
    }
 }

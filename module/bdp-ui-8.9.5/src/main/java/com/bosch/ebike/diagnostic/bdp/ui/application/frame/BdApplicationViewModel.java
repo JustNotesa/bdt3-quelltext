@@ -41,12 +41,14 @@ import com.bosch.ebike.diagnostic.common.common.either.Either;
 import com.bosch.ebike.diagnostic.common.common.either.EitherUtils;
 import com.bosch.ebike.diagnostic.common.common.settings.Setting;
 import com.bosch.ebike.diagnostic.common.common.settings.Settings;
+import com.bosch.ebike.diagnostic.domain.hsm.Dongle;
 import com.bosch.ebike.diagnostic.domain.hsm.Hsm.Events.DongleAdded;
 import com.google.inject.Inject;
 import java.util.function.Consumer;
 import javafx.application.Platform;
 import javafx.beans.property.BooleanProperty;
 import javafx.stage.Stage;
+import kotlin.Unit;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -118,7 +120,7 @@ public class BdApplicationViewModel implements BdViewModel {
          .create()
          .background(this.hsmUpdatePopupManager::checkIfCertificateIsOutdatedAndShowPopup)
          .executeWithFixRate(HSM_UPDATE_CHECK_INITIAL_DELAY_MS, period);
-      this.mixin.subscribe(DongleAdded.INSTANCE, it -> this.hsmUpdatePopupManager.checkIfCertificateIsOutdatedAndShowPopup());
+      this.mixin.subscribe(DongleAdded.INSTANCE, (Consumer<Dongle>) it -> this.hsmUpdatePopupManager.checkIfCertificateIsOutdatedAndShowPopup());
    }
 
    public void toggleWorkerMode() {
@@ -160,7 +162,7 @@ public class BdApplicationViewModel implements BdViewModel {
    }
 
    public void subscribeToDeepSleepDetected(Runnable callback) {
-      this.mixin.subscribe(DeepSleepDetected.INSTANCE, u -> callback.run());
+      this.mixin.subscribe(DeepSleepDetected.INSTANCE, (Consumer<Unit>) u -> callback.run());
    }
 
    public void setOnSetForceFlashCallback(Runnable action) {

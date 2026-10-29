@@ -79,8 +79,11 @@ public final class Bes2AssistModeTransferSummaryPopup extends BdViewPopup<Bes2As
          this.this$0 = $receiver;
       }
 
-      public final void invoke() {
+      // REKONSTRUIERT aus Bytecode: Original hat "void invoke()" plus Brücke "Object invoke()";
+      // Java kann beide nicht gleichzeitig führen -> Unit-Variante (Brücke und Verhalten identisch)
+      public final Unit invoke() {
          this.this$0.close(false);
+         return Unit.INSTANCE;
       }
    }
 
@@ -99,8 +102,11 @@ public final class Bes2AssistModeTransferSummaryPopup extends BdViewPopup<Bes2As
          this.this$0 = $receiver;
       }
 
-      public final void invoke() {
+      // REKONSTRUIERT aus Bytecode: Original hat "void invoke()" plus Brücke "Object invoke()";
+      // Java kann beide nicht gleichzeitig führen -> Unit-Variante (Brücke und Verhalten identisch)
+      public final Unit invoke() {
          this.this$0.close(true);
+         return Unit.INSTANCE;
       }
    }
 

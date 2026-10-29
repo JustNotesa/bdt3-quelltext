@@ -70,8 +70,10 @@ import org.jetbrains.annotations.Nullable;
 public final class EditServiceCaseServicePartnerAction extends BaseServiceCaseAction {
    @NotNull
    private final BrowserStarter browserStarter;
+   // Kotlin: "override val serviceCaseMethod: ... = null" - der Compiler schreibt das null nicht ins Feld
+   // (Feld bleibt auf dem Default null); in Java muss der Final-Wert deshalb explizit gesetzt werden.
    @Nullable
-   private final Methods<CaseParameters, Pair<SubscribableProgress, URI>> serviceCaseMethod;
+   private final Methods<CaseParameters, Pair<SubscribableProgress, URI>> serviceCaseMethod = null;
 
    @Inject
    public EditServiceCaseServicePartnerAction(

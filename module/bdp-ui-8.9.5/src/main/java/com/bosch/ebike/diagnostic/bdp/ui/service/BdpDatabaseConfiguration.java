@@ -1,5 +1,7 @@
 package com.bosch.ebike.diagnostic.bdp.ui.service;
 
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.persistence.ChildObject;
+import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.persistence.DatabaseObject;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.AssistModeData;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.BrandData;
 import com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.ConfigurationData;
@@ -59,9 +61,18 @@ public final class BdpDatabaseConfiguration extends DatabaseConfiguration {
    public static final BdpDatabaseConfiguration INSTANCE = new BdpDatabaseConfiguration();
 
    private BdpDatabaseConfiguration() {
+      super(dbChildClasses(), dbNonChildClasses(), deletionTrackedClasses());
+   }
+
+   // Die drei Listen stehen in eigenen statischen Methoden, weil super() die erste Anweisung
+   // des Konstruktors sein muss (Bytecode: drei CollectionsKt.listOf-Aufrufe vor dem super-Aufruf).
+   private static List<Class<? extends ChildObject>> dbChildClasses() {
       Class[] var1 = new Class[]{ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
-      List var10001 = CollectionsKt.listOf(var1);
-      var1 = new Class[]{
+      return (List<Class<? extends ChildObject>>)(List<?>)CollectionsKt.listOf(var1);
+   }
+
+   private static List<Class<? extends DatabaseObject>> dbNonChildClasses() {
+      Class[] var1 = new Class[]{
          BrandData.class,
          BrandDeletion.class,
          ConfigurationSetDeletion.class,
@@ -96,8 +107,11 @@ public final class BdpDatabaseConfiguration extends DatabaseConfiguration {
          ManufactureData.class,
          ManufactureConfiguration.class
       };
-      List var10002 = CollectionsKt.listOf(var1);
-      var1 = new Class[]{BrandData.class, ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
-      super(var10001, var10002, CollectionsKt.listOf(var1));
+      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(var1);
+   }
+
+   private static List<Class<? extends DatabaseObject>> deletionTrackedClasses() {
+      Class[] var1 = new Class[]{BrandData.class, ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
+      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(var1);
    }
 }
