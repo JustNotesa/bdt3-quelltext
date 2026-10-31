@@ -2293,8 +2293,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
 
       // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      // Achtung: das Boolean muss explizit entboxt werden, sonst wählt javac in Phase 1
+      // (nur Widening Reference Conversion) wieder diese Brücke selbst -> Rekursion.
       public Either<ErrorResult, P1> invoke(Object p1) {
-         return (Either<ErrorResult, P1>)(Object)this.invoke((Boolean)p1);
+         return this.invoke(((Boolean)p1).booleanValue());
       }
    }
 
@@ -2335,8 +2337,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
 
       // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
+      // Achtung: das Boolean muss explizit entboxt werden, sonst wählt javac in Phase 1
+      // (nur Widening Reference Conversion) wieder diese Brücke selbst -> Rekursion.
       public CompletableFuture<Either<ErrorResult, P1>> invoke(Object p1) {
-         return (CompletableFuture<Either<ErrorResult, P1>>)(Object)this.invoke((Boolean)p1);
+         return this.invoke(((Boolean)p1).booleanValue());
       }
    }
 

@@ -494,11 +494,15 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
 
                SubscriptionRetrier var11;
+               Object var10003;
                try {
                   var11 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
                   Continuation var10002 = this;
                   this.label = 1;
-                  var11 = (SubscriptionRetrier)var11.timeoutCheckLoop($this$launch, var10002);
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT auf
+                  // SubscriptionRetrier gecastet (Original: 62: invokevirtual timeoutCheckLoop;
+                  // 65: dup; 66: aload 4; 68: if_acmpne 80 - kein checkcast).
+                  var10003 = var11.timeoutCheckLoop($this$launch, var10002);
                } catch (CancellationException var7) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
@@ -506,7 +510,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   return Unit.INSTANCE;
                }
 
-               if (var11 == var4) {
+               if (var10003 == var4) {
                   return var4;
                }
                break;
@@ -584,11 +588,15 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                ResultKt.throwOnFailure($result);
 
                SubscriptionRetrier var10;
+               Object var10002;
                try {
                   var10 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
                   Continuation var10001 = this;
                   this.label = 1;
-                  var10 = (SubscriptionRetrier)var10.subscriptionLoop(var10001);
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT auf
+                  // SubscriptionRetrier gecastet (Original: 53: invokevirtual subscriptionLoop;
+                  // 56: dup; 57: aload 3; 58: if_acmpne 69 - kein checkcast).
+                  var10002 = var10.subscriptionLoop(var10001);
                } catch (CancellationException var6) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
@@ -596,7 +604,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   return Unit.INSTANCE;
                }
 
-               if (var10 == var3) {
+               if (var10002 == var3) {
                   return var3;
                }
                break;

@@ -327,9 +327,11 @@ public final class BctDataMiningService extends AbstractService {
          BctDataMiningService.access$prepareDataAndWrite(this$0, $status, it);
       }
 
-      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert).
+      // Achtung: das Boolean muss explizit entboxt werden, sonst wählt javac in Phase 1
+      // (nur Widening Reference Conversion) wieder diese Brücke selbst -> Rekursion.
       public Object invoke(Object p1, Object p2, Object p3, Object p4) {
-         return this.invoke((BctStatusInfo)p1, (Boolean)p2, (Context)p3, (Continuation)p4);
+         return this.invoke((BctStatusInfo)p1, ((Boolean)p2).booleanValue(), (Context)p3, (Continuation)p4);
       }
    }
 

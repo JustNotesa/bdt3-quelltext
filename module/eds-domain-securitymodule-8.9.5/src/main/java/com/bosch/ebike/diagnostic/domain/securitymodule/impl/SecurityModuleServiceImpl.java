@@ -452,9 +452,11 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
          return ((SecurityModuleServiceImpl.doInit$4)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
-      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert)
+      // Brückenmethode wie im Kotlin-Bytecode (FunctionN roh implementiert).
+      // Achtung: das Boolean muss explizit entboxt werden, sonst wählt javac in Phase 1
+      // (nur Widening Reference Conversion) wieder diese Brücke selbst -> Rekursion.
       public Object invoke(Object p1, Object p2) {
-         return this.invoke((Boolean)p1, (Continuation)p2);
+         return this.invoke(((Boolean)p1).booleanValue(), (Continuation)p2);
       }
    }
 

@@ -223,8 +223,10 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
       LocalDate manufacturingDate = chargeCycles;
       Double chargeCyclesx = bbpDetails.getFullChargeCycles();
       this._manufacturingDate.setValue(manufacturingDate);
+      // Beide Zweige boxed halten: sonst nimmt der Conditional den Typ boolean an und entpackt den null-Zweig (NPE).
+      // Bytecode (vorbereitet/eds-bdp-services-8.9.5.jar, Offset 112-116/145): null bzw. Boolean.valueOf(Z).
       return !forceInGuaranteeToNull && manufacturingDate != null && chargeCyclesx != null && purchasingDate != null && batteryUsage != null
-         ? this.bbpGuaranteeService.isInGuarantee(new BbpGuaranteeDetails(manufacturingDate, purchasingDate, chargeCyclesx, batteryUsage))
+         ? Boolean.valueOf(this.bbpGuaranteeService.isInGuarantee(new BbpGuaranteeDetails(manufacturingDate, purchasingDate, chargeCyclesx, batteryUsage)))
          : (Boolean)null;
    }
 
