@@ -26,7 +26,7 @@ filtert auf Bosch-BRC und baut die Verbindung auf → `McspServiceImpl` prüft d
    bleibt die Version 0 und gilt als kompatibel.
 5. **Nachrichten vor dem Handshake gehen verloren** – `UsbGateway.java:274`: `sendMessageToUsb` verwirft bei
    `!brcConnected` ohne Log und ohne Warteschlange. `brcConnected` kommt aus `mcspService.getConnected()`
-   (`doInit$2`, :425-431) und ist schon während `connectDevice` wahr – vor `checkForInitialConnect` (:364-384).
+   (`doInit$2`, :425-431) und ist schon während `connectDevice` wahr – vor `checkForInitialConnect` (`McspServiceImpl.java`:363ff).
 
 ## Offen
 - Reihenfolge der Windows-USB-Callbacks und ob `BdWinUsb.dll` das Abmelden überhaupt liefert.

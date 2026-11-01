@@ -20,6 +20,7 @@ repariert). Deshalb sieht man viele Kotlin-Spuren (`Intrinsics`, `Companion`, Co
 - `reparatur-regeln.md` – Regeln für die Handreparatur des Decompilats.
 - `modul-abhaengigkeiten.md` – Abhängigkeiten der Module in Stufen.
 - `usb-analyse.md` – Verdachtsstellen beim USB-Verbindungsaufbau (Fehler beim Einschalten des Rads).
+- `usb-konzept.md` – Entwurf einer robusten USB-Verbindung (Zustandsmaschine, Zeiten, BRC-Simulator, was der Mac-Adapter abfedern kann).
 - `laufzeit/befunde.md` – Fehler beim ersten Start und wie sie behoben wurden.
 - `umbenennungen.txt` – Liste der umbenannten Bezeichner (Original → Java-Name).
 
