@@ -28,6 +28,27 @@ filtert auf Bosch-BRC und baut die Verbindung auf → `McspServiceImpl` prüft d
    `!brcConnected` ohne Log und ohne Warteschlange. `brcConnected` kommt aus `mcspService.getConnected()`
    (`doInit$2`, :425-431) und ist schon während `connectDevice` wahr – vor `checkForInitialConnect` (`McspServiceImpl.java`:363ff).
 
+## Simulator-Ergebnisse (2026-11-02)
+BRC-Simulator aus `mac-port` (`BDT_USB=sim:<S>`, `mac-port/sim-test.sh`), echtes Bosch-Programm, 75 s je Fall.
+Der Simulator beantwortet nur den MCSP-Handshake; Leseanfragen danach laufen gewollt in TIMEOUT.
+
+| Fall | Ergebnis | Bezug |
+|---|---|---|
+| S1 normaler Start (Bootloader → Betrieb) | verbunden | – |
+| S2 schon angesteckt, dann aus/an | Warnung „Removing device without device info“ erscheint (Verdacht 3 bestätigt); im Simulator verbindet es danach trotzdem neu | 3 |
+| S3 300 ms keine Antwort nach Reset | verbunden | 1 |
+| S4 Reset meldet Gerät ab und wieder an | **hängt**: Gerät wird nach dem Wiederanmelden nie neu geöffnet, kein Handshake | 1, 2 |
+| S5 sehr schnell aus/an | verbunden | – |
+| S6 Abmeldung geht verloren | verbunden | – |
+| S7 Protokollversion 7 | nur Log „Newer MCSP version 7!“, keine Meldung an den Nutzer, keine Verbindung | 4 |
+| S8 `GET_DEVICE_VERSION` scheitert | verbindet trotzdem (Version 0 gilt als ok) | 4 |
+| S9 Abziehen im Handshake | keine Ausnahme | – |
+| S10 zwei BRCs | erstes verbunden; beim zweiten wird das erste geschlossen, danach keine Verbindung und keine Meldung | – |
+| S11 Bootloader hängt | keine Meldung, nichts passiert | 2 |
+
+Stärkster Kandidat für den Einschalt-Fehler ist damit **S4**: Meldet sich die BRC nach `RESET_DEVICE` kurz ab und
+wieder an, bleibt das Programm ohne Verbindung. Ob die echte BRC das tut, zeigt nur ein Log vom Rad.
+
 ## Offen
 - Reihenfolge der Windows-USB-Callbacks und ob `BdWinUsb.dll` das Abmelden überhaupt liefert.
 - Idee für den Mac-Port (libusb-Ersatz): 1–3 eventuell im Adapter abfangen, ohne Bosch-Code zu ändern (ungeprüft).
