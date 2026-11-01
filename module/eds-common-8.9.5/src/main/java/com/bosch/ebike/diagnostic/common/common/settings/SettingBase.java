@@ -192,8 +192,6 @@ public abstract sealed class SettingBase<T>
 
       public final <T> SettingBase<T> mkObj(SettingName base, T defaultValue) {
          Intrinsics.checkNotNullParameter(base, "base");
-         int $i$f$mkObj = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return this.mkObj(new SettingBase$Companion$mkObj$$inlined$jacksonTypeRef$1<>(), base, (T)defaultValue);
       }
@@ -208,7 +206,6 @@ public abstract sealed class SettingBase<T>
       public final <T extends Enum<T>> SettingBase<T> mkEnum(SettingName base, T defaultValue) {
          Intrinsics.checkNotNullParameter(base, "base");
          Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
-         int $i$f$mkEnum = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
          return this.mkEnum((Class<T>)(Class)Enum.class, base, (T)defaultValue);
       }
@@ -223,7 +220,6 @@ public abstract sealed class SettingBase<T>
 
       public final <T extends Enum<T>> SettingBase<T> mkEnumOrNull(SettingName base) {
          Intrinsics.checkNotNullParameter(base, "base");
-         int $i$f$mkEnumOrNull = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
          return this.mkEnumOrNull((Class<T>)(Class)Enum.class, base);
       }

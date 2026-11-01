@@ -123,7 +123,6 @@ public final class ContextService extends AbstractService {
                   RoleType var3 = it;
                   ContextService var4 = this.this$0;
                   RoleType it$1 = var3;
-                  int $i$a$$let$ContextService$doInit$1$1 = 0;
 
                   ContextService.access$get_currentContext$p(var4).setValue(switch (ContextService.doInit$1.WhenMappings.$EnumSwitchMapping$0[it$1.ordinal()]) {
                      case 1, 2, 3 -> Context.OEM;

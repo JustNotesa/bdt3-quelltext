@@ -29,8 +29,8 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public interface Broker extends Addressable {
-   void registerGateway(@NotNull Gateway var1);
+   void registerGateway(@NotNull Gateway gateway);
 
    @Nullable
-   Object handleMessageFromGateway(@NotNull Message var1, @NotNull Continuation<? super Unit> var2);
+   Object handleMessageFromGateway(@NotNull Message message, @NotNull Continuation<? super Unit> $completion);
 }

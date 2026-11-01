@@ -24,5 +24,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface CallableDataPointProvider<A, R> extends DataPointProvider<R> {
    @Nullable
-   Object onInvoke(A var1, @NotNull Continuation<? super InvocationResult<R>> var2);
+   Object onInvoke(A argument, @NotNull Continuation<? super InvocationResult<R>> $completion);
 }

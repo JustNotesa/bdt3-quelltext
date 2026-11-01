@@ -183,13 +183,11 @@ public final class OemBikeProductionApi extends ApiClient {
       if (acceptLanguage != null) {
          String var7 = acceptLanguage;
          String $this$oemBrandsBrandIdReleaseSetsGetRequestConfig_u24lambda_u2d0 = var7;
-         int $i$a$$apply$OemBikeProductionApi$oemBrandsBrandIdReleaseSetsGetRequestConfig$1 = 0;
          localVariableHeaders.put("Accept-Language", $this$oemBrandsBrandIdReleaseSetsGetRequestConfig_u24lambda_u2d0.toString());
       }
 
       String var10 = userAgent;
       String $this$oemBrandsBrandIdReleaseSetsGetRequestConfig_u24lambda_u2d1 = var10;
-      int $i$a$$apply$OemBikeProductionApi$oemBrandsBrandIdReleaseSetsGetRequestConfig$2 = 0;
       localVariableHeaders.put("User-Agent", $this$oemBrandsBrandIdReleaseSetsGetRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var11 = RequestMethod.GET;
       $this$oemBrandsBrandIdReleaseSetsGetRequestConfig_u24lambda_u2d1 = KotlinBruecke.StringsKt_replace$default(
@@ -282,7 +280,6 @@ public final class OemBikeProductionApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/octet-stream");
       String var7 = userAgent;
       String $this$oemBrandsBrandIdReleaseSetsReleaseSetIdGetRequestConfig_u24lambda_u2d2 = var7;
-      int $i$a$$apply$OemBikeProductionApi$oemBrandsBrandIdReleaseSetsReleaseSetIdGetRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$oemBrandsBrandIdReleaseSetsReleaseSetIdGetRequestConfig_u24lambda_u2d2.toString());
       RequestMethod var10 = RequestMethod.GET;
       $this$oemBrandsBrandIdReleaseSetsReleaseSetIdGetRequestConfig_u24lambda_u2d2 = KotlinBruecke.StringsKt_replace$default(

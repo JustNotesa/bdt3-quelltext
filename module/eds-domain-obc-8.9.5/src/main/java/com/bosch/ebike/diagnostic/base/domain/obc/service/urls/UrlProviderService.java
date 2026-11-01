@@ -190,12 +190,10 @@ public final class UrlProviderService extends AbstractService {
    public final Either<ErrorResult, URL> getUrl(@NotNull ExternalSystemUrl system) {
       Intrinsics.checkNotNullParameter(system, "system");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var5;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$UrlProviderService$getUrl$1 = 0;
          Either var11 = this.getUrlObject(system, UrlFileLookupMode.USE_RESOURCES_DEFINED_IN_SETTINGS).andThen(x$0 -> UrlProviderService.getUrl$lambda$3$lambda$2(this, (ExternalSystemUrlFromJson)x$0));
          Intrinsics.checkNotNullExpressionValue(var11, "getUrlObject(system, Url\u2026ect.toUrl()\n      }\n    }");
          var5 = var11;
@@ -221,12 +219,10 @@ public final class UrlProviderService extends AbstractService {
       Intrinsics.checkNotNullParameter(system, "system");
       Intrinsics.checkNotNullParameter(lookupMode, "lookupMode");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var9;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$UrlProviderService$getUrlObject$1 = 0;
          Either var15;
          if (system.isUrlFromHttp()) {
             var15 = this.handleDealerPortalUrlCaseWithFallback(system, lookupMode);
@@ -344,14 +340,11 @@ public final class UrlProviderService extends AbstractService {
       }
 
       Iterable $this$filterNot$iv = urlsFromJson.getUrls().entrySet();
-      int $i$f$filterNot = 0;
       Iterable $this$filterNotTo$iv$iv = $this$filterNot$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterNotTo = 0;
 
       for (Object element$iv$iv : $this$filterNotTo$iv$iv) {
          Entry var10 = (Entry)element$iv$iv;
-         int $i$a$$filterNot$UrlProviderService$keepOnlyWhitelistedOnes$manipulatedEntries$1 = 0;
          ExternalSystemUrlFromJson v = (ExternalSystemUrlFromJson)var10.getValue();
          if (!UrlProviderService.Companion.access$isWhitelisted(Companion, v)) {
             destination$iv$iv.add(element$iv$iv);
@@ -397,14 +390,10 @@ public final class UrlProviderService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, Semver> getUrlsVersion() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var8;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$UrlProviderService$getUrlsVersion$1 = 0;
          ExternalSystemUrlsFromJson urlsFile = loadUrlsJsonFile$eds_domain_obc$default(this, null, 1, null);
          Either var13 = Either.right(new Semver(urlsFile.getVersion()));
          Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
@@ -429,14 +418,10 @@ public final class UrlProviderService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, String> getUrlsPki() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var8;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$UrlProviderService$getUrlsPki$1 = 0;
          ExternalSystemUrlsFromJson urlsFile = loadUrlsJsonFile$eds_domain_obc$default(this, null, 1, null);
          Either var13 = Either.right(urlsFile.getPki());
          Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
@@ -470,14 +455,10 @@ public final class UrlProviderService extends AbstractService {
    private static final Either getUrl$lambda$3$lambda$2(UrlProviderService this$0, ExternalSystemUrlFromJson urlObject) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       AbstractService this_$iv = this$0;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var8;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$UrlProviderService$getUrl$1$1$1 = 0;
          Either var13 = Either.right(urlObject.toUrl());
          Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
          var8 = var13;

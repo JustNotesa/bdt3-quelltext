@@ -446,8 +446,6 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter($this$ReadableDp_u2dDZ5xr6s, "$this$ReadableDp");
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(type, "type");
-         int $i$f$ReadableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.ReadableDp<>(
             name, $this$ReadableDp_u2dDZ5xr6s, address, type, new Bes2UdsDataPoint$Companion$ReadableDp$DZ5xr6s$$inlined$jacksonTypeRef$1(), 0, 32, null
@@ -460,8 +458,6 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter($this$ReadableEepromManagerDp_u2dDZ5xr6s, "$this$ReadableEepromManagerDp");
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(type, "type");
-         int $i$f$ReadableEepromManagerDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.ReadableDp<>(
             name,
@@ -480,8 +476,6 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter($this$WritableDp_u2dDZ5xr6s, "$this$WritableDp");
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(type, "type");
-         int $i$f$WritableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.WritableDp<>(
             name, $this$WritableDp_u2dDZ5xr6s, address, type, new Bes2UdsDataPoint$Companion$WritableDp$DZ5xr6s$$inlined$jacksonTypeRef$1(), null
@@ -494,8 +488,6 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter($this$ReadableWritableDp_u2dDZ5xr6s, "$this$ReadableWritableDp");
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(type, "type");
-         int $i$f$ReadableWritableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.ReadableWritableDp<>(
             name,
@@ -517,11 +509,8 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter(address, "address");
          Intrinsics.checkNotNullParameter(argType, "argType");
          Intrinsics.checkNotNullParameter(retType, "retType");
-         int $i$f$CallableDp = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          TypeReference var10006 = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$1();
-         $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.CallableDp<>(
             name, $this$CallableDp, address, argType, var10006, retType, new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$2(), 0, 128, null
@@ -536,11 +525,8 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter(address, "address");
          Intrinsics.checkNotNullParameter(argType, "argType");
          Intrinsics.checkNotNullParameter(retType, "retType");
-         int $i$f$CallableDp = 0;
-         int $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          TypeReference var10006 = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$3();
-         $i$f$jacksonTypeRef = 0;
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.CallableDp<>(
             name,

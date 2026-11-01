@@ -221,10 +221,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       this.battery1 = battery1;
       this.battery2 = battery2;
       Flow $this$map$ivx = this.motor.getEMtbModeEnabled();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$ivx;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       this.eMtbModeEnabled = new SystemDetailsSourceBes2$special$$inlined$map$1($this$unsafeTransform$iv$iv);
       this.assistModeEcoFlow = FlowKt.combine(
          this.motor.getDistanceInEcoMode(), this.motor.getEnergyInEcoMode(), FlowKt.flowOf("ECO"), new SystemDetailsSourceBes2.assistModeEcoFlow$1(this)
@@ -257,13 +254,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          this.motor.getDistanceInUdam4(), this.motor.getEnergyInUdam4(), FlowKt.flowOf("UDAM 4"), new SystemDetailsSourceBes2.udam4$1(this)
       );
       Flow $this$flatMapLatest$iv = this.getUdamsSupported();
-      $i$f$map = 0;
       this.udams = FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$1(null, this));
       Flow $this$map$ivxx = this.motor.getDistanceWithoutAssistance();
-      $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$ivxx;
-      $i$f$unsafeTransform = 0;
-      $i$f$unsafeFlow = 0;
       this.distanceWithoutAssistance = new SystemDetailsSourceBes2$special$$inlined$map$2($this$unsafeTransform$iv$iv);
       this.assistModeConfiguration = FlowKt.flowOf((AssistModeConfiguration)null);
    }
@@ -316,12 +309,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       Flow var4 = FlowKt.flowCombine(
          this.motor.getConnectedState(), this.motor.getComponentConnectedAndReadOut(), new SystemDetailsSourceBes2.systemDetailsFlow$1(null)
       );
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest(var4, new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(null, dependencies, this));
    }
 
-   // $VF: Could not properly define all variable types!
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getDisplayEntries(Bes2DisplayInformationService display) {
       Bes2ComponentType var10000 = (Bes2ComponentType)display.getComponentType().getValue();
       return switch (var10000 == null ? -1 : SystemDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
@@ -397,10 +387,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
    @Override
    public Flow getRideStatistics() {
       Flow $this$map$iv = this.motor.getEnergyConsumption();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new SystemDetailsSourceBes2$special$$inlined$map$3($this$unsafeTransform$iv$iv);
    }
 
@@ -422,8 +409,6 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          this.distanceWithoutAssistance, this.assistModeEcoFlow, this.assistModeTourFlow, this.assistModeSportOrEMtbFlow, this.assistModeTurboFlow
       };
       flows$iv = flows$iv;
-      int $i$f$combine = 0;
-      int $i$f$unsafeFlow = 0;
       // Kotlin-Varianz laesst sich in Java nicht ableiten (R waere List<? extends AssistModeChartData>);
       // Cast ueber Object ist verhaltensneutral (Erasure von Flow bleibt Flow).
       Flow<List<? extends AssistModeChartData>> var10000 = FlowKt.flowCombine(
@@ -442,7 +427,6 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       boolean var10000;
       if (bikeType != null) {
          Bes2BikeCategory it = bikeType;
-         int $i$a$$let$SystemDetailsSourceBes2$showDriveOff$isSpeed$1 = 0;
          var10000 = it == Bes2BikeCategory.SPEED_BIKE;
       } else {
          var10000 = false;

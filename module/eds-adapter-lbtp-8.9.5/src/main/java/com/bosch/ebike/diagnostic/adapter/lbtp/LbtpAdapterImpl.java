@@ -85,10 +85,7 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
    public Either<ErrorResult, Flow<EResourcePullStatus>> resourceShouldBePulled(@NotNull Resource resource) {
       Intrinsics.checkNotNullParameter(resource, "resource");
       Flow $this$map$iv = this.lbtpStateMachine.onResourceShouldBePulled(resource);
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       Either var10000 = Either.right(new LbtpAdapterImpl$resourceShouldBePulled$$inlined$map$1($this$unsafeTransform$iv$iv));
       Intrinsics.checkNotNullExpressionValue(var10000, "right(lbtpStateMachine.o\u2026ce).map { toDomain(it) })");
       return var10000;

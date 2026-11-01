@@ -314,7 +314,6 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       }
 
       var $this$none$iv = blErrors;
-      int $i$f$none = 0;
       boolean var30;
       if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
          var30 = true;
@@ -329,7 +328,6 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
             Object element$iv = canSelectFirmware.next();
             ErrorResult it = (ErrorResult)element$iv;
-            int $i$a$$none$ProductionContainerFlashServiceImpl$getFirmwareAndBootloaderForComponent$canSelectBootloader$1 = 0;
             if (it instanceof BlMissing || it instanceof BlIncompatibleBlOutdated || it instanceof BlDowngrade) {
                var30 = false;
                break;
@@ -582,14 +580,11 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Iterable $this$map$iv = args.getComponents();
       long var17 = var10001;
       ProductionContainerFlashServiceImpl var16 = this;
-      int $i$f$filter = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
          Pair var12 = (Pair)element$iv$iv;
-         int $i$a$$filter$ProductionContainerFlashServiceImpl$collectFilesForTransfer$1 = 0;
          Component c = (Component)var12.component1();
          if (!productionData.getBlacklistedComponentsFlash().contains(c)) {
             destination$iv$iv.add(element$iv$iv);
@@ -600,15 +595,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       $this$map$iv = var19;
       var17 = var17;
       var16 = var16;
-      $i$f$filter = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$filterTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Pair var27 = (Pair)item$iv$iv;
          var19 = destination$iv$iv;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$collectFilesForTransfer$2 = 0;
          Component c = (Component)var27.component1();
          IdentificationData data = (IdentificationData)var27.component2();
          var19.add(TuplesKt.to(Bes3BaseBikeInformationService.Companion.toBes3Component(c), data));
@@ -669,15 +661,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Map<Pair<Bes3Component, IdentificationData>, ? extends Set<? extends WithResource<? extends HasPath>>> componentResourcesMap
    ) {
       Set resources = componentResourcesMap.keySet();
-      int $i$f$map = 0;
       Iterable logEntry = resources;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(resources, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : logEntry) {
          Pair element$iv$iv = (Pair)item$iv$iv;
          Collection var30 = destination$iv$iv;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$uploadEverythingAndCreateLogEntry$componentsToConfigure$1 = 0;
          var30.add((Bes3Component)element$iv$iv.getFirst());
       }
 
@@ -686,23 +675,17 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullExpressionValue(var10002, "configuration.bikeProduc\u2026edComponentsConfiguration");
       Set componentsToConfigure = SetsKt.minus(var10000, CollectionsKt.toSet(this.toBes3Components(var10002)));
       Iterable var32 = componentResourcesMap.values();
-      int $i$f$flatMap = 0;
       var destination$iv$ivx = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : var32) {
          Set resourcesx = (Set)element$iv$iv;
-         int $i$a$$flatMap$ProductionContainerFlashServiceImpl$uploadEverythingAndCreateLogEntry$resources$1 = 0;
          Iterable $this$map$iv = resourcesx;
-         int $i$f$mapx = 0;
          Iterable withResources = $this$map$iv;
          var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTox = 0;
 
          for (Object item$iv$iv : withResources) {
             WithResource result = (WithResource)item$iv$iv;
             Collection var24 = destination$iv$ivxx;
-            int $i$a$$map$ProductionContainerFlashServiceImpl$uploadEverythingAndCreateLogEntry$resources$1$1 = 0;
             var24.add(result.getResource());
          }
 
@@ -712,27 +695,21 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       resources = CollectionsKt.toSet((Iterable & List)destination$iv$ivx);
       Map $this$map$iv = componentResourcesMap;
-      int $i$f$mapx = 0;
       Map var40 = $this$map$iv;
       var destination$iv$ivxx = new ArrayList($this$map$iv.size());
-      int $i$f$mapTox = 0;
 
       for (Entry item$iv$iv : (Set<Entry>)var40.entrySet()) {
          Entry var50 = item$iv$iv;
          Collection var66 = destination$iv$ivxx;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$uploadEverythingAndCreateLogEntry$componentVersionMap$1 = 0;
          Pair componentPair = (Pair)var50.getKey();
          Set withResources = (Set)var50.getValue();
          Iterable $this$map$ivx = withResources;
-         int $i$f$mapxx = 0;
          Iterable var58 = $this$map$ivx;
          var destination$iv$ivxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-         int $i$f$mapToxx = 0;
 
          for (Object item$iv$ivx : var58) {
             WithResource it = (WithResource)item$iv$ivx;
             Collection var27 = destination$iv$ivxxx;
-            int $i$a$$map$ProductionContainerFlashServiceImpl$uploadEverythingAndCreateLogEntry$componentVersionMap$1$hasPaths$1 = 0;
             var27.add(it.getSelf());
          }
 
@@ -775,10 +752,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private final Semver getFirmwareSoftwareVersion(List<? extends HasPath> resources) {
       Iterable $this$filterIsInstance$iv = resources;
-      int $i$f$filterIsInstance = 0;
       Iterable $this$mapTo$iv$iv = $this$filterIsInstance$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterIsInstanceTo = 0;
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
          if (element$iv$iv instanceof Firmware) {
@@ -787,15 +762,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       }
 
       $this$filterIsInstance$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filterIsInstance = 0;
       $this$mapTo$iv$iv = $this$filterIsInstance$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filterIsInstance$iv, 10));
-      $i$f$filterIsInstanceTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Firmware it = (Firmware)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$getFirmwareSoftwareVersion$1 = 0;
          var11.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
       }
 
@@ -804,10 +776,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private final Semver getBootloaderSoftwareVersion(List<? extends HasPath> resources) {
       Iterable $this$map$iv = resources;
-      int $i$f$filterIsInstance = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterIsInstanceTo = 0;
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
          if (element$iv$iv instanceof Bootloader) {
@@ -816,15 +786,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filterIsInstance = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$filterIsInstanceTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bootloader it = (Bootloader)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$getBootloaderSoftwareVersion$1 = 0;
          var11.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
       }
 
@@ -835,11 +802,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       String ccfLogFormatter = "Manifest Meta Infos: {} | {} | {} | {} | {} | {}";
       String ucfLogFormatter = "Manifest Meta Infos: {} | {} | {} | {} | {} | {} | {}";
       Iterable $this$forEach$iv = firmwares;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          WithResource it = (WithResource)element$iv;
-         int $i$a$$forEach$ProductionContainerFlashServiceImpl$logManifestMetaInformationToLogger$1 = 0;
          HasPath data = it.getSelf();
          if (data instanceof AssistMode) {
             Logger var10000 = LOGGER;
@@ -947,15 +912,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private final List<Bes3Component> toBes3Components(Collection<? extends Component> $this$toBes3Components) {
       Iterable $this$map$iv = $this$toBes3Components;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$ProductionContainerFlashServiceImpl$toBes3Components$1 = 0;
          var11.add(Bes3BaseBikeInformationService.Companion.toBes3Component(it));
       }
 
@@ -1117,19 +1079,16 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       CompleteConfiguration var16 = $configuration;
       String var15 = $smSerialNumber;
       ProductionContainerFlashServiceImpl var14 = this$0;
-      int $i$f$associateWith = 0;
       LinkedHashMap result$iv = new LinkedHashMap(
          RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$iv, 10)), 16)
       );
       Iterable $this$associateWithTo$iv$iv = $this$associateWith$iv;
-      int $i$f$associateWithTo = 0;
 
       for (Object element$iv$iv : $this$associateWithTo$iv$iv) {
          Map var10000 = result$iv;
          Pair it = (Pair)element$iv$iv;
          Object var19 = element$iv$iv;
          Map var18 = var10000;
-         int $i$a$$associateWith$ProductionContainerFlashServiceImpl$startTransfer$1$1 = 0;
          Set var20 = SetsKt.emptySet();
          var18.put(var19, var20);
       }
@@ -1145,14 +1104,11 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       CompleteConfiguration configuration = (CompleteConfiguration)var2.component2();
       Map serialNumber = firmwaresAndResources;
       ProductionContainerFlashServiceImpl var14 = this$0;
-      int $i$f$flatMap = 0;
       Map $this$flatMapTo$iv$iv = serialNumber;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Entry element$iv$iv : (Set<Entry>)$this$flatMapTo$iv$iv.entrySet()) {
          Entry it = element$iv$iv;
-         int $i$a$$flatMap$ProductionContainerFlashServiceImpl$startTransfer$2$1 = 0;
          var list$iv$iv = (Iterable & Set)it.getValue();
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }

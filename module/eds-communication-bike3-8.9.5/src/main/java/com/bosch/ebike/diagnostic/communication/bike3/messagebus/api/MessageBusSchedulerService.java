@@ -49,12 +49,12 @@ public interface MessageBusSchedulerService extends IService {
    StateFlow<Integer> getOpenRequests();
 
    @NotNull
-   Either<ErrorResult, Unit> receiveRequest(@NotNull Request<?> var1);
+   Either<ErrorResult, Unit> receiveRequest(@NotNull Request<?> request);
 
    @NotNull
-   Either<ErrorResult, Unit> receiveRequest(@NotNull RequestSuspend<?> var1);
+   Either<ErrorResult, Unit> receiveRequest(@NotNull RequestSuspend<?> request);
 
-   void notifyConnected(@NotNull MessageBusSchedulerComponent var1, boolean var2);
+   void notifyConnected(@NotNull MessageBusSchedulerComponent component, boolean connectedInApplication);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -109,13 +109,13 @@ public interface MessageBusSchedulerService extends IService {
       }
 
       public static MessageBusSchedulerService.MessageBusError copy$default(
-         MessageBusSchedulerService.MessageBusError var0, ResponseMessageStatusCode var1, int var2, Object var3
+         MessageBusSchedulerService.MessageBusError this$0, ResponseMessageStatusCode statusCode, int mask, Object marker
       ) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.statusCode;
+         if ((mask & 1) != 0) {
+            statusCode = this$0.statusCode;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(statusCode);
       }
 
       @NotNull
@@ -134,7 +134,7 @@ public interface MessageBusSchedulerService extends IService {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof MessageBusSchedulerService.MessageBusError var2) ? false : this.statusCode == var2.statusCode;
+            return !(other instanceof MessageBusSchedulerService.MessageBusError messageBusError) ? false : this.statusCode == messageBusError.statusCode;
          }
       }
    }

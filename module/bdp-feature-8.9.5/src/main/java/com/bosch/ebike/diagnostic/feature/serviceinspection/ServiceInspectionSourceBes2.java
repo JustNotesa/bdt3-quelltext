@@ -115,7 +115,6 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
    @NotNull
    public final Flow<List<InspectionCategory>> getConnectedComponents() {
       Flow $this$flatMapLatest$iv = this.bikeInformationService.getConnectedComponents();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new ServiceInspectionSourceBes2$special$$inlined$flatMapLatest$1(null, this));
    }
 

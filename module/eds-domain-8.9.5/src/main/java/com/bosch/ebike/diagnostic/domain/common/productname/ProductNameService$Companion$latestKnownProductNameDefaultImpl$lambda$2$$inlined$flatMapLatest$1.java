@@ -58,10 +58,8 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
-            int $i$a$$flatMapLatest$ProductNameService$Companion$latestKnownProductNameDefaultImpl$1$transformedFlow$1 = 0;
             BooleanRef wasGiven = new BooleanRef();
             Flow $this$transform$iv = this.$this_latestKnownProductNameDefaultImpl$inlined.productNames(this.$comp$inlined);
-            int $i$f$transform = 0;
             Flow var10001 = FlowKt.flow(
                new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1($this$transform$iv, null, wasGiven)
             );

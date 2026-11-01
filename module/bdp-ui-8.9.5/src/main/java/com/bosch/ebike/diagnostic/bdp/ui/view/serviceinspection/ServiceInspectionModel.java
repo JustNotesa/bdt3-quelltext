@@ -677,10 +677,7 @@ public final class ServiceInspectionModel extends BdModel {
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
                Flow $this$map$iv = ServiceInspectionModel.access$getServiceInspectionService$p(this.this$0).getLastInspectionResult();
-               int $i$f$map = 0;
                Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-               int $i$f$unsafeTransform = 0;
-               int $i$f$unsafeFlow = 0;
                Flow hasResult = new ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1($this$unsafeTransform$iv$iv);
                FlowKt.launchIn(FlowKt.onEach(hasResult, new ServiceInspectionModel.startSubscriptions$4.$1(this.this$0, null)), $this$launch);
                return Unit.INSTANCE;

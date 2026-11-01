@@ -79,16 +79,16 @@ public interface SubscribableDataPoint<T> extends DataPoint<T> {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Flow var10000 = this.this$0.subscribe();
-               FlowCollector var10001 = new SubscribableDataPoint.subscribeWithCallback$1.$1(this.$callback);
-               Continuation var10002 = this;
+               Flow flow = this.this$0.subscribe();
+               FlowCollector collector = new SubscribableDataPoint.subscribeWithCallback$1.$1(this.$callback);
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.collect(var10001, var10002) == var2) {
-                  return var2;
+               if (flow.collect(collector, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:

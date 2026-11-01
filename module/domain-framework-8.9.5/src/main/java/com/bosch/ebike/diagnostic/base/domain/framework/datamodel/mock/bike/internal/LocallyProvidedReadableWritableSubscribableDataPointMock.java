@@ -305,18 +305,14 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
             LOGGER.trace("notifying: {}", t);
             HashSet var10000;
             synchronized (this.subscriptions) {
-               int $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2x = 0;
                HashSet var16 = new HashSet<>(this.subscriptions);
                var10000 = var16;
             }
 
             Iterable $this$forEach$iv = var10000;
-            int $i$f$forEach = 0;
             $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2 = $this$forEach$iv.iterator();
             break;
          case 1:
-            $i$f$forEach = 0;
-            int $i$a$$forEach$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$3 = 0;
             $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2 = (Iterator)$continuation.L$1;
             t = (T)$continuation.L$0;
             ResultKt.throwOnFailure($result);
@@ -328,7 +324,6 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       while ($i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2.hasNext()) {
          Object element$iv = $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2.next();
          Function2 it = (Function2)element$iv;
-         int $i$a$$forEach$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$3 = 0;
          $continuation.L$0 = t;
          $continuation.L$1 = $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2;
          $continuation.label = 1;
@@ -364,7 +359,6 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       Result var10000;
       if ($this.lastValue != null) {
          Object it = $this.lastValue;
-         int $i$a$$let$LocallyProvidedReadableWritableSubscribableDataPointMock$read$2 = 0;
          var10000 = new Success<>(it);
       } else {
          var10000 = new Failure(ResponseMessageStatusCode.NOT_READY);
@@ -748,7 +742,6 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
                Set var4 = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
                LocallyProvidedReadableWritableSubscribableDataPointMock var5 = this.this$0;
                synchronized (var4) {
-                  int $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$subscribe$1$1 = 0;
                   LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(var5).add(callback);
                   Unit var10 = Unit.INSTANCE;
                }
@@ -810,7 +803,6 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
             LocallyProvidedReadableWritableSubscribableDataPointMock var2 = this.this$0;
             Function2 var3 = this.$callback;
             synchronized (var1) {
-               int $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$subscribe$1$2$1 = 0;
                LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(var2).remove(var3);
                Unit var7 = Unit.INSTANCE;
             }

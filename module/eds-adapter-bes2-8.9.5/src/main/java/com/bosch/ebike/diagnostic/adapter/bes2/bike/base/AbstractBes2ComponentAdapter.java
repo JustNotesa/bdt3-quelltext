@@ -618,7 +618,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    protected final void onComponentConnected(@NotNull Function1<? super Continuation<? super Unit>, ? extends Object> continuation) {
       Intrinsics.checkNotNullParameter(continuation, "continuation");
       synchronized (this.currentReadContextMutex) {
-         int $i$a$$synchronized$AbstractBes2ComponentAdapter$onComponentConnected$2 = 0;
          Job var5 = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(),
             this.currentReadContext.plus(this.getIo()),
@@ -827,7 +826,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       do {
          prevValue$iv = $this$update$iv.getValue();
          int it$iv = ((Number)prevValue$iv).intValue();
-         int $i$a$$update$AbstractBes2ComponentAdapter$readFromEeprom$2 = 0;
          nextValue$iv = Boxing.boxInt(it$iv - 1);
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
@@ -926,7 +924,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                         var10000 = $result;
                         break label77;
                      case 3:
-                        int $i$a$$let$AbstractBes2ComponentAdapter$doOnApplicationConnected$2 = 0;
 
                         ResultKt.throwOnFailure($result);
                         break label76;
@@ -960,7 +957,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   AccessLevel var10 = this.getAccessLevelForUserState();
                   if (var10 != null) {
                      AccessLevel it = var10;
-                     int $i$a$$let$AbstractBes2ComponentAdapter$doOnApplicationConnected$2 = 0;
                      Bes2Device var10002 = this.getObcDeviceType(productCode);
                      $continuation.L$0 = this;
                      $continuation.label = 3;
@@ -1068,7 +1064,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             do {
                prevValue$iv0 = $this$update$iv.getValue();
                int it$iv = ((Number)prevValue$iv0).intValue();
-               int $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$2 = 0;
                nextValue$iv = Boxing.boxInt(it$iv + this.dataPointMappings.size());
             } while (!$this$update$iv.compareAndSet(prevValue$iv0, nextValue$iv));
 
@@ -1078,8 +1073,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             break;
          }
          case 1: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$AbstractBes2ComponentAdapter$readDatapointMappings$3 = 0;
             prevValue$iv = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
@@ -1103,7 +1096,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       while (prevValue$iv.hasNext()) {
          Object element$iv = prevValue$iv.next();
          UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-         int $i$a$$forEach$AbstractBes2ComponentAdapter$readDatapointMappings$3 = 0;
          $continuation.L$0 = this;
          $continuation.L$1 = prevValue$iv;
          $continuation.label = 1;
@@ -1186,8 +1178,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   var17 = (Either)$result;
                   break;
                case 2:
-                  int $i$f$andThenKt = 0;
-                  int $i$a$$andThenKt$AbstractBes2ComponentAdapter$authenticate$5 = 0;
 
                   ResultKt.throwOnFailure($result);
                   var17 = (Either)$result;
@@ -1202,7 +1192,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                .observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$8(this, (byte[])lp$0));
             Intrinsics.checkNotNullExpressionValue(var17, "gateway\n      .call(base\u2026e, Hex.toHexString(it)) }");
             Either $this$andThenKt$iv = var17;
-            int $i$f$andThenKt = 0;
             if ($this$andThenKt$iv.isLeft()) {
                var17 = $this$andThenKt$iv.coerceLeft();
                Intrinsics.checkNotNullExpressionValue(var17, "{\n    this.coerceLeft()\n  }");
@@ -1210,7 +1199,6 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
 
             byte[] it = (byte[])$this$andThenKt$iv.getRight();
-            int $i$a$$andThenKt$AbstractBes2ComponentAdapter$authenticate$5 = 0;
             Bes2GatewaySharedView var16 = this.getGateway();
             Bes2UdsDataPoint.ICallable var18 = this.getBase().getSendKey();
             Intrinsics.checkNotNullExpressionValue(it, "it");
@@ -2172,11 +2160,9 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          AbstractBes2ComponentAdapter.access$get_issues$p(this.this$0).setValue(CollectionsKt.emptyList());
          Iterable $this$forEach$iv = AbstractBes2ComponentAdapter.access$getDataPointMappings$p(this.this$0);
          AbstractBes2ComponentAdapter var2 = this.this$0;
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-            int $i$a$$forEach$AbstractBes2ComponentAdapter$onComponentDisconnected$2$1 = 0;
             AbstractBes2ComponentAdapter.access$resetDataPoint(var2, it);
          }
 

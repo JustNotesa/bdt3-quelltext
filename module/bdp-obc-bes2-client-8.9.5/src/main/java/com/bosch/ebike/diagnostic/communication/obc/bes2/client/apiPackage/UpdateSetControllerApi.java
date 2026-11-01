@@ -166,13 +166,11 @@ public final class UpdateSetControllerApi extends ApiClient {
       if (acceptLanguage != null) {
          String var7 = acceptLanguage;
          String $this$updateSetsPostRequestConfig_u24lambda_u2d0 = var7;
-         int $i$a$$apply$UpdateSetControllerApi$updateSetsPostRequestConfig$1 = 0;
          localVariableHeaders.put("Accept-Language", $this$updateSetsPostRequestConfig_u24lambda_u2d0.toString());
       }
 
       String var10 = userAgent;
       String $this$updateSetsPostRequestConfig_u24lambda_u2d1 = var10;
-      int $i$a$$apply$UpdateSetControllerApi$updateSetsPostRequestConfig$2 = 0;
       localVariableHeaders.put("User-Agent", $this$updateSetsPostRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var11 = RequestMethod.POST;
       return new RequestConfig<>(var11, "/update-sets", localVariableHeaders, localVariableQuery, localVariableBody);

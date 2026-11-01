@@ -71,49 +71,49 @@ public final class DataPointExtensionsKt {
    public static final <T> void setDefaultProvider(@NotNull LocallyProvidedSubscribableDataPoint<T> $this$setDefaultProvider, T initialValue) {
       Intrinsics.checkNotNullParameter($this$setDefaultProvider, "<this>");
       $this$setDefaultProvider.setProvider(new DataPointExtensionsKt.setDefaultProvider$1<>());
-      SubscribableDataPointProvider var10000 = $this$setDefaultProvider.getProvider();
-      if (var10000 != null) {
-         var10000.updateValue(initialValue);
+      SubscribableDataPointProvider provider = $this$setDefaultProvider.getProvider();
+      if (provider != null) {
+         provider.updateValue(initialValue);
       }
    }
 
    public static final <T> void setDefaultProvider(@NotNull LocallyProvidedReadableSubscribableDataPoint<T> $this$setDefaultProvider, T initialValue) {
       Intrinsics.checkNotNullParameter($this$setDefaultProvider, "<this>");
       $this$setDefaultProvider.setProvider(new DataPointExtensionsKt.setDefaultProvider$2<>(initialValue));
-      ReadableSubscribableDataPointProvider var10000 = $this$setDefaultProvider.getProvider();
-      if (var10000 != null) {
-         var10000.updateValue(initialValue);
+      ReadableSubscribableDataPointProvider provider = $this$setDefaultProvider.getProvider();
+      if (provider != null) {
+         provider.updateValue(initialValue);
       }
    }
 
    public static final <T> void updateValue(@NotNull LocallyProvidedSubscribableDataPoint<T> $this$updateValue, T newValue) {
       Intrinsics.checkNotNullParameter($this$updateValue, "<this>");
-      SubscribableDataPointProvider var10000 = $this$updateValue.getProvider();
-      Unit var2;
-      if (var10000 != null) {
-         var10000.updateValue(newValue);
-         var2 = Unit.INSTANCE;
+      SubscribableDataPointProvider provider = $this$updateValue.getProvider();
+      Unit unit;
+      if (provider != null) {
+         provider.updateValue(newValue);
+         unit = Unit.INSTANCE;
       } else {
-         var2 = null;
+         unit = null;
       }
 
-      if (var2 == null) {
+      if (unit == null) {
          throw new IllegalStateException("Can't update the value of a data point without a provider.".toString());
       }
    }
 
    public static final <T> void updateValue(@NotNull LocallyProvidedReadableSubscribableDataPoint<T> $this$updateValue, T newValue) {
       Intrinsics.checkNotNullParameter($this$updateValue, "<this>");
-      ReadableSubscribableDataPointProvider var10000 = $this$updateValue.getProvider();
-      Unit var2;
-      if (var10000 != null) {
-         var10000.updateValue(newValue);
-         var2 = Unit.INSTANCE;
+      ReadableSubscribableDataPointProvider provider = $this$updateValue.getProvider();
+      Unit unit;
+      if (provider != null) {
+         provider.updateValue(newValue);
+         unit = Unit.INSTANCE;
       } else {
-         var2 = null;
+         unit = null;
       }
 
-      if (var2 == null) {
+      if (unit == null) {
          throw new IllegalStateException("Can't update the value of a data point without a provider.".toString());
       }
    }
@@ -129,42 +129,42 @@ public final class DataPointExtensionsKt {
 
    @Nullable
    public static final <T> Object readOrThrow$8Mi8wO0(
-      @NotNull ReadableDataPoint<T> $this$readOrThrow_u2d8Mi8wO0, long timeout, @NotNull Continuation<? super T> var3
+      @NotNull ReadableDataPoint<T> $this$readOrThrow_u2d8Mi8wO0, long timeout, @NotNull Continuation<? super T> $completion
    ) {
       DataPointExtensionsKt.readOrThrow$1 $continuation;
       label29: {
-         if (var3 instanceof DataPointExtensionsKt.readOrThrow$1) {
-            $continuation = (DataPointExtensionsKt.readOrThrow$1)var3;
+         if ($completion instanceof DataPointExtensionsKt.readOrThrow$1) {
+            $continuation = (DataPointExtensionsKt.readOrThrow$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label29;
             }
          }
 
-         $continuation = new DataPointExtensionsKt.readOrThrow$1(var3);
+         $continuation = new DataPointExtensionsKt.readOrThrow$1($completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object readResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.label = 1;
-            var10000 = ReadableDataPoint.read$KLykuaI$default($this$readOrThrow_u2d8Mi8wO0, timeout, 0, $continuation, 2, null);
-            if (var10000 == var7) {
-               return var7;
+            readResult = ReadableDataPoint.read$KLykuaI$default($this$readOrThrow_u2d8Mi8wO0, timeout, 0, $continuation, 2, null);
+            if (readResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            readResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Result result = (Result)var10000;
+      Result result = (Result)readResult;
       if (result instanceof Result.Success) {
          return ((Result.Success)result).getValue();
       } else if (result instanceof Result.Failure) {
@@ -175,92 +175,92 @@ public final class DataPointExtensionsKt {
       }
    }
 
-   public static Object readOrThrow$8Mi8wO0$default(ReadableDataPoint var0, long var1, Continuation var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = AppGatewayKt.getDEFAULT_TIMEOUT();
+   public static Object readOrThrow$8Mi8wO0$default(ReadableDataPoint dataPoint, long timeout, Continuation continuation, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         timeout = AppGatewayKt.getDEFAULT_TIMEOUT();
       }
 
-      return readOrThrow$8Mi8wO0(var0, var1, var3);
+      return readOrThrow$8Mi8wO0(dataPoint, timeout, continuation);
    }
 
    @Nullable
-   public static final <T> Object simpleWrite(@NotNull WritableDataPoint<T> $this$simpleWrite, T value, @NotNull Continuation<? super Boolean> var2) {
+   public static final <T> Object simpleWrite(@NotNull WritableDataPoint<T> $this$simpleWrite, T value, @NotNull Continuation<? super Boolean> $completion) {
       DataPointExtensionsKt.simpleWrite$1 $continuation;
       label20: {
-         if (var2 instanceof DataPointExtensionsKt.simpleWrite$1) {
-            $continuation = (DataPointExtensionsKt.simpleWrite$1)var2;
+         if ($completion instanceof DataPointExtensionsKt.simpleWrite$1) {
+            $continuation = (DataPointExtensionsKt.simpleWrite$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new DataPointExtensionsKt.simpleWrite$1(var2);
+         $continuation = new DataPointExtensionsKt.simpleWrite$1($completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object writeResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.label = 1;
-            var10000 = WritableDataPoint.write$WPwdCS8$default($this$simpleWrite, value, 0L, 0, false, $continuation, 14, null);
-            if (var10000 == var5) {
-               return var5;
+            writeResult = WritableDataPoint.write$WPwdCS8$default($this$simpleWrite, value, 0L, 0, false, $continuation, 14, null);
+            if (writeResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            writeResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      return Boxing.boxBoolean(var10000 instanceof Result.Success);
+      return Boxing.boxBoolean(writeResult instanceof Result.Success);
    }
 
    @Nullable
-   public static final <A, R> Object callOrThrow(@NotNull CallableDataPoint<A, R> $this$callOrThrow, A argument, @NotNull Continuation<? super R> var2) throws MessageBusException {
+   public static final <A, R> Object callOrThrow(@NotNull CallableDataPoint<A, R> $this$callOrThrow, A argument, @NotNull Continuation<? super R> $completion) throws MessageBusException {
       DataPointExtensionsKt.callOrThrow$1 $continuation;
       label29: {
-         if (var2 instanceof DataPointExtensionsKt.callOrThrow$1) {
-            $continuation = (DataPointExtensionsKt.callOrThrow$1)var2;
+         if ($completion instanceof DataPointExtensionsKt.callOrThrow$1) {
+            $continuation = (DataPointExtensionsKt.callOrThrow$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label29;
             }
          }
 
-         $continuation = new DataPointExtensionsKt.callOrThrow$1(var2);
+         $continuation = new DataPointExtensionsKt.callOrThrow$1($completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object callResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.label = 1;
-            var10000 = CallableDataPoint.invoke$WPwdCS8$default($this$callOrThrow, argument, 0L, 0, false, $continuation, 14, null);
-            if (var10000 == var7) {
-               return var7;
+            callResult = CallableDataPoint.invoke$WPwdCS8$default($this$callOrThrow, argument, 0L, 0, false, $continuation, 14, null);
+            if (callResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            callResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Result result = (Result)var10000;
-      Result var4 = result;
-      if (var4 instanceof Result.Success) {
+      Result result = (Result)callResult;
+      Result outcome = result;
+      if (outcome instanceof Result.Success) {
          return ((Result.Success)result).getValue();
-      } else if (var4 instanceof Result.Failure) {
+      } else if (outcome instanceof Result.Failure) {
          throw new MessageBusException(((Result.Failure)result).getStatusCode());
       } else {
          throw new NoWhenBranchMatchedException();
@@ -270,27 +270,24 @@ public final class DataPointExtensionsKt {
    @NotNull
    public static final String getName(@NotNull DataPoint<?> $this$getName) {
       Intrinsics.checkNotNullParameter($this$getName, "<this>");
-      Class var10000 = $this$getName.getClass().getEnclosingClass();
-      String it = var10000 != null ? var10000.getSimpleName() : null;
-      int $i$a$$let$DataPointExtensionsKt$getName$1 = 0;
-      CharSequence var4 = it;
-      String var12 = var4 == null || StringsKt.isBlank(var4) ? "" : it + ".";
-      CharSequence var10001 = $this$getName.toString();
-      String[] var1 = new String[]{"$"};
-      List var9 = KotlinBruecke.StringsKt_split$default(var10001, var1, false, 0, 6, null);
-      String var8 = var12;
-      $i$a$$let$DataPointExtensionsKt$getName$1 = 0;
-      List var11 = var9;
-      int itx = var9.size() - 2;
-      Object var13;
-      if (itx >= 0 && itx <= CollectionsKt.getLastIndex(var11)) {
-         var13 = var11.get(itx);
+      Class enclosingClass = $this$getName.getClass().getEnclosingClass();
+      String it = enclosingClass != null ? enclosingClass.getSimpleName() : null;
+      CharSequence enclosingSimpleName = it;
+      String namePrefix = enclosingSimpleName == null || StringsKt.isBlank(enclosingSimpleName) ? "" : it + ".";
+      CharSequence dataPointToString = $this$getName.toString();
+      String[] delimiters = new String[]{"$"};
+      List nameParts = KotlinBruecke.StringsKt_split$default(dataPointToString, delimiters, false, 0, 6, null);
+      String resultPrefix = namePrefix;
+      List parts = nameParts;
+      int itx = nameParts.size() - 2;
+      Object simpleName;
+      if (itx >= 0 && itx <= CollectionsKt.getLastIndex(parts)) {
+         simpleName = parts.get(itx);
       } else {
-         int $i$a$$getOrElse$DataPointExtensionsKt$getName$2$1 = 0;
-         var13 = $this$getName.getClass().getSimpleName();
+         simpleName = $this$getName.getClass().getSimpleName();
       }
 
-      return var8 + (String)var13 + "(address=" + KotlinBruecke.UShort_toString$impl($this$getName.getAddress().build$Mh2AYeg()) + ")";
+      return resultPrefix + (String)simpleName + "(address=" + KotlinBruecke.UShort_toString$impl($this$getName.getAddress().build$Mh2AYeg()) + ")";
    }
 
    @DebugMetadata(f = "DataPointExtensions.kt", l = 75, i = {}, s = {}, n = {}, m = "callOrThrow", c = "com.bosch.ebike.messagebus.DataPointExtensionsKt")

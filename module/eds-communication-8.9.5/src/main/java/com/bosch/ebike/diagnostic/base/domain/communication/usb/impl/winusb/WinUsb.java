@@ -5,33 +5,33 @@ import com.sun.jna.ptr.IntByReference;
 import java.util.List;
 
 public interface WinUsb {
-   int open(Pointer var1, String var2);
+   int open(Pointer deviceData, String path);
 
-   int close(Pointer var1);
+   int close(Pointer deviceData);
 
-   void addUsbConnectionStateListener(WinUsbJna.UsbDeviceConnectionStateListener var1, String var2);
+   void addUsbConnectionStateListener(WinUsbJna.UsbDeviceConnectionStateListener listener, String guid);
 
-   void removeUsbConnectionStateListener(WinUsbJna.UsbDeviceConnectionStateListener var1, String var2);
+   void removeUsbConnectionStateListener(WinUsbJna.UsbDeviceConnectionStateListener listener, String guid);
 
-   int getUsbDeviceDetail(Pointer var1, String var2);
+   int getUsbDeviceDetail(Pointer usbInfo, String path);
 
-   int queryDeviceEndpoints(Pointer var1, Pointer var2);
+   int queryDeviceEndpoints(Pointer winusbHandle, Pointer bUsbEndpoints);
 
-   int pipeWrite(Pointer var1, short var2, byte[] var3, IntByReference var4);
+   int pipeWrite(Pointer winusbHandle, short pipeOutId, byte[] buffer, IntByReference lengthTransferred);
 
-   int pipeRead(Pointer var1, short var2, byte[] var3, IntByReference var4);
+   int pipeRead(Pointer winusbHandle, short pipeInId, byte[] buffer, IntByReference lengthTransferred);
 
-   int setTransferTimeoutPolicy(Pointer var1, short var2, int var3);
+   int setTransferTimeoutPolicy(Pointer winHandle, short pipeId, int timeout);
 
-   int getTransferTimeoutPolicy(Pointer var1, short var2);
+   int getTransferTimeoutPolicy(Pointer winHandle, short pipeId);
 
-   int controlRead(Pointer var1, byte var2, byte var3, byte var4, short var5, short var6, byte[] var7, short var8);
+   int controlRead(Pointer winHandle, byte requestType, byte recipient, byte request, short value, short index, byte[] data, short length);
 
-   int controlWrite(Pointer var1, byte var2, byte var3, byte var4, short var5, short var6, byte[] var7, short var8);
+   int controlWrite(Pointer winHandle, byte requestType, byte recipient, byte request, short value, short index, byte[] data, short length);
 
-   int commandRead(Pointer var1, byte var2, byte[] var3);
+   int commandRead(Pointer winHandle, byte command, byte[] buffer);
 
-   int commandWrite(Pointer var1, byte var2, byte[] var3);
+   int commandWrite(Pointer winHandle, byte command, byte[] buffer);
 
-   List<String> listConnectedDevices(String var1);
+   List<String> listConnectedDevices(String guid);
 }

@@ -27,12 +27,12 @@ import kotlinbruecke.KotlinBruecke;
 )
 public final class SimpleProtocolUtilsKt {
    public static final boolean isMsbSet$7apg3OU(byte uByte) {
-      byte var1 = 127;
-      return UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(uByte & 255), var1) > 0;
+      byte msbThreshold = 127;
+      return UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(uByte & 255), msbThreshold) > 0;
    }
 
    public static final int extractLsbs$0ky7B_Q(byte uByte, int numberOfBits) {
-      int var2 = UnsignedKt.doubleToUInt(Math.pow(2.0, numberOfBits));
-      return KotlinBruecke.UnsignedKt_uintRemainder$J1ME1BU(KotlinBruecke.UInt_constructor$impl(uByte & 0xFF), var2);
+      int divisor = UnsignedKt.doubleToUInt(Math.pow(2.0, numberOfBits));
+      return KotlinBruecke.UnsignedKt_uintRemainder$J1ME1BU(KotlinBruecke.UInt_constructor$impl(uByte & 0xFF), divisor);
    }
 }

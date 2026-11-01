@@ -116,11 +116,9 @@ public abstract class HttpService extends AbstractService {
    @Override
    protected void doInit() {
       Iterable $this$forEach$iv = this.getConfigurations();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ApiConfiguration p0 = (ApiConfiguration)element$iv;
-         int $i$a$$forEach$HttpService$doInit$1 = 0;
          p0.configure();
       }
 
@@ -145,11 +143,9 @@ public abstract class HttpService extends AbstractService {
 
    protected void setAccessTokenForHttpClient(@Nullable String encodedToken) {
       Iterable $this$forEach$iv = this.getConfigurations();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ApiConfiguration config = (ApiConfiguration)element$iv;
-         int $i$a$$forEach$HttpService$setAccessTokenForHttpClient$1 = 0;
          config.setAccessToken(encodedToken);
       }
    }
@@ -171,11 +167,9 @@ public abstract class HttpService extends AbstractService {
    public void setProxySelectorForHttpClient(@Nullable ProxyState proxySelector) {
       if (proxySelector != null) {
          Iterable $this$forEach$iv = this.getConfigurations();
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             ApiConfiguration client = (ApiConfiguration)element$iv;
-            int $i$a$$forEach$HttpService$setProxySelectorForHttpClient$1 = 0;
             client.configureProxy(proxySelector);
          }
       }

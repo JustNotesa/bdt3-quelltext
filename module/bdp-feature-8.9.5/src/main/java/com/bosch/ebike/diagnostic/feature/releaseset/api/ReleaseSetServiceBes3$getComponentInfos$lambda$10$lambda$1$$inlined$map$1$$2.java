@@ -61,10 +61,8 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$i
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             Boolean it = (Boolean)valuex;
-            int $i$a$$map$ReleaseSetServiceBes3$getComponentInfos$1$connectedComponentFlows$1$1 = 0;
             Component var10001 = Intrinsics.areEqual(it, Boxing.boxBoolean(true)) ? this.$c$inlined : (Component)null;
             $continuation.label = 1;
             if (var9.emit(var10001, $continuation) == var5) {
@@ -73,7 +71,6 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$i
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

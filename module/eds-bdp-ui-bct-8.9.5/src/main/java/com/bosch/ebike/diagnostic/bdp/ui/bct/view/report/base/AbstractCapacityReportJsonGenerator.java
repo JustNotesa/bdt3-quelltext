@@ -228,11 +228,9 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
       InnerTable innerTableComponentRight = new InnerTable();
       Intrinsics.checkNotNullExpressionValue(componentData, "componentData");
       Map<?, ?> $this$forEach$iv = componentData;
-      int $i$f$forEach = 0;
 
       for (Entry element$iv : $this$forEach$iv.entrySet()) {
          Entry it = element$iv;
-         int $i$a$$forEach$AbstractCapacityReportJsonGenerator$generateComponentContent$1 = 0;
          String key = (String)it.getKey();
          String value = (String)it.getValue();
          InnerTableRow innerTableRow = new InnerTableRow();
@@ -252,7 +250,6 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
       ErrorCodeReportData var10000 = componentReportData.getErrorCodeReportData();
       if (var10000 != null) {
          ErrorCodeReportData it = var10000;
-         int $i$a$$let$AbstractCapacityReportJsonGenerator$generateComponentContent$2 = 0;
          this.generateErrorContent(componentContent, it);
       }
 
@@ -274,11 +271,9 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
          TableComponentBlock tableErrorCode = var14.setHeader(CollectionsKt.listOf($this$forEach$iv));
          Intrinsics.checkNotNullExpressionValue(errorCodeDataList, "errorCodeDataList");
          Iterable $this$forEach$ivx = errorCodeDataList;
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$ivx) {
             ErrorCodeData it = (ErrorCodeData)element$iv;
-            int $i$a$$forEach$AbstractCapacityReportJsonGenerator$generateErrorContent$1 = 0;
             TableComponentBlockRow tableComponentErrorRow = new TableComponentBlockRow();
             tableComponentErrorRow.addColumn(new StringWrapper(this.getNonNullValue(it.getCode())));
             tableComponentErrorRow.addColumn(new StringWrapper(this.getNonNullValue(it.getTitle())));
@@ -303,9 +298,7 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
          String var10000 = StringEscapeUtils.unescapeHtml4(valueWithoutHtmlTags);
          Intrinsics.checkNotNullExpressionValue(var10000, "unescapeHtml4(valueWithoutHtmlTags)");
          $this$trim$iv = KotlinBruecke.StringsKt_replace$default(var10000, "\n", " ", false, 4, null);
-         int $i$f$trimx = 0;
          CharSequence $this$trim$iv$ivx = $this$trim$iv;
-         int $i$f$trimxx = 0;
          int startIndex$iv$iv = 0;
          int endIndex$iv$iv = $this$trim$iv$ivx.length() - 1;
          boolean startFound$iv$iv = false;
@@ -313,7 +306,6 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
          while (startIndex$iv$iv <= endIndex$iv$iv) {
             int index$iv$iv = !startFound$iv$iv ? startIndex$iv$iv : endIndex$iv$iv;
             char it = $this$trim$iv$ivx.charAt(index$iv$iv);
-            int $i$a$$trim$AbstractCapacityReportJsonGenerator$getDescription$1 = 0;
             boolean match$iv$iv = Intrinsics.compare(it, 32) <= 0;
             if (!startFound$iv$iv) {
                if (!match$iv$iv) {

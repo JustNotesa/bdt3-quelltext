@@ -104,9 +104,8 @@ public final class RpcCallMessage<T> implements RequestMessage, Payloaded<T> {
    public ResponseMessage createResponse(@NotNull ResponseMessageStatusCode statusCode) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
       if (statusCode == ResponseMessageStatusCode.SUCCESS) {
-         int $i$a$$require$RpcCallMessage$createResponse$1 = 0;
-         String var3 = "Successful RPC response messages must specify a payload. Please use the overloaded function.";
-         throw new IllegalArgumentException(var3.toString());
+         String errorMessage = "Successful RPC response messages must specify a payload. Please use the overloaded function.";
+         throw new IllegalArgumentException(errorMessage.toString());
       } else {
          return this.createResponse(statusCode, null);
       }
@@ -115,10 +114,10 @@ public final class RpcCallMessage<T> implements RequestMessage, Payloaded<T> {
    @NotNull
    public final <R> RpcResponseMessage<R> createResponse(@NotNull ResponseMessageStatusCode statusCode, R value) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
-      Address var3 = this.getDestination();
-      Address var4 = this.getSource();
-      byte var5 = this.getSequenceNumber$w2LRezQ();
-      return new RpcResponseMessage(var3, var4, value, var5, statusCode, null);
+      Address responseSource = this.getDestination();
+      Address responseDestination = this.getSource();
+      byte responseSequenceNumber = this.getSequenceNumber$w2LRezQ();
+      return new RpcResponseMessage(responseSource, responseDestination, value, responseSequenceNumber, statusCode, null);
    }
 
    @NotNull
@@ -146,24 +145,24 @@ public final class RpcCallMessage<T> implements RequestMessage, Payloaded<T> {
       return new RpcCallMessage<>(source, destination, payload, sequenceNumber, null);
    }
 
-   public static RpcCallMessage copy$jDvRwcg$default(RpcCallMessage var0, Address var1, Address var2, Object var3, byte var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.getSource();
+   public static RpcCallMessage copy$jDvRwcg$default(RpcCallMessage this$0, Address source, Address destination, Object payload, byte sequenceNumber, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         source = this$0.getSource();
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.getDestination();
+      if ((mask & 2) != 0) {
+         destination = this$0.getDestination();
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.getPayload();
+      if ((mask & 4) != 0) {
+         payload = this$0.getPayload();
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 8) != 0) {
+         sequenceNumber = this$0.getSequenceNumber$w2LRezQ();
       }
 
-      return var0.copy$jDvRwcg(var1, var2, var3, var4);
+      return this$0.copy$jDvRwcg(source, destination, payload, sequenceNumber);
    }
 
    @NotNull
@@ -195,13 +194,13 @@ public final class RpcCallMessage<T> implements RequestMessage, Payloaded<T> {
       } else if (!(other instanceof RpcCallMessage)) {
          return false;
       } else {
-         RpcCallMessage var2 = (RpcCallMessage)other;
-         if (!Intrinsics.areEqual(this.getSource(), var2.getSource())) {
+         RpcCallMessage otherMessage = (RpcCallMessage)other;
+         if (!Intrinsics.areEqual(this.getSource(), otherMessage.getSource())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         } else if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getPayload(), var2.getPayload()) ? false : this.getSequenceNumber$w2LRezQ() == var2.getSequenceNumber$w2LRezQ();
+            return !Intrinsics.areEqual(this.getPayload(), otherMessage.getPayload()) ? false : this.getSequenceNumber$w2LRezQ() == otherMessage.getSequenceNumber$w2LRezQ();
          }
       }
    }

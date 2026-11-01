@@ -190,11 +190,9 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       this.uninitializedDependencies = new ArrayList<>();
       this._allOpenSubscriptions = new LinkedHashSet<>();
       Iterable $this$forEach$iv = this.dataPoints;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          DataPoint it = (DataPoint)element$iv;
-         int $i$a$$forEach$AbstractParticipant$1 = 0;
          this.registerDataPoint(it);
       }
 
@@ -239,7 +237,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public Set<Event<?>> getAllOpenSubscriptions() {
       HashSet var10000;
       synchronized (this._allOpenSubscriptions) {
-         int $i$a$$synchronized$AbstractParticipant$allOpenSubscriptions$1 = 0;
          HashSet var4 = new HashSet<>(this._allOpenSubscriptions);
          var10000 = var4;
       }
@@ -269,7 +266,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public void noticeSubscription(@NotNull Event<?> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this._allOpenSubscriptions) {
-         int $i$a$$synchronized$AbstractParticipant$noticeSubscription$1 = 0;
          boolean var5 = this._allOpenSubscriptions.add(e);
       }
    }
@@ -279,7 +275,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public void noticeUnsubscription(@NotNull Event<?> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this._allOpenSubscriptions) {
-         int $i$a$$synchronized$AbstractParticipant$noticeUnsubscription$1 = 0;
          boolean var5 = this._allOpenSubscriptions.remove(e);
       }
    }
@@ -289,7 +284,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       AbstractParticipant.SilentUpdateMessage var10000 = this.silentUpdate(d, data);
       if (var10000 != null) {
          AbstractParticipant.SilentUpdateMessage it = var10000;
-         int $i$a$$let$AbstractParticipant$update$1 = 0;
          this.publishSilencedUpdate(it);
       }
    }
@@ -312,7 +306,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(d, "d");
       Intrinsics.checkNotNullParameter(f, "f");
       synchronized (d) {
-         int $i$a$$synchronized$AbstractParticipant$modify$1 = 0;
          Object oldValue = this.readOwn(d);
          Object newValue = f.invoke((T)oldValue);
          this.update(d, (T)newValue);
@@ -343,7 +336,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public final <PayloadType> List<Function1<PayloadType, ?>> getSubscriptionCallbacks(@NotNull Event<PayloadType> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this.subscriptionCallbacks) {
-         int $i$a$$synchronized$AbstractParticipant$getSubscriptionCallbacks$1 = 0;
          Object var10000 = this.subscriptionCallbacks.computeIfAbsent(e, AbstractParticipant::getSubscriptionCallbacks$lambda$7$lambda$6);
          Intrinsics.checkNotNull(
             var10000,
@@ -363,11 +355,9 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public <PayloadType> void receiveEvent(@NotNull Event<PayloadType> e, @Nullable PayloadType arg) {
       Intrinsics.checkNotNullParameter(e, "e");
       Iterable $this$forEach$iv = this.getSubscriptionCallbacksSnapshot(e);
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Function1 it = (Function1)element$iv;
-         int $i$a$$forEach$AbstractParticipant$receiveEvent$1 = 0;
          it.invoke(arg);
       }
    }
@@ -487,7 +477,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(e, "e");
       this.getBus().unsubscribe(e, this);
       synchronized (this.subscriptionCallbacks) {
-         int $i$a$$synchronized$AbstractParticipant$unsubscribeAll$1 = 0;
          List var5 = this.subscriptionCallbacks.remove(e);
       }
    }
@@ -518,7 +507,6 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    @Override
    public void init() {
       synchronized (this) {
-         int $i$a$$synchronized$AbstractParticipant$init$1 = 0;
          Object var10000 = this.readOwn(new InitDone(this.addressBook));
          Intrinsics.checkNotNull(var10000);
          if (!(Boolean)var10000) {

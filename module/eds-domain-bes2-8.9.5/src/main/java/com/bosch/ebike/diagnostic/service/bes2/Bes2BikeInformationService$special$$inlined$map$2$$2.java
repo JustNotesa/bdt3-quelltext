@@ -63,21 +63,16 @@ public final class Bes2BikeInformationService$special$$inlined$map$2$$2<T> imple
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             Set it = (Set)valuex;
-            int $i$a$$map$Bes2BikeInformationService$configuredComponents$1 = 0;
             Iterable $this$map$iv = it;
             Bes2BikeInformationService var13 = this.this$0;
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                Bes2UdsComponent p0 = (Bes2UdsComponent)item$iv$iv;
                Collection var21 = destination$iv$iv;
-               int $i$a$$map$Bes2BikeInformationService$configuredComponents$1$1 = 0;
                var21.add(Bes2BikeInformationService.access$toBes2Component(this.this$0, p0));
             }
 
@@ -89,7 +84,6 @@ public final class Bes2BikeInformationService$special$$inlined$map$2$$2<T> imple
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

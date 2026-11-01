@@ -302,20 +302,14 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    @NotNull
    public final Flow<List<IbdAssistMode>> getActiveAssistModes() {
       Flow $this$map$iv = this.getAssistModes();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow)new SystemDetailsSourceBes3$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
    public final Flow<List<IbdAssistMode>> getInactiveAssistModes() {
       Flow $this$map$iv = this.getAssistModes();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow)new SystemDetailsSourceBes3$special$$inlined$map$2($this$unsafeTransform$iv$iv);
    }
 
@@ -467,7 +461,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       private final Instant parseBrcTime(Timestamp $this$parseBrcTime) {
          Instant var10000;
          if ($this$parseBrcTime != null) {
-            int $i$a$$let$SystemDetailsSourceBes3$Companion$parseBrcTime$1 = 0;
 
             Instant var4;
             try {
@@ -548,15 +541,12 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                List inactive = (List)this.L$2;
                AssistModeChartData.OffAssistModeChartData offMode = new AssistModeChartData.OffAssistModeChartData(off.getValue().getDistance());
                Iterable $this$map$iv = active;
-               int $i$f$map = 0;
                Iterable $i$f$mapx = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $i$f$mapx) {
                   IbdAssistMode item$iv$ivx = (IbdAssistMode)item$iv$iv;
                   Collection var17 = destination$iv$iv;
-                  int $i$a$$map$SystemDetailsSourceBes3$assistModeChart$1$activeModes$1 = 0;
                   var17.add(
                      new AssistModeChartData.ActualAssistModeChartData(
                         item$iv$ivx.getDistanceDriven(), item$iv$ivx.getEnergyConsumed(), item$iv$ivx.getShortName(), item$iv$ivx.getLongName()
@@ -566,30 +556,24 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
                List activeModes = (List)destination$iv$iv;
                Iterable $this$map$ivx = inactive;
-               int $i$f$mapxx = 0;
                Iterable var27 = $this$map$ivx;
                var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-               int $i$f$mapTox = 0;
 
                for (Object item$iv$iv : var27) {
                   IbdAssistMode var37 = (IbdAssistMode)item$iv$iv;
                   Collection var18 = destination$iv$ivx;
-                  int $i$a$$map$SystemDetailsSourceBes3$assistModeChart$1$inactiveMode$1 = 0;
                   var18.add(Boxing.boxInt(var37.getDistanceDriven()));
                }
 
                int var10000 = CollectionsKt.sumOfInt(destination$iv$ivx);
                Iterable var24 = inactive;
                int var40 = var10000;
-               int $i$f$mapxxx = 0;
                var27 = var24;
                var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var24, 10));
-               $i$f$mapTox = 0;
 
                for (Object item$iv$iv : var27) {
                   IbdAssistMode var38 = (IbdAssistMode)item$iv$iv;
                   Collection var19 = destination$iv$ivxx;
-                  int $i$a$$map$SystemDetailsSourceBes3$assistModeChart$1$inactiveMode$2 = 0;
                   var19.add(Boxing.boxInt(var38.getEnergyConsumed()));
                }
 
@@ -859,14 +843,10 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                var10000 = $result;
                break;
             case 2: {
-               int $i$f$handleKt = 0;
-               int $i$a$$handleKt$SystemDetailsSourceBes3$assistModeChart$offAssistMode$2$1 = 0;
                ResultKt.throwOnFailure($result);
                return Unit.INSTANCE;
             }
             case 3: {
-               int $i$f$handleKt = 0;
-               int $i$a$$handleKt$SystemDetailsSourceBes3$assistModeChart$offAssistMode$2$2 = 0;
                ResultKt.throwOnFailure($result);
                return Unit.INSTANCE;
             }
@@ -876,10 +856,8 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
          Intrinsics.checkNotNullExpressionValue(var10000, "getAssistModeStatistics(0)");
          Either $this$handleKt$iv = (Either)var10000;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$SystemDetailsSourceBes3$assistModeChart$offAssistMode$2$1 = 0;
             EitherUtils.log(SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3(), e, "Error getting stats for off assist mode");
             AssistModeStatisticsNullable var10001 = AssistModeStatisticsNullable.newBuilder().setValue(AssistModeStatistics.newBuilder()).build();
             this.L$0 = null;
@@ -889,7 +867,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
             }
          } else {
             AssistModeStatisticsNullable assistModeStats = (AssistModeStatisticsNullable)$this$handleKt$iv.getRight();
-            int $i$a$$handleKt$SystemDetailsSourceBes3$assistModeChart$offAssistMode$2$2 = 0;
             this.L$0 = null;
             this.label = 3;
             if ($this$transformLatest.emit(assistModeStats, this) == var8) {
@@ -955,7 +932,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   if (var2 != null) {
                      StartAssistModePositionEnum it = var2;
                      Boolean var5 = var10000;
-                     int $i$a$$let$SystemDetailsSourceBes3$assistModeConfiguration$1$1 = 0;
                      var10001 = StartAssistModePosition.Companion.fromMessageBus(it);
                      var10000 = var5;
                   } else {
@@ -1227,7 +1203,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                RideStatisticsDataBes3 var9;
                if (var10000 != null) {
                   RideStatistics it = var10000;
-                  int $i$a$$let$SystemDetailsSourceBes3$rideStatistics$1$1 = 0;
 
                   RideStatisticsDataBes3 var6;
                   try {
@@ -1334,7 +1309,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   Bes3OemPortConfiguration var10000;
                   if (multiPurposePortConfiguration != null) {
                      OemPortConfiguration it = multiPurposePortConfiguration;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$oemPortConfiguration$1 = 0;
                      var10000 = Bes3OemPortConfiguration.Companion.ofMessageBus(bduProductCode, it);
                   } else {
                      var10000 = null;
@@ -1345,7 +1319,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   Bes3MultiPurposePortConfiguration var61;
                   if (var60 != null) {
                      OemMultiPurposePortConfiguration it = var60;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$multiPurposePortConfiguration$1 = 0;
                      var61 = Bes3MultiPurposePortConfiguration.Companion.ofMessageBus(bduProductCode, it);
                   } else {
                      var61 = null;
@@ -1357,7 +1330,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   Bes3BikeLightConfiguration var63;
                   if (var62 != null) {
                      BikeLightConfigurationEnum it = var62;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$bikeLightConfiguration$1 = 0;
                      var63 = new Bes3BikeLightConfiguration(lightAvailable, Bes3BikeLightConfigurationEnum.Companion.ofMessageBus(it));
                   } else {
                      var63 = null;
@@ -1454,7 +1426,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      byte var19 = 6;
                      DiagnosticDetail[] var18 = var37;
                      List var17 = var68;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$3 = 0;
                      Double var21 = Boxing.boxDouble(it.getMaximumSpeed() / 100.0);
                      var68 = var17;
                      var10001 = var18;
@@ -1508,7 +1479,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      byte var51 = 2;
                      DiagnosticDetail[] var48 = var37;
                      List var45 = var68;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$5 = 0;
                      Bes3BikeCategory var57 = Bes3BikeCategory.Companion.ofMessageBus(it);
                      var68 = var45;
                      var10001 = var48;
@@ -1558,7 +1528,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      byte var52 = 7;
                      DiagnosticDetail[] var49 = var37;
                      List var46 = var68;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$6 = 0;
                      BikeTimeFormat var58 = BikeTimeFormat.Companion.ofMessageBus(it);
                      var68 = var46;
                      var10001 = var49;
@@ -1586,7 +1555,6 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      byte var53 = 9;
                      DiagnosticDetail[] var50 = var37;
                      List var47 = var68;
-                     int $i$a$$let$SystemDetailsSourceBes3$systemDetailsFlow$1$7 = 0;
                      BikeUnits var59 = BikeUnits.Companion.ofMessageBus(it);
                      var68 = var47;
                      var10001 = var50;

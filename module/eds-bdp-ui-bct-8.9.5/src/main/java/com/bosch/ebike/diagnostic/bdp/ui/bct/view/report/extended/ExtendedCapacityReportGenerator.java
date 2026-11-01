@@ -334,15 +334,12 @@ public final class ExtendedCapacityReportGenerator extends AbstractCapacityRepor
       ErrorCodeReportData result = new ErrorCodeReportData();
       Iterable $this$map$iv = bctIssues;
       ErrorCodeReportData var12 = result;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          BctIssue it = (BctIssue)item$iv$iv;
          Collection var13 = destination$iv$iv;
-         int $i$a$$map$ExtendedCapacityReportGenerator$generateIssueData$1 = 0;
          var13.add(this.toErrorCodeData(it));
       }
 

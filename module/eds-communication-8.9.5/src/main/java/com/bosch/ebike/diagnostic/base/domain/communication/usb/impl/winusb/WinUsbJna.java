@@ -11,37 +11,37 @@ import java.util.Arrays;
 import java.util.List;
 
 public interface WinUsbJna extends Library {
-   void RegisterForDeviceNotification(WinUsbJna.UsbDeviceConnectionStateListener var1, WString var2);
+   void RegisterForDeviceNotification(WinUsbJna.UsbDeviceConnectionStateListener usbDeviceListener, WString guid);
 
-   void CmRegisterNotification(WinUsbJna.UsbDeviceConnectionStateListener var1, WString var2);
+   void CmRegisterNotification(WinUsbJna.UsbDeviceConnectionStateListener usbDeviceListener, WString guid);
 
-   void CmUnregisterNotification(WinUsbJna.UsbDeviceConnectionStateListener var1, WString var2);
+   void CmUnregisterNotification(WinUsbJna.UsbDeviceConnectionStateListener usbDeviceListener, WString guid);
 
-   int OpenDevice(Pointer var1, String var2);
+   int OpenDevice(Pointer deviceData, String devicePath);
 
-   int CloseDevice(Pointer var1);
+   int CloseDevice(Pointer deviceData);
 
-   int GetUsbDeviceDetail(Pointer var1, String var2);
+   int GetUsbDeviceDetail(Pointer deviceInfo, String path);
 
-   int QueryDeviceEndpoints(Pointer var1, Pointer var2);
+   int QueryDeviceEndpoints(Pointer winusbHandle, Pointer bUsbEndpoints);
 
-   int SetTransferTimeoutPolicy(Pointer var1, short var2, int var3);
+   int SetTransferTimeoutPolicy(Pointer winHandle, short pipeId, int timeout);
 
-   int GetTransferTimeoutPolicy(Pointer var1, short var2, IntByReference var3);
+   int GetTransferTimeoutPolicy(Pointer winHandle, short pipeId, IntByReference timeout);
 
-   int ControlRead(Pointer var1, byte var2, byte var3, byte var4, short var5, short var6, byte[] var7, short var8);
+   int ControlRead(Pointer winHandle, byte requestType, byte recipient, byte request, short value, short index, byte[] data, short length);
 
-   int ControlWrite(Pointer var1, byte var2, byte var3, byte var4, short var5, short var6, byte[] var7, short var8);
+   int ControlWrite(Pointer winHandle, byte requestType, byte recipient, byte request, short value, short index, byte[] data, short length);
 
-   void ListConnectedDevices(Pointer var1, WString var2);
+   void ListConnectedDevices(Pointer usbDevice, WString guid);
 
-   int ControlWriteCmdVendorInterface(Pointer var1, byte var2, byte[] var3, short var4);
+   int ControlWriteCmdVendorInterface(Pointer winHandle, byte command, byte[] data, short dataSize);
 
-   int ControlReadCmdVendorInterface(Pointer var1, byte var2, byte[] var3, short var4);
+   int ControlReadCmdVendorInterface(Pointer winHandle, byte command, byte[] data, short dataSize);
 
-   int PipeWriteSynchronized(Pointer var1, short var2, byte[] var3, int var4, IntByReference var5);
+   int PipeWriteSynchronized(Pointer winHandle, short pipeId, byte[] pbyData, int dwBytesCount, IntByReference dwWritten);
 
-   int PipeReadSynchronized(Pointer var1, short var2, byte[] var3, int var4, IntByReference var5);
+   int PipeReadSynchronized(Pointer winHandle, short pipeId, byte[] pbyData, int dwBytesCount, IntByReference pdwRead);
 
    class BUsbEndpoints extends Structure {
       public WinUsbJna.BUsbPipe bUsbPipeIn;
@@ -100,7 +100,7 @@ public interface WinUsbJna extends Library {
    }
 
    interface UsbDeviceConnectionStateListener extends Callback {
-      void onStateChanged(boolean var1, String var2) throws InterruptedException;
+      void onStateChanged(boolean connected, String path) throws InterruptedException;
    }
 
    class UsbDeviceInfo extends Structure {

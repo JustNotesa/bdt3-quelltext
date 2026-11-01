@@ -91,9 +91,9 @@ public abstract sealed class LbtpMessage
       ByteBuffer buf = ByteBuffer.allocate(this.getSerializedLength()).order(order);
       Intrinsics.checkNotNullExpressionValue(buf, "buf");
       this.serialize(buf);
-      byte[] var10000 = buf.array();
-      Intrinsics.checkNotNullExpressionValue(var10000, "buf.array()");
-      return var10000;
+      byte[] bytes = buf.array();
+      Intrinsics.checkNotNullExpressionValue(bytes, "buf.array()");
+      return bytes;
    }
 
    @NotNull
@@ -104,7 +104,7 @@ public abstract sealed class LbtpMessage
    }
 
    @NotNull
-   public abstract ByteBuffer doSerialize(@NotNull ByteBuffer var1);
+   public abstract ByteBuffer doSerialize(@NotNull ByteBuffer buffer);
 
    public LbtpMessage(LbtpType type, DefaultConstructorMarker $constructor_marker) {
       this(type);
@@ -187,12 +187,12 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Accept(offset, (DefaultConstructorMarker)null);
       }
 
-      public static LbtpMessage.Accept copy$WZ4Q5Ns$default(LbtpMessage.Accept var0, int var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.offset;
+      public static LbtpMessage.Accept copy$WZ4Q5Ns$default(LbtpMessage.Accept accept, int offset, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            offset = accept.offset;
          }
 
-         return var0.copy$WZ4Q5Ns(var1);
+         return accept.copy$WZ4Q5Ns(offset);
       }
 
       @NotNull
@@ -211,7 +211,7 @@ public abstract sealed class LbtpMessage
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof LbtpMessage.Accept var2) ? false : this.offset == var2.offset;
+            return !(other instanceof LbtpMessage.Accept otherAccept) ? false : this.offset == otherAccept.offset;
          }
       }
 
@@ -246,14 +246,14 @@ public abstract sealed class LbtpMessage
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Push.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Pull.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Accept.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Payload.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Completed.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Interrupt.ordinal()] = 6;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Push.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Pull.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Accept.ordinal()] = 3;
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Payload.ordinal()] = 4;
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Completed.ordinal()] = 5;
+         switchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.LbtpType.Interrupt.ordinal()] = 6;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 
@@ -263,32 +263,29 @@ public abstract sealed class LbtpMessage
       @NotNull
       public final Optional<LbtpMessage> deserializeOptional(@NotNull ByteBuffer buffer) {
          Intrinsics.checkNotNullParameter(buffer, "buffer");
-         LbtpMessage var10000 = this.deserialize(buffer);
-         Optional var4;
-         if (var10000 != null) {
-            LbtpMessage it = var10000;
-            int $i$a$$let$LbtpMessage$Companion$deserializeOptional$1 = 0;
-            var4 = Optional.of(it);
+         LbtpMessage message = this.deserialize(buffer);
+         Optional optional;
+         if (message != null) {
+            LbtpMessage it = message;
+            optional = Optional.of(it);
          } else {
-            var4 = null;
+            optional = null;
          }
 
-         if (var4 == null) {
-            var4 = Optional.empty();
-            Intrinsics.checkNotNullExpressionValue(var4, "empty()");
+         if (optional == null) {
+            optional = Optional.empty();
+            Intrinsics.checkNotNullExpressionValue(optional, "empty()");
          }
 
-         return var4;
+         return optional;
       }
 
-      // $VF: Could not properly define all variable types!
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
       @Nullable
       public final LbtpMessage deserialize(@NotNull ByteBuffer buffer) {
          Intrinsics.checkNotNullParameter(buffer, "buffer");
-         LbtpType var10000 = LbtpType.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
+         LbtpType decodedType = LbtpType.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
          // WhenMappings liegt in Companion; der einfache Name vermeidet die Mehrdeutigkeit mit dem Feld LbtpMessage.Companion
-         return switch (var10000 == null ? -1 : WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         return switch (decodedType == null ? -1 : WhenMappings.$EnumSwitchMapping$0[decodedType.ordinal()]) {
             case -1 -> null;
             default -> throw new NoWhenBranchMatchedException();
             case 1 -> {
@@ -296,57 +293,55 @@ public abstract sealed class LbtpMessage
                short dataPointId = KotlinBruecke.UShort_constructor$impl(buffer.getShort());
                int size = KotlinBruecke.UInt_constructor$impl(buffer.getInt());
                byte resourceIdLength = KotlinBruecke.UByte_constructor$impl(buffer.get());
-               LbtpMessage.Push var20;
+               LbtpMessage.Push push;
                if (Intrinsics.compare(KotlinBruecke.UByte_constructor$impl((byte)buffer.remaining()) & 255, resourceIdLength & 255) < 0) {
-                  var20 = (LbtpMessage.Push)null;
+                  push = (LbtpMessage.Push)null;
                } else {
                   byte[] resourceIdArray = new byte[resourceIdLength & 0xFF];
                   buffer.get(resourceIdArray);
                   String resourceId = StringsKt.decodeToString(resourceIdArray);
-                  var20 = new LbtpMessage.Push(version, dataPointId, size, resourceIdLength, resourceId, null);
+                  push = new LbtpMessage.Push(version, dataPointId, size, resourceIdLength, resourceId, null);
                }
 
-               yield var20;
+               yield push;
             }
             case 2 -> {
                byte version = KotlinBruecke.UByte_constructor$impl(buffer.get());
                short dataPointId = KotlinBruecke.UShort_constructor$impl(buffer.getShort());
                int offset = KotlinBruecke.UInt_constructor$impl(buffer.getInt());
                byte resourceIdLength = KotlinBruecke.UByte_constructor$impl(buffer.get());
-               LbtpMessage.Pull var19;
+               LbtpMessage.Pull pull;
                if (Intrinsics.compare(KotlinBruecke.UByte_constructor$impl((byte)buffer.remaining()) & 255, resourceIdLength & 255) < 0) {
-                  var19 = (LbtpMessage.Pull)null;
+                  pull = (LbtpMessage.Pull)null;
                } else {
                   byte[] resourceIdArray = new byte[resourceIdLength & 0xFF];
                   buffer.get(resourceIdArray);
                   String resourceId = StringsKt.decodeToString(resourceIdArray);
-                  var19 = new LbtpMessage.Pull(version, dataPointId, offset, resourceIdLength, resourceId, null);
+                  pull = new LbtpMessage.Pull(version, dataPointId, offset, resourceIdLength, resourceId, null);
                }
 
-               yield var19;
+               yield pull;
             }
             case 3 -> (LbtpMessage)(new LbtpMessage.Accept(KotlinBruecke.UInt_constructor$impl(buffer.getInt()), (DefaultConstructorMarker)null));
             case 4 -> (LbtpMessage)(new LbtpMessage.Payload(this.remainingToByteArray(buffer)));
             case 5 -> (LbtpMessage)(new LbtpMessage.Completed(KotlinBruecke.UInt_constructor$impl(buffer.getInt()), (DefaultConstructorMarker)null));
             case 6 -> {
-               StatusCode var16 = StatusCode.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
-               LbtpMessage.Interrupt var17;
-               if (var16 != null) {
-                  StatusCode it = var16;
-                  int $i$a$$let$LbtpMessage$Companion$deserialize$1 = 0;
-                  var17 = new LbtpMessage.Interrupt(it);
+               StatusCode statusCode = StatusCode.Companion.decode$7apg3OU(KotlinBruecke.UByte_constructor$impl(buffer.get()));
+               LbtpMessage.Interrupt interrupt;
+               if (statusCode != null) {
+                  StatusCode it = statusCode;
+                  interrupt = new LbtpMessage.Interrupt(it);
                } else {
-                  var17 = null;
+                  interrupt = null;
                }
 
-               yield var17;
+               yield interrupt;
             }
          };
       }
 
       private final byte[] remainingToByteArray(ByteBuffer $this$remainingToByteArray) {
          byte[] it = new byte[$this$remainingToByteArray.remaining()];
-         int $i$a$$let$LbtpMessage$Companion$remainingToByteArray$1 = 0;
          $this$remainingToByteArray.get(it);
          return it;
       }
@@ -433,12 +428,12 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Completed(size, (DefaultConstructorMarker)null);
       }
 
-      public static LbtpMessage.Completed copy$WZ4Q5Ns$default(LbtpMessage.Completed var0, int var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.size;
+      public static LbtpMessage.Completed copy$WZ4Q5Ns$default(LbtpMessage.Completed completed, int size, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            size = completed.size;
          }
 
-         return var0.copy$WZ4Q5Ns(var1);
+         return completed.copy$WZ4Q5Ns(size);
       }
 
       @NotNull
@@ -457,7 +452,7 @@ public abstract sealed class LbtpMessage
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof LbtpMessage.Completed var2) ? false : this.size == var2.size;
+            return !(other instanceof LbtpMessage.Completed otherCompleted) ? false : this.size == otherCompleted.size;
          }
       }
 
@@ -559,12 +554,12 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Interrupt(statusCode);
       }
 
-      public static LbtpMessage.Interrupt copy$default(LbtpMessage.Interrupt var0, StatusCode var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.statusCode;
+      public static LbtpMessage.Interrupt copy$default(LbtpMessage.Interrupt interrupt, StatusCode statusCode, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            statusCode = interrupt.statusCode;
          }
 
-         return var0.copy(var1);
+         return interrupt.copy(statusCode);
       }
 
       @NotNull
@@ -583,7 +578,7 @@ public abstract sealed class LbtpMessage
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof LbtpMessage.Interrupt var2) ? false : this.statusCode == var2.statusCode;
+            return !(other instanceof LbtpMessage.Interrupt otherInterrupt) ? false : this.statusCode == otherInterrupt.statusCode;
          }
       }
    }
@@ -693,12 +688,12 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Payload(data);
       }
 
-      public static LbtpMessage.Payload copy$default(LbtpMessage.Payload var0, byte[] var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.data;
+      public static LbtpMessage.Payload copy$default(LbtpMessage.Payload payload, byte[] data, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            data = payload.data;
          }
 
-         return var0.copy(var1);
+         return payload.copy(data);
       }
    }
 
@@ -845,28 +840,28 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Pull(version, dataPoint, offset, resourceIdLength, resourceId, null);
       }
 
-      public static LbtpMessage.Pull copy$Xl5TYN4$default(LbtpMessage.Pull var0, byte var1, short var2, int var3, byte var4, String var5, int var6, Object var7) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.version;
+      public static LbtpMessage.Pull copy$Xl5TYN4$default(LbtpMessage.Pull pull, byte version, short dataPoint, int offset, byte resourceIdLength, String resourceId, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            version = pull.version;
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.dataPoint;
+         if ((mask & 2) != 0) {
+            dataPoint = pull.dataPoint;
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.offset;
+         if ((mask & 4) != 0) {
+            offset = pull.offset;
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.resourceIdLength;
+         if ((mask & 8) != 0) {
+            resourceIdLength = pull.resourceIdLength;
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.getResourceId();
+         if ((mask & 16) != 0) {
+            resourceId = pull.getResourceId();
          }
 
-         return var0.copy$Xl5TYN4(var1, var2, var3, var4, var5);
+         return pull.copy$Xl5TYN4(version, dataPoint, offset, resourceIdLength, resourceId);
       }
 
       @NotNull
@@ -898,16 +893,16 @@ public abstract sealed class LbtpMessage
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof LbtpMessage.Pull var2)) {
+         } else if (!(other instanceof LbtpMessage.Pull otherPull)) {
             return false;
-         } else if (this.version != var2.version) {
+         } else if (this.version != otherPull.version) {
             return false;
-         } else if (this.dataPoint != var2.dataPoint) {
+         } else if (this.dataPoint != otherPull.dataPoint) {
             return false;
-         } else if (this.offset != var2.offset) {
+         } else if (this.offset != otherPull.offset) {
             return false;
          } else {
-            return this.resourceIdLength != var2.resourceIdLength ? false : Intrinsics.areEqual(this.getResourceId(), var2.getResourceId());
+            return this.resourceIdLength != otherPull.resourceIdLength ? false : Intrinsics.areEqual(this.getResourceId(), otherPull.getResourceId());
          }
       }
 
@@ -1059,28 +1054,28 @@ public abstract sealed class LbtpMessage
          return new LbtpMessage.Push(version, dataPoint, size, resourceIdLength, resourceId, null);
       }
 
-      public static LbtpMessage.Push copy$Xl5TYN4$default(LbtpMessage.Push var0, byte var1, short var2, int var3, byte var4, String var5, int var6, Object var7) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.version;
+      public static LbtpMessage.Push copy$Xl5TYN4$default(LbtpMessage.Push push, byte version, short dataPoint, int size, byte resourceIdLength, String resourceId, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            version = push.version;
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.dataPoint;
+         if ((mask & 2) != 0) {
+            dataPoint = push.dataPoint;
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.size;
+         if ((mask & 4) != 0) {
+            size = push.size;
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.resourceIdLength;
+         if ((mask & 8) != 0) {
+            resourceIdLength = push.resourceIdLength;
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.getResourceId();
+         if ((mask & 16) != 0) {
+            resourceId = push.getResourceId();
          }
 
-         return var0.copy$Xl5TYN4(var1, var2, var3, var4, var5);
+         return push.copy$Xl5TYN4(version, dataPoint, size, resourceIdLength, resourceId);
       }
 
       @NotNull
@@ -1112,16 +1107,16 @@ public abstract sealed class LbtpMessage
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof LbtpMessage.Push var2)) {
+         } else if (!(other instanceof LbtpMessage.Push otherPush)) {
             return false;
-         } else if (this.version != var2.version) {
+         } else if (this.version != otherPush.version) {
             return false;
-         } else if (this.dataPoint != var2.dataPoint) {
+         } else if (this.dataPoint != otherPush.dataPoint) {
             return false;
-         } else if (this.size != var2.size) {
+         } else if (this.size != otherPush.size) {
             return false;
          } else {
-            return this.resourceIdLength != var2.resourceIdLength ? false : Intrinsics.areEqual(this.getResourceId(), var2.getResourceId());
+            return this.resourceIdLength != otherPush.resourceIdLength ? false : Intrinsics.areEqual(this.getResourceId(), otherPush.getResourceId());
          }
       }
 

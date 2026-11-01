@@ -75,12 +75,12 @@ public final class MessageEncodingKt {
       return encodedMessage;
    }
 
-   public static List encodeMessage$default(Message var0, Function1 var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = MessageEncodingKt.encodeMessage$1.INSTANCE;
+   public static List encodeMessage$default(Message $this$encodeMessage, Function1 payloadWrapper, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         payloadWrapper = MessageEncodingKt.encodeMessage$1.INSTANCE;
       }
 
-      return encodeMessage(var0, var1);
+      return encodeMessage($this$encodeMessage, payloadWrapper);
    }
 
    private static final List<UByte> encodeSourceAddress(Message message) {
@@ -99,14 +99,14 @@ public final class MessageEncodingKt {
    private static final List<UByte> encodeTypeAndSequenceNumber(Message message) {
       byte typeNibble = getMessageTypeByte(message);
       byte seqNibble = message instanceof Sequential ? ((Sequential)message).getSequenceNumber$w2LRezQ() : 0;
-      UByte[] var3 = new UByte[]{KotlinBruecke.UByte_box$impl(BitManipulationExtensionKt.makeFromNibbles$YVftJsw(typeNibble, seqNibble))};
-      return CollectionsKt.mutableListOf(var3);
+      UByte[] typeAndSequenceBytes = new UByte[]{KotlinBruecke.UByte_box$impl(BitManipulationExtensionKt.makeFromNibbles$YVftJsw(typeNibble, seqNibble))};
+      return CollectionsKt.mutableListOf(typeAndSequenceBytes);
    }
 
    private static final List<UByte> encodeStatus(Message message) {
       if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
-         UByte[] var1 = new UByte[]{KotlinBruecke.UByte_box$impl(((ResponseMessage)message).getStatusCode().getValue$w2LRezQ())};
-         return CollectionsKt.mutableListOf(var1);
+         UByte[] statusBytes = new UByte[]{KotlinBruecke.UByte_box$impl(((ResponseMessage)message).getStatusCode().getValue$w2LRezQ())};
+         return CollectionsKt.mutableListOf(statusBytes);
       } else {
          return new ArrayList<>();
       }
@@ -114,18 +114,17 @@ public final class MessageEncodingKt {
 
    private static final List<UByte> encodePayload(Message message, Function1<Object, ? extends MessageLite> payloadWrapper) {
       if (message instanceof Payloaded) {
-         Object var2 = ((Payloaded)message).getPayload();
-         if (var2 != null) {
-            Object it = var2;
-            int $i$a$$let$MessageEncodingKt$encodePayload$1 = 0;
+         Object payload = ((Payloaded)message).getPayload();
+         if (payload != null) {
+            Object it = payload;
             if (it instanceof Unit) {
                return new ArrayList<>();
             }
 
             MessageLite wrapped = (MessageLite)payloadWrapper.invoke(it);
-            byte[] var10000 = wrapped.toByteArray();
-            Intrinsics.checkNotNullExpressionValue(var10000, "wrapped.toByteArray()");
-            return CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var10000)));
+            byte[] wrappedBytes = wrapped.toByteArray();
+            Intrinsics.checkNotNullExpressionValue(wrappedBytes, "wrapped.toByteArray()");
+            return CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(wrappedBytes)));
          }
       }
 
@@ -144,45 +143,45 @@ public final class MessageEncodingKt {
          addressHighByte = BitManipulationExtensionKt.setMSB$7apg3OU(addressHighByte);
       }
 
-      UByte[] var5 = new UByte[]{KotlinBruecke.UByte_box$impl(addressHighByte), KotlinBruecke.UByte_box$impl(addressLowByte)};
-      return CollectionsKt.mutableListOf(var5);
+      UByte[] addressBytes = new UByte[]{KotlinBruecke.UByte_box$impl(addressHighByte), KotlinBruecke.UByte_box$impl(addressLowByte)};
+      return CollectionsKt.mutableListOf(addressBytes);
    }
 
    @NotNull
    public static final MessageType getMessageType(@NotNull Message $this$getMessageType) {
       Intrinsics.checkNotNullParameter($this$getMessageType, "<this>");
-      Message var1 = $this$getMessageType;
-      MessageType var10000;
-      if (var1 instanceof ReadMessage) {
-         var10000 = MessageType.READ;
-      } else if (var1 instanceof ReadResponseMessage) {
-         var10000 = MessageType.READ_RESPONSE;
-      } else if (var1 instanceof NotifyMessage) {
-         var10000 = MessageType.NOTIFY;
-      } else if (var1 instanceof WriteMessage) {
-         var10000 = MessageType.WRITE;
-      } else if (var1 instanceof WriteResponseMessage) {
-         var10000 = MessageType.WRITE_RESPONSE;
-      } else if (var1 instanceof SubscribeMessage) {
-         var10000 = MessageType.SUBSCRIBE;
-      } else if (var1 instanceof SubscribeResponseMessage) {
-         var10000 = MessageType.SUBSCRIBE_RESPONSE;
-      } else if (var1 instanceof UnSubscribeMessage) {
-         var10000 = MessageType.UNSUBSCRIBE;
-      } else if (var1 instanceof UnSubscribeResponseMessage) {
-         var10000 = MessageType.UNSUBSCRIBE_RESPONSE;
-      } else if (var1 instanceof RpcCallMessage) {
-         var10000 = MessageType.RPC;
+      Message message = $this$getMessageType;
+      MessageType messageType;
+      if (message instanceof ReadMessage) {
+         messageType = MessageType.READ;
+      } else if (message instanceof ReadResponseMessage) {
+         messageType = MessageType.READ_RESPONSE;
+      } else if (message instanceof NotifyMessage) {
+         messageType = MessageType.NOTIFY;
+      } else if (message instanceof WriteMessage) {
+         messageType = MessageType.WRITE;
+      } else if (message instanceof WriteResponseMessage) {
+         messageType = MessageType.WRITE_RESPONSE;
+      } else if (message instanceof SubscribeMessage) {
+         messageType = MessageType.SUBSCRIBE;
+      } else if (message instanceof SubscribeResponseMessage) {
+         messageType = MessageType.SUBSCRIBE_RESPONSE;
+      } else if (message instanceof UnSubscribeMessage) {
+         messageType = MessageType.UNSUBSCRIBE;
+      } else if (message instanceof UnSubscribeResponseMessage) {
+         messageType = MessageType.UNSUBSCRIBE_RESPONSE;
+      } else if (message instanceof RpcCallMessage) {
+         messageType = MessageType.RPC;
       } else {
-         if (!(var1 instanceof RpcResponseMessage)) {
-            String var2 = "Encoding messages of type " + $this$getMessageType.getClass() + " is not supported yet.";
-            throw new NotImplementedError("An operation is not implemented: " + var2);
+         if (!(message instanceof RpcResponseMessage)) {
+            String errorMessage = "Encoding messages of type " + $this$getMessageType.getClass() + " is not supported yet.";
+            throw new NotImplementedError("An operation is not implemented: " + errorMessage);
          }
 
-         var10000 = MessageType.RPC_RESPONSE;
+         messageType = MessageType.RPC_RESPONSE;
       }
 
-      return var10000;
+      return messageType;
    }
 
    private static final byte getMessageTypeByte(Message message) {

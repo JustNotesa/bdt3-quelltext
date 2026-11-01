@@ -112,7 +112,6 @@ public final class SecurityApiImpl implements SecurityApi {
    // $VF: Extended synchronized range to monitorexit
    private final Either<ErrorResult, Pair<String, List<String>>> getHardwareSm(byte[] seed) {
       synchronized (this) {
-         int $i$a$$synchronized$SecurityApiImpl$getHardwareSm$1 = 0;
          return this.smDriverProvider.get().andThen(lp$0 -> SecurityApiImpl.getHardwareSm$lambda$5$lambda$4(this, seed, (com.bosch.ebike.diagnostic.domain.crypto.SecurityModuleDriver)lp$0));
       }
    }
@@ -144,7 +143,6 @@ public final class SecurityApiImpl implements SecurityApi {
 
       try {
          SecurityModuleDriver it = (SecurityModuleDriver)var3;
-         int $i$a$$use$SecurityApiImpl$getHardwareSm$1$1$1 = 0;
          SecurityModuleProofUtil var10000 = this$0.smProofUtil;
          Intrinsics.checkNotNullExpressionValue(it, "it");
          return var10000.getSignatureAndChain(it, $seed);

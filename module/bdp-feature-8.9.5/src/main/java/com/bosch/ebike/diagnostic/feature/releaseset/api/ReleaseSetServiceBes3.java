@@ -161,7 +161,6 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
    private final Flow<Map<Component, IdentificationData>> getComponentInfos() {
       Flow $this$flatMapLatest$iv = this.triggerUpdateAgain;
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new ReleaseSetServiceBes3$getComponentInfos$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -187,10 +186,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       Flow requestIfPossible = FlowKt.combine(
          componentInfos, this.getBduApplications(), brandIdentifierFlow, idPairFlow, bikeCategoryFlow, ReleaseSetServiceBes3.doInit$obcData$2.INSTANCE
       );
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = requestIfPossible;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       Flow obcData = new ReleaseSetServiceBes3$doInit$$inlined$map$1($this$unsafeTransform$iv$iv, this);
       requestIfPossible = FlowKt.combine(isUpdateCheckPossible, obcData, new ReleaseSetServiceBes3.doInit$requestIfPossible$1(null));
       FlowKt.launchIn(
@@ -215,19 +211,13 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
    private final Flow<BduApplications> getBduApplications() {
       Flow $this$map$iv = BusFlowKt.busFlow(this.bus, DriveUnit.INSTANCE.getDataPoints().getComponentConnectedAndFullyReadOut());
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new ReleaseSetServiceBes3$special$$inlined$map$1($this$unsafeTransform$iv$iv, this);
    }
 
    private final Flow<IdentificationData> getInfos(Component c) {
       Flow $this$map$iv = BusFlowKt.busFlow(this.bus, c.getDataPoints().getComponentConnectedAndFullyReadOut());
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new ReleaseSetServiceBes3$getInfos$$inlined$map$1($this$unsafeTransform$iv$iv, this, c);
    }
 
@@ -238,14 +228,12 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
    @Override
    public void triggerUpdateCheck() {
       MutableStateFlow $this$update$iv = this.triggerUpdateAgain;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          boolean it$bool = (Boolean)prevValue$iv;
-         int $i$a$$update$ReleaseSetServiceBes3$triggerUpdateCheck$1 = 0;
          nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
@@ -336,10 +324,7 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
 
       private final <T> Flow<Sequence<T>> ensureAllNotNull(Flow<? extends Sequence<? extends T>> $this$ensureAllNotNull) {
          Flow $this$map$iv = $this$ensureAllNotNull;
-         int $i$f$map = 0;
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-         int $i$f$unsafeTransform = 0;
-         int $i$f$unsafeFlow = 0;
          return (Flow)new ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1($this$unsafeTransform$iv$iv);
       }
 
@@ -700,36 +685,28 @@ public final class ReleaseSetServiceBes3 extends AbstractService implements Rele
       private static final List invokeSuspend$lambda$3(BikeInformation $request, ReleaseSetServiceBes3 this$0, Set rs) {
          Intrinsics.checkNotNullExpressionValue(rs, "rs");
          Iterable $this$map$iv = rs;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             IbdUpdateReleaseSetBes3 it = (IbdUpdateReleaseSetBes3)item$iv$iv;
             Collection var33 = destination$iv$iv;
-            int $i$a$$map$ReleaseSetServiceBes3$doInit$1$2$1 = 0;
             IbdUpdateReleaseSetInfoBes3.Companion var10000 = IbdUpdateReleaseSetInfoBes3.Companion;
             Map $this$mapValues$iv = $request.getIdentificationData();
             BikeInformation var13 = $request;
             IbdUpdateReleaseSetBes3 var14 = it;
             IbdUpdateReleaseSetInfoBes3.Companion var15 = var10000;
-            int $i$f$mapValues = 0;
             Map $this$mapValuesTo$iv$iv = $this$mapValues$iv;
             Map destination$iv$ivx = new LinkedHashMap(MapsKt.mapCapacity($this$mapValues$iv.size()));
-            int $i$f$mapValuesTo = 0;
             Iterable $this$associateByTo$iv$iv$iv = $this$mapValuesTo$iv$iv.entrySet();
-            int $i$f$associateByTo = 0;
 
             for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
                Entry it$iv$iv = (Entry)element$iv$iv$iv;
                Map var25 = destination$iv$ivx;
-               int $i$a$$associateByTo$MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
                Object var10001 = it$iv$iv.getKey();
                Entry var27 = (Entry)element$iv$iv$iv;
                Object var28 = var10001;
                Map var29 = var25;
-               int $i$a$$mapValues$ReleaseSetServiceBes3$doInit$1$2$1$1 = 0;
                Component component = (Component)var27.getKey();
                ProductName var32 = ReleaseSetServiceBes3.access$getProductNameService$p(this$0).getProductNameNow(component);
                var29.put(var28, var32);

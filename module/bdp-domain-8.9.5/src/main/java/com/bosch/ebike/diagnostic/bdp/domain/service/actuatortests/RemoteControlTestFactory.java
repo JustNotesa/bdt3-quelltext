@@ -96,7 +96,6 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
       List miniRemoteTests = this.getMiniRemoteTests();
       List var4 = CollectionsKt.toMutableList(baseList);
       List $this$getBRC3600Tests_u24lambda_u2d0 = var4;
-      int $i$a$$apply$RemoteControlTestFactory$getBRC3600Tests$1 = 0;
       $this$getBRC3600Tests_u24lambda_u2d0.addAll(miniRemoteTests);
       return var4;
    }
@@ -106,7 +105,6 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
       List miniRemoteTests = this.getMiniRemoteTests();
       List var4 = CollectionsKt.toMutableList(baseList);
       List $this$getBRC3100Tests_u24lambda_u2d1 = var4;
-      int $i$a$$apply$RemoteControlTestFactory$getBRC3100Tests$1 = 0;
       $this$getBRC3100Tests_u24lambda_u2d1.addAll(miniRemoteTests);
       return var4;
    }
@@ -116,7 +114,6 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
       List miniRemoteTests = this.getMiniRemoteTests();
       List var4 = CollectionsKt.toMutableList(baseList);
       List $this$getBRC3800Tests_u24lambda_u2d2 = var4;
-      int $i$a$$apply$RemoteControlTestFactory$getBRC3800Tests$1 = 0;
       $this$getBRC3800Tests_u24lambda_u2d2.addAll(miniRemoteTests);
       return var4;
    }
@@ -129,28 +126,22 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
 
       List miniRemotes = var10000;
       Iterable $this$flatMap$iv = miniRemotes;
-      int $i$f$filter = 0;
       Iterable $this$flatMapTo$iv$iv = $this$flatMap$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          MiniRemote miniRemote = (MiniRemote)element$iv$iv;
-         int $i$a$$filter$RemoteControlTestFactory$getMiniRemoteTests$1 = 0;
          if (miniRemote.isConnected()) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
       $this$flatMap$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filter = 0;
       $this$flatMapTo$iv$iv = $this$flatMap$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          MiniRemote it = (MiniRemote)element$iv$iv;
-         int $i$a$$flatMap$RemoteControlTestFactory$getMiniRemoteTests$2 = 0;
          Iterable list$iv$iv = this.createTestList(TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300, new BleDeviceIdentifier(it.getMacAddress()));
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }

@@ -109,13 +109,10 @@ public interface ProductNameService<T> extends IService {
          Intrinsics.checkNotNullParameter(serialNumber, "serialNumber");
          Intrinsics.checkNotNullParameter(context, "context");
          ConcurrentMap $this$getOrPut$iv = latestKnownProductNameStorage;
-         int $i$f$getOrPut = 0;
          Object var10000 = $this$getOrPut$iv.get(comp);
          if (var10000 == null) {
-            int $i$a$$getOrPut$ProductNameService$Companion$latestKnownProductNameDefaultImpl$1 = 0;
             MutableStateFlow result = AbstractService.Companion.state(ProductName.UnknownName.INSTANCE);
             Flow $this$flatMapLatest$iv = FlowKt.distinctUntilChanged(FlowKt.filterNotNull(serialNumber));
-            int $i$f$flatMapLatest = 0;
             Flow transformedFlow = FlowKt.transformLatest(
                $this$flatMapLatest$iv,
                new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1(
@@ -126,7 +123,6 @@ public interface ProductNameService<T> extends IService {
                scope, context, null, new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(transformedFlow, result, null), 2, null
             );
             Object default$iv = result;
-            int $i$a$$let$MapsKt__MapsJVMKt$getOrPut$1$iv = 0;
             var10000 = $this$getOrPut$iv.putIfAbsent(comp, default$iv);
             if (var10000 == null) {
                var10000 = default$iv;

@@ -142,29 +142,21 @@ public final class DiagnosticOverviewService extends AbstractService {
    @NotNull
    public final Flow<List<DiagnosticOverviewComponent>> getConfiguredComponents() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       $this$flatMapLatest$iv = FlowKt.transformLatest($this$flatMapLatest$iv, new DiagnosticOverviewService$special$$inlined$flatMapLatest$1(null, this));
-      $i$f$flatMapLatest = 0;
       Flow $this$unsafeTransform$iv$iv = $this$flatMapLatest$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow)new DiagnosticOverviewService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
    public final Flow<Boolean> getBikeConnected() {
       Flow $this$map$iv = this.generation.getGeneration();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new DiagnosticOverviewService$special$$inlined$map$2($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
    public final Flow<Long> getOdometer() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new DiagnosticOverviewService$special$$inlined$flatMapLatest$2(null, this));
    }
 

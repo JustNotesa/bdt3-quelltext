@@ -138,11 +138,9 @@ public final class BikeSessionService extends AbstractService {
          this.session = session;
          this._bikeSessionFlow.setValue(session);
          Iterable $this$forEach$iv = this.onBikeSessionChangedConsumers;
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             Consumer it = (Consumer)element$iv;
-            int $i$a$$forEach$BikeSessionService$updateSession$1 = 0;
             it.accept(session);
          }
       }
@@ -261,11 +259,9 @@ public final class BikeSessionService extends AbstractService {
    @Override
    public void doShutdown() {
       Iterable $this$forEach$iv = this.sessionMixin.getAllOpenSubscriptions();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Event it = (Event)element$iv;
-         int $i$a$$forEach$BikeSessionService$doShutdown$1 = 0;
          this.sessionMixin.unsubscribeAll(it);
       }
 

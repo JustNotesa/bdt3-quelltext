@@ -342,7 +342,6 @@ public final class AccountApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findAccountRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$AccountApi$findAccountRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findAccountRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -441,7 +440,6 @@ public final class AccountApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getAccountByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$AccountApi$getAccountByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getAccountByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

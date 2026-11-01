@@ -708,7 +708,6 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       } else {
          List futures = this.getCompletableFuturesForDeletingIssues(issueIds);
          Collection $this$toTypedArray$iv = futures;
-         int $i$f$toTypedArray = 0;
          Collection thisCollection$iv = $this$toTypedArray$iv;
          CompletableFuture[] var6 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
          CompletableFuture.allOf(Arrays.copyOf(var6, var6.length))

@@ -294,8 +294,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             var146 = (Either)$result;
                                                                                                             break label248;
                                                                                                          case 3: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$1 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -305,8 +303,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label318;
                                                                                                          }
                                                                                                          case 4: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$1 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -315,8 +311,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label361;
                                                                                                          }
                                                                                                          case 5: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$2 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -326,8 +320,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label317;
                                                                                                          }
                                                                                                          case 6: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$2 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -336,8 +328,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label359;
                                                                                                          }
                                                                                                          case 7: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$3 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -347,8 +337,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label316;
                                                                                                          }
                                                                                                          case 8: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$3 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -357,8 +345,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label357;
                                                                                                          }
                                                                                                          case 9: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$4 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -368,8 +354,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label315;
                                                                                                          }
                                                                                                          case 10: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$7 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -378,8 +362,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label314;
                                                                                                          }
                                                                                                          case 11: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$8 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -389,8 +371,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label313;
                                                                                                          }
                                                                                                          case 12: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$8 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -399,8 +379,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label353;
                                                                                                          }
                                                                                                          case 13: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$9 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -410,8 +388,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label312;
                                                                                                          }
                                                                                                          case 14: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$9 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -420,8 +396,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label351;
                                                                                                          }
                                                                                                          case 15: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$10 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -431,8 +405,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label311;
                                                                                                          }
                                                                                                          case 16: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$10 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -441,8 +413,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label349;
                                                                                                          }
                                                                                                          case 17: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$11 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -452,8 +422,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label310;
                                                                                                          }
                                                                                                          case 18: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$11 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -462,8 +430,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label347;
                                                                                                          }
                                                                                                          case 19: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$12 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
@@ -473,8 +439,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label309;
                                                                                                          }
                                                                                                          case 20: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$12 = 0;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
@@ -483,8 +447,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label345;
                                                                                                          }
                                                                                                          case 21: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$13 = 0;
                                                                                                             var10 = (Bes2Bui330FlashAdapter)$continuation.L$1;
                                                                                                             autoplay = (String)$continuation.L$0;
                                                                                                             ResultKt.throwOnFailure($result);
@@ -492,8 +454,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             break label308;
                                                                                                          }
                                                                                                          case 22: {
-                                                                                                            int $i$f$andThenKt = 0;
-                                                                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$13 = 0;
                                                                                                             autoplay = (String)$continuation.L$0;
                                                                                                             ResultKt.throwOnFailure($result);
                                                                                                             var146 = (Either)$result;
@@ -528,7 +488,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                    }
 
                                                                                                    Either $this$andThenKt$iv = var146;
-                                                                                                   int $i$f$andThenKt = 0;
                                                                                                    if ($this$andThenKt$iv.isLeft()) {
                                                                                                       var146 = $this$andThenKt$iv.coerceLeft();
                                                                                                       Intrinsics.checkNotNullExpressionValue(
@@ -538,7 +497,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                    }
 
                                                                                                    Unit var124 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                                   int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$1 = 0;
                                                                                                    var10 = this;
                                                                                                    $continuation.L$0 = this;
                                                                                                    $continuation.L$1 = data;
@@ -587,7 +545,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                           }
 
                                                                                           Either $this$andThenKt$iv = var146;
-                                                                                          int $i$f$andThenKt = 0;
                                                                                           if ($this$andThenKt$iv.isLeft()) {
                                                                                              var146 = $this$andThenKt$iv.coerceLeft();
                                                                                              Intrinsics.checkNotNullExpressionValue(
@@ -597,7 +554,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                           }
 
                                                                                           Unit var126 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                          int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$2 = 0;
                                                                                           var10 = this;
                                                                                           $continuation.L$0 = this;
                                                                                           $continuation.L$1 = data;
@@ -643,7 +599,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                  }
 
                                                                                  Either $this$andThenKt$iv = var146;
-                                                                                 int $i$f$andThenKt = 0;
                                                                                  if ($this$andThenKt$iv.isLeft()) {
                                                                                     var146 = $this$andThenKt$iv.coerceLeft();
                                                                                     Intrinsics.checkNotNullExpressionValue(
@@ -653,7 +608,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                  }
 
                                                                                  Unit var128 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                 int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$3 = 0;
                                                                                  var10 = this;
                                                                                  $continuation.L$0 = this;
                                                                                  $continuation.L$1 = data;
@@ -697,7 +651,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                         }
 
                                                                         Either $this$andThenKt$iv = var146;
-                                                                        int $i$f$andThenKt = 0;
                                                                         if ($this$andThenKt$iv.isLeft()) {
                                                                            var146 = $this$andThenKt$iv.coerceLeft();
                                                                            Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -705,7 +658,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                         }
 
                                                                         Unit var130 = (Unit)$this$andThenKt$iv.getRight();
-                                                                        int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$4 = 0;
                                                                         var10 = this;
                                                                         $continuation.L$0 = this;
                                                                         $continuation.L$1 = data;
@@ -731,33 +683,28 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                   }
 
                                                                   Either $this$andThenKt$iv = var146;
-                                                                  int $i$f$andThenKt = 0;
                                                                   if ($this$andThenKt$iv.isLeft()) {
                                                                      var146 = $this$andThenKt$iv.coerceLeft();
                                                                      Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
                                                                   } else {
                                                                      File it = (File)$this$andThenKt$iv.getRight();
-                                                                     int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$5 = 0;
                                                                      var146 = this.handleDriveStepResult(
                                                                         this.formatMassStorageDrive(it), Bes2Bui330FlashAdapter.Step.FORMAT_DRIVE
                                                                      );
                                                                   }
 
                                                                   $this$andThenKt$iv = var146;
-                                                                  $i$f$andThenKt = 0;
                                                                   if ($this$andThenKt$iv.isLeft()) {
                                                                      var146 = $this$andThenKt$iv.coerceLeft();
                                                                      Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
                                                                   } else {
                                                                      File it = (File)$this$andThenKt$iv.getRight();
-                                                                     int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$6 = 0;
                                                                      var146 = this.handleDriveStepResult(
                                                                         this.copyFirmware(data, it), Bes2Bui330FlashAdapter.Step.COPY_FIRMWARE
                                                                      );
                                                                   }
 
                                                                   $this$andThenKt$iv = var146;
-                                                                  $i$f$andThenKt = 0;
                                                                   if ($this$andThenKt$iv.isLeft()) {
                                                                      var146 = $this$andThenKt$iv.coerceLeft();
                                                                      Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -765,7 +712,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                   }
 
                                                                   File it = (File)$this$andThenKt$iv.getRight();
-                                                                  int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$7 = 0;
                                                                   Either var151 = this.exitMassStorageMode(it);
                                                                   Bes2Bui330FlashAdapter.Step var162 = Bes2Bui330FlashAdapter.Step.EXIT_MASS_STORAGE_MODE;
                                                                   $continuation.L$0 = this;
@@ -790,7 +736,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                             }
 
                                                             Either $this$andThenKt$iv = var146;
-                                                            int $i$f$andThenKt = 0;
                                                             if ($this$andThenKt$iv.isLeft()) {
                                                                var146 = $this$andThenKt$iv.coerceLeft();
                                                                Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -798,7 +743,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                             }
 
                                                             Unit var135 = (Unit)$this$andThenKt$iv.getRight();
-                                                            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$8 = 0;
                                                             var10 = this;
                                                             $continuation.L$0 = this;
                                                             $continuation.L$1 = data;
@@ -842,7 +786,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                    }
 
                                                    Either $this$andThenKt$iv = var146;
-                                                   int $i$f$andThenKt = 0;
                                                    if ($this$andThenKt$iv.isLeft()) {
                                                       var146 = $this$andThenKt$iv.coerceLeft();
                                                       Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -850,7 +793,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                    }
 
                                                    Unit var137 = (Unit)$this$andThenKt$iv.getRight();
-                                                   int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$9 = 0;
                                                    var10 = this;
                                                    $continuation.L$0 = this;
                                                    $continuation.L$1 = data;
@@ -894,7 +836,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                           }
 
                                           Either $this$andThenKt$iv = var146;
-                                          int $i$f$andThenKt = 0;
                                           if ($this$andThenKt$iv.isLeft()) {
                                              var146 = $this$andThenKt$iv.coerceLeft();
                                              Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -902,7 +843,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                           }
 
                                           Unit var139 = (Unit)$this$andThenKt$iv.getRight();
-                                          int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$10 = 0;
                                           var10 = this;
                                           $continuation.L$0 = this;
                                           $continuation.L$1 = data;
@@ -944,7 +884,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                  }
 
                                  Either $this$andThenKt$iv = var146;
-                                 int $i$f$andThenKt = 0;
                                  if ($this$andThenKt$iv.isLeft()) {
                                     var146 = $this$andThenKt$iv.coerceLeft();
                                     Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -952,7 +891,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                  }
 
                                  Unit var141 = (Unit)$this$andThenKt$iv.getRight();
-                                 int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$11 = 0;
                                  var10 = this;
                                  $continuation.L$0 = this;
                                  $continuation.L$1 = data;
@@ -994,7 +932,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                         }
 
                         Either $this$andThenKt$iv = var146;
-                        int $i$f$andThenKt = 0;
                         if ($this$andThenKt$iv.isLeft()) {
                            var146 = $this$andThenKt$iv.coerceLeft();
                            Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -1002,7 +939,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                         }
 
                         Unit var143 = (Unit)$this$andThenKt$iv.getRight();
-                        int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$12 = 0;
                         var10 = this;
                         $continuation.L$0 = this;
                         $continuation.L$1 = data;
@@ -1044,7 +980,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                }
 
                Either $this$andThenKt$iv = var146;
-               int $i$f$andThenKt = 0;
                if ($this$andThenKt$iv.isLeft()) {
                   var146 = $this$andThenKt$iv.coerceLeft();
                   Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
@@ -1052,7 +987,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                }
 
                Unit var145 = (Unit)$this$andThenKt$iv.getRight();
-               int $i$a$$andThenKt$Bes2Bui330FlashAdapter$programComponent$result$13 = 0;
                var10 = this;
                Semver var157 = data.getAppData().getVersion();
                $continuation.L$0 = autoplay;
@@ -1238,8 +1172,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                var16 = $result;
                break;
             case 2: {
-               int $i$f$andThenKt = 0;
-               int $i$a$$andThenKt$Bes2Bui330FlashAdapter$prepareProgrammingAndCheckPreconditions$2 = 0;
                timeoutMillis = $continuation.J$0;
 
                ResultKt.throwOnFailure($result);
@@ -1259,8 +1191,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                break label69;
             }
             case 3: {
-               int $i$f$andThenKt = 0;
-               int $i$a$$andThenKt$Bes2Bui330FlashAdapter$prepareProgrammingAndCheckPreconditions$2 = 0;
                timeoutMillis = $continuation.J$0;
                result = (Either)$continuation.L$1;
 
@@ -1272,7 +1202,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          }
 
          Either $this$andThenKt$iv = (Either)var16;
-         int $i$f$andThenKt = 0;
          if ($this$andThenKt$iv.isLeft()) {
             Either var15 = $this$andThenKt$iv.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
@@ -1280,7 +1209,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          }
 
          Unit var18 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2Bui330FlashAdapter$prepareProgrammingAndCheckPreconditions$2 = 0;
          timeoutMillis = System.currentTimeMillis() + this.getSettings().get(Setting.Bes2Bui330FlashPreconditionCheckTimeout).longValue();
          Either var19 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var19, "right(Unit)");
@@ -1442,8 +1370,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             var11 = $result;
             break;
          case 2:
-            int $i$f$andThenKt = 0;
-            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$enterMassStorageMode$2 = 0;
             ResultKt.throwOnFailure($result);
             return (Either)$result;
          default:
@@ -1451,14 +1377,12 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       }
 
       Either $this$andThenKt$iv = (Either)var11;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          Either var13 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
          return var13;
       } else {
          Unit var12 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2Bui330FlashAdapter$enterMassStorageMode$2 = 0;
          Intrinsics.checkNotNullExpressionValue(connectedDrives, "connectedDrives");
          List var10001 = ArraysKt.toList(connectedDrives);
          $continuation.L$0 = null;
@@ -1633,13 +1557,11 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
          try {
             FileInputStream fis = ex;
-            int $i$a$$use$Bes2Bui330FlashAdapter$copyFirmware$1 = 0;
             var var9 = new FileOutputStream(target);
             Throwable var10 = null;
 
             try {
                FileOutputStream fos = var9;
-               int $i$a$$use$Bes2Bui330FlashAdapter$copyFirmware$1$1 = 0;
                long fileSize = source.length();
                int packetSize = (int)fileSize / 40;
                long bytesCopied = 0L;
@@ -2030,7 +1952,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          Integer var10000 = step.getProgressAfter();
          if (var10000 != null) {
             int it = var10000.intValue();
-            int $i$a$$let$Bes2Bui330FlashAdapter$handleStepResult$1 = 0;
             this.get_progress().setValue(step.getProgressAfter());
          }
       }
@@ -2078,8 +1999,6 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             var10 = $result;
             break;
          case 2:
-            int $i$f$andThenKt = 0;
-            int $i$a$$andThenKt$Bes2Bui330FlashAdapter$restartComponent$2 = 0;
             ResultKt.throwOnFailure($result);
             return (Either)$result;
          default:
@@ -2087,14 +2006,12 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       }
 
       Either $this$andThenKt$iv = (Either)var10;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          Either var12 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var12, "{\n    this.coerceLeft()\n  }");
          return var12;
       } else {
          Unit var11 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2Bui330FlashAdapter$restartComponent$2 = 0;
          $continuation.L$0 = null;
          $continuation.label = 2;
          Object var10000 = super.restartComponent($continuation);

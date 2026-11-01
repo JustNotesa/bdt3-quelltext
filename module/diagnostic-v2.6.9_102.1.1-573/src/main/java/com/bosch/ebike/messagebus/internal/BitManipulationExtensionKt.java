@@ -96,9 +96,9 @@ public final class BitManipulationExtensionKt {
    }
 
    public static final boolean isMSBSet$xj2QHRw(short $this$isMSBSet_u2dxj2QHRw) {
-      short var1 = ushr$vckuEUM($this$isMSBSet_u2dxj2QHRw, 15);
-      byte var2 = 0;
-      return UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(var1 & 65535), var2) > 0;
+      short shiftedValue = ushr$vckuEUM($this$isMSBSet_u2dxj2QHRw, 15);
+      byte zero = 0;
+      return UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(shiftedValue & 65535), zero) > 0;
    }
 
    public static final int getBits(int x, int pos, int n) {

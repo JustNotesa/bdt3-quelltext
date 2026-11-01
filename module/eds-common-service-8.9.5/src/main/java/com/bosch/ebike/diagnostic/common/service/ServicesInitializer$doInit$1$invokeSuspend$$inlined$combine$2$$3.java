@@ -60,32 +60,26 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$ServicesInitializer$doInit$1$4 = 0;
             MutableStateFlow var10000 = ServicesInitializer.access$get_allServicesInitialized$p(this.this$0);
             Iterable $this$fold$iv = this.$servicesInitialized$inlined;
             MutableStateFlow var8 = var10000;
-            int $i$f$map = 0;
             Iterable $i$f$fold = $this$fold$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$fold$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $i$f$fold) {
                StateFlow a = (StateFlow)item$iv$iv;
                Collection var16 = destination$iv$iv;
-               int $i$a$$map$ServicesInitializer$doInit$1$4$1 = 0;
                var16.add(Boxing.boxBoolean((Boolean)a.getValue()));
             }
 
             $this$fold$iv = (Iterable & List)destination$iv$iv;
             Boolean var20 = Boxing.boxBoolean(true);
             var8 = var8;
-            int $i$f$foldx = 0;
             Object accumulator$iv = var20;
 
             for (Object element$iv : $this$fold$iv) {
                boolean var25 = (Boolean)element$iv;
                boolean a = (Boolean)accumulator$iv;
-               int $i$a$$fold$ServicesInitializer$doInit$1$4$2 = 0;
                accumulator$iv = Boxing.boxBoolean(a & var25);
             }
 

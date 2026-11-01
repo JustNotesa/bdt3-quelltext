@@ -92,13 +92,9 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
    @Override
    public Either<ErrorResult, Permissions> getPermissions() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var22;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$ObcPermissionsFacadeImpl$getPermissions$1 = 0;
          BdpPermissionsControllerApi var28 = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
@@ -112,22 +108,16 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
                List var30 = var29.getPermissions();
                if (var30 != null) {
                   Iterable $this$mapNotNull$iv = var30;
-                  int $i$f$mapNotNull = 0;
                   Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                   var destination$iv$iv = new ArrayList();
-                  int $i$f$mapNotNullTo = 0;
                   Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-                  int $i$f$forEach = 0;
 
                   for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                      Object element$iv$iv = element$iv$iv$iv;
-                     int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                      String it = (String)element$iv$iv;
-                     int $i$a$$mapNotNull$ObcPermissionsFacadeImpl$getPermissions$1$1 = 0;
                      Permission var31 = this.mapStringToPermission(it);
                      if (var31 != null) {
                         Object it$iv$iv = var31;
-                        int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                         destination$iv$iv.add(it$iv$iv);
                      }
                   }

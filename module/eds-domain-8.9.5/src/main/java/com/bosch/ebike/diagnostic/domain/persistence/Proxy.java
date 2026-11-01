@@ -77,7 +77,6 @@ public final class Proxy extends AddressBook {
       if (username != null) {
          CharSequence var2 = username;
          if (var2.length() == 0) {
-            int $i$a$$ifEmpty$Proxy$mkCredentials$1 = 0;
             var7 = null;
          } else {
             var7 = (String)var2;
@@ -93,7 +92,6 @@ public final class Proxy extends AddressBook {
          String var10001;
          if (var6.length() == 0) {
             String var5 = var7;
-            int $i$a$$ifEmpty$Proxy$mkCredentials$2 = 0;
             var10001 = null;
             var7 = var5;
          } else {
@@ -124,7 +122,6 @@ public final class Proxy extends AddressBook {
 
       Credentials var2 = new Credentials();
       Credentials it = var2;
-      int $i$a$$also$Proxy$mkCredentials$3 = 0;
       it.setUsername(username);
       it.setPassword(password);
       it.setAddress("632748d8-575a-4860-8641-4ede57539752");

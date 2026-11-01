@@ -57,7 +57,6 @@ public final class ReleaseSetServiceBes2$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             List components = (List)it;
-            int $i$a$$flatMapLatest$ReleaseSetServiceBes2$componentInfos$1 = 0;
             Flow var10001 = this.this$0.getInfosForComponents(components);
             Continuation var10002 = this;
             this.label = 1;

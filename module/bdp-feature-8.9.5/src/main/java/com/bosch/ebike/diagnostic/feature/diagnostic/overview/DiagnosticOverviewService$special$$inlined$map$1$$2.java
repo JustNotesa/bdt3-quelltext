@@ -60,10 +60,8 @@ public final class DiagnosticOverviewService$special$$inlined$map$1$$2<T> implem
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            int $i$a$$map$DiagnosticOverviewService$configuredComponents$2 = 0;
             Iterable var10000 = it;
             DiagnosticOverviewService.configuredComponents$2$1 var12 = DiagnosticOverviewService.configuredComponents$2$1.INSTANCE;
             Comparator var10001 = Comparator.comparing(new DiagnosticOverviewService.sam$java_util_function_Function$0(var12));
@@ -78,7 +76,6 @@ public final class DiagnosticOverviewService$special$$inlined$map$1$$2<T> implem
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

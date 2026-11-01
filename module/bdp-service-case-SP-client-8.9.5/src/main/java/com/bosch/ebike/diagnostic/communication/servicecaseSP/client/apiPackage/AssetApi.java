@@ -341,7 +341,6 @@ public final class AssetApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findAssetRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$AssetApi$findAssetRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findAssetRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -440,7 +439,6 @@ public final class AssetApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getAssetByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$AssetApi$getAssetByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getAssetByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

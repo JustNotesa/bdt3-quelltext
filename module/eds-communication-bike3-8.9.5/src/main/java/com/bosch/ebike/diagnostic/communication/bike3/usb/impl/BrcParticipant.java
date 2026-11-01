@@ -130,9 +130,9 @@ public final class BrcParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcParticipant.doInit$1$1 var3 = new BrcParticipant.doInit$1$1(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return var3;
+         BrcParticipant.doInit$1$1 continuation = new BrcParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return continuation;
       }
 
       @Nullable
@@ -191,9 +191,9 @@ public final class BrcParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcParticipant.doInit$1$2 var3 = new BrcParticipant.doInit$1$2(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return var3;
+         BrcParticipant.doInit$1$2 continuation = new BrcParticipant.doInit$1$2(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return continuation;
       }
 
       @Nullable
@@ -252,9 +252,9 @@ public final class BrcParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcParticipant.doInit$1$3 var3 = new BrcParticipant.doInit$1$3(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return var3;
+         BrcParticipant.doInit$1$3 continuation = new BrcParticipant.doInit$1$3(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return continuation;
       }
 
       @Nullable
@@ -313,9 +313,9 @@ public final class BrcParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcParticipant.doInit$1$4 var3 = new BrcParticipant.doInit$1$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BrcParticipant.doInit$1$4 continuation = new BrcParticipant.doInit$1$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -374,9 +374,9 @@ public final class BrcParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcParticipant.doInit$1$5 var3 = new BrcParticipant.doInit$1$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BrcParticipant.doInit$1$5 continuation = new BrcParticipant.doInit$1$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

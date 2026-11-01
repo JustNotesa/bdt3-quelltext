@@ -86,11 +86,9 @@ public final class SettingsImpl implements Settings {
 
    private final <T> List<Consumer<? super T>> getSubscribers(SettingBase<T> key) {
       Map $this$getOrPut$iv = this.subscribers;
-      int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(key);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$$getOrPut$SettingsImpl$getSubscribers$1 = 0;
          Object answer$iv = new ArrayList();
          $this$getOrPut$iv.put(key, answer$iv);
          var10000 = answer$iv;
@@ -195,11 +193,9 @@ public final class SettingsImpl implements Settings {
       if (value == null) {
          SettingsPropertiesWrapper.remove(key.getBase());
          Iterable $this$forEach$iv = this.getSubscribers(key);
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             Consumer it = (Consumer)element$iv;
-            int $i$a$$forEach$SettingsImpl$put$1 = 0;
             it.accept(key.getDefaultValue());
          }
       } else {
@@ -232,11 +228,9 @@ public final class SettingsImpl implements Settings {
             }
 
             Iterable $this$forEach$iv = this.getSubscribers(key);
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Consumer it = (Consumer)element$iv;
-               int $i$a$$forEach$SettingsImpl$put$2 = 0;
                it.accept(value);
             }
          } catch (JacksonException e) {

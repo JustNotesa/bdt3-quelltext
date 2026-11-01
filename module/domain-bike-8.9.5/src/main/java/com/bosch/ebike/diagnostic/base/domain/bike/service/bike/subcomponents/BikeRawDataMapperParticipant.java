@@ -221,7 +221,6 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       Set dps = this.getBus().rpcSync(component.getMethods().getGetAllDatapoints()).orElse(SetsKt.emptySet());
       Intrinsics.checkNotNullExpressionValue(dps, "dps");
       Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(dps);
-      int $i$f$filterIsInstance = 0;
       Sequence var10000 = SequencesKt.filter(
          $this$filterIsInstance$iv, BikeRawDataMapperParticipant$getMapOfDataPointsForComponent$$inlined$filterIsInstance$1.INSTANCE
       );
@@ -310,11 +309,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       Set assistModeStats = var10000;
       Map assistModeToStats = new LinkedHashMap();
       Iterable $this$forEach$iv = assistModeStats;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv;
-         int $i$a$$forEach$BikeRawDataMapperParticipant$getAssistModeStatistics$1 = 0;
          Pair[] var9 = new Pair[]{TuplesKt.to("distanceDriven", it.getDistanceDriven()), TuplesKt.to("energyConsumed", it.getEnergyConsumed())};
          Map stats = MapsKt.mapOf(var9);
          assistModeToStats.put(it.getId(), stats);
@@ -739,7 +736,6 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
          Object dp = var1.component2();
          Pair var10000;
          if ((dp instanceof DataPoint ? (DataPoint)dp : null) != null) {
-            int $i$a$$let$BikeRawDataMapperParticipant$readByAccessors$2$1 = 0;
             var10000 = TuplesKt.to(name, dp);
          } else {
             var10000 = null;

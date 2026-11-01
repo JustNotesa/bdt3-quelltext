@@ -54,7 +54,6 @@ public final class ServiceInspectionSourceBes2$_get_connectedComponents_$lambda$
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             InspectionCategory[] inspectionCategories = (InspectionCategory[])it;
-            int $i$a$$combine$ServiceInspectionSourceBes2$connectedComponents$1$2 = 0;
             List var10001 = CollectionsKt.toList(ArraysKt.filterNotNull(inspectionCategories));
             Continuation var10002 = this;
             this.label = 1;

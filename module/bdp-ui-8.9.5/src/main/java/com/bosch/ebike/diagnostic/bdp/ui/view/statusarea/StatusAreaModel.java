@@ -111,21 +111,12 @@ public final class StatusAreaModel extends BdModuleModel {
    public void startSubscriptions() {
       super.startSubscriptions();
       Flow $this$map$iv = this.generation.getGeneration();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       Flow bikeConnectedFlow = FlowKt.flowOn(new StatusAreaModel$startSubscriptions$$inlined$map$1($this$unsafeTransform$iv$iv), this.getDefault());
       Flow $this$map$ivx = FlowKt.conflate(this.service.getConfiguredComponents());
-      int $i$f$mapx = 0;
       Flow $this$unsafeTransform$iv$ivx = $this$map$ivx;
-      $i$f$unsafeFlow = 0;
-      int $i$f$unsafeFlowx = 0;
       Flow $this$map$ivxx = FlowKt.distinctUntilChanged(new StatusAreaModel$startSubscriptions$$inlined$map$2($this$unsafeTransform$iv$ivx));
-      int $i$f$mapxx = 0;
       Flow $this$unsafeTransform$iv$ivxx = $this$map$ivxx;
-      $i$f$unsafeFlow = 0;
-      $i$f$unsafeFlowx = 0;
       $this$map$iv = FlowKt.flowOn(new StatusAreaModel$startSubscriptions$$inlined$map$3($this$unsafeTransform$iv$ivxx, this), this.getDefault());
       FlowKt.launchIn(
          FlowKt.flowCombine(bikeConnectedFlow, $this$map$iv, new StatusAreaModel.startSubscriptions$1(this, null)),

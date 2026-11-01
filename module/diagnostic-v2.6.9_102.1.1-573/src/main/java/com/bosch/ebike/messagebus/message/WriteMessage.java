@@ -98,10 +98,10 @@ public final class WriteMessage<T> implements RequestMessage, Payloaded<T> {
    @NotNull
    public WriteResponseMessage createResponse(@NotNull ResponseMessageStatusCode statusCode) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
-      Address var2 = this.getDestination();
-      Address var3 = this.getSource();
-      byte var4 = this.getSequenceNumber$w2LRezQ();
-      return new WriteResponseMessage(var3, statusCode, var4, var2, null);
+      Address responseSource = this.getDestination();
+      Address responseDestination = this.getSource();
+      byte responseSequenceNumber = this.getSequenceNumber$w2LRezQ();
+      return new WriteResponseMessage(responseDestination, statusCode, responseSequenceNumber, responseSource, null);
    }
 
    public final T component1() {
@@ -129,24 +129,24 @@ public final class WriteMessage<T> implements RequestMessage, Payloaded<T> {
       return new WriteMessage<>(payload, destination, sequenceNumber, source, null);
    }
 
-   public static WriteMessage copy$SpDDLgk$default(WriteMessage var0, Object var1, Address var2, byte var3, Address var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.getPayload();
+   public static WriteMessage copy$SpDDLgk$default(WriteMessage this$0, Object payload, Address destination, byte sequenceNumber, Address source, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         payload = this$0.getPayload();
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.getDestination();
+      if ((mask & 2) != 0) {
+         destination = this$0.getDestination();
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 4) != 0) {
+         sequenceNumber = this$0.getSequenceNumber$w2LRezQ();
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.getSource();
+      if ((mask & 8) != 0) {
+         source = this$0.getSource();
       }
 
-      return var0.copy$SpDDLgk(var1, var2, var3, var4);
+      return this$0.copy$SpDDLgk(payload, destination, sequenceNumber, source);
    }
 
    @NotNull
@@ -178,13 +178,13 @@ public final class WriteMessage<T> implements RequestMessage, Payloaded<T> {
       } else if (!(other instanceof WriteMessage)) {
          return false;
       } else {
-         WriteMessage var2 = (WriteMessage)other;
-         if (!Intrinsics.areEqual(this.getPayload(), var2.getPayload())) {
+         WriteMessage otherMessage = (WriteMessage)other;
+         if (!Intrinsics.areEqual(this.getPayload(), otherMessage.getPayload())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         } else if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
          } else {
-            return this.getSequenceNumber$w2LRezQ() != var2.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+            return this.getSequenceNumber$w2LRezQ() != otherMessage.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
          }
       }
    }

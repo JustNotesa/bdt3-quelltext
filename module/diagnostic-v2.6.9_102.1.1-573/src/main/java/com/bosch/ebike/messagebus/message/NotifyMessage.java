@@ -78,16 +78,16 @@ public final class NotifyMessage<T> implements Message, Payloaded<T> {
       return new NotifyMessage<>((T)payload, source);
    }
 
-   public static NotifyMessage copy$default(NotifyMessage var0, Object var1, Address var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.getPayload();
+   public static NotifyMessage copy$default(NotifyMessage $this, Object payload, Address source, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         payload = $this.getPayload();
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.getSource();
+      if ((mask & 2) != 0) {
+         source = $this.getSource();
       }
 
-      return var0.copy(var1, var2);
+      return $this.copy(payload, source);
    }
 
    @NotNull
@@ -112,7 +112,7 @@ public final class NotifyMessage<T> implements Message, Payloaded<T> {
          return false;
       }
 
-      NotifyMessage var2 = (NotifyMessage)other;
-      return !Intrinsics.areEqual(this.getPayload(), var2.getPayload()) ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+      NotifyMessage otherMessage = (NotifyMessage)other;
+      return !Intrinsics.areEqual(this.getPayload(), otherMessage.getPayload()) ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
    }
 }

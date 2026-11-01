@@ -30,11 +30,9 @@ public final class AppBrokerImpl$routeMessageToDestination$$inlined$sortedByDesc
    @Override
    public final int compare(Object a, Object b) {
       Address it = (Address)b;
-      int $i$a$$sortedByDescending$AppBrokerImpl$routeMessageToDestination$nextHopAddress$2 = 0;
-      Comparable var10000 = KotlinBruecke.UShort_box$impl(it.build$Mh2AYeg());
+      Comparable bBuildValue = KotlinBruecke.UShort_box$impl(it.build$Mh2AYeg());
       it = (Address)a;
-      Comparable var5 = var10000;
-      $i$a$$sortedByDescending$AppBrokerImpl$routeMessageToDestination$nextHopAddress$2 = 0;
-      return ComparisonsKt.compareValues(var5, KotlinBruecke.UShort_box$impl(it.build$Mh2AYeg()));
+      Comparable firstCompareValue = bBuildValue;
+      return ComparisonsKt.compareValues(firstCompareValue, KotlinBruecke.UShort_box$impl(it.build$Mh2AYeg()));
    }
 }

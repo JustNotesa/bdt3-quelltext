@@ -176,7 +176,6 @@ public final class AttachmentApi extends ApiClient {
       List localVariableBody = body;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$addAttachmentRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$AttachmentApi$addAttachmentRequestConfig$localVariableQuery$1 = 0;
       if (allOrNone != null) {
          $this$addAttachmentRequestConfig_u24lambda_u2d0.put("allOrNone", CollectionsKt.listOf(allOrNone.toString()));
       }
@@ -187,7 +186,6 @@ public final class AttachmentApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var11 = userAgent;
       String $this$addAttachmentRequestConfig_u24lambda_u2d1 = var11;
-      int $i$a$$apply$AttachmentApi$addAttachmentRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$addAttachmentRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var12 = RequestMethod.POST;
       return new RequestConfig<>(var12, "/", localVariableHeaders, localVariableQuery, localVariableBody);
@@ -268,7 +266,6 @@ public final class AttachmentApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/json");
       String var6 = userAgent;
       String $this$getAttachmentByIdRequestConfig_u24lambda_u2d2 = var6;
-      int $i$a$$apply$AttachmentApi$getAttachmentByIdRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$getAttachmentByIdRequestConfig_u24lambda_u2d2.toString());
       RequestMethod var9 = RequestMethod.GET;
       $this$getAttachmentByIdRequestConfig_u24lambda_u2d2 = KotlinBruecke.StringsKt_replace$default("/{id}", "{id}", String.valueOf(id), false, 4, null);

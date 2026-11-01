@@ -42,7 +42,7 @@ public abstract class SubscribeCallback<T> {
       this.job = $set$$$;
    }
 
-   public abstract void onValue(T var1);
+   public abstract void onValue(T newValue);
 
    public final void cancelSubscription() {
       if (this.job != null) {

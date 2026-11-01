@@ -81,12 +81,10 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
    public Either<ErrorResult, Resource> getResourceById(@NotNull String id) {
       Intrinsics.checkNotNullParameter(id, "id");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var6;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$ResourceRegistryServiceImpl$getResourceById$1 = 0;
          Resource var12 = this.getResources().getValue().get(id);
          if (var12 == null) {
             Either var14 = Either.left(ResourceRegistry.Errors.UnknownResource.INSTANCE);
@@ -120,23 +118,17 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
    public Either<ErrorResult, Resource> registerResource(@NotNull Resource resource) {
       Intrinsics.checkNotNullParameter(resource, "resource");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var13;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$ResourceRegistryServiceImpl$registerResource$1 = 0;
          MutableStateFlow $this$update$iv = this._resources;
-         int $i$f$update = 0;
 
          Object prevValue$iv;
          Object nextValue$iv;
          do {
             prevValue$iv = $this$update$iv.getValue();
             nextValue$iv = (Map)prevValue$iv;
-            int $i$a$$update$ResourceRegistryServiceImpl$registerResource$1$1 = 0;
             nextValue$iv = MapsKt.plus((Map<? extends String, ? extends Resource>)nextValue$iv, TuplesKt.to(resource.getId(), resource));
          } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
@@ -164,14 +156,12 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
    public void unregisterResource(@NotNull Resource resource) {
       Intrinsics.checkNotNullParameter(resource, "resource");
       MutableStateFlow $this$update$iv = this._resources;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          nextValue$iv = (Map)prevValue$iv;
-         int $i$a$$update$ResourceRegistryServiceImpl$unregisterResource$1 = 0;
          nextValue$iv = MapsKt.minus((Map)nextValue$iv, resource.getId());
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
@@ -181,12 +171,10 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
    public Either<ErrorResult, Resource> createResourceForLbtpPushToDataPoint$vckuEUM(short address, @NotNull String id) {
       Intrinsics.checkNotNullParameter(id, "id");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1x = 0;
          Either var12 = Either.left(new NotSupported(ResourceRegistry.Methods.CreateResourceForLbtpPushToDataPoint.INSTANCE));
          Intrinsics.checkNotNullExpressionValue(var12, "left(NotSupported(Resour\u2026eForLbtpPushToDataPoint))");
          return var12;

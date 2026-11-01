@@ -489,8 +489,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
                   var15 = $result;
                   break;
                case 2:
-                  int $i$f$andThenKt = 0;
-                  int $i$a$$andThenKt$Bes3ComponentAdapterImpl$deleteAllIssues$2 = 0;
                   var6 = (Bes3ComponentAdapterImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
                   var10000 = $result;
@@ -502,7 +500,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
             Object var8 = var15;
             var16 = var6;
             Either $this$andThenKt$iv = var7.guardIssueReturn((Either<ErrorResult, ExecuteInformationManagerCommandReturn>)var8);
-            int $i$f$andThenKt = 0;
             if ($this$andThenKt$iv.isLeft()) {
                var18 = $this$andThenKt$iv.coerceLeft();
                Intrinsics.checkNotNullExpressionValue(var18, "{\n    this.coerceLeft()\n  }");
@@ -511,7 +508,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
 
             ExecuteInformationManagerCommandReturn var10001 = (ExecuteInformationManagerCommandReturn)$this$andThenKt$iv.getRight();
             var6 = var6;
-            int $i$a$$andThenKt$Bes3ComponentAdapterImpl$deleteAllIssues$2 = 0;
             $continuation.L$0 = var6;
             $continuation.L$1 = null;
             $continuation.L$2 = null;
@@ -851,7 +847,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, useCases, readTransformer
       );
       BikeStateImpl p0 = var5;
-      int $i$a$$also$Bes3ComponentAdapterImpl$bikeState$1 = 0;
       this.dataPointCreated(p0);
       return var5;
    }
@@ -886,7 +881,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, writeTransformer, useCases, readTransformer
       );
       BikeStateImpl p0 = var6;
-      int $i$a$$also$Bes3ComponentAdapterImpl$bikeStateWritable$1 = 0;
       this.dataPointCreated(p0);
       return var6;
    }
@@ -919,7 +913,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, useCases, readTransformer
       );
       BikeStateImpl p0 = var5;
-      int $i$a$$also$Bes3ComponentAdapterImpl$bikeStateSubscribable$1 = 0;
       this.dataPointCreated(p0);
       return var5;
    }
@@ -954,7 +947,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, writeTransformer, useCases, readTransformer
       );
       BikeStateImpl p0 = var6;
-      int $i$a$$also$Bes3ComponentAdapterImpl$bikeStateWritableSubscribable$1 = 0;
       this.dataPointCreated(p0);
       return var6;
    }
@@ -980,7 +972,6 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Continuation var5 = $completion;
       SafeContinuation var6 = new SafeContinuation(IntrinsicsKt.intercepted(var5));
       Continuation cont = var6;
-      int $i$a$$suspendCoroutine$Bes3ComponentAdapterImpl$callMessageBusRpc$2 = 0;
       this.messageBusScheduler
          .receiveRequest(
             (RequestSuspend<?>)(

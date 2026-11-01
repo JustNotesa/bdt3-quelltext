@@ -583,11 +583,9 @@ public class ServiceCaseService extends AbstractParticipant {
       builder.setHost(urlObject.getHost());
       builder.setPath(urlObject.getPath());
       Map<String, String> $this$forEach$iv = parameters;
-      int $i$f$forEach = 0;
 
       for (Entry<String, String> element$iv : $this$forEach$iv.entrySet()) {
          Entry var9 = element$iv;
-         int $i$a$$forEach$ServiceCaseService$buildServiceCaseUrl$1 = 0;
          String key = (String)var9.getKey();
          String value = (String)var9.getValue();
          builder.addParameter(key, value);
@@ -671,7 +669,6 @@ public class ServiceCaseService extends AbstractParticipant {
             this$0.deleteParentDirectoryOf($zipFile);
             if ($browseToCreateCaseUri != null) {
                URI it = $browseToCreateCaseUri;
-               int $i$a$$let$ServiceCaseService$uploadAttachmentAndOpenBrowser$1$1 = 0;
                $browseTo.accept(it);
             }
          }

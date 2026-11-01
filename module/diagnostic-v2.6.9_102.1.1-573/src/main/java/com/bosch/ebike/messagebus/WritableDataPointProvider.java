@@ -23,5 +23,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface WritableDataPointProvider<T> extends DataPointProvider<T> {
    @Nullable
-   Object onWrite(T var1, @NotNull Continuation<? super Boolean> var2);
+   Object onWrite(T value, @NotNull Continuation<? super Boolean> $completion);
 }

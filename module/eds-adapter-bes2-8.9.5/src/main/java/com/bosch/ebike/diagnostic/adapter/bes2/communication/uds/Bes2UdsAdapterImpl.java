@@ -202,7 +202,6 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             ResultKt.throwOnFailure($result);
             $this$withLock_u24default$iv = $this.requestMutex;
             owner$iv = null;
-            int $i$f$withLock = 0;
             $continuation.L$0 = $this;
             $continuation.L$1 = udsRequest;
             $continuation.L$2 = $this$withLock_u24default$iv;
@@ -215,7 +214,6 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             break;
          }
          case 1: {
-            int $i$f$withLock = 0;
             owner$iv = null;
             $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
             udsRequest = (UdsRequest)$continuation.L$1;
@@ -227,8 +225,6 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
          case 2:
          case 3:
          case 4: {
-            int $i$f$withLock = 0;
-            int $i$a$$withLock$default$Bes2UdsAdapterImpl$sendRequest$2 = 0;
             owner$iv = null;
             $this$withLock_u24default$iv = (Mutex)$continuation.L$2;
             udsRequest = (UdsRequest)$continuation.L$1;
@@ -244,7 +240,6 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
       try {
          byte[] response;
          if (step == 0) {
-            int $i$a$$withLock$default$Bes2UdsAdapterImpl$sendRequest$2 = 0;
             $continuation.L$0 = $this;
             $continuation.L$1 = udsRequest;
             $continuation.L$2 = $this$withLock_u24default$iv;

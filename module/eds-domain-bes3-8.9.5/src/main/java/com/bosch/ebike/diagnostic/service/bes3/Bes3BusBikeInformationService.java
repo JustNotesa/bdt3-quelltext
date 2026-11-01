@@ -230,29 +230,17 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       this.bhu = bhu;
       this.bcm = bcm;
       Flow $this$map$iv = BusFlowKt.busFlow(this.bus, Bike.INSTANCE.getDataPoints().getBikeConnectedAndReadOut());
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       this.bikeConnectedAndReadOut = new Bes3BusBikeInformationService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
       $this$map$iv = BusFlowKt.busFlow(this.bus, Bike.INSTANCE.getDataPoints().getAllIssuesReadOut());
-      $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
-      $i$f$unsafeTransform = 0;
-      $i$f$unsafeFlow = 0;
       this.allIssuesReadOut = new Bes3BusBikeInformationService$special$$inlined$map$2($this$unsafeTransform$iv$iv);
       this.configuredComponents = (Flow)FlowKt.channelFlow(new Bes3BusBikeInformationService.configuredComponents$1(this, null));
       $this$map$iv = this.configuredComponents;
-      $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
-      $i$f$unsafeTransform = 0;
-      $i$f$unsafeFlow = 0;
       this.connectedComponents = (Flow)new Bes3BusBikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
       $this$map$iv = this.connectedComponents;
-      $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
-      $i$f$unsafeTransform = 0;
-      $i$f$unsafeFlow = 0;
       this.connectedAndReadOutComponents = (Flow)new Bes3BusBikeInformationService$special$$inlined$map$4($this$unsafeTransform$iv$iv, this);
    }
 
@@ -301,14 +289,11 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
    private final List<Diagnosable> filterConnectedAndReadOUt(List<? extends Diagnosable> $this$filterConnectedAndReadOUt) {
       Iterable $this$filter$iv = $this$filterConnectedAndReadOUt;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Diagnosable it = (Diagnosable)element$iv$iv;
-         int $i$a$$filter$Bes3BusBikeInformationService$filterConnectedAndReadOUt$1 = 0;
          Diagnosable var11 = it;
          boolean var12;
          if (var11 instanceof Component) {
@@ -339,14 +324,11 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
    private final List<Diagnosable> filterConnected(List<? extends Diagnosable> $this$filterConnected) {
       Iterable $this$filter$iv = $this$filterConnected;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Diagnosable it = (Diagnosable)element$iv$iv;
-         int $i$a$$filter$Bes3BusBikeInformationService$filterConnected$1 = 0;
          Diagnosable var11 = it;
          if (var11 instanceof Component
             ? EConnectedState.Companion.isConnected(this.bus.read(((Component)it).getDataPoints().getConnectedState()))
@@ -724,11 +706,9 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final void invoke(@Nullable List<? extends BleDevice> bleDevices) {
             Iterable $this$forEach$iv = this.$bleMixin.getAllOpenSubscriptions();
             ParticipantMixin var3 = this.$bleMixin;
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Event dp = (Event)element$iv;
-               int $i$a$$forEach$Bes3BusBikeInformationService$configuredComponents$1$5$1 = 0;
                var3.unsubscribeAll(dp);
             }
 
@@ -742,11 +722,9 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             Bes3BusBikeInformationService var14 = this.this$0;
             ProducerScope var15 = this.$$this$channelFlow;
             CompletableJob var16 = this.$context;
-            int $i$f$forEachx = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                BleDevice bleDevice = (BleDevice)element$iv;
-               int $i$a$$forEach$Bes3BusBikeInformationService$configuredComponents$1$5$2 = 0;
                var3.subscribeToDataPoint(
                   bleDevice.getDataPoints().getReadingDataFromDevice(), new Bes3BusBikeInformationService.configuredComponents$1.$5.$2$1(var14, var15, var16)
                );
@@ -886,21 +864,17 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          public final Object invoke() {
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               int $i$a$$forEach$Bes3BusBikeInformationService$configuredComponents$1$7$1 = 0;
                var2.unsubscribeAll(it);
             }
 
             $this$forEach$iv = this.$bleMixin.getAllOpenSubscriptions();
             var2 = this.$bleMixin;
-            $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               int $i$a$$forEach$Bes3BusBikeInformationService$configuredComponents$1$7$2 = 0;
                var2.unsubscribeAll(it);
             }
 

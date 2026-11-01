@@ -258,10 +258,7 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
       FlowKt.launchIn(FlowKt.onEach(this.getAdapter().getDateTime(), new Bes2DisplayInformationService.doInit$7(this, null)), this.getScope());
       FlowKt.launchIn(FlowKt.onEach(this.getAdapter().getTimeDisplayMode(), new Bes2DisplayInformationService.doInit$8(this, null)), this.getScope());
       Flow $this$map$iv = this.getAdapter().getTripTime();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             new Bes2DisplayInformationService$doInit$$inlined$map$1($this$unsafeTransform$iv$iv, this), new Bes2DisplayInformationService.doInit$10(this, null)
@@ -921,7 +918,6 @@ public final class Bes2DisplayInformationService extends Bes2ComponentInformatio
                if (it != null) {
                   Bes2BuiDateTime itx = it;
                   MutableStateFlow var5 = var10000;
-                  int $i$a$$let$Bes2DisplayInformationService$doInit$7$1 = 0;
                   var10001 = LocalDateTime.of(itx.getDate(), itx.getTime()).atZone(ZoneId.systemDefault()).toInstant();
                   var10000 = var5;
                } else {

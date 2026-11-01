@@ -136,12 +136,10 @@ public final class IbdConfigurationApplier {
       CompletableFuture[] var10000 = result;
       byte var126 = 0;
       boolean condition$iv = !hasMpp && Intrinsics.areEqual(config.getLowPowerPortConfigurableIbd(), true);
-      int $i$f$onlyIf = 0;
       CompletableFuture var148;
       if (condition$iv) {
          byte var17 = 0;
          CompletableFuture[] var16 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$1 = 0;
          Bus var105 = this.bus;
          Method var127 = duDps.getLowPowerPortActive().getSet();
          var var148$s = config.getLowPowerPortStatus();
@@ -159,11 +157,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 1;
       condition$iv = !hasMpp && Intrinsics.areEqual(config.getHighPowerPortConfigurableIbd(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          byte var79 = 1;
          CompletableFuture[] var66 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$2 = 0;
          Bus var107 = this.bus;
          Method var129 = duDps.getHighPowerPortActive().getSet();
          var var148$s = config.getHighPowerPortStatus();
@@ -181,11 +177,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 2;
       condition$iv = hasMpp && Intrinsics.areEqual(config.getMultiPurposePortConfigurableIbd(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          byte var80 = 2;
          CompletableFuture[] var67 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$3 = 0;
          Bus var109 = this.bus;
          Method var131 = duDps.getMultiPurposePortStatus().getSet();
          MultiPurposePortStatus var151 = config.getMultiPurposePortStatus();
@@ -203,11 +197,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 3;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          byte var81 = 3;
          CompletableFuture[] var68 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$4 = 0;
          CompletableFuture var94 = this.bus.rpcAsyncNative(duDps.getBikeLightAvailable().getSet(), Intrinsics.areEqual(config.getLightAttached(), true));
          var10000 = var68;
          var126 = var81;
@@ -221,11 +213,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 4;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true) && Intrinsics.areEqual(config.getLightAttached(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          byte var82 = 4;
          CompletableFuture[] var69 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$5 = 0;
          Bus var112 = this.bus;
          Method var134 = duDps.getBikeLightConfiguration().getSet();
          BikeLightConfigurationEnum var154 = config.getLightStatus();
@@ -243,11 +233,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 5;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true) && Intrinsics.areEqual(config.getLightAttached(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          byte var83 = 5;
          CompletableFuture[] var70 = result;
-         int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$6 = 0;
          Bus var114 = this.bus;
          Method var136 = duDps.getBikeLightPower().getSet();
          Double var156 = config.getLightPower();
@@ -263,10 +251,8 @@ public final class IbdConfigurationApplier {
 
       var10000[var126] = var148;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       byte var84 = 6;
       CompletableFuture[] var71 = result;
-      int $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var115 = this.bus;
       Method var137 = brcDps.getLanguage().getSet();
       String var158 = config.getDisplayLanguage();
@@ -274,10 +260,8 @@ public final class IbdConfigurationApplier {
       CompletableFuture var97 = var115.rpcAsyncNative(var137, var158);
       var71[var84] = var97;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       var84 = 7;
       var71 = result;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var116 = this.bus;
       Method var138 = brcDps.getTimeFormat().getSet();
       TimeFormatEnum var159 = config.getTimeFormat();
@@ -285,10 +269,8 @@ public final class IbdConfigurationApplier {
       var97 = var116.rpcAsyncNative(var138, var159);
       var71[var84] = var97;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       var84 = 8;
       var71 = result;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var117 = this.bus;
       Method var139 = brcDps.getUnits().getSet();
       UnitEnum var160 = config.getLengthUnit();
@@ -296,10 +278,8 @@ public final class IbdConfigurationApplier {
       var97 = var117.rpcAsyncNative(var139, var160);
       var71[var84] = var97;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       var84 = 9;
       var71 = result;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var118 = this.bus;
       Method var140 = duDps.getBatteryKeyLockNumber().getSet();
       String var161 = config.getBatteryKeyLockNumber();
@@ -309,11 +289,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 10;
       condition$iv = Intrinsics.areEqual(config.getWalkAssistanceAllowed(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          var84 = 10;
          var71 = result;
-         $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
          Bus var120 = this.bus;
          Method var142 = duDps.getWalkAssistConfiguration().getSet();
          WalkAssistConfiguration var162 = walkAssistConfig.build();
@@ -329,10 +307,8 @@ public final class IbdConfigurationApplier {
 
       var10000[var126] = var148;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       var84 = 11;
       var71 = result;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var121 = this.bus;
       Method var143 = duDps.getRearWheelCircumferenceUser().getSet();
       Double var164 = config.getCurAdjustedWheelCircumference();
@@ -342,11 +318,9 @@ public final class IbdConfigurationApplier {
       var10000 = result;
       var126 = 12;
       condition$iv = Intrinsics.areEqual(config.getStartupAssistModeConfigurable(), true);
-      $i$f$onlyIf = 0;
       if (condition$iv) {
          var84 = 12;
          var71 = result;
-         $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
          Bus var123 = this.bus;
          Method var145 = duDps.getStartAssistModeConfiguration().getSet();
          StartAssistModePositionEnum var165 = config.getStartupAssistMode();
@@ -362,10 +336,8 @@ public final class IbdConfigurationApplier {
 
       var10000[var126] = var148;
       condition$iv = true;
-      $i$f$onlyIf = 0;
       var84 = 13;
       var71 = result;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
       Bus var124 = this.bus;
       Method var146 = duDps.getActiveAssistModes().getSet();
       Stream var$stream = config.getAssistModes().stream();
@@ -385,16 +357,13 @@ public final class IbdConfigurationApplier {
       SubscribableProgress resultx = new SubscribableProgress();
       double progressPerFuture = 0.99 / futures.size();
       Iterable $this$forEach$iv = futures;
-      $i$a$$onlyIf$IbdConfigurationApplier$configureBike$futures$7 = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          CompletableFuture futurex = (CompletableFuture)element$iv;
-         int $i$a$$forEach$IbdConfigurationApplier$configureBike$1 = 0;
          futurex.whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$20$lambda$19(resultx, progressPerFuture, (Either)x$0, (Throwable)x$1));
       }
 
       Collection $this$toTypedArray$iv = futures;
-      int $i$f$toTypedArray = 0;
       Collection thisCollection$iv = $this$toTypedArray$iv;
       CompletableFuture[] var47 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
       CompletableFuture.allOf(Arrays.copyOf(var47, var47.length)).whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$21(resultx, (Void)x$0, (Throwable)x$1));
@@ -404,7 +373,6 @@ public final class IbdConfigurationApplier {
    private final CompletableFuture<? extends Either<ErrorResult, ?>> onlyIf(
       boolean condition, Function0<? extends CompletableFuture<? extends Either<ErrorResult, ?>>> f
    ) {
-      int $i$f$onlyIf = 0;
       CompletableFuture var10000;
       if (condition) {
          var10000 = (CompletableFuture)f.invoke();

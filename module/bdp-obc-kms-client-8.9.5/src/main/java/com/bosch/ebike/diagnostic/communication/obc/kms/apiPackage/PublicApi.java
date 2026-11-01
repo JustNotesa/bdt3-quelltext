@@ -178,7 +178,6 @@ public final class PublicApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$certificateChainGetRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$PublicApi$certificateChainGetRequestConfig$localVariableQuery$1 = 0;
       $this$certificateChainGetRequestConfig_u24lambda_u2d0.put("artifact-type", CollectionsKt.listOf(artifactType.toString()));
       if (productCode != null) {
          $this$certificateChainGetRequestConfig_u24lambda_u2d0.put("product-code", CollectionsKt.listOf(productCode.toString()));

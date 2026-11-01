@@ -193,7 +193,6 @@ public final class GoogleAnalyticsApi extends ApiClient {
       MeasurementDTO localVariableBody = body;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$sendEventRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$localVariableQuery$1 = 0;
       if (apiSecret != null) {
          $this$sendEventRequestConfig_u24lambda_u2d0.put("api_secret", CollectionsKt.listOf(apiSecret.toString()));
       }
@@ -207,23 +206,18 @@ public final class GoogleAnalyticsApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var16 = contentType;
       String $this$sendEventRequestConfig_u24lambda_u2d1 = var16;
-      int $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$1 = 0;
       localVariableHeaders.put("Content-Type", $this$sendEventRequestConfig_u24lambda_u2d1.toString());
       String var17 = accept;
       String $this$sendEventRequestConfig_u24lambda_u2d2 = var17;
-      $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$1 = 0;
       localVariableHeaders.put("Accept", $this$sendEventRequestConfig_u24lambda_u2d2.toString());
       String var18 = acceptEncoding;
       String $this$sendEventRequestConfig_u24lambda_u2d3 = var18;
-      $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$1 = 0;
       localVariableHeaders.put("Accept-Encoding", $this$sendEventRequestConfig_u24lambda_u2d3.toString());
       String var19 = origin;
       String $this$sendEventRequestConfig_u24lambda_u2d4 = var19;
-      $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$1 = 0;
       localVariableHeaders.put("Origin", $this$sendEventRequestConfig_u24lambda_u2d4.toString());
       String var20 = referer;
       String $this$sendEventRequestConfig_u24lambda_u2d5 = var20;
-      $i$a$$apply$GoogleAnalyticsApi$sendEventRequestConfig$1 = 0;
       localVariableHeaders.put("Referer", $this$sendEventRequestConfig_u24lambda_u2d5.toString());
       RequestMethod var21 = RequestMethod.POST;
       return new RequestConfig<>(var21, "/mp/collect", localVariableHeaders, localVariableQuery, localVariableBody);

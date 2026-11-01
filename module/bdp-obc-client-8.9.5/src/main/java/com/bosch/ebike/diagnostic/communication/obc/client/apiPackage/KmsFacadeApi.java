@@ -171,7 +171,6 @@ public final class KmsFacadeApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$certificateChainGetRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$KmsFacadeApi$certificateChainGetRequestConfig$localVariableQuery$1 = 0;
       $this$certificateChainGetRequestConfig_u24lambda_u2d0.put("artifact-type", CollectionsKt.listOf(artifactType.toString()));
       if (productCode != null) {
          $this$certificateChainGetRequestConfig_u24lambda_u2d0.put("product-code", CollectionsKt.listOf(productCode.toString()));
@@ -270,7 +269,6 @@ public final class KmsFacadeApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$renewCertificatePostRequestConfig_u24lambda_u2d1 = var6;
-      int $i$a$$apply$KmsFacadeApi$renewCertificatePostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$renewCertificatePostRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/renew-certificate", localVariableHeaders, localVariableQuery, localVariableBody);

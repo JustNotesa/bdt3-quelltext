@@ -240,14 +240,12 @@ public final class ContainerSourceChooseModel extends BdModel {
 
    public final void triggerGetBrands() {
       MutableStateFlow $this$update$iv = this.getBrandsTrigger;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          boolean it$bool = (Boolean)prevValue$iv;
-         int $i$a$$update$ContainerSourceChooseModel$triggerGetBrands$1 = 0;
          nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
@@ -389,14 +387,10 @@ public final class ContainerSourceChooseModel extends BdModel {
                   var10000 = $result;
                   break label39;
                case 3: {
-                  int $i$f$handleKt = 0;
-                  int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$1$1 = 0;
                   ResultKt.throwOnFailure($result);
                   return Unit.INSTANCE;
                }
                case 4: {
-                  int $i$f$handleKt = 0;
-                  int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$1$2 = 0;
                   ResultKt.throwOnFailure($result);
                   return Unit.INSTANCE;
                }
@@ -415,10 +409,8 @@ public final class ContainerSourceChooseModel extends BdModel {
          }
 
          Either $this$handleKt$iv = (Either)var10000;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$1$1 = 0;
             FetchState.FetchError var17 = new FetchState.FetchError(e);
             this.L$0 = null;
             this.label = 3;
@@ -427,7 +419,6 @@ public final class ContainerSourceChooseModel extends BdModel {
             }
          } else {
             List it = (List)$this$handleKt$iv.getRight();
-            int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$1$2 = 0;
             FetchState.FetchResult var16 = new FetchState.FetchResult(it);
             this.L$0 = null;
             this.label = 4;
@@ -602,14 +593,10 @@ public final class ContainerSourceChooseModel extends BdModel {
                   var10000 = $result;
                   break label52;
                case 4: {
-                  int $i$f$handleKt = 0;
-                  int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$3$1 = 0;
                   ResultKt.throwOnFailure($result);
                   return Unit.INSTANCE;
                }
                case 5: {
-                  int $i$f$handleKt = 0;
-                  int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$3$2 = 0;
                   ResultKt.throwOnFailure($result);
                   return Unit.INSTANCE;
                }
@@ -629,10 +616,8 @@ public final class ContainerSourceChooseModel extends BdModel {
          }
 
          Either $this$handleKt$iv = (Either)var10000;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$3$1 = 0;
             FetchState.FetchError var17 = new FetchState.FetchError(e);
             this.L$0 = null;
             this.label = 4;
@@ -641,7 +626,6 @@ public final class ContainerSourceChooseModel extends BdModel {
             }
          } else {
             List it = (List)$this$handleKt$iv.getRight();
-            int $i$a$$handleKt$ContainerSourceChooseModel$startSubscriptions$3$2 = 0;
             FetchState.FetchResult var16 = new FetchState.FetchResult(it);
             this.L$0 = null;
             this.label = 5;

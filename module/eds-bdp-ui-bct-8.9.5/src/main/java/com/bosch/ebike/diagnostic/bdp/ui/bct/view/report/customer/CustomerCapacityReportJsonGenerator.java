@@ -33,14 +33,12 @@ public final class CustomerCapacityReportJsonGenerator extends AbstractCapacityR
       ComponentReportData var10000 = reportData.getBbpComponentReportData();
       if (var10000 != null) {
          ComponentReportData it = var10000;
-         int $i$a$$let$CustomerCapacityReportJsonGenerator$generateReport$1 = 0;
          report.addContent(this.generateComponentContent(it));
       }
 
       CapacityTestResultReportUiData var7 = reportData.getCapacityTestResultReportData();
       if (var7 != null) {
          CapacityTestResultReportUiData it = var7;
-         int $i$a$$let$CustomerCapacityReportJsonGenerator$generateReport$2 = 0;
          report.addContent(this.generateCapacityTestContent(it));
       }
 

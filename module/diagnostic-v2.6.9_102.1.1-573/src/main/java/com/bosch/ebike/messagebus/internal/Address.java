@@ -59,12 +59,12 @@ public final class Address {
       return new Address(rawAddress, null);
    }
 
-   public static Address copy$xj2QHRw$default(Address var0, short var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.rawAddress;
+   public static Address copy$xj2QHRw$default(Address $this, short rawAddress, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         rawAddress = $this.rawAddress;
       }
 
-      return var0.copy$xj2QHRw(var1);
+      return $this.copy$xj2QHRw(rawAddress);
    }
 
    @NotNull
@@ -88,8 +88,8 @@ public final class Address {
          return false;
       }
 
-      Address var2 = (Address)other;
-      return this.rawAddress == var2.rawAddress;
+      Address otherAddress = (Address)other;
+      return this.rawAddress == otherAddress.rawAddress;
    }
 
    public Address(short rawAddress, DefaultConstructorMarker $constructor_marker) {

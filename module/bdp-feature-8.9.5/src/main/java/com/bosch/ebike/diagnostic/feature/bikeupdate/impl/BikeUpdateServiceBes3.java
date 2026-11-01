@@ -195,7 +195,6 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
    private final Flow<Pair<BikeUpdateResult, Double>> overallProgress() {
       Flow $this$flatMapLatest$iv = this.bikeFlashService.getCurrentProgress();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -242,18 +241,13 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       };
       Map rawState = MapsKt.mapOf(componentProgress);
       Map $this$mapNotNull$iv = rawState;
-      int $i$f$mapNotNull = 0;
       Map $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$mapNotNullTo = 0;
       Map $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-      int $i$f$forEach = 0;
 
       for (Entry element$iv$iv$iv : ((Map<?, ?>)$this$forEach$iv$iv$iv).entrySet()) {
          Entry element$iv$iv = element$iv$iv$iv;
-         int $i$a$$forEach$MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
          Entry var15 = element$iv$iv;
-         int $i$a$$mapNotNull$BikeUpdateServiceBes3$fromBes3SoftwareUpdateStatus$componentProgress$1 = 0;
          Bes3Component component = (Bes3Component)var15.getKey();
          ComponentSoftwareUpdateStatus it = (ComponentSoftwareUpdateStatus)var15.getValue();
          IbdUpdateComponentId var10000 = new IbdUpdateComponentIdBes3(component);
@@ -263,7 +257,6 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          Pair var22 = TuplesKt.to(var10000, new BikeUpdateComponentProgress(var10003, this.toIbdUpdateComponentStatus(var10005)));
          if (var22 != null) {
             Object it$iv$iv = var22;
-            int $i$a$$let$MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -291,11 +284,9 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(allUpdateFiles, "allUpdateFiles");
       Intrinsics.checkNotNullParameter(involvedComponents, "involvedComponents");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var7;
       try {
-         int $i$a$$safe$BikeUpdateServiceBes3$startTransfer$1 = 0;
          Either var13 = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
             .andThen(($a0) -> startTransfer$lambda$9$lambda$8(this, involvedComponents, forceFlash, (Set)$a0));
          Intrinsics.checkNotNullExpressionValue(var13, "allUpdateFiles.stream().\u2026ght { it.progress }\n    }");
@@ -391,15 +382,12 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter($involvedComponents, "$involvedComponents");
       Iterable $this$map$iv = $involvedComponents;
       BikeFlashService var13 = this$0.bikeFlashService;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdUpdateComponentIdBes3 it = (IbdUpdateComponentIdBes3)item$iv$iv;
          Collection var14 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateServiceBes3$startTransfer$1$2$1 = 0;
          var14.add(it.getBase());
       }
 

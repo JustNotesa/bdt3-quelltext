@@ -462,7 +462,6 @@ public class ApiClient {
          )
          ? true
          : var2 instanceof Date) {
-         int $i$f$parseDateToQueryString = 0;
          var10000 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
          Intrinsics.checkNotNullExpressionValue(var10000, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
          var10000 = KotlinBruecke.StringsKt_replace$default(var10000, "\"", "", false, 4, null);
@@ -475,7 +474,6 @@ public class ApiClient {
 
    protected final <T> String parseDateToQueryString(T value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      int $i$f$parseDateToQueryString = 0;
       Moshi var10000 = Serializer.getMoshi();
       Intrinsics.reifiedOperationMarker(6, "T");
       String var3 = _MoshiKotlinExtensionsKt.<Object>adapter(var10000, null).toJson(value);

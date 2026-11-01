@@ -54,7 +54,6 @@ public final class Bes2MotorInformationService$initEnergyConsumptionData$$inline
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             Double[] energyConsumptionValues = (Double[])it;
-            int $i$a$$combine$Bes2MotorInformationService$initEnergyConsumptionData$combinedEnergyConsumption$1 = 0;
             Double var10001 = Boxing.boxDouble(CollectionsKt.sumOfDouble(ArraysKt.filterNotNull(energyConsumptionValues)));
             Continuation var10002 = this;
             this.label = 1;

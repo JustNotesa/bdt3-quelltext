@@ -93,13 +93,11 @@ public enum MessageType {
       @NotNull
       public final MessageType fromValue$7apg3OU(byte value) {
          Object[] $this$first$iv = MessageType.values();
-         int $i$f$first = 0;
-         int var4 = 0;
+         int index = 0;
 
-         for (int var5 = $this$first$iv.length; var4 < var5; var4++) {
-            Object element$iv = $this$first$iv[var4];
+         for (int length = $this$first$iv.length; index < length; index++) {
+            Object element$iv = $this$first$iv[index];
             MessageType it = (MessageType)element$iv;
-            int $i$a$$first$MessageType$Companion$fromValue$1 = 0;
             if (it.getValue$w2LRezQ() == value) {
                return (MessageType)element$iv;
             }

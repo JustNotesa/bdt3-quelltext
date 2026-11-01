@@ -149,10 +149,7 @@ public final class BctMeasurementModel extends BdModel {
    @NotNull
    public final Flow<Integer> getNominalCapacityFlow() {
       Flow $this$map$iv = this.getBbpDetailsFlow();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return FlowKt.distinctUntilChanged(new BctMeasurementModel$getNominalCapacityFlow$$inlined$map$1($this$unsafeTransform$iv$iv));
    }
 

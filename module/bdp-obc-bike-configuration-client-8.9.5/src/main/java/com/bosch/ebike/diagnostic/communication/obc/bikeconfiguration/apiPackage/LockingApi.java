@@ -165,7 +165,6 @@ public final class LockingApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/json");
       String var6 = userAgent;
       String $this$disableLockPostRequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$LockingApi$disableLockPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$disableLockPostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/disable-lock", localVariableHeaders, localVariableQuery, localVariableBody);
@@ -251,7 +250,6 @@ public final class LockingApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$enableLockPostRequestConfig_u24lambda_u2d1 = var6;
-      int $i$a$$apply$LockingApi$enableLockPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$enableLockPostRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/enable-lock", localVariableHeaders, localVariableQuery, localVariableBody);

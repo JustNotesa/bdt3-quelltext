@@ -139,29 +139,29 @@ public final class ReadResponseMessage<T> implements ResponseMessage, Payloaded<
    }
 
    public static ReadResponseMessage copy$VCFxOWM$default(
-      ReadResponseMessage var0, Object var1, Address var2, ResponseMessageStatusCode var3, byte var4, Address var5, int var6, Object var7
+      ReadResponseMessage this$0, Object payload, Address destination, ResponseMessageStatusCode statusCode, byte sequenceNumber, Address source, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.getPayload();
+      if ((mask & 1) != 0) {
+         payload = this$0.getPayload();
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.getDestination();
+      if ((mask & 2) != 0) {
+         destination = this$0.getDestination();
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.getStatusCode();
+      if ((mask & 4) != 0) {
+         statusCode = this$0.getStatusCode();
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 8) != 0) {
+         sequenceNumber = this$0.getSequenceNumber$w2LRezQ();
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.getSource();
+      if ((mask & 16) != 0) {
+         source = this$0.getSource();
       }
 
-      return var0.copy$VCFxOWM(var1, var2, var3, var4, var5);
+      return this$0.copy$VCFxOWM(payload, destination, statusCode, sequenceNumber, source);
    }
 
    @NotNull
@@ -196,15 +196,15 @@ public final class ReadResponseMessage<T> implements ResponseMessage, Payloaded<
       } else if (!(other instanceof ReadResponseMessage)) {
          return false;
       } else {
-         ReadResponseMessage var2 = (ReadResponseMessage)other;
-         if (!Intrinsics.areEqual(this.getPayload(), var2.getPayload())) {
+         ReadResponseMessage otherMessage = (ReadResponseMessage)other;
+         if (!Intrinsics.areEqual(this.getPayload(), otherMessage.getPayload())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         } else if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
-         } else if (this.getStatusCode() != var2.getStatusCode()) {
+         } else if (this.getStatusCode() != otherMessage.getStatusCode()) {
             return false;
          } else {
-            return this.getSequenceNumber$w2LRezQ() != var2.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+            return this.getSequenceNumber$w2LRezQ() != otherMessage.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
          }
       }
    }

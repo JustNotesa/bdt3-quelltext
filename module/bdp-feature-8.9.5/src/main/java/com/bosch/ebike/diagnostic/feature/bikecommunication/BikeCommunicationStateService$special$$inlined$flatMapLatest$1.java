@@ -59,11 +59,9 @@ public final class BikeCommunicationStateService$special$$inlined$flatMapLatest$
                Object it = this.L$1;
                var5 = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               int $i$a$$flatMapLatest$BikeCommunicationStateService$communicationState$1 = 0;
                BikeInformationService var10000 = BikeCommunicationStateService.access$getImpl(this.this$0, itx);
                if (var10000 != null) {
                   BikeInformationService itxx = var10000;
-                  int $i$a$$let$BikeCommunicationStateService$communicationState$1$1 = 0;
                   var10 = FlowKt.combine(
                      itxx.getBikeConnected(),
                      itxx.getOpenRequestCount(),

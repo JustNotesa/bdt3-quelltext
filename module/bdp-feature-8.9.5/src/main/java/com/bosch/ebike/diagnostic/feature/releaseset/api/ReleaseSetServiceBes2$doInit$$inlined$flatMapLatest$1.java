@@ -56,7 +56,6 @@ public final class ReleaseSetServiceBes2$doInit$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             ((Boolean)it).booleanValue();
-            int $i$a$$flatMapLatest$ReleaseSetServiceBes2$doInit$componentInfosWithManualUpdate$1 = 0;
             Flow var10001 = ReleaseSetServiceBes2.access$getComponentInfos(this.this$0);
             Continuation var10002 = this;
             this.label = 1;

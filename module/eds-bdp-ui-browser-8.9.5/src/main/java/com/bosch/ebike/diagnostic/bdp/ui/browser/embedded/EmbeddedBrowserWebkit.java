@@ -472,7 +472,6 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
          String host = var10000;
          var $this$any$iv = whitelistedHosts;
-         int $i$f$any = 0;
          boolean var10;
          if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
             var10 = false;
@@ -487,7 +486,6 @@ public final class EmbeddedBrowserWebkit implements EmbeddedBrowser {
 
                Object element$iv = var6.next();
                String it = (String)element$iv;
-               int $i$a$$any$EmbeddedBrowserWebkit$Companion$isWhitelisted$1 = 0;
                if (Intrinsics.areEqual(it, host) || KotlinBruecke.StringsKt_endsWith$default(host, "." + it, false, 2, null)) {
                   var10 = true;
                   break;

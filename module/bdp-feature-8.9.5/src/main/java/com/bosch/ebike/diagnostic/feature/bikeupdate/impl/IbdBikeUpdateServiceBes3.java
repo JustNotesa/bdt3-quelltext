@@ -169,14 +169,11 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
          case 1 -> TuplesKt.to(Bes3IbdUpdateInstallationResultStatus.SUCCESSFUL, null);
          case 2 -> {
             Iterable $this$filter$iv = status.getProgressPerComponent().entrySet();
-            int $i$f$filter = 0;
             Iterable $this$filterTo$iv$iv = $this$filter$iv;
             var destination$iv$iv = new ArrayList();
-            int $i$f$filterTo = 0;
 
             for (Object element$iv$iv : $this$filterTo$iv$iv) {
                Entry it = (Entry)element$iv$iv;
-               int $i$a$$filter$IbdBikeUpdateServiceBes3$brcResultToOverallResult$result$1 = 0;
                if (((Bes3BikeUpdateComponentProgress)it.getValue()).getState() == Bes3BikeUpdateComponentStatus.UPDATE_FINISHED_ERROR) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -185,7 +182,6 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
             Entry var3 = CollectionsKt.firstOrNull((List<? extends Entry>)destination$iv$iv);
             if (var3 != null) {
                Entry var14 = var3;
-               int $i$a$$let$IbdBikeUpdateServiceBes3$brcResultToOverallResult$result$2 = 0;
                Bes3Component errorneousComponent = (Bes3Component)var14.getKey();
                Bes3BikeUpdateComponentProgress errorneousState = (Bes3BikeUpdateComponentProgress)var14.getValue();
                Bes3Component var18 = errorneousComponent;
@@ -230,13 +226,9 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(updateSet, "updateSet");
       Intrinsics.checkNotNullParameter(overallState, "overallState");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var11;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$IbdBikeUpdateServiceBes3$reportInstallationResult$2 = 0;
 
          BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport report = switch (IbdBikeUpdateServiceBes3.WhenMappings.$EnumSwitchMapping$1[overallState.getReason()
             .ordinal()]) {

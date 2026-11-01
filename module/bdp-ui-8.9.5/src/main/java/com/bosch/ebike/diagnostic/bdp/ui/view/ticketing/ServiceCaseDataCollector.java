@@ -411,11 +411,9 @@ public final class ServiceCaseDataCollector extends BdModel {
       $this$forEach$iv[0] = var10002;
       Map resultMap = MapsKt.mutableMapOf($this$forEach$iv);
       Iterable $this$forEach$ivx = issues;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$ivx) {
          BctIssue it = (BctIssue)element$iv;
-         int $i$a$$forEach$ServiceCaseDataCollector$generateDischargeOrMeasurementResultMap$1 = 0;
          resultMap.put(it.getIssueId(), it.getDescription());
       }
 
@@ -426,15 +424,12 @@ public final class ServiceCaseDataCollector extends BdModel {
       List var10000;
       if (issues != null) {
          Iterable $this$map$iv = issues;
-         int $i$f$map = 0;
          Iterable thisCollection$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : thisCollection$iv) {
             BctIssue issue = (BctIssue)item$iv$iv;
             Collection var13 = destination$iv$iv;
-            int $i$a$$map$ServiceCaseDataCollector$getBctIssues$mappedIssues$1 = 0;
             Pair[] var12 = new Pair[]{
                Companion.newValueField("issueId", issue.getIssueId()),
                Companion.newValueField("numberOfOccurrences", issue.getNoOccurrences()),
@@ -454,7 +449,6 @@ public final class ServiceCaseDataCollector extends BdModel {
          var17 = new Pair<>("issues", new Map[0]);
       } else {
          Collection $this$toTypedArray$iv = mappedIssues;
-         int $i$f$toTypedArray = 0;
          Collection thisCollection$iv = $this$toTypedArray$iv;
          var17 = new Pair<>("issues", thisCollection$iv.toArray(new Map[0]));
       }

@@ -63,10 +63,8 @@ public final class ReleaseSetServiceBes3$special$$inlined$map$1$$2<T> implements
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             Boolean it = (Boolean)valuex;
-            int $i$a$$map$ReleaseSetServiceBes3$bduApplications$1 = 0;
             BduApplications var10000 = Intrinsics.areEqual(it, Boxing.boxBoolean(true))
                ? ReleaseSetServiceBes3.access$getBus$p(this.this$0)
                   .rpcSync(DriveUnit.INSTANCE.getMethods().getGetApplications())
@@ -80,7 +78,6 @@ public final class ReleaseSetServiceBes3$special$$inlined$map$1$$2<T> implements
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

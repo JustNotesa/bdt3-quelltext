@@ -125,12 +125,12 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BRC.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BCT.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.HID.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.YUBI.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.values().length];
+         mapping[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BRC.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.BCT.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.HID.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.base.domain.communication.usb.api.UsbDevice.DeviceType.YUBI.ordinal()] = 4;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -198,44 +198,40 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
    @Override
    public Either<ErrorResult, Stream<String>> getUsbSerialNumbers(short vid, short pid) {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
-      Either var9;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$UsbControlServiceImpl$getUsbSerialNumbers$1 = 0;
-         List var14 = this.winUsb.listConnectedDevices("{D1D3C87E-0574-4E38-8346-A56439234528}");
-         Intrinsics.checkNotNullExpressionValue(var14, "winUsb\n      .listConnectedDevices(YUBI_GUID)");
-         Either var15 = Either.right(
+         List deviceInfos = this.winUsb.listConnectedDevices("{D1D3C87E-0574-4E38-8346-A56439234528}");
+         Intrinsics.checkNotNullExpressionValue(deviceInfos, "winUsb\n      .listConnectedDevices(YUBI_GUID)");
+         Either rightResult = Either.right(
             StreamsKt.asStream(
                SequencesKt.map(
                   SequencesKt.filter(
-                     SequencesKt.mapNotNull(CollectionsKt.asSequence(var14), new UsbControlServiceImpl.getUsbSerialNumbers$1$1(this)),
+                     SequencesKt.mapNotNull(CollectionsKt.asSequence(deviceInfos), new UsbControlServiceImpl.getUsbSerialNumbers$1$1(this)),
                      new UsbControlServiceImpl.getUsbSerialNumbers$1$2(vid, pid)
                   ),
                   UsbControlServiceImpl.getUsbSerialNumbers$1$3.INSTANCE
                )
             )
          );
-         Intrinsics.checkNotNullExpressionValue(var15, "right(actual())");
-         var9 = var15;
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var13 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var13, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var9 = var13;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var9 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var9;
+      return result;
    }
 
    @NotNull
@@ -243,27 +239,23 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
    public Either<ErrorResult, Stream<UsbDevice>> getUsbDevices(@NotNull UsbDevice.DeviceType deviceType) {
       Intrinsics.checkNotNullParameter(deviceType, "deviceType");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
-      Either var9;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$UsbControlServiceImpl$getUsbDevices$1 = 0;
-         String var14 = this.getGuid(deviceType);
-         Stream var15;
-         if (var14 == null) {
-            var15 = Stream.of();
-            Intrinsics.checkNotNullExpressionValue(var15, "of()");
+         String guidRaw = this.getGuid(deviceType);
+         Stream devices;
+         if (guidRaw == null) {
+            devices = Stream.of();
+            Intrinsics.checkNotNullExpressionValue(devices, "of()");
          } else {
-            String guid = var14;
-            List var16 = this.winUsb.listConnectedDevices(guid);
-            Intrinsics.checkNotNullExpressionValue(var16, "winUsb\n      .listConnectedDevices(guid)");
-            var15 = StreamsKt.asStream(
+            String guid = guidRaw;
+            List deviceInfos = this.winUsb.listConnectedDevices(guid);
+            Intrinsics.checkNotNullExpressionValue(deviceInfos, "winUsb\n      .listConnectedDevices(guid)");
+            devices = StreamsKt.asStream(
                SequencesKt.map(
                   SequencesKt.filter(
-                     SequencesKt.mapNotNull(CollectionsKt.asSequence(var16), new UsbControlServiceImpl.getUsbDevices$1$1(this)),
+                     SequencesKt.mapNotNull(CollectionsKt.asSequence(deviceInfos), new UsbControlServiceImpl.getUsbDevices$1$1(this)),
                      new UsbControlServiceImpl.getUsbDevices$1$2(this, guid, deviceType)
                   ),
                   new UsbControlServiceImpl.getUsbDevices$1$3(deviceType)
@@ -271,24 +263,24 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
             );
          }
 
-         Either var17 = Either.right(var15);
-         Intrinsics.checkNotNullExpressionValue(var17, "right(actual())");
-         var9 = var17;
+         Either rightResult = Either.right(devices);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var13 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var13, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var9 = var13;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var9 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var9;
+      return result;
    }
 
    private final String getGuid(UsbDevice.DeviceType deviceType) {
@@ -301,31 +293,31 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
    }
 
    private final WinUsbJna.UsbDeviceInfo getDeviceInfoInternal(String path) {
-      WinUsbJna.UsbDeviceInfo var10000 = this.getDeviceInfoWithRegex(path);
-      if (var10000 == null) {
-         var10000 = this.getDeviceInfoFromLibrary(path);
+      WinUsbJna.UsbDeviceInfo deviceInfo = this.getDeviceInfoWithRegex(path);
+      if (deviceInfo == null) {
+         deviceInfo = this.getDeviceInfoFromLibrary(path);
       }
 
-      return var10000;
+      return deviceInfo;
    }
 
    private final WinUsbJna.UsbDeviceInfo getDeviceInfoWithRegex(String path) {
       Matcher pathMatcher = this.pathPattern.matcher(path);
       if (pathMatcher.matches() && pathMatcher.groupCount() >= 4) {
          try {
-            String var10000 = pathMatcher.group(2);
-            Intrinsics.checkNotNullExpressionValue(var10000, "pathMatcher.group(2)");
-            String pid = var10000;
+            String groupValue = pathMatcher.group(2);
+            Intrinsics.checkNotNullExpressionValue(groupValue, "pathMatcher.group(2)");
+            String pid = groupValue;
             byte sn = 16;
             short vid = Short.parseShort(pid, CharsKt.checkRadix(sn));
-            var10000 = pathMatcher.group(3);
-            Intrinsics.checkNotNullExpressionValue(var10000, "pathMatcher.group(3)");
-            String var9 = var10000;
-            byte var6 = 16;
-            short pidx = Short.parseShort(var9, CharsKt.checkRadix(var6));
+            groupValue = pathMatcher.group(3);
+            Intrinsics.checkNotNullExpressionValue(groupValue, "pathMatcher.group(3)");
+            String pidText = groupValue;
+            byte radix = 16;
+            short pidx = Short.parseShort(pidText, CharsKt.checkRadix(radix));
             String snx = pathMatcher.group(pathMatcher.groupCount());
             return new WinUsbJna.UsbDeviceInfo(snx, vid, pidx);
-         } catch (NumberFormatException var7) {
+         } catch (NumberFormatException exception) {
          }
       }
 
@@ -351,20 +343,20 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
    }
 
    private final UsbDevice.DeviceType lookupDeviceType(String guid, short pid) {
-      String var3 = guid;
-      switch (var3.hashCode()) {
+      String guidValue = guid;
+      switch (guidValue.hashCode()) {
          case -1322688372:
-            if (var3.equals("{D1D3C87E-0574-4E38-8346-A56439234528}")) {
+            if (guidValue.equals("{D1D3C87E-0574-4E38-8346-A56439234528}")) {
                return UsbDevice.DeviceType.YUBI;
             }
             break;
          case -1310403576:
-            if (var3.equals("{4D1E55B2-F16F-11CF-88CB-001111000030}")) {
+            if (guidValue.equals("{4D1E55B2-F16F-11CF-88CB-001111000030}")) {
                return UsbDevice.DeviceType.HID;
             }
             break;
          case 1727560472:
-            if (var3.equals("{568BC6B2-FB6A-4CFD-9500-7A57ABA997F5}")) {
+            if (guidValue.equals("{568BC6B2-FB6A-4CFD-9500-7A57ABA997F5}")) {
                return this.lookupBes3DeviceType(pid);
             }
       }
@@ -393,33 +385,33 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       Intrinsics.checkNotNullParameter($guid, "$guid");
       Intrinsics.checkNotNullExpressionValue(path, "path");
       String result = path;
-      Locale var10000 = Locale.getDefault();
-      Intrinsics.checkNotNullExpressionValue(var10000, "getDefault()");
-      String var10 = result.toUpperCase(var10000);
-      Intrinsics.checkNotNullExpressionValue(var10, "this as java.lang.String).toUpperCase(locale)");
-      String pathUpper = var10;
+      Locale locale = Locale.getDefault();
+      Intrinsics.checkNotNullExpressionValue(locale, "getDefault()");
+      String pathUpperRaw = result.toUpperCase(locale);
+      Intrinsics.checkNotNullExpressionValue(pathUpperRaw, "this as java.lang.String).toUpperCase(locale)");
+      String pathUpper = pathUpperRaw;
       LOGGER.info("Path: {} connected = {}", pathUpper, connected);
       WinUsbJna.UsbDeviceInfo resultx = null;
-      WinUsbJna.UsbDeviceInfo var8;
+      WinUsbJna.UsbDeviceInfo deviceInfo;
       if (connected) {
-         var8 = this$0.getDeviceInfoWithRegex(pathUpper);
-         if (var8 != null) {
-            Map var11 = this$0.seenDevices;
+         deviceInfo = this$0.getDeviceInfoWithRegex(pathUpper);
+         if (deviceInfo != null) {
+            Map seenDevicesMap = this$0.seenDevices;
             Intrinsics.checkNotNullExpressionValue(this$0.seenDevices, "seenDevices");
-            var11.put(pathUpper, var8);
+            seenDevicesMap.put(pathUpper, deviceInfo);
          } else {
             LOGGER.warn("Could not get device info for path {}", pathUpper);
          }
       } else {
-         var8 = this$0.seenDevices.remove(pathUpper);
-         if (var8 == null) {
+         deviceInfo = this$0.seenDevices.remove(pathUpper);
+         if (deviceInfo == null) {
             LOGGER.warn("Removing device without device info for path {}", pathUpper);
          }
       }
 
-      if (var8 != null) {
+      if (deviceInfo != null) {
          UsbEventData usbData = new UsbEventData(
-            UsbEventData.UsbEventType.fromValue(connected), new UsbDevice(var8.VID, var8.PID, pathUpper, var8.serial, this$0.lookupDeviceType($guid, var8.PID))
+            UsbEventData.UsbEventType.fromValue(connected), new UsbDevice(deviceInfo.VID, deviceInfo.PID, pathUpper, deviceInfo.serial, this$0.lookupDeviceType($guid, deviceInfo.PID))
          );
          KotlinBruecke.BuildersKt_runBlocking$default(null, new UsbControlServiceImpl.createDeviceConnectionStateListener$l$1$1(this$0, usbData, null), 1, null);
       } else {
@@ -499,16 +491,16 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = UsbControlServiceImpl.access$get_usbEvent$p(this.this$0);
-               UsbEventData var10001 = this.$usbData;
-               Continuation var10002 = this;
+               MutableSharedFlow usbEvent = UsbControlServiceImpl.access$get_usbEvent$p(this.this$0);
+               UsbEventData eventData = this.$usbData;
+               Continuation completion = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbEvent.emit(eventData, completion) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -563,16 +555,16 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = UsbControlServiceImpl.access$get_usbEvent$p(this.this$0);
-               UsbEventData var10001 = this.$usbData;
-               Continuation var10002 = this;
+               MutableSharedFlow usbEvent = UsbControlServiceImpl.access$get_usbEvent$p(this.this$0);
+               UsbEventData eventData = this.$usbData;
+               Continuation completion = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbEvent.emit(eventData, completion) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -624,17 +616,16 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       @Nullable
       public final Pair<String, WinUsbJna.UsbDeviceInfo> invoke(@NotNull String path) {
          Intrinsics.checkNotNullParameter(path, "path");
-         WinUsbJna.UsbDeviceInfo var10000 = UsbControlServiceImpl.access$getDeviceInfoInternal(this.this$0, path);
-         Pair var4;
-         if (var10000 != null) {
-            WinUsbJna.UsbDeviceInfo info = var10000;
-            int $i$a$$let$UsbControlServiceImpl$getUsbDevices$1$1$1 = 0;
-            var4 = TuplesKt.to(path, info);
+         WinUsbJna.UsbDeviceInfo deviceInfo = UsbControlServiceImpl.access$getDeviceInfoInternal(this.this$0, path);
+         Pair result;
+         if (deviceInfo != null) {
+            WinUsbJna.UsbDeviceInfo info = deviceInfo;
+            result = TuplesKt.to(path, info);
          } else {
-            var4 = null;
+            result = null;
          }
 
-         return var4;
+         return result;
       }
    }
 
@@ -667,9 +658,9 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         WinUsbJna.UsbDeviceInfo info = (WinUsbJna.UsbDeviceInfo)var1.component2();
+      public final Boolean invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         WinUsbJna.UsbDeviceInfo info = (WinUsbJna.UsbDeviceInfo)pair.component2();
          return UsbControlServiceImpl.access$lookupDeviceType(this.this$0, this.$guid, info.PID) == this.$deviceType;
       }
    }
@@ -698,15 +689,15 @@ public final class UsbControlServiceImpl extends AbstractService implements UsbC
       }
 
       @NotNull
-      public final UsbDevice invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         String path = (String)var1.component1();
-         WinUsbJna.UsbDeviceInfo deviceInfo = (WinUsbJna.UsbDeviceInfo)var1.component2();
-         short var10002 = deviceInfo.VID;
-         short var10003 = deviceInfo.PID;
-         String var10004 = path.toUpperCase(Locale.ROOT);
-         Intrinsics.checkNotNullExpressionValue(var10004, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-         return new UsbDevice(var10002, var10003, var10004, deviceInfo.serial, this.$deviceType);
+      public final UsbDevice invoke(@NotNull Pair<? extends String, ? extends WinUsbJna.UsbDeviceInfo> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         String path = (String)pair.component1();
+         WinUsbJna.UsbDeviceInfo deviceInfo = (WinUsbJna.UsbDeviceInfo)pair.component2();
+         short vid = deviceInfo.VID;
+         short pid = deviceInfo.PID;
+         String pathUpper = path.toUpperCase(Locale.ROOT);
+         Intrinsics.checkNotNullExpressionValue(pathUpper, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+         return new UsbDevice(vid, pid, pathUpper, deviceInfo.serial, this.$deviceType);
       }
    }
 

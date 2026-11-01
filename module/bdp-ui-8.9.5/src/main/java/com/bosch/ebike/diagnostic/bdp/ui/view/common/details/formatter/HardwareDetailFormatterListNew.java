@@ -63,43 +63,36 @@ public final class HardwareDetailFormatterListNew {
          BdDetailInfoListNew var10000 = this.oldList;
          Object it$iv = detail.getValue();
          BdDetailInfoNew it$ivx = var10000.getHardwareSoftwareVersion(it$iv instanceof Semver ? (Semver)it$iv : null);
-         int $i$f$typeCheck = 0;
          var29 = it$ivx;
       } else if (var3 instanceof HardwareVersion) {
          BdDetailInfoListNew var30 = this.oldList;
          Object var8 = detail.getValue();
          BdDetailInfoNew it$iv = var30.getHardwareVersion(var8 instanceof Semver ? (Semver)var8 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else if (var3 instanceof PartNumber) {
          BdDetailInfoListNew var31 = this.oldList;
          Object var10 = detail.getValue();
          BdDetailInfoNew it$iv = var31.getPartNumber(var10 instanceof String ? (String)var10 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else if (var3 instanceof ProductCode) {
          BdDetailInfoListNew var32 = this.oldList;
          Object var12 = detail.getValue();
          BdDetailInfoNew it$iv = var32.getProductCode(var12 instanceof String ? (String)var12 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else if (var3 instanceof SerialNumber) {
          BdDetailInfoListNew var33 = this.oldList;
          Object var14 = detail.getValue();
          BdDetailInfoNew it$iv = var33.getSerialNumber(var14 instanceof String ? (String)var14 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else if (var3 instanceof SoftwareVersion) {
          BdDetailInfoListNew var34 = this.oldList;
          Object var16 = detail.getValue();
          BdDetailInfoNew it$iv = var34.getSoftwareVersion(var16 instanceof Semver ? (Semver)var16 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else if (var3 instanceof BootloaderSoftwareVersion) {
          BdDetailInfoListNew var35 = this.oldList;
          Object var18 = detail.getValue();
          BdDetailInfoNew it$iv = var35.getBootloaderSoftwareVersion(var18 instanceof Semver ? (Semver)var18 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       } else {
          if (!(var3 instanceof ManufacturingDate)) {
@@ -109,7 +102,6 @@ public final class HardwareDetailFormatterListNew {
          BdDetailInfoListNew var36 = this.oldList;
          Object var20 = detail.getValue();
          BdDetailInfoNew it$iv = var36.getManufacturingDate(var20 instanceof String ? (String)var20 : null);
-         int $i$f$typeCheck = 0;
          var29 = it$iv;
       }
 
@@ -122,7 +114,6 @@ public final class HardwareDetailFormatterListNew {
    }
 
    private final <T, S> BdDetailInfoNew<T, S> typeCheck(BdDetailInfoNew<T, S> it) {
-      int $i$f$typeCheck = 0;
       return it;
    }
 }

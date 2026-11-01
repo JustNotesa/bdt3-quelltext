@@ -122,10 +122,7 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    @Override
    public Flow<Boolean> getBikeConnected() {
       Flow $this$map$iv = this.bike.getConnectedBui();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new Bes2BikeInformationService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
@@ -146,25 +143,19 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    @NotNull
    public final Flow<List<Bes2Component>> getConfiguredComponents() {
       Flow $this$map$iv = this.bike.getConnectedCanComponents();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow<List<Bes2Component>>)(Object)new Bes2BikeInformationService$special$$inlined$map$2($this$unsafeTransform$iv$iv, this);
    }
 
    private final List<Bes2Component> getConfiguredComponentsNow() {
       Iterable $this$map$iv = this.bike.getConnectedCanComponents().getValue();
       Bes2BikeInformationService var10 = this;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2UdsComponent p0 = (Bes2UdsComponent)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$Bes2BikeInformationService$getConfiguredComponentsNow$1 = 0;
          var11.add(this.toBes2Component(p0));
       }
 
@@ -174,25 +165,19 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    @NotNull
    public final Flow<List<Bes2Component>> getConnectedComponents() {
       Flow $this$map$iv = this.getConfiguredComponents();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow<List<Bes2Component>>)(Object)new Bes2BikeInformationService$special$$inlined$map$3($this$unsafeTransform$iv$iv, this);
    }
 
    @NotNull
    public final List<Bes2Component> getConnectedComponentsNow() {
       Iterable $this$map$iv = this.bike.getConnectedCanComponents().getValue();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2UdsComponent it = (Bes2UdsComponent)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$Bes2BikeInformationService$getConnectedComponentsNow$1 = 0;
          var10.add(this.toBes2Component(it));
       }
 
@@ -202,14 +187,11 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    @NotNull
    public final List<Bes2Component> getConnectedComponentsInApplication() {
       Iterable $this$filter$iv = this.getConfiguredComponentsNow();
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Bes2Component it = (Bes2Component)element$iv$iv;
-         int $i$a$$filter$Bes2BikeInformationService$getConnectedComponentsInApplication$1 = 0;
          if (this.getInformationService(it).getConnectedState().getValue() == EConnectedState.APPLICATION) {
             destination$iv$iv.add(element$iv$iv);
          }

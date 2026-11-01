@@ -154,17 +154,12 @@ public final class BduAssistModeReader {
          case 0: {
             ResultKt.throwOnFailure($result);
             Iterable $this$map$iv = $this$getDetails;
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
             var9 = $this$mapTo$iv$iv.iterator();
             break;
          }
          case 1: {
-            int $i$f$map = 0;
-            int $i$f$mapTo = 0;
-            int $i$a$$map$BduAssistModeReader$getDetails$2 = 0;
             inForeground = $continuation.Z$0;
             Collection var37 = (Collection)$continuation.L$5;
             Either var29 = (Either)$continuation.L$4;
@@ -193,9 +188,6 @@ public final class BduAssistModeReader {
             break;
          }
          case 2: {
-            int $i$f$map = 0;
-            int $i$f$mapTo = 0;
-            int $i$a$$map$BduAssistModeReader$getDetails$2 = 0;
             inForeground = $continuation.Z$0;
             Collection var18 = (Collection)$continuation.L$5;
             Either var16 = (Either)$continuation.L$4;
@@ -216,7 +208,6 @@ public final class BduAssistModeReader {
          Object item$iv$iv = var9.next();
          ApplicationIdentifier applicationIdentifier = (ApplicationIdentifier)item$iv$iv;
          Collection var38 = destination$iv$iv;
-         int $i$a$$map$BduAssistModeReader$getDetails$2 = 0;
          Deferred info = KotlinBruecke.BuildersKt_async$default(
             this.scope, this.io, null, new BduAssistModeReader.getDetails$2$info$1(this, applicationIdentifier, inForeground, null), 2, null
          );
@@ -363,15 +354,12 @@ public final class BduAssistModeReader {
       List activeAms = (List)var0.component2();
       Intrinsics.checkNotNullExpressionValue(allAms, "allAms");
       Iterable $this$map$iv = allAms;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Triple var10 = (Triple)item$iv$iv;
          Collection var15 = destination$iv$iv;
-         int $i$a$$map$BduAssistModeReader$getAssistModes$result$2$1 = 0;
          ApplicationIdentifier identifier = (ApplicationIdentifier)var10.component1();
          AssistModeInformation info = (AssistModeInformation)var10.component2();
          int strength = ((Number)var10.component3()).intValue();
@@ -587,8 +575,6 @@ public final class BduAssistModeReader {
                var11 = $result;
                break;
             case 2:
-               int $i$f$andThenKt = 0;
-               int $i$a$$andThenKt$BduAssistModeReader$getAssistModes$assistModesLower$1$1 = 0;
                ResultKt.throwOnFailure($result);
                return (Either)$result;
             default:
@@ -598,14 +584,12 @@ public final class BduAssistModeReader {
          Either $this$andThenKt$iv = (Either)var11;
          BduAssistModeReader var3 = this.this$0;
          boolean var4 = this.$inForeground;
-         int $i$f$andThenKt = 0;
          if ($this$andThenKt$iv.isLeft()) {
             Either var13 = $this$andThenKt$iv.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
             return var13;
          } else {
             List it = (List)$this$andThenKt$iv.getRight();
-            int $i$a$$andThenKt$BduAssistModeReader$getAssistModes$assistModesLower$1$1 = 0;
             this.label = 2;
             var11 = BduAssistModeReader.access$getDetails(var3, it, var4, this);
             return var11 == var8 ? var8 : (Either)var11;
@@ -693,8 +677,6 @@ public final class BduAssistModeReader {
                var11 = $result;
                break;
             case 2:
-               int $i$f$andThenKt = 0;
-               int $i$a$$andThenKt$BduAssistModeReader$getAssistModes$assistModesUpper$1$1 = 0;
                ResultKt.throwOnFailure($result);
                return (Either)$result;
             default:
@@ -704,14 +686,12 @@ public final class BduAssistModeReader {
          Either $this$andThenKt$iv = (Either)var11;
          BduAssistModeReader var3 = this.this$0;
          boolean var4 = this.$inForeground;
-         int $i$f$andThenKt = 0;
          if ($this$andThenKt$iv.isLeft()) {
             Either var13 = $this$andThenKt$iv.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
             return var13;
          } else {
             List it = (List)$this$andThenKt$iv.getRight();
-            int $i$a$$andThenKt$BduAssistModeReader$getAssistModes$assistModesUpper$1$1 = 0;
             this.label = 2;
             var11 = BduAssistModeReader.access$getDetails(var3, it, var4, this);
             return var11 == var8 ? var8 : (Either)var11;

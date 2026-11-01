@@ -150,114 +150,94 @@ public final class BrcService extends AbstractService {
             if (UsbIdentifier.getBrcApplicationPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
                KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$1(this, null), 1, null);
                MutableStateFlow $this$update$iv = this._brcCount;
-               int $i$f$update = 0;
 
                Object prevValue$iv;
                Object nextValue$iv;
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
-                  int $i$a$$update$BrcService$handleUsbEvent$2 = 0;
                   nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcCountApplication;
-               $i$f$update = 0;
 
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
-                  int $i$a$$update$BrcService$handleUsbEvent$3 = 0;
                   nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
             } else if (UsbIdentifier.getBrcBootloaderPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
                KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$4(this, null), 1, null);
                MutableStateFlow $this$update$iv = this._brcCount;
-               int $i$f$update = 0;
 
                Object prevValue$iv;
                Object nextValue$iv;
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
-                  int $i$a$$update$BrcService$handleUsbEvent$5 = 0;
                   nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcCountBootloader;
-               $i$f$update = 0;
 
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = ((Number)prevValue$iv).intValue();
-                  int $i$a$$update$BrcService$handleUsbEvent$6 = 0;
                   nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() + 1);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
                $this$update$iv = this._brcBootloaders;
-               $i$f$update = 0;
 
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   nextValue$iv = (List)prevValue$iv;
-                  int $i$a$$update$BrcService$handleUsbEvent$7 = 0;
                   nextValue$iv = CollectionsKt.plus((Collection<? extends Integer>)nextValue$iv, Integer.valueOf(e.getUsbDevice().getPid()));
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
             }
          } else if (UsbIdentifier.getBrcApplicationPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
             KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$8(this, null), 1, null);
             MutableStateFlow $this$update$iv = this._brcCount;
-            int $i$f$update = 0;
 
             Object prevValue$iv;
             Object nextValue$iv;
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
-               int $i$a$$update$BrcService$handleUsbEvent$9 = 0;
                nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcCountApplication;
-            $i$f$update = 0;
 
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
-               int $i$a$$update$BrcService$handleUsbEvent$10 = 0;
                nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
          } else if (UsbIdentifier.getBrcBootloaderPids().contains(Integer.valueOf(e.getUsbDevice().getPid()))) {
             KotlinBruecke.BuildersKt_runBlocking$default(null, new BrcService.handleUsbEvent$11(this, null), 1, null);
             MutableStateFlow $this$update$iv = this._brcCount;
-            int $i$f$update = 0;
 
             Object prevValue$iv;
             Object nextValue$iv;
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
-               int $i$a$$update$BrcService$handleUsbEvent$12 = 0;
                nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcCountBootloader;
-            $i$f$update = 0;
 
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = ((Number)prevValue$iv).intValue();
-               int $i$a$$update$BrcService$handleUsbEvent$13 = 0;
                nextValue$iv = Integer.valueOf(((Number)nextValue$iv).intValue() - 1);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
             $this$update$iv = this._brcBootloaders;
-            $i$f$update = 0;
 
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = (List)prevValue$iv;
-               int $i$a$$update$BrcService$handleUsbEvent$14 = 0;
                nextValue$iv = CollectionsKt.minus((Iterable<? extends Integer>)nextValue$iv, Integer.valueOf(e.getUsbDevice().getPid()));
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
          }
@@ -359,9 +339,9 @@ public final class BrcService extends AbstractService {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcService.doInit$2 var3 = new BrcService.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BrcService.doInit$2 continuation = new BrcService.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -398,16 +378,16 @@ public final class BrcService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = BrcService.access$get_usbChange$p(this.this$0);
-               Brc.BrcUsbEventType var10001 = Brc.BrcUsbEventType.APPLICATION;
-               Continuation var10002 = this;
+               MutableSharedFlow usbChange = BrcService.access$get_usbChange$p(this.this$0);
+               Brc.BrcUsbEventType eventType = Brc.BrcUsbEventType.APPLICATION;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbChange.emit(eventType, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -460,16 +440,16 @@ public final class BrcService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = BrcService.access$get_usbChange$p(this.this$0);
-               Brc.BrcUsbEventType var10001 = Brc.BrcUsbEventType.DISCONNECTED;
-               Continuation var10002 = this;
+               MutableSharedFlow usbChange = BrcService.access$get_usbChange$p(this.this$0);
+               Brc.BrcUsbEventType eventType = Brc.BrcUsbEventType.DISCONNECTED;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbChange.emit(eventType, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -522,16 +502,16 @@ public final class BrcService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = BrcService.access$get_usbChange$p(this.this$0);
-               Brc.BrcUsbEventType var10001 = Brc.BrcUsbEventType.BOOTLOADER;
-               Continuation var10002 = this;
+               MutableSharedFlow usbChange = BrcService.access$get_usbChange$p(this.this$0);
+               Brc.BrcUsbEventType eventType = Brc.BrcUsbEventType.BOOTLOADER;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbChange.emit(eventType, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -584,16 +564,16 @@ public final class BrcService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = BrcService.access$get_usbChange$p(this.this$0);
-               Brc.BrcUsbEventType var10001 = Brc.BrcUsbEventType.DISCONNECTED;
-               Continuation var10002 = this;
+               MutableSharedFlow usbChange = BrcService.access$get_usbChange$p(this.this$0);
+               Brc.BrcUsbEventType eventType = Brc.BrcUsbEventType.DISCONNECTED;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (usbChange.emit(eventType, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:

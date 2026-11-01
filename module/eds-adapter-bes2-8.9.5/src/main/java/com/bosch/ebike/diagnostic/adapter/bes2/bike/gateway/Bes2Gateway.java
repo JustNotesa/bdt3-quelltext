@@ -142,13 +142,9 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    @Override
    public Either<ErrorResult, Object> lockExclusive() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var7;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes2Gateway$lockExclusive$1 = 0;
          Either var12 = Either.right(this.mutex.writeLockInterruptibly());
          Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
          var7 = var12;
@@ -174,13 +170,9 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    public Either<ErrorResult, Unit> unlockExclusive(@NotNull Object stamp) {
       Intrinsics.checkNotNullParameter(stamp, "stamp");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var8;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes2Gateway$unlockExclusive$1 = 0;
          this.mutex.unlockWrite((Long)stamp);
          Either var13 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
@@ -419,10 +411,8 @@ final var dp$f379 = dp;
          case 0: {
             ResultKt.throwOnFailure($result);
             AbstractService this_$iv = (AbstractService)this;
-            int $i$f$safeWrap = 0;
 
             try {
-               int $i$f$safe = 0;
                long stamp = $this.mutex.tryReadLock();
                if (stamp == 0L) {
                   Either var10000 = Either.left(Bes2Gateway.ExclusivelyLocked.INSTANCE);
@@ -453,8 +443,6 @@ final var dp$f379 = dp;
             break;
          }
          case 1: {
-            int $i$f$safeWrap = 0;
-            int $i$f$safe = 0;
             long stamp = $continuation.J$0;
             $this = (Bes2Gateway)$continuation.L$0;
 

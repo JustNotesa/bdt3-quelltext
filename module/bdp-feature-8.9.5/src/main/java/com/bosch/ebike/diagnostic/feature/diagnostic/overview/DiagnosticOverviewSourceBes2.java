@@ -151,7 +151,6 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
    @Override
    public Flow<List<DiagnosticOverviewComponent>> getConfiguredComponents() {
       Flow $this$flatMapLatest$iv = this.bes2Bike.getConfiguredComponents();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new DiagnosticOverviewSourceBes2$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -161,9 +160,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
 
    private final Flow<Bes2DiagnosticOverviewComponent> createComponent(Bes2Component base, TYPE_VARIANT type, Bes2BasicComponentInformationService service) {
       Iterable flows$iv = this.readComponentDependencies(base);
-      int $i$f$combine = 0;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(flows$iv);
-      int $i$f$toTypedArray = 0;
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
       Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
       if (var10000 == null) {
@@ -171,7 +168,6 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       }
 
       Flow[] flowArray$iv = (Flow[])var10000;
-      int $i$f$unsafeFlow = 0;
       return new DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1(flowArray$iv, this, base, type, service);
    }
 
@@ -295,10 +291,7 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
    @Override
    public Flow<Long> getOdometer() {
       Flow $this$map$iv = this.getMotor().getOdometer();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new DiagnosticOverviewSourceBes2$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
@@ -320,7 +313,6 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       Intrinsics.checkNotNullParameter($component, "$component");
       Intrinsics.checkNotNullExpressionValue(ibdUpdateInfos, "ibdUpdateInfos");
       var $this$any$iv = ibdUpdateInfos;
-      int $i$f$any = 0;
       boolean var8;
       if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
          var8 = false;
@@ -335,7 +327,6 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
 
             Object element$iv = var4.next();
             IbdUpdateReleaseSetInfoBes2 ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfoBes2)element$iv;
-            int $i$a$$any$DiagnosticOverviewSourceBes2$checkIfUpdateIsAvailableForComponent$1$1 = 0;
             Object var10000 = ibdUpdateReleaseSetInfo.getWithoutSamegradesExceptComponentInBootloaderMode()
                .andThen(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$3)
                .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4($component, (Map)$a0))

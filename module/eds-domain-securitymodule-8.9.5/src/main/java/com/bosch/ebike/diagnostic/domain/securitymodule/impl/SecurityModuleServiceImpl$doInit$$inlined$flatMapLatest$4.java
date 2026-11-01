@@ -58,7 +58,6 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4
                Object it = this.L$1;
                var5 = $this$transformLatest;
                SecurityModuleModule itx = (SecurityModuleModule)it;
-               int $i$a$$flatMapLatest$SecurityModuleServiceImpl$doInit$9 = 0;
                if (itx != null) {
                   var10000 = itx.getRole();
                   if (var10000 != null) {

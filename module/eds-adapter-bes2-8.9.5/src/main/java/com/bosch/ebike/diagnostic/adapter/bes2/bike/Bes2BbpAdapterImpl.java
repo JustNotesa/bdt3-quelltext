@@ -582,10 +582,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                   var34 = $result;
                   break;
                case 2:
-                  int $i$a$$let$Bes2BbpAdapterImpl$readBatteryCodeMy18$batteryCode$1 = 0;
-                  int $i$f$map = 0;
-                  int $i$f$mapTo = 0;
-                  int $i$a$$map$Bes2BbpAdapterImpl$readBatteryCodeMy18$batteryCode$1$1 = 0;
                   int it = $continuation.I$0;
                   Collection var14 = (Collection)$continuation.L$3;
                   p0 = (Iterator)$continuation.L$2;
@@ -614,12 +610,9 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
             }
 
             byte blockCount = blockCountResponse.byteValue();
-            int $i$a$$let$Bes2BbpAdapterImpl$readBatteryCodeMy18$batteryCode$1 = 0;
             Iterable $this$map$iv = RangesKt.until((int)0, (byte)blockCount);
-            int $i$f$map = 0;
             Iterable iterator$iv = $this$map$iv;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
             p0 = iterator$iv.iterator();
          }
 
@@ -627,7 +620,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
             Object item$iv$iv = ((IntIterator)p0).nextInt();
             Object var30 = item$iv$iv;
             Collection var31 = destination$iv$iv;
-            int $i$a$$map$Bes2BbpAdapterImpl$readBatteryCodeMy18$batteryCode$1$1 = 0;
             Bes2GatewaySharedView var36 = this.getGateway();
             Bes2UdsDataPoint.ICallable var38 = this.getBase().getStatisticComponentCode();
             StatisticComponentCodeArgs var10002 = new StatisticComponentCodeArgs((byte)var30, true);
@@ -655,7 +647,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          }
 
          var $this$reduce$iv = (Iterable & List)destination$iv$iv;
-         int $i$f$reduce = 0;
          Iterator iterator$iv = $this$reduce$iv.iterator();
          if (!iterator$iv.hasNext()) {
             throw new UnsupportedOperationException("Empty collection can't be reduced.");
@@ -666,7 +657,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          while (iterator$iv.hasNext()) {
             byte[] var27 = (byte[])iterator$iv.next();
             byte[] p0x = (byte[])accumulator$iv;
-            int $i$a$$reduce$Bes2BbpAdapterImpl$readBatteryCodeMy18$batteryCode$1$2 = 0;
             accumulator$iv = ArraysKt.plus(p0x, var27);
          }
 
@@ -701,17 +691,12 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          case 0: {
             ResultKt.throwOnFailure($result);
             Iterable $this$map$iv = new IntRange(1, 3);
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
             var7 = $this$mapTo$iv$iv.iterator();
             break;
          }
          case 1: {
-            int $i$f$map = 0;
-            int $i$f$mapTo = 0;
-            int $i$a$$map$Bes2BbpAdapterImpl$readBatteryCodeLegacy$2 = 0;
             Collection var10 = (Collection)$continuation.L$3;
             var7 = (Iterator)$continuation.L$2;
             destination$iv$iv = (Collection)$continuation.L$1;
@@ -727,7 +712,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       while (var7.hasNext()) {
          Object item$iv$iv = ((IntIterator)var7).nextInt();
          Collection var17 = destination$iv$iv;
-         int $i$a$$map$Bes2BbpAdapterImpl$readBatteryCodeLegacy$2 = 0;
          Bes2GatewaySharedView var10000 = this.getGateway();
          Bes2UdsDataPoint.IReadable var10001 = this.getBase().getBatteryCode();
          $continuation.L$0 = this;
@@ -797,7 +781,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                      ResultKt.throwOnFailure($result);
                      break label75;
                   case 5:
-                     int $i$a$$let$Bes2BbpAdapterImpl$doFblInitialization$2 = 0;
                      ResultKt.throwOnFailure($result);
                      return Unit.INSTANCE;
                   default:
@@ -833,7 +816,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       }
 
       if (this.getAccessLevelForUserState() != null) {
-         int $i$a$$let$Bes2BbpAdapterImpl$doFblInitialization$2 = 0;
          AccessLevel var11 = AccessLevel.LEVEL0;
          Bes2Device var13 = this.getObcDeviceType(null);
          $continuation.L$0 = null;
@@ -870,14 +852,12 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
             case 0:
                ResultKt.throwOnFailure($result);
                MutableStateFlow $this$update$iv = this.get_openRequestCount();
-               int $i$f$update = 0;
 
                Object prevValue$iv;
                Object nextValue$iv;
                do {
                   prevValue$iv = $this$update$iv.getValue();
                   int it$iv = ((Number)prevValue$iv).intValue();
-                  int $i$a$$update$Bes2BbpAdapterImpl$doFblIdentificationReading$2 = 0;
                   nextValue$iv = Boxing.boxInt(it$iv + 3);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
@@ -934,7 +914,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       Intrinsics.checkNotNullExpressionValue(it, "it");
       Iterable $this$reduce$iv = it;
       MutableStateFlow var9 = var10000;
-      int $i$f$reduce = 0;
       Iterator iterator$iv = $this$reduce$iv.iterator();
       if (!iterator$iv.hasNext()) {
          throw new UnsupportedOperationException("Empty collection can't be reduced.");
@@ -945,7 +924,6 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       while (iterator$iv.hasNext()) {
          byte[] p1 = (byte[])iterator$iv.next();
          byte[] p0 = (byte[])accumulator$iv;
-         int $i$a$$reduce$Bes2BbpAdapterImpl$readBatteryCodeLegacy$4$1 = 0;
          accumulator$iv = ArraysKt.plus(p0, p1);
       }
 

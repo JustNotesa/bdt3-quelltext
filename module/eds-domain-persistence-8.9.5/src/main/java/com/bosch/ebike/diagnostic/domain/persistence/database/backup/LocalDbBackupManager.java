@@ -186,11 +186,9 @@ public final class LocalDbBackupManager {
          .toList();
       Intrinsics.checkNotNullExpressionValue(filesToDelete, "filesToDelete");
       Iterable $this$forEach$iv = filesToDelete;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Path it = (Path)element$iv;
-         int $i$a$$forEach$LocalDbBackupManager$autoDeleteOldBackups$1 = 0;
 
          try {
             Intrinsics.checkNotNullExpressionValue(it, "it");
@@ -225,13 +223,11 @@ public final class LocalDbBackupManager {
 
          try {
             Connection conn = (Connection)e;
-            int $i$a$$use$LocalDbBackupManager$shouldCreateBackup$1 = 0;
             var var11 = conn.createStatement();
             Throwable var12 = null;
 
             try {
                Statement stmt = (Statement)var11;
-               int $i$a$$use$LocalDbBackupManager$shouldCreateBackup$1$1 = 0;
 
                for (String table : tablesToCheck) {
                   try {
@@ -242,7 +238,6 @@ public final class LocalDbBackupManager {
 
                      try {
                         ResultSet resultSet = (ResultSet)ex;
-                        int $i$a$$use$LocalDbBackupManager$shouldCreateBackup$1$1$1 = 0;
                         if (resultSet.next()) {
                            Timestamp created = resultSet.getTimestamp(1);
                            Timestamp modified = resultSet.getTimestamp(2);
@@ -334,11 +329,8 @@ public final class LocalDbBackupManager {
          throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
       }
       Path backupFilePath = targetPath.resolve("backup_" + LocalDateTime.now().format(this.getDateTimeFormat()) + ".zip");
-      int $i$f$measureTime = 0;
       Monotonic $this$measureTime$iv$iv = Monotonic.INSTANCE;
-      int $i$f$measureTimex = 0;
       long mark$iv$iv = KotlinBruecke.TimeSource_Monotonic_markNow$z9LOYto($this$measureTime$iv$iv);
-      int $i$a$$measureTime$LocalDbBackupManager$createBackup$elapsed$1 = 0;
       String var10000 = dbConf.getJdbcPath();
       String var13 = creds != null ? creds.getUsername() : null;
       String var10001;
@@ -357,7 +349,6 @@ public final class LocalDbBackupManager {
                char[] p0 = var10002;
                String var15 = var10001;
                String var16 = var10000;
-               int $i$a$$let$LocalDbBackupManager$createBackup$elapsed$1$1 = 0;
                String var18 = new String(p0);
                var10000 = var16;
                var10001 = var15;

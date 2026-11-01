@@ -117,14 +117,11 @@ public final class ApplicationMenuModel extends BdModel {
       Intrinsics.checkNotNullExpressionValue(var10001, "releaseSetResponse.mapRi\u2026()\n    }.orElse(listOf())");
       Iterable $this$filter$iv = (Iterable)var10001;
       IntegerProperty var11 = var10000;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Bes2DuApplication it = (Bes2DuApplication)element$iv$iv;
-         int $i$a$$filter$ApplicationMenuModel$updateNumberOfApplicationsBes2$2 = 0;
          if (!Intrinsics.areEqual(it.getName(), this.duInfoService.getApplicationId().getValue())
             && it.getProductLine() == this.duInfoService.getProductLine().getValue()) {
             destination$iv$iv.add(element$iv$iv);
@@ -147,7 +144,6 @@ public final class ApplicationMenuModel extends BdModel {
       var availableAssistModes = new ArrayList();
       if (selectedReleaseSet != null) {
          IbdUpdateReleaseSetBes3 it = selectedReleaseSet;
-         int $i$a$$let$ApplicationMenuModel$updateNumberOfInstallableAssistModes$1 = 0;
          availableAssistModes.addAll(it.getDuAssistModes());
       }
 
@@ -168,23 +164,18 @@ public final class ApplicationMenuModel extends BdModel {
    private static final List updateNumberOfApplicationsBes2$lambda$3(List it) {
       Intrinsics.checkNotNullExpressionValue(it, "it");
       Iterable $this$flatMap$iv = it;
-      int $i$f$flatMap = 0;
       Iterable $this$filterIsInstanceTo$iv$iv = $this$flatMap$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterIsInstanceTo$iv$iv) {
          IbdUpdateReleaseSetInfoBes2 itx = (IbdUpdateReleaseSetInfoBes2)element$iv$iv;
-         int $i$a$$flatMap$ApplicationMenuModel$updateNumberOfApplicationsBes2$1$1 = 0;
          Iterable list$iv$iv = itx.getArtifacts();
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
       $this$flatMap$iv = (Iterable & List)destination$iv$iv;
-      $i$f$flatMap = 0;
       $this$filterIsInstanceTo$iv$iv = $this$flatMap$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterIsInstanceTo$iv$iv) {
          if (element$iv$iv instanceof Bes2DuApplication) {

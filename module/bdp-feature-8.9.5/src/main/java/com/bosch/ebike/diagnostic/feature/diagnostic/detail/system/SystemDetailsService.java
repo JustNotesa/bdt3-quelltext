@@ -112,49 +112,42 @@ public final class SystemDetailsService extends AbstractService {
    @NotNull
    public final Flow<List<DiagnosticDetail<?>>> getSystemDetailsFlow() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$1(null, this));
    }
 
    @NotNull
    public final Flow<Set<IbdAssistMode>> getAssistModes() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$2(null, this));
    }
 
    @NotNull
    public final Flow<GeneralStatisticsData> getGeneralStatistics() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$3(null, this));
    }
 
    @NotNull
    public final Flow<RideStatisticsData> getRideStatistics() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$4(null, this));
    }
 
    @NotNull
    public final Flow<List<AssistModeChartData>> getAssistModeChart() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$5(null, this));
    }
 
    @NotNull
    public final Flow<AssistModeConfiguration> getAssistModeConfiguration() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$6(null, this));
    }
 
    @NotNull
    public final Flow<List<DiagnosticDetail<?>>> getDependencyList() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new SystemDetailsService$special$$inlined$flatMapLatest$7(null, this));
    }
 

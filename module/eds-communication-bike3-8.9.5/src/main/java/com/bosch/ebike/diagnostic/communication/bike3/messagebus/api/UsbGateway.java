@@ -154,9 +154,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       this.broker = broker;
       this.mcspService = mcspService;
       this.broker.registerGateway(this);
-      Set var10001 = Collections.synchronizedSet(new LinkedHashSet());
-      Intrinsics.checkNotNullExpressionValue(var10001, "synchronizedSet(mutableSetOf())");
-      this.subscriptions = var10001;
+      Set subscriptionSet = Collections.synchronizedSet(new LinkedHashSet());
+      Intrinsics.checkNotNullExpressionValue(subscriptionSet, "synchronizedSet(mutableSetOf())");
+      this.subscriptions = subscriptionSet;
    }
 
    @NotNull
@@ -168,21 +168,21 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
    @Override
    protected void doInit() {
       this.messagebusLogger = new MessagebusLogger(this.getScope());
-      MessagebusLogger var10000 = this.messagebusLogger;
+      MessagebusLogger logger = this.messagebusLogger;
       if (this.messagebusLogger == null) {
          Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
-         var10000 = null;
+         logger = null;
       }
 
-      var10000.init(this.settings.get(Bes3CommunicationSetting.EnableMessagebusLogging));
+      logger.init(this.settings.get(Bes3CommunicationSetting.EnableMessagebusLogging));
       this.channel = this.mcspService.getMessageBusChannel();
-      McspDataChannel var1 = this.channel;
+      McspDataChannel dataChannel = this.channel;
       if (this.channel == null) {
          Intrinsics.throwUninitializedPropertyAccessException("channel");
-         var1 = null;
+         dataChannel = null;
       }
 
-      var1.addReceiver(this, this::handleMessageFromUsb);
+      dataChannel.addReceiver(this, this::handleMessageFromUsb);
       FlowKt.launchIn(
          FlowKt.onEach(FlowKt.buffer(this.mcspService.getConnected(), 2, BufferOverflow.DROP_OLDEST), new UsbGateway.doInit$2(this, null)), this.getScope()
       );
@@ -193,41 +193,41 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
    @Override
    public void doShutdown() {
-      Job var10000 = this.timeoutCheckLoop;
+      Job job = this.timeoutCheckLoop;
       if (this.timeoutCheckLoop == null) {
          Intrinsics.throwUninitializedPropertyAccessException("timeoutCheckLoop");
-         var10000 = null;
+         job = null;
       }
 
-      KotlinBruecke.Job_DefaultImpls_cancel$default(var10000, null, 1, null);
-      var10000 = this.retryLoop;
+      KotlinBruecke.Job_DefaultImpls_cancel$default(job, null, 1, null);
+      job = this.retryLoop;
       if (this.retryLoop == null) {
          Intrinsics.throwUninitializedPropertyAccessException("retryLoop");
-         var10000 = null;
+         job = null;
       }
 
-      KotlinBruecke.Job_DefaultImpls_cancel$default(var10000, null, 1, null);
+      KotlinBruecke.Job_DefaultImpls_cancel$default(job, null, 1, null);
       KotlinBruecke.BuildersKt_runBlocking$default(null, new UsbGateway.doShutdown$1(this, null), 1, null);
    }
 
    @Nullable
    @Override
-   public Object handleMessageFromBroker(@NotNull Message message, @NotNull Continuation<? super Unit> var2) {
+   public Object handleMessageFromBroker(@NotNull Message message, @NotNull Continuation<? super Unit> completion) {
       UsbGateway.handleMessageFromBroker$1 $continuation;
       label43: {
-         if (var2 instanceof UsbGateway.handleMessageFromBroker$1) {
-            $continuation = (UsbGateway.handleMessageFromBroker$1)var2;
+         if (completion instanceof UsbGateway.handleMessageFromBroker$1) {
+            $continuation = (UsbGateway.handleMessageFromBroker$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label43;
             }
          }
 
-         $continuation = new UsbGateway.handleMessageFromBroker$1(this, var2);
+         $continuation = new UsbGateway.handleMessageFromBroker$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -239,13 +239,13 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             this.subscriptions.add((SubscribeMessage)message);
             LOGGER.debug("registered subscription, total: {}", Boxing.boxInt(this.subscriptions.size()));
             if (this.brcConnected) {
-               SubscriptionRetrier var10000 = this.subscriptionRetrier;
-               SubscribeMessage var10001 = (SubscribeMessage)message;
+               SubscriptionRetrier retrier = this.subscriptionRetrier;
+               SubscribeMessage subscribeMessage = (SubscribeMessage)message;
                $continuation.L$0 = this;
                $continuation.L$1 = message;
                $continuation.label = 1;
-               if (var10000.processSubscriptionMessage(var10001, $continuation) == var5) {
-                  return var5;
+               if (retrier.processSubscriptionMessage(subscribeMessage, $continuation) == suspended) {
+                  return suspended;
                }
             }
             break;
@@ -261,43 +261,43 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Broker var6 = this.broker;
-      Message var7 = ((SubscribeMessage)message).createResponse(ResponseMessageStatusCode.SUCCESS);
+      Broker messageBroker = this.broker;
+      Message responseMessage = ((SubscribeMessage)message).createResponse(ResponseMessageStatusCode.SUCCESS);
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      return var6.handleMessageFromGateway(var7, $continuation) == var5 ? var5 : Unit.INSTANCE;
+      return messageBroker.handleMessageFromGateway(responseMessage, $continuation) == suspended ? suspended : Unit.INSTANCE;
    }
 
    public final void sendMessageToUsb(@NotNull Message message) {
       Intrinsics.checkNotNullParameter(message, "message");
       if (this.brcConnected) {
-         MessagebusLogger var10000 = this.messagebusLogger;
+         MessagebusLogger logger = this.messagebusLogger;
          if (this.messagebusLogger == null) {
             Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
-            var10000 = null;
+            logger = null;
          }
 
-         var10000.logSendData(message);
+         logger.logSendData(message);
          List bytes = MessageEncodingKt.encodeMessage$default(message, null, 1, null);
-         int var4 = 0;
-         int var5 = bytes.size();
-         byte[] var6 = new byte[var5];
+         int index = 0;
+         int size = bytes.size();
+         byte[] rawBytes = new byte[size];
 
-         while (var4 < var5) {
-            int var7 = var4;
-            var6[var7] = KotlinBruecke.UByte_unbox$impl((UByte)bytes.get(var7));
-            var4++;
+         while (index < size) {
+            int currentIndex = index;
+            rawBytes[currentIndex] = KotlinBruecke.UByte_unbox$impl((UByte)bytes.get(currentIndex));
+            index++;
          }
 
-         byte[] byteMessage = var6;
-         McspDataChannel var8 = this.channel;
+         byte[] byteMessage = rawBytes;
+         McspDataChannel dataChannel = this.channel;
          if (this.channel == null) {
             Intrinsics.throwUninitializedPropertyAccessException("channel");
-            var8 = null;
+            dataChannel = null;
          }
 
-         var8.sendData(byteMessage);
+         dataChannel.sendData(byteMessage);
       }
    }
 
@@ -423,9 +423,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
                UsbGateway.access$setBrcConnected$p(this.this$0, it);
-               SubscriptionRetrier var3 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
-               int var4 = var3.getBrcConnectSequence();
-               var3.setBrcConnectSequence(var4 + 1);
+               SubscriptionRetrier retrier = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
+               int sequence = retrier.getBrcConnectSequence();
+               retrier.setBrcConnectSequence(sequence + 1);
                if (UsbGateway.access$getBrcConnected$p(this.this$0)) {
                   UsbGateway.access$renewSubscriptions(this.this$0);
                }
@@ -439,9 +439,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UsbGateway.doInit$2 var3 = new UsbGateway.doInit$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         UsbGateway.doInit$2 continuation = new UsbGateway.doInit$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable
@@ -487,40 +487,40 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
 
-               SubscriptionRetrier var11;
-               Object var10003;
+               SubscriptionRetrier retrier;
+               Object timeoutResult;
                try {
-                  var11 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
-                  Continuation var10002 = this;
+                  retrier = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
+                  Continuation continuation = this;
                   this.label = 1;
                   // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT auf
                   // SubscriptionRetrier gecastet (Original: 62: invokevirtual timeoutCheckLoop;
                   // 65: dup; 66: aload 4; 68: if_acmpne 80 - kein checkcast).
-                  var10003 = var11.timeoutCheckLoop($this$launch, var10002);
-               } catch (CancellationException var7) {
+                  timeoutResult = retrier.timeoutCheckLoop($this$launch, continuation);
+               } catch (CancellationException timeoutCancellation) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
                   UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", e);
                   return Unit.INSTANCE;
                }
 
-               if (var10003 == var4) {
-                  return var4;
+               if (timeoutResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                try {
                   ResultKt.throwOnFailure($result);
                   break;
-               } catch (CancellationException var9) {
-               } catch (Throwable var10) {
-                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", var10);
+               } catch (CancellationException cancellation) {
+               } catch (Throwable error) {
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", error);
                }
 
                return Unit.INSTANCE;
@@ -530,9 +530,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
          try {
             ;
-         } catch (CancellationException var5) {
-         } catch (Throwable var6) {
-            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", var6);
+         } catch (CancellationException outerCancellation) {
+         } catch (Throwable outerError) {
+            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in timeout check loop", outerError);
          }
 
          return Unit.INSTANCE;
@@ -541,9 +541,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UsbGateway.doInit$3 var3 = new UsbGateway.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         UsbGateway.doInit$3 continuation = new UsbGateway.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -582,39 +582,39 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
 
-               SubscriptionRetrier var10;
-               Object var10002;
+               SubscriptionRetrier retrier;
+               Object subscriptionResult;
                try {
-                  var10 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
-                  Continuation var10001 = this;
+                  retrier = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
+                  Continuation continuation = this;
                   this.label = 1;
                   // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT auf
                   // SubscriptionRetrier gecastet (Original: 53: invokevirtual subscriptionLoop;
                   // 56: dup; 57: aload 3; 58: if_acmpne 69 - kein checkcast).
-                  var10002 = var10.subscriptionLoop(var10001);
-               } catch (CancellationException var6) {
+                  subscriptionResult = retrier.subscriptionLoop(continuation);
+               } catch (CancellationException subscriptionCancellation) {
                   return Unit.INSTANCE;
                } catch (Throwable e) {
                   UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", e);
                   return Unit.INSTANCE;
                }
 
-               if (var10002 == var3) {
-                  return var3;
+               if (subscriptionResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                try {
                   ResultKt.throwOnFailure($result);
                   break;
-               } catch (CancellationException var8) {
-               } catch (Throwable var9) {
-                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", var9);
+               } catch (CancellationException cancellation) {
+               } catch (Throwable error) {
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", error);
                }
 
                return Unit.INSTANCE;
@@ -624,9 +624,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
          try {
             ;
-         } catch (CancellationException var4) {
-         } catch (Throwable var5) {
-            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", var5);
+         } catch (CancellationException outerCancellation) {
+         } catch (Throwable outerError) {
+            UsbGateway.access$getLOGGER$cp$UsbGateway().error("Error in subscription processing loop", outerError);
          }
 
          return Unit.INSTANCE;
@@ -672,20 +672,20 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Job var10000 = UsbGateway.access$getTimeoutCheckLoop$p(this.this$0);
-               if (var10000 == null) {
+               Job timeoutJob = UsbGateway.access$getTimeoutCheckLoop$p(this.this$0);
+               if (timeoutJob == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("timeoutCheckLoop");
-                  var10000 = null;
+                  timeoutJob = null;
                }
 
-               Continuation var10001 = this;
+               Continuation timeoutContinuation = this;
                this.label = 1;
-               if (var10000.join(var10001) == var2) {
-                  return var2;
+               if (timeoutJob.join(timeoutContinuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -698,15 +698,15 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Job var3 = UsbGateway.access$getRetryLoop$p(this.this$0);
-         if (var3 == null) {
+         Job retryJob = UsbGateway.access$getRetryLoop$p(this.this$0);
+         if (retryJob == null) {
             Intrinsics.throwUninitializedPropertyAccessException("retryLoop");
-            var3 = null;
+            retryJob = null;
          }
 
-         Continuation var4 = this;
+         Continuation retryContinuation = this;
          this.label = 2;
-         return var3.join(var4) == var2 ? var2 : Unit.INSTANCE;
+         return retryJob.join(retryContinuation) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @NotNull
@@ -786,7 +786,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          int entry = this.label;
          switch (entry) {
             case 0:
@@ -807,9 +807,9 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
             byte[] mb0 = this.$messageBuffer;
             UsbGateway.access$getLOGGER$cp$UsbGateway().trace("{}", ByteUtils.lazyString(() -> UsbGateway.handleMessageFromUsb$1.invokeSuspend$lambda$0(mb0)));
-            byte[] var24 = Arrays.copyOf(this.$messageBuffer, this.$messageBuffer.length);
-            Intrinsics.checkNotNullExpressionValue(var24, "copyOf(this, size)");
-            List bytes = CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(var24)));
+            byte[] messageCopy = Arrays.copyOf(this.$messageBuffer, this.$messageBuffer.length);
+            Intrinsics.checkNotNullExpressionValue(messageCopy, "copyOf(this, size)");
+            List bytes = CollectionsKt.toList(KotlinBruecke.UByteArray_box$impl(KotlinBruecke.UByteArray_constructor$impl(messageCopy)));
 
             Message message;
             try {
@@ -823,29 +823,29 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                      e.getMessage()
                   );
                message = MessageDecodingKt.decodeToMessage(bytes, UsbGateway.handleMessageFromUsb$1.$4.INSTANCE, UsbGateway.handleMessageFromUsb$1.$5.INSTANCE);
-               Message var5 = message;
-               if (var5 == null) {
+               Message decodedMessage = message;
+               if (decodedMessage == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("message");
-                  var5 = null;
+                  decodedMessage = null;
                }
 
-               Message var18;
-               if (var5 instanceof ReadResponseMessage) {
-                  var18 = ReadResponseMessage.copy$VCFxOWM$default((ReadResponseMessage)message, null, null, ResponseMessageStatusCode.MALFORMED, (byte)0, null, 27, null);
-               } else if (var5 instanceof RpcResponseMessage) {
-                  var18 = RpcResponseMessage.copy$VCFxOWM$default((RpcResponseMessage)message, null, null, null, (byte)0, ResponseMessageStatusCode.MALFORMED, 15, null);
+               Message malformedMessage;
+               if (decodedMessage instanceof ReadResponseMessage) {
+                  malformedMessage = ReadResponseMessage.copy$VCFxOWM$default((ReadResponseMessage)message, null, null, ResponseMessageStatusCode.MALFORMED, (byte)0, null, 27, null);
+               } else if (decodedMessage instanceof RpcResponseMessage) {
+                  malformedMessage = RpcResponseMessage.copy$VCFxOWM$default((RpcResponseMessage)message, null, null, null, (byte)0, ResponseMessageStatusCode.MALFORMED, 15, null);
                } else {
-                  if (var5 instanceof WriteMessage) {
-                     String var16 = "answer to usb with malformed";
-                     throw new NotImplementedError("An operation is not implemented: " + var16);
+                  if (decodedMessage instanceof WriteMessage) {
+                     String writeMalformedReason = "answer to usb with malformed";
+                     throw new NotImplementedError("An operation is not implemented: " + writeMalformedReason);
                   }
 
-                  if (var5 instanceof RpcCallMessage) {
-                     String var6 = "answer to usb with malformed";
-                     throw new NotImplementedError("An operation is not implemented: " + var6);
+                  if (decodedMessage instanceof RpcCallMessage) {
+                     String rpcMalformedReason = "answer to usb with malformed";
+                     throw new NotImplementedError("An operation is not implemented: " + rpcMalformedReason);
                   }
 
-                  if (var5 instanceof NotifyMessage) {
+                  if (decodedMessage instanceof NotifyMessage) {
                      UsbGateway.access$getLOGGER$cp$UsbGateway().warn("Dropping notify {}", message);
                      return Unit.INSTANCE;
                   }
@@ -853,46 +853,46 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
                   throw new IllegalStateException("non-payloaded message threw InvalidProtocolBufferException during decoding", (Throwable)e);
                }
 
-               message = var18;
+               message = malformedMessage;
             }
 
-            Logger var19 = UsbGateway.access$getLOGGER$cp$UsbGateway();
-            Message var10001 = message;
-            if (var10001 == null) {
+            Logger logger = UsbGateway.access$getLOGGER$cp$UsbGateway();
+            Message tracedMessage = message;
+            if (tracedMessage == null) {
                Intrinsics.throwUninitializedPropertyAccessException("message");
-               var10001 = null;
+               tracedMessage = null;
             }
 
-            var19.trace(var10001.toString());
+            logger.trace(tracedMessage.toString());
             if (message instanceof ResponseMessage && ((ResponseMessage)message).getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
                UsbGateway.access$getLOGGER$cp$UsbGateway().error("Got error {} ({})", ((ResponseMessage)message).getStatusCode(), message);
             }
 
             if (message instanceof SubscribeResponseMessage) {
-               SubscriptionRetrier var23 = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
-               SubscribeResponseMessage var25 = (SubscribeResponseMessage)message;
-               Continuation var26 = this;
+               SubscriptionRetrier retrier = UsbGateway.access$getSubscriptionRetrier$p(this.this$0);
+               SubscribeResponseMessage subscribeResponse = (SubscribeResponseMessage)message;
+               Continuation subscribeContinuation = this;
                this.label = 1;
-               if (var23.handleSubscribeResponse(var25, var26) == var7) {
-                  return var7;
+               if (retrier.handleSubscribeResponse(subscribeResponse, subscribeContinuation) == suspended) {
+                  return suspended;
                }
 
                return Unit.INSTANCE;
             }
 
             UsbGateway.access$getLOGGER$cp$UsbGateway().trace("Received message: {}", message);
-            MessagebusLogger var20 = UsbGateway.access$getMessagebusLogger$p(this.this$0);
-            if (var20 == null) {
+            MessagebusLogger busLogger = UsbGateway.access$getMessagebusLogger$p(this.this$0);
+            if (busLogger == null) {
                Intrinsics.throwUninitializedPropertyAccessException("messagebusLogger");
-               var20 = null;
+               busLogger = null;
             }
 
-            var20.logRecvData(message);
-            Broker var21 = UsbGateway.access$getBroker$p(this.this$0);
-            Continuation var10002 = this;
+            busLogger.logRecvData(message);
+            Broker messageBroker = UsbGateway.access$getBroker$p(this.this$0);
+            Continuation continuation = this;
             this.label = 2;
-            if (var21.handleMessageFromGateway(message, var10002) == var7) {
-               return var7;
+            if (messageBroker.handleMessageFromGateway(message, continuation) == suspended) {
+               return suspended;
             }
          } catch (Throwable e) {
             byte[] mb2 = this.$messageBuffer;
@@ -972,12 +972,12 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          }
 
          @NotNull
-         public final MessageLite invoke(@NotNull Address var1, boolean var2, @NotNull byte[] var3) {
-            Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Int8Message var10000 = Int8Message.newBuilder().build();
-            Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().build()");
-            return var10000;
+         public final MessageLite invoke(@NotNull Address address, boolean isResponse, @NotNull byte[] payload) {
+            Intrinsics.checkNotNullParameter(address, "<anonymous parameter 0>");
+            Intrinsics.checkNotNullParameter(payload, "<anonymous parameter 2>");
+            Int8Message int8Message = Int8Message.newBuilder().build();
+            Intrinsics.checkNotNullExpressionValue(int8Message, "newBuilder().build()");
+            return int8Message;
          }
 
          // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
@@ -1066,7 +1066,7 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
          // processSubscriptionMessage keine throwOnFailure (Offset 274-314: pop, dann "done.").
          // Logtexte und Reihenfolge unveraendert: "sending {} subscribe requests", "sending {} to queue...",
          // "done.", "All subscribe requests sent", "Error in sending subscription", "Error in renew subscriptions".
-         Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          int entry = this.label;
          if (entry != 0 && entry != 1 && entry != 2) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1074,10 +1074,10 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
          // Zustand 2: Iterator und this$0 aus den Feldern wiederherstellen (Bytecode 289-305)
          Iterator<SubscribeMessage> iterator = null;
-         UsbGateway var5 = this.this$0;
+         UsbGateway gateway = this.this$0;
          if (entry == 2) {
             iterator = (Iterator<SubscribeMessage>)this.L$1;
-            var5 = (UsbGateway)this.L$0;
+            gateway = (UsbGateway)this.L$0;
          }
 
          if (entry == 0) {
@@ -1102,11 +1102,11 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
             if (entry == 0) {
                // Bytecode 41-75: eigene Verzoegerung aus der Einstellung
-               long ownDelay = ((Number)UsbGateway.access$getSettings$p(var5).get(Bes3CommunicationSetting.BikeDelaySubscriptions)).longValue();
+               long ownDelay = ((Number)UsbGateway.access$getSettings$p(gateway).get(Bes3CommunicationSetting.BikeDelaySubscriptions)).longValue();
                this.label = 1;
-               Object var13 = DelayKt.delay(ownDelay, (Continuation)this);
-               if (var13 == var12) {
-                  return var12;
+               Object delayResult = DelayKt.delay(ownDelay, (Continuation)this);
+               if (delayResult == suspended) {
+                  return suspended;
                }
 
                // Bytecode 76-91: das Ergebnis der nicht suspendierenden Verzoegerung wird verworfen
@@ -1119,15 +1119,15 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
             if (entry != 2) {
                // Bytecode 92-188: Snapshot der Subscriptions unter dem Monitor der Subscription-Menge
-               Set<SubscribeMessage> var4 = UsbGateway.access$getSubscriptions$p(var5);
-               Object var6 = var4;
-               ArrayList<SubscribeMessage> var7;
-               synchronized (var6) {
-                  UsbGateway.access$getLOGGER$cp$UsbGateway().debug("sending {} subscribe requests", Boxing.boxInt(var4.size()));
-                  var7 = new ArrayList<SubscribeMessage>(var4);
+               Set<SubscribeMessage> subscriptionSet = UsbGateway.access$getSubscriptions$p(gateway);
+               Object monitor = subscriptionSet;
+               ArrayList<SubscribeMessage> subscriptionSnapshot;
+               synchronized (monitor) {
+                  UsbGateway.access$getLOGGER$cp$UsbGateway().debug("sending {} subscribe requests", Boxing.boxInt(subscriptionSet.size()));
+                  subscriptionSnapshot = new ArrayList<SubscribeMessage>(subscriptionSet);
                }
 
-               iterator = var7.iterator();
+               iterator = subscriptionSnapshot.iterator();
             }
 
             while (iterator.hasNext()) {
@@ -1139,14 +1139,14 @@ public final class UsbGateway extends AbstractService implements Gateway, Initia
 
                try {
                   // Bytecode 239-248
-                  SubscriptionRetrier var9 = UsbGateway.access$getSubscriptionRetrier$p(var5);
+                  SubscriptionRetrier retrier = UsbGateway.access$getSubscriptionRetrier$p(gateway);
                   Intrinsics.checkNotNullExpressionValue(it, "it");
-                  this.L$0 = var5;
+                  this.L$0 = gateway;
                   this.L$1 = iterator;
                   this.label = 2;
-                  Object var10 = var9.processSubscriptionMessage(it, (Continuation)this);
-                  if (var10 == var12) {
-                     return var12;
+                  Object processResult = retrier.processSubscriptionMessage(it, (Continuation)this);
+                  if (processResult == suspended) {
+                     return suspended;
                   }
 
                   // Bytecode 313/314: Ergebnis verwerfen, direkt weiter zu "done." (331).

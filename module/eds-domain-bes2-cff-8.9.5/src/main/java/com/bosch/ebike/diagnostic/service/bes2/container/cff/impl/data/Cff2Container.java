@@ -107,7 +107,6 @@ public final class Cff2Container extends AbstractCffContainer {
       List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
       Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
       Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      int $i$f$filterIsInstance = 0;
       Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFirmwareData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
          var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
@@ -126,7 +125,6 @@ public final class Cff2Container extends AbstractCffContainer {
       List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
       Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
       Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      int $i$f$filterIsInstance = 0;
       Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFlashDriverData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
          var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
@@ -147,7 +145,6 @@ public final class Cff2Container extends AbstractCffContainer {
       List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
       Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
       Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      int $i$f$filterIsInstance = 0;
       Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllApplicationData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
          var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
@@ -179,14 +176,11 @@ public final class Cff2Container extends AbstractCffContainer {
       Semver var17 = var10002;
       Semver var16 = var10001;
       String var15 = var10000;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = var38;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          String itx = (String)element$iv$iv;
-         int $i$a$$filter$Cff2Container$toBinaryInfo$1 = 0;
          if (itx.length() > 0) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -199,15 +193,12 @@ public final class Cff2Container extends AbstractCffContainer {
       var17 = var17;
       var16 = var16;
       var15 = var15;
-      $i$f$filter = 0;
       $this$filterTo$iv$iv = var39;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var39, 10));
-      $i$f$filterTo = 0;
 
       for (Object item$iv$iv : $this$filterTo$iv$iv) {
          String var68 = (String)item$iv$iv;
          var20 = destination$iv$iv;
-         int $i$a$$map$Cff2Container$toBinaryInfo$2 = 0;
          var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Companion, var68, 4)).getInt());
       }
 
@@ -244,14 +235,11 @@ public final class Cff2Container extends AbstractCffContainer {
                var17 = var17;
                var16 = var16;
                var15 = var15;
-               $i$f$filterTo = 0;
                Iterable var59 = var50;
                var destination$iv$ivx = new ArrayList();
-               int $i$f$filterTox = 0;
 
                for (Object element$iv$iv : var59) {
                   String itx = (String)element$iv$iv;
-                  int $i$a$$filter$Cff2Container$toBinaryInfo$3 = 0;
                   if (itx.length() > 0) {
                      destination$iv$ivx.add(element$iv$iv);
                   }
@@ -267,15 +255,12 @@ public final class Cff2Container extends AbstractCffContainer {
                var17 = var17;
                var16 = var16;
                var15 = var15;
-               int $i$f$map = 0;
                Iterable var65 = var55;
                var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var55, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : var65) {
                   String var80 = (String)item$iv$iv;
                   var25 = destination$iv$ivxx;
-                  int $i$a$$map$Cff2Container$toBinaryInfo$4 = 0;
                   var25.add(Cff2Container.Companion.access$decodeHex(Companion, var80, 1)[0]);
                }
 
@@ -310,15 +295,12 @@ public final class Cff2Container extends AbstractCffContainer {
       var17 = var10002;
       var16 = var10001;
       var15 = var10000;
-      $i$f$filter = 0;
       $this$filterTo$iv$iv = var40;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var40, 10));
-      $i$f$filterTo = 0;
 
       for (Object item$iv$iv : $this$filterTo$iv$iv) {
          ComponentCompatibilityType var71 = (ComponentCompatibilityType)item$iv$iv;
          Collection var22 = destination$iv$iv;
-         int $i$a$$map$Cff2Container$toBinaryInfo$5 = 0;
          String var121 = var71.getHwType();
          Intrinsics.checkNotNullExpressionValue(var121, "c.hwType");
          var22.add(this.toComponentType(var121));
@@ -333,14 +315,11 @@ public final class Cff2Container extends AbstractCffContainer {
       var17 = var17;
       var16 = var16;
       var15 = var15;
-      $i$f$filter = 0;
       $this$filterTo$iv$iv = var41;
       destination$iv$iv = new ArrayList();
-      $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Bes2ComponentType t = (Bes2ComponentType)element$iv$iv;
-         int $i$a$$filter$Cff2Container$toBinaryInfo$6 = 0;
          if (t != Bes2ComponentType.COMP_UNSPECIFIED) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -421,7 +400,6 @@ public final class Cff2Container extends AbstractCffContainer {
          List var10000 = repr.getEbikeDataOrReplyOrRequest();
          Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
          Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-         int $i$f$filterIsInstance = 0;
          Sequence var4 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$Companion$getAbsIds$$inlined$filterIsInstance$1.INSTANCE);
          Intrinsics.checkNotNull(
             var4, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
@@ -702,14 +680,11 @@ public final class Cff2Container extends AbstractCffContainer {
          Semver var17 = var10002;
          Semver var16 = var10001;
          String var15 = var10000;
-         int $i$f$filter = 0;
          Iterable $this$mapTo$iv$iv = var37;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
             String itx = (String)element$iv$iv;
-            int $i$a$$filter$Cff2Container$getAllApplicationData$2$1 = 0;
             if (itx.length() > 0) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -722,15 +697,12 @@ public final class Cff2Container extends AbstractCffContainer {
          var17 = var17;
          var16 = var16;
          var15 = var15;
-         $i$f$filter = 0;
          $this$mapTo$iv$iv = var38;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var38, 10));
-         $i$f$filterTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             String var55 = (String)item$iv$iv;
             var20 = destination$iv$iv;
-            int $i$a$$map$Cff2Container$getAllApplicationData$2$2 = 0;
             var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, var55, 4)).getInt());
          }
 
@@ -767,14 +739,11 @@ public final class Cff2Container extends AbstractCffContainer {
                   var17 = var17;
                   var16 = var16;
                   var15 = var15;
-                  $i$f$filterTo = 0;
                   Iterable var50 = var45;
                   var destination$iv$ivx = new ArrayList();
-                  int $i$f$filterTox = 0;
 
                   for (Object element$iv$iv : var50) {
                      String itx = (String)element$iv$iv;
-                     int $i$a$$filter$Cff2Container$getAllApplicationData$2$3 = 0;
                      if (itx.length() > 0) {
                         destination$iv$ivx.add(element$iv$iv);
                      }
@@ -790,15 +759,12 @@ public final class Cff2Container extends AbstractCffContainer {
                   var17 = var17;
                   var16 = var16;
                   var15 = var15;
-                  int $i$f$map = 0;
                   Iterable var54 = var48;
                   var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var48, 10));
-                  int $i$f$mapTo = 0;
 
                   for (Object item$iv$iv : var54) {
                      String var63 = (String)item$iv$iv;
                      var23 = destination$iv$ivxx;
-                     int $i$a$$map$Cff2Container$getAllApplicationData$2$4 = 0;
                      var23.add(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, var63, 1)[0]);
                   }
 

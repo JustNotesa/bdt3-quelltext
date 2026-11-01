@@ -66,10 +66,7 @@ public final class ObcPermissionSource extends PermissionSource {
    @Override
    protected void doInit() {
       Flow $this$filter$iv = this.obcPermissionFacade.isInitialized();
-      int $i$f$filter = 0;
       Flow $this$unsafeTransform$iv$iv = $this$filter$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(new ObcPermissionSource$doInit$$inlined$filter$1($this$unsafeTransform$iv$iv), new ObcPermissionSource.doInit$2(this, null)),
          this.getScope()

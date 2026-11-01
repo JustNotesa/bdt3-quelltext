@@ -41,7 +41,6 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$i
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
       Object var10000 = this.$this_unsafeTransform$inlined
          .collect(
             new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.$c$inlined),

@@ -37,40 +37,37 @@ public final class AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation $completion) {
       AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1 $continuation;
       label28: {
-         if (var2 instanceof AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1) {
-            $continuation = (AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1)var2;
+         if ($completion instanceof AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1) {
+            $continuation = (AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label28;
             }
          }
 
-         $continuation = new AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1(this, var2);
+         $continuation = new AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2$$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$filter_u24lambda_u2d0 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$filter$1 = 0;
             Object it = valuex;
-            int $i$a$$filter$FlowKt__TransformKt$filterIsInstance$1 = 0;
             if (it instanceof NotifyMessage) {
                $continuation.label = 1;
-               if ($this$filter_u24lambda_u2d0.emit(valuex, $continuation) == var5) {
-                  return var5;
+               if ($this$filter_u24lambda_u2d0.emit(valuex, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$filter$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

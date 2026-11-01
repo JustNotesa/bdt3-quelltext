@@ -85,95 +85,95 @@ public final class SimpleProtocolWinUsbAdapter implements SimpleProtocolTranspor
       this.devicePath = devicePath;
       this.detectBrcInBootloaderAsBct = detectBrcInBootloaderAsBct;
       this.deviceData = new WinUsbJna.DeviceData();
-      Pair[] var4 = new Pair[21];
-      Byte var10005 = (byte)0;
-      String var5 = "EB12 100 017";
-      byte[] var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[0] = new Pair<>(var10005, var10006);
-      var10005 = (byte)1;
-      var5 = "17813-0126-01-797-00-0016";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[1] = new Pair<>(var10005, var10006);
-      var10005 = (byte)2;
-      var5 = "BBP3750";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[2] = new Pair<>(var10005, var10006);
-      var10005 = (byte)3;
-      var5 = "Battery";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[3] = new Pair<>(var10005, var10006);
-      var10005 = (byte)4;
-      var5 = "bl0.5.1";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[4] = new Pair<>(var10005, var10006);
-      var10005 = (byte)5;
-      var5 = "sw0.3.8";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[5] = new Pair<>(var10005, var10006);
-      var10005 = (byte)6;
-      var5 = "hw0.3.1";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[6] = new Pair<>(var10005, var10006);
-      var10005 = (byte)7;
-      var5 = "11.12.2021";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[7] = new Pair<>(var10005, var10006);
-      var10005 = (byte)8;
-      byte[] var13 = new byte[]{68, 17, -88, -68, -126, -121, 5, 65, 14, 89, 123, 51, 75, -77, 48, -34};
-      var4[8] = new Pair<>(var10005, var13);
-      var10005 = (byte)9;
-      byte[] var14 = new byte[]{3, 0};
-      var4[9] = new Pair<>(var10005, var14);
-      var10005 = (byte)10;
-      byte[] var15 = new byte[]{2, -18};
-      var4[10] = new Pair<>(var10005, var15);
-      var10005 = (byte)11;
-      byte[] var16 = new byte[]{2, -22};
-      var4[11] = new Pair<>(var10005, var16);
-      var10005 = (byte)12;
-      byte[] var17 = new byte[]{2};
-      var4[12] = new Pair<>(var10005, var17);
-      var10005 = (byte)13;
-      var5 = "57813-0126-01-797-00-0015";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[13] = new Pair<>(var10005, var10006);
-      var10005 = (byte)14;
-      var5 = "bcthw1.2.3";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[14] = new Pair<>(var10005, var10006);
-      var10005 = (byte)15;
-      var5 = "bctsw2.3.1";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[15] = new Pair<>(var10005, var10006);
-      var10005 = (byte)16;
-      var5 = "BCT EB12 100 017";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[16] = new Pair<>(var10005, var10006);
-      var4[17] = new Pair<>((byte)17, new byte[0]);
-      var10005 = (byte)18;
-      byte[] var22 = new byte[]{1, 2};
-      var4[18] = new Pair<>(var10005, var22);
-      var10005 = (byte)19;
-      byte[] var23 = new byte[]{0, 1, 0};
-      var4[19] = new Pair<>(var10005, var23);
-      var10005 = (byte)20;
-      var5 = "Error!";
-      var10006 = var5.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10006, "this as java.lang.String).getBytes(charset)");
-      var4[20] = new Pair<>(var10005, var10006);
-      this.bctCommandToReturnPayload = MapsKt.mapOf(var4);
+      Pair[] entries = new Pair[21];
+      Byte command = (byte)0;
+      String payloadText = "EB12 100 017";
+      byte[] payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[0] = new Pair<>(command, payload);
+      command = (byte)1;
+      payloadText = "17813-0126-01-797-00-0016";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[1] = new Pair<>(command, payload);
+      command = (byte)2;
+      payloadText = "BBP3750";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[2] = new Pair<>(command, payload);
+      command = (byte)3;
+      payloadText = "Battery";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[3] = new Pair<>(command, payload);
+      command = (byte)4;
+      payloadText = "bl0.5.1";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[4] = new Pair<>(command, payload);
+      command = (byte)5;
+      payloadText = "sw0.3.8";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[5] = new Pair<>(command, payload);
+      command = (byte)6;
+      payloadText = "hw0.3.1";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[6] = new Pair<>(command, payload);
+      command = (byte)7;
+      payloadText = "11.12.2021";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[7] = new Pair<>(command, payload);
+      command = (byte)8;
+      byte[] payload8 = new byte[]{68, 17, -88, -68, -126, -121, 5, 65, 14, 89, 123, 51, 75, -77, 48, -34};
+      entries[8] = new Pair<>(command, payload8);
+      command = (byte)9;
+      byte[] payload9 = new byte[]{3, 0};
+      entries[9] = new Pair<>(command, payload9);
+      command = (byte)10;
+      byte[] payload10 = new byte[]{2, -18};
+      entries[10] = new Pair<>(command, payload10);
+      command = (byte)11;
+      byte[] payload11 = new byte[]{2, -22};
+      entries[11] = new Pair<>(command, payload11);
+      command = (byte)12;
+      byte[] payload12 = new byte[]{2};
+      entries[12] = new Pair<>(command, payload12);
+      command = (byte)13;
+      payloadText = "57813-0126-01-797-00-0015";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[13] = new Pair<>(command, payload);
+      command = (byte)14;
+      payloadText = "bcthw1.2.3";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[14] = new Pair<>(command, payload);
+      command = (byte)15;
+      payloadText = "bctsw2.3.1";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[15] = new Pair<>(command, payload);
+      command = (byte)16;
+      payloadText = "BCT EB12 100 017";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[16] = new Pair<>(command, payload);
+      entries[17] = new Pair<>((byte)17, new byte[0]);
+      command = (byte)18;
+      byte[] payload18 = new byte[]{1, 2};
+      entries[18] = new Pair<>(command, payload18);
+      command = (byte)19;
+      byte[] payload19 = new byte[]{0, 1, 0};
+      entries[19] = new Pair<>(command, payload19);
+      command = (byte)20;
+      payloadText = "Error!";
+      payload = payloadText.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(payload, "this as java.lang.String).getBytes(charset)");
+      entries[20] = new Pair<>(command, payload);
+      this.bctCommandToReturnPayload = MapsKt.mapOf(entries);
    }
 
    @NotNull
@@ -214,19 +214,19 @@ public final class SimpleProtocolWinUsbAdapter implements SimpleProtocolTranspor
    private final byte[] brcSend(byte[] byteArray) {
       LOGGER.info("Received: {}", new String(byteArray, Charsets.UTF_8));
       byte bctCommand = byteArray[0];
-      Object var10000 = this.bctCommandToReturnPayload.get(bctCommand);
-      Intrinsics.checkNotNull(var10000);
-      byte[] payloadToReturn = (byte[])var10000;
+      Object payloadRaw = this.bctCommandToReturnPayload.get(bctCommand);
+      Intrinsics.checkNotNull(payloadRaw);
+      byte[] payloadToReturn = (byte[])payloadRaw;
       int response = 0;
-      byte[] var6 = new byte[1];
+      byte[] brcEchoCommand = new byte[1];
 
       while (response < 1) {
-         int var7 = response;
-         var6[var7] = 0;
+         int index = response;
+         brcEchoCommand[index] = 0;
          response++;
       }
 
-      byte[] brcEchoCommandPlusPayload = ArraysKt.plus(var6, payloadToReturn);
+      byte[] brcEchoCommandPlusPayload = ArraysKt.plus(brcEchoCommand, payloadToReturn);
       byte[] responsex = this.send2(brcEchoCommandPlusPayload);
       LOGGER.info("Response from BRC: {}", new String(byteArray, Charsets.UTF_8));
       return responsex;
@@ -253,25 +253,25 @@ public final class SimpleProtocolWinUsbAdapter implements SimpleProtocolTranspor
          return this.operationFailed();
       }
 
-      ByteBuffer var10000 = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN);
-      Intrinsics.checkNotNullExpressionValue(var10000, "allocate(Int.SIZE_BYTES)\u2026(ByteOrder.LITTLE_ENDIAN)");
-      ByteBuffer readLength = var10000;
+      ByteBuffer rawBuffer = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN);
+      Intrinsics.checkNotNullExpressionValue(rawBuffer, "allocate(Int.SIZE_BYTES)\u2026(ByteOrder.LITTLE_ENDIAN)");
+      ByteBuffer readLength = rawBuffer;
       retCode = this.winUsb.commandRead(this.deviceData.WinusbHandle, SimpleProtocolUsbCommand.GET_RETURN_SIZE.getValue(), readLength.array());
       if (!this.checkRetCode("command read GET_RETURN_SIZE failed", retCode)) {
          return this.operationFailed();
       }
 
-      var10000 = ByteBuffer.allocate(readLength.getInt()).order(ByteOrder.LITTLE_ENDIAN);
-      Intrinsics.checkNotNullExpressionValue(var10000, "allocate(readLength.int)\u2026(ByteOrder.LITTLE_ENDIAN)");
-      ByteBuffer buffer = var10000;
+      rawBuffer = ByteBuffer.allocate(readLength.getInt()).order(ByteOrder.LITTLE_ENDIAN);
+      Intrinsics.checkNotNullExpressionValue(rawBuffer, "allocate(readLength.int)\u2026(ByteOrder.LITTLE_ENDIAN)");
+      ByteBuffer buffer = rawBuffer;
       retCode = this.winUsb.pipeRead(this.deviceData.WinusbHandle, Pipe.PIPE1.getIdIn(), buffer.array(), new IntByReference());
       if (!this.checkRetCode("read: read", retCode)) {
          return this.operationFailed();
       }
 
-      byte[] var10 = buffer.array();
-      Intrinsics.checkNotNullExpressionValue(var10, "buffer.array()");
-      return var10;
+      byte[] readBytes = buffer.array();
+      Intrinsics.checkNotNullExpressionValue(readBytes, "buffer.array()");
+      return readBytes;
    }
 
    private final byte[] operationFailed() {
@@ -292,9 +292,9 @@ public final class SimpleProtocolWinUsbAdapter implements SimpleProtocolTranspor
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(SimpleProtocolWinUsbAdapter.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(SimpleProtocolWinUsbAdapter::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(SimpleProtocolWinUsbAdapter.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(SimpleProtocolWinUsbAdapter::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

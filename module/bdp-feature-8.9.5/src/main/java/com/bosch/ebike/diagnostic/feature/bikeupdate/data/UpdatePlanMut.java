@@ -73,14 +73,10 @@ public final class UpdatePlanMut {
    @NotNull
    public final Map<IbdUpdateComponentId, Pair<ComponentPlanState, TYPE>> getState() {
       LinkedHashMap it = new LinkedHashMap<>(this.latestInfos);
-      int $i$a$$let$UpdatePlanMut$state$1 = 0;
       Map $this$mapValues$iv = this.plan.overallState(it);
-      int $i$f$mapValues = 0;
       Map $this$mapValuesTo$iv$iv = $this$mapValues$iv;
       Map destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity($this$mapValues$iv.size()));
-      int $i$f$mapValuesTo = 0;
       Iterable $this$associateByTo$iv$iv$iv = $this$mapValuesTo$iv$iv.entrySet();
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Object var16;
@@ -90,12 +86,10 @@ public final class UpdatePlanMut {
          label17: {
             Entry it$iv$iv = (Entry)element$iv$iv$iv;
             Map var13 = destination$iv$iv;
-            int $i$a$$associateByTo$MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
             var24 = it$iv$iv.getKey();
             Entry var15 = (Entry)element$iv$iv$iv;
             var16 = var24;
             var17 = var13;
-            int $i$a$$mapValues$UpdatePlanMut$state$1$1 = 0;
             IbdUpdateComponentId c = (IbdUpdateComponentId)var15.getKey();
             state = (ComponentPlanState)var15.getValue();
             var24 = (BikeUpdateComponentInfo)it.get(c);

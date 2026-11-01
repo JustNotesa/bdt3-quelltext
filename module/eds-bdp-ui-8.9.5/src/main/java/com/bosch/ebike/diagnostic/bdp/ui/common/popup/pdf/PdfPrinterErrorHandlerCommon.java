@@ -79,10 +79,8 @@ public final class PdfPrinterErrorHandlerCommon {
       Intrinsics.checkNotNullParameter($errorPopupSupplier, "$errorPopupSupplier");
       Intrinsics.checkNotNullParameter(result, "result");
       Either $this$handleKt$iv = result;
-      int $i$f$handleKt = 0;
       if ($this$handleKt$iv.isLeft()) {
          ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-         int $i$a$$handleKt$PdfPrinterErrorHandlerCommon$showProgressPopupAndHandleError$2$1 = 0;
          $popup.close(null);
          if (e == PdfPrinter.CANCELLED) {
             LOGGER.info("User cancelled printing");
@@ -92,7 +90,6 @@ public final class PdfPrinterErrorHandlerCommon {
          }
       } else {
          Object it = $this$handleKt$iv.getRight();
-         int $i$a$$handleKt$PdfPrinterErrorHandlerCommon$showProgressPopupAndHandleError$2$2 = 0;
          $popup.close(null);
       }
    }

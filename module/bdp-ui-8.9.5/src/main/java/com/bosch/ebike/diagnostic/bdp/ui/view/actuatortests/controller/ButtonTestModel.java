@@ -125,10 +125,7 @@ public final class ButtonTestModel extends BdModel {
       Intrinsics.checkNotNullParameter(deviceIdentifier, "deviceIdentifier");
       LOGGER.info("Start polling for pressed buttons");
       Flow $this$map$iv = FlowKt.distinctUntilChanged(FlowKt.flow(new ButtonTestModel.startPolling$1(this, null)));
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       this.job = FlowKt.launchIn(
          FlowKt.flowOn(
             FlowKt.onEach(
@@ -411,8 +408,6 @@ public final class ButtonTestModel extends BdModel {
                }
                break;
             case 2:
-               int $i$f$handleKt = 0;
-               int $i$a$$handleKt$ButtonTestModel$startPolling$1$1 = 0;
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
                long var20 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
@@ -424,8 +419,6 @@ public final class ButtonTestModel extends BdModel {
                }
                break;
             case 3:
-               int $i$f$handleKtx = 0;
-               int $i$a$$handleKt$ButtonTestModel$startPolling$1$2 = 0;
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
                long var10000 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
@@ -457,10 +450,8 @@ public final class ButtonTestModel extends BdModel {
             }
 
             Either $this$handleKt$iv = (Either)var23;
-            int $i$f$handleKt = 0;
             if ($this$handleKt$iv.isLeft()) {
                ErrorResult it = (ErrorResult)$this$handleKt$iv.getLeft();
-               int $i$a$$handleKt$ButtonTestModel$startPolling$1$1 = 0;
                EitherUtils.log(ButtonTestModel.Companion.getLOGGER(), it, "error reading pressed buttons of remote control");
                this.L$0 = $this$flow;
                this.label = 2;
@@ -469,7 +460,6 @@ public final class ButtonTestModel extends BdModel {
                }
             } else {
                List it = (List)$this$handleKt$iv.getRight();
-               int $i$a$$handleKt$ButtonTestModel$startPolling$1$2 = 0;
                this.L$0 = $this$flow;
                this.label = 3;
                if ($this$flow.emit(it, this) == var7) {

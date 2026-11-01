@@ -49,7 +49,6 @@ public final class BctBulkMessageToQueryPayload {
          var10000 = StringQueryPayload.box$impl(StringQueryPayload.constructor$impl(message.payloadAsString()));
       } else {
          Class jClass = JvmClassMappingKt.getJavaClass(clazz);
-         int $i$a$$let$BctBulkMessageToQueryPayload$map$1 = 0;
          var10000 = jClass.isEnum() ? ((QueryPayload[])jClass.getEnumConstants())[message.payloadAsInt()] : EmptyQueryPayload.INSTANCE;
          Intrinsics.checkNotNullExpressionValue(var10000, "clazz.java.let { jClass \u2026 else EmptyQueryPayload }");
       }

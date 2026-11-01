@@ -311,7 +311,6 @@ public final class Bes3BctAdapter implements BctInterface {
       if (var10000 == null) {
          LOGGER.info("Retry BCT.getStatus");
          Unit it = Unit.INSTANCE;
-         int $i$a$$let$Bes3BctAdapter$getStatusWithout$1 = 0;
          throw new RetryException("Retry BCT.getStatus");
       } else {
          return var10000;
@@ -408,13 +407,11 @@ public final class Bes3BctAdapter implements BctInterface {
       ));
       BooleanRef isError = new BooleanRef();
       Object[] $this$forEach$iv = Bes3BctDatamining.values();
-      int $i$f$forEach = 0;
       int var6 = 0;
 
       for (int var7 = $this$forEach$iv.length; var6 < var7; var6++) {
          Object element$iv = $this$forEach$iv[var6];
          Bes3BctDatamining bes3BctDatamining = (Bes3BctDatamining)element$iv;
-         int $i$a$$forEach$Bes3BctAdapter$getBctMiningData$1 = 0;
          if (bes3BctDatamining != Bes3BctDatamining.UNKNOWN) {
             this.sendCommand(
                   BctCommand.READ_BCT_MINING_DATA, QueryPayloadsKt.createQueryPayload(bes3BctDatamining.asInt()), Bes3BctAdapter.getBctMiningData$1$1.INSTANCE
@@ -460,7 +457,6 @@ public final class Bes3BctAdapter implements BctInterface {
       int p0 = KotlinBruecke.UInt_unbox$impl((UInt)var4);
       byte var9 = 0;
       BctIssue[] var8 = var3;
-      int $i$a$$let$Bes3BctAdapter$getBctActionIssues$issues$1 = 0;
       BctIssue var10 = IssueIdToComponentIssueMapper.map$VpqY9s0$default(var5, p0, (short)0, new Object[0], 2, null);
       var8[var9] = var10;
       List issues = CollectionsKt.mutableListOf(var3);
@@ -676,7 +672,6 @@ public final class Bes3BctAdapter implements BctInterface {
          int var5 = var4;
          int it = var5;
          ArrayList var8 = var3;
-         int $i$a$$MutableList$Bes3BctAdapter$getIssues$2$1 = 0;
          var8.add(
             Either.fromEither(
                this$0.sendCommand(BctCommand.READ_ISSUE, QueryPayloadsKt.createQueryPayload(it), Bes3BctAdapter.getIssues$2$1$1.INSTANCE)
@@ -735,15 +730,12 @@ public final class Bes3BctAdapter implements BctInterface {
       Intrinsics.checkNotNullParameter($latestStatus, "$latestStatus");
       BctStatusInfo var5 = this$0.getStatusRetried$eds_adapter_bct();
       BctStatusInfo status = var5;
-      int $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
       $latestStatus.element = status;
       var5 = var5;
       status = var5;
-      $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
       BctStatusInfo var4 = status.getGeneralStatus() == BctGeneralStatus.STUCK_IN_LAST_COMMAND ? var5 : null;
       if (var4 != null) {
          status = var4;
-         $i$a$$also$Bes3BctAdapter$deleteAllIssues$3$1$3$1 = 0;
          LOGGER.error("DELETE_ISSUE is STUCK_IN_LAST_COMMAND at index: " + $index + ". " + status);
       }
    }
@@ -756,7 +748,6 @@ public final class Bes3BctAdapter implements BctInterface {
 
       for (int var4 = 0; var4 < var3; var4++) {
          int it = var4;
-         int $i$a$$repeat$Bes3BctAdapter$deleteAllIssues$3$1 = 0;
          int index = numberOfIssues - it - 1;
          this$0.sendCommand(BctCommand.DELETE_ISSUE, QueryPayloadsKt.createQueryPayload(index), Bes3BctAdapter.deleteAllIssues$3$1$1.INSTANCE)
             .observeLeft(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18$lambda$17$lambda$12(index, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0))

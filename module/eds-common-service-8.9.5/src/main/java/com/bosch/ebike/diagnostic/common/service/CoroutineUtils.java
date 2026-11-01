@@ -63,7 +63,6 @@ public final class CoroutineUtils {
       Intrinsics.checkNotNullParameter(job, "job");
       Intrinsics.checkNotNullParameter(thenRun, "thenRun");
       synchronized (mutex) {
-         int $i$a$$synchronized$CoroutineUtils$reinitializeJob$2 = 0;
          KotlinBruecke.BuildersKt_runBlocking$default(null, new CoroutineUtils.reinitializeJob$2$1(timeout, job, null), 1, null);
          thenRun.invoke();
          Unit var9 = Unit.INSTANCE;

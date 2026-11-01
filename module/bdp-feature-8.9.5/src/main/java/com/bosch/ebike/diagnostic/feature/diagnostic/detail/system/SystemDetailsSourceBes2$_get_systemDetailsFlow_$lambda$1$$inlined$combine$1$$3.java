@@ -61,7 +61,6 @@ public final class SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inl
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$SystemDetailsSourceBes2$systemDetailsFlow$2$1 = 0;
             Bes2ComponentType motorType = this.this$0.getMotor().getComponentType().getValue();
             Bes2BikeCategory bikeType = this.this$0.getMotor().getBikeType().getValue();
             List bikeLightPower = !SystemDetailsSourceBes2.access$isGen2(this.this$0, motorType)

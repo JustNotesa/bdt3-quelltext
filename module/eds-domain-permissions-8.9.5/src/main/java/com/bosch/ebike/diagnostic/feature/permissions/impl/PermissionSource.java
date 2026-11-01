@@ -74,8 +74,6 @@ public abstract class PermissionSource extends AbstractService {
    protected final void setupPermissionsState() {
       Flow[] flows$iv = new Flow[]{this._forceRecalculate, this.flowOfDependencies()};
       flows$iv = flows$iv;
-      int $i$f$combine = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(new PermissionSource$setupPermissionsState$$inlined$combine$1(flows$iv, this), new PermissionSource.setupPermissionsState$2(this, null)),
          this.getScope()
@@ -90,14 +88,12 @@ public abstract class PermissionSource extends AbstractService {
 
    protected final void forceRecalculate() {
       MutableStateFlow $this$update$iv = this._forceRecalculate;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       boolean nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          nextValue$iv = (Boolean)prevValue$iv;
-         int $i$a$$update$PermissionSource$forceRecalculate$1 = 0;
          nextValue$iv = !nextValue$iv;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }

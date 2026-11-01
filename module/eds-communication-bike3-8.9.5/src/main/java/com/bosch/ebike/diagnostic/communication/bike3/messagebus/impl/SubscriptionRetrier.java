@@ -129,13 +129,13 @@ public final class SubscriptionRetrier {
    private static final Logger LOGGER = LoggerFactory.getLogger(SubscriptionRetrier.class);
 
    public SubscriptionRetrier() {
-      Set var10001 = Collections.synchronizedSet(new LinkedHashSet());
-      Intrinsics.checkNotNullExpressionValue(var10001, "synchronizedSet(mutableSetOf())");
-      this.requestsInFlight = var10001;
-      ResponseMessageStatusCode[] var1 = new ResponseMessageStatusCode[]{
+      Set requestsInFlightSet = Collections.synchronizedSet(new LinkedHashSet());
+      Intrinsics.checkNotNullExpressionValue(requestsInFlightSet, "synchronizedSet(mutableSetOf())");
+      this.requestsInFlight = requestsInFlightSet;
+      ResponseMessageStatusCode[] retryStatusCodes = new ResponseMessageStatusCode[]{
          ResponseMessageStatusCode.OVERLOADED, ResponseMessageStatusCode.TIMEOUT, ResponseMessageStatusCode.NOT_READY
       };
-      this.shouldRetry = SetsKt.setOf(var1);
+      this.shouldRetry = SetsKt.setOf(retryStatusCodes);
    }
 
    @NotNull
@@ -211,25 +211,25 @@ public final class SubscriptionRetrier {
    // Wie im Bytecode laufen die Rücksprünge bei Suspendierung (return COROUTINE_SUSPENDED) NICHT durch
    // cancelConsumed (Flag $suspended); Ausnahmen aus dem Schleifenkörper setzen cause und laufen durch cancelConsumed.
    @Nullable
-   public final Object subscriptionLoop(@NotNull Continuation<? super Unit> var1) {
+   public final Object subscriptionLoop(@NotNull Continuation<? super Unit> completion) {
       SubscriptionRetrier.subscriptionLoop$1 $continuation;
       label: {
-         if (var1 instanceof SubscriptionRetrier.subscriptionLoop$1) {
-            $continuation = (SubscriptionRetrier.subscriptionLoop$1)var1;
+         if (completion instanceof SubscriptionRetrier.subscriptionLoop$1) {
+            $continuation = (SubscriptionRetrier.subscriptionLoop$1)completion;
             if (($continuation.label & Integer.MIN_VALUE) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label;
             }
          }
 
-         $continuation = new SubscriptionRetrier.subscriptionLoop$1(this, var1);
+         $continuation = new SubscriptionRetrier.subscriptionLoop$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var16 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       SubscriptionRetrier self = this;
       kotlinx.coroutines.channels.ReceiveChannel $this$consume$iv$iv;
-      kotlinx.coroutines.channels.ChannelIterator var9 = null;
+      kotlinx.coroutines.channels.ChannelIterator channelIterator = null;
       int entry = $continuation.label;
       switch (entry) {
          case 0:
@@ -238,7 +238,7 @@ public final class SubscriptionRetrier {
             break;
          case 1:
          case 2:
-            var9 = (kotlinx.coroutines.channels.ChannelIterator)$continuation.L$2;
+            channelIterator = (kotlinx.coroutines.channels.ChannelIterator)$continuation.L$2;
             $this$consume$iv$iv = (kotlinx.coroutines.channels.ReceiveChannel)$continuation.L$1;
             self = (SubscriptionRetrier)$continuation.L$0;
             break;
@@ -250,7 +250,7 @@ public final class SubscriptionRetrier {
       boolean $suspended = false;
       try {
          if (entry == 0) {
-            var9 = $this$consume$iv$iv.iterator();
+            channelIterator = $this$consume$iv$iv.iterator();
          }
 
          while (true) {
@@ -273,12 +273,12 @@ public final class SubscriptionRetrier {
             } else {
                $continuation.L$0 = self;
                $continuation.L$1 = $this$consume$iv$iv;
-               $continuation.L$2 = var9;
+               $continuation.L$2 = channelIterator;
                $continuation.label = 1;
-               hasNext = var9.hasNext($continuation);
-               if (hasNext == var16) {
+               hasNext = channelIterator.hasNext($continuation);
+               if (hasNext == coroutineSuspended) {
                   $suspended = true;
-                  return var16;
+                  return coroutineSuspended;
                }
             }
 
@@ -286,18 +286,18 @@ public final class SubscriptionRetrier {
                break;
             }
 
-            Object e$iv = var9.next();
+            Object e$iv = channelIterator.next();
             SubscriptionRetrier.SubscriptionRequest request = (SubscriptionRetrier.SubscriptionRequest)e$iv;
             LOGGER.debug("processing next subscription request: {}", request);
 
             try {
                $continuation.L$0 = self;
                $continuation.L$1 = $this$consume$iv$iv;
-               $continuation.L$2 = var9;
+               $continuation.L$2 = channelIterator;
                $continuation.label = 2;
-               if (self.handleRequest(request, $continuation) == var16) {
+               if (self.handleRequest(request, $continuation) == coroutineSuspended) {
                   $suspended = true;
-                  return var16;
+                  return coroutineSuspended;
                }
 
                LOGGER.trace("finished handling subscribe request");
@@ -319,22 +319,22 @@ public final class SubscriptionRetrier {
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
-   public final Object timeoutCheckLoop(@NotNull CoroutineScope coroutineScope, @NotNull Continuation<? super Unit> var2) {
+   public final Object timeoutCheckLoop(@NotNull CoroutineScope coroutineScope, @NotNull Continuation<? super Unit> completion) {
       SubscriptionRetrier.timeoutCheckLoop$1 $continuation;
       label44: {
-         if (var2 instanceof SubscriptionRetrier.timeoutCheckLoop$1) {
-            $continuation = (SubscriptionRetrier.timeoutCheckLoop$1)var2;
+         if (completion instanceof SubscriptionRetrier.timeoutCheckLoop$1) {
+            $continuation = (SubscriptionRetrier.timeoutCheckLoop$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label44;
             }
          }
 
-         $continuation = new SubscriptionRetrier.timeoutCheckLoop$1(this, var2);
+         $continuation = new SubscriptionRetrier.timeoutCheckLoop$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -343,12 +343,12 @@ public final class SubscriptionRetrier {
             coroutineScope = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            long var10000 = this.getSettings().get(Bes3CommunicationSetting.SubscriptionTimeoutCheckInterval).longValue();
+            long initialCheckInterval = this.getSettings().get(Bes3CommunicationSetting.SubscriptionTimeoutCheckInterval).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = coroutineScope;
             $continuation.label = 2;
-            if (DelayKt.delay(var10000, $continuation) == var5) {
-               return var5;
+            if (DelayKt.delay(initialCheckInterval, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 2:
@@ -364,16 +364,16 @@ public final class SubscriptionRetrier {
          $continuation.L$0 = this;
          $continuation.L$1 = coroutineScope;
          $continuation.label = 1;
-         if (this.checkTimeouts($continuation) == var5) {
-            return var5;
+         if (this.checkTimeouts($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         long var6 = this.getSettings().get(Bes3CommunicationSetting.SubscriptionTimeoutCheckInterval).longValue();
+         long checkInterval = this.getSettings().get(Bes3CommunicationSetting.SubscriptionTimeoutCheckInterval).longValue();
          $continuation.L$0 = this;
          $continuation.L$1 = coroutineScope;
          $continuation.label = 2;
-         if (DelayKt.delay(var6, $continuation) == var5) {
-            return var5;
+         if (DelayKt.delay(checkInterval, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -385,17 +385,17 @@ public final class SubscriptionRetrier {
       long maxRetries = this.getSettings().get(Bes3CommunicationSetting.MaxRetryCountPerRequest).longValue();
       if (request.getBrcConnectSequence() < this.brcConnectSequence) {
          LOGGER.info("Retiring subscription to {}", request.getMessage().getDestination());
-         Object var6 = this.releaseSequenceNumber(request, $completion);
-         return var6 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var6 : Unit.INSTANCE;
+         Object retireReleaseResult = this.releaseSequenceNumber(request, $completion);
+         return retireReleaseResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? retireReleaseResult : Unit.INSTANCE;
       } else if (request.getRetries() >= maxRetries) {
          LOGGER.error("Retries exceeded for subscription to {}", request.getMessage().getDestination());
-         Object var5 = this.releaseSequenceNumber(request, $completion);
-         return var5 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var5 : Unit.INSTANCE;
+         Object exceededRetriesReleaseResult = this.releaseSequenceNumber(request, $completion);
+         return exceededRetriesReleaseResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? exceededRetriesReleaseResult : Unit.INSTANCE;
       } else {
          this.requestsInFlight.add(new SubscriptionRetrier.OpenSubscriptionRequest(request, System.currentTimeMillis()));
          this.getUsbGateway().sendMessageToUsb(request.getMessage());
-         Object var10000 = DelayKt.delay(this.getSettings().get(Bes3CommunicationSetting.BikeDelayBetweenBulkRequests).longValue(), $completion);
-         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+         Object delayResult = DelayKt.delay(this.getSettings().get(Bes3CommunicationSetting.BikeDelayBetweenBulkRequests).longValue(), $completion);
+         return delayResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? delayResult : Unit.INSTANCE;
       }
    }
 
@@ -407,38 +407,34 @@ public final class SubscriptionRetrier {
    // $VF: Extended synchronized range to monitorexit
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
-   public final Object handleSubscribeResponse(@NotNull SubscribeResponseMessage msg, @NotNull Continuation<? super Unit> var2) {
+   public final Object handleSubscribeResponse(@NotNull SubscribeResponseMessage msg, @NotNull Continuation<? super Unit> completion) {
       SubscriptionRetrier.handleSubscribeResponse$1 $continuation;
       label117: {
-         if (var2 instanceof SubscriptionRetrier.handleSubscribeResponse$1) {
-            $continuation = (SubscriptionRetrier.handleSubscribeResponse$1)var2;
+         if (completion instanceof SubscriptionRetrier.handleSubscribeResponse$1) {
+            $continuation = (SubscriptionRetrier.handleSubscribeResponse$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label117;
             }
          }
 
-         $continuation = new SubscriptionRetrier.handleSubscribeResponse$1(this, var2);
+         $continuation = new SubscriptionRetrier.handleSubscribeResponse$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var18 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Iterator $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            List var39;
+            List matchedRequests;
             synchronized (this.requestsInFlight) {
-               int $i$a$$synchronized$SubscriptionRetrier$handleSubscribeResponse$2 = 0;
                Iterable $this$filter$iv = this.requestsInFlight;
-               int $i$f$filter = 0;
-               Iterable var34 = $this$filter$iv;
+               Iterable requestsInFlightIterable = $this$filter$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$filterTo = 0;
 
-               for (Object element$iv$iv : var34) {
+               for (Object element$iv$iv : requestsInFlightIterable) {
                   SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)element$iv$iv;
-                  int $i$a$$filter$SubscriptionRetrier$handleSubscribeResponse$2$1 = 0;
                   SubscribeMessage requestMsg = it.getRequest().getMessage();
                   if (requestMsg.getSequenceNumber$w2LRezQ() == msg.getSequenceNumber$w2LRezQ()
                      && Intrinsics.areEqual(requestMsg.getDestination(), msg.getSource())) {
@@ -446,13 +442,12 @@ public final class SubscriptionRetrier {
                   }
                }
 
-               List var27 = (List)destination$iv$iv;
-               var39 = var27;
+               List filteredRequests = (List)destination$iv$iv;
+               matchedRequests = filteredRequests;
             }
 
-            List $this$also$iv = var39;
+            List $this$also$iv = matchedRequests;
             List itAlso = $this$also$iv;
-            int $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3x = 0;
             if (itAlso.isEmpty()) {
                LOGGER.error("No matches found for response {}", msg);
             } else {
@@ -463,8 +458,6 @@ public final class SubscriptionRetrier {
             $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3 = $this$forEach$iv.iterator();
             break;
          case 1: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$handleSubscribeResponse$4 = 0;
             SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)$continuation.L$3;
             $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3 = (Iterator)$continuation.L$2;
             msg = (SubscribeResponseMessage)$continuation.L$1;
@@ -473,16 +466,16 @@ public final class SubscriptionRetrier {
             this.requestsInFlight.remove(it);
             if (this.shouldRetry.contains(msg.getStatusCode())) {
                LOGGER.error("response was negative, retrying: {}", msg.getStatusCode());
-               Channel var36 = this.requestQueue;
-               SubscriptionRetrier.SubscriptionRequest var10001 = it.getRequest();
+               Channel resumedQueue = this.requestQueue;
+               SubscriptionRetrier.SubscriptionRequest resumedRequest = it.getRequest();
                $continuation.L$0 = this;
                $continuation.L$1 = msg;
                $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
-               $continuation.L$3 = var36;
+               $continuation.L$3 = resumedQueue;
                $continuation.label = 2;
-               Object var10000 = this.getRetryRequest(var10001, $continuation);
-               if (var10000 == var18) {
-                  return var18;
+               Object resumedRetryRequest = this.getRetryRequest(resumedRequest, $continuation);
+               if (resumedRetryRequest == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                $continuation.L$0 = this;
@@ -490,8 +483,8 @@ public final class SubscriptionRetrier {
                $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
                $continuation.L$3 = null;
                $continuation.label = 3;
-               if (var36.send(var10000, $continuation) == var18) {
-                  return var18;
+               if (resumedQueue.send(resumedRetryRequest, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else if (msg.getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
                LOGGER.error("response was negative: {}", msg.getStatusCode());
@@ -499,8 +492,6 @@ public final class SubscriptionRetrier {
             break;
          }
          case 2: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$handleSubscribeResponse$4 = 0;
             Channel destination$iv$iv = (Channel)$continuation.L$3;
             $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3 = (Iterator)$continuation.L$2;
             msg = (SubscribeResponseMessage)$continuation.L$1;
@@ -511,14 +502,12 @@ public final class SubscriptionRetrier {
             $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
             $continuation.L$3 = null;
             $continuation.label = 3;
-            if (destination$iv$iv.send($result, $continuation) == var18) {
-               return var18;
+            if (destination$iv$iv.send($result, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          }
          case 3: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$handleSubscribeResponse$4 = 0;
             $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3 = (Iterator)$continuation.L$2;
             msg = (SubscribeResponseMessage)$continuation.L$1;
 
@@ -532,31 +521,30 @@ public final class SubscriptionRetrier {
       while ($i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3.hasNext()) {
          Object element$iv = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3.next();
          SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)element$iv;
-         int $i$a$$forEach$SubscriptionRetrier$handleSubscribeResponse$4 = 0;
          LOGGER.debug("got response for {}", it.getRequest().getMessage().getDestination());
-         SubscriptionRetrier.SubscriptionRequest var41 = it.getRequest();
+         SubscriptionRetrier.SubscriptionRequest subscriptionRequest = it.getRequest();
          $continuation.L$0 = this;
          $continuation.L$1 = msg;
          $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
          $continuation.L$3 = it;
          $continuation.label = 1;
-         if (this.releaseSequenceNumber(var41, $continuation) == var18) {
-            return var18;
+         if (this.releaseSequenceNumber(subscriptionRequest, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
          this.requestsInFlight.remove(it);
          if (this.shouldRetry.contains(msg.getStatusCode())) {
             LOGGER.error("response was negative, retrying: {}", msg.getStatusCode());
-            Channel var38 = this.requestQueue;
-            var41 = it.getRequest();
+            Channel retryQueue = this.requestQueue;
+            subscriptionRequest = it.getRequest();
             $continuation.L$0 = this;
             $continuation.L$1 = msg;
             $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
-            $continuation.L$3 = var38;
+            $continuation.L$3 = retryQueue;
             $continuation.label = 2;
-            Object var40 = this.getRetryRequest(var41, $continuation);
-            if (var40 == var18) {
-               return var18;
+            Object retryRequest = this.getRetryRequest(subscriptionRequest, $continuation);
+            if (retryRequest == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             $continuation.L$0 = this;
@@ -564,8 +552,8 @@ public final class SubscriptionRetrier {
             $continuation.L$2 = $i$a$$also$SubscriptionRetrier$handleSubscribeResponse$3;
             $continuation.L$3 = null;
             $continuation.label = 3;
-            if (var38.send(var40, $continuation) == var18) {
-               return var18;
+            if (retryQueue.send(retryRequest, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else if (msg.getStatusCode() != ResponseMessageStatusCode.SUCCESS) {
             LOGGER.error("response was negative: {}", msg.getStatusCode());
@@ -579,22 +567,22 @@ public final class SubscriptionRetrier {
    // $VF: Extended synchronized range to monitorexit
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
-   public final Object checkTimeouts(@NotNull Continuation<? super Unit> var1) {
+   public final Object checkTimeouts(@NotNull Continuation<? super Unit> completion) {
       SubscriptionRetrier.checkTimeouts$1 $continuation;
       label85: {
-         if (var1 instanceof SubscriptionRetrier.checkTimeouts$1) {
-            $continuation = (SubscriptionRetrier.checkTimeouts$1)var1;
+         if (completion instanceof SubscriptionRetrier.checkTimeouts$1) {
+            $continuation = (SubscriptionRetrier.checkTimeouts$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label85;
             }
          }
 
-         $continuation = new SubscriptionRetrier.checkTimeouts$1(this, var1);
+         $continuation = new SubscriptionRetrier.checkTimeouts$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var22 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Iterator $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
       switch ($continuation.label) {
          case 0:
@@ -602,83 +590,73 @@ public final class SubscriptionRetrier {
             long timeout = this.getSettings().get(Bes3CommunicationSetting.SubscribeTimeout).longValue();
             long now = System.currentTimeMillis();
             long timestampToTimeoutBefore = now - timeout;
-            List var44;
+            List timedOutRequests;
             synchronized (this.requestsInFlight) {
-               int $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2x = 0;
                Iterable $this$filter$iv = this.requestsInFlight;
-               int $i$f$filter = 0;
-               Iterable var35 = $this$filter$iv;
+               Iterable requestsInFlightIterable = $this$filter$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$filterTo = 0;
 
-               for (Object element$iv$iv : var35) {
+               for (Object element$iv$iv : requestsInFlightIterable) {
                   SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)element$iv$iv;
-                  int $i$a$$filter$SubscriptionRetrier$checkTimeouts$2$1 = 0;
                   if (timestampToTimeoutBefore > it.getSendTimestamp()) {
                      destination$iv$iv.add(element$iv$iv);
                   }
                }
 
-               List var29 = (List)destination$iv$iv;
-               var44 = var29;
+               List timedOutRequestList = (List)destination$iv$iv;
+               timedOutRequests = timedOutRequestList;
             }
 
-            Iterable $this$forEach$iv = var44;
+            Iterable $this$forEach$iv = timedOutRequests;
             $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2 = $this$forEach$iv.iterator();
             break;
          case 1: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$checkTimeouts$3 = 0;
             SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)$continuation.L$2;
             $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2 = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             this.requestsInFlight.remove(it);
-            SubscriptionRetrier.SubscriptionRequest var10001 = it.getRequest();
+            SubscriptionRetrier.SubscriptionRequest requestToRetry = it.getRequest();
             $continuation.L$0 = this;
             $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
             $continuation.L$2 = null;
             $continuation.label = 2;
-            Object var42 = this.getRetryRequest(var10001, $continuation);
-            if (var42 == var22) {
-               return var22;
+            Object retryRequestRaw = this.getRetryRequest(requestToRetry, $continuation);
+            if (retryRequestRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            SubscriptionRetrier.SubscriptionRequest var39 = (SubscriptionRetrier.SubscriptionRequest)var42;
-            Channel var43 = this.requestQueue;
+            SubscriptionRetrier.SubscriptionRequest retryRequestValue = (SubscriptionRetrier.SubscriptionRequest)retryRequestRaw;
+            Channel retryQueue = this.requestQueue;
             $continuation.L$0 = this;
             $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
-            $continuation.L$2 = var39;
+            $continuation.L$2 = retryRequestValue;
             $continuation.label = 3;
-            if (var43.send(var39, $continuation) == var22) {
-               return var22;
+            if (retryQueue.send(retryRequestValue, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            LOGGER.debug("retry sent to queue: {}", var39);
+            LOGGER.debug("retry sent to queue: {}", retryRequestValue);
             break;
          }
          case 2: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$checkTimeouts$3 = 0;
             $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2 = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            SubscriptionRetrier.SubscriptionRequest var38 = (SubscriptionRetrier.SubscriptionRequest)$result;
-            Channel var10000 = this.requestQueue;
+            SubscriptionRetrier.SubscriptionRequest resumedRetryRequest = (SubscriptionRetrier.SubscriptionRequest)$result;
+            Channel resumedQueue = this.requestQueue;
             $continuation.L$0 = this;
             $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
-            $continuation.L$2 = var38;
+            $continuation.L$2 = resumedRetryRequest;
             $continuation.label = 3;
-            if (var10000.send(var38, $continuation) == var22) {
-               return var22;
+            if (resumedQueue.send(resumedRetryRequest, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            LOGGER.debug("retry sent to queue: {}", var38);
+            LOGGER.debug("retry sent to queue: {}", resumedRetryRequest);
             break;
          }
          case 3: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$SubscriptionRetrier$checkTimeouts$3 = 0;
             SubscriptionRetrier.SubscriptionRequest retryRequest = (SubscriptionRetrier.SubscriptionRequest)$continuation.L$2;
             $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2 = (Iterator)$continuation.L$1;
 
@@ -693,37 +671,36 @@ public final class SubscriptionRetrier {
       while ($i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2.hasNext()) {
          Object element$iv = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2.next();
          SubscriptionRetrier.OpenSubscriptionRequest it = (SubscriptionRetrier.OpenSubscriptionRequest)element$iv;
-         int $i$a$$forEach$SubscriptionRetrier$checkTimeouts$3 = 0;
          SubscribeMessage msg = it.getRequest().getMessage();
          LOGGER.warn("timeout subscribing to {}", msg.getDestination());
-         SubscriptionRetrier.SubscriptionRequest var47 = it.getRequest();
+         SubscriptionRetrier.SubscriptionRequest subscriptionRequest = it.getRequest();
          $continuation.L$0 = this;
          $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
          $continuation.L$2 = it;
          $continuation.label = 1;
-         if (this.releaseSequenceNumber(var47, $continuation) == var22) {
-            return var22;
+         if (this.releaseSequenceNumber(subscriptionRequest, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
          this.requestsInFlight.remove(it);
-         var47 = it.getRequest();
+         subscriptionRequest = it.getRequest();
          $continuation.L$0 = this;
          $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
          $continuation.L$2 = null;
          $continuation.label = 2;
-         Object var45 = this.getRetryRequest(var47, $continuation);
-         if (var45 == var22) {
-            return var22;
+         Object retryRequestResult = this.getRetryRequest(subscriptionRequest, $continuation);
+         if (retryRequestResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         SubscriptionRetrier.SubscriptionRequest retryRequest = (SubscriptionRetrier.SubscriptionRequest)var45;
-         Channel var46 = this.requestQueue;
+         SubscriptionRetrier.SubscriptionRequest retryRequest = (SubscriptionRetrier.SubscriptionRequest)retryRequestResult;
+         Channel timeoutRetryQueue = this.requestQueue;
          $continuation.L$0 = this;
          $continuation.L$1 = $i$a$$synchronized$SubscriptionRetrier$checkTimeouts$2;
          $continuation.L$2 = retryRequest;
          $continuation.label = 3;
-         if (var46.send(retryRequest, $continuation) == var22) {
-            return var22;
+         if (timeoutRetryQueue.send(retryRequest, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
          LOGGER.debug("retry sent to queue: {}", retryRequest);
@@ -732,134 +709,134 @@ public final class SubscriptionRetrier {
       return Unit.INSTANCE;
    }
 
-   private final Object getRetryRequest(SubscriptionRetrier.SubscriptionRequest request, Continuation<? super SubscriptionRetrier.SubscriptionRequest> var2) {
+   private final Object getRetryRequest(SubscriptionRetrier.SubscriptionRequest request, Continuation<? super SubscriptionRetrier.SubscriptionRequest> completion) {
       SubscriptionRetrier.getRetryRequest$1 $continuation;
       label20: {
-         if (var2 instanceof SubscriptionRetrier.getRetryRequest$1) {
-            $continuation = (SubscriptionRetrier.getRetryRequest$1)var2;
+         if (completion instanceof SubscriptionRetrier.getRetryRequest$1) {
+            $continuation = (SubscriptionRetrier.getRetryRequest$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new SubscriptionRetrier.getRetryRequest$1(this, var2);
+         $continuation = new SubscriptionRetrier.getRetryRequest$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      int var3;
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      int nextRetries;
+      Object retryMessage;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            var3 = request.getRetries() + 1;
-            SubscribeMessage var10001 = request.getMessage();
+            nextRetries = request.getRetries() + 1;
+            SubscribeMessage originalMessage = request.getMessage();
             $continuation.L$0 = request;
-            $continuation.I$0 = var3;
+            $continuation.I$0 = nextRetries;
             $continuation.label = 1;
-            var10000 = this.getRetrySubscriptionMessage(var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            retryMessage = this.getRetrySubscriptionMessage(originalMessage, $continuation);
+            if (retryMessage == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
-            var3 = $continuation.I$0;
+            nextRetries = $continuation.I$0;
             request = (SubscriptionRetrier.SubscriptionRequest)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            retryMessage = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      return SubscriptionRetrier.SubscriptionRequest.copy$default(request, (SubscribeMessage)var10000, 0, var3, 2, null);
+      return SubscriptionRetrier.SubscriptionRequest.copy$default(request, (SubscribeMessage)retryMessage, 0, nextRetries, 2, null);
    }
 
-   private final Object getRetrySubscriptionMessage(SubscribeMessage msg, Continuation<? super SubscribeMessage> var2) {
+   private final Object getRetrySubscriptionMessage(SubscribeMessage msg, Continuation<? super SubscribeMessage> completion) {
       SubscriptionRetrier.getRetrySubscriptionMessage$1 $continuation;
       label20: {
-         if (var2 instanceof SubscriptionRetrier.getRetrySubscriptionMessage$1) {
-            $continuation = (SubscriptionRetrier.getRetrySubscriptionMessage$1)var2;
+         if (completion instanceof SubscriptionRetrier.getRetrySubscriptionMessage$1) {
+            $continuation = (SubscriptionRetrier.getRetrySubscriptionMessage$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new SubscriptionRetrier.getRetrySubscriptionMessage$1(this, var2);
+         $continuation = new SubscriptionRetrier.getRetrySubscriptionMessage$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      SubscribeMessage var3;
-      Object var4;
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      SubscribeMessage message;
+      Object destination;
+      Object sequenceNumber;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            var4 = null;
-            var3 = msg;
-            SequenceNumberStore var10002 = this.getSequenceNumberStore();
-            Address var10001 = msg.getDestination();
-            $continuation.L$0 = var3;
+            destination = null;
+            message = msg;
+            SequenceNumberStore store = this.getSequenceNumberStore();
+            Address destinationAddress = msg.getDestination();
+            $continuation.L$0 = message;
             $continuation.label = 1;
-            var10000 = var10002.getFreeSequenceNumber(var10001, $continuation);
-            if (var10000 == var8) {
-               return var8;
+            sequenceNumber = store.getFreeSequenceNumber(destinationAddress, $continuation);
+            if (sequenceNumber == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
-            var4 = null;
-            var3 = (SubscribeMessage)$continuation.L$0;
+            destination = null;
+            message = (SubscribeMessage)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            sequenceNumber = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Object var5 = var10000;
-      return SubscribeMessage.copy$Zo7BePA$default(var3, (Address)var4, KotlinBruecke.UByte_constructor$impl((byte)((Number)var5).intValue()), null, 5, null);
+      Object sequenceNumberValue = sequenceNumber;
+      return SubscribeMessage.copy$Zo7BePA$default(message, (Address)destination, KotlinBruecke.UByte_constructor$impl((byte)((Number)sequenceNumberValue).intValue()), null, 5, null);
    }
 
    @Nullable
-   public final Object processSubscriptionMessage(@NotNull SubscribeMessage message, @NotNull Continuation<? super Unit> var2) {
+   public final Object processSubscriptionMessage(@NotNull SubscribeMessage message, @NotNull Continuation<? super Unit> completion) {
       SubscriptionRetrier.processSubscriptionMessage$1 $continuation;
       label27: {
-         if (var2 instanceof SubscriptionRetrier.processSubscriptionMessage$1) {
-            $continuation = (SubscriptionRetrier.processSubscriptionMessage$1)var2;
+         if (completion instanceof SubscriptionRetrier.processSubscriptionMessage$1) {
+            $continuation = (SubscriptionRetrier.processSubscriptionMessage$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new SubscriptionRetrier.processSubscriptionMessage$1(this, var2);
+         $continuation = new SubscriptionRetrier.processSubscriptionMessage$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Channel var3;
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Channel queue;
+      Object retryMessageResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             LOGGER.info("Subscribing to {}...", message.getDestination());
-            var3 = this.requestQueue;
+            queue = this.requestQueue;
             $continuation.L$0 = this;
-            $continuation.L$1 = var3;
+            $continuation.L$1 = queue;
             $continuation.label = 1;
-            var10000 = this.getRetrySubscriptionMessage(message, $continuation);
-            if (var10000 == var11) {
-               return var11;
+            retryMessageResult = this.getRetrySubscriptionMessage(message, $continuation);
+            if (retryMessageResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
-            var3 = (Channel)$continuation.L$1;
+            queue = (Channel)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            retryMessageResult = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -868,17 +845,17 @@ public final class SubscriptionRetrier {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      SubscribeMessage var10001 = (SubscribeMessage)var10000;
-      Object var6 = null;
-      byte var7 = 4;
-      byte var8 = 0;
-      int var9 = this.brcConnectSequence;
-      SubscribeMessage var10 = var10001;
-      SubscriptionRetrier.SubscriptionRequest var12 = new SubscriptionRetrier.SubscriptionRequest(var10, var9, var8, var7, (DefaultConstructorMarker)var6);
+      SubscribeMessage retryMessage = (SubscribeMessage)retryMessageResult;
+      Object constructorMarker = null;
+      byte mask = 4;
+      byte retries = 0;
+      int connectSequence = this.brcConnectSequence;
+      SubscribeMessage subscribeMessage = retryMessage;
+      SubscriptionRetrier.SubscriptionRequest subscriptionRequest = new SubscriptionRetrier.SubscriptionRequest(subscribeMessage, connectSequence, retries, mask, (DefaultConstructorMarker)constructorMarker);
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      return var3.send(var12, $continuation) == var11 ? var11 : Unit.INSTANCE;
+      return queue.send(subscriptionRequest, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    public static final Object access$releaseSequenceNumber(SubscriptionRetrier $this, SubscriptionRetrier.SubscriptionRequest request, Continuation $completion) {
@@ -984,17 +961,17 @@ public final class SubscriptionRetrier {
       }
 
       public static SubscriptionRetrier.OpenSubscriptionRequest copy$default(
-         SubscriptionRetrier.OpenSubscriptionRequest var0, SubscriptionRetrier.SubscriptionRequest var1, long var2, int var4, Object var5
+         SubscriptionRetrier.OpenSubscriptionRequest instance, SubscriptionRetrier.SubscriptionRequest request, long sendTimestamp, int mask, Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.request;
+         if ((mask & 1) != 0) {
+            request = instance.request;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.sendTimestamp;
+         if ((mask & 2) != 0) {
+            sendTimestamp = instance.sendTimestamp;
          }
 
-         return var0.copy(var1, var2);
+         return instance.copy(request, sendTimestamp);
       }
 
       @NotNull
@@ -1013,10 +990,10 @@ public final class SubscriptionRetrier {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof SubscriptionRetrier.OpenSubscriptionRequest var2)) {
+         } else if (!(other instanceof SubscriptionRetrier.OpenSubscriptionRequest otherRequest)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.request, var2.request) ? false : this.sendTimestamp == var2.sendTimestamp;
+            return !Intrinsics.areEqual(this.request, otherRequest.request) ? false : this.sendTimestamp == otherRequest.sendTimestamp;
          }
       }
    }
@@ -1067,9 +1044,9 @@ public final class SubscriptionRetrier {
          this.retries = retries;
       }
 
-      public SubscriptionRequest(SubscribeMessage var1, int var2, int var3, int var4, DefaultConstructorMarker var5) {
+      public SubscriptionRequest(SubscribeMessage message, int brcConnectSequence, int retries, int mask, DefaultConstructorMarker marker) {
          // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
-         this(var1, var2, ((var4 & 4) != 0 ? 0 : var3));
+         this(message, brcConnectSequence, ((mask & 4) != 0 ? 0 : retries));
       }
 
       @NotNull
@@ -1105,21 +1082,21 @@ public final class SubscriptionRetrier {
       }
 
       public static SubscriptionRetrier.SubscriptionRequest copy$default(
-         SubscriptionRetrier.SubscriptionRequest var0, SubscribeMessage var1, int var2, int var3, int var4, Object var5
+         SubscriptionRetrier.SubscriptionRequest instance, SubscribeMessage message, int brcConnectSequence, int retries, int mask, Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.message;
+         if ((mask & 1) != 0) {
+            message = instance.message;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.brcConnectSequence;
+         if ((mask & 2) != 0) {
+            brcConnectSequence = instance.brcConnectSequence;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.retries;
+         if ((mask & 4) != 0) {
+            retries = instance.retries;
          }
 
-         return var0.copy(var1, var2, var3);
+         return instance.copy(message, brcConnectSequence, retries);
       }
 
       @NotNull
@@ -1139,12 +1116,12 @@ public final class SubscriptionRetrier {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof SubscriptionRetrier.SubscriptionRequest var2)) {
+         } else if (!(other instanceof SubscriptionRetrier.SubscriptionRequest otherRequest)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.message, var2.message)) {
+         } else if (!Intrinsics.areEqual(this.message, otherRequest.message)) {
             return false;
          } else {
-            return this.brcConnectSequence != var2.brcConnectSequence ? false : this.retries == var2.retries;
+            return this.brcConnectSequence != otherRequest.brcConnectSequence ? false : this.retries == otherRequest.retries;
          }
       }
    }

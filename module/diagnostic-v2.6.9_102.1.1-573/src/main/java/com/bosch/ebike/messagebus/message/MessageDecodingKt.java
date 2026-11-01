@@ -87,18 +87,18 @@ public final class MessageDecodingKt {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.messagebus.constants.MessageType.values().length];
-         var0[com.bosch.ebike.messagebus.constants.MessageType.READ.ordinal()] = 1;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.READ_RESPONSE.ordinal()] = 2;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.WRITE.ordinal()] = 3;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.WRITE_RESPONSE.ordinal()] = 4;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE.ordinal()] = 5;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE_RESPONSE.ordinal()] = 6;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE.ordinal()] = 7;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE_RESPONSE.ordinal()] = 8;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.RPC.ordinal()] = 9;
-         var0[com.bosch.ebike.messagebus.constants.MessageType.RPC_RESPONSE.ordinal()] = 10;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.messagebus.constants.MessageType.values().length];
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.READ.ordinal()] = 1;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.READ_RESPONSE.ordinal()] = 2;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.WRITE.ordinal()] = 3;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.WRITE_RESPONSE.ordinal()] = 4;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE.ordinal()] = 5;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.SUBSCRIBE_RESPONSE.ordinal()] = 6;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE.ordinal()] = 7;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.UNSUBSCRIBE_RESPONSE.ordinal()] = 8;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.RPC.ordinal()] = 9;
+         mapping[com.bosch.ebike.messagebus.constants.MessageType.RPC_RESPONSE.ordinal()] = 10;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -123,16 +123,16 @@ public final class MessageDecodingKt {
       short rawSource = getRawSourceAddress($this$decodeToMessage);
       Address source = decodeAddress$xj2QHRw(rawSource);
       if (BitManipulationExtensionKt.isMSBSet$xj2QHRw(rawSource)) {
-         byte[] var22;
+         byte[] notifyPayloadDataRaw;
          if ($this$decodeToMessage.size() > 2) {
-            byte[] var21 = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, 2));
-            var22 = Arrays.copyOf(var21, var21.length);
-            Intrinsics.checkNotNullExpressionValue(var22, "copyOf(this, size)");
+            byte[] notifyPayloadBytes = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, 2));
+            notifyPayloadDataRaw = Arrays.copyOf(notifyPayloadBytes, notifyPayloadBytes.length);
+            Intrinsics.checkNotNullExpressionValue(notifyPayloadDataRaw, "copyOf(this, size)");
          } else {
-            var22 = new byte[0];
+            notifyPayloadDataRaw = new byte[0];
          }
 
-         byte[] payloadData = var22;
+         byte[] payloadData = notifyPayloadDataRaw;
          Object payload = unwrapPayload.invoke(decodePayload.invoke(source, true, payloadData));
          return new NotifyMessage<>(payload, source);
       } else {
@@ -154,68 +154,68 @@ public final class MessageDecodingKt {
                payloadDataOffset++;
             }
 
-            byte[] var19;
+            byte[] payloadDataRaw;
             if ($this$decodeToMessage.size() > payloadDataOffset) {
-               byte[] var10000 = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, payloadDataOffset));
-               var19 = Arrays.copyOf(var10000, var10000.length);
-               Intrinsics.checkNotNullExpressionValue(var19, "copyOf(this, size)");
+               byte[] payloadBytes = UCollectionsKt.toUByteArray(CollectionsKt.drop(rawData, payloadDataOffset));
+               payloadDataRaw = Arrays.copyOf(payloadBytes, payloadBytes.length);
+               Intrinsics.checkNotNullExpressionValue(payloadDataRaw, "copyOf(this, size)");
             } else {
-               var19 = new byte[0];
+               payloadDataRaw = new byte[0];
             }
 
-            byte[] payloadData = var19;
+            byte[] payloadData = payloadDataRaw;
             payload = unwrapPayload.invoke(
                decodePayload.invoke(MessageTypeExtensionsKt.isResponse(type) ? source : destination, MessageTypeExtensionsKt.isResponse(type), payloadData)
             );
          }
 
-         Message var20;
+         Message decodedMessage;
          switch (MessageDecodingKt.WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
             case 1:
-               var20 = new ReadMessage(destination, sequenceNumber, source, null);
+               decodedMessage = new ReadMessage(destination, sequenceNumber, source, null);
                break;
             case 2:
-               var20 = new ReadResponseMessage(payload, destination, statusCode, sequenceNumber, source, null);
+               decodedMessage = new ReadResponseMessage(payload, destination, statusCode, sequenceNumber, source, null);
                break;
             case 3:
-               var20 = new WriteMessage(payload, destination, sequenceNumber, source, null);
+               decodedMessage = new WriteMessage(payload, destination, sequenceNumber, source, null);
                break;
             case 4:
-               var20 = new WriteResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               decodedMessage = new WriteResponseMessage(destination, statusCode, sequenceNumber, source, null);
                break;
             case 5:
-               var20 = new SubscribeMessage(destination, sequenceNumber, source, null);
+               decodedMessage = new SubscribeMessage(destination, sequenceNumber, source, null);
                break;
             case 6:
-               var20 = new SubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               decodedMessage = new SubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
                break;
             case 7:
-               var20 = new UnSubscribeMessage(destination, sequenceNumber, source, null);
+               decodedMessage = new UnSubscribeMessage(destination, sequenceNumber, source, null);
                break;
             case 8:
-               var20 = new UnSubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
+               decodedMessage = new UnSubscribeResponseMessage(destination, statusCode, sequenceNumber, source, null);
                break;
             case 9:
-               var20 = new RpcCallMessage(source, destination, payload, sequenceNumber, null);
+               decodedMessage = new RpcCallMessage(source, destination, payload, sequenceNumber, null);
                break;
             case 10:
-               var20 = new RpcResponseMessage(source, destination, payload, sequenceNumber, statusCode, null);
+               decodedMessage = new RpcResponseMessage(source, destination, payload, sequenceNumber, statusCode, null);
                break;
             default:
-               String var16 = "Decoding of message type " + type + " is not supported yet.";
-               throw new NotImplementedError("An operation is not implemented: " + var16);
+               String unsupportedTypeMessage = "Decoding of message type " + type + " is not supported yet.";
+               throw new NotImplementedError("An operation is not implemented: " + unsupportedTypeMessage);
          }
 
-         return var20;
+         return decodedMessage;
       }
    }
 
-   public static Message decodeToMessage$default(List var0, Function3 var1, Function1 var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = MessageDecodingKt.decodeToMessage$1.INSTANCE;
+   public static Message decodeToMessage$default(List rawData, Function3 decodePayload, Function1 unwrapPayload, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         unwrapPayload = MessageDecodingKt.decodeToMessage$1.INSTANCE;
       }
 
-      return decodeToMessage(var0, var1, var2);
+      return decodeToMessage(rawData, decodePayload, unwrapPayload);
    }
 
    private static final short getRawSourceAddress(List<UByte> rawData) {
@@ -272,18 +272,16 @@ public final class MessageDecodingKt {
       Intrinsics.checkNotNullParameter($this$decodeToString, "<this>");
       byte[] bAry = new byte[$this$decodeToString.size()];
       Iterable $this$forEachIndexed$iv = $this$decodeToString;
-      int $i$f$forEachIndexed = 0;
       int index$iv = 0;
 
       for (Object item$iv : $this$forEachIndexed$iv) {
-         int var7 = index$iv++;
-         if (var7 < 0) {
+         int currentIndex = index$iv++;
+         if (currentIndex < 0) {
             CollectionsKt.throwIndexOverflow();
          }
 
          byte uByte = KotlinBruecke.UByte_unbox$impl((UByte)item$iv);
-         int index = var7;
-         int $i$a$$forEachIndexed$MessageDecodingKt$decodeToString$1 = 0;
+         int index = currentIndex;
          bAry[index] = uByte;
       }
 

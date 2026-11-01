@@ -99,7 +99,7 @@ public abstract class McspCommand {
       this.encodePayload(buf);
    }
 
-   protected abstract void encodePayload(ByteBuffer var1);
+   protected abstract void encodePayload(ByteBuffer buf);
 
    McspCommand(byte id) {
       this.id = id;

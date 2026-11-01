@@ -90,33 +90,31 @@ public enum ResponseMessageStatusCode {
       @NotNull
       public final ResponseMessageStatusCode fromValue$7apg3OU(byte value) {
          Object[] $this$firstOrNull$iv = ResponseMessageStatusCode.values();
-         int $i$f$firstOrNull = 0;
-         int var4 = 0;
-         int var5 = $this$firstOrNull$iv.length;
+         int index = 0;
+         int size = $this$firstOrNull$iv.length;
 
-         Object var10000;
+         Object foundValue;
          while (true) {
-            if (var4 >= var5) {
-               var10000 = null;
+            if (index >= size) {
+               foundValue = null;
                break;
             }
 
-            Object element$iv = $this$firstOrNull$iv[var4];
+            Object element$iv = $this$firstOrNull$iv[index];
             ResponseMessageStatusCode it = (ResponseMessageStatusCode)element$iv;
-            int $i$a$$firstOrNull$ResponseMessageStatusCode$Companion$fromValue$1 = 0;
             if (it.getValue$w2LRezQ() == value) {
-               var10000 = element$iv;
+               foundValue = element$iv;
                break;
             }
 
-            var4++;
+            index++;
          }
 
-         if (var10000 == null) {
-            var10000 = ResponseMessageStatusCode.UNKNOWN_ERROR;
+         if (foundValue == null) {
+            foundValue = ResponseMessageStatusCode.UNKNOWN_ERROR;
          }
 
-         return (ResponseMessageStatusCode)var10000;
+         return (ResponseMessageStatusCode)foundValue;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {

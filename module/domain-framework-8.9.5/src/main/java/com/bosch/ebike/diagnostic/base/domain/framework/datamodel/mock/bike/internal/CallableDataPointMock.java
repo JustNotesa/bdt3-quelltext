@@ -137,11 +137,9 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
 
    private final void completePendingFutures(Function1<? super A, ? extends CompletableFuture<R>> cb) {
       Iterable $this$forEach$iv = this.pendingFutures;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Function1 it = (Function1)element$iv;
-         int $i$a$$forEach$CallableDataPointMock$completePendingFutures$1 = 0;
          it.invoke(cb);
       }
 
@@ -153,7 +151,6 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
    public CompletableFuture<R> callFuture(A value) {
       if (this.futureCallback != null) {
          Function1 it = this.futureCallback;
-         int $i$a$$let$CallableDataPointMock$callFuture$1 = 0;
          CompletableFuture var10000 = (CompletableFuture)it.invoke(value);
          if (var10000 != null) {
             return var10000;
@@ -162,7 +159,6 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
 
       CompletableFuture var2 = new CompletableFuture();
       CompletableFuture f = var2;
-      int $i$a$$also$CallableDataPointMock$callFuture$2 = 0;
       this.pendingFutures.add(new CallableDataPointMock.callFuture$2$1<>(value, f));
       return var2;
    }

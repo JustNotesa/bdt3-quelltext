@@ -61,14 +61,11 @@ public final class SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             boolean itx = (Boolean)it;
-            int $i$a$$flatMapLatest$SystemDetailsSourceBes2$systemDetailsFlow$2 = 0;
             Flow var10000;
             if (!itx) {
                var10000 = FlowKt.flowOf(CollectionsKt.emptyList());
             } else {
                Flow[] flows$iv = Arrays.copyOf(this.$dependencies$inlined, this.$dependencies$inlined.length);
-               int $i$f$combine = 0;
-               int $i$f$unsafeFlow = 0;
                var10000 = new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1(flows$iv, this.this$0);
             }
 

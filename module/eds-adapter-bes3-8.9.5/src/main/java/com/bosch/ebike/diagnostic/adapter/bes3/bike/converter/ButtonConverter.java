@@ -48,28 +48,22 @@ public final class ButtonConverter {
    public final List<Button> fromMessageBus(@NotNull List<com.bosch.ebike.bes3.messagebus.Button> value) {
       Intrinsics.checkNotNullParameter(value, "value");
       Iterable $this$map$iv = value;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          com.bosch.ebike.bes3.messagebus.Button it = (com.bosch.ebike.bes3.messagebus.Button)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$ButtonConverter$fromMessageBus$1 = 0;
          var11.add(this.fromMessageBus(it));
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Button var19 = (Button)item$iv$iv;
          Collection var21 = destination$iv$iv;
-         int $i$a$$map$ButtonConverter$fromMessageBus$2 = 0;
          if (var19 == null) {
             return null;
          }

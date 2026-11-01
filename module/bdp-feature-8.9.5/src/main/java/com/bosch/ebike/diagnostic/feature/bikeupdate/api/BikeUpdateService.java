@@ -145,27 +145,22 @@ public final class BikeUpdateService extends AbstractService {
       Intrinsics.checkNotNullParameter(artifacts, "artifacts");
       Intrinsics.checkNotNullParameter(involvedComponents, "involvedComponents");
       AbstractService this_$iv = this;
-      int $i$f$safe$1 = 0;
 
       Either var21;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$BikeUpdateService$startTransfer$1$2 = 0;
          BikeGeneration gen = this.generation.getGeneration().getValue();
          Either var63;
          switch (BikeUpdateService.WhenMappings.$EnumSwitchMapping$1[gen.ordinal()]) {
             case 1:
                Iterable var27 = artifacts;
                BikeUpdateServiceBes2 var30 = this.bikeUpdateServiceBes2;
-               int $i$f$map = 0;
                Iterable var36 = var27;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var27, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : var36) {
                   DownloadArtifact var51 = (DownloadArtifact)item$iv$iv;
                   Collection var54 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$1$3 = 0;
                   Intrinsics.checkNotNull(
                      var51, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.Bes2UpdateDownloadArtifact"
                   );
@@ -176,15 +171,12 @@ public final class BikeUpdateService extends AbstractService {
                var27 = involvedComponents;
                List var55 = var65;
                var30 = var30;
-               $i$f$map = 0;
                var36 = var27;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var27, 10));
-               $i$f$mapTo = 0;
 
                for (Object item$iv$iv : var36) {
                   IbdUpdateComponentId var52 = (IbdUpdateComponentId)item$iv$iv;
                   Collection var60 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$2$4 = 0;
                   Intrinsics.checkNotNull(var52, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.bikeupdate.IbdUpdateComponentIdBes2");
                   var60.add((IbdUpdateComponentIdBes2)var52);
                }
@@ -195,15 +187,12 @@ public final class BikeUpdateService extends AbstractService {
             case 2:
                Iterable $this$map$iv = artifacts;
                BikeUpdateServiceBes3 var10 = this.bikeUpdateServiceBes3;
-               int $i$f$map$c2 = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv$c2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo$c2 = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   DownloadArtifact it = (DownloadArtifact)item$iv$iv;
                   Collection var18 = destination$iv$iv$c2;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$3$5 = 0;
                   var18.add(it.getPath());
                }
 
@@ -211,15 +200,12 @@ public final class BikeUpdateService extends AbstractService {
                $this$map$iv = involvedComponents;
                List var53 = var10001;
                var10 = var10;
-               $i$f$map$c2 = 0;
                $this$mapTo$iv$iv = $this$map$iv;
                destination$iv$iv$c2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               $i$f$mapTo$c2 = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   IbdUpdateComponentId var50 = (IbdUpdateComponentId)item$iv$iv;
                   Collection var20 = destination$iv$iv$c2;
-                  int $i$a$$map$BikeUpdateService$startTransfer$1$4$6 = 0;
                   Intrinsics.checkNotNull(var50, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes3.IbdUpdateComponentIdBes3");
                   var20.add((IbdUpdateComponentIdBes3)var50);
                }

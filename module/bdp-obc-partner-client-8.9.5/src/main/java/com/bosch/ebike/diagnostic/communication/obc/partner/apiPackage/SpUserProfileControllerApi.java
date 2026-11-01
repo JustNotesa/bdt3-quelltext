@@ -156,7 +156,6 @@ public final class SpUserProfileControllerApi extends ApiClient {
       localVariableHeaders.put("Accept", "*/*");
       String var5 = userAgent;
       String $this$getSpUserProfileRequestConfig_u24lambda_u2d0 = var5;
-      int $i$a$$apply$SpUserProfileControllerApi$getSpUserProfileRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$getSpUserProfileRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var8 = RequestMethod.GET;
       return new RequestConfig<>(var8, "/v1/sp/user-profile", localVariableHeaders, localVariableQuery, localVariableBody);

@@ -824,15 +824,12 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
          List var10000 = it.getValueList();
          Intrinsics.checkNotNullExpressionValue(var10000, "it.valueList");
          Iterable $this$map$iv = var10000;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ConfigId configId = (ConfigId)item$iv$iv;
             Collection var11 = destination$iv$iv;
-            int $i$a$$map$Bes3BduAdapterImpl$activeAssistModes$1$1 = 0;
             var11.add(configId.getValue());
          }
 

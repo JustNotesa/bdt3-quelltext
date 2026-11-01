@@ -116,11 +116,9 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
 
    private final void clearAllDataPoints() {
       Iterable $this$forEach$iv = this.getAllDataPoints.invoke();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          BikeStateImpl it = (BikeStateImpl)element$iv;
-         int $i$a$$forEach$DataPointCacheManagerImpl$clearAllDataPoints$1 = 0;
          it.reset();
       }
    }
@@ -146,14 +144,11 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
          case 0:
             ResultKt.throwOnFailure($result);
             Iterable $this$filter$iv = this.state.getUncachedDataPoints();
-            int $i$f$filter = 0;
             Iterable $i$f$map = $this$filter$iv;
             var destination$iv$iv = new ArrayList();
-            int $i$f$filterTo = 0;
 
             for (Object element$iv$iv : $i$f$map) {
                BikeStateImpl it = (BikeStateImpl)element$iv$iv;
-               int $i$a$$filter$DataPointCacheManagerImpl$triggerDataPointCaching$shouldCache$1 = 0;
                if (it.getUseCases().isEmpty() || it.getUseCases().contains(this.state.getCurrentUseCase())) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -161,15 +156,12 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
 
             List shouldCache = (List)destination$iv$iv;
             Iterable $this$map$iv = shouldCache;
-            int $i$f$mapx = 0;
             Iterable var21 = $this$map$iv;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : var21) {
                BikeStateImpl var26 = (BikeStateImpl)item$iv$iv;
                Collection var13 = destination$iv$ivx;
-               int $i$a$$map$DataPointCacheManagerImpl$triggerDataPointCaching$jobs$1 = 0;
                var13.add(
                   KotlinBruecke.BuildersKt_async$default(
                      this.scope, $continuation.getContext(), null, new DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1(var26, null), 2, null

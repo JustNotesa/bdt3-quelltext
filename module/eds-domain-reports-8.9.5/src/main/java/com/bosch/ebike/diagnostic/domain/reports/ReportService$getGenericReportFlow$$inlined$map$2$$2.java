@@ -61,10 +61,8 @@ public final class ReportService$getGenericReportFlow$$inlined$map$2$$2<T> imple
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            int $i$a$$map$ReportService$getGenericReportFlow$filteredSystemDetailsFlow$1 = 0;
             List var10001 = ReportService.access$getFilteredDetailsList(this.this$0, it, this.$content$inlined.getSystemContentIds());
             $continuation.label = 1;
             if (var9.emit(var10001, $continuation) == var5) {
@@ -73,7 +71,6 @@ public final class ReportService$getGenericReportFlow$$inlined$map$2$$2<T> imple
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

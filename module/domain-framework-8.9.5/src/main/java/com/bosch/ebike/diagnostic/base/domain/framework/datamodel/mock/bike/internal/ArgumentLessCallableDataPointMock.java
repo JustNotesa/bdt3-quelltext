@@ -105,7 +105,6 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       Function1 var10000 = this.getFutureCallback();
       if (var10000 != null) {
          Function1 it = var10000;
-         int $i$a$$let$ArgumentLessCallableDataPointMock$callFuture$1 = 0;
          CompletableFuture var6 = (CompletableFuture)it.invoke(Unit.INSTANCE);
          if (var6 != null) {
             return var6;
@@ -114,7 +113,6 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
 
       CompletableFuture var1 = new CompletableFuture();
       CompletableFuture f = var1;
-      int $i$a$$also$ArgumentLessCallableDataPointMock$callFuture$2 = 0;
       this.getPendingFutures().add(new ArgumentLessCallableDataPointMock.callFuture$2$1<>(f));
       return var1;
    }
@@ -288,7 +286,6 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
                Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
                CoroutineScope scope = (CoroutineScope)var10000;
                ArgumentLessCallableDataPointMock var4 = this.this$0;
-               int $i$a$$run$ArgumentLessCallableDataPointMock$invoke$result$1$1 = 0;
                CompletableFuture future = var4.callFuture();
                var10000 = future;
                this.label = 1;
@@ -299,7 +296,6 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
                break;
             }
             case 1: {
-               int $i$a$$run$ArgumentLessCallableDataPointMock$invoke$result$1$1 = 0;
                ResultKt.throwOnFailure($result);
                var10000 = $result;
                break;

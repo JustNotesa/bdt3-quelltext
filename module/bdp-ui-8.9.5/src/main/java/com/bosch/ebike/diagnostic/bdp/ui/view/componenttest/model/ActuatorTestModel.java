@@ -302,7 +302,6 @@ public final class ActuatorTestModel {
 
                Object var10 = $i$f$filterTo.next();
                Battery it = (Battery)var10;
-               int $i$a$$find$ActuatorTestModel$getDiagnosableDevice$result$1 = 0;
                if (Intrinsics.areEqual(this.deviceIdentifierFactory.createDeviceIdentifier(it), deviceId)) {
                   result = (Battery)var10;
                   break;
@@ -333,7 +332,6 @@ public final class ActuatorTestModel {
 
             for (Object element$iv$iv : $this$filterTo$iv$iv) {
                BleDevice bleDevice = (BleDevice)element$iv$iv;
-               int $i$a$$filter$ActuatorTestModel$getDiagnosableDevice$matchingDevices$1 = 0;
                if (Intrinsics.areEqual(this.deviceIdentifierFactory.createDeviceIdentifier(bleDevice), deviceId)) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -406,11 +404,9 @@ public final class ActuatorTestModel {
 
    public final void stopSubscriptions() {
       Iterable $this$forEach$iv = this.mixin.getAllOpenSubscriptions();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Event it = (Event)element$iv;
-         int $i$a$$forEach$ActuatorTestModel$stopSubscriptions$1 = 0;
          this.mixin.unsubscribeAll(it);
       }
 

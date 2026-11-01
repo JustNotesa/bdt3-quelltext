@@ -85,12 +85,12 @@ public abstract class InvocationResult<R> {
          return new InvocationResult.Failure<>(statusCode);
       }
 
-      public static InvocationResult.Failure copy$default(InvocationResult.Failure var0, ResponseMessageStatusCode var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.statusCode;
+      public static InvocationResult.Failure copy$default(InvocationResult.Failure $this, ResponseMessageStatusCode statusCode, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            statusCode = $this.statusCode;
          }
 
-         return var0.copy(var1);
+         return $this.copy(statusCode);
       }
 
       @NotNull
@@ -114,8 +114,8 @@ public abstract class InvocationResult<R> {
             return false;
          }
 
-         InvocationResult.Failure var2 = (InvocationResult.Failure)other;
-         return this.statusCode == var2.statusCode;
+         InvocationResult.Failure otherMessage = (InvocationResult.Failure)other;
+         return this.statusCode == otherMessage.statusCode;
       }
    }
 
@@ -168,12 +168,12 @@ public abstract class InvocationResult<R> {
          return new InvocationResult.Success<>((R)value);
       }
 
-      public static InvocationResult.Success copy$default(InvocationResult.Success var0, Object var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.value;
+      public static InvocationResult.Success copy$default(InvocationResult.Success $this, Object value, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            value = $this.value;
          }
 
-         return var0.copy(var1);
+         return $this.copy(value);
       }
 
       @NotNull
@@ -197,8 +197,8 @@ public abstract class InvocationResult<R> {
             return false;
          }
 
-         InvocationResult.Success var2 = (InvocationResult.Success)other;
-         return Intrinsics.areEqual(this.value, var2.value);
+         InvocationResult.Success otherMessage = (InvocationResult.Success)other;
+         return Intrinsics.areEqual(this.value, otherMessage.value);
       }
    }
 }

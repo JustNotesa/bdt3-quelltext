@@ -84,10 +84,10 @@ public final class UnSubscribeMessage implements RequestMessage {
    @NotNull
    public UnSubscribeResponseMessage createResponse(@NotNull ResponseMessageStatusCode statusCode) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
-      Address var2 = this.getDestination();
-      Address var3 = this.getSource();
-      byte var4 = this.getSequenceNumber$w2LRezQ();
-      return new UnSubscribeResponseMessage(var3, statusCode, var4, var2, null);
+      Address destination = this.getDestination();
+      Address source = this.getSource();
+      byte sequenceNumber = this.getSequenceNumber$w2LRezQ();
+      return new UnSubscribeResponseMessage(source, statusCode, sequenceNumber, destination, null);
    }
 
    @NotNull
@@ -111,20 +111,20 @@ public final class UnSubscribeMessage implements RequestMessage {
       return new UnSubscribeMessage(destination, sequenceNumber, source, null);
    }
 
-   public static UnSubscribeMessage copy$Zo7BePA$default(UnSubscribeMessage var0, Address var1, byte var2, Address var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.getDestination();
+   public static UnSubscribeMessage copy$Zo7BePA$default(UnSubscribeMessage $this, Address destination, byte sequenceNumber, Address source, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         destination = $this.getDestination();
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 2) != 0) {
+         sequenceNumber = $this.getSequenceNumber$w2LRezQ();
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.getSource();
+      if ((mask & 4) != 0) {
+         source = $this.getSource();
       }
 
-      return var0.copy$Zo7BePA(var1, var2, var3);
+      return $this.copy$Zo7BePA(destination, sequenceNumber, source);
    }
 
    @NotNull
@@ -153,11 +153,11 @@ public final class UnSubscribeMessage implements RequestMessage {
       } else if (!(other instanceof UnSubscribeMessage)) {
          return false;
       } else {
-         UnSubscribeMessage var2 = (UnSubscribeMessage)other;
-         if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         UnSubscribeMessage otherMessage = (UnSubscribeMessage)other;
+         if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
          } else {
-            return this.getSequenceNumber$w2LRezQ() != var2.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+            return this.getSequenceNumber$w2LRezQ() != otherMessage.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
          }
       }
    }

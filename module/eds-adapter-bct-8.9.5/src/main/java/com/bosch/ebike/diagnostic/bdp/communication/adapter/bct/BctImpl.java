@@ -118,11 +118,9 @@ public final class BctImpl implements BctConnectionStateProvider, Bes3BctConnect
       }
 
       Iterable $this$forEach$iv = this.connectionStateListener;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          BctConnectionStateListener it = (BctConnectionStateListener)element$iv;
-         int $i$a$$forEach$BctImpl$bctConnectionStateChanged$1 = 0;
          it.bctConnectionStateChanged(new BctConnectionState(bctConnectionState.getConnected(), bes3Adapter));
       }
    }

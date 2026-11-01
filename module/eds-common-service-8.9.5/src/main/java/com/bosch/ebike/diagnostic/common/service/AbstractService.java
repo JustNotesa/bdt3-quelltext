@@ -199,7 +199,6 @@ public abstract class AbstractService implements IService {
    public final void init() {
       label37: {
          synchronized (this) {
-            int $i$a$$synchronized$AbstractService$init$1 = 0;
             if (!this.initCalled) {
                this.initCalled = true;
                Unit var5 = Unit.INSTANCE;
@@ -227,7 +226,6 @@ public abstract class AbstractService implements IService {
    @NotNull
    protected final <T> Either<ErrorResult, T> safe(@NotNull Function0<? extends Either<ErrorResult, T>> actual) {
       Intrinsics.checkNotNullParameter(actual, "actual");
-      int $i$f$safe = 0;
 
       Either var3;
       try {
@@ -253,13 +251,10 @@ public abstract class AbstractService implements IService {
    @NotNull
    protected final <T> Either<ErrorResult, T> safeWrap(@NotNull Function0<? extends T> actual) {
       Intrinsics.checkNotNullParameter(actual, "actual");
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var6;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1 = 0;
          Either var11 = Either.right(actual.invoke());
          Intrinsics.checkNotNullExpressionValue(var11, "right(actual())");
          var6 = var11;
@@ -284,7 +279,6 @@ public abstract class AbstractService implements IService {
    protected final <T> Pair<T, T> getUpdateAndGet(@NotNull MutableStateFlow<T> $this$getUpdateAndGet, @NotNull Function1<? super T, ? extends T> function) {
       Intrinsics.checkNotNullParameter($this$getUpdateAndGet, "<this>");
       Intrinsics.checkNotNullParameter(function, "function");
-      int $i$f$getUpdateAndGet = 0;
 
       Object prevValue;
       Object nextValue;
@@ -389,21 +383,17 @@ public abstract class AbstractService implements IService {
             case 0:
                ResultKt.throwOnFailure($result);
                Iterable $this$map$iv = this.this$0.getDependencies();
-               int $i$f$map = 0;
                Iterable $this$unsafeTransform$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$unsafeTransform$iv$iv) {
                   IService $i$a$$foldRight$AbstractService$init$2$2 = (IService)item$iv$iv;
                   Collection var11 = destination$iv$iv;
-                  int $i$a$$map$AbstractService$init$2$1 = 0;
                   var11.add($i$a$$foldRight$AbstractService$init$2$2.isInitialized());
                }
 
                List $this$foldRight$iv = (List)destination$iv$iv;
                Object initial$iv = FlowKt.<Boolean>flowOf(Boxing.boxBoolean(true));
-               int $i$f$foldRight = 0;
                Object accumulator$iv = initial$iv;
                if (!$this$foldRight$iv.isEmpty()) {
                   ListIterator iterator$iv = $this$foldRight$iv.listIterator($this$foldRight$iv.size());
@@ -521,14 +511,10 @@ public abstract class AbstractService implements IService {
          public final Object emit(boolean it, @NotNull Continuation<? super Unit> $completion) {
             AbstractService this_$iv$iv = this.this$0;
             AbstractService var4 = this.this$0;
-            int $i$f$safeWrap = 0;
-            int $i$f$safe = 0;
 
             Either var10;
             try {
                if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-               int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-               int $i$a$$safeWrap$AbstractService$init$2$4$1 = 0;
                var4.doInit();
                AbstractService.access$get_isInitialized$p(var4).setValue(Boxing.boxBoolean(true));
                AbstractService.Companion.getLOGGER().info("{} init done", Reflection.getOrCreateKotlinClass(var4.getClass()).getSimpleName());
@@ -563,14 +549,12 @@ public abstract class AbstractService implements IService {
             Intrinsics.checkNotNullParameter(this$0, "this$0");
             EitherUtils.log(AbstractService.Companion.getLOGGER(), e, Reflection.getOrCreateKotlinClass(this$0.getClass()).getSimpleName() + " init error");
             MutableStateFlow $this$update$iv = this$0.get_initializationErrors();
-            int $i$f$update = 0;
 
             Object prevValue$iv;
             Object nextValue$iv;
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = (List)prevValue$iv;
-               int $i$a$$update$AbstractService$init$2$4$2$1 = 0;
                Collection var10000 = (Collection)nextValue$iv;
                Intrinsics.checkNotNullExpressionValue(e, "e");
                nextValue$iv = CollectionsKt.plus(var10000, e);

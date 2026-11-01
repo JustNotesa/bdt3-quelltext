@@ -176,15 +176,12 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @Override
    public List<IbdUpdateComponentId> getConsideredComponents() {
       Iterable $this$map$iv = this.bikeInformation.getIdentificationData().keySet();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$IbdUpdateReleaseSetInfoBes3$consideredComponents$1 = 0;
          var10.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
       }
 

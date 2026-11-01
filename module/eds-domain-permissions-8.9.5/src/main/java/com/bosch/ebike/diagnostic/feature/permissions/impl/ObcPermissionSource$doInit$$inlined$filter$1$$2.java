@@ -56,9 +56,7 @@ public final class ObcPermissionSource$doInit$$inlined$filter$1$$2<T> implements
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$filter_u24lambda_u2d0 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$filter$1 = 0;
             boolean it = (Boolean)valuex;
-            int $i$a$$filter$ObcPermissionSource$doInit$1 = 0;
             if (it) {
                $continuation.label = 1;
                if ($this$filter_u24lambda_u2d0.emit(valuex, $continuation) == var5) {
@@ -68,7 +66,6 @@ public final class ObcPermissionSource$doInit$$inlined$filter$1$$2<T> implements
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$filter$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

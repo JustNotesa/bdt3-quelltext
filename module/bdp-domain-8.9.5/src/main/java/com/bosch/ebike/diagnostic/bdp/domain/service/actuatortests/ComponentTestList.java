@@ -61,16 +61,13 @@ public final class ComponentTestList {
    private static Map init$args(List<ComponentTest> testList) {
       Intrinsics.checkNotNullParameter(testList, "testList");
       Iterable $this$associateBy$iv = testList;
-      int $i$f$associateBy = 0;
       int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateBy$iv, 10)), 16);
       Iterable $this$associateByTo$iv$iv = $this$associateBy$iv;
       Map destination$iv$iv = new LinkedHashMap(capacity$iv);
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv : $this$associateByTo$iv$iv) {
          ComponentTest it = (ComponentTest)element$iv$iv;
          Map var13 = destination$iv$iv;
-         int $i$a$$associateBy$ComponentTestList$1 = 0;
          var13.put(it.getComponent(), element$iv$iv);
       }
 

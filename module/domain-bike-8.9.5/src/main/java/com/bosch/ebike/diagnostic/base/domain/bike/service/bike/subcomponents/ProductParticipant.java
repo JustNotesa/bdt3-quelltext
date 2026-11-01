@@ -642,7 +642,6 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       );
       dataPoint.subscribeWithCallback(subscriber);
       synchronized (this.subscriptions) {
-         int $i$a$$synchronized$ProductParticipant$subscribeViaMessagebus$1 = 0;
          boolean var9 = this.subscriptions.add(subscriber);
       }
    }
@@ -705,11 +704,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    public void shutdown() {
       super.shutdown();
       Iterable $this$forEach$iv = this.subscriptions;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          SubscribeCallback it = (SubscribeCallback)element$iv;
-         int $i$a$$forEach$ProductParticipant$shutdown$1 = 0;
          it.cancelSubscription();
       }
 
@@ -787,7 +784,6 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          .filter(x$0 -> ProductParticipant.onProductConnection$lambda$7(useCases, this, (ProductParticipant.MessageBusMapping)x$0))
          .collect(Collectors.toList());
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
-         int $i$a$$synchronized$ProductParticipant$onProductConnection$1 = 0;
          Set var10001 = this.bulkReadSinceLastConnect;
          Intrinsics.checkNotNullExpressionValue(this.bulkReadSinceLastConnect, "bulkReadSinceLastConnect");
          dpsToRead.removeAll(var10001);
@@ -796,15 +792,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          var10000.addAll(dpsToRead);
          Iterable element$iv = dpsToRead;
          Set mapping = this.dataPointsInBulkReadQueue;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = element$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(element$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ProductParticipant.MessageBusMapping p0 = (ProductParticipant.MessageBusMapping)item$iv$iv;
             Collection var15 = destination$iv$iv;
-            int $i$a$$map$ProductParticipant$onProductConnection$1$1 = 0;
             var15.add(p0.getBdpDataPoint());
          }
 
@@ -817,11 +810,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
 
       Iterable $this$forEach$iv = dpsToRead;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ProductParticipant.MessageBusMapping mapping = (ProductParticipant.MessageBusMapping)element$iv;
-         int $i$a$$forEach$ProductParticipant$onProductConnection$2 = 0;
          Intrinsics.checkNotNullExpressionValue(mapping, "mapping");
          this.readOwnBikeDataPoint(false, mapping);
       }
@@ -884,7 +875,6 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    protected final void addDataPointToBulkReadQueue(@NotNull DataPoint<?> dp) {
       Intrinsics.checkNotNullParameter(dp, "dp");
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
-         int $i$a$$synchronized$ProductParticipant$addDataPointToBulkReadQueue$1 = 0;
          this.dataPointsInBulkReadQueue.add(dp);
          if (Intrinsics.areEqual(this.readOwn(this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()), true)) {
             this.update(this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut(), false);
@@ -898,7 +888,6 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    protected final void removeDataPointFromBulkReadQueue(@NotNull DataPoint<?> dp) {
       Intrinsics.checkNotNullParameter(dp, "dp");
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
-         int $i$a$$synchronized$ProductParticipant$removeDataPointFromBulkReadQueue$1 = 0;
          boolean removed = this.dataPointsInBulkReadQueue.remove(dp);
          if (removed && this.dataPointsInBulkReadQueue.isEmpty()) {
             this.update(this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut(), this.calculateComponentConnectedAndReadOut());
@@ -938,7 +927,6 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    // $VF: Extended synchronized range to monitorexit
    protected void onConnectionLoss() {
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
-         int $i$a$$synchronized$ProductParticipant$onConnectionLoss$1 = 0;
          this.bulkReadSinceLastConnect.clear();
          Unit var9 = Unit.INSTANCE;
       }
@@ -949,11 +937,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          .collect(Collectors.toList());
       Intrinsics.checkNotNullExpressionValue(var10000, "dataPointsForClearOnConn\u2026lect(Collectors.toList())");
       Iterable $this$forEach$iv = (Iterable)var10000;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          SilentUpdateMessage it = (SilentUpdateMessage)element$iv;
-         int $i$a$$forEach$ProductParticipant$onConnectionLoss$3 = 0;
          Intrinsics.checkNotNullExpressionValue(it, "it");
          this.publishSilencedUpdate(it);
       }

@@ -155,7 +155,6 @@ public final class CacheApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$clearCacheRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$CacheApi$clearCacheRequestConfig$localVariableQuery$1 = 0;
       if (tags != null) {
          $this$clearCacheRequestConfig_u24lambda_u2d0.put("tags", CollectionsKt.listOf(tags.toString()));
       }

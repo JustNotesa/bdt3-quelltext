@@ -218,10 +218,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
    @Override
    protected void doInit() {
       Flow $this$map$iv = FlowKt.onEach(this.getStatusInfoFlow(), new BctOperationStateHandler.doInit$1(this, null));
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.distinctUntilChanged(new BctOperationStateHandler$doInit$$inlined$map$1($this$unsafeTransform$iv$iv)),

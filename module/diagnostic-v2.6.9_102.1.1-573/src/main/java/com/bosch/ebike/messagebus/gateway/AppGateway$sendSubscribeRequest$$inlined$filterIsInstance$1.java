@@ -31,17 +31,16 @@ import org.jetbrains.annotations.Nullable;
 public final class AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1 implements Flow<Object> {
    final Flow $this_unsafeTransform$inlined;
 
-   public AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1(Flow var1) {
-      this.$this_unsafeTransform$inlined = var1;
+   public AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1(Flow flow) {
+      this.$this_unsafeTransform$inlined = flow;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1$$2($this$unsafeTransform_u24lambda_u2d0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

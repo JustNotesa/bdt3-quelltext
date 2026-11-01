@@ -211,7 +211,6 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
    ) {
       DealerInformation var10000;
       if (userInputDealerData != null) {
-         int $i$a$$let$CustomerReportModel$addLatestReportToServiceBook$dealerInfo$1 = 0;
          var10000 = new DealerInformation(userInputDealerData.getName(), userInputDealerData.getStreet(), userInputDealerData.getCity());
       } else {
          var10000 = null;

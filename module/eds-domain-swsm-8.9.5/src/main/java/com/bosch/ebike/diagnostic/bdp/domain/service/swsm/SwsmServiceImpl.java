@@ -131,16 +131,12 @@ public class SwsmServiceImpl extends AbstractService implements SwsmService {
    @Override
    public Either<ErrorResult, ValidationResult> validateCertificate() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var10;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          boolean var16;
          label27: {
-            int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-            int $i$a$$safeWrap$SwsmServiceImpl$validateCertificate$1 = 0;
             Either certificateChainValidationResult = this.swsmDriver.validateChain();
             LOGGER.info("chain validation result of SwSM: {}", certificateChainValidationResult);
             Either certificateSignatureValidationResult = this.swsmDriver.verifySignature();

@@ -112,28 +112,22 @@ public class PermissionsService extends AbstractService {
    @Override
    protected void doInit() {
       Iterable $this$map$iv = this.sources;
-      int $i$f$map = 0;
       Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$map$iv) {
          PermissionSource it = (PermissionSource)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$PermissionsService$doInit$1 = 0;
          var10.add(it.getCurrentPermissions());
       }
 
       $this$map$iv = (Iterable)destination$iv$iv;
-      $i$f$map = 0;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
-      int $i$f$toTypedArray = 0;
       Object[] var10000 = $this$toTypedArray$iv$iv.toArray(new Flow[0]);
       if (var10000 == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
 
       Flow[] flowArray$iv = (Flow[])var10000;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(new PermissionsService$doInit$$inlined$combine$1(flowArray$iv), new PermissionsService.doInit$3(this, null)), this.getScope()
       );
@@ -148,10 +142,7 @@ public class PermissionsService extends AbstractService {
    public Flow<Boolean> hasPermission(@NotNull Permission p) {
       Intrinsics.checkNotNullParameter(p, "p");
       Flow $this$map$iv = this.currentPermissions;
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new PermissionsService$hasPermission$$inlined$map$1($this$unsafeTransform$iv$iv, p);
    }
 

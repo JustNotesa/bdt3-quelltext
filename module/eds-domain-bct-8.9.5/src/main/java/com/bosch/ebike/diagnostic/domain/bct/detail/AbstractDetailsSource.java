@@ -70,10 +70,7 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
          )
       );
       Function1 var2 = this.getDetailsMapper();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new AbstractDetailsSource$getDetailsFlow$$inlined$map$1($this$unsafeTransform$iv$iv, var2);
    }
 

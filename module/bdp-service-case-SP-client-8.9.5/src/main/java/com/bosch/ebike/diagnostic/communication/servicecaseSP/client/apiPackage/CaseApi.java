@@ -352,7 +352,6 @@ public final class CaseApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findCaseRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$CaseApi$findCaseRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findCaseRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -378,7 +377,6 @@ public final class CaseApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/json");
       String var14 = userAgent;
       String $this$findCaseRequestConfig_u24lambda_u2d1 = var14;
-      int $i$a$$apply$CaseApi$findCaseRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$findCaseRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var15 = RequestMethod.GET;
       return new RequestConfig<>(var15, "/resource/case", localVariableHeaders, localVariableQuery, localVariableBody);
@@ -455,7 +453,6 @@ public final class CaseApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getCaseByIdRequestConfig_u24lambda_u2d2 = localVariableHeaders;
-      int $i$a$$apply$CaseApi$getCaseByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getCaseByIdRequestConfig_u24lambda_u2d2.put("populate", CollectionsKt.listOf(populate.toString()));
       }
@@ -537,7 +534,6 @@ public final class CaseApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getCreateCaseFormStateRequestConfig_u24lambda_u2d3 = localVariableHeaders;
-      int $i$a$$apply$CaseApi$getCreateCaseFormStateRequestConfig$localVariableQuery$1 = 0;
       $this$getCreateCaseFormStateRequestConfig_u24lambda_u2d3.put("transactionId", CollectionsKt.listOf(transactionId.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
@@ -627,7 +623,6 @@ public final class CaseApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var7 = userAgent;
       String $this$updateCaseRequestConfig_u24lambda_u2d4 = var7;
-      int $i$a$$apply$CaseApi$updateCaseRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$updateCaseRequestConfig_u24lambda_u2d4.toString());
       RequestMethod var10 = RequestMethod.PATCH;
       $this$updateCaseRequestConfig_u24lambda_u2d4 = KotlinBruecke.StringsKt_replace$default("/resource/case/{id}", "{id}", String.valueOf(id), false, 4, null);

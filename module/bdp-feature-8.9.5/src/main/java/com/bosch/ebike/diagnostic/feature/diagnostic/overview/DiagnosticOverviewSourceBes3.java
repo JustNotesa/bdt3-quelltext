@@ -172,7 +172,6 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       this.productNameService = productNameService;
       this.releaseSetService = releaseSetService;
       Flow $this$flatMapLatest$iv = this.bes3Bike.getConfiguredComponents();
-      int $i$f$flatMapLatest = 0;
       this.configuredComponents = FlowKt.transformLatest($this$flatMapLatest$iv, new DiagnosticOverviewSourceBes3$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -366,7 +365,6 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          boolean var6 = var10002;
          TYPE_VARIANT var5 = var10001;
          Diagnosable var4 = var10000;
-         int $i$a$$let$DiagnosticOverviewSourceBes3$createBleDevice$2 = 0;
          String var8 = this.bus.read(((BoschBleDevice)comp).getDataPoints().getProductCode());
          var10000 = var4;
          var10001 = var5;
@@ -634,7 +632,6 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             Intrinsics.checkNotNullExpressionValue(ibdUpdateInfos, "ibdUpdateInfos");
             var $this$any$iv = ibdUpdateInfos;
             Component var3 = this.$component;
-            int $i$f$any = 0;
             boolean var13;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
                var13 = false;
@@ -649,7 +646,6 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
 
                   Object element$iv = var5.next();
                   IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfo)element$iv;
-                  int $i$a$$any$DiagnosticOverviewSourceBes3$Companion$isUpdateAvailable$1$1 = 0;
                   Either var10000 = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
                   Either var12 = var10000.andThen(
                      (java.util.function.Function)new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(isUpdateAvailable$1.$1$1.INSTANCE)
@@ -885,15 +881,12 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                Either releaseSetInfo = (Either)this.L$0;
                Iterable $this$map$iv = this.$diagnosables;
                DiagnosticOverviewSourceBes3 var4 = this.this$0;
-               int $i$f$map = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   Diagnosable it = (Diagnosable)item$iv$iv;
                   Collection var13 = destination$iv$iv;
-                  int $i$a$$map$DiagnosticOverviewSourceBes3$configuredComponents$1$2$1 = 0;
                   var13.add(var4.toDiagnosticComponent(it, releaseSetInfo));
                }
 

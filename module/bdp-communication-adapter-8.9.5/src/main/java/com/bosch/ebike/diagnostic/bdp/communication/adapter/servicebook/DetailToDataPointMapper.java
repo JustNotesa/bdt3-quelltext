@@ -102,16 +102,13 @@ public final class DetailToDataPointMapper {
    public DetailToDataPointMapper() {
       Map $this$map$iv = diagnosticDetailIdToDataPointName;
       DetailToDataPointMapper var10 = this;
-      int $i$f$map = 0;
       Map $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList($this$map$iv.size());
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv0 : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv0;
          Entry it = item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$DetailToDataPointMapper$dataPointNameToDiagnosticDetailId$1 = 0;
          var11.add(new Pair<>(it.getValue(), it.getKey()));
       }
 

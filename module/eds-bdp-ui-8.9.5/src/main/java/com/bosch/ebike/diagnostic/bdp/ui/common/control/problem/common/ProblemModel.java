@@ -171,7 +171,6 @@ public final class ProblemModel extends BdModel {
       );
       if (this.bes3Component != null) {
          Component it = this.bes3Component;
-         int $i$a$$let$ProblemModel$startSubscriptions$2 = 0;
          UiParticipantMixin var10000 = this.mixin;
          Component var10001 = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);
@@ -180,7 +179,6 @@ public final class ProblemModel extends BdModel {
 
       if (this.bes2Component != null) {
          Bes2Component it = this.bes2Component;
-         int $i$a$$let$ProblemModel$startSubscriptions$3 = 0;
          Bes2BikeInformationService var5 = this.bes2BikeInformationService;
          Bes2Component var6 = this.bes2Component;
          Intrinsics.checkNotNull(this.bes2Component);
@@ -196,7 +194,6 @@ public final class ProblemModel extends BdModel {
       super.stopSubscriptions();
       if (this.bes3Component != null) {
          Component it = this.bes3Component;
-         int $i$a$$let$ProblemModel$stopSubscriptions$1 = 0;
          UiParticipantMixin var10000 = this.mixin;
          Component var10001 = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);

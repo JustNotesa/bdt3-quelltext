@@ -56,10 +56,7 @@ public final class ServiceInspectionSourceBes3$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             List itx = (List)it;
-            int $i$a$$flatMapLatest$ServiceInspectionSourceBes3$connectedComponents$2 = 0;
-            int $i$f$combine = 0;
             Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(itx);
-            int $i$f$toTypedArray = 0;
             Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
             Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
             if (var10000 == null) {
@@ -67,7 +64,6 @@ public final class ServiceInspectionSourceBes3$special$$inlined$flatMapLatest$1
             }
 
             Flow[] flowArray$iv = (Flow[])var10000;
-            int $i$f$unsafeFlow = 0;
             Flow var10001 = new ServiceInspectionSourceBes3$_get_connectedComponents_$lambda$2$$inlined$combine$1(flowArray$iv);
             Continuation var10002 = this;
             this.label = 1;

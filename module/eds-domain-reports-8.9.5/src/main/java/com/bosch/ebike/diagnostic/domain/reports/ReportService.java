@@ -139,18 +139,11 @@ public final class ReportService {
 
    private final Flow<ReportData> getGenericReportFlow(ReportContentDefinition content) {
       Flow filteredSystemDetailsFlow = this.overview.getConfiguredComponents();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = filteredSystemDetailsFlow;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       filteredSystemDetailsFlow = new ReportService$getGenericReportFlow$$inlined$map$1($this$unsafeTransform$iv$iv, this, content);
-      $i$f$map = 0;
       Flow filteredComponentsFlow = FlowKt.transformLatest(filteredSystemDetailsFlow, new ReportService$getGenericReportFlow$$inlined$flatMapLatest$1(null));
       Flow $this$map$iv = this.systemDetails.getSystemDetailsFlow();
-      int $i$f$mapx = 0;
       Flow $this$unsafeTransform$iv$ivx = $this$map$iv;
-      $i$f$unsafeFlow = 0;
-      int $i$f$unsafeFlowx = 0;
       filteredSystemDetailsFlow = FlowKt.distinctUntilChanged(
          new ReportService$getGenericReportFlow$$inlined$map$2($this$unsafeTransform$iv$ivx, this, content)
       );
@@ -186,24 +179,18 @@ public final class ReportService {
       Intrinsics.checkNotNullExpressionValue(var10001, "component.type.type");
       Set idFilterSet = content.getComponentContentIds(var10001);
       Flow $this$map$iv = this.details.getDetailsFlow(component);
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new ReportService$getFilteredComponentFlow$$inlined$map$1($this$unsafeTransform$iv$iv, component, this, idFilterSet);
    }
 
    private final List<DiagnosticDetailsGroup> getFilteredDetailsGroups(List<DiagnosticDetailsGroup> groups, Set<? extends DiagnosticDetailId<?>> idFilterSet) {
       Iterable $this$map$iv = groups;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          DiagnosticDetailsGroup it = (DiagnosticDetailsGroup)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$ReportService$getFilteredDetailsGroups$1 = 0;
          var12.add(new DiagnosticDetailsGroup(it.getType(), this.getFilteredDetailsList(it.getDetails(), idFilterSet)));
       }
 
@@ -212,14 +199,11 @@ public final class ReportService {
 
    private final List<DiagnosticDetail<?>> getFilteredDetailsList(List<? extends DiagnosticDetail<?>> details, Set<? extends DiagnosticDetailId<?>> ids) {
       Iterable $this$filter$iv = details;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          DiagnosticDetail it = (DiagnosticDetail)element$iv$iv;
-         int $i$a$$filter$ReportService$getFilteredDetailsList$1 = 0;
          if (ids.contains(it.getDetail())) {
             destination$iv$iv.add(element$iv$iv);
          }

@@ -280,7 +280,6 @@ public final class CertificateRenewalModel extends BdModel {
 
          try {
             UpdateableSecurityModule itx = (UpdateableSecurityModule)var2;
-            int $i$a$$use$CertificateRenewalModel$updateHsm$1$result$1$1 = 0;
             SmUpdateService var10000 = CertificateRenewalModel.access$getSmUpdateService$p(this$0);
             Intrinsics.checkNotNullExpressionValue(itx, "it");
             return var10000.updateHsm(itx);

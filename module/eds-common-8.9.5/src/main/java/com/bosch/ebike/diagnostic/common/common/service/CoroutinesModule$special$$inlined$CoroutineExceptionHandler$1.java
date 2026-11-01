@@ -33,7 +33,6 @@ public final class CoroutinesModule$special$$inlined$CoroutineExceptionHandler$1
    public void handleException(@NotNull CoroutineContext context, @NotNull Throwable exception) {
       Throwable e = exception;
       CoroutineContext c = context;
-      int $i$a$$CoroutineExceptionHandler$CoroutinesModule$Companion$coroutineExceptionHandler$1 = 0;
       CoroutinesModule.access$getLOGGER$cp().error("Error in coroutine: {}", c, e);
    }
 }

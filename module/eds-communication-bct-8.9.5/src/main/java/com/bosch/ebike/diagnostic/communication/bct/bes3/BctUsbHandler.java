@@ -115,12 +115,10 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
    public void doShutdown() {
       this.connectionStateListener.clear();
       Map $this$forEach$iv = this.simpleProtocolWinUsbAdapters;
-      int $i$f$forEach = 0;
 
       for (Object element$iv0 : $this$forEach$iv.entrySet()) {
          Entry element$iv = (Entry)element$iv0;
          Entry adapter = element$iv;
-         int $i$a$$forEach$BctUsbHandler$doShutdown$1 = 0;
          ((SimpleProtocolWinUsbAdapter)adapter.getValue()).closeUsbDevice();
       }
    }
@@ -152,11 +150,9 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
    private final void updateConnectionStateListeners(UsbEventData usbEvent) {
       Iterable $this$forEach$iv = this.connectionStateListener;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Bes3BctConnectionStateListener listener = (Bes3BctConnectionStateListener)element$iv;
-         int $i$a$$forEach$BctUsbHandler$updateConnectionStateListeners$1 = 0;
          boolean var10003 = usbEvent.getEventType().getValue();
          String var10004 = usbEvent.getUsbDevice().getDevicePath();
          Intrinsics.checkNotNullExpressionValue(var10004, "usbEvent.usbDevice.devicePath");

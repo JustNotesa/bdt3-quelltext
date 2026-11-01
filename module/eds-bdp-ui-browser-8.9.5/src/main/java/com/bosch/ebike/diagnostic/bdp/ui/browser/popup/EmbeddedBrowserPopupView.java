@@ -85,7 +85,6 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
          ObservableList var21 = Stage.getWindows();
          Intrinsics.checkNotNullExpressionValue(var21, "getWindows()");
          Iterable $this$maxBy$iv = var21;
-         int $i$f$maxByOrThrow = 0;
          Iterator iterator$iv = $this$maxBy$iv.iterator();
          if (!iterator$iv.hasNext()) {
             throw new NoSuchElementException();
@@ -97,13 +96,11 @@ public final class EmbeddedBrowserPopupView extends BdSimplePopupViewBase<Embedd
             var22 = maxElem$iv;
          } else {
             Window it = (Window)maxElem$iv;
-            int $i$a$$maxByOrThrow$EmbeddedBrowserPopupView$extend$maxHeightWindow$1 = 0;
             double maxValue$iv = it.getHeight();
 
             do {
                Object e$iv = iterator$iv.next();
                Window itx = (Window)e$iv;
-               int $i$a$$maxByOrThrow$EmbeddedBrowserPopupView$extend$maxHeightWindow$1x = 0;
                double v$iv = itx.getHeight();
                if (Double.compare(maxValue$iv, v$iv) < 0) {
                   maxElem$iv = e$iv;

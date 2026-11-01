@@ -143,28 +143,27 @@ public class ApiClient {
       return var10000;
    }
 
-   // REKONSTRUIERT aus Bytecode: Kotlin-inline-Funktionen requestBody/responseBody/request (reified).
-   // Kotlin kopiert den Rumpf von request<I, T> (samt requestBody/responseBody) in jede API-Methode
-   // (...WithHttpInfo). Die Logik steht deshalb hier einmal als normale Methode executeRequest; die reified
-   // Typen kommen als Parameter (wie an den eingebetteten Stellen im Bytecode):
-   //   requestBodyType = typeOf<I?>()  -> Reflection.nullableTypeOf(I.class)   (Moshi-Adapter fuer toJson)
-   //   responseType    = typeOf<T?>()  -> Reflection.nullableTypeOf(T.class)   (Moshi-Adapter fuer fromJson)
-   //   responseClass   = T::class.java                                          (Pruefung T == File)
-   // null steht fuer den Platzhalter der nicht-inline-Fassung: dort ruft der Bytecode an genau diesen Stellen
-   // Intrinsics.reifiedOperationMarker auf (wirft UnsupportedOperationException) - so auch hier.
-   // Kotlin kennt keine geprueften Ausnahmen; IOException u. a. werden unveraendert weitergeworfen (sneakyThrow).
+   // REKONSTRUIERT: Die Kotlin-Funktion `protected inline fun <reified I, reified T> request(requestConfig)` wird vom
+   // Kotlin-Compiler in jede API-Methode (…WithHttpInfo) eingebettet. Diese Methode ist derselbe Ablauf als normale
+   // Java-Methode; die reified Typen kommen als Parameter:
+   //   requestBodyType – KType von I (Moshi-Adapter für toJson des Request-Bodys)
+   //   responseType    – KType von T (Moshi-Adapter für fromJson der Antwort)
+   //   responseClass   – T::class.java (Vergleich mit File::class.java: Antwort als Temp-Datei)
+   // Ablauf und Aufrufreihenfolge entsprechen dem eingebetteten Bytecode der …WithHttpInfo-Methoden.
    @NotNull
    protected final <I, T> ApiInfrastructureResponse<T> executeRequest(
       @NotNull RequestConfig<I> requestConfig, @Nullable KType requestBodyType, @Nullable KType responseType, @Nullable Class<?> responseClass
    ) {
       try {
-         return this.executeRequest0(requestConfig, requestBodyType, responseType, responseClass);
+         return this.requestImpl(requestConfig, requestBodyType, responseType, responseClass, false);
       } catch (IOException e) {
          throw ApiClient.<RuntimeException>sneakyThrow(e);
       }
    }
 
-   private <I, T> ApiInfrastructureResponse<T> executeRequest0(RequestConfig<I> requestConfig, KType requestBodyType, KType responseType, Class<?> responseClass) throws IOException {
+   private <I, T> ApiInfrastructureResponse<T> requestImpl(
+      RequestConfig<I> requestConfig, KType requestBodyType, KType responseType, Class<?> responseClass, boolean reified
+   ) throws IOException {
       HttpUrl var10000 = HttpUrl.Companion.parse(this.getBaseUrl());
       if (var10000 == null) {
          throw new IllegalStateException("baseUrl is invalid.");
@@ -223,7 +222,7 @@ public class ApiClient {
       okhttp3.Request.Builder requestBuilder;
       switch (ApiClient.WhenMappings.$EnumSwitchMapping$0[requestConfig.getMethod().ordinal()]) {
          case 1:
-            requestBuilder = new okhttp3.Request.Builder().url(url).delete(this.requestBody0(requestConfig.getBody(), contentType, requestBodyType, "I?"));
+            requestBuilder = new okhttp3.Request.Builder().url(url).delete(this.requestBodyImpl(requestConfig.getBody(), contentType, requestBodyType, reified));
             break;
          case 2:
             requestBuilder = new okhttp3.Request.Builder().url(url);
@@ -232,13 +231,13 @@ public class ApiClient {
             requestBuilder = new okhttp3.Request.Builder().url(url).head();
             break;
          case 4:
-            requestBuilder = new okhttp3.Request.Builder().url(url).patch(this.requestBody0(requestConfig.getBody(), contentType, requestBodyType, "I?"));
+            requestBuilder = new okhttp3.Request.Builder().url(url).patch(this.requestBodyImpl(requestConfig.getBody(), contentType, requestBodyType, reified));
             break;
          case 5:
-            requestBuilder = new okhttp3.Request.Builder().url(url).put(this.requestBody0(requestConfig.getBody(), contentType, requestBodyType, "I?"));
+            requestBuilder = new okhttp3.Request.Builder().url(url).put(this.requestBodyImpl(requestConfig.getBody(), contentType, requestBodyType, reified));
             break;
          case 6:
-            requestBuilder = new okhttp3.Request.Builder().url(url).post(this.requestBody0(requestConfig.getBody(), contentType, requestBodyType, "I?"));
+            requestBuilder = new okhttp3.Request.Builder().url(url).post(this.requestBodyImpl(requestConfig.getBody(), contentType, requestBodyType, reified));
             break;
          case 7:
             requestBuilder = new okhttp3.Request.Builder().url(url).method("OPTIONS", null);
@@ -271,7 +270,7 @@ public class ApiClient {
       } else if (ResponseExtensionsKt.isInformational(response)) {
          result = new Informational(response.message(), response.code(), response.headers().toMultimap());
       } else if (response.isSuccessful()) {
-         result = new Success(this.responseBody0(response.body(), accept, responseType, responseClass, "T?"), response.code(), response.headers().toMultimap());
+         result = new Success(this.responseBodyImpl(response.body(), accept, responseType, responseClass, reified), response.code(), response.headers().toMultimap());
       } else if (ResponseExtensionsKt.isClientError(response)) {
          result = new ClientError(response.message(), bodyStringOrNull(response.body()), response.code(), response.headers().toMultimap());
       } else {
@@ -286,8 +285,10 @@ public class ApiClient {
       return body != null ? body.string() : null;
    }
 
-   // Rumpf von requestBody<T>(content, mediaType); type == null: Platzhalter (reifiedOperationMarker), s. o.
-   private RequestBody requestBody0(Object content, String mediaType, KType type, String reifiedName) {
+   // REKONSTRUIERT aus Bytecode: Rumpf der Kotlin-inline-Funktion requestBody<T> (reified). Der Typ T wird als
+   // KType übergeben (an der Aufrufstelle: Reflection.nullableTypeOf(...)). reified=true bildet den Rumpf der direkt
+   // aufrufbaren Fassung nach (Intrinsics.reifiedOperationMarker wirft an derselben Stelle wie im Original).
+   private RequestBody requestBodyImpl(Object content, String mediaType, KType contentType, boolean reified) {
       RequestBody var10000;
       if (content instanceof File) {
          var10000 = RequestBody.Companion.create((File)content, MediaType.Companion.parse(mediaType));
@@ -335,11 +336,11 @@ public class ApiClient {
 
          RequestBody.Companion var1 = RequestBody.Companion;
          Moshi moshi = Serializer.getMoshi();
-         if (type == null) {
-            Intrinsics.reifiedOperationMarker(6, reifiedName);
+         if (reified) {
+            Intrinsics.reifiedOperationMarker(6, "T");
          }
 
-         String json = _MoshiKotlinExtensionsKt.<Object>adapter(moshi, type).toJson(content);
+         String json = _MoshiKotlinExtensionsKt.<Object>adapter(moshi, contentType).toJson(content);
          Intrinsics.checkNotNullExpressionValue(json, "moshi.adapter<T>(kotlin.…eOf<T>()).toJson(content)");
          var10000 = var1.create(json, MediaType.Companion.parse(mediaType));
       }
@@ -347,20 +348,25 @@ public class ApiClient {
       return var10000;
    }
 
-   // Rumpf von responseBody<T>(body, mediaType); type/cls == null: Platzhalter (reifiedOperationMarker), s. o.
-   private Object responseBody0(ResponseBody body, String mediaType, KType type, Class<?> cls, String reifiedName) throws IOException {
+   // REKONSTRUIERT aus Bytecode: Rumpf der Kotlin-inline-Funktion responseBody<T> (reified). T wird als KType (für Moshi)
+   // und als Class (für die Prüfung T::class.java == File::class.java) übergeben.
+   private Object responseBodyImpl(ResponseBody body, String mediaType, KType type, Class<?> typeClass, boolean reified) throws IOException {
       if (body == null) {
          return null;
       }
 
-      if (cls == null) {
-         Intrinsics.reifiedOperationMarker(4, reifiedName);
+      if (reified) {
+         Intrinsics.reifiedOperationMarker(4, "T");
       }
 
-      if (Intrinsics.areEqual(cls, File.class)) {
+      if (Intrinsics.areEqual(typeClass, File.class)) {
          File f = Files.createTempFile("tmp.com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage", null).toFile();
          f.deleteOnExit();
          body.byteStream().transferTo(Files.newOutputStream(f.toPath()));
+         if (reified) {
+            Intrinsics.reifiedOperationMarker(1, "T");
+         }
+
          return f;
       }
 
@@ -376,8 +382,8 @@ public class ApiClient {
       }
 
       Moshi moshi = Serializer.getMoshi();
-      if (type == null) {
-         Intrinsics.reifiedOperationMarker(6, reifiedName);
+      if (reified) {
+         Intrinsics.reifiedOperationMarker(6, "T");
       }
 
       return _MoshiKotlinExtensionsKt.<Object>adapter(moshi, type).fromJson(bodyContent);
@@ -388,10 +394,10 @@ public class ApiClient {
       throw (E)e;
    }
 
-   // Nicht-inline-Fassung (reified Platzhalter, wie im Bytecode): wirft am Marker UnsupportedOperationException.
+   // Nicht-inline-Fassung (reified = true, wie im Bytecode): wirft am Marker UnsupportedOperationException.
    protected final <T> RequestBody requestBody(T content, String mediaType) {
       Intrinsics.checkNotNullParameter(mediaType, "mediaType");
-      return this.requestBody0(content, mediaType, null, "T");
+      return this.requestBodyImpl(content, mediaType, null, true);
    }
 
    public static RequestBody requestBody$default(ApiClient $this, Object content, String mediaType, int var3, Object var4) {
@@ -404,12 +410,12 @@ public class ApiClient {
       }
 
       Intrinsics.checkNotNullParameter(mediaType, "mediaType");
-      return $this.requestBody0(content, mediaType, null, "T");
+      return $this.requestBodyImpl(content, mediaType, null, true);
    }
 
    protected final <T> T responseBody(ResponseBody body, String mediaType) {
       try {
-         return (T)this.responseBody0(body, mediaType, null, null, "T");
+         return (T)this.responseBodyImpl(body, mediaType, null, null, true);
       } catch (IOException e) {
          throw ApiClient.<RuntimeException>sneakyThrow(e);
       }
@@ -425,7 +431,7 @@ public class ApiClient {
       }
 
       try {
-         return $this.responseBody0(body, mediaType, null, null, "T");
+         return $this.responseBodyImpl(body, mediaType, null, null, true);
       } catch (IOException e) {
          throw ApiClient.<RuntimeException>sneakyThrow(e);
       }
@@ -437,17 +443,20 @@ public class ApiClient {
       if (var2 == null || var2.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
-            int $i$a$$let$ApiClient$updateAuthParams$1 = 0;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
    }
 
-   // Nicht-inline-Fassung von request<I, T> (reified Platzhalter): gleicher Ablauf wie executeRequest, der Bytecode
+   // Nicht-inline-Fassung von request<I, T> (reified = true): gleicher Ablauf wie requestImpl, der Bytecode
    // ruft an den Typ-Stellen Intrinsics.reifiedOperationMarker auf (wirft) - daher Aufruf mit null-Typen.
    protected final <I, T> ApiInfrastructureResponse<T> request(RequestConfig<I> requestConfig) {
       Intrinsics.checkNotNullParameter(requestConfig, "requestConfig");
-      return this.executeRequest(requestConfig, null, null, null);
+      try {
+         return this.requestImpl(requestConfig, null, null, null, true);
+      } catch (IOException e) {
+         throw ApiClient.<RuntimeException>sneakyThrow(e);
+      }
    }
 
       @NotNull
@@ -467,7 +476,6 @@ public class ApiClient {
          )
          ? true
          : var2 instanceof Date) {
-         int $i$f$parseDateToQueryString = 0;
          var10000 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
          Intrinsics.checkNotNullExpressionValue(var10000, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
          var10000 = KotlinBruecke.StringsKt_replace$default(var10000, "\"", "", false, 4, null);
@@ -480,7 +488,6 @@ public class ApiClient {
 
    protected final <T> String parseDateToQueryString(T value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      int $i$f$parseDateToQueryString = 0;
       Moshi var10000 = Serializer.getMoshi();
       Intrinsics.reifiedOperationMarker(6, "T");
       String var3 = _MoshiKotlinExtensionsKt.<Object>adapter(var10000, null).toJson(value);

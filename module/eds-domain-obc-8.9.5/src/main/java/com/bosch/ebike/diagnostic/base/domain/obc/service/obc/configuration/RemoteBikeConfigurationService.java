@@ -386,11 +386,9 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
       if (version <= 4) {
          Map identifications = new LinkedHashMap();
          Iterable $this$forEach$iv = result.getPayload().getIdentificationDatas();
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             IdentificationData id = (IdentificationData)element$iv;
-            int $i$a$$forEach$RemoteBikeConfigurationService$validateIbdToOem$1 = 0;
             ComponentId componentId = Companion.productCodeToComponentId(id.getProductCode());
             if (!identifications.containsKey(componentId)) {
                identifications.put(componentId, id);
@@ -617,7 +615,6 @@ public class RemoteBikeConfigurationService extends HttpServiceLegacy {
 
       try {
          SecurityModuleDriver it = (SecurityModuleDriver)var3;
-         int $i$a$$use$RemoteBikeConfigurationService$oemUploadConfiguration$1$1 = 0;
          SecurityModuleProofUtil var10000 = this$0.smProofUtil;
          Intrinsics.checkNotNullExpressionValue(it, "it");
          Intrinsics.checkNotNullExpressionValue($updatedConfigurationHash, "updatedConfigurationHash");

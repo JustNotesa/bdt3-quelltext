@@ -21,5 +21,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface ReadableDataPointProvider<T> extends DataPointProvider<T> {
    @Nullable
-   Object getValue(@NotNull Continuation<? super T> var1);
+   Object getValue(@NotNull Continuation<? super T> $completion);
 }

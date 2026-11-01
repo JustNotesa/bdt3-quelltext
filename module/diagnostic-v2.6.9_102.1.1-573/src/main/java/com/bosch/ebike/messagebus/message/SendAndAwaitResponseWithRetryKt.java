@@ -80,7 +80,7 @@ public final class SendAndAwaitResponseWithRetryKt {
       // 5 = nach dem Rumpf (Bedingung prüfen, attempts erhöhen, Backoff abwarten).
       sendAndAwaitResponseWithRetry$1 $continuation;
       Object $result;
-      Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       RequestMessage request = null;
       Collection<Function2<ResponseMessage, Continuation<? super Unit>, Object>> callbacks = null;
       Function1<? super RequestMessage, Unit> send = null;
@@ -171,11 +171,11 @@ public final class SendAndAwaitResponseWithRetryKt {
                   $continuation.J$0 = timeout;
                   $continuation.I$0 = maxAttempts;
                   $continuation.label = 1;
-                  Object var15 = KotlinBruecke.TimeoutKt_withTimeout$KLykuaI(
+                  Object timeoutResult = KotlinBruecke.TimeoutKt_withTimeout$KLykuaI(
                      timeout, new sendAndAwaitResponseWithRetry$3(responseRef, callbacks, send, request, null), $continuation
                   );
-                  if (var15 == var14) {
-                     return var14;
+                  if (timeoutResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                } catch (TimeoutCancellationException e4) {
                   responseRef.element = request.createResponse(ResponseMessageStatusCode.TIMEOUT);
@@ -200,9 +200,9 @@ public final class SendAndAwaitResponseWithRetryKt {
                $continuation.J$0 = timeout;
                $continuation.I$0 = maxAttempts;
                $continuation.label = 2;
-               Object var13 = KotlinBruecke.DelayKt_delay$VtjQ1oo(backoff, $continuation);
-               if (var13 == var14) {
-                  return var14;
+               Object delayResult = KotlinBruecke.DelayKt_delay$VtjQ1oo(backoff, $continuation);
+               if (delayResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                state = 3;
                break;
@@ -490,17 +490,17 @@ public final class SendAndAwaitResponseWithRetryKt {
    }
 
    public static Object sendAndAwaitResponseWithRetry$45ZY6uE$default(
-      RequestMessage var0, Collection var1, boolean var2, long var3, int var5, Function1 var6, Continuation var7, int var8, Object var9
+      RequestMessage request, Collection callbacks, boolean retryOnTimeout, long timeout, int maxAttempts, Function1 send, Continuation continuation, int mask, Object marker
    ) {
-      if ((var8 & 4) != 0) {
-         var3 = DurationKt.toDuration(2, DurationUnit.SECONDS);
+      if ((mask & 4) != 0) {
+         timeout = DurationKt.toDuration(2, DurationUnit.SECONDS);
       }
 
-      if ((var8 & 8) != 0) {
-         var5 = 3;
+      if ((mask & 8) != 0) {
+         maxAttempts = 3;
       }
 
-      return sendAndAwaitResponseWithRetry$45ZY6uE(var0, var1, var2, var3, var5, var6, var7);
+      return sendAndAwaitResponseWithRetry$45ZY6uE(request, callbacks, retryOnTimeout, timeout, maxAttempts, send, continuation);
    }
 
    private static final boolean sendAndAwaitResponseWithRetry_45ZY6uE$shouldRetry(
@@ -605,55 +605,51 @@ public final class SendAndAwaitResponseWithRetryKt {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         ObjectRef<ResponseMessage> var12;
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         ObjectRef<ResponseMessage> responseRef;
+         Object response;
          switch (this.label) {
             case 0: {
                ResultKt.throwOnFailure($result);
-               Collection var2 = this.$callbacks;
-               Function1 var3 = this.$send;
-               RequestMessage var4 = this.$request;
-               var12 = this.$response;
-               int $i$f$suspendCancellableCoroutine = 0;
-               this.L$0 = var2;
-               this.L$1 = var3;
-               this.L$2 = var4;
-               this.L$3 = var12;
+               Collection callbacks = this.$callbacks;
+               Function1 send = this.$send;
+               RequestMessage request = this.$request;
+               responseRef = this.$response;
+               this.L$0 = callbacks;
+               this.L$1 = send;
+               this.L$2 = request;
+               this.L$3 = responseRef;
                this.label = 1;
                Continuation uCont$iv = this;
-               int $i$a$$suspendCoroutineUninterceptedOrReturn$CancellableContinuationKt$suspendCancellableCoroutine$2$iv = 0;
                CancellableContinuationImpl cancellable$iv = new CancellableContinuationImpl(IntrinsicsKt.intercepted(uCont$iv), 1);
                cancellable$iv.initCancellability();
                CancellableContinuation continuation = cancellable$iv;
-               int $i$a$$suspendCancellableCoroutine$SendAndAwaitResponseWithRetryKt$sendAndAwaitResponseWithRetry$3$1 = 0;
                ObjectRef<Function2<ResponseMessage, Continuation<? super Unit>, Object>> callback = new ObjectRef<>();
-               callback.element = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(var4, var2, callback, continuation, null);
-               var2.add(callback.element);
-               continuation.invokeOnCancellation(new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$2(var2, callback));
-               var3.invoke(var4);
-               var10000 = cancellable$iv.getResult();
-               if (var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               callback.element = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(request, callbacks, callback, continuation, null);
+               callbacks.add(callback.element);
+               continuation.invokeOnCancellation(new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$2(callbacks, callback));
+               send.invoke(request);
+               response = cancellable$iv.getResult();
+               if (response == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
                   DebugProbesKt.probeCoroutineSuspended((Continuation<?>)this);
                }
 
-               if (var10000 == var13) {
-                  return var13;
+               if (response == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             }
             case 1: {
-               int $i$f$suspendCancellableCoroutine = 0;
-               var12 = (ObjectRef<ResponseMessage>)this.L$3;
+               responseRef = (ObjectRef<ResponseMessage>)this.L$3;
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               response = $result;
                break;
             }
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         var12.element = (ResponseMessage)var10000;
+         responseRef.element = (ResponseMessage)response;
          return Unit.INSTANCE;
       }
 
@@ -709,13 +705,13 @@ public final class SendAndAwaitResponseWithRetryKt {
                   ResultKt.throwOnFailure($result);
                   ResponseMessage response = (ResponseMessage)this.L$0;
                   if (response.isResponseTo(this.$request)) {
-                     Collection var3 = this.$callbacks;
-                     Object var4 = this.$callback.element;
-                     TypeIntrinsics.asMutableCollection(var3).remove(var4);
+                     Collection callbacks = this.$callbacks;
+                     Object callbackElement = this.$callback.element;
+                     TypeIntrinsics.asMutableCollection(callbacks).remove(callbackElement);
 
                      try {
                         this.$continuation.resumeWith(KotlinBruecke.Result_constructor$impl(response));
-                     } catch (IllegalStateException var5) {
+                     } catch (IllegalStateException ignored) {
                      }
                   }
 
@@ -728,11 +724,11 @@ public final class SendAndAwaitResponseWithRetryKt {
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1 var3 = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(
+            SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1 newContinuation = new SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$3.$1$1(
                this.$request, this.$callbacks, this.$callback, this.$continuation, $completion
             );
-            var3.L$0 = value;
-            return var3;
+            newContinuation.L$0 = value;
+            return newContinuation;
          }
 
          @Nullable

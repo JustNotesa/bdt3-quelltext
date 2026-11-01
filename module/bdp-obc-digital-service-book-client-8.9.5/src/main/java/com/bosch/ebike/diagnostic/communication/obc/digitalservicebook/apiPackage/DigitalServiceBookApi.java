@@ -181,7 +181,6 @@ public final class DigitalServiceBookApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
       String var7 = userAgent;
       String $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0 = var7;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdDeleteRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var10 = RequestMethod.DELETE;
       $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
@@ -269,13 +268,11 @@ public final class DigitalServiceBookApi extends ApiClient {
       if (accept != null) {
          String var7 = accept;
          String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d1 = var7;
-         int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsGetRequestConfig$1 = 0;
          localVariableHeaders.put("Accept", $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d1.toString());
       }
 
       String var10 = userAgent;
       String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2 = var10;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsGetRequestConfig$2 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2.toString());
       RequestMethod var11 = RequestMethod.GET;
       $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2 = KotlinBruecke.StringsKt_replace$default(
@@ -369,7 +366,6 @@ public final class DigitalServiceBookApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
       String var7 = userAgent;
       String $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3 = var7;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3.toString());
       RequestMethod var10 = RequestMethod.POST;
       $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3 = KotlinBruecke.StringsKt_replace$default(
@@ -457,7 +453,6 @@ public final class DigitalServiceBookApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
       String var8 = userAgent;
       String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4 = var8;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4.toString());
       RequestMethod var11 = RequestMethod.DELETE;
       $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4 = KotlinBruecke.StringsKt_replace$default(
@@ -566,13 +561,11 @@ public final class DigitalServiceBookApi extends ApiClient {
       if (acceptLanguage != null) {
          String var8 = acceptLanguage;
          String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d5 = var8;
-         int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig$1 = 0;
          localVariableHeaders.put("Accept-Language", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d5.toString());
       }
 
       String var11 = userAgent;
       String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6 = var11;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig$2 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6.toString());
       RequestMethod var12 = RequestMethod.GET;
       $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6 = KotlinBruecke.StringsKt_replace$default(
@@ -661,7 +654,6 @@ public final class DigitalServiceBookApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
       String var6 = userAgent;
       String $this$serviceBooksUpdateBikeIdPostRequestConfig_u24lambda_u2d7 = var6;
-      int $i$a$$apply$DigitalServiceBookApi$serviceBooksUpdateBikeIdPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$serviceBooksUpdateBikeIdPostRequestConfig_u24lambda_u2d7.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/service-books/update-bike-id", localVariableHeaders, localVariableQuery, localVariableBody);

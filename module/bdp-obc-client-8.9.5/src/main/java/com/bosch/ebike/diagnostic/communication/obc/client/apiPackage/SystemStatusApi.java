@@ -158,7 +158,6 @@ public final class SystemStatusApi extends ApiClient {
       if (userAgent != null) {
          String var5 = userAgent;
          String $this$systemStatusGetRequestConfig_u24lambda_u2d0 = var5;
-         int $i$a$$apply$SystemStatusApi$systemStatusGetRequestConfig$1 = 0;
          localVariableHeaders.put("User-Agent", $this$systemStatusGetRequestConfig_u24lambda_u2d0.toString());
       }
 

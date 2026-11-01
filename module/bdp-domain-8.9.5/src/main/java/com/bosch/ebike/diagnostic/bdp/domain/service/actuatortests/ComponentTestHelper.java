@@ -83,11 +83,9 @@ public final class ComponentTestHelper {
             if (existingComponentTests != null) {
                List actuatorTests = new ArrayList();
                Iterable $this$forEach$iv = componentTest.getActuatorTests();
-               int $i$f$forEach = 0;
 
                for (Object element$iv : $this$forEach$iv) {
                   ActuatorTest it = (ActuatorTest)element$iv;
-                  int $i$a$$forEach$ComponentTestHelper$Companion$getNewComponentTests$1 = 0;
                   if (ComponentTestHelper.Companion.isNewActuatorTest(existingComponentTests, it)) {
                      actuatorTests.add(it);
                   }
@@ -118,36 +116,29 @@ public final class ComponentTestHelper {
          ArrayList oldTestList = new ArrayList(testsForCurrentComponents);
          ArrayList resultTestList = new ArrayList();
          Iterable $this$map$iv = newTestList;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTest it = (ComponentTest)item$iv$iv;
             Collection var19 = destination$iv$iv;
-            int $i$a$$map$ComponentTestHelper$Companion$mergeAddedTestsToCurrentList$componentsOfNewTests$1 = 0;
             var19.add(it.getComponent());
          }
 
          List componentsOfNewTests = (List)destination$iv$iv;
          $this$map$iv = oldTestList;
-         $i$f$map = 0;
 
          for (Object element$iv : $this$map$iv) {
             ComponentTest oldComponentTest = (ComponentTest)element$iv;
-            int $i$a$$forEach$ComponentTestHelper$Companion$mergeAddedTestsToCurrentList$1 = 0;
             if (!componentsOfNewTests.contains(oldComponentTest.getComponent())) {
                resultTestList.add(oldComponentTest);
             }
          }
 
          $this$map$iv = newTestList;
-         $i$f$map = 0;
 
          for (Object element$iv : $this$map$iv) {
             ComponentTest it = (ComponentTest)element$iv;
-            int $i$a$$forEach$ComponentTestHelper$Companion$mergeAddedTestsToCurrentList$2 = 0;
             Iterable var32 = oldTestList;
             Iterator var33 = var32.iterator();
 
@@ -160,7 +151,6 @@ public final class ComponentTestHelper {
 
                Object var34 = var33.next();
                ComponentTest oldComponentTest = (ComponentTest)var34;
-               int $i$a$$find$ComponentTestHelper$Companion$mergeAddedTestsToCurrentList$2$matchingOldComponentTest$1 = 0;
                if (Intrinsics.areEqual(oldComponentTest.getComponent(), it.getComponent())) {
                   var10000 = var34;
                   break;
@@ -187,16 +177,12 @@ public final class ComponentTestHelper {
          List oldActuatorTests = oldTest.getActuatorTests();
          List newActuatorTests = newTest.getActuatorTests();
          Iterable $this$filter$iv = newActuatorTests;
-         int $i$f$filter = 0;
          Iterable $this$filterTo$iv$iv = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             ActuatorTest newActuatorTest = (ActuatorTest)element$iv$iv;
-            int $i$a$$filter$ComponentTestHelper$Companion$mergeActuatorTestsOfComponentTests$newTestsToTake$1 = 0;
             var $this$none$iv = oldActuatorTests;
-            int $i$f$none = 0;
             boolean var10000;
             if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                var10000 = true;
@@ -211,7 +197,6 @@ public final class ComponentTestHelper {
 
                   Object element$iv = var18.next();
                   ActuatorTest oldActuatorTest = (ActuatorTest)element$iv;
-                  int $i$a$$none$ComponentTestHelper$Companion$mergeActuatorTestsOfComponentTests$newTestsToTake$1$1 = 0;
                   if (newActuatorTest.getId() == oldActuatorTest.getId() && Intrinsics.areEqual(newActuatorTest.getDeviceId(), oldActuatorTest.getDeviceId())) {
                      var10000 = false;
                      break;

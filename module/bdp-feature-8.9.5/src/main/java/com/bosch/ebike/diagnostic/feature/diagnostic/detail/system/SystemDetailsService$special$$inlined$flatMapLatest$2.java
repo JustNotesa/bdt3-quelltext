@@ -61,7 +61,6 @@ public final class SystemDetailsService$special$$inlined$flatMapLatest$2
                Object it = this.L$1;
                var5 = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               int $i$a$$flatMapLatest$SystemDetailsService$assistModes$1 = 0;
                SystemDetailsSource var10000 = SystemDetailsService.access$getImpl(this.this$0, itx);
                if (var10000 != null) {
                   var8 = var10000.getAssistModes();

@@ -43,16 +43,13 @@ public final class PreconditionsConverter {
       }
 
       Object[] $this$filter$iv = Precondition.values();
-      int $i$f$filter = 0;
       Object[] $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
       int var7 = 0;
 
       for (int var8 = $this$filterTo$iv$iv.length; var7 < var8; var7++) {
          Object element$iv$iv = $this$filterTo$iv$iv[var7];
          Precondition it = (Precondition)element$iv$iv;
-         int $i$a$$filter$PreconditionsConverter$fromMessageBusToMissingPreconditions$1 = 0;
          if (KotlinBruecke.UShort_constructor$impl((short)(preconditionsRegister & it.getMask$Mh2AYeg())) == KotlinBruecke.UShort_constructor$impl((short)0)) {
             destination$iv$iv.add(element$iv$iv);
          }

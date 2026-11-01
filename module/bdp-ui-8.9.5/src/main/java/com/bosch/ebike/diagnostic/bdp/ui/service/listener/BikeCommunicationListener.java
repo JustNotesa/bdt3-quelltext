@@ -111,16 +111,10 @@ public final class BikeCommunicationListener extends AbstractUiService {
    @Override
    protected void doInit() {
       Flow $this$map$iv = this.bikeCommunicationStateService.getCommunicationState();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       Flow openRequests = FlowKt.flowOn(new BikeCommunicationListener$doInit$$inlined$map$1($this$unsafeTransform$iv$iv), this.getDefault());
       Flow var9 = this.bikeCommunicationStateService.getCommunicationState();
-      int $i$f$mapx = 0;
       Flow $this$unsafeTransform$iv$ivx = var9;
-      $i$f$unsafeFlow = 0;
-      int $i$f$unsafeFlowx = 0;
       $this$map$iv = FlowKt.flowOn(
          FlowKt.distinctUntilChanged(
             new BikeCommunicationListener$doInit$$inlined$map$2($this$unsafeTransform$iv$ivx), BikeCommunicationListener.doInit$showPopup$2.INSTANCE

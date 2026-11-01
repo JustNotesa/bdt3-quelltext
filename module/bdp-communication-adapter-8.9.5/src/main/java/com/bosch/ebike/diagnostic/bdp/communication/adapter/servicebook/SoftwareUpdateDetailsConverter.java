@@ -174,15 +174,12 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       ServiceBookSwUpdateBikeUpdatedApplications var8 = this.buildObcApplications(entryDetails.getSoftwareUpdateResult());
       Iterable $this$map$iv = entryDetails.getSoftwareUpdateResult().getComponentUpdateDetails();
       Client var19 = var10000;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentSoftwareUpdateDetails c = (ComponentSoftwareUpdateDetails)item$iv$iv;
          Collection var20 = destination$iv$iv;
-         int $i$a$$map$SoftwareUpdateDetailsConverter$buildSoftwareUpdate$1 = 0;
          var20.add(this.toObcComponent(c));
       }
 
@@ -205,15 +202,12 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       ServiceBookApplicationUpdateDetails var3 = this.toObcApplication(updateResult.getGearShift());
       ServiceBookApplicationUpdateDetails var4 = this.toObcApplication(updateResult.getSpeedRegion());
       Iterable $this$map$iv = updateResult.getAssistModeUpdateDetails();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          AssistModeUpdateDetails it = (AssistModeUpdateDetails)item$iv$iv;
          Collection var15 = destination$iv$iv;
-         int $i$a$$map$SoftwareUpdateDetailsConverter$buildObcApplications$1 = 0;
          var15.add(this.toObcAppAssistMode(it));
       }
 
@@ -255,7 +249,6 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
    @Nullable
    public final BikeCategory toObcBikeCategory(@Nullable String bikeCategoryStr) {
       Object[] $this$firstOrNull$iv = BikeCategory.values();
-      int $i$f$firstOrNull = 0;
       int var4 = 0;
       int var5 = $this$firstOrNull$iv.length;
 
@@ -268,7 +261,6 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
 
          Object element$iv = $this$firstOrNull$iv[var4];
          BikeCategory it = (BikeCategory)element$iv;
-         int $i$a$$firstOrNull$SoftwareUpdateDetailsConverter$toObcBikeCategory$1 = 0;
          if (Intrinsics.areEqual(it.getValue(), bikeCategoryStr)) {
             var10000 = element$iv;
             break;
@@ -474,15 +466,12 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
             List var20 = var10000.getUpdatedComponents();
             if (var20 != null) {
                Iterable $this$map$iv = var20;
-               int $i$f$map = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   ServiceBookSwUpdateBikeUpdatedComponents it = (ServiceBookSwUpdateBikeUpdatedComponents)item$iv$iv;
                   Collection var19 = destination$iv$iv;
-                  int $i$a$$map$SoftwareUpdateDetailsConverter$toBdpComponentUpdate$1 = 0;
                   String var11 = it.getSerialNumber();
                   String var12 = it.getPartNumber();
                   ProductName var13 = this.toBdpProductName(it.getProductName());
@@ -515,15 +504,12 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
                List var13 = var12.getAssistModes();
                if (var13 != null) {
                   Iterable $this$map$iv = var13;
-                  int $i$f$map = 0;
                   Iterable $this$mapTo$iv$iv = $this$map$iv;
                   var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-                  int $i$f$mapTo = 0;
 
                   for (Object item$iv$iv : $this$mapTo$iv$iv) {
                      ServiceBookAssistModeUpdateDetails it = (ServiceBookAssistModeUpdateDetails)item$iv$iv;
                      Collection var11 = destination$iv$iv;
-                     int $i$a$$map$SoftwareUpdateDetailsConverter$toBdpAssistModes$1 = 0;
                      var11.add(new AssistModeUpdateDetails(it.getLongName(), it.getId(), this.toBdpVersion(it.getVersion()), it.isActive()));
                   }
 

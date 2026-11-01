@@ -49,7 +49,6 @@ public final class ServiceInspectionSourceBes3$toServiceInspectionComponent$lamb
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
       Object var10000 = this.$this_unsafeTransform$inlined
          .collect(
             new ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1$$2(

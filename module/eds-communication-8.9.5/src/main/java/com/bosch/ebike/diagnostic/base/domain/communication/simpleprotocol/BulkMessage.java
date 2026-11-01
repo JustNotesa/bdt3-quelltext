@@ -89,9 +89,9 @@ public class BulkMessage {
 
    @NotNull
    public final String payloadAsString() {
-      String var10000 = new String(this.payload, Charsets.UTF_8);
-      char[] var1 = new char[]{'\u0000'};
-      return StringsKt.trim(var10000, var1);
+      String payloadString = new String(this.payload, Charsets.UTF_8);
+      char[] trimChars = new char[]{'\u0000'};
+      return StringsKt.trim(payloadString, trimChars);
    }
 
    public final int payloadAsInt() {
@@ -109,26 +109,26 @@ public class BulkMessage {
 
    @NotNull
    public final byte[] bytes() {
-      int var1 = 0;
-      byte[] var2 = new byte[1];
+      int index = 0;
+      byte[] headerBytes = new byte[1];
 
-      while (var1 < 1) {
-         int var3 = var1;
-         var2[var3] = this.header;
-         var1++;
+      while (index < 1) {
+         int storeIndex = index;
+         headerBytes[storeIndex] = this.header;
+         index++;
       }
 
-      return ArraysKt.plus(var2, this.payload);
+      return ArraysKt.plus(headerBytes, this.payload);
    }
 
    @NotNull
    @Override
    public String toString() {
-      String var10000 = this.getClass().getSimpleName();
-      String var10001 = KotlinBruecke.UByte_toString$impl(this.header);
-      String var10002 = Arrays.toString(this.payload);
-      Intrinsics.checkNotNullExpressionValue(var10002, "toString(this)");
-      return var10000 + "(header=" + var10001 + ", payload=" + var10002 + ")";
+      String className = this.getClass().getSimpleName();
+      String headerText = KotlinBruecke.UByte_toString$impl(this.header);
+      String payloadText = Arrays.toString(this.payload);
+      Intrinsics.checkNotNullExpressionValue(payloadText, "toString(this)");
+      return className + "(header=" + headerText + ", payload=" + payloadText + ")";
    }
 
    @JvmStatic
@@ -168,7 +168,6 @@ public class BulkMessage {
       protected final byte generateHeader$Iymvxus(int commandId, boolean isError) {
          if (commandId <= 127 && commandId >= 0) {
             byte it = KotlinBruecke.UByte_constructor$impl((byte)commandId);
-            int $i$a$$let$BulkMessage$Companion$generateHeader$1 = 0;
             return isError ? ConversionsKt.setMSB$7apg3OU(it) : it;
          } else {
             throw new IllegalArgumentException("Only commands between 0 and 127 are allowed");

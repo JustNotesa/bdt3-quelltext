@@ -61,16 +61,12 @@ public final class DiagnosticOverviewSourceBes3$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             List diagnosables = (List)it;
-            int $i$a$$flatMapLatest$DiagnosticOverviewSourceBes3$configuredComponents$1 = 0;
             Iterable $this$flatMap$iv = diagnosables;
-            int $i$f$flatMap = 0;
             Iterable $this$flatMapTo$iv$iv = $this$flatMap$iv;
             var destination$iv$iv = new ArrayList();
-            int $i$f$flatMapTo = 0;
 
             for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
                Diagnosable c = (Diagnosable)element$iv$iv;
-               int $i$a$$flatMap$DiagnosticOverviewSourceBes3$configuredComponents$1$dpsToSubscribeTo$1 = 0;
                Iterable list$iv$iv = c instanceof Component
                   ? CollectionsKt.listOf(((Component)c).getDataPoints().getIssuesReadOut())
                   : CollectionsKt.emptyList();

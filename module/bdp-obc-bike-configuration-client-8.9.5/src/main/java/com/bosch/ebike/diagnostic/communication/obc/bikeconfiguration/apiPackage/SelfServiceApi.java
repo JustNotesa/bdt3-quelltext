@@ -164,7 +164,6 @@ public final class SelfServiceApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$datetimePostRequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$SelfServiceApi$datetimePostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$datetimePostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/datetime", localVariableHeaders, localVariableQuery, localVariableBody);

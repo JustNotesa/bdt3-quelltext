@@ -59,24 +59,24 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
       return $this.getAppGateway().sendWriteRequest$WPi__2c$MessageBus($this, value, timeout, maxAttempts, retryOnTimeout, $completion);
    }
 
-   static Object write$WPwdCS8$default(WritableDataPoint var0, Object var1, long var2, int var4, boolean var5, Continuation var6, int var7, Object var8) {
-      if (var8 != null) {
+   static Object write$WPwdCS8$default(WritableDataPoint this$0, Object value, long timeout, int maxAttempts, boolean retryOnTimeout, Continuation $completion, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: write-WPwdCS8");
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = AppGatewayKt.getDEFAULT_TIMEOUT();
+      if ((mask & 2) != 0) {
+         timeout = AppGatewayKt.getDEFAULT_TIMEOUT();
       }
 
-      if ((var7 & 4) != 0) {
-         var4 = 3;
+      if ((mask & 4) != 0) {
+         maxAttempts = 3;
       }
 
-      if ((var7 & 8) != 0) {
-         var5 = false;
+      if ((mask & 8) != 0) {
+         retryOnTimeout = false;
       }
 
-      return var0.write$WPwdCS8(var1, var2, var4, var5, var6);
+      return this$0.write$WPwdCS8(value, timeout, maxAttempts, retryOnTimeout, $completion);
    }
 
    // Kotlin kennt keine geprüften Ausnahmen: die MessageBusException wird unverändert (gleicher Typ,
@@ -117,29 +117,29 @@ public interface WritableDataPoint<T> extends DataPoint<T> {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object writeResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               WritableDataPoint var4 = this.this$0;
-               Object var10001 = this.$value;
-               Continuation var10005 = this;
+               WritableDataPoint writableDataPoint = this.this$0;
+               Object value = this.$value;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = WritableDataPoint.write$WPwdCS8$default(var4, var10001, 0L, 0, false, var10005, 14, null);
-               if (var10000 == var3) {
-                  return var3;
+               writeResult = WritableDataPoint.write$WPwdCS8$default(writableDataPoint, value, 0L, 0, false, continuation, 14, null);
+               if (writeResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               writeResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Result result = (Result)var10000;
+         Result result = (Result)writeResult;
          if (result instanceof Result.Success) {
             return ((Result.Success)result).getValue();
          } else if (result instanceof Result.Failure) {

@@ -78,20 +78,16 @@ public final class MessageBusConversionsKt {
       ByteString var10000 = $this$toUuid.getValue().getValue();
       Intrinsics.checkNotNullExpressionValue(var10000, "value.value");
       Iterable $this$map$iv = var10000;
-      int $i$f$map = 0;
       Iterable $i$a$$let$MessageBusConversionsKt$toUuid$2 = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $i$a$$let$MessageBusConversionsKt$toUuid$2) {
          Byte it = (Byte)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$MessageBusConversionsKt$toUuid$1 = 0;
          var10.add(it);
       }
 
       List it = (List)destination$iv$iv;
-      int $i$a$$let$MessageBusConversionsKt$toUuid$2x = 0;
       UUID var16;
       if (it.isEmpty()) {
          var16 = null;
@@ -112,20 +108,16 @@ public final class MessageBusConversionsKt {
       UUID var16;
       if (var10000 != null) {
          Iterable $this$map$iv = var10000;
-         int $i$f$map = 0;
          Iterable $i$a$$let$MessageBusConversionsKt$toUuid$4 = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $i$a$$let$MessageBusConversionsKt$toUuid$4) {
             Byte it = (Byte)item$iv$iv;
             Collection var10 = destination$iv$iv;
-            int $i$a$$map$MessageBusConversionsKt$toUuid$3 = 0;
             var10.add(it);
          }
 
          List it = (List)destination$iv$iv;
-         int $i$a$$let$MessageBusConversionsKt$toUuid$4x = 0;
          if (it.isEmpty()) {
             var16 = null;
          } else {

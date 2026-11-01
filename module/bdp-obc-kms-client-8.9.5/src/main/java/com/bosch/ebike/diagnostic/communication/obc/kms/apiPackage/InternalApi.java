@@ -191,7 +191,6 @@ public final class InternalApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$certificatesGetRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$InternalApi$certificatesGetRequestConfig$localVariableQuery$1 = 0;
       $this$certificatesGetRequestConfig_u24lambda_u2d0.put("ownerId", CollectionsKt.listOf(ownerId.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
@@ -263,7 +262,6 @@ public final class InternalApi extends ApiClient {
       File localVariableBody = body;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$decryptPostRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$InternalApi$decryptPostRequestConfig$localVariableQuery$1 = 0;
       $this$decryptPostRequestConfig_u24lambda_u2d1.put("product-code", CollectionsKt.listOf(productCode.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
@@ -408,7 +406,6 @@ public final class InternalApi extends ApiClient {
       File localVariableBody = body;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$encryptPostRequestConfig_u24lambda_u2d2 = localVariableHeaders;
-      int $i$a$$apply$InternalApi$encryptPostRequestConfig$localVariableQuery$1 = 0;
       $this$encryptPostRequestConfig_u24lambda_u2d2.put("product-code", CollectionsKt.listOf(productCode.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
@@ -635,7 +632,6 @@ public final class InternalApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$keyGetRequestConfig_u24lambda_u2d3 = localVariableHeaders;
-      int $i$a$$apply$InternalApi$keyGetRequestConfig$localVariableQuery$1 = 0;
       $this$keyGetRequestConfig_u24lambda_u2d3.put("device-type", CollectionsKt.listOf(deviceType.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
@@ -713,7 +709,6 @@ public final class InternalApi extends ApiClient {
       File localVariableBody = body;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$signPostRequestConfig_u24lambda_u2d4 = localVariableHeaders;
-      int $i$a$$apply$InternalApi$signPostRequestConfig$localVariableQuery$1 = 0;
       $this$signPostRequestConfig_u24lambda_u2d4.put("artifact-type", CollectionsKt.listOf(artifactType.toString()));
       if (productCode != null) {
          $this$signPostRequestConfig_u24lambda_u2d4.put("product-code", CollectionsKt.listOf(productCode.toString()));

@@ -231,7 +231,6 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       Flow var5 = FlowKt.flowCombine(
          service.getConnectedState(), service.getComponentConnectedAndReadOut(), new DiagnosticDetailsSourceBes2.getDetailsFlow$1(null)
       );
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest(var5, new DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(null, this, base));
    }
 
@@ -344,8 +343,6 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       return CollectionsKt.plus(CollectionsKt.plus(var9, var10), componentTypeIfNotIbd);
    }
 
-   // $VF: Could not properly define all variable types!
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getBuiManufactureInformation(Bes2DisplayInformationService service) {
       Bes2ComponentType var10000 = (Bes2ComponentType)service.getComponentType().getValue();
       List componentSpecificManufactureInformation = switch (var10000 == null
@@ -471,8 +468,6 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       return CollectionsKt.listOf(var2);
    }
 
-   // $VF: Could not properly define all variable types!
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final List<DiagnosticDetail<?>> getBuiComponentInformation(Bes2DisplayInformationService base) {
       Bes2ComponentType var10000 = (Bes2ComponentType)base.getComponentType().getValue();
       return switch (var10000 == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
@@ -504,7 +499,6 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       Triple var34;
       if (var33 != null) {
          Bes2AbsSpeedCounter it = var33;
-         int $i$a$$let$DiagnosticDetailsSourceBes2$getBasComponentInformation$1 = 0;
          short[] numberOfRearWheelLiftEventsDetail = it.getWscEvents$amswpOA();
          int var10 = KotlinBruecke.UInt_constructor$impl(0);
          int var11 = 0;

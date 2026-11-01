@@ -55,7 +55,6 @@ public final class Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$Bes3ProductNameService2$getProductNameImpl$1 = 0;
             ProductName var10001 = Bes3ProductNameService2.access$getProductNameValue(this.this$0, this.$adapter$inlined);
             Continuation var10002 = this;
             this.label = 1;

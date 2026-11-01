@@ -56,7 +56,6 @@ public final class Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             Semver itx = (Semver)it;
-            int $i$a$$flatMapLatest$Bes2BatteryInformationService$doInit$3 = 0;
             Flow var10001 = itx == null
                ? FlowKt.flowOf((Object)null)
                : (

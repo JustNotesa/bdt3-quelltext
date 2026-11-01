@@ -63,7 +63,6 @@ public final class IbdBikeUpdateService$special$$inlined$flatMapLatest$1
                Object it = this.L$1;
                var5 = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               int $i$a$$flatMapLatest$IbdBikeUpdateService$availableReleaseSets$1 = 0;
                ReleaseSetService var10000 = IbdBikeUpdateService.access$getReleaseSetService(this.this$0, itx);
                if (var10000 != null) {
                   var9 = var10000.getAvailableReleaseSets();

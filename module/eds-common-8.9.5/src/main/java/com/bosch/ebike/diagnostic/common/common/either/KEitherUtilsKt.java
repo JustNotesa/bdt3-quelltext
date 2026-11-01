@@ -51,7 +51,6 @@ public final class KEitherUtilsKt {
    ) {
       Intrinsics.checkNotNullParameter($this$andThenKt, "<this>");
       Intrinsics.checkNotNullParameter(f, "f");
-      int $i$f$andThenKt = 0;
       Either var10000;
       if ($this$andThenKt.isLeft()) {
          var10000 = $this$andThenKt.coerceLeft();
@@ -80,7 +79,6 @@ public final class KEitherUtilsKt {
       Intrinsics.checkNotNullParameter($this$handleKt, "<this>");
       Intrinsics.checkNotNullParameter(onLeft, "onLeft");
       Intrinsics.checkNotNullParameter(onRight, "onRight");
-      int $i$f$handleKt = 0;
       if ($this$handleKt.isLeft()) {
          onLeft.invoke($this$handleKt.getLeft());
       } else {
@@ -93,23 +91,18 @@ public final class KEitherUtilsKt {
       Intrinsics.checkNotNullParameter($this$flattenAsList, "<this>");
       List results = new ArrayList();
       Iterable $this$forEach$iv = $this$flattenAsList;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Either entry = (Either)element$iv;
-         int $i$a$$forEach$KEitherUtilsKt$flattenAsList$1 = 0;
          Either $this$handleKt$iv = entry;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$KEitherUtilsKt$flattenAsList$1$1 = 0;
             Either var10000 = entry.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
             return var10000;
          }
 
          Object it = $this$handleKt$iv.getRight();
-         int $i$a$$handleKt$KEitherUtilsKt$flattenAsList$1$2 = 0;
          results.add(it);
       }
 
@@ -123,24 +116,19 @@ public final class KEitherUtilsKt {
       Intrinsics.checkNotNullParameter($this$flattenAsList, "<this>");
       List results = new ArrayList();
       Sequence $this$forEach$iv = $this$flattenAsList;
-      int $i$f$forEach = 0;
 
       for (java.util.Iterator element$iv$it = $this$forEach$iv.iterator(); element$iv$it.hasNext(); ) {
          Object element$iv = (Object)element$iv$it.next();
          Either entry = (Either)element$iv;
-         int $i$a$$forEach$KEitherUtilsKt$flattenAsList$2 = 0;
          Either $this$handleKt$iv = entry;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$KEitherUtilsKt$flattenAsList$2$1 = 0;
             Either var10000 = entry.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
             return var10000;
          }
 
          Object it = $this$handleKt$iv.getRight();
-         int $i$a$$handleKt$KEitherUtilsKt$flattenAsList$2$2 = 0;
          results.add(it);
       }
 
@@ -154,23 +142,18 @@ public final class KEitherUtilsKt {
       Intrinsics.checkNotNullParameter($this$flattenAsSet, "<this>");
       Set results = new LinkedHashSet();
       Iterable $this$forEach$iv = $this$flattenAsSet;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Either entry = (Either)element$iv;
-         int $i$a$$forEach$KEitherUtilsKt$flattenAsSet$1 = 0;
          Either $this$handleKt$iv = entry;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$KEitherUtilsKt$flattenAsSet$1$1 = 0;
             Either var10000 = entry.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
             return var10000;
          }
 
          Object it = $this$handleKt$iv.getRight();
-         int $i$a$$handleKt$KEitherUtilsKt$flattenAsSet$1$2 = 0;
          results.add(it);
       }
 
@@ -184,24 +167,19 @@ public final class KEitherUtilsKt {
       Intrinsics.checkNotNullParameter($this$flattenAsSet, "<this>");
       Set results = new LinkedHashSet();
       Sequence $this$forEach$iv = $this$flattenAsSet;
-      int $i$f$forEach = 0;
 
       for (java.util.Iterator element$iv$it = $this$forEach$iv.iterator(); element$iv$it.hasNext(); ) {
          Object element$iv = (Object)element$iv$it.next();
          Either entry = (Either)element$iv;
-         int $i$a$$forEach$KEitherUtilsKt$flattenAsSet$2 = 0;
          Either $this$handleKt$iv = entry;
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$KEitherUtilsKt$flattenAsSet$2$1 = 0;
             Either var10000 = entry.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
             return var10000;
          }
 
          Object it = $this$handleKt$iv.getRight();
-         int $i$a$$handleKt$KEitherUtilsKt$flattenAsSet$2$2 = 0;
          results.add(it);
       }
 

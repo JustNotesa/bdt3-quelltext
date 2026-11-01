@@ -90,9 +90,8 @@ public final class ReadMessage implements RequestMessage {
    public ResponseMessage createResponse(@NotNull ResponseMessageStatusCode statusCode) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
       if (statusCode == ResponseMessageStatusCode.SUCCESS) {
-         int $i$a$$require$ReadMessage$createResponse$1 = 0;
-         String var3 = "Successful read response messages must specify a payload. Please use the overloaded function.";
-         throw new IllegalArgumentException(var3.toString());
+         String errorMessage = "Successful read response messages must specify a payload. Please use the overloaded function.";
+         throw new IllegalArgumentException(errorMessage.toString());
       } else {
          return this.createResponse(statusCode, null);
       }
@@ -101,10 +100,10 @@ public final class ReadMessage implements RequestMessage {
    @NotNull
    public final <T> ReadResponseMessage<T> createResponse(@NotNull ResponseMessageStatusCode statusCode, T value) {
       Intrinsics.checkNotNullParameter(statusCode, "statusCode");
-      Address var3 = this.getDestination();
-      Address var4 = this.getSource();
-      byte var5 = this.getSequenceNumber$w2LRezQ();
-      return new ReadResponseMessage<>(value, var4, statusCode, var5, var3, null);
+      Address destination = this.getDestination();
+      Address source = this.getSource();
+      byte sequenceNumber = this.getSequenceNumber$w2LRezQ();
+      return new ReadResponseMessage<>(value, source, statusCode, sequenceNumber, destination, null);
    }
 
    @NotNull
@@ -128,20 +127,20 @@ public final class ReadMessage implements RequestMessage {
       return new ReadMessage(destination, sequenceNumber, source, null);
    }
 
-   public static ReadMessage copy$Zo7BePA$default(ReadMessage var0, Address var1, byte var2, Address var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.getDestination();
+   public static ReadMessage copy$Zo7BePA$default(ReadMessage $this, Address destination, byte sequenceNumber, Address source, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         destination = $this.getDestination();
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 2) != 0) {
+         sequenceNumber = $this.getSequenceNumber$w2LRezQ();
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.getSource();
+      if ((mask & 4) != 0) {
+         source = $this.getSource();
       }
 
-      return var0.copy$Zo7BePA(var1, var2, var3);
+      return $this.copy$Zo7BePA(destination, sequenceNumber, source);
    }
 
    @NotNull
@@ -170,11 +169,11 @@ public final class ReadMessage implements RequestMessage {
       } else if (!(other instanceof ReadMessage)) {
          return false;
       } else {
-         ReadMessage var2 = (ReadMessage)other;
-         if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         ReadMessage otherMessage = (ReadMessage)other;
+         if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
          } else {
-            return this.getSequenceNumber$w2LRezQ() != var2.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+            return this.getSequenceNumber$w2LRezQ() != otherMessage.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
          }
       }
    }

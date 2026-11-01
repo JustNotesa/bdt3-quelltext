@@ -428,11 +428,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    public Either<ErrorResult, Bes3BikeUpdate> uploadConfiguration(@NotNull BikeFlashUploadArgs.Configuration configArgs) {
       Intrinsics.checkNotNullParameter(configArgs, "configArgs");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var5;
       try {
-         int $i$a$$safe$BikeFlashServiceImpl$uploadConfiguration$1 = 0;
          Either var11 = this.createManifest(configArgs.getFilesInManifest())
             .observeLeft(BikeFlashServiceImpl::uploadConfiguration$lambda$2$lambda$0)
             .andThen(lp$0 -> BikeFlashServiceImpl.uploadConfiguration$lambda$2$lambda$1(this, configArgs, lp$0));
@@ -474,11 +472,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    public Either<ErrorResult, Bes3BikeUpdate> uploadAndApplyResources(@NotNull BikeFlashUploadArgs.Direct directArgs, @Nullable TransferDetails customDetails) {
       Intrinsics.checkNotNullParameter(directArgs, "directArgs");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var7;
       try {
-         int $i$a$$safe$BikeFlashServiceImpl$uploadAndApplyResources$1 = 0;
          this.connectedComponentsAtStart = directArgs.getExpectedComponents();
          TransferDetails var13 = customDetails;
          if (customDetails == null) {
@@ -520,11 +516,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    public Either<ErrorResult, Bes3BikeUpdate> uploadConfigurationContainers(@NotNull BikeFlashUploadArgs.ConfigurationContainers configContainers) {
       Intrinsics.checkNotNullParameter(configContainers, "configContainers");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var6;
       try {
-         int $i$a$$safe$BikeFlashServiceImpl$uploadConfigurationContainers$1 = 0;
          this.connectedComponentsAtStart = configContainers.getExpectedComponents();
          IbdBikeUpdateTransferDetails details = new IbdBikeUpdateTransferDetails(
             this.defaultUpdatePlan(this.connectedComponentsAtStart, this.getConnectedComponentsAtStartInApplication())
@@ -561,11 +555,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    public Either<ErrorResult, Unit> createErrorProgress(@NotNull ErrorResult e) {
       Intrinsics.checkNotNullParameter(e, "e");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var5;
       try {
-         int $i$a$$safe$BikeFlashServiceImpl$createErrorProgress$1 = 0;
          Either var11 = this.createProgress(new IbdBikeUpdateTransferDetails(this.createIdentityUpdatePlan()))
             .mapRight(lp$0 -> BikeFlashServiceImpl.createErrorProgress$lambda$12$lambda$11(this, e, lp$0));
          Intrinsics.checkNotNullExpressionValue(var11, "createProgress(IbdBikeUp\u2026ER_SYNTHETIC_ERROR)\n    }");
@@ -598,13 +590,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    @Override
    public Either<ErrorResult, Unit> clearProgress() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var7;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$BikeFlashServiceImpl$clearProgress$1 = 0;
          this.dispatchEvent(BikeFlashStateMachineEvent.CLEAR_PROGRESS_ISSUED);
          Either var12 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
@@ -657,7 +645,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       );
       Either var4 = this.createProgress(details);
       Either $this$initializeStateMachineForConfiguringAndFlashing_u24lambda_u2d14 = var4;
-      int $i$a$$apply$BikeFlashServiceImpl$initializeStateMachineForConfiguringAndFlashing$1 = 0;
       if ($this$initializeStateMachineForConfiguringAndFlashing_u24lambda_u2d14.isRight()) {
          byte[] bduCcf = this.createBduBackup(it.getComponentsToConfigure(), it.getConfiguration());
          byte[] basCcf = this.createBasBackup(it.getComponentsToConfigure(), it.getConfiguration());
@@ -765,14 +752,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    private final Either<ErrorResult, Bes3BikeUpdate> createProgress(TransferDetails details) {
       AbstractService oldUpdate = this;
       MutableStateFlow $this$getUpdateAndGet$iv = this._currentUpdate;
-      int $i$f$getUpdateAndGet = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$getUpdateAndGet$iv.getValue();
          Bes3BikeUpdate oldUpdatex = (Bes3BikeUpdate)prevValue$iv;
-         int $i$a$$getUpdateAndGet$BikeFlashServiceImpl$createProgress$1 = 0;
          Bes3BikeUpdate var10000;
          if (oldUpdatex != null) {
             LOGGER.error("Creating progress even though one exists!", new Exception());
@@ -781,7 +766,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             long timeoutMilliseconds = this.settings.get(Setting.TimeoutUploadConfigurationSeconds).longValue() * 1000;
             SubscribableProgressWithTimeout var11 = new SubscribableProgressWithTimeout(this.getScope(), new SubscribableProgress(), timeoutMilliseconds);
             SubscribableProgressWithTimeout p = var11;
-            int $i$a$$also$BikeFlashServiceImpl$createProgress$1$newProgress$1 = 0;
             p.init();
             p.subscribeAndReadAborted(lp$0 -> BikeFlashServiceImpl.createProgress$lambda$24$lambda$23$lambda$22(this, lp$0));
             SubscribableProgressWithTimeout newProgress = var11;
@@ -903,15 +887,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    private final Either<ErrorResult, Resource> createManifest(Set<? extends Resource> firmwares) {
       Iterable $this$map$iv = firmwares;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Resource p0 = (Resource)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$BikeFlashServiceImpl$createManifest$manifestContent$1 = 0;
          var12.add(p0.getId());
       }
 
@@ -1033,18 +1014,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                      var41 = (Either)$result;
                      break;
                   case 2: {
-                     int $i$f$andThenKt = 0;
-                     int $i$a$$andThenKt$BikeFlashServiceImpl$partitionAndBackupCcf$5 = 0;
                      ResultKt.throwOnFailure($result);
                      var41 = (Either)$result;
                      break label75;
                   }
                   case 3: {
-                     int $i$f$andThenKt = 0;
-                     int $i$a$$andThenKt$BikeFlashServiceImpl$partitionAndBackupCcf$5 = 0;
-                     int $i$f$map = 0;
-                     int $i$f$mapTo = 0;
-                     int $i$a$$map$BikeFlashServiceImpl$partitionAndBackupCcf$5$1 = 0;
                      int slotx = $continuation.I$0;
                      Collection var21 = (Collection)$continuation.L$3;
                      var18 = (Iterator)$continuation.L$2;
@@ -1065,7 +1039,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                var41 = var41.guard(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$28((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$29(slotCounterFinal, (Boolean)lp$0)).discard();
                Intrinsics.checkNotNullExpressionValue(var41, "brc\n      .storeConfigur\u2026ted!\") }\n      .discard()");
                Either $this$andThenKt$iv = var41;
-               int $i$f$andThenKt = 0;
                if ($this$andThenKt$iv.isLeft()) {
                   var41 = $this$andThenKt$iv.coerceLeft();
                   Intrinsics.checkNotNullExpressionValue(var41, "{\n    this.coerceLeft()\n  }");
@@ -1073,7 +1046,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                }
 
                Unit var38 = (Unit)$this$andThenKt$iv.getRight();
-               int $i$a$$andThenKt$BikeFlashServiceImpl$partitionAndBackupCcf$5 = 0;
                int nextSlot = slotCounter + 1;
                if (ccf.length - offset > 238) {
                   int var10003 = offset + 238;
@@ -1095,10 +1067,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                }
 
                Iterable $this$map$iv = RangesKt.until((int)nextSlot, (int)maxSlots);
-               int $i$f$map = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
                var18 = $this$mapTo$iv$iv.iterator();
             }
 
@@ -1106,7 +1076,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                Object item$iv$iv = ((IntIterator)var18).nextInt();
                Object var32 = item$iv$iv;
                Collection var33 = destination$iv$iv;
-               int $i$a$$map$BikeFlashServiceImpl$partitionAndBackupCcf$5$1 = 0;
                Bes3BrcAdapter var39 = this.brc;
                byte[] var10002 = new byte[0];
                $continuation.L$0 = this;
@@ -1152,40 +1121,31 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNull(var10000);
       if (var10000.getFlags().getDeleteIssuesBeforeFlash()) {
          Either $this$handleKt$iv = this.bike.getMessageBusComponentsConnectedInApplication();
-         int $i$f$handleKt = 0;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            int $i$a$$handleKt$BikeFlashServiceImpl$optionallyDeleteIssuesAction$1 = 0;
             EitherUtils.log(LOGGER, e, "Error getting connected components/3");
             this.dispatchEvent(BikeFlashStateMachineEvent.ISSUES_DELETED_OR_SKIPPED);
          } else {
             List components = (List)$this$handleKt$iv.getRight();
-            int $i$a$$handleKt$BikeFlashServiceImpl$optionallyDeleteIssuesAction$2 = 0;
             List futures = components;
             Bes3BaseBikeInformationService $this$map$iv = this.bike;
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = futures;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(futures, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                Bes3Component it = (Bes3Component)item$iv$iv;
                Collection var14 = destination$iv$iv;
-               int $i$a$$map$BikeFlashServiceImpl$optionallyDeleteIssuesAction$2$adapters$1 = 0;
                var14.add($this$map$iv.getAdapter(it));
             }
 
             List adapters = (List)destination$iv$iv;
             Iterable $this$map$ivx = adapters;
-            $i$f$map = 0;
             $this$mapTo$iv$iv = $this$map$ivx;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-            $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                Bes3ComponentAdapter var27 = (Bes3ComponentAdapter)item$iv$iv;
                Collection var28 = destination$iv$iv;
-               int $i$a$$map$BikeFlashServiceImpl$optionallyDeleteIssuesAction$2$futures$1 = 0;
                var28.add(
                   KotlinBruecke.BuildersKt_async$default(
                      this.getScope(), null, null, new BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1(var27, this, null), 3, null
@@ -1278,11 +1238,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    ) {
       double progressPerFile = (highProgress - lowProgress) / fileStatuses.size();
       Iterable $this$forEach$iv = fileStatuses;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Pair var13 = (Pair)element$iv;
-         int $i$a$$forEach$BikeFlashServiceImpl$setupLbtpStatusSubscriptions$1 = 0;
          String resourceId = (String)var13.component1();
          Flow it = (Flow)var13.component2();
          KotlinBruecke.BuildersKt_launch$default(
@@ -1319,7 +1277,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             if (var15 == null) {
                CompletableJob highProgress = KotlinBruecke.JobKt_Job$default(null, 1, null);
                CompletableJob it = highProgress;
-               int $i$a$$also$BikeFlashServiceImpl$uploadFirmwares$uploadListener$1 = 0;
                this.getParticipantData().setUploadListener(it);
                var15 = highProgress;
             }
@@ -1425,8 +1382,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             var10000 = $result;
             break;
          case 2:
-            int $i$f$handleKt = 0;
-            int $i$a$$handleKt$BikeFlashServiceImpl$uploadConfigurationContainer$3 = 0;
             progress = (SubscribableProgress)$continuation.L$0;
             ResultKt.throwOnFailure($result);
             return progress;
@@ -1436,15 +1391,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       Either result = (Either)var10000;
       Either $this$handleKt$iv = result;
-      int $i$f$handleKt = 0;
       if ($this$handleKt$iv.isLeft()) {
          ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-         int $i$a$$handleKt$BikeFlashServiceImpl$uploadConfigurationContainer$2 = 0;
          EitherUtils.log(LOGGER, e, "error when uploading bikeProduction");
          progress.setAbortedReason(e);
       } else {
          DownloadRequestReturn it = (DownloadRequestReturn)$this$handleKt$iv.getRight();
-         int $i$a$$handleKt$BikeFlashServiceImpl$uploadConfigurationContainer$3 = 0;
          $continuation.L$0 = progress;
          $continuation.L$1 = null;
          $continuation.label = 2;
@@ -1574,20 +1526,17 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Resource var10000 = this.getParticipantData().getManifest();
       if (var10000 != null) {
          Resource it = var10000;
-         int $i$a$$let$BikeFlashServiceImpl$resetStateAction$1 = 0;
          this.resourceRegistryService.unregisterResource(it);
       }
 
       this.participantData = new BikeFlashParticipantData();
       MutableStateFlow $this$update$iv = this._currentUpdate;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          nextValue$iv = (Bes3BikeUpdate)prevValue$iv;
-         int $i$a$$update$BikeFlashServiceImpl$resetStateAction$2 = 0;
          if (nextValue$iv != null) {
             SubscribableProgress var9 = ((Bes3BikeUpdate)nextValue$iv).getProgress();
             if (var9 != null) {
@@ -1680,7 +1629,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter($directArgs, "$directArgs");
       Either var4 = this$0.createProgress($details);
       Either $this$uploadAndApplyResources_u24lambda_u2d6_u24lambda_u2d5_u24lambda_u2d4 = var4;
-      int $i$a$$apply$BikeFlashServiceImpl$uploadAndApplyResources$1$2$1 = 0;
       if ($this$uploadAndApplyResources_u24lambda_u2d6_u24lambda_u2d5_u24lambda_u2d4.isRight()) {
          BikeFlashParticipantData var10000 = this$0.getParticipantData();
          Intrinsics.checkNotNullExpressionValue(manifest, "manifest");
@@ -1704,7 +1652,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       byte[] var13;
       if (var10000 != null) {
          CompleteConfiguration it = var10000;
-         int $i$a$$let$BikeFlashServiceImpl$uploadConfigurationContainers$1$1$backup$1 = 0;
          byte[] bduCcf = this$0.createBduBackup($configContainers.getExpectedComponents(), it);
          byte[] basCcf = this$0.createBasBackup($configContainers.getExpectedComponents(), it);
          byte[][] var11 = new byte[][]{bduCcf, basCcf};
@@ -1716,7 +1663,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       byte[] backup = var13;
       Either var5 = this$0.createProgress($details);
       Either $this$uploadConfigurationContainers_u24lambda_u2d10_u24lambda_u2d9_u24lambda_u2d8 = var5;
-      int $i$a$$apply$BikeFlashServiceImpl$uploadConfigurationContainers$1$1$1 = 0;
       if ($this$uploadConfigurationContainers_u24lambda_u2d10_u24lambda_u2d9_u24lambda_u2d8.isRight()) {
          BikeFlashParticipantData var14 = this$0.getParticipantData();
          Intrinsics.checkNotNullExpressionValue(emptyManifest, "emptyManifest");
@@ -2438,15 +2384,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                BikeFlashParticipantData var21 = this.this$0.getParticipantData();
                Iterable $this$map$iv = disconnectedComponents;
                BikeFlashParticipantData var14 = var21;
-               int $i$f$map = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   Bes3Component p0 = (Bes3Component)item$iv$iv;
                   Collection var15 = destination$iv$iv;
-                  int $i$a$$map$BikeFlashServiceImpl$checkPreconditionsAction$1$2 = 0;
                   var15.add(new IbdUpdateComponentIdBes3(p0));
                }
 
@@ -2947,11 +2890,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          }
 
          Iterable $this$forEach$iv = (Iterable)var10000;
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             Either it = (Either)element$iv;
-            int $i$a$$forEach$BikeFlashServiceImpl$optionallyDeleteIssuesAction$2$1$1 = 0;
             it.handleLeft(EitherUtils.log(BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl(), "Error deleting issues for a component"));
          }
 
@@ -3248,8 +3189,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                      var14 = $result;
                      break;
                   case 2:
-                     int $i$f$andThenKt = 0;
-                     int $i$a$$andThenKt$BikeFlashServiceImpl$resetDownloadsAction$1$3 = 0;
                      var9 = (BikeFlashServiceImpl)this.L$1;
                      msg = (String)this.L$0;
                      ResultKt.throwOnFailure($result);
@@ -3267,7 +3206,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                Intrinsics.checkNotNullExpressionValue(var20, "brc.cancelSoftwareUpdate\u2026) { BikeFlashError(msg) }");
                Either $this$andThenKt$iv = var20;
                BikeFlashServiceImpl var6 = this.this$0;
-               int $i$f$andThenKt = 0;
                if ($this$andThenKt$iv.isLeft()) {
                   var20 = $this$andThenKt$iv.coerceLeft();
                   Intrinsics.checkNotNullExpressionValue(var20, "{\n    this.coerceLeft()\n  }");
@@ -3276,7 +3214,6 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
                Boolean var19 = (Boolean)$this$andThenKt$iv.getRight();
                var9 = var9;
-               int $i$a$$andThenKt$BikeFlashServiceImpl$resetDownloadsAction$1$3 = 0;
                Bes3BrcAdapter var17 = BikeFlashServiceImpl.access$getBrc$p(var6);
                this.L$0 = msg;
                this.L$1 = var9;

@@ -586,26 +586,20 @@ public final class MigrationScripts {
 
       List tableNames = CollectionsKt.plus(var10000, var10001);
       Iterable $this$flatMap$ivx = tableNames;
-      int $i$f$flatMap = 0;
       Iterable $this$flatMapTo$iv$iv = $this$flatMap$ivx;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          Pair list$iv$iv = (Pair)element$iv$iv;
-         int $i$a$$flatMap$MigrationScripts$get24to25Script$scripts$1 = 0;
          String tableName = (String)list$iv$iv.component1();
          List columns = (List)list$iv$iv.component2();
          Iterable $this$map$iv = columns;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Pair var25 = (Pair)item$iv$iv;
             Collection var26 = destination$iv$ivx;
-            int $i$a$$map$MigrationScripts$get24to25Script$scripts$1$1 = 0;
             Field column = (Field)var25.component1();
             String idxName = (String)var25.component2();
             String columnName = column.getName();
@@ -632,15 +626,12 @@ public final class MigrationScripts {
       MigrationAction var28;
       if (dbDialect == DatabaseDialect.H2_DIALECT) {
          Iterable $this$map$iv = tables;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             String table = (String)item$iv$iv;
             Collection var15 = destination$iv$iv;
-            int $i$a$$map$MigrationScripts$get25to26Script$scripts$1 = 0;
             String var10000 = table.toUpperCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
             var15.add("ALTER TABLE " + var10000 + " RENAME TO \"" + table + "\"");
@@ -650,15 +641,12 @@ public final class MigrationScripts {
          var28 = new MigrationAction.SimpleMigration(newVersion, scriptsx, SetsKt.emptySet());
       } else if (dbDialect.getParent() == DatabaseFlavour.POSTGRE_SQL) {
          Iterable $this$map$iv = tables;
-         int $i$f$map = 0;
          Iterable var20 = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : var20) {
             String var25 = (String)item$iv$iv;
             Collection var27 = destination$iv$iv;
-            int $i$a$$map$MigrationScripts$get25to26Script$scripts$2 = 0;
             String var29 = var25.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var29, "this as java.lang.String).toLowerCase(Locale.ROOT)");
             var27.add("ALTER TABLE " + var29 + " RENAME TO \"" + var25 + "\"");
@@ -681,26 +669,20 @@ public final class MigrationScripts {
       };
       List tableNames = CollectionsKt.listOf(scripts);
       Iterable $this$flatMap$iv = tableNames;
-      int $i$f$flatMap = 0;
       Iterable $this$flatMapTo$iv$iv = $this$flatMap$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          Pair list$iv$iv = (Pair)element$iv$iv;
-         int $i$a$$flatMap$MigrationScripts$get26to27Script$scripts$1 = 0;
          String tableName = (String)list$iv$iv.component1();
          List columns = (List)list$iv$iv.component2();
          Iterable $this$map$iv = columns;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Pair var24 = (Pair)item$iv$iv;
             Collection var25 = destination$iv$ivx;
-            int $i$a$$map$MigrationScripts$get26to27Script$scripts$1$1 = 0;
             Field column = (Field)var24.component1();
             String idxName = (String)var24.component2();
             String columnName = column.getName();
@@ -887,7 +869,6 @@ public final class MigrationScripts {
 
          try {
             ResultSet resultSet = (ResultSet)insertIntoFolder;
-            int $i$a$$use$MigrationScripts$get19to20Script$1$1 = 0;
 
             while (resultSet.next()) {
                long configurationId = resultSet.getLong(1);
@@ -898,11 +879,9 @@ public final class MigrationScripts {
                List pathSegments = KotlinBruecke.StringsKt_split$default(var10000, element$iv, false, 0, 6, null);
                String currentPrefix = "";
                Iterable $this$forEach$iv = pathSegments;
-               int $i$f$forEach = 0;
 
                for (Object element$ivx : $this$forEach$iv) {
                   String it = (String)element$ivx;
-                  int $i$a$$forEach$MigrationScripts$get19to20Script$1$1$1 = 0;
                   currentPrefix = currentPrefix + "/" + it;
                   Long var10001 = configurationSetId;
                   String var10002 = currentPrefix.substring(1);
@@ -945,7 +924,6 @@ public final class MigrationScripts {
 
          for (Object element$iv : var77) {
             Pair $i$a$$use$MigrationScripts$get19to20Script$1$3 = (Pair)element$iv;
-            int $i$a$$forEach$MigrationScripts$get19to20Script$1$2 = 0;
             long configurationSetId = ((Number)$i$a$$use$MigrationScripts$get19to20Script$1$3.component1()).longValue();
             String folderPath = (String)$i$a$$use$MigrationScripts$get19to20Script$1$3.component2();
             AutoCloseable var96 = (AutoCloseable)stmtFactory.invoke(var76);
@@ -953,7 +931,6 @@ public final class MigrationScripts {
 
             try {
                PreparedStatement preparedStmt = (PreparedStatement)var96;
-               int $i$a$$use$MigrationScripts$get19to20Script$1$2$1 = 0;
                MigrationScripts.access$getLOGGER$p().info("adding folder {}", folderPath);
                preparedStmt.setLong(1, configurationSetId);
                preparedStmt.setString(2, folderPath);
@@ -983,11 +960,9 @@ public final class MigrationScripts {
             PreparedStatement preparedStmt = (PreparedStatement)var81;
             int $i$a$$use$MigrationScripts$get19to20Script$1$3 = 0;
             Iterable $this$forEach$iv = allFolders.entrySet();
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Entry var97 = (Entry)element$iv;
-               int $i$a$$forEach$MigrationScripts$get19to20Script$1$3$1 = 0;
                Pair it = (Pair)var97.getKey();
                Set configurationIds = (Set)var97.getValue();
                long configurationSetId = ((Number)it.component1()).longValue();
@@ -999,15 +974,12 @@ public final class MigrationScripts {
 
                try {
                   ResultSet folderIdResult = (ResultSet)var23;
-                  int $i$a$$use$MigrationScripts$get19to20Script$1$3$1$1 = 0;
                   folderIdResult.first();
                   long folderId = folderIdResult.getLong(1);
                   Iterable $this$forEach$ivx = configurationIds;
-                  int $i$f$forEachx = 0;
 
                   for (Object element$ivx : $this$forEach$ivx) {
                      long configurationId = ((Number)element$ivx).longValue();
-                     int $i$a$$forEach$MigrationScripts$get19to20Script$1$3$1$1$1 = 0;
                      stmt.addBatch(
                         StringsKt.trimIndent(
                            "\n              UPDATE Configuration \n              SET "
@@ -1141,7 +1113,6 @@ public final class MigrationScripts {
 
             try {
                ResultSet maximum = (ResultSet)var8;
-               int $i$a$$use$MigrationScripts$get4to5Script$1$1 = 0;
                maximum.first();
                var17 = Math.max(var17, maximum.getInt(1));
                Unit var22 = Unit.INSTANCE;

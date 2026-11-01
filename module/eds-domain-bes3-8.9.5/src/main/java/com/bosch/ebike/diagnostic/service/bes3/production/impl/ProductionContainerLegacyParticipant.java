@@ -124,11 +124,9 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       Intrinsics.checkNotNullExpressionValue(productionContainers, "productionContainers");
       Iterable $this$forEach$iv = productionContainers;
       ProductionContainerService var3 = this$0.productionContainerService;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ProductionContainerData p0 = (ProductionContainerData)element$iv;
-         int $i$a$$forEach$ProductionContainerLegacyParticipant$doInit$14$1$1 = 0;
          var3.loadProductionContainer(p0);
       }
    }

@@ -87,7 +87,6 @@ public final class BikeCommunicationStateService extends AbstractService {
    @NotNull
    public final Flow<CommunicationState> getCommunicationState() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new BikeCommunicationStateService$special$$inlined$flatMapLatest$1(null, this));
    }
 

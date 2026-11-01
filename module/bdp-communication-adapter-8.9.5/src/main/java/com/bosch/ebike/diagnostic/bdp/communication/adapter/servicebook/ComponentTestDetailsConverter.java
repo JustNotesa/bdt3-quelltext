@@ -175,11 +175,9 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
       Object abs = null;
       Object connectModule = null;
       Iterable $this$forEach$iv = entryDetails.getComponentTestResultList().getAllResults();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ComponentTestResult entry = (ComponentTestResult)element$iv;
-         int $i$a$$forEach$ComponentTestDetailsConverter$toObcDetails$1 = 0;
          Object var10000 = entry.getActuatorTestResults()
             .stream()
             .map(it -> ComponentTestDetailsConverter.toObcDetails$lambda$1$lambda$0(this, it))
@@ -241,22 +239,16 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
             if (var22 != null) {
                Iterable $this$mapNotNull$iv = var22;
                Component var17 = var10000;
-               int $i$f$mapNotNull = 0;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$mapNotNullTo = 0;
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-               int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
-                  int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  int $i$a$$mapNotNull$ComponentTestDetailsConverter$getAbsTestResults$1 = 0;
                   ActuatorTestResult var20 = this.createActuatorTestResult(test);
                   if (var20 != null) {
                      Object it$iv$iv = var20;
-                     int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -286,22 +278,16 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
             if (var22 != null) {
                Iterable $this$mapNotNull$iv = var22;
                Component var17 = var10000;
-               int $i$f$mapNotNull = 0;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$mapNotNullTo = 0;
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-               int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
-                  int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  int $i$a$$mapNotNull$ComponentTestDetailsConverter$getDriveUnitTestResults$1 = 0;
                   ActuatorTestResult var20 = this.createActuatorTestResult(test);
                   if (var20 != null) {
                      Object it$iv$iv = var20;
-                     int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -331,22 +317,16 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
             if (var22 != null) {
                Iterable $this$mapNotNull$iv = var22;
                Component var17 = var10000;
-               int $i$f$mapNotNull = 0;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$mapNotNullTo = 0;
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-               int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
-                  int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  int $i$a$$mapNotNull$ComponentTestDetailsConverter$getRemoteControlTestResults$1 = 0;
                   ActuatorTestResult var20 = this.createActuatorTestResult(test);
                   if (var20 != null) {
                      Object it$iv$iv = var20;
-                     int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -376,22 +356,16 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
             if (var22 != null) {
                Iterable $this$mapNotNull$iv = var22;
                Component var17 = var10000;
-               int $i$f$mapNotNull = 0;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$mapNotNullTo = 0;
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-               int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
-                  int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  int $i$a$$mapNotNull$ComponentTestDetailsConverter$getBattery0TestResults$1 = 0;
                   ActuatorTestResult var20 = this.createActuatorTestResult(test);
                   if (var20 != null) {
                      Object it$iv$iv = var20;
-                     int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -421,22 +395,16 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
             if (var22 != null) {
                Iterable $this$mapNotNull$iv = var22;
                Component var17 = var10000;
-               int $i$f$mapNotNull = 0;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
-               int $i$f$mapNotNullTo = 0;
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-               int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
-                  int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  int $i$a$$mapNotNull$ComponentTestDetailsConverter$getBattery1TestResults$1 = 0;
                   ActuatorTestResult var20 = this.createActuatorTestResult(test);
                   if (var20 != null) {
                      Object it$iv$iv = var20;
-                     int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -464,15 +432,12 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
       ActuatorTestId id = var10000;
       List stepIdsAndResults = this.extractStepIdsAndResult(test.getStepResults());
       Iterable $this$map$iv = stepIdsAndResults;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Pair it = (Pair)item$iv$iv;
          Collection var14 = destination$iv$iv;
-         int $i$a$$map$ComponentTestDetailsConverter$createActuatorTest$stepIds$1 = 0;
          var14.add((ActuatorTestStepId)it.getFirst());
       }
 
@@ -492,7 +457,6 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
       TYPE_VARIANT typeVariant = this.fromObcTypeVariant(test.getTypeVariant());
       ActuatorTestId var10002 = actuatorTest.getId();
       Collection $this$toTypedArray$iv = stepIdsAndResults;
-      int $i$f$toTypedArray = 0;
       Collection thisCollection$iv = $this$toTypedArray$iv;
       Pair[] var5 = (Pair[])thisCollection$iv.toArray(new Pair[0]);
       return new ActuatorTestResult(var10002, MapsKt.mapOf(Arrays.copyOf(var5, var5.length)), test.getNote(), test.getProductName(), typeVariant, null);
@@ -542,7 +506,6 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
 
    private final StepResult fromBdpStepResult(ActuatorTestStepResult stepResult) {
       Iterable $this$firstOrNull$iv = this.obcStepResultToBdpStepResult.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -550,7 +513,6 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$ComponentTestDetailsConverter$fromBdpStepResult$1 = 0;
             if (it.getValue() != stepResult) {
                continue;
             }
@@ -574,7 +536,6 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
 
    private final ServiceBookTestName getObcTestName(ActuatorTestId id) {
       Iterable $this$firstOrNull$iv = this.obcTestNameToActuatorTestId.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -582,7 +543,6 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$ComponentTestDetailsConverter$getObcTestName$1 = 0;
             if (it.getValue() != id) {
                continue;
             }

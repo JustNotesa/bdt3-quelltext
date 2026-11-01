@@ -156,7 +156,6 @@ public final class FormcycleApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getCreateCaseFormStateRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$FormcycleApi$getCreateCaseFormStateRequestConfig$localVariableQuery$1 = 0;
       $this$getCreateCaseFormStateRequestConfig_u24lambda_u2d0.put("transactionId", CollectionsKt.listOf(transactionId.toString()));
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();

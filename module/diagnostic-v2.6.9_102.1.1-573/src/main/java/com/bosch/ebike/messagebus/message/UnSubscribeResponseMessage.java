@@ -121,25 +121,25 @@ public final class UnSubscribeResponseMessage implements ResponseMessage {
    }
 
    public static UnSubscribeResponseMessage copy$SpDDLgk$default(
-      UnSubscribeResponseMessage var0, Address var1, ResponseMessageStatusCode var2, byte var3, Address var4, int var5, Object var6
+      UnSubscribeResponseMessage $this, Address destination, ResponseMessageStatusCode statusCode, byte sequenceNumber, Address source, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.getDestination();
+      if ((mask & 1) != 0) {
+         destination = $this.getDestination();
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.getStatusCode();
+      if ((mask & 2) != 0) {
+         statusCode = $this.getStatusCode();
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.getSequenceNumber$w2LRezQ();
+      if ((mask & 4) != 0) {
+         sequenceNumber = $this.getSequenceNumber$w2LRezQ();
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.getSource();
+      if ((mask & 8) != 0) {
+         source = $this.getSource();
       }
 
-      return var0.copy$SpDDLgk(var1, var2, var3, var4);
+      return $this.copy$SpDDLgk(destination, statusCode, sequenceNumber, source);
    }
 
    @NotNull
@@ -171,13 +171,13 @@ public final class UnSubscribeResponseMessage implements ResponseMessage {
       } else if (!(other instanceof UnSubscribeResponseMessage)) {
          return false;
       } else {
-         UnSubscribeResponseMessage var2 = (UnSubscribeResponseMessage)other;
-         if (!Intrinsics.areEqual(this.getDestination(), var2.getDestination())) {
+         UnSubscribeResponseMessage otherMessage = (UnSubscribeResponseMessage)other;
+         if (!Intrinsics.areEqual(this.getDestination(), otherMessage.getDestination())) {
             return false;
-         } else if (this.getStatusCode() != var2.getStatusCode()) {
+         } else if (this.getStatusCode() != otherMessage.getStatusCode()) {
             return false;
          } else {
-            return this.getSequenceNumber$w2LRezQ() != var2.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), var2.getSource());
+            return this.getSequenceNumber$w2LRezQ() != otherMessage.getSequenceNumber$w2LRezQ() ? false : Intrinsics.areEqual(this.getSource(), otherMessage.getSource());
          }
       }
    }

@@ -375,7 +375,6 @@ public final class BctParticipant extends LegacyParticipant {
          BctStatusInfo var4 = this$0.readOwn(BctAddress.DataPoints.Status.INSTANCE);
          if (var4 != null) {
             BctStatusInfo itx = var4;
-            int $i$a$$let$BctParticipant$doInit$5$1 = 0;
             this$0.loadStatus(itx);
             this$0.loadIssues(itx);
          }

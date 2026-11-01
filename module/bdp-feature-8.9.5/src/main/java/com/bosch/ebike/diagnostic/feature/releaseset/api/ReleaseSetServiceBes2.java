@@ -160,7 +160,6 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
 
    private final Flow<List<Bes2BikeComponent>> getComponentInfos() {
       Flow $this$flatMapLatest$iv = this.bike.getConnectedComponents();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new ReleaseSetServiceBes2$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -168,37 +167,29 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    public final Flow<List<Bes2BikeComponent>> getInfosForComponents(@NotNull List<? extends Bes2Component> components) {
       Intrinsics.checkNotNullParameter(components, "components");
       Iterable $this$filter$iv = components;
-      int $i$f$filter = 0;
       Iterable $i$f$toTypedArray = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $i$f$toTypedArray) {
          Bes2Component it = (Bes2Component)element$iv$iv;
-         int $i$a$$filter$ReleaseSetServiceBes2$getInfosForComponents$infos$1 = 0;
          if (this.isUpdatable(it)) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
       $this$filter$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filter = 0;
       $i$f$toTypedArray = $this$filter$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
-      $i$f$filterTo = 0;
 
       for (Object item$iv$iv : $i$f$toTypedArray) {
          Bes2Component var26 = (Bes2Component)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$ReleaseSetServiceBes2$getInfosForComponents$infos$2 = 0;
          var12.add(this.getInfos(var26));
       }
 
       List infos = (List)destination$iv$iv;
       ReleaseSetServiceBes2.Companion var10000 = Companion;
-      int $i$f$combine = 0;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(infos);
-      int $i$f$toTypedArrayx = 0;
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
       Object[] var10001 = thisCollection$iv$iv.toArray(new Flow[0]);
       if (var10001 == null) {
@@ -206,14 +197,12 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       }
 
       Flow[] flowArray$iv = (Flow[])var10001;
-      $i$f$filter = 0;
       return var10000.ensureAllNotNull$bdp_feature(new ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1(flowArray$iv));
    }
 
    @Override
    protected void doInit() {
       Flow $this$flatMapLatest$iv = this.triggerUpdateAgain;
-      int $i$f$flatMapLatest = 0;
       Flow componentInfosWithManualUpdate = FlowKt.transformLatest(
          $this$flatMapLatest$iv, new ReleaseSetServiceBes2$doInit$$inlined$flatMapLatest$1(null, this)
       );
@@ -246,14 +235,12 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    @Override
    public void triggerUpdateCheck() {
       MutableStateFlow $this$update$iv = this.triggerUpdateAgain;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          boolean it$bool = (Boolean)prevValue$iv;
-         int $i$a$$update$ReleaseSetServiceBes2$triggerUpdateCheck$1 = 0;
          nextValue$iv = !it$bool;
       } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
    }
@@ -347,10 +334,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       public final <T> Flow<List<T>> ensureAllNotNull$bdp_feature(@NotNull Flow<? extends List<? extends T>> flow) {
          Intrinsics.checkNotNullParameter(flow, "flow");
          Flow $this$map$iv = flow;
-         int $i$f$map = 0;
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-         int $i$f$unsafeTransform = 0;
-         int $i$f$unsafeFlow = 0;
          return (Flow)new ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1($this$unsafeTransform$iv$iv);
       }
 
@@ -551,15 +535,12 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       private static final List invokeSuspend$lambda$2(List $infos, String $applicationId, List rs) {
          Intrinsics.checkNotNullExpressionValue(rs, "rs");
          Iterable $this$map$iv = rs;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             IbdUpdateReleaseSetBes2 it = (IbdUpdateReleaseSetBes2)item$iv$iv;
             Collection var12 = destination$iv$iv;
-            int $i$a$$map$ReleaseSetServiceBes2$doInit$2$2$1 = 0;
             var12.add(new IbdUpdateReleaseSetInfoBes2(it, $infos, $applicationId));
          }
 

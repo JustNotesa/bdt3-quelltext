@@ -200,7 +200,6 @@ public final class IbdBikeUpdateService extends AbstractService {
    @NotNull
    public final Flow<Either<ComponentUpdateCheckStatus, ? extends List<IbdUpdateReleaseSetInfo>>> getAvailableReleaseSets() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest$1 = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new IbdBikeUpdateService$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -244,15 +243,12 @@ public final class IbdBikeUpdateService extends AbstractService {
    ) {
       Intrinsics.checkNotNullParameter(componentsUpdateInfos, "componentsUpdateInfos");
       Iterable $this$map$iv = componentsUpdateInfos.entrySet();
-      int $i$f$map$2 = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo$3 = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Entry entry = (Entry)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$IbdBikeUpdateService$downloadComponentArtefacts$1$4 = 0;
          ArrayList componentDownloadProgresses = new ArrayList();
          ((List<IbdVersionInfo>)entry.getValue())
             .stream()
@@ -297,13 +293,11 @@ public final class IbdBikeUpdateService extends AbstractService {
             Regex filePath = new Regex("/");
             byte r1 = 0;
             List var12 = filePath.split(fileName, r1);
-            int $i$f$dropLastWhile$5 = 0;
             if (!var12.isEmpty()) {
                ListIterator iterator$iv = var12.listIterator(var12.size());
 
                while (iterator$iv.hasPrevious()) {
                   String it = (String)iterator$iv.previous();
-                  int $i$a$$dropLastWhile$IbdBikeUpdateService$downloadArtifact$segments$1$6 = 0;
                   if (it.length() != 0) {
                      var27 = CollectionsKt.take(var12, iterator$iv.nextIndex() + 1);
                      break label40;
@@ -315,7 +309,6 @@ public final class IbdBikeUpdateService extends AbstractService {
          }
 
          Collection var13 = var27;
-         int $i$f$toTypedArray$7 = 0;
          Collection thisCollection$iv = var13;
          String[] segments = (String[])thisCollection$iv.toArray(new String[0]);
          String fileName = segments[segments.length - 2] + "_" + segments[segments.length - 1];
@@ -407,10 +400,8 @@ public final class IbdBikeUpdateService extends AbstractService {
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  int $i$f$safe$8 = 0;
 
                   try {
-                     int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2$9 = 0;
                      var7 = updateSet;
                      if (!(var7 instanceof IbdUpdateReleaseSetInfoBes2)) {
                         break label59;
@@ -443,8 +434,6 @@ public final class IbdBikeUpdateService extends AbstractService {
                   }
                   break;
                case 1:
-                  int $i$f$safe$10 = 0;
-                  int $i$a$$safe$IbdBikeUpdateService$reportInstallationResult$2$11 = 0;
 
                   Either var8;
                   try {
@@ -824,7 +813,6 @@ public final class IbdBikeUpdateService extends AbstractService {
                   IbdBikeUpdateService var5 = this.this$0;
                   IbdUpdateReleaseSetInfo var6 = this.$updateSet;
                   BikeUpdateResult overallState = var4;
-                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1$12 = 0;
                   this.L$0 = var4;
                   this.label = 1;
                   if (IbdBikeUpdateService.access$reportInstallationResult(var5, var6, softwareUpdateStatus, overallState, this) == var9) {
@@ -833,7 +821,6 @@ public final class IbdBikeUpdateService extends AbstractService {
                   break;
                }
                case 1: {
-                  int $i$a$$also$IbdBikeUpdateService$reportUpdateWhenComplete$1$softwareUpdateDone$1$13 = 0;
                   var4 = (BikeUpdateResult)this.L$0;
                   ResultKt.throwOnFailure($result);
                   break;

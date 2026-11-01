@@ -114,8 +114,8 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
    }
 
    static {
-      KProperty[] var0 = new KProperty[]{Reflection.mutableProperty1(new MutablePropertyReference1Impl(Request.class, "sequence", "getSequence()I", 0))};
-      $$delegatedProperties = var0;
+      KProperty[] properties = new KProperty[]{Reflection.mutableProperty1(new MutablePropertyReference1Impl(Request.class, "sequence", "getSequence()I", 0))};
+      $$delegatedProperties = properties;
    }
 
    @Metadata(
@@ -224,20 +224,20 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          return new Request.ReadRequest<>(inForeground, dp, whenDone);
       }
 
-      public static Request.ReadRequest copy$default(Request.ReadRequest var0, boolean var1, ReadableDataPoint var2, Function1 var3, int var4, Object var5) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.getInForeground();
+      public static Request.ReadRequest copy$default(Request.ReadRequest request, boolean inForeground, ReadableDataPoint dp, Function1 whenDone, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            inForeground = request.getInForeground();
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.getDp();
+         if ((mask & 2) != 0) {
+            dp = request.getDp();
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.getWhenDone();
+         if ((mask & 4) != 0) {
+            whenDone = request.getWhenDone();
          }
 
-         return var0.copy(var1, var2, var3);
+         return request.copy(inForeground, dp, whenDone);
       }
 
       @NotNull
@@ -257,12 +257,12 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Request.ReadRequest var2)) {
+         } else if (!(other instanceof Request.ReadRequest otherRequest)) {
             return false;
-         } else if (this.getInForeground() != var2.getInForeground()) {
+         } else if (this.getInForeground() != otherRequest.getInForeground()) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getDp(), var2.getDp()) ? false : Intrinsics.areEqual(this.getWhenDone(), var2.getWhenDone());
+            return !Intrinsics.areEqual(this.getDp(), otherRequest.getDp()) ? false : Intrinsics.areEqual(this.getWhenDone(), otherRequest.getWhenDone());
          }
       }
 
@@ -317,9 +317,9 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.ReadRequest.toSuspend$1 var3 = new Request.ReadRequest.toSuspend$1(this.this$0, $completion);
-            var3.L$0 = value;
-            return var3;
+            Request.ReadRequest.toSuspend$1 continuation = new Request.ReadRequest.toSuspend$1(this.this$0, $completion);
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable
@@ -458,25 +458,25 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
       }
 
       public static Request.RpcRequest copy$default(
-         Request.RpcRequest var0, boolean var1, CallableDataPoint var2, Object var3, Function1 var4, int var5, Object var6
+         Request.RpcRequest request, boolean inForeground, CallableDataPoint dp, Object arg, Function1 whenDone, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.getInForeground();
+         if ((mask & 1) != 0) {
+            inForeground = request.getInForeground();
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.getDp();
+         if ((mask & 2) != 0) {
+            dp = request.getDp();
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.arg;
+         if ((mask & 4) != 0) {
+            arg = request.arg;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.getWhenDone();
+         if ((mask & 8) != 0) {
+            whenDone = request.getWhenDone();
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return request.copy(inForeground, dp, arg, whenDone);
       }
 
       @NotNull
@@ -497,14 +497,14 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Request.RpcRequest var2)) {
+         } else if (!(other instanceof Request.RpcRequest otherRequest)) {
             return false;
-         } else if (this.getInForeground() != var2.getInForeground()) {
+         } else if (this.getInForeground() != otherRequest.getInForeground()) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getDp(), var2.getDp())) {
+         } else if (!Intrinsics.areEqual(this.getDp(), otherRequest.getDp())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.arg, var2.arg) ? false : Intrinsics.areEqual(this.getWhenDone(), var2.getWhenDone());
+            return !Intrinsics.areEqual(this.arg, otherRequest.arg) ? false : Intrinsics.areEqual(this.getWhenDone(), otherRequest.getWhenDone());
          }
       }
 
@@ -560,9 +560,9 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.RpcRequest.toSuspend$1 var3 = new Request.RpcRequest.toSuspend$1(this.this$0, $completion);
-            var3.L$0 = value;
-            return var3;
+            Request.RpcRequest.toSuspend$1 continuation = new Request.RpcRequest.toSuspend$1(this.this$0, $completion);
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable
@@ -698,25 +698,25 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
       }
 
       public static Request.WriteRequest copy$default(
-         Request.WriteRequest var0, boolean var1, WritableDataPoint var2, Object var3, Function1 var4, int var5, Object var6
+         Request.WriteRequest request, boolean inForeground, WritableDataPoint dp, Object value, Function1 whenDone, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.getInForeground();
+         if ((mask & 1) != 0) {
+            inForeground = request.getInForeground();
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.getDp();
+         if ((mask & 2) != 0) {
+            dp = request.getDp();
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.value;
+         if ((mask & 4) != 0) {
+            value = request.value;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.getWhenDone();
+         if ((mask & 8) != 0) {
+            whenDone = request.getWhenDone();
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return request.copy(inForeground, dp, value, whenDone);
       }
 
       @NotNull
@@ -745,14 +745,14 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Request.WriteRequest var2)) {
+         } else if (!(other instanceof Request.WriteRequest otherRequest)) {
             return false;
-         } else if (this.getInForeground() != var2.getInForeground()) {
+         } else if (this.getInForeground() != otherRequest.getInForeground()) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getDp(), var2.getDp())) {
+         } else if (!Intrinsics.areEqual(this.getDp(), otherRequest.getDp())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.value, var2.value) ? false : Intrinsics.areEqual(this.getWhenDone(), var2.getWhenDone());
+            return !Intrinsics.areEqual(this.value, otherRequest.value) ? false : Intrinsics.areEqual(this.getWhenDone(), otherRequest.getWhenDone());
          }
       }
 
@@ -807,9 +807,9 @@ public abstract sealed class Request<T> permits Request.ReadRequest, Request.Rpc
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Request.WriteRequest.toSuspend$1 var3 = new Request.WriteRequest.toSuspend$1(this.this$0, $completion);
-            var3.L$0 = value;
-            return var3;
+            Request.WriteRequest.toSuspend$1 continuation = new Request.WriteRequest.toSuspend$1(this.this$0, $completion);
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable

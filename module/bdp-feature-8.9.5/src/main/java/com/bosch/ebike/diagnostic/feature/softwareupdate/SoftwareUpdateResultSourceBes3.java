@@ -129,10 +129,7 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
    @NotNull
    public final Flow<BikeIdentifier> getBikeIdentifier() {
       Flow $this$map$iv = this.bikeSessionService.getBikeSessionFlow();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow)new SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
@@ -211,15 +208,12 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
    public final List<AssistModeUpdateDetails> getAssistModesAndApplications(@NotNull IbdUpdateReleaseSetInfoBes3 updateSet) {
       Intrinsics.checkNotNullParameter(updateSet, "updateSet");
       Iterable $this$map$iv = updateSet.getReleaseSet().getDuAssistModes();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdVersionInfoBes3 it = (IbdVersionInfoBes3)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$SoftwareUpdateResultSourceBes3$getAssistModesAndApplications$1 = 0;
          var11.add(
             new AssistModeUpdateDetails(
                it.getName(),
@@ -263,7 +257,6 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
             Set var10000 = applications.getAssistModes();
             if (var10000 != null) {
                Iterable $this$firstOrNull$iv = var10000;
-               int $i$f$firstOrNull = 0;
                Iterator var6 = $this$firstOrNull$iv.iterator();
 
                Object var10;
@@ -275,7 +268,6 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
 
                   Object element$iv = var6.next();
                   BduApplication it = (BduApplication)element$iv;
-                  int $i$a$$firstOrNull$SoftwareUpdateResultSourceBes3$getAssistModeFormerVersion$version$1 = 0;
                   if (Intrinsics.areEqual(it.getConfigId(), id)) {
                      var10 = element$iv;
                      break;
@@ -305,16 +297,13 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(releaseSet, "releaseSet");
       Intrinsics.checkNotNullParameter(productNames, "productNames");
       Map $this$map$iv = bikeInformation.getIdentificationData();
-      int $i$f$map = 0;
       Map $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList($this$map$iv.size());
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv$o : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv$o;
          Entry entry = item$iv$iv;
          Collection var13 = destination$iv$iv;
-         int $i$a$$map$SoftwareUpdateResultSourceBes3$getComponentSoftwareUpdateDetails$1 = 0;
          var13.add(
             this.createComponentSoftwareUpdateDetail(
                (IdentificationData)entry.getValue(), releaseSet.getBootloaders(), releaseSet.getFirmwares(), (ProductName)productNames.get(entry.getKey())
@@ -393,7 +382,6 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
    public final IbdVersionInfoBes3 getVersionEntryForProductCode(@NotNull List<? extends IbdVersionInfoBes3> list, @Nullable String productCode) {
       Intrinsics.checkNotNullParameter(list, "list");
       Iterable $this$firstOrNull$iv = list;
-      int $i$f$firstOrNull = 0;
       Iterator var5 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -401,7 +389,6 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
          if (var5.hasNext()) {
             Object element$iv = var5.next();
             IbdVersionInfoBes3 it = (IbdVersionInfoBes3)element$iv;
-            int $i$a$$firstOrNull$SoftwareUpdateResultSourceBes3$getVersionEntryForProductCode$1 = 0;
             if (!Intrinsics.areEqual(it.getProductCodePattern(), productCode)) {
                continue;
             }

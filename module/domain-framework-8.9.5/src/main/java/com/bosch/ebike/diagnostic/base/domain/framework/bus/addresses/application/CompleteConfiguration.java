@@ -211,7 +211,6 @@ public final class CompleteConfiguration {
          Intrinsics.checkNotNullParameter(bikeProduction, "bikeProduction");
          CompleteConfiguration.Builder var2 = this;
          CompleteConfiguration.Builder $this$configurationContainer_u24lambda_u2d0 = var2;
-         int $i$a$$apply$CompleteConfiguration$Builder$configurationContainer$1 = 0;
          $this$configurationContainer_u24lambda_u2d0.bikeProduction = bikeProduction;
          return var2;
       }
@@ -221,7 +220,6 @@ public final class CompleteConfiguration {
          Intrinsics.checkNotNullParameter(productionContainer, "productionContainer");
          CompleteConfiguration.Builder var2 = this;
          CompleteConfiguration.Builder $this$productionContainer_u24lambda_u2d1 = var2;
-         int $i$a$$apply$CompleteConfiguration$Builder$productionContainer$1 = 0;
          $this$productionContainer_u24lambda_u2d1.productionContainer = productionContainer;
          return var2;
       }
@@ -230,7 +228,6 @@ public final class CompleteConfiguration {
       public final CompleteConfiguration.Builder bikeId(@Nullable UUID bikeId) {
          CompleteConfiguration.Builder var2 = this;
          CompleteConfiguration.Builder $this$bikeId_u24lambda_u2d2 = var2;
-         int $i$a$$apply$CompleteConfiguration$Builder$bikeId$1 = 0;
          $this$bikeId_u24lambda_u2d2.bikeId = bikeId;
          return var2;
       }

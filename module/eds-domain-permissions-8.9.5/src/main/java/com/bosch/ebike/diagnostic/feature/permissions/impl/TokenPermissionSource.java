@@ -88,22 +88,17 @@ public final class TokenPermissionSource extends PermissionSource {
       Map var3 = this.mapping;
       Intrinsics.checkNotNullExpressionValue(rawMap, "rawMap");
       Map $this$mapValues$iv = rawMap;
-      int $i$f$mapValues = 0;
       Map $this$mapValuesTo$iv$iv = $this$mapValues$iv;
       Map destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity($this$mapValues$iv.size()));
-      int $i$f$mapValuesTo = 0;
       Iterable $this$associateByTo$iv$iv$iv = $this$mapValuesTo$iv$iv.entrySet();
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry it$iv$iv = (Entry)element$iv$iv$iv;
          Map var14 = destination$iv$iv;
-         int $i$a$$associateByTo$MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
          Object var10001 = it$iv$iv.getKey();
          Entry var16 = (Entry)element$iv$iv$iv;
          Object var20 = var10001;
          Map var19 = var14;
-         int $i$a$$mapValues$TokenPermissionSource$doInit$1 = 0;
          List v = (List)var16.getValue();
          Permissions var21 = new Permissions(CollectionsKt.toSet(v));
          var19.put(var20, var21);
@@ -142,11 +137,9 @@ public final class TokenPermissionSource extends PermissionSource {
       List var10 = accessToken.getRoles();
       Intrinsics.checkNotNullExpressionValue(var10, "accessToken.roles");
       Iterable $this$forEach$iv = var10;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          RoleType it = (RoleType)element$iv;
-         int $i$a$$forEach$TokenPermissionSource$computePermissions$1 = 0;
          Map var10001 = this.mapping;
          Intrinsics.checkNotNullExpressionValue(it, "it");
          permissions = permissions.plus((Permissions)var10001.getOrDefault(it, Permissions.Companion.getNONE()));

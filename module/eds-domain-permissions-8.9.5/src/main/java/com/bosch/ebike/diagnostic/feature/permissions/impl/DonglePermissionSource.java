@@ -73,10 +73,8 @@ public final class DonglePermissionSource extends PermissionSource {
 
       Map var3 = this.mapping;
       SecurityModuleRole[] $this$associateWith$iv = SecurityModuleRole.values();
-      int $i$f$associateWith = 0;
       LinkedHashMap result$iv = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity($this$associateWith$iv.length), 16));
       SecurityModuleRole[] $this$associateWithTo$iv$iv = $this$associateWith$iv;
-      int $i$f$associateWithTo = 0;
       int var9 = 0;
 
       for (int var10 = $this$associateWithTo$iv$iv.length; var9 < var10; var9++) {
@@ -90,7 +88,6 @@ public final class DonglePermissionSource extends PermissionSource {
             SecurityModuleRole it = element$iv$iv;
             var15 = element$iv$iv;
             var14 = var10000;
-            int $i$a$$associateWith$DonglePermissionSource$doInit$1 = 0;
 
             List var10002 = (List)rawMap.get(it.name());
             if (var10002 != null) {

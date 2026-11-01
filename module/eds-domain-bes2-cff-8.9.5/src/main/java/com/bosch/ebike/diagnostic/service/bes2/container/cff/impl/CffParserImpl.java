@@ -164,21 +164,16 @@ public final class CffParserImpl implements CffParser {
 
    private final Map<AbsMetaInfo, BasVariantInfo> getAllAbsVariantInfo(List<AbsMetaInfo> metaInfos, FileSystem fs) throws Exception {
       Iterable $this$groupBy$iv = metaInfos;
-      int $i$f$groupBy = 0;
       Iterable $this$flatMapTo$iv$iv = $this$groupBy$iv;
       Map destination$iv$iv = new LinkedHashMap();
-      int $i$f$groupByTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          AbsMetaInfo it = (AbsMetaInfo)element$iv$iv;
-         int $i$a$$groupBy$CffParserImpl$getAllAbsVariantInfo$1 = 0;
          Object key$iv$iv = it.getFileName();
          Map $this$getOrPut$iv$iv$iv = destination$iv$iv;
-         int $i$f$getOrPut = 0;
          Object value$iv$iv$iv = $this$getOrPut$iv$iv$iv.get(key$iv$iv);
          Object var10000;
          if (value$iv$iv$iv == null) {
-            int $i$a$$getOrPut$CollectionsKt___CollectionsKt$groupByTo$list$1$iv$iv = 0;
             Object answer$iv$iv$iv = new ArrayList();
             $this$getOrPut$iv$iv$iv.put(key$iv$iv, answer$iv$iv$iv);
             var10000 = answer$iv$iv$iv;
@@ -191,45 +186,34 @@ public final class CffParserImpl implements CffParser {
       }
 
       Map var23 = destination$iv$iv;
-      $i$f$groupBy = 0;
       Map var27 = var23;
       destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity(var23.size()));
-      $i$f$groupByTo = 0;
       Iterable $this$associateByTo$iv$iv$iv = var27.entrySet();
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry var43 = (Entry)element$iv$iv$iv;
          Map var22 = destination$iv$iv;
-         int $i$a$$mapKeys$CffParserImpl$getAllAbsVariantInfo$2 = 0;
          BasVariantInfo var10001 = this.parseAbsData(fs, (AbsMetaInfo)((List)var43.getValue()).get(0));
          Entry var47 = (Entry)element$iv$iv$iv;
          BasVariantInfo var49 = var10001;
          Map var52 = var22;
-         int $i$a$$associateByTo$MapsKt__MapsKt$mapKeysTo$1$iv$iv = 0;
          Object item$iv$iv = var47.getValue();
          var52.put(var49, item$iv$iv);
       }
 
       $this$groupBy$iv = destination$iv$iv.entrySet();
-      $i$f$groupBy = 0;
       $this$flatMapTo$iv$iv = $this$groupBy$iv;
       var destination$iv$ivx = new ArrayList();
-      $i$f$groupByTo = 0;
 
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          Entry entry = (Entry)element$iv$iv;
-         int $i$a$$flatMap$CffParserImpl$getAllAbsVariantInfo$3 = 0;
          Iterable $this$map$iv = (Iterable)entry.getValue();
-         int $i$f$map = 0;
          Iterable var48 = $this$map$iv;
          var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : var48) {
             AbsMetaInfo it = (AbsMetaInfo)item$iv$iv;
             Collection var20 = destination$iv$ivxx;
-            int $i$a$$map$CffParserImpl$getAllAbsVariantInfo$3$1 = 0;
             var20.add(TuplesKt.to(it, entry.getKey()));
          }
 

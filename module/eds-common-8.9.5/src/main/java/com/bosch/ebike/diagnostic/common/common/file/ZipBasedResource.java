@@ -91,14 +91,12 @@ public final class ZipBasedResource extends Resource {
 
          try {
             ZipFile zipFile = e;
-            int $i$a$$use$ZipBasedResource$getContents$1 = 0;
             ZipEntry zipEntry = zipFile.getEntry(StringsKt.removePrefix(this.pathInZip.toString(), "/"));
             var var7 = zipFile.getInputStream(zipEntry);
             Throwable var8 = null;
 
             try {
                InputStream inputStream = var7;
-               int $i$a$$use$ZipBasedResource$getContents$1$1 = 0;
                Either var28;
                if (inputStream.skip(offset) < offset) {
                   var28 = Either.left(new ErrorResult.ErrorMessage("Offset error on input stream."));
@@ -141,7 +139,6 @@ public final class ZipBasedResource extends Resource {
 
          try {
             FileSystem fs = e;
-            int $i$a$$use$ZipBasedResource$writeBuffer$1 = 0;
             Path path = fs.getPath(this.pathInZip.toString());
             Files.write(path, b.array());
             return null;

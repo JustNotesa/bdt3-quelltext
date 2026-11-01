@@ -157,7 +157,6 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       this.bes2Source.init();
       this.bes3Source.init();
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1(null, this)),
@@ -231,7 +230,6 @@ public final class SoftwareUpdateResultService extends AbstractService implement
                SoftwareUpdateResultService var3 = this.this$0;
                SoftwareUpdateResultService var4 = this.this$0;
                synchronized (var3) {
-                  int $i$a$$synchronized$SoftwareUpdateResultService$doInit$2$1 = 0;
                   if (!Objects.equals(SoftwareUpdateResultService.access$getCurrentBikeIdentifier$p(var4), it)) {
                      SoftwareUpdateResultService.access$setCurrentBikeIdentifier$p(var4, it);
                      SoftwareUpdateResultService.access$resetLastSoftwareUpdateResult(var4);

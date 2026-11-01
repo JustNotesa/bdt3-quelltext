@@ -156,7 +156,6 @@ public final class IbdUserProfileControllerApi extends ApiClient {
       localVariableHeaders.put("Accept", "*/*");
       String var5 = userAgent;
       String $this$getIbdUserProfileRequestConfig_u24lambda_u2d0 = var5;
-      int $i$a$$apply$IbdUserProfileControllerApi$getIbdUserProfileRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$getIbdUserProfileRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var8 = RequestMethod.GET;
       return new RequestConfig<>(var8, "/v1/ibd/user-profile", localVariableHeaders, localVariableQuery, localVariableBody);

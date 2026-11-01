@@ -86,7 +86,6 @@ public class Component extends Product implements Diagnosable {
       CharSequence var1 = this.getIdentifier();
       CharSequence var10000;
       if (StringsKt.isBlank(var1)) {
-         int $i$a$$ifBlank$Component$toString$1 = 0;
          var10000 = this.getClass().getSimpleName().toString();
       } else {
          var10000 = var1;

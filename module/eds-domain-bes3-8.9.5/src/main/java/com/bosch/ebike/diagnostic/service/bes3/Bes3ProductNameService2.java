@@ -80,9 +80,7 @@ public final class Bes3ProductNameService2 extends AbstractService implements Pr
             ? CollectionsKt.listOf(((Bes3BduAdapter)adapter).getProductApplicationAvailable())
             : CollectionsKt.listOf(adapter.getProductName())
       );
-      int $i$f$combinex = 0;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(dependencies);
-      int $i$f$toTypedArray = 0;
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
       Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
       if (var10000 == null) {
@@ -90,7 +88,6 @@ public final class Bes3ProductNameService2 extends AbstractService implements Pr
       }
 
       Flow[] flowArray$iv = (Flow[])var10000;
-      int $i$f$unsafeFlow = 0;
       return new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1(flowArray$iv, this, adapter);
    }
 

@@ -158,11 +158,9 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
       this.columnThree.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$3);
       TableColumn[] $this$forEach$iv = new TableColumn[]{this.columnOne, this.columnTwo, this.columnThree};
       Iterable var7 = CollectionsKt.listOf($this$forEach$iv);
-      int $i$f$forEach = 0;
 
       for (Object element$iv : var7) {
          TableColumn it = (TableColumn)element$iv;
-         int $i$a$$forEach$Bes2AssistModeTransferSummaryView$initTable$4 = 0;
          BdTable var10000 = this.tblModes;
          if (this.tblModes == null) {
             Intrinsics.throwUninitializedPropertyAccessException("tblModes");

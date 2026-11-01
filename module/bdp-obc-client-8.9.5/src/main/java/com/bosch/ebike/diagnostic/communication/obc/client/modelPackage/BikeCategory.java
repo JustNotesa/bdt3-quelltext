@@ -114,12 +114,10 @@ public enum BikeCategory {
          Object var13;
          if (data != null) {
             Object it = data;
-            int $i$a$$let$BikeCategory$Companion$decode$1 = 0;
             String var10000 = String.valueOf(it).toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
             String normalizedData = var10000;
             Object[] $this$firstOrNull$iv = BikeCategory.values();
-            int $i$f$firstOrNull = 0;
             int var7 = 0;
             int var8 = $this$firstOrNull$iv.length;
 
@@ -135,7 +133,6 @@ public enum BikeCategory {
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   BikeCategory value = (BikeCategory)element$iv;
-                  int $i$a$$firstOrNull$BikeCategory$Companion$decode$1$1 = 0;
                   if (it != value) {
                      String var10001 = String.valueOf(value).toLowerCase(Locale.ROOT);
                      Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).toLowerCase(Locale.ROOT)");

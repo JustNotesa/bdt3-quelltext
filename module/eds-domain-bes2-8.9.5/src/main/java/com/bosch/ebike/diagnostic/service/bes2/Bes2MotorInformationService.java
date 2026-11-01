@@ -846,10 +846,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       );
       FlowKt.launchIn(FlowKt.onEach(this.getAdapter().getAbsVariant(), new Bes2MotorInformationService.doInit$8(this, null)), this.getScope());
       Flow $this$map$iv = this.getAdapter().getTotalMotorOnTime();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             new Bes2MotorInformationService$doInit$$inlined$map$1($this$unsafeTransform$iv$iv, this), new Bes2MotorInformationService.doInit$10(this, null)
@@ -857,10 +854,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          this.getScope()
       );
       $this$map$iv = this.getAdapter().getTotalPowerOnTime();
-      $i$f$map = 0;
       $this$unsafeTransform$iv$iv = $this$map$iv;
-      $i$f$unsafeTransform = 0;
-      $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             new Bes2MotorInformationService$doInit$$inlined$map$2($this$unsafeTransform$iv$iv, this), new Bes2MotorInformationService.doInit$12(this, null)
@@ -925,8 +919,6 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          this.getAdapter().getEnergyInUdam4()
       };
       flows$iv = flows$iv;
-      int $i$f$combine = 0;
-      int $i$f$unsafeFlow = 0;
       Flow combinedEnergyConsumption = FlowKt.distinctUntilChanged(
          FlowKt.debounce(new Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1(flows$iv), 50L)
       );
@@ -1520,7 +1512,6 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                if (circumferenceWithCs == null) {
                   if (circumference != null) {
                      KotlinBruecke.UShort_unbox$impl(circumference);
-                     int $i$a$$let$Bes2MotorInformationService$doInit$6$1 = 0;
                      var10000 = new Bes2BduRearWheelCircumferenceData(KotlinBruecke.UShort_unbox$impl(circumference), null, null);
                   } else {
                      var10000 = null;
@@ -1757,7 +1748,6 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                String var6;
                if (serialNumber != null) {
                   byte[] it = serialNumber;
-                  int $i$a$$let$Bes2MotorInformationService$initGearboxData$1$1 = 0;
                   if (vendorId == Bes2VendorId.SHIMANO) {
                      Bes2SerialNumberParser var10000 = Bes2SerialNumberParser.INSTANCE;
                      String var10001 = HexFormat.of().formatHex(it);

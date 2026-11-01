@@ -104,7 +104,6 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    @Nullable
    protected final TYPE_VARIANT fromObcTypeVariant(@Nullable ServiceBookTypeVariant typeVariant) {
       Iterable $this$firstOrNull$iv = bdpTypeVariantToObcTypeVariant.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -112,7 +111,6 @@ public abstract class DetailsConverter<T extends EntryDetail> {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$DetailsConverter$fromObcTypeVariant$1 = 0;
             if (it.getValue() != typeVariant) {
                continue;
             }
@@ -136,7 +134,6 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    @Nullable
    protected final ComponentRuntimeState toBdpSpecialState(@Nullable SpecialState specialState) {
       Iterable $this$firstOrNull$iv = bdpSpecialStateToObcSpecialState.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -144,7 +141,6 @@ public abstract class DetailsConverter<T extends EntryDetail> {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$DetailsConverter$toBdpSpecialState$1 = 0;
             if (it.getValue() != specialState) {
                continue;
             }

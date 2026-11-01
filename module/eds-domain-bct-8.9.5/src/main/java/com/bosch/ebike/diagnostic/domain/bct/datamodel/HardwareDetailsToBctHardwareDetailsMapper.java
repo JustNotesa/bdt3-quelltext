@@ -70,7 +70,6 @@ public final class HardwareDetailsToBctHardwareDetailsMapper implements Function
          BctDetail[] var9 = var3;
          DetailGroup var8 = var10001;
          ListMultimap var7 = groups;
-         int $i$a$$let$HardwareDetailsToBctHardwareDetailsMapper$invoke$1 = 0;
          Semver var12 = SemverUtils.tryParseVersionSafe$default(p0, null, 2, null);
          var10000 = var7;
          var10001 = var8;
@@ -98,7 +97,6 @@ public final class HardwareDetailsToBctHardwareDetailsMapper implements Function
          BctDetail[] var22 = var3;
          DetailGroup var21 = var10001;
          ListMultimap var20 = var10000;
-         int $i$a$$let$HardwareDetailsToBctHardwareDetailsMapper$invoke$2 = 0;
          Semver var25 = SemverUtils.tryParseVersionSafe$default(var18, null, 2, null);
          var10000 = var20;
          var10001 = var21;

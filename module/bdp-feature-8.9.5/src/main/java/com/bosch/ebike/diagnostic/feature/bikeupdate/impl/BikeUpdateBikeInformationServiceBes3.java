@@ -87,15 +87,12 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
    @NotNull
    public final List<IbdUpdateComponentId> getUpdatableComponents() {
       Iterable $this$map$iv = Bes3Component.Companion.getValues();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateBikeInformationServiceBes3$getUpdatableComponents$1 = 0;
          var10.add(new IbdUpdateComponentIdBes3(p0));
       }
 
@@ -108,15 +105,12 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
          ? CollectionsKt.listOf(AntiLockBrakeSystem.INSTANCE)
          : CollectionsKt.emptyList();
       Iterable $this$map$iv = CollectionsKt.plus(absIfConfigured, Motor.INSTANCE);
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateBikeInformationServiceBes3$getCoreComponents$1 = 0;
          var11.add(new IbdUpdateComponentIdBes3(p0));
       }
 
@@ -171,15 +165,12 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
          .orElse(new ArrayList<>());
       Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(Bike.\u2026 .orElse(mutableListOf())");
       Iterable $this$map$iv = (Iterable)var10000;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateBikeInformationServiceBes3$getComponentsInApplication$1 = 0;
          var10.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
       }
 

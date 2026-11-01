@@ -130,10 +130,7 @@ public final class SwsmSecurityModuleModule implements SecurityModuleModule {
    @Override
    public Flow<SecurityModuleRole> getRole() {
       Flow $this$map$iv = this.swsmService.getRole();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new SwsmSecurityModuleModule$special$$inlined$map$1($this$unsafeTransform$iv$iv, this);
    }
 

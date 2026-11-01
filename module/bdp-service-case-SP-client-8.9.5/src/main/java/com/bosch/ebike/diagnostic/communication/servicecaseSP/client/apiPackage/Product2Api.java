@@ -342,7 +342,6 @@ public final class Product2Api extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findProduct2RequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$Product2Api$findProduct2RequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findProduct2RequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -441,7 +440,6 @@ public final class Product2Api extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getProduct2ByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$Product2Api$getProduct2ByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getProduct2ByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

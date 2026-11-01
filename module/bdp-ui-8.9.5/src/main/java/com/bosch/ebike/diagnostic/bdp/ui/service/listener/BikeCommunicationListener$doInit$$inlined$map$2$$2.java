@@ -60,10 +60,8 @@ public final class BikeCommunicationListener$doInit$$inlined$map$2$$2<T> impleme
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             CommunicationState it = (CommunicationState)valuex;
-            int $i$a$$map$BikeCommunicationListener$doInit$showPopup$1 = 0;
             Pair var10001 = TuplesKt.to(it, Boxing.boxBoolean(it.isConnecteButNotReadOut()));
             $continuation.label = 1;
             if (var9.emit(var10001, $continuation) == var5) {
@@ -72,7 +70,6 @@ public final class BikeCommunicationListener$doInit$$inlined$map$2$$2<T> impleme
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

@@ -95,15 +95,12 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       Intrinsics.checkNotNullExpressionValue(var10001, "right");
       Iterable $this$map$iv = (Iterable)var10001;
       ComponentUpdateCheckStatus var11 = var10000;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdUpdateReleaseSetInfoBes3 itx = (IbdUpdateReleaseSetInfoBes3)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$ReleaseSetServiceBes3LegacyParticipant$fromEither$both$2$1 = 0;
          var12.add(itx.getReleaseSet());
       }
 

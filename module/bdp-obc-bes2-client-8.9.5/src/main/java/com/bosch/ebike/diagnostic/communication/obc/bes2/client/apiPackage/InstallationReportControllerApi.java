@@ -152,7 +152,6 @@ public final class InstallationReportControllerApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$installationReportsPostRequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$InstallationReportControllerApi$installationReportsPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$installationReportsPostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/installation-reports", localVariableHeaders, localVariableQuery, localVariableBody);

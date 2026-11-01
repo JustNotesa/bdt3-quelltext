@@ -135,7 +135,6 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
    @Override
    protected void doInit() {
       Flow $this$flatMapLatest$iv = this.registry.getImplementations$eds_domain_securitymodule();
-      int $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1(null)),
@@ -144,16 +143,12 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
          this.getScope()
       );
       $this$flatMapLatest$iv = this.currentSecurityModule;
-      $i$f$flatMapLatest = 0;
       Flow $this$unsafeTransform$iv$iv = $this$flatMapLatest$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(new SecurityModuleServiceImpl$doInit$$inlined$map$1($this$unsafeTransform$iv$iv), new SecurityModuleServiceImpl.doInit$4(this, null)),
          this.getScope()
       );
       $this$flatMapLatest$iv = this.currentSecurityModule;
-      $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$2(null)),
@@ -162,7 +157,6 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
          this.getScope()
       );
       $this$flatMapLatest$iv = this.currentSecurityModule;
-      $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$3(null)),
@@ -171,7 +165,6 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
          this.getScope()
       );
       $this$flatMapLatest$iv = this.currentSecurityModule;
-      $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4(null)),

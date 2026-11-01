@@ -149,17 +149,13 @@ public final class ServiceInspectionService extends AbstractService implements I
    @NotNull
    public final Flow<Boolean> getBikeConnected() {
       Flow $this$map$iv = this.generation.getGeneration();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return new ServiceInspectionService$special$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 
    @NotNull
    public final Flow<List<InspectionCategory>> getConnectedComponents() {
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new ServiceInspectionService$special$$inlined$flatMapLatest$1(null, this));
    }
 
@@ -200,7 +196,6 @@ public final class ServiceInspectionService extends AbstractService implements I
    protected void doInit() {
       FlowKt.launchIn(FlowKt.onEach(this.currentBikeIdentifier, new ServiceInspectionService.doInit$1(this, null)), this.getScope());
       Flow $this$flatMapLatest$iv = this.generation.getGeneration();
-      int $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new ServiceInspectionService$doInit$$inlined$flatMapLatest$1(null, this)),
@@ -264,7 +259,6 @@ public final class ServiceInspectionService extends AbstractService implements I
                ServiceInspectionService var3 = this.this$0;
                ServiceInspectionService var4 = this.this$0;
                synchronized (var3) {
-                  int $i$a$$synchronized$ServiceInspectionService$doInit$1$1 = 0;
                   if (!Objects.equals(ServiceInspectionService.access$getLastActualBikeIdentifier$p(var4), it)) {
                      ServiceInspectionService.access$setLastActualBikeIdentifier$p(var4, it);
                      var4.getLastInspectionResult().setValue(null);

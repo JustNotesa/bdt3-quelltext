@@ -122,16 +122,13 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
    ) {
       Intrinsics.checkNotNullParameter(entryDetails, "entryDetails");
       Map $this$map$iv = entryDetails.getInspectionResults().getInspections();
-      int $i$f$map = 0;
       Map $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList($this$map$iv.size());
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv0 : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv0;
          Entry entry = item$iv$iv;
          Collection var19 = destination$iv$iv;
-         int $i$a$$map$InspectionDetailsConverter$toObcDetails$inspections$1 = 0;
          ServiceBookCategoryType categoryType = this.toObcCategory(((InspectionCategory)entry.getKey()).getType());
          ServiceBookTypeVariant typeVariant = this.toObcTypeVariant(((InspectionCategory)entry.getKey()).getTypeVariant());
          EntryDetailsInspectionResult var10000;
@@ -186,7 +183,6 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
 
    private final ServiceActionResult inspectionResultToServiceActionResult(InspectionResult actionResult) {
       Iterable $this$firstOrNull$iv = this.serviceActionResultToInspectionResult.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -194,7 +190,6 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$InspectionDetailsConverter$inspectionResultToServiceActionResult$1 = 0;
             if (it.getValue() != actionResult) {
                continue;
             }
@@ -311,7 +306,6 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
 
    private final InspectionCategoryType fromObcCategory(ServiceBookCategoryType type) {
       Iterable $this$firstOrNull$iv = this.bdpCategoryToObcCategory.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -319,7 +313,6 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$InspectionDetailsConverter$fromObcCategory$1 = 0;
             if (it.getValue() != type) {
                continue;
             }
@@ -341,16 +334,13 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
          List var14 = var10000.getInspections();
          if (var14 != null) {
             Iterable $this$associate$iv = var14;
-            int $i$f$associate = 0;
             int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associate$iv, 10)), 16);
             Iterable $this$associateTo$iv$iv = $this$associate$iv;
             Map destination$iv$iv = new LinkedHashMap(capacity$iv);
-            int $i$f$associateTo = 0;
 
             for (Object element$iv$iv : $this$associateTo$iv$iv) {
                Map var10 = destination$iv$iv;
                EntryDetailsInspectionResult it = (EntryDetailsInspectionResult)element$iv$iv;
-               int $i$a$$associate$InspectionDetailsConverter$createInspections$1 = 0;
                Pair var13 = this.toCategoryServiceActionsPair(it);
                var10.put(var13.getFirst(), var13.getSecond());
             }

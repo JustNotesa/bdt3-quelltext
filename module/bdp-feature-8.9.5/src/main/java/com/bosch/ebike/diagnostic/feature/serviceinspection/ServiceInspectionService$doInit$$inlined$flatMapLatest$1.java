@@ -56,7 +56,6 @@ public final class ServiceInspectionService$doInit$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             BikeGeneration p0 = (BikeGeneration)it;
-            int $i$a$$flatMapLatest$ServiceInspectionService$doInit$2 = 0;
             Flow var10001 = ServiceInspectionService.access$getBikeIdentifier(this.receiver$inlined, p0);
             Continuation var10002 = this;
             this.label = 1;

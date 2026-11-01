@@ -180,7 +180,6 @@ public final class HibernateConnector implements Initializable {
 
       if (this.serviceRegistry != null) {
          ServiceRegistry serviceRegistry = this.serviceRegistry;
-         int $i$a$$let$HibernateConnector$shutdown$1 = 0;
 
          try {
             StandardServiceRegistryBuilder.destroy(serviceRegistry);

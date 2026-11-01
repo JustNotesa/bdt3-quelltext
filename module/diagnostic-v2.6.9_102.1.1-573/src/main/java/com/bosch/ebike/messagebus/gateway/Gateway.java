@@ -26,5 +26,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface Gateway extends Addressable {
    @Nullable
-   Object handleMessageFromBroker(@NotNull Message var1, @NotNull Continuation<? super Unit> var2);
+   Object handleMessageFromBroker(@NotNull Message message, @NotNull Continuation<? super Unit> $completion);
 }

@@ -126,10 +126,7 @@ public abstract class LegacyParticipant extends AbstractParticipant {
       Intrinsics.checkNotNullParameter(then, "then");
       this.uninitializedServiceDependencies.add(service);
       Flow $this$filter$iv = service.isInitialized();
-      int $i$f$filter = 0;
       Flow $this$unsafeTransform$iv$iv = $this$filter$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.take(new LegacyParticipant$afterInitialization$$inlined$filter$1($this$unsafeTransform$iv$iv), 1),

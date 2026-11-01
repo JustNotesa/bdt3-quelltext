@@ -289,555 +289,417 @@ public final class DiagnosticDetailFormatterList {
             .getDetailInfo(new HardwareDetail<>(((WrappedHardwareDetailId)d).getHardwareDetailId(), detail.getValue()), this.getComponent(base));
       } else if (d instanceof BleMacAddress) {
          BdDetailInfo it$iv = this.list.getBleMacAddress(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BleVendorId) {
          BdDetailInfo it$iv = this.list.getBleVendorId(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BleComponentId) {
          BdDetailInfo it$iv = this.list.getBleComponentId(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof HardwareVersionStr) {
          BdDetailInfo it$iv = this.list.getBleHwVersion(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ModemFirmwareVersion) {
          BdDetailInfo it$iv = this.list.getModemFirmwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof SoftwareVersionStr) {
          BdDetailInfo it$iv = this.list.getBleSwVersion(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof HighPowerPortActive) {
          BdDetailInfo it$iv = this.list.getHighPowerPortActive();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BduLockFeatureEnabled) {
          BdDetailInfo it$iv = this.list.getBduLockFeatureEnabled();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BduLocked) {
          BdDetailInfo it$iv = this.list.getComponentLockedBdu();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof LowPowerPortActive) {
          BdDetailInfo it$iv = this.list.getLowPowerPortActive();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MultiPurposePowerPort) {
          BdDetailInfo it$iv = this.list.getMultiPurposePowerPort();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof PrimarySpeedSource) {
          BdDetailInfo it$iv = this.list.getPrimarySpeedSource();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof SecondarySpeedSource) {
          BdDetailInfo it$iv = this.list.getSecondSpeedSource();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsBrakeDiskSizeFront) {
          BdDetailInfo it$iv = this.list.getFrontBrakeDiscSize();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsBrakeFoundationFront) {
          BdDetailInfo it$iv = this.list.getFrontBrakeFoundation();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsBrakeHoseLengthFromCaliper) {
          BdDetailInfo it$iv = this.list.getBrakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsBrakeHoseLengthFromMasterCylinder) {
          BdDetailInfo var24 = this.list.getBrakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem();
-         int $i$f$typeCheck = 0;
          var10000 = var24;
       } else if (d instanceof AbsCalibrationType) {
          BdDetailInfo it$iv = this.list.getAbsCalibrationType();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BduComponentLockNonce) {
          BdDetailInfo it$iv = this.list.getComponentLockNonceBdu();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BduMaximumMotorTorque) {
          BdDetailInfo it$iv = this.list.getMaximumAvailableMotorTorque();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BduSystemId) {
          BdDetailInfo it$iv = this.list.getBikeIdBdu();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BrcBatterySoc) {
          BdDetailInfo it$iv = this.list.getInternalBatteryVoltageBrc();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BrcSystemId) {
          BdDetailInfo it$iv = this.list.getBikeIdBrc();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BrcTime) {
          BdDetailInfo it$iv = this.list.getTimeBrcOld();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmShippingMode) {
          BdDetailInfo it$iv = this.list.getShippingMode();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmTransportationModeConfiguration) {
          BdDetailInfo it$iv = this.list.getTransportationModeConfiguration();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmBatteryStatus) {
          BdDetailInfo it$iv = this.list.getBatteryStatusBcm();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmBatteryVoltage) {
          BdDetailInfo it$iv = this.list.getBatteryVoltageBcm();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmLatestGnssTimestamp) {
          BdDetailInfo it$iv = this.list.getLatestGnssTimestamp();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmAlarmFeatureEnabledConfiguration) {
          BdDetailInfo it$iv = this.list.getAlarmFeatureEnabledConfiguration();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmAlarmFeatureSettingsMotionAlarm) {
          BdDetailInfo it$iv = this.list.getAlarmFeatureSettingsMotionAlarm();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BcmAlarmFeatureSettingsSignificantMotionAlarm) {
          BdDetailInfo it$iv = this.list.getAlarmFeatureSettingsSignificantMotionAlarm();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsMode) {
          BdDetailInfo it$iv = this.list.getAbsMode();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsReleasedAfterAssembly) {
          BdDetailInfo it$iv = this.list.getAbsReleasedAfterAssembly();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof FrontWheelSpeedSensorAssemblyTest) {
          BdDetailInfo it$iv = this.list.getFrontWheelSpeedSensorAssemblyTest();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof RearWheelSpeedSensorAssemblyTest) {
          BdDetailInfo it$iv = this.list.getRearWheelSpeedSensorAssemblyTest();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof PresentCellVoltage) {
          BdDetailInfo it$iv = this.list.getPresentCellVoltage(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MinimumCellVoltage) {
          BdDetailInfo it$iv = this.list.getMinimumCellVoltage();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof DeliveredWhOverLifetime) {
          BdDetailInfo it$iv = this.list.getDeliveredWhOverLifetime(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof DurationInThermalProtection) {
          BdDetailInfo it$iv = this.list.getDurationInThermalProtection(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MaximumChargingCurrent) {
          BdDetailInfo it$iv = this.list.getMaximumChargingCurrent(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof PresentCellTemperature) {
          BdDetailInfo it$iv = this.list.getPresentCellTemperature(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MaximumPackTemperature) {
          BdDetailInfo it$iv = this.list.getMaximumPackTemperature(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MinimumPackTemperature) {
          BdDetailInfo it$iv = this.list.getMinimumPackTemperature(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NumberOfChargeCycles) {
          BdDetailInfo it$iv = this.list.getNumberOfChargeCycles(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof StateOfChargeBbp) {
          BdDetailInfo it$iv = this.list.getStateOfChargeBbp(this.getBattery(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BleBatteryCharge) {
          BdDetailInfo it$iv = this.list.getBleBatteryCharge(this.getBleDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AutoGearEnabled) {
          BdDetailInfo it$iv = this.list.getAutoGearEnabled();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AutoDownShift) {
          BdDetailInfo it$iv = this.list.getAutoDownShift();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof DefaultGear) {
          BdDetailInfo it$iv = this.list.getDefaultGear();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxHwVersion) {
          BdDetailInfo it$iv = this.list.getGearboxHwVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxProductId) {
          BdDetailInfo it$iv = this.list.getGearboxProductId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxSerialNumber) {
          BdDetailInfo it$iv = this.list.getGearboxSerialNumber();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxSwVersion) {
          BdDetailInfo it$iv = this.list.getGearboxSoftwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxVendorId) {
          BdDetailInfo it$iv = this.list.getGearboxVendorId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof GearboxType) {
          BdDetailInfo it$iv = this.list.getGearboxType();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NumberOfGears) {
          BdDetailInfo it$iv = this.list.getNumberOfGears();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof EbikeDisablerFunction) {
          BdDetailInfo it$iv = this.list.getDisablerFunction();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof StatusDisablerFunction) {
          BdDetailInfo it$iv = this.list.getDisablerFunctionStatus();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof EbikeRecoveryIdentifier) {
          BdDetailInfo it$iv = this.list.getDisablerRecoveryIdentifier();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BatteryCode) {
          BdDetailInfo it$iv = this.list.getBatteryCode();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ComponentType) {
          BdDetailInfo it$iv = this.list.getComponentType();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ManufacturingDateUnformatted) {
          BdDetailInfo it$iv = this.list.getManufacturingDate();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof DeliveredAhOverLifetime) {
          BdDetailInfo it$iv = this.list.getDeliveredAhOverLifetime();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationGearshiftName) {
          BdDetailInfo it$iv = this.list.getApplicationGearshiftCurrentName();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationGearshiftId) {
          BdDetailInfo it$iv = this.list.getApplicationGearshiftCurrentId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BatteryKeyLockNumber) {
          BdDetailInfo it$iv = this.list.getBatteryKeyLockNumber();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof FrontWheelCircumference) {
          BdDetailInfo it$iv = this.list.getFrontWheelCircumference();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof WalkAssistanceMaxSpeed) {
          BdDetailInfo it$iv = this.list.getWalkAssistConfigurationMaximumSpeed();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MaxAssistanceSpeed) {
          BdDetailInfo it$iv = this.list.getMaxAssistantSpeed();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MaximumGearRatio) {
          BdDetailInfo it$iv = this.list.getMaximumGearRatio();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemBikeId) {
          BdDetailInfo it$iv = this.list.getOemBikeId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemBikeModelId) {
          BdDetailInfo it$iv = this.list.getOemBikeModelId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemBrandName) {
          BdDetailInfo it$iv = this.list.getOemBrandName();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemManufacturingDate) {
          BdDetailInfo it$iv = this.list.getOemManufacturingDate();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemManufacturingLine) {
          BdDetailInfo it$iv = this.list.getOemManufacturingLine();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemManufacturingLocation) {
          BdDetailInfo it$iv = this.list.getOemManufacturingLocation();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof RearWheelCircumferenceOem) {
          BdDetailInfo it$iv = this.list.getRearWheelCircumferenceOem();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof RearWheelCircumferenceUser) {
          BdDetailInfo it$iv = this.list.getRearWheelCircumferenceUser();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof SystemId) {
          BdDetailInfo it$iv = this.list.getBikeIdBdu();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof TuningFlag) {
          BdDetailInfo it$iv = this.list.getSpeedManipulation();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof WalkAssistConfigurableIbd) {
          BdDetailInfo it$iv = this.list.getWalkAssistConfigurableIbd();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof WalkAssistEnabledIbd) {
          BdDetailInfo it$iv = this.list.getWalkAssistEnabled();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationProductId) {
          BdDetailInfo it$iv = this.list.getApplicationProductCurrentId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationProductName) {
          BdDetailInfo it$iv = this.list.getApplicationProductCurrentName();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationRegioSpeedId) {
          BdDetailInfo it$iv = this.list.getApplicationRegioSpeedCurrentId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationRegioSpeedName) {
          BdDetailInfo it$iv = this.list.getApplicationRegioSpeedCurrentName();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Bes3BikeCategory) {
          BdDetailInfo it$iv = this.list.getBikeCategory();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BikeLightAvailable) {
          BdDetailInfo it$iv = this.list.getBikeLightAvailable();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BikeLightConfigurableIbd) {
          BdDetailInfo it$iv = this.list.getBikeLightConfigurableIbd();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Bes3BikeLightConfiguration) {
          BdDetailInfo it$iv = this.list.getBikeLightConfiguration();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BikeLightPower) {
          BdDetailInfo it$iv = this.list.getBikeLightPower();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof HighPowerPortConfigurableByIbd) {
          BdDetailInfo it$iv = this.list.getHighPowerPortConfigurableByIbd();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Language) {
          BdDetailInfo it$iv = this.list.getLanguage();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof LowPowerPortConfigurableByIbd) {
          BdDetailInfo it$iv = this.list.getLowPowerPortConfigurableByIbd();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MultiPurposePortConfigurableByIbd) {
          BdDetailInfo it$iv = this.list.getMultiPurposePortConfigurableByIbd();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof OemFreeTextField) {
          BdDetailInfo it$iv = this.list.getOemFreeTextField();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Time) {
          BdDetailInfo it$iv = this.list.getTimeBrc();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof TimeFormat) {
          BdDetailInfo it$iv = this.list.getTimeFormat();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof TimeZone) {
          BdDetailInfo it$iv = this.list.getTimeZone();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Units) {
          BdDetailInfo it$iv = this.list.getUnits();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ConnectModuleReady) {
          BdDetailInfo var109 = this.list.getConnectModuleReady(false, false);
-         int $i$f$typeCheck = 0;
          var10000 = var109;
       } else if (d instanceof SystemLockFeatureEnabled) {
          BdDetailInfo it$iv = this.list.getSystemLockFeatureEnabled();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof SystemLocked) {
          BdDetailInfo it$iv = this.list.getSystemLocked();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof RangeExtenderReady) {
          BdDetailInfo it$iv = this.list.getRangeExtenderReady();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof PurionBatteryChargeState) {
          BdDetailInfo it$iv = this.list.getPurionBatteryChargeState();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsVariantChecksum) {
          BdDetailInfo it$iv = this.list.getAbsVariantChecksum();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsVariantId) {
          BdDetailInfo it$iv = this.list.getAbsVariantId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ApplicationId) {
          BdDetailInfo it$iv = this.list.getApplicationId();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Bes2BikeCategory) {
          BdDetailInfo it$iv = this.list.getBes2BikeCategory();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BikeLightOutput) {
          BdDetailInfo it$iv = this.list.getBikeLightOutput();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Bes2BikeLightConfiguration) {
          BdDetailInfo it$iv = this.list.getBes2BikeLightConfiguration();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof DriveOffEnabled) {
          BdDetailInfo it$iv = this.list.getDriveOffEnabled();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MinimumGearRatio) {
          BdDetailInfo it$iv = this.list.getMinimumGearRatio();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof ModelYear) {
          BdDetailInfo it$iv = this.list.getModelYear();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof RearWheelCircumferenceChecksum) {
          BdDetailInfo it$iv = this.list.getRearWheelCircumferenceChecksum();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof Bes2Language) {
          BdDetailInfo it$iv = this.list.getBes2language();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NyonBatteryChargeValue) {
          BdDetailInfo it$iv = this.list.getNyonBatteryChargeValue();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof BackendSoftwareVersion) {
          BdDetailInfo it$iv = this.list.getBackendSoftwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof FrontendSoftwareVersion) {
          BdDetailInfo it$iv = this.list.getFrontendSoftwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MapSoftwareVersion) {
          BdDetailInfo it$iv = this.list.getMapSoftwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof TripTime) {
          BdDetailInfo it$iv = this.list.getTripTime();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof TripDistance) {
          BdDetailInfo it$iv = this.list.getTripDistance();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof MaxSpeed) {
          BdDetailInfo it$iv = this.list.getMaxSpeed();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsPartNumberKit) {
          BdDetailInfo it$iv = this.list.getAbsPartNumberKit();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsPartNumberHydraulicUnit) {
          BdDetailInfo it$iv = this.list.getAbsPartNumberHydraulicUnit();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsManufactureDate) {
          BdDetailInfo it$iv = this.list.getAbsManufactureDate();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsSerialNumber) {
          BdDetailInfo it$iv = this.list.getAbsSerialNumber();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsSoftwareVersion) {
          BdDetailInfo it$iv = this.list.getAbsSoftwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsHardwareVersion) {
          BdDetailInfo it$iv = this.list.getAbsHardwareVersion();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NumberOfAbsControls) {
          BdDetailInfo it$iv = this.list.getAbsNumberOfControls();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NumberOfFrontWheelSlipEvents) {
          BdDetailInfo it$iv = this.list.getAbsNumberOfFrontWheelSlipEvents();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof NumberOfRearWheelLiftEvents) {
          BdDetailInfo it$iv = this.list.getAbsNumberOfRearWheelLiftEvents();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsSynchronizationStatus) {
          BdDetailInfo it$iv = this.list.getAbsSynchronizationStatus();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof AbsNumberOfSoftwareUpdates) {
          BdDetailInfo it$iv = this.list.getAbsNumberOfSoftwareUpdates();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof WssTestStatusFront) {
          BdDetailInfo it$iv = this.list.getAbsWssTestStatusFront();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof WssTestStatusBack) {
          BdDetailInfo it$iv = this.list.getAbsWssTestStatusBack();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else if (d instanceof StartupAssistModeConfiguration) {
          BdDetailInfo it$iv = this.list.getStartAssistModeConfiguration();
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       } else {
          if (!(d instanceof ManufacturerName)) {
@@ -848,7 +710,6 @@ public final class DiagnosticDetailFormatterList {
          }
 
          BdDetailInfo it$iv = this.list.getManufacturerName(this.getThirdPartyDevice(base));
-         int $i$f$typeCheck = 0;
          var10000 = it$iv;
       }
 
@@ -920,7 +781,6 @@ public final class DiagnosticDetailFormatterList {
    }
 
    private final <T, S> BdDetailInfo<T, S> typeCheck(DiagnosticDetailId<T> $this$typeCheck, BdDetailInfo<T, S> it) {
-      int $i$f$typeCheck = 0;
       return it;
    }
 

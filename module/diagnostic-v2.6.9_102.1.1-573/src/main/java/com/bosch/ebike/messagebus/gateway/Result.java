@@ -85,12 +85,12 @@ public abstract class Result<T> {
          return new Result.Failure<>(statusCode);
       }
 
-      public static Result.Failure copy$default(Result.Failure var0, ResponseMessageStatusCode var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.statusCode;
+      public static Result.Failure copy$default(Result.Failure $this, ResponseMessageStatusCode statusCode, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            statusCode = $this.statusCode;
          }
 
-         return var0.copy(var1);
+         return $this.copy(statusCode);
       }
 
       @NotNull
@@ -114,8 +114,8 @@ public abstract class Result<T> {
             return false;
          }
 
-         Result.Failure var2 = (Result.Failure)other;
-         return this.statusCode == var2.statusCode;
+         Result.Failure otherMessage = (Result.Failure)other;
+         return this.statusCode == otherMessage.statusCode;
       }
    }
 
@@ -168,12 +168,12 @@ public abstract class Result<T> {
          return new Result.Success<>((T)value);
       }
 
-      public static Result.Success copy$default(Result.Success var0, Object var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.value;
+      public static Result.Success copy$default(Result.Success $this, Object value, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            value = $this.value;
          }
 
-         return var0.copy(var1);
+         return $this.copy(value);
       }
 
       @NotNull
@@ -197,8 +197,8 @@ public abstract class Result<T> {
             return false;
          }
 
-         Result.Success var2 = (Result.Success)other;
-         return Intrinsics.areEqual(this.value, var2.value);
+         Result.Success otherMessage = (Result.Success)other;
+         return Intrinsics.areEqual(this.value, otherMessage.value);
       }
    }
 }

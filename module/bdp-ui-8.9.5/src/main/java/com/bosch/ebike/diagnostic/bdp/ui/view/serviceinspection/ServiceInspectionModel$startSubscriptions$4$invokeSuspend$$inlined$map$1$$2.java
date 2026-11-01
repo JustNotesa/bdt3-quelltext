@@ -67,30 +67,24 @@ public final class ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$in
                ResultKt.throwOnFailure($result);
                Object valuex = value;
                FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-               int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
                var9 = $this$map_u24lambda_u2d4;
                ServiceInspectionResult inspectionResult = (ServiceInspectionResult)valuex;
-               int $i$a$$map$ServiceInspectionModel$startSubscriptions$4$hasResult$1 = 0;
                if (inspectionResult != null) {
                   Map var10000 = inspectionResult.getInspections();
                   if (var10000 != null) {
                      Collection var29 = var10000.values();
                      if (var29 != null) {
                         Iterable $this$flatMap$iv = var29;
-                        int $i$f$flatMap = 0;
                         Iterable $i$f$any = $this$flatMap$iv;
                         var destination$iv$iv = new ArrayList();
-                        int $i$f$flatMapTo = 0;
 
                         for (Object element$iv$iv : $i$f$any) {
                            Map it = (Map)element$iv$iv;
-                           int $i$a$$flatMap$ServiceInspectionModel$startSubscriptions$4$hasResult$1$1 = 0;
                            Iterable list$iv$iv = it.values();
                            CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
                         }
 
                         var $this$any$iv = (Iterable & List)destination$iv$iv;
-                        int $i$f$anyx = 0;
                         if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
                            var30 = false;
                            break label56;
@@ -98,7 +92,6 @@ public final class ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$in
 
                         for (Object element$iv : $this$any$iv) {
                            ServiceActionResult it = (ServiceActionResult)element$iv;
-                           int $i$a$$any$ServiceInspectionModel$startSubscriptions$4$hasResult$1$2 = 0;
                            if (it != ServiceActionResult.NOT_CHECKED) {
                               var30 = true;
                               break label56;
@@ -122,7 +115,6 @@ public final class ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$in
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

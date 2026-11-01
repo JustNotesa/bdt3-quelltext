@@ -54,7 +54,6 @@ public final class BbpDetailsToBctHardwareDetailsMapper implements Function1<Bbp
          BctDetailId var7 = var10002;
          DetailGroup var6 = var10001;
          ListMultimap var5 = hwDetailGroups;
-         int $i$a$$let$BbpDetailsToBctHardwareDetailsMapper$invoke$1 = 0;
          Semver var8 = SemverUtils.tryParseVersionSafe$default(it, null, 2, null);
          var10000 = var5;
          var10001 = var6;

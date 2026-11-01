@@ -341,7 +341,6 @@ public abstract class Resource {
             Either var16;
             try {
                FileInputStream it = var15;
-               int $i$a$$use$Resource$PathBased$getContents$1 = 0;
                stream.skip(offset);
                var16 = Either.right(stream.readAllBytes());
             } catch (Throwable var11) {
@@ -377,7 +376,6 @@ public abstract class Resource {
 
             try {
                SeekableByteChannel openResourceForPushs = (SeekableByteChannel)var13;
-               int $i$a$$use$Resource$PathBased$writeBuffer$1 = 0;
                int var14 = openResourceForPushs.write(b);
             } catch (Throwable var9) {
                e = var9;

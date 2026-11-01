@@ -341,7 +341,6 @@ public final class LeadApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findLeadRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$LeadApi$findLeadRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findLeadRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -440,7 +439,6 @@ public final class LeadApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getLeadByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$LeadApi$getLeadByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getLeadByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

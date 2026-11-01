@@ -39,7 +39,6 @@ public final class AssistModeDataUtil {
       Intrinsics.checkNotNullParameter(assistModeDatas, "assistModeDatas");
       List $this$foldRight$iv = assistModeDatas;
       Object initial$iv = (String)null;
-      int $i$f$foldRight = 0;
       Object accumulator$iv = initial$iv;
       if (!$this$foldRight$iv.isEmpty()) {
          ListIterator iterator$iv = $this$foldRight$iv.listIterator($this$foldRight$iv.size());
@@ -48,7 +47,6 @@ public final class AssistModeDataUtil {
             Object var10000 = iterator$iv.previous();
             Object name = accumulator$iv;
             AssistModeData data = (AssistModeData)var10000;
-            int $i$a$$foldRight$AssistModeDataUtil$getFirstNonNullName$1 = 0;
             var10000 = name;
             if (name == null) {
                var10000 = data != null ? data.getName() : null;

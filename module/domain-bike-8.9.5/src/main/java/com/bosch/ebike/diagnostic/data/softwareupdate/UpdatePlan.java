@@ -84,60 +84,49 @@ public final class UpdatePlan {
    public final Map<IbdUpdateComponentId, ComponentPlanState> overallState(@NotNull Map<IbdUpdateComponentId, ? extends BikeUpdateComponentInfo> components) {
       Intrinsics.checkNotNullParameter(components, "components");
       Iterable $this$associateWith$iv = SetsKt.minus(this.componentsAtStart, components.keySet());
-      int $i$f$associateWith = 0;
       Map result$iv = new LinkedHashMap(
          RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$iv, 10)), 16)
       );
       Iterable $this$associateWithTo$iv$iv = $this$associateWith$iv;
-      int $i$f$associateWithTo = 0;
 
       for (Object element$iv$iv : $this$associateWithTo$iv$iv) {
          Map var10000 = result$iv;
          IbdUpdateComponentId $this$associateByTo$iv$iv$iv = (IbdUpdateComponentId)element$iv$iv;
          Object var22 = element$iv$iv;
          Map var21 = var10000;
-         int $i$a$$associateWith$UpdatePlan$overallState$missingComponents$1 = 0;
          ComponentPlanState var23 = ComponentPlanState.MISSING;
          var21.put(var22, var23);
       }
 
       Map missingComponents = result$iv;
       Iterable $this$associateWith$ivx = CollectionsKt.minus(this.coreComponents, this.componentsAtStartInApplication);
-      int $i$f$associateWithx = 0;
       LinkedHashMap result$ivx = new LinkedHashMap(
          RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$ivx, 10)), 16)
       );
       Iterable $this$associateWithTo$iv$ivx = $this$associateWith$ivx;
-      int $i$f$associateWithTox = 0;
 
       for (Object element$iv$iv : $this$associateWithTo$iv$ivx) {
          Map var48 = result$ivx;
          IbdUpdateComponentId var39 = (IbdUpdateComponentId)element$iv$iv;
          Object var44 = element$iv$iv;
          Map var42 = var48;
-         int $i$a$$associateWith$UpdatePlan$overallState$missingCoreComponents$1 = 0;
          ComponentPlanState var46 = ComponentPlanState.CORE_COMPONENT_NOT_CONFIGURED;
          var42.put(var44, var46);
       }
 
       Map missingCoreComponents = result$ivx;
       result$iv = components;
-      int $i$f$mapValues = 0;
       Map var32 = result$iv;
       Map destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity(result$iv.size()));
-      int $i$f$mapValuesTo = 0;
       Iterable $this$associateByTo$iv$iv$iv = var32.entrySet();
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry it$iv$iv = (Entry)element$iv$iv$iv;
          Map var15 = destination$iv$iv;
-         int $i$a$$associateByTo$MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
          Object var10001 = it$iv$iv.getKey();
          Entry var17 = (Entry)element$iv$iv$iv;
          Object var45 = var10001;
          Map var43 = var15;
-         int $i$a$$mapValues$UpdatePlan$overallState$knownComponentStates$1 = 0;
          IbdUpdateComponentId c = (IbdUpdateComponentId)var17.getKey();
          BikeUpdateComponentInfo i = (BikeUpdateComponentInfo)var17.getValue();
          ComponentPlanState var47 = this.stateOfComponent(c, i);
@@ -154,10 +143,8 @@ public final class UpdatePlan {
       label143:
       if (isAdded instanceof BikeUpdateComponentInfoBes2) {
          Iterable $this$all$iv = this.providedArtifacts;
-         int $i$f$filterIsInstance = 0;
          Iterable $this$filterTo$iv$iv = $this$all$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterIsInstanceTo = 0;
 
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             if (element$iv$iv instanceof IUpdatePlanEntryBes2) {
@@ -166,14 +153,11 @@ public final class UpdatePlan {
          }
 
          $this$all$iv = (Iterable & List)destination$iv$iv;
-         $i$f$filterIsInstance = 0;
          $this$filterTo$iv$iv = $this$all$iv;
          destination$iv$iv = new ArrayList();
-         $i$f$filterIsInstanceTo = 0;
 
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             IUpdatePlanEntryBes2 it = (IUpdatePlanEntryBes2)element$iv$iv;
-            int $i$a$$filter$UpdatePlan$stateOfComponent$isUpToDate$matchingArtifacts$1 = 0;
             if (it.isApplicable(component, (BikeUpdateComponentInfoBes2)componentInformation)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -182,7 +166,6 @@ public final class UpdatePlan {
          List matchingArtifacts = (List)destination$iv$iv;
          if (!matchingArtifacts.isEmpty()) {
             $this$all$iv = matchingArtifacts;
-            $i$f$filterIsInstance = 0;
             if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
                var53 = true;
             } else {
@@ -196,7 +179,6 @@ public final class UpdatePlan {
 
                   Object element$iv = var29.next();
                   IUpdatePlanEntryBes2 it = (IUpdatePlanEntryBes2)element$iv;
-                  int $i$a$$all$UpdatePlan$stateOfComponent$isUpToDate$1 = 0;
                   if (!it.isUpToDate((BikeUpdateComponentInfoBes2)componentInformation)) {
                      var53 = false;
                      break;
@@ -218,10 +200,8 @@ public final class UpdatePlan {
             }
 
             Iterable $this$all$iv = this.providedArtifacts;
-            int $i$f$filterIsInstance = 0;
             Iterable var30 = $this$all$iv;
             var destination$iv$iv = new ArrayList();
-            int $i$f$filterIsInstanceTo = 0;
 
             for (Object element$iv$iv : var30) {
                if (element$iv$iv instanceof IUpdatePlanEntryBes3) {
@@ -230,14 +210,11 @@ public final class UpdatePlan {
             }
 
             $this$all$iv = (Iterable & List)destination$iv$iv;
-            $i$f$filterIsInstance = 0;
             var30 = $this$all$iv;
             destination$iv$iv = new ArrayList();
-            $i$f$filterIsInstanceTo = 0;
 
             for (Object element$iv$iv : var30) {
                IUpdatePlanEntryBes3 it = (IUpdatePlanEntryBes3)element$iv$iv;
-               int $i$a$$filter$UpdatePlan$stateOfComponent$isUpToDate$matchingArtifacts$2 = 0;
                if (it.isApplicable(component, (BikeUpdateComponentInfoBes3)componentInformation)) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -246,7 +223,6 @@ public final class UpdatePlan {
             List matchingArtifacts = (List)destination$iv$iv;
             if (!matchingArtifacts.isEmpty()) {
                $this$all$iv = matchingArtifacts;
-               $i$f$filterIsInstance = 0;
                if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
                   var53 = true;
                } else {
@@ -260,7 +236,6 @@ public final class UpdatePlan {
 
                      Object element$iv = var32.next();
                      IUpdatePlanEntryBes3 it = (IUpdatePlanEntryBes3)element$iv;
-                     int $i$a$$all$UpdatePlan$stateOfComponent$isUpToDate$2 = 0;
                      if (!it.isUpToDate((BikeUpdateComponentInfoBes3)componentInformation)) {
                         var53 = false;
                         break;

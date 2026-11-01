@@ -120,7 +120,6 @@ public final class HardwareDetailFormatterList {
    }
 
    private final <T, S> BdDetailInfo<T, S> typeCheck(HardwareDetailId<T> $this$typeCheck, BdDetailInfo<T, S> it) {
-      int $i$f$typeCheck = 0;
       return it;
    }
 }

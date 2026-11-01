@@ -383,23 +383,17 @@ public abstract sealed class Detail<T>
       @NotNull
       public final List<Detail<?>> values() {
          Iterable $this$mapNotNull$iv = Reflection.getOrCreateKotlinClass(Detail.class).getNestedClasses();
-         int $i$f$mapNotNull = 0;
          Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$mapNotNullTo = 0;
          Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-         int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
             Object element$iv$iv = element$iv$iv$iv;
-            int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             KClass it = (KClass)element$iv$iv;
-            int $i$a$$mapNotNull$Detail$Companion$values$1 = 0;
             Object var14 = it.getObjectInstance();
             Detail var10000 = var14 instanceof Detail ? (Detail)var14 : null;
             if ((var14 instanceof Detail ? (Detail)var14 : null) != null) {
                Object it$iv$iv = var10000;
-               int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }

@@ -52,7 +52,6 @@ public final class PermissionSource$setupPermissionsState$$inlined$combine$1$$3
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$PermissionSource$setupPermissionsState$1 = 0;
             Permissions var10001 = this.this$0.computePermissions();
             Continuation var10002 = this;
             this.label = 1;

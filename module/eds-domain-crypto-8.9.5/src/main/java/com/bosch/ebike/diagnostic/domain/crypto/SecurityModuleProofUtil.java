@@ -70,28 +70,22 @@ public final class SecurityModuleProofUtil {
       CvcDecoder var10000 = decoder;
       Intrinsics.checkNotNullExpressionValue(chain, "chain");
       Iterable $this$map$iv = var10000.decodeList(chain);
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Certificate it = (Bes3Certificate)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$SecurityModuleProofUtil$getSignatureAndChain$1$1$1 = 0;
          var10.add(encoder.encode(it));
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          byte[] var18 = (byte[])item$iv$iv;
          Collection var20 = destination$iv$iv;
-         int $i$a$$map$SecurityModuleProofUtil$getSignatureAndChain$1$1$2 = 0;
          var20.add(Base64.encodeBase64String(var18));
       }
 

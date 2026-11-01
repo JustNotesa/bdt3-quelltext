@@ -33,18 +33,17 @@ public final class AppGateway$sendSubscribeRequest$$inlined$filter$1<T> implemen
    final Flow $this_unsafeTransform$inlined;
    final DataPoint $dataPoint$inlined;
 
-   public AppGateway$sendSubscribeRequest$$inlined$filter$1(Flow var1, DataPoint var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$dataPoint$inlined = var2;
+   public AppGateway$sendSubscribeRequest$$inlined$filter$1(Flow flow, DataPoint dataPoint) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.$dataPoint$inlined = dataPoint;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new AppGateway$sendSubscribeRequest$$inlined$filter$1$$2<>($this$unsafeTransform_u24lambda_u2d0, this.$dataPoint$inlined), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

@@ -62,7 +62,6 @@ public final class DiagnosticOverviewSourceBes2$createComponent$$inlined$combine
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$DiagnosticOverviewSourceBes2$createComponent$1 = 0;
             Bes2DiagnosticOverviewComponent var10001 = DiagnosticOverviewSourceBes2.access$readComponent(
                this.this$0, this.$base$inlined, this.$type$inlined, this.$service$inlined
             );

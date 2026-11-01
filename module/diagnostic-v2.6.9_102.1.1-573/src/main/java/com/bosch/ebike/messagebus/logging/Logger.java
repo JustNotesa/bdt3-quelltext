@@ -30,13 +30,13 @@ import org.jetbrains.annotations.NotNull;
 public interface Logger {
    boolean getLogSensitiveInformation();
 
-   void v(@NotNull String var1, @NotNull String var2);
+   void v(@NotNull String tag, @NotNull String message);
 
-   void d(@NotNull String var1, @NotNull String var2);
+   void d(@NotNull String tag, @NotNull String message);
 
-   void i(@NotNull String var1, @NotNull String var2);
+   void i(@NotNull String tag, @NotNull String message);
 
-   void w(@NotNull String var1, @NotNull String var2);
+   void w(@NotNull String tag, @NotNull String message);
 
-   void e(@NotNull String var1, @NotNull String var2);
+   void e(@NotNull String tag, @NotNull String message);
 }

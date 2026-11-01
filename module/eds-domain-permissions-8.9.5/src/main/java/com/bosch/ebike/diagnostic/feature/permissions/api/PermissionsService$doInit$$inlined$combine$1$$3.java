@@ -51,10 +51,8 @@ public final class PermissionsService$doInit$$inlined$combine$1$$3
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             Permissions[] listOfPermissions = (Permissions[])it;
-            int $i$a$$combine$PermissionsService$doInit$2 = 0;
             Permissions[] $this$fold$iv = listOfPermissions;
             Object initial$iv = Permissions.Companion.getNONE();
-            int $i$f$fold = 0;
             Object accumulator$iv = initial$iv;
             int var12 = 0;
 
@@ -62,7 +60,6 @@ public final class PermissionsService$doInit$$inlined$combine$1$$3
                Object element$iv = $this$fold$iv[var12];
                Object b = element$iv;
                Permissions a = (Permissions)accumulator$iv;
-               int $i$a$$fold$PermissionsService$doInit$2$1 = 0;
                accumulator$iv = a.plus((Permissions)b);
             }
 

@@ -154,7 +154,6 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
    // $VF: Extended synchronized range to monitorexit
    public final void onBes2BikeConnected() {
       synchronized (this.testerPresentComponentDetectionJobMutex) {
-         int $i$a$$synchronized$BbpManagerImpl$onBes2BikeConnected$1 = 0;
          Job var4 = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(), this.testerPresentComponentDetectionJob.plus(this.getIo()), null, new BbpManagerImpl.onBes2BikeConnected$1$1(this, null), 2, null
          );

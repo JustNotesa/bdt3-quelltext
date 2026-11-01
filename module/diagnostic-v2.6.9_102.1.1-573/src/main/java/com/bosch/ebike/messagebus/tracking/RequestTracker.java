@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface RequestTracker {
-   void opened(@NotNull Address var1);
+   void opened(@NotNull Address datapoint);
 
-   void closed(@NotNull Address var1, @NotNull ResponseMessageStatusCode var2);
+   void closed(@NotNull Address datapoint, @NotNull ResponseMessageStatusCode statusCode);
 }

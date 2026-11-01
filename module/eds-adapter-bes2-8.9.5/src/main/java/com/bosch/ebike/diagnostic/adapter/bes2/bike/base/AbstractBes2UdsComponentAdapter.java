@@ -89,7 +89,6 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
    @Override
    public void onBes2BikeConnected() {
       synchronized (this.testerPresentComponentDetectionJobMutex) {
-         int $i$a$$synchronized$AbstractBes2UdsComponentAdapter$onBes2BikeConnected$1 = 0;
          Job var4 = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(),
             this.testerPresentComponentDetectionJob.plus(this.getIo()),

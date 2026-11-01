@@ -52,7 +52,6 @@ public final class DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambd
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             Bes2DiagnosticOverviewComponent[] itx = (Bes2DiagnosticOverviewComponent[])it;
-            int $i$a$$combine$DiagnosticOverviewSourceBes2$configuredComponents$1$1 = 0;
             List var10001 = ArraysKt.toList(itx);
             Continuation var10002 = this;
             this.label = 1;

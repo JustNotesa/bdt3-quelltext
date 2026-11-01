@@ -103,7 +103,6 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
       ProductName var5;
       if (var10000 != null) {
          String it = var10000;
-         int $i$a$$let$Bes2ProductNameService$getProductNameNow$1 = 0;
          var5 = new Given(it);
       } else {
          var5 = UnknownName.INSTANCE;
@@ -170,7 +169,6 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
                ProductName var6;
                if (var10000 != null) {
                   String it = var10000;
-                  int $i$a$$let$Bes2ProductNameService$productNames$1$1 = 0;
                   var6 = new Given(it);
                } else {
                   var6 = UnknownName.INSTANCE;

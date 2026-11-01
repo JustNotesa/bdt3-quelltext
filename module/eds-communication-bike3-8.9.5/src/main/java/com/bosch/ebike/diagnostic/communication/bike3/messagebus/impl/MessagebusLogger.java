@@ -125,9 +125,9 @@ public final class MessagebusLogger {
       Intrinsics.checkNotNullParameter(scope, "scope");
       this.scope = scope;
       this.addressesMap = new HashMap<>();
-      DateTimeFormatter var10001 = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
-      Intrinsics.checkNotNullExpressionValue(var10001, "ofPattern(\"HH:mm:ss.SSS\")");
-      this.formatter = var10001;
+      DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
+      Intrinsics.checkNotNullExpressionValue(dateTimeFormatter, "ofPattern(\"HH:mm:ss.SSS\")");
+      this.formatter = dateTimeFormatter;
       this.messageQueue = KotlinBruecke.ChannelKt_Channel$default(512, null, null, 6, null);
       this.protobufPrinter = JsonFormat.printer().includingDefaultValueFields();
    }
@@ -168,10 +168,10 @@ public final class MessagebusLogger {
       Intrinsics.checkNotNullParameter(message, "message");
       if (this.validExistingLogFile) {
          if (message instanceof RequestMessage) {
-            Object var10003 = this.addressesMap
+            Object destinationName = this.addressesMap
                .getOrDefault(KotlinBruecke.UShort_box$impl(((RequestMessage)message).getDestination().build$Mh2AYeg()), "UNKNOWN");
-            Intrinsics.checkNotNullExpressionValue(var10003, "addressesMap.getOrDefaul\u2026n.build(), unknownString)");
-            this.logData(message, "SEND", (String)var10003);
+            Intrinsics.checkNotNullExpressionValue(destinationName, "addressesMap.getOrDefaul\u2026n.build(), unknownString)");
+            this.logData(message, "SEND", (String)destinationName);
          } else {
             this.logData(message, "SEND", "UNKNOWN");
          }
@@ -181,15 +181,15 @@ public final class MessagebusLogger {
    public final void logRecvData(@NotNull Message message) {
       Intrinsics.checkNotNullParameter(message, "message");
       if (this.validExistingLogFile) {
-         Message var2 = message;
-         if (var2 instanceof Directed) {
-            Object var10003 = this.addressesMap.getOrDefault(KotlinBruecke.UShort_box$impl(message.getSource().build$Mh2AYeg()), "UNKNOWN");
-            Intrinsics.checkNotNullExpressionValue(var10003, "addressesMap.getOrDefaul\u2026e.build(), unknownString)");
-            this.logData(message, "RECV", (String)var10003);
-         } else if (var2 instanceof NotifyMessage) {
-            Object var3 = this.addressesMap.getOrDefault(KotlinBruecke.UShort_box$impl(message.getSource().build$Mh2AYeg()), "UNKNOWN");
-            Intrinsics.checkNotNullExpressionValue(var3, "addressesMap.getOrDefaul\u2026e.build(), unknownString)");
-            this.logData(message, "RECV", (String)var3);
+         Message currentMessage = message;
+         if (currentMessage instanceof Directed) {
+            Object directedSourceName = this.addressesMap.getOrDefault(KotlinBruecke.UShort_box$impl(message.getSource().build$Mh2AYeg()), "UNKNOWN");
+            Intrinsics.checkNotNullExpressionValue(directedSourceName, "addressesMap.getOrDefaul\u2026e.build(), unknownString)");
+            this.logData(message, "RECV", (String)directedSourceName);
+         } else if (currentMessage instanceof NotifyMessage) {
+            Object notifySourceName = this.addressesMap.getOrDefault(KotlinBruecke.UShort_box$impl(message.getSource().build$Mh2AYeg()), "UNKNOWN");
+            Intrinsics.checkNotNullExpressionValue(notifySourceName, "addressesMap.getOrDefaul\u2026e.build(), unknownString)");
+            this.logData(message, "RECV", (String)notifySourceName);
          } else {
             this.logData(message, "RECV", "UNKNOWN");
          }
@@ -197,13 +197,13 @@ public final class MessagebusLogger {
    }
 
    private final void logData(Message message, String prefix, String dataPointName) {
-      SendChannel var10000 = this.messageQueue;
-      String var10002 = LocalDateTime.now().format(this.formatter);
-      String var10004 = KotlinBruecke.StringsKt_replace$default(message.toString(false), "\n", " ", false, 4, null);
-      CharSequence var4 = this.payloadToString(message);
-      Regex var5 = new Regex("[\\s\\n]+");
-      String var6 = " ";
-      ChannelsKt.trySendBlocking(var10000, prefix + " [" + var10002 + "] " + dataPointName + " -> " + var10004 + var5.replace(var4, var6));
+      SendChannel queue = this.messageQueue;
+      String timestamp = LocalDateTime.now().format(this.formatter);
+      String messageText = KotlinBruecke.StringsKt_replace$default(message.toString(false), "\n", " ", false, 4, null);
+      CharSequence payloadText = this.payloadToString(message);
+      Regex whitespacePattern = new Regex("[\\s\\n]+");
+      String replacement = " ";
+      ChannelsKt.trySendBlocking(queue, prefix + " [" + timestamp + "] " + dataPointName + " -> " + messageText + whitespacePattern.replace(payloadText, replacement));
    }
 
    private final String payloadToString(Message $this$payloadToString) {
@@ -211,25 +211,25 @@ public final class MessagebusLogger {
    }
 
    private final String payloadObjToString(Object payload) {
-      Object var2 = payload;
-      String var10000;
-      if (var2 == null) {
-         var10000 = "null";
-      } else if (var2 instanceof com.google.protobuf.Message) {
+      Object payloadValue = payload;
+      String text;
+      if (payloadValue == null) {
+         text = "null";
+      } else if (payloadValue instanceof com.google.protobuf.Message) {
          // Kotlin kennt keine geprüften Ausnahmen: print(...) wirft InvalidProtocolBufferException
          // unverändert weiter (wie im Bytecode, das keine Exception-Tabelle hat)
          try {
-            var10000 = this.protobufPrinter.print((MessageOrBuilder)payload);
+            text = this.protobufPrinter.print((MessageOrBuilder)payload);
          } catch (com.google.protobuf.InvalidProtocolBufferException $e) {
             throw MessagebusLogger.<RuntimeException>sneakyThrow($e);
          }
 
-         Intrinsics.checkNotNullExpressionValue(var10000, "protobufPrinter.print(payload)");
+         Intrinsics.checkNotNullExpressionValue(text, "protobufPrinter.print(payload)");
       } else {
-         var10000 = payload.toString();
+         text = payload.toString();
       }
 
-      return var10000;
+      return text;
    }
 
    @SuppressWarnings("unchecked")
@@ -239,79 +239,65 @@ public final class MessagebusLogger {
 
    private final void initEnumAddressMapping() {
       Object[] $this$forEach$iv = AntiLockBrakeSystemAddresses.values();
-      int $i$f$forEach = 0;
-      int var3 = 0;
+      int index = 0;
 
-      for (int var4 = $this$forEach$iv.length; var3 < var4; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int absLength = $this$forEach$iv.length; index < absLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          AntiLockBrakeSystemAddresses element = (AntiLockBrakeSystemAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$1 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "ABS." + element.name());
       }
 
       $this$forEach$iv = Battery2Addresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var26 = $this$forEach$iv.length; var3 < var26; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int bat2Length = $this$forEach$iv.length; index < bat2Length; index++) {
+         Object element$iv = $this$forEach$iv[index];
          Battery2Addresses element = (Battery2Addresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$2 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BAT2." + element.name());
       }
 
       $this$forEach$iv = BatteryAddresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var27 = $this$forEach$iv.length; var3 < var27; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int batLength = $this$forEach$iv.length; index < batLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          BatteryAddresses element = (BatteryAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$3 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BAT." + element.name());
       }
 
       $this$forEach$iv = ConnectModuleAddresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var28 = $this$forEach$iv.length; var3 < var28; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int bcmLength = $this$forEach$iv.length; index < bcmLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          ConnectModuleAddresses element = (ConnectModuleAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$4 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BCM." + element.name());
       }
 
       $this$forEach$iv = DriveUnitAddresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var29 = $this$forEach$iv.length; var3 < var29; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int bduLength = $this$forEach$iv.length; index < bduLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          DriveUnitAddresses element = (DriveUnitAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$5 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BDU." + element.name());
       }
 
       $this$forEach$iv = HeadUnitAddresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var30 = $this$forEach$iv.length; var3 < var30; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int bhuLength = $this$forEach$iv.length; index < bhuLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          HeadUnitAddresses element = (HeadUnitAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$6 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BHU." + element.name());
       }
 
       $this$forEach$iv = RemoteControlAddresses.values();
-      $i$f$forEach = 0;
-      var3 = 0;
+      index = 0;
 
-      for (int var31 = $this$forEach$iv.length; var3 < var31; var3++) {
-         Object element$iv = $this$forEach$iv[var3];
+      for (int brcLength = $this$forEach$iv.length; index < brcLength; index++) {
+         Object element$iv = $this$forEach$iv[index];
          RemoteControlAddresses element = (RemoteControlAddresses)element$iv;
-         int $i$a$$forEach$MessagebusLogger$initEnumAddressMapping$7 = 0;
          this.addressesMap.put(KotlinBruecke.UShort_box$impl(element.getAddress().build$Mh2AYeg()), "BRC." + element.name());
       }
    }
@@ -321,11 +307,11 @@ public final class MessagebusLogger {
    }
 
    static {
-      String var10000 = System.getenv("PROGRAMDATA");
-      String[] var0 = new String[]{"BoschDiagnosticTool3\\logs"};
-      Path var1 = Paths.get(var10000, var0);
-      Intrinsics.checkNotNullExpressionValue(var1, "get(System.getenv(\"PROGR\u2026chDiagnosticTool3\\\\logs\")");
-      logFolder = var1.toAbsolutePath().toString();
+      String programData = System.getenv("PROGRAMDATA");
+      String[] logPathParts = new String[]{"BoschDiagnosticTool3\\logs"};
+      Path logFolderPath = Paths.get(programData, logPathParts);
+      Intrinsics.checkNotNullExpressionValue(logFolderPath, "get(System.getenv(\"PROGR\u2026chDiagnosticTool3\\\\logs\")");
+      logFolder = logFolderPath.toAbsolutePath().toString();
    }
 
    @Metadata(
@@ -408,7 +394,7 @@ public final class MessagebusLogger {
          // Normaler Abschluss (hasNext == false): cancelConsumed(channel, null), dann Unit.INSTANCE.
          // Die Rückgabe von COROUTINE_SUSPENDED (Offset 118..120) liegt außerhalb des try-Bereichs
          // und läuft daher NICHT durch cancelConsumed – daher das Flag $suspended.
-         Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ReceiveChannel<String> channel;
          ChannelIterator<String> iterator = null;
          MessagebusLogger self;
@@ -450,7 +436,7 @@ public final class MessagebusLogger {
                   this.label = 1;
                   hasNext = iterator.hasNext(this);
 
-                  if (hasNext == var14) {
+                  if (hasNext == coroutineSuspended) {
                      $suspended = true;
                      break;
                   }
@@ -475,7 +461,7 @@ public final class MessagebusLogger {
          }
 
          if ($suspended) {
-            return var14;
+            return coroutineSuspended;
          }
 
          return Unit.INSTANCE;

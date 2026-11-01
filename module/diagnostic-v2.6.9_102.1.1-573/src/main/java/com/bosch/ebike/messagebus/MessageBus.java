@@ -252,7 +252,7 @@ public class MessageBus {
       this.driveUnit = new MessageBus.DriveUnit(appGateway);
       this.headUnit = new MessageBus.HeadUnit(appGateway);
       this.remoteControl = new MessageBus.RemoteControl(appGateway);
-      Entity[] var2 = new Entity[]{
+      Entity[] entitiesArray = new Entity[]{
          this.getAntiLockBrakeSystem(),
          this.getBattery(),
          this.getBattery2(),
@@ -262,7 +262,7 @@ public class MessageBus {
          this.getHeadUnit(),
          this.getRemoteControl()
       };
-      this.entities = CollectionsKt.listOf(var2);
+      this.entities = CollectionsKt.listOf(entitiesArray);
    }
 
    @NotNull
@@ -553,7 +553,7 @@ public class MessageBus {
          this.softwareVersion = new MessageBus.AntiLockBrakeSystem.softwareVersion$1(this);
          this.triggerFrontWheelSpeedSensorAssemblyTest = new MessageBus.AntiLockBrakeSystem.triggerFrontWheelSpeedSensorAssemblyTest$1(this);
          this.triggerRearWheelSpeedSensorAssemblyTest = new MessageBus.AntiLockBrakeSystem.triggerRearWheelSpeedSensorAssemblyTest$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getAbsCalibrationType(),
             this.getAbsMode(),
             this.getAbsReleasedAfterAssembly(),
@@ -590,9 +590,9 @@ public class MessageBus {
             this.getTriggerFrontWheelSpeedSensorAssemblyTest(),
             this.getTriggerRearWheelSpeedSensorAssemblyTest()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -2626,7 +2626,7 @@ public class MessageBus {
          this.soCUpperLimit = new MessageBus.Battery.soCUpperLimit$1(this);
          this.softwareVersion = new MessageBus.Battery.softwareVersion$1(this);
          this.stateOfCharge = new MessageBus.Battery.stateOfCharge$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getBootloaderSoftwareVersion(),
             this.getButtonPressed(),
             this.getChargerConnected(),
@@ -2669,9 +2669,9 @@ public class MessageBus {
             this.getSoftwareVersion(),
             this.getStateOfCharge()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -5151,7 +5151,7 @@ public class MessageBus {
          this.soCUpperLimit = new MessageBus.Battery2.soCUpperLimit$1(this);
          this.softwareVersion = new MessageBus.Battery2.softwareVersion$1(this);
          this.stateOfCharge = new MessageBus.Battery2.stateOfCharge$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getBootloaderSoftwareVersion(),
             this.getButtonPressed(),
             this.getComponentLockConfiguration(),
@@ -5190,9 +5190,9 @@ public class MessageBus {
             this.getSoftwareVersion(),
             this.getStateOfCharge()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -7239,9 +7239,9 @@ public class MessageBus {
          Intrinsics.checkNotNullParameter(appGateway, "appGateway");
          this.appGateway = appGateway;
          this.dataModelVersion = new MessageBus.BoschDiagnoseApp.dataModelVersion$1(this);
-         List var10001 = CollectionsKt.listOf(this.getDataModelVersion());
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(this.getDataModelVersion());
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -7501,7 +7501,7 @@ public class MessageBus {
          this.shippingMode = new MessageBus.ConnectModule.shippingMode$1(this);
          this.softwareVersion = new MessageBus.ConnectModule.softwareVersion$1(this);
          this.transportationModeConfiguration = new MessageBus.ConnectModule.transportationModeConfiguration$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getAlarmFeatureEnabledConfiguration(),
             this.getAlarmFeatureSettings(),
             this.getBatteryStatus(),
@@ -7530,9 +7530,9 @@ public class MessageBus {
             this.getSoftwareVersion(),
             this.getTransportationModeConfiguration()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -9501,7 +9501,7 @@ public class MessageBus {
          this.udamModificationPossible = new MessageBus.DriveUnit.udamModificationPossible$1(this);
          this.walkAssistConfiguration = new MessageBus.DriveUnit.walkAssistConfiguration$1(this);
          this.walkAssistConfigurationOem = new MessageBus.DriveUnit.walkAssistConfigurationOem$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getActiveAssistModes(),
             this.getAddingAssistModesLocked(),
             this.getAlwaysShowBikeSpeedInDisplay(),
@@ -9611,9 +9611,9 @@ public class MessageBus {
             this.getWalkAssistConfiguration(),
             this.getWalkAssistConfigurationOem()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -15448,7 +15448,7 @@ public class MessageBus {
          this.signalLampHashWithAliveCounter = new MessageBus.HeadUnit.signalLampHashWithAliveCounter$1(this);
          this.softwareVersion = new MessageBus.HeadUnit.softwareVersion$1(this);
          this.uiPriority = new MessageBus.HeadUnit.uiPriority$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getBootloaderSoftwareVersion(),
             this.getComponentLockConfiguration(),
             this.getComponentLocked(),
@@ -15473,9 +15473,9 @@ public class MessageBus {
             this.getSoftwareVersion(),
             this.getUiPriority()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull
@@ -17396,7 +17396,7 @@ public class MessageBus {
          this.timeFormat = new MessageBus.RemoteControl.timeFormat$1(this);
          this.timeZone = new MessageBus.RemoteControl.timeZone$1(this);
          this.units = new MessageBus.RemoteControl.units$1(this);
-         DataPoint[] var2 = new DataPoint[]{
+         DataPoint[] dataPointsArray = new DataPoint[]{
             this.getAmbientBrightness(),
             this.getAntiLockBrakeSystemAvailable(),
             this.getAntiLockBrakeSystemInBootloaderAvailable(),
@@ -17525,9 +17525,9 @@ public class MessageBus {
             this.getTimeZone(),
             this.getUnits()
          };
-         List var10001 = CollectionsKt.listOf(var2);
-         Intrinsics.checkNotNull(var10001, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
-         this.dataPoints = var10001;
+         List dataPointsList = CollectionsKt.listOf(dataPointsArray);
+         Intrinsics.checkNotNull(dataPointsList, "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.messagebus.DataPoint<kotlin.Any?>>");
+         this.dataPoints = dataPointsList;
       }
 
       @NotNull

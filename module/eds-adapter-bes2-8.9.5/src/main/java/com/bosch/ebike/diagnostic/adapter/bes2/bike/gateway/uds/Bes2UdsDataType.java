@@ -182,12 +182,10 @@ public abstract sealed class Bes2UdsDataType<T>
 
    public final T cast(@NotNull Object value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      int $i$f$cast = 0;
       return (T)value;
    }
 
    public final T typeCheck(T value) {
-      int $i$f$typeCheck = 0;
       return (T)value;
    }
 

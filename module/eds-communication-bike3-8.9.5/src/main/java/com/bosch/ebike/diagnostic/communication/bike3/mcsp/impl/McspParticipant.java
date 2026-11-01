@@ -118,9 +118,9 @@ public final class McspParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         McspParticipant.doInit$1$1 var3 = new McspParticipant.doInit$1$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         McspParticipant.doInit$1$1 continuation = new McspParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable
@@ -179,9 +179,9 @@ public final class McspParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         McspParticipant.doInit$1$2 var3 = new McspParticipant.doInit$1$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         McspParticipant.doInit$1$2 continuation = new McspParticipant.doInit$1$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

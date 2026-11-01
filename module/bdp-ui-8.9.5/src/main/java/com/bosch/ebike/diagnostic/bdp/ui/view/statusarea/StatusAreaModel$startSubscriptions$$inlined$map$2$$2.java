@@ -61,20 +61,15 @@ public final class StatusAreaModel$startSubscriptions$$inlined$map$2$$2<T> imple
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            int $i$a$$map$StatusAreaModel$startSubscriptions$connectedComponentsUiComponents$1 = 0;
             Iterable $this$map$iv = it;
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                DiagnosticOverviewComponent p0 = (DiagnosticOverviewComponent)item$iv$iv;
                Collection var20 = destination$iv$iv;
-               int $i$a$$map$StatusAreaModel$startSubscriptions$connectedComponentsUiComponents$1$1 = 0;
                var20.add(p0.getIdObj());
             }
 
@@ -86,7 +81,6 @@ public final class StatusAreaModel$startSubscriptions$$inlined$map$2$$2<T> imple
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

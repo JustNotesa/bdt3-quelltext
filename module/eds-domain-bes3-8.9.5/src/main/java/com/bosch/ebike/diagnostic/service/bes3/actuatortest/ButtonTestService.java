@@ -107,8 +107,6 @@ public final class ButtonTestService extends AbstractService {
       Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Object var23;
       // Kotlin-Inline-Marker: werden im Bytecode in beiden Zweigen nur auf 0 gesetzt und nie gelesen.
-      int $i$f$safe = 0;
-      int $i$a$$safe$ButtonTestService$getPeripheralForButtonDevice$2 = 0;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);

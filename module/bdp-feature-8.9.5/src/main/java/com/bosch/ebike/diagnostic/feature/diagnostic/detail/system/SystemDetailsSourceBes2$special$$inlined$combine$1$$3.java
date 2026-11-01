@@ -53,7 +53,6 @@ public final class SystemDetailsSourceBes2$special$$inlined$combine$1$$3
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             AssistModeChartData[] modes = (AssistModeChartData[])it;
-            int $i$a$$combine$SystemDetailsSourceBes2$assistModeChart$1 = 0;
             List var10001 = ArraysKt.toList(modes);
             Continuation var10002 = this;
             this.label = 1;

@@ -419,14 +419,11 @@ public final class ServiceBookParticipant extends AbstractParticipant {
    private final Either<ErrorResult, Unit> clearUnsavedComponentTest() {
       List currentEntries = this.serviceBookService.getUnsavedEntriesSnapshotOfCurrentBike();
       Iterable $this$filter$iv = currentEntries;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          ServiceBookEntry it = (ServiceBookEntry)element$iv$iv;
-         int $i$a$$filter$ServiceBookParticipant$clearUnsavedComponentTest$entriesToBeRemoved$1 = 0;
          if (it.getEntryType() == EntryType.COMPONENT_TEST) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -439,14 +436,11 @@ public final class ServiceBookParticipant extends AbstractParticipant {
    private final Either<ErrorResult, Unit> clearUnsavedServiceInspection() {
       List currentEntries = this.serviceBookService.getUnsavedEntriesSnapshotOfCurrentBike();
       Iterable $this$filter$iv = currentEntries;
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          ServiceBookEntry it = (ServiceBookEntry)element$iv$iv;
-         int $i$a$$filter$ServiceBookParticipant$clearUnsavedServiceInspection$entriesToBeRemoved$1 = 0;
          if (it.getEntryType() == EntryType.SERVICE_INSPECTION) {
             destination$iv$iv.add(element$iv$iv);
          }

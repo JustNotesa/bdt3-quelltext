@@ -163,7 +163,6 @@ public final class BdpUpdateApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/json");
       String var5 = userAgent;
       String $this$latestBdpVersionGetRequestConfig_u24lambda_u2d0 = var5;
-      int $i$a$$apply$BdpUpdateApi$latestBdpVersionGetRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$latestBdpVersionGetRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var8 = RequestMethod.GET;
       return new RequestConfig<>(var8, "/latest-bdp-version", localVariableHeaders, localVariableQuery, localVariableBody);

@@ -166,7 +166,6 @@ public final class FieldDataApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var7 = userAgent;
       String $this$telemetryPlatformsAuiPlatformReportsPostRequestConfig_u24lambda_u2d0 = var7;
-      int $i$a$$apply$FieldDataApi$telemetryPlatformsAuiPlatformReportsPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$telemetryPlatformsAuiPlatformReportsPostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var10 = RequestMethod.POST;
       $this$telemetryPlatformsAuiPlatformReportsPostRequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
@@ -255,7 +254,6 @@ public final class FieldDataApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var8 = userAgent;
       String $this$telemetryPlatformsAuiSessionsSessionIdPutRequestConfig_u24lambda_u2d1 = var8;
-      int $i$a$$apply$FieldDataApi$telemetryPlatformsAuiSessionsSessionIdPutRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$telemetryPlatformsAuiSessionsSessionIdPutRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var11 = RequestMethod.PUT;
       $this$telemetryPlatformsAuiSessionsSessionIdPutRequestConfig_u24lambda_u2d1 = KotlinBruecke.StringsKt_replace$default(

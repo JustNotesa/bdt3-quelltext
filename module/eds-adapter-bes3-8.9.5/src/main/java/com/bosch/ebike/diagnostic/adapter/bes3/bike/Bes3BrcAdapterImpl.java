@@ -787,7 +787,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
          case 0: {
             ResultKt.throwOnFailure($result);
             Either $this$andThenKt$iv = StringPreconditions.INSTANCE.checkResourceName("mf").invoke(manifest.getId());
-            int $i$f$andThenKt = 0;
             if ($this$andThenKt$iv.isLeft()) {
                Either var15 = $this$andThenKt$iv.coerceLeft();
                Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
@@ -795,7 +794,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             }
 
             String id = (String)$this$andThenKt$iv.getRight();
-            int $i$a$$andThenKt$Bes3BrcAdapterImpl$downloadSoftwareUpdateManifest$2 = 0;
             CallableDataPoint var10001 = this.messageBusWrapper.getDownloadSoftwareUpdateManifest();
             String35Message var8 = String35Message.newBuilder().setValue(id).build();
             Intrinsics.checkNotNullExpressionValue(var8, "newBuilder().setValue(id).build()");
@@ -807,8 +805,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             break;
          }
          case 1: {
-            int $i$f$andThenKt = 0;
-            int $i$a$$andThenKt$Bes3BrcAdapterImpl$downloadSoftwareUpdateManifest$2 = 0;
             ResultKt.throwOnFailure($result);
             var10000 = $result;
             break;
@@ -847,7 +843,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
          case 0: {
             ResultKt.throwOnFailure($result);
             Either $this$andThenKt$iv = StringPreconditions.INSTANCE.checkResourceName("ccf").invoke(ccf.getId());
-            int $i$f$andThenKt = 0;
             if ($this$andThenKt$iv.isLeft()) {
                Either var15 = $this$andThenKt$iv.coerceLeft();
                Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
@@ -855,7 +850,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             }
 
             String id = (String)$this$andThenKt$iv.getRight();
-            int $i$a$$andThenKt$Bes3BrcAdapterImpl$downloadConfigurationContainer$2 = 0;
             CallableDataPoint var10001 = this.messageBusWrapper.getDownloadConfigurationContainer();
             String36Message var8 = String36Message.newBuilder().setValue(id).build();
             Intrinsics.checkNotNullExpressionValue(var8, "newBuilder().setValue(id).build()");
@@ -867,8 +861,6 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
             break;
          }
          case 1: {
-            int $i$f$andThenKt = 0;
-            int $i$a$$andThenKt$Bes3BrcAdapterImpl$downloadConfigurationContainer$2 = 0;
             ResultKt.throwOnFailure($result);
             var10000 = $result;
             break;

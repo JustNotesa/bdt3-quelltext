@@ -375,7 +375,6 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       localVariableHeaders.put("Accept", "*/*");
       String var5 = userAgent;
       String $this$getIbdAccountLicenseList1RequestConfig_u24lambda_u2d0 = var5;
-      int $i$a$$apply$IbdAccountLicenseControllerApi$getIbdAccountLicenseList1RequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$getIbdAccountLicenseList1RequestConfig_u24lambda_u2d0.toString());
       RequestMethod var8 = RequestMethod.GET;
       return new RequestConfig<>(var8, "/v1/ibd/account/license", localVariableHeaders, localVariableQuery, localVariableBody);

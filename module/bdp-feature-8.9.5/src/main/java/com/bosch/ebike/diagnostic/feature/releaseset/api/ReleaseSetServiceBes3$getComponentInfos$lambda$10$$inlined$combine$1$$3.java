@@ -54,7 +54,6 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$co
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             Component[] itx = (Component[])it;
-            int $i$a$$combine$ReleaseSetServiceBes3$getComponentInfos$1$connectedComponents$1 = 0;
             List var10001 = SequencesKt.toList(SequencesKt.filterNotNull(ArraysKt.asSequence(itx)));
             Continuation var10002 = this;
             this.label = 1;

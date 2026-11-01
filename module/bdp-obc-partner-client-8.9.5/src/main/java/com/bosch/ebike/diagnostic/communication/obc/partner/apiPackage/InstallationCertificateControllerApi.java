@@ -244,7 +244,6 @@ public final class InstallationCertificateControllerApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$getOrRenewCertificate1RequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$InstallationCertificateControllerApi$getOrRenewCertificate1RequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$getOrRenewCertificate1RequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/v1/bdp/installation/certificate", localVariableHeaders, localVariableQuery, localVariableBody);

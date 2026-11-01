@@ -210,7 +210,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       String name$iv = "componentType";
       short address$iv = 608;
       Bes2UdsDataType type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
-      int $i$f$ReadableDp$DZ5xr6s = 0;
       int $i$f$jacksonTypeRef = 0;
       this.componentType = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
@@ -220,7 +219,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "serialNumber";
       address$iv = 578;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
@@ -230,7 +228,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "context";
       address$iv = 1281;
       type$iv = Bes2UdsDataType.ComponentContext.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.context = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
@@ -240,7 +237,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "productCode";
       address$iv = 23420;
       type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.productCode = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
@@ -250,7 +246,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "partNumber";
       address$iv = 562;
       type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.partNumber = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
@@ -260,7 +255,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "hardwareVersion";
       address$iv = 545;
       type$iv = Bes2UdsDataType.Version.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
@@ -270,7 +264,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "softwareVersion";
       address$iv = 544;
       type$iv = Bes2UdsDataType.Version.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
@@ -280,7 +273,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "manufacturingDate";
       address$iv = 546;
       type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.manufacturingDate = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
@@ -290,7 +282,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "isSampleSoftware";
       address$iv = -8555;
       type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.isSampleSoftware = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
@@ -303,9 +294,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Session.INSTANCE;
       Bes2UdsDataType retType$iv = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      int $i$f$jacksonTypeRefx = 0;
       TypeReference var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$1();
-      $i$f$jacksonTypeRefx = 0;
       this.enterSession = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var123, type$iv, var10007, retType$iv, new Bes2ComponentAddresses$special$$inlined$CallableDp$2(), 0, 128, null
       );
@@ -317,9 +306,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$3();
-      $i$f$jacksonTypeRefx = 0;
       this.testerPresent = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var125, type$iv, var10007, retType$ivx, new Bes2ComponentAddresses$special$$inlined$CallableDp$4(), 0, 128, null
       );
@@ -331,9 +318,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsAccessLevelSeedRequest.INSTANCE;
       Bes2UdsDataType var212 = Bes2UdsDataType.UdsSeedResponse.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$5();
-      $i$f$jacksonTypeRefx = 0;
       this.requestSeed = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var127, type$iv, var10007, var212, new Bes2ComponentAddresses$special$$inlined$CallableDp$6(), 0, 128, null
       );
@@ -345,9 +330,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsAccessLevelKeyResponse.INSTANCE;
       Bes2UdsDataType var213 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$7();
-      $i$f$jacksonTypeRefx = 0;
       this.sendKey = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var129, type$iv, var10007, var213, new Bes2ComponentAddresses$special$$inlined$CallableDp$8(), 0, 128, null
       );
@@ -359,9 +342,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var214 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$9();
-      $i$f$jacksonTypeRefx = 0;
       this.dtcSettingOn = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var131, type$iv, var10007, var214, new Bes2ComponentAddresses$special$$inlined$CallableDp$10(), 0, 128, null
       );
@@ -373,9 +354,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var215 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$11();
-      $i$f$jacksonTypeRefx = 0;
       this.dtcSettingOff = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var133, type$iv, var10007, var215, new Bes2ComponentAddresses$special$$inlined$CallableDp$12(), 0, 128, null
       );
@@ -384,7 +363,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "eepromManagerId";
       address$iv = 391;
       type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.eepromManagerId = new Bes2UdsDataPoint.WritableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$WritableDp$DZ5xr6s$1(), null
@@ -394,7 +372,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "eepromVersion";
       address$iv = 392;
       type$iv = Bes2UdsDataType.Version.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.eepromVersion = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$1(), 4, null
@@ -404,7 +381,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "eepromSerialNumber";
       address$iv = 392;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.eepromSerialNumber = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$2(), 4, null
@@ -414,7 +390,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "eepromPartNumber";
       address$iv = 392;
       type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.eepromPartNumber = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$3(), 4, null
@@ -424,7 +399,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "eepromComponentType";
       address$iv = 392;
       type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.eepromComponentType = new Bes2UdsDataPoint.ReadableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$ReadableEepromManagerDp$DZ5xr6s$4(), 4, null
@@ -437,10 +411,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var221 = Bes2UdsDataType.UdsDtcResponse.INSTANCE;
       $i$f$jacksonTypeRef = 3;
-      $i$f$jacksonTypeRefx = 0;
-      int $i$f$jacksonTypeRefxx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$13();
-      $i$f$jacksonTypeRefxx = 0;
       this.readErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var140, type$iv, var10007, var221, new Bes2ComponentAddresses$special$$inlined$CallableDp$14(), $i$f$jacksonTypeRef
       );
@@ -452,9 +423,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$15();
-      $i$f$jacksonTypeRefx = 0;
       this.clearErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var142, type$iv, var10007, retType$ivxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$16(), 0, 128, null
       );
@@ -463,7 +432,6 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       name$iv = "fingerprint";
       address$iv = -3750;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      $i$f$ReadableDp$DZ5xr6s = 0;
       $i$f$jacksonTypeRef = 0;
       this.fingerprint = new Bes2UdsDataPoint.WritableDp<>(
          name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2ComponentAddresses$special$$inlined$WritableDp$DZ5xr6s$2(), null
@@ -476,9 +444,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType var224 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$17();
-      $i$f$jacksonTypeRefx = 0;
       this.eraseMemory = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var145, type$iv, var10007, var224, new Bes2ComponentAddresses$special$$inlined$CallableDp$18(), 0, 128, null
       );
@@ -490,9 +456,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType var225 = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$19();
-      $i$f$jacksonTypeRefx = 0;
       this.requestDownload = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var147, type$iv, var10007, var225, new Bes2ComponentAddresses$special$$inlined$CallableDp$20(), 0, 128, null
       );
@@ -504,9 +468,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType var226 = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$21();
-      $i$f$jacksonTypeRefx = 0;
       this.requestDownloadEncrypted = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var149, type$iv, var10007, var226, new Bes2ComponentAddresses$special$$inlined$CallableDp$22(), 0, 128, null
       );
@@ -518,9 +480,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType retType$ivxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$23();
-      $i$f$jacksonTypeRefx = 0;
       this.transferData = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var151, type$iv, var10007, retType$ivxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$24(), 0, 128, null
       );
@@ -532,9 +492,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$25();
-      $i$f$jacksonTypeRefx = 0;
       this.transferExit = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var153, type$iv, var10007, retType$ivxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$26(), 0, 128, null
       );
@@ -546,9 +504,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType var229 = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$27();
-      $i$f$jacksonTypeRefx = 0;
       this.checkMemory = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var155, type$iv, var10007, var229, new Bes2ComponentAddresses$special$$inlined$CallableDp$28(), 0, 128, null
       );
@@ -560,9 +516,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var230 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$29();
-      $i$f$jacksonTypeRefx = 0;
       this.checkProgrammingDependencies = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var157, type$iv, var10007, var230, new Bes2ComponentAddresses$special$$inlined$CallableDp$30(), 0, 128, null
       );
@@ -574,9 +528,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxxxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$31();
-      $i$f$jacksonTypeRefx = 0;
       this.hardReset = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var159, type$iv, var10007, retType$ivxxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$32(), 0, 128, null
       );
@@ -588,9 +540,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var232 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$33();
-      $i$f$jacksonTypeRefx = 0;
       this.enableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var161, type$iv, var10007, var232, new Bes2ComponentAddresses$special$$inlined$CallableDp$34(), 0, 128, null
       );
@@ -602,9 +552,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var233 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$35();
-      $i$f$jacksonTypeRefx = 0;
       this.disableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var163, type$iv, var10007, var233, new Bes2ComponentAddresses$special$$inlined$CallableDp$36(), 0, 128, null
       );
@@ -616,9 +564,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var234 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$37();
-      $i$f$jacksonTypeRefx = 0;
       this.prepareProgramming = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var165, type$iv, var10007, var234, new Bes2ComponentAddresses$special$$inlined$CallableDp$38(), 0, 128, null
       );
@@ -630,9 +576,7 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType var235 = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      $i$f$jacksonTypeRefx = 0;
       var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$39();
-      $i$f$jacksonTypeRefx = 0;
       this.checkProgrammingPreconditions = new Bes2UdsDataPoint.CallableDp<>(
          name$iv, $this$CallableDp$iv, var167, type$iv, var10007, var235, new Bes2ComponentAddresses$special$$inlined$CallableDp$40(), 0, 128, null
       );

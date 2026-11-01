@@ -238,7 +238,6 @@ public final class ReportsStatisticsFormatter {
             if (var21 != null) {
                int it = var21.intValue();
                DealerReportData var11 = report;
-               int $i$a$$let$ReportsStatisticsFormatter$addEBikeStatistics$1 = 0;
                var22 = it + " " + hoursUnit;
                if (var22 != null) {
                   break label52;
@@ -258,7 +257,6 @@ public final class ReportsStatisticsFormatter {
             if (var24 != null) {
                int var12 = var24.intValue();
                DealerReportData var14 = report;
-               int $i$a$$let$ReportsStatisticsFormatter$addEBikeStatistics$2 = 0;
                var22 = var12 + " " + hoursUnit;
                if (var22 != null) {
                   break label46;
@@ -294,7 +292,6 @@ public final class ReportsStatisticsFormatter {
          if (var5.hasNext()) {
             Object var6 = var5.next();
             DiagnosticDetail it = (DiagnosticDetail)var6;
-            int $i$a$$find$ReportsStatisticsFormatter$getTuningFlagFromDependencyList$tuningFlag$1 = 0;
             if (!Intrinsics.areEqual(it.getDetail(), TuningFlag.INSTANCE)) {
                continue;
             }

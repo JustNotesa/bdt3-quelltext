@@ -12,10 +12,9 @@ import kotlin.jvm.internal.Intrinsics;
 )
 public final class TAGKt {
    public static final <T> String getTAG(T $this$TAG) {
-      int $i$f$getTAG = 0;
       Intrinsics.reifiedOperationMarker(4, "T");
-      String var10000 = Object.class.getSimpleName();
-      Intrinsics.checkNotNullExpressionValue(var10000, "T::class.java.simpleName");
-      return var10000;
+      String simpleName = Object.class.getSimpleName();
+      Intrinsics.checkNotNullExpressionValue(simpleName, "T::class.java.simpleName");
+      return simpleName;
    }
 }

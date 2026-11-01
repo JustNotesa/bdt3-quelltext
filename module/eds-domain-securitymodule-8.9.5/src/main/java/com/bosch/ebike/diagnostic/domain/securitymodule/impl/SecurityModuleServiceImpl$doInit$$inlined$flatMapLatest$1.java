@@ -57,24 +57,18 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             Collection securityModuleModules = (Collection)it;
-            int $i$a$$flatMapLatest$SecurityModuleServiceImpl$doInit$1 = 0;
             Iterable $this$map$iv = securityModuleModules;
-            int $i$f$map = 0;
             Iterable $i$f$toTypedArray = $this$map$iv;
             Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $i$f$toTypedArray) {
                SecurityModuleModule itx = (SecurityModuleModule)item$iv$iv;
                Collection var16 = destination$iv$iv;
-               int $i$a$$map$SecurityModuleServiceImpl$doInit$1$allAvailabilities$1 = 0;
                var16.add(itx.isAvailable());
             }
 
             List allAvailabilities = (List)destination$iv$iv;
-            int $i$f$combine = 0;
             Collection $this$toTypedArray$iv$iv = (Collection)CollectionsKt.toList(allAvailabilities);
-            int $i$f$toTypedArrayx = 0;
             destination$iv$iv = $this$toTypedArray$iv$iv;
             Object[] var10000 = destination$iv$iv.toArray(new Flow[0]);
             if (var10000 == null) {
@@ -82,7 +76,6 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
             }
 
             Flow[] flowArray$iv = (Flow[])var10000;
-            $i$f$map = 0;
             Flow var10001 = new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1(flowArray$iv, securityModuleModules);
             Continuation var10002 = this;
             this.label = 1;

@@ -127,11 +127,9 @@ public final class BusFlowKt {
                   context = KotlinBruecke.JobKt_Job$default(null, 1, null);
                   Iterable $this$forEach$iv = this.$dps;
                   Function2 var6 = this.$producer;
-                  int $i$f$forEach = 0;
 
                   for (Object element$iv : $this$forEach$iv) {
                      DataPoint it = (DataPoint)element$iv;
-                     int $i$a$$forEach$BusFlowKt$busFlow$1$1 = 0;
                      mixin.subscribeToDataPoint(it, new BusFlowKt.busFlow$1.$1$1($this$callbackFlow, context, var6));
                   }
 
@@ -330,11 +328,9 @@ public final class BusFlowKt {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               int $i$a$$forEach$BusFlowKt$busFlow$1$2$1 = 0;
                var2.unsubscribeAll(it);
             }
             return Unit.INSTANCE;
@@ -460,11 +456,9 @@ public final class BusFlowKt {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
             ParticipantMixin var2 = this.$mixin;
-            int $i$f$forEach = 0;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               int $i$a$$forEach$BusFlowKt$busFlow$2$2$1 = 0;
                var2.unsubscribeAll(it);
             }
             return Unit.INSTANCE;

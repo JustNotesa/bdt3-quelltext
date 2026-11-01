@@ -220,7 +220,6 @@ public final class ResolveIdConflictModel extends BdModel {
          boolean var10000;
          if (this.$odometer != null) {
             long it = this.$odometer.longValue();
-            int $i$a$$let$ResolveIdConflictModel$updateServiceBookProperties$1$bduIsNew$1 = 0;
             var10000 = it <= 5000L;
          } else {
             var10000 = false;

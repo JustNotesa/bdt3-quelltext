@@ -218,22 +218,18 @@ public final class ActuatorTestResult {
 
    private final void notifyTestResultListeners(ActuatorTestResult.TestResult newTestResult) {
       Iterable $this$forEach$iv = this.testResultChangeListeners;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          BiConsumer it = (BiConsumer)element$iv;
-         int $i$a$$forEach$ActuatorTestResult$notifyTestResultListeners$1 = 0;
          it.accept(this.actuatorTestId, newTestResult);
       }
    }
 
    private final void notifyStepResultListeners(ActuatorTestStepId stepId, ActuatorTestStepResult stepResult) {
       Iterable $this$forEach$iv = this.stepResultChangeListeners;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          BiConsumer it = (BiConsumer)element$iv;
-         int $i$a$$forEach$ActuatorTestResult$notifyStepResultListeners$1 = 0;
          it.accept(stepId, stepResult);
       }
    }

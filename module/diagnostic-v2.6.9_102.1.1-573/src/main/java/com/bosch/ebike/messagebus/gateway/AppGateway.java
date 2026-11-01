@@ -218,32 +218,31 @@ public final class AppGateway implements Gateway {
       this.outgoingrequestTracker = outgoingrequestTracker;
       this.dataProviders = new LinkedHashMap<>();
       this.subscriptionCounts = new LinkedHashMap<>();
-      KeySetView var10001 = ConcurrentHashMap.newKeySet();
-      Intrinsics.checkNotNullExpressionValue(var10001, "newKeySet<ResponseCallback>()");
-      this.responseCallbacks = var10001;
-      var10001 = ConcurrentHashMap.newKeySet();
-      Intrinsics.checkNotNullExpressionValue(var10001, "newKeySet<NotificationCallback>()");
-      this.notificationCallbacks = var10001;
-      int $i$f$getTAG = 0;
-      String var11 = AppGateway.class.getSimpleName();
-      Intrinsics.checkNotNullExpressionValue(var11, "T::class.java.simpleName");
-      this.tag = var11;
+      KeySetView callbackSet = ConcurrentHashMap.newKeySet();
+      Intrinsics.checkNotNullExpressionValue(callbackSet, "newKeySet<ResponseCallback>()");
+      this.responseCallbacks = callbackSet;
+      callbackSet = ConcurrentHashMap.newKeySet();
+      Intrinsics.checkNotNullExpressionValue(callbackSet, "newKeySet<NotificationCallback>()");
+      this.notificationCallbacks = callbackSet;
+      String simpleName = AppGateway.class.getSimpleName();
+      Intrinsics.checkNotNullExpressionValue(simpleName, "T::class.java.simpleName");
+      this.tag = simpleName;
       ((AppGateway)this).broker.registerGateway((Gateway)this);
    }
 
    public AppGateway(
-      Broker var1,
-      CoroutineScope var2,
-      Address var3,
-      SequenceNumberStore var4,
-      Logger var5,
-      RequestTracker var6,
-      RequestTracker var7,
-      int var8,
-      DefaultConstructorMarker var9
+      Broker broker,
+      CoroutineScope scope,
+      Address address,
+      SequenceNumberStore sequenceNumberStore,
+      Logger log,
+      RequestTracker incomingRequestTracker,
+      RequestTracker outgoingrequestTracker,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
-      this(var1, var2, var3, ((var8 & 8) != 0 ? new SequenceNumberStore() : var4), ((var8 & 16) != 0 ? new PrintLogger() : var5), ((var8 & 32) != 0 ? new NoOpRequestTracker() : var6), ((var8 & 64) != 0 ? new NoOpRequestTracker() : var7));
+      this(broker, scope, address, ((mask & 8) != 0 ? new SequenceNumberStore() : sequenceNumberStore), ((mask & 16) != 0 ? new PrintLogger() : log), ((mask & 32) != 0 ? new NoOpRequestTracker() : incomingRequestTracker), ((mask & 64) != 0 ? new NoOpRequestTracker() : outgoingrequestTracker));
    }
 
    @NotNull
@@ -260,97 +259,95 @@ public final class AppGateway implements Gateway {
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    @Override
-   public Object handleMessageFromBroker(@NotNull Message message, @NotNull Continuation<? super Unit> var2) {
+   public Object handleMessageFromBroker(@NotNull Message message, @NotNull Continuation<? super Unit> $completion) {
       AppGateway.handleMessageFromBroker$1 $continuation;
       label123: {
-         if (var2 instanceof AppGateway.handleMessageFromBroker$1) {
-            $continuation = (AppGateway.handleMessageFromBroker$1)var2;
+         if ($completion instanceof AppGateway.handleMessageFromBroker$1) {
+            $continuation = (AppGateway.handleMessageFromBroker$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label123;
             }
          }
 
-         $continuation = new AppGateway.handleMessageFromBroker$1(this, var2);
+         $continuation = new AppGateway.handleMessageFromBroker$1(this, $completion);
       }
 
       label131: {
-         Object var12;
-         Iterator var17;
+         Object coroutineSuspended;
+         Iterator iterator;
          label132: {
             Object $result = $continuation.result;
-            var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch ($continuation.label) {
                case 0: {
                   ResultKt.throwOnFailure($result);
                   this.log.d(this.tag, "Received message from broker: " + message.toString(this.log.getLogSensitiveInformation()));
-                  Message var3 = message;
-                  if (var3 instanceof ReadMessage) {
-                     ReadMessage var26 = (ReadMessage)message;
+                  Message currentMessage = message;
+                  if (currentMessage instanceof ReadMessage) {
+                     ReadMessage readMessage = (ReadMessage)message;
                      $continuation.label = 1;
-                     if (this.handleReadMessage(var26, $continuation) == var12) {
-                        return var12;
+                     if (this.handleReadMessage(readMessage, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  if (var3 instanceof WriteMessage) {
+                  if (currentMessage instanceof WriteMessage) {
                      Intrinsics.checkNotNull(message, "null cannot be cast to non-null type com.bosch.ebike.messagebus.message.WriteMessage<kotlin.Any?>");
-                     WriteMessage var25 = (WriteMessage)message;
+                     WriteMessage writeMessage = (WriteMessage)message;
                      $continuation.label = 2;
-                     if (this.handleWriteMessage(var25, $continuation) == var12) {
-                        return var12;
+                     if (this.handleWriteMessage(writeMessage, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  if (var3 instanceof SubscribeMessage) {
-                     SubscribeMessage var24 = (SubscribeMessage)message;
+                  if (currentMessage instanceof SubscribeMessage) {
+                     SubscribeMessage subscribeMessage = (SubscribeMessage)message;
                      $continuation.label = 3;
-                     if (this.handleSubscribeMessage(var24, $continuation) == var12) {
-                        return var12;
+                     if (this.handleSubscribeMessage(subscribeMessage, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  if (var3 instanceof UnSubscribeMessage) {
-                     UnSubscribeMessage var23 = (UnSubscribeMessage)message;
+                  if (currentMessage instanceof UnSubscribeMessage) {
+                     UnSubscribeMessage unSubscribeMessage = (UnSubscribeMessage)message;
                      $continuation.label = 4;
-                     if (this.handleUnSubscribeMessage(var23, $continuation) == var12) {
-                        return var12;
+                     if (this.handleUnSubscribeMessage(unSubscribeMessage, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  if (var3 instanceof RpcCallMessage) {
+                  if (currentMessage instanceof RpcCallMessage) {
                      Intrinsics.checkNotNull(message, "null cannot be cast to non-null type com.bosch.ebike.messagebus.message.RpcCallMessage<kotlin.Any?>");
-                     RpcCallMessage var10001 = (RpcCallMessage)message;
+                     RpcCallMessage rpcCallMessage = (RpcCallMessage)message;
                      $continuation.label = 5;
-                     if (this.handleRpcMessage(var10001, $continuation) == var12) {
-                        return var12;
+                     if (this.handleRpcMessage(rpcCallMessage, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  if (var3 instanceof ResponseMessage) {
+                  if (currentMessage instanceof ResponseMessage) {
                      Iterable $this$forEach$iv = this.responseCallbacks;
-                     int $i$f$forEachx = 0;
-                     var17 = $this$forEach$iv.iterator();
+                     iterator = $this$forEach$iv.iterator();
                      break label132;
                   }
 
-                  if (!(var3 instanceof NotifyMessage)) {
+                  if (!(currentMessage instanceof NotifyMessage)) {
                      return Unit.INSTANCE;
                   }
 
                   Iterable $this$forEach$iv = this.notificationCallbacks;
-                  int $i$f$forEach = 0;
-                  var17 = $this$forEach$iv.iterator();
+                  iterator = $this$forEach$iv.iterator();
                   break;
                }
                case 1:
@@ -369,17 +366,13 @@ public final class AppGateway implements Gateway {
                   ResultKt.throwOnFailure($result);
                   return Unit.INSTANCE;
                case 6: {
-                  int $i$f$forEach = 0;
-                  int $i$a$$forEach$AppGateway$handleMessageFromBroker$2 = 0;
-                  var17 = (Iterator)$continuation.L$1;
+                  iterator = (Iterator)$continuation.L$1;
                   message = (Message)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
                   break label132;
                }
                case 7: {
-                  int $i$f$forEach = 0;
-                  int $i$a$$forEach$AppGateway$handleMessageFromBroker$3 = 0;
-                  var17 = (Iterator)$continuation.L$1;
+                  iterator = (Iterator)$continuation.L$1;
                   message = (Message)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
                   break;
@@ -388,29 +381,27 @@ public final class AppGateway implements Gateway {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            while (var17.hasNext()) {
-               Object element$iv = var17.next();
+            while (iterator.hasNext()) {
+               Object element$iv = iterator.next();
                Function2 it = (Function2)element$iv;
-               int $i$a$$forEach$AppGateway$handleMessageFromBroker$3 = 0;
                $continuation.L$0 = message;
-               $continuation.L$1 = var17;
+               $continuation.L$1 = iterator;
                $continuation.label = 7;
-               if (it.invoke(message, $continuation) == var12) {
-                  return var12;
+               if (it.invoke(message, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
             break label131;
          }
 
-         while (var17.hasNext()) {
-            Object element$iv = var17.next();
+         while (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Function2 it = (Function2)element$iv;
-            int $i$a$$forEach$AppGateway$handleMessageFromBroker$2 = 0;
             $continuation.L$0 = message;
-            $continuation.L$1 = var17;
+            $continuation.L$1 = iterator;
             $continuation.label = 6;
-            if (it.invoke(message, $continuation) == var12) {
-               return var12;
+            if (it.invoke(message, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
       }
@@ -432,13 +423,13 @@ public final class AppGateway implements Gateway {
    }
 
    public static Object sendReadRequest$dWUq8MI$MessageBus$default(
-      AppGateway var0, DataPoint var1, long var2, int var4, Continuation var5, int var6, Object var7
+      AppGateway instance, DataPoint dataPoint, long timeout, int maxAttempts, Continuation completion, int mask, Object marker
    ) {
-      if ((var6 & 4) != 0) {
-         var4 = 3;
+      if ((mask & 4) != 0) {
+         maxAttempts = 3;
       }
 
-      return var0.sendReadRequest$dWUq8MI$MessageBus(var1, var2, var4, var5);
+      return instance.sendReadRequest$dWUq8MI$MessageBus(dataPoint, timeout, maxAttempts, completion);
    }
 
    @Nullable
@@ -455,13 +446,13 @@ public final class AppGateway implements Gateway {
    }
 
    public static Object sendWriteRequest$WPi__2c$MessageBus$default(
-      AppGateway var0, DataPoint var1, Object var2, long var3, int var5, boolean var6, Continuation var7, int var8, Object var9
+      AppGateway instance, DataPoint dataPoint, Object value, long timeout, int maxAttempts, boolean autoRetry, Continuation completion, int mask, Object marker
    ) {
-      if ((var8 & 8) != 0) {
-         var5 = 3;
+      if ((mask & 8) != 0) {
+         maxAttempts = 3;
       }
 
-      return var0.sendWriteRequest$WPi__2c$MessageBus(var1, var2, var3, var5, var6, var7);
+      return instance.sendWriteRequest$WPi__2c$MessageBus(dataPoint, value, timeout, maxAttempts, autoRetry, completion);
    }
 
    @NotNull
@@ -470,52 +461,42 @@ public final class AppGateway implements Gateway {
       Flow $this$map$iv = FlowKt.onCompletion(
          FlowKt.callbackFlow(new AppGateway.sendSubscribeRequest$1(this, dataPoint, null)), new AppGateway.sendSubscribeRequest$2(this, dataPoint, null)
       );
-      int $i$f$filterIsInstance = 0;
       Flow $this$filter$iv$iv = $this$map$iv;
-      int $i$f$filter = 0;
       Flow $this$unsafeTransform$iv$iv$iv = $this$filter$iv$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       $this$map$iv = new AppGateway$sendSubscribeRequest$$inlined$filterIsInstance$1($this$unsafeTransform$iv$iv$iv);
-      $i$f$filterIsInstance = 0;
       $this$filter$iv$iv = $this$map$iv;
-      $i$f$filter = 0;
-      int $i$f$unsafeFlowx = 0;
       $this$map$iv = FlowKt.onEach(
          new AppGateway$sendSubscribeRequest$$inlined$filter$1<>($this$filter$iv$iv, dataPoint),
          (Function2<? super NotifyMessage<T>, ? super Continuation<? super Unit>, ? extends Object>)(
             new AppGateway.sendSubscribeRequest$4<T>(this, dataPoint, null)
          )
       );
-      $i$f$filterIsInstance = 0;
       $this$filter$iv$iv = $this$map$iv;
-      $i$f$filter = 0;
-      int $i$f$unsafeFlowxx = 0;
       return KotlinBruecke.FlowKt_buffer$default(new AppGateway$sendSubscribeRequest$$inlined$map$1($this$filter$iv$iv), Integer.MAX_VALUE, null, 2, null);
    }
 
-   private final <T> Object sendUnsubscribeRequestIfNecessary(DataPoint<T> dataPoint, Continuation<? super Unit> var2) {
+   private final <T> Object sendUnsubscribeRequestIfNecessary(DataPoint<T> dataPoint, Continuation<? super Unit> $completion) {
       AppGateway.sendUnsubscribeRequestIfNecessary$1 $continuation;
       label45: {
-         if (var2 instanceof AppGateway.sendUnsubscribeRequestIfNecessary$1) {
-            $continuation = (AppGateway.sendUnsubscribeRequestIfNecessary$1)var2;
+         if ($completion instanceof AppGateway.sendUnsubscribeRequestIfNecessary$1) {
+            $continuation = (AppGateway.sendUnsubscribeRequestIfNecessary$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label45;
             }
          }
 
-         $continuation = new AppGateway.sendUnsubscribeRequestIfNecessary$1(this, var2);
+         $continuation = new AppGateway.sendUnsubscribeRequestIfNecessary$1(this, $completion);
       }
 
       UnSubscribeMessage unsubscribeMessage;
       label37: {
-         Object var11;
+         Object coroutineSuspended;
          label36: {
             Object $result = $continuation.result;
-            var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Address var4;
-            Object var10000;
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Address dataPointAddress;
+            Object freeSequenceNumber;
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
@@ -524,24 +505,24 @@ public final class AppGateway implements Gateway {
                   }
 
                   this.log.d(this.tag, "Sending unsubscribe request for " + DataPointExtensionsKt.getName(dataPoint));
-                  var4 = dataPoint.getAddress();
-                  SequenceNumberStore var12 = this.sequenceNumberStore;
-                  Address var10001 = dataPoint.getAddress();
+                  dataPointAddress = dataPoint.getAddress();
+                  SequenceNumberStore sequenceStore = this.sequenceNumberStore;
+                  Address addressForSequenceNumber = dataPoint.getAddress();
                   $continuation.L$0 = this;
                   $continuation.L$1 = dataPoint;
-                  $continuation.L$2 = var4;
+                  $continuation.L$2 = dataPointAddress;
                   $continuation.label = 1;
-                  var10000 = var12.getFreeSequenceNumber(var10001, $continuation);
-                  if (var10000 == var11) {
-                     return var11;
+                  freeSequenceNumber = sequenceStore.getFreeSequenceNumber(addressForSequenceNumber, $continuation);
+                  if (freeSequenceNumber == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
-                  var4 = (Address)$continuation.L$2;
+                  dataPointAddress = (Address)$continuation.L$2;
                   dataPoint = (DataPoint)$continuation.L$1;
 
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  freeSequenceNumber = $result;
                   break;
                case 2:
                   unsubscribeMessage = (UnSubscribeMessage)$continuation.L$2;
@@ -558,34 +539,34 @@ public final class AppGateway implements Gateway {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            byte var15 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-            Address var10002 = this.getAddress();
-            Object var7 = null;
-            Address var8 = var10002;
-            byte var9 = var15;
-            Address var10 = var4;
-            unsubscribeMessage = new UnSubscribeMessage(var10, (byte)var9, var8, (DefaultConstructorMarker)var7);
+            byte sequenceNumberUByte = KotlinBruecke.UByte_constructor$impl((byte)((Number)freeSequenceNumber).intValue());
+            Address gatewayAddress = this.getAddress();
+            Object constructorMarker = null;
+            Address sourceAddress = gatewayAddress;
+            byte sequenceNumber = sequenceNumberUByte;
+            Address destinationAddress = dataPointAddress;
+            unsubscribeMessage = new UnSubscribeMessage(destinationAddress, (byte)sequenceNumber, sourceAddress, (DefaultConstructorMarker)constructorMarker);
             this.outgoingrequestTracker.opened(unsubscribeMessage.getDestination());
-            Broker var13 = this.broker;
-            Message var16 = unsubscribeMessage;
+            Broker gatewayBroker = this.broker;
+            Message requestMessage = unsubscribeMessage;
             $continuation.L$0 = this;
             $continuation.L$1 = dataPoint;
             $continuation.L$2 = unsubscribeMessage;
             $continuation.label = 2;
-            if (var13.handleMessageFromGateway(var16, $continuation) == var11) {
-               return var11;
+            if (gatewayBroker.handleMessageFromGateway(requestMessage, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         SequenceNumberStore var14 = this.sequenceNumberStore;
-         Address var17 = dataPoint.getAddress();
-         int var18 = unsubscribeMessage.getSequenceNumber$w2LRezQ() & 255;
+         SequenceNumberStore releaseStore = this.sequenceNumberStore;
+         Address addressForRelease = dataPoint.getAddress();
+         int releasedSequenceNumber = unsubscribeMessage.getSequenceNumber$w2LRezQ() & 255;
          $continuation.L$0 = this;
          $continuation.L$1 = unsubscribeMessage;
          $continuation.L$2 = null;
          $continuation.label = 3;
-         if (var14.releaseSequenceNumber(var17, var18, $continuation) == var11) {
-            return var11;
+         if (releaseStore.releaseSequenceNumber(addressForRelease, releasedSequenceNumber, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -596,19 +577,17 @@ public final class AppGateway implements Gateway {
    private final synchronized int getSubscriptionCount(DataPoint<?> dataPoint) {
       Map $this$getOrPut$iv = this.subscriptionCounts;
       Object key$iv = dataPoint.getAddress();
-      int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(key$iv);
-      Object var10000;
+      Object subscriptionCount;
       if (value$iv == null) {
-         int $i$a$$getOrPut$AppGateway$getSubscriptionCount$1 = 0;
          Object answer$iv = 0;
          $this$getOrPut$iv.put(key$iv, answer$iv);
-         var10000 = answer$iv;
+         subscriptionCount = answer$iv;
       } else {
-         var10000 = value$iv;
+         subscriptionCount = value$iv;
       }
 
-      return ((Number)var10000).intValue();
+      return ((Number)subscriptionCount).intValue();
    }
 
    private final synchronized void incrementSubscriptionCount(DataPoint<?> dataPoint) {
@@ -633,13 +612,13 @@ public final class AppGateway implements Gateway {
    }
 
    public static Object sendRpcRequest$WPi__2c$MessageBus$default(
-      AppGateway var0, DataPoint var1, Object var2, long var3, int var5, boolean var6, Continuation var7, int var8, Object var9
+      AppGateway instance, DataPoint dataPoint, Object argument, long timeout, int maxAttempts, boolean autoRetry, Continuation completion, int mask, Object marker
    ) {
-      if ((var8 & 8) != 0) {
-         var5 = 3;
+      if ((mask & 8) != 0) {
+         maxAttempts = 3;
       }
 
-      return var0.sendRpcRequest$WPi__2c$MessageBus(var1, var2, var3, var5, var6, var7);
+      return instance.sendRpcRequest$WPi__2c$MessageBus(dataPoint, argument, timeout, maxAttempts, autoRetry, completion);
    }
 
    public final <T> void registerProvider$MessageBus(@NotNull DataPoint<T> dataPoint, @NotNull DataPointProvider<T> provider) {
@@ -647,9 +626,8 @@ public final class AppGateway implements Gateway {
       Intrinsics.checkNotNullParameter(provider, "provider");
       this.log.i(this.tag, "Registered provider for " + DataPointExtensionsKt.getName(dataPoint));
       if (this.dataProviders.get(dataPoint.getAddress()) != null) {
-         int $i$a$$check$AppGateway$registerProvider$1 = 0;
-         String var4 = "Only one provider can be registered for datapoint " + DataPointExtensionsKt.getName(dataPoint) + ".";
-         throw new IllegalStateException(var4.toString());
+         String errorMessage = "Only one provider can be registered for datapoint " + DataPointExtensionsKt.getName(dataPoint) + ".";
+         throw new IllegalStateException(errorMessage.toString());
       }
 
       this.dataProviders.put(dataPoint.getAddress(), (DataPointProvider<Object>)(Object)provider);
@@ -671,41 +649,41 @@ public final class AppGateway implements Gateway {
       return (DataPointProvider<T>)this.dataProviders.get(dataPoint.getAddress());
    }
 
-   private final Object handleReadMessage(ReadMessage message, Continuation<? super Unit> var2) {
+   private final Object handleReadMessage(ReadMessage message, Continuation<? super Unit> $completion) {
       AppGateway.handleReadMessage$1 $continuation;
       label36: {
-         if (var2 instanceof AppGateway.handleReadMessage$1) {
-            $continuation = (AppGateway.handleReadMessage$1)var2;
+         if ($completion instanceof AppGateway.handleReadMessage$1) {
+            $continuation = (AppGateway.handleReadMessage$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label36;
             }
          }
 
-         $continuation = new AppGateway.handleReadMessage$1(this, var2);
+         $continuation = new AppGateway.handleReadMessage$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       DataPointProvider provider;
-      Object var10000;
+      Object providerValue;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             this.incomingRequestTracker.opened(message.getDestination());
             provider = this.dataProviders.get(message.getDestination());
-            var10000 = (ReadableDataPointProvider)provider;
+            providerValue = (ReadableDataPointProvider)provider;
             if ((ReadableDataPointProvider)provider != null) {
                $continuation.L$0 = this;
                $continuation.L$1 = message;
                $continuation.L$2 = provider;
                $continuation.label = 1;
-               var10000 = ((ReadableDataPointProvider)var10000).getValue($continuation);
-               if (var10000 == var9) {
-                  return var9;
+               providerValue = ((ReadableDataPointProvider)providerValue).getValue($continuation);
+               if (providerValue == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else {
-               var10000 = null;
+               providerValue = null;
             }
             break;
          case 1:
@@ -716,7 +694,7 @@ public final class AppGateway implements Gateway {
             // REKONSTRUIERT aus Bytecode: der wiederaufgenommene Wert ist der Datenwert des
             // Providers, KEIN ReadableDataPointProvider (Original handleReadMessage:
             // 202: aload 7; 209: goto 214; 214: astore 4 - kein checkcast).
-            var10000 = $result;
+            providerValue = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -725,71 +703,70 @@ public final class AppGateway implements Gateway {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Object value = var10000;
+      Object value = providerValue;
       ResponseMessageStatusCode statusCode = provider == null ? ResponseMessageStatusCode.UNSUPPORTED : ResponseMessageStatusCode.SUCCESS;
       ReadResponseMessage readResponse = message.createResponse(statusCode, value);
       this.incomingRequestTracker.closed(message.getSource(), readResponse.getStatusCode());
       this.log.d(this.tag, "Handled " + message.toString(this.log.getLogSensitiveInformation()) + ", response is: " + readResponse.getStatusCode());
-      Broker var11 = this.broker;
-      Message var10001 = readResponse;
+      Broker gatewayBroker = this.broker;
+      Message responseMessage = readResponse;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.L$2 = null;
       $continuation.label = 2;
-      return var11.handleMessageFromGateway(var10001, $continuation) == var9 ? var9 : Unit.INSTANCE;
+      return gatewayBroker.handleMessageFromGateway(responseMessage, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   private final <T> Object handleWriteMessage(WriteMessage<T> message, Continuation<? super Unit> var2) {
+   private final <T> Object handleWriteMessage(WriteMessage<T> message, Continuation<? super Unit> $completion) {
       AppGateway.handleWriteMessage$1 $continuation;
       label88: {
-         if (var2 instanceof AppGateway.handleWriteMessage$1) {
-            $continuation = (AppGateway.handleWriteMessage$1)var2;
+         if ($completion instanceof AppGateway.handleWriteMessage$1) {
+            $continuation = (AppGateway.handleWriteMessage$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label88;
             }
          }
 
-         $continuation = new AppGateway.handleWriteMessage$1(this, var2);
+         $continuation = new AppGateway.handleWriteMessage$1(this, $completion);
       }
 
       DataPointProvider provider;
-      Object var11;
-      ResponseMessageStatusCode var21;
+      Object coroutineSuspended;
+      ResponseMessageStatusCode writeStatusCode;
       label80: {
-         ResponseMessageStatusCode var7;
+         ResponseMessageStatusCode resultStatusCode;
          label79: {
             Object $result = $continuation.result;
-            var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Object var10000;
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object writeResult;
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   this.incomingRequestTracker.opened(message.getDestination());
                   provider = this.dataProviders.get(message.getDestination());
                   if (provider == null ? false : !(provider instanceof WritableDataPointProvider)) {
-                     String var18 = "Check failed.";
-                     throw new IllegalStateException(var18.toString());
+                     String errorMessage = "Check failed.";
+                     throw new IllegalStateException(errorMessage.toString());
                   }
 
                   if ((WritableDataPointProvider)provider == null) {
-                     var21 = null;
+                     writeStatusCode = null;
                      break label80;
                   }
 
-                  int $i$a$$run$AppGateway$handleWriteMessage$statusCode$1 = 0;
 
                   try {
-                     WritableDataPointProvider var20 = (WritableDataPointProvider)provider;
-                     Object var10001 = message.getPayload();
+                     WritableDataPointProvider writableProvider = (WritableDataPointProvider)provider;
+                     Object payload = message.getPayload();
                      $continuation.L$0 = this;
                      $continuation.L$1 = message;
                      $continuation.L$2 = provider;
                      $continuation.label = 1;
-                     var10000 = var20.onWrite(var10001, $continuation);
-                  } catch (NullPointerException var14) {
+                     writeResult = writableProvider.onWrite(payload, $continuation);
+                  } catch (NullPointerException nullPointerException) {
                      this.log
                         .w(
                            this.tag,
@@ -797,9 +774,9 @@ public final class AppGateway implements Gateway {
                               + message.toString(this.log.getLogSensitiveInformation())
                               + " because payload was null but a non-null payload was expected.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                         );
-                     var7 = ResponseMessageStatusCode.MALFORMED;
+                     resultStatusCode = ResponseMessageStatusCode.MALFORMED;
                      break label79;
-                  } catch (ClassCastException var15) {
+                  } catch (ClassCastException classCastException) {
                      this.log
                         .w(
                            this.tag,
@@ -807,25 +784,24 @@ public final class AppGateway implements Gateway {
                               + message.toString(this.log.getLogSensitiveInformation())
                               + " because the payload did not match the expected payload type.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                         );
-                     var7 = ResponseMessageStatusCode.MALFORMED;
+                     resultStatusCode = ResponseMessageStatusCode.MALFORMED;
                      break label79;
                   }
 
-                  if (var10000 == var11) {
-                     return var11;
+                  if (writeResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
-                  int $i$a$$run$AppGateway$handleWriteMessage$statusCode$1$1 = 0;
                   provider = (DataPointProvider)$continuation.L$2;
                   message = (WriteMessage)$continuation.L$1;
 
 
                   try {
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     writeResult = $result;
                      break;
-                  } catch (NullPointerException var16) {
+                  } catch (NullPointerException resumedNullPointerException) {
                      this.log
                         .w(
                            this.tag,
@@ -833,8 +809,8 @@ public final class AppGateway implements Gateway {
                               + message.toString(this.log.getLogSensitiveInformation())
                               + " because payload was null but a non-null payload was expected.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                         );
-                     var7 = ResponseMessageStatusCode.MALFORMED;
-                  } catch (ClassCastException var17) {
+                     resultStatusCode = ResponseMessageStatusCode.MALFORMED;
+                  } catch (ClassCastException resumedClassCastException) {
                      this.log
                         .w(
                            this.tag,
@@ -842,7 +818,7 @@ public final class AppGateway implements Gateway {
                               + message.toString(this.log.getLogSensitiveInformation())
                               + " because the payload did not match the expected payload type.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                         );
-                     var7 = ResponseMessageStatusCode.MALFORMED;
+                     resultStatusCode = ResponseMessageStatusCode.MALFORMED;
                   }
                   break label79;
                case 2:
@@ -853,8 +829,8 @@ public final class AppGateway implements Gateway {
             }
 
             try {
-               var7 = (Boolean)var10000 ? ResponseMessageStatusCode.SUCCESS : ResponseMessageStatusCode.INVALID_VALUE;
-            } catch (NullPointerException var12) {
+               resultStatusCode = (Boolean)writeResult ? ResponseMessageStatusCode.SUCCESS : ResponseMessageStatusCode.INVALID_VALUE;
+            } catch (NullPointerException unwrappedNullPointerException) {
                this.log
                   .w(
                      this.tag,
@@ -862,8 +838,8 @@ public final class AppGateway implements Gateway {
                         + message.toString(this.log.getLogSensitiveInformation())
                         + " because payload was null but a non-null payload was expected.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                   );
-               var7 = ResponseMessageStatusCode.MALFORMED;
-            } catch (ClassCastException var13) {
+               resultStatusCode = ResponseMessageStatusCode.MALFORMED;
+            } catch (ClassCastException unwrappedClassCastException) {
                this.log
                   .w(
                      this.tag,
@@ -871,58 +847,58 @@ public final class AppGateway implements Gateway {
                         + message.toString(this.log.getLogSensitiveInformation())
                         + " because the payload did not match the expected payload type.This is most likely the fault of the message sender, which is most likely *not* the bike in this case."
                   );
-               var7 = ResponseMessageStatusCode.MALFORMED;
+               resultStatusCode = ResponseMessageStatusCode.MALFORMED;
             }
          }
 
-         var21 = var7;
+         writeStatusCode = resultStatusCode;
       }
 
-      ResponseMessageStatusCode statusCode = var21;
-      ResponseMessageStatusCode var23 = statusCode;
+      ResponseMessageStatusCode statusCode = writeStatusCode;
+      ResponseMessageStatusCode responseStatusCode = statusCode;
       if (statusCode == null) {
-         var23 = ResponseMessageStatusCode.UNSUPPORTED;
+         responseStatusCode = ResponseMessageStatusCode.UNSUPPORTED;
       }
 
-      WriteResponseMessage writeResponse = message.createResponse(var23);
+      WriteResponseMessage writeResponse = message.createResponse(responseStatusCode);
       this.incomingRequestTracker.closed(message.getSource(), writeResponse.getStatusCode());
       this.log.d(this.tag, "Handled " + message.toString(this.log.getLogSensitiveInformation()) + ", response is " + writeResponse.getStatusCode());
       if (provider instanceof SubscribableDataPointProvider && statusCode == ResponseMessageStatusCode.SUCCESS) {
          ((SubscribableDataPointProvider)provider).updateValue(message.getPayload());
       }
 
-      Broker var22 = this.broker;
-      Message var24 = writeResponse;
+      Broker gatewayBroker = this.broker;
+      Message responseMessage = writeResponse;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.L$2 = null;
       $continuation.label = 2;
-      return var22.handleMessageFromGateway(var24, $continuation) == var11 ? var11 : Unit.INSTANCE;
+      return gatewayBroker.handleMessageFromGateway(responseMessage, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
-   private final Object handleSubscribeMessage(SubscribeMessage message, Continuation<? super Unit> var2) {
+   private final Object handleSubscribeMessage(SubscribeMessage message, Continuation<? super Unit> $completion) {
       AppGateway.handleSubscribeMessage$1 $continuation;
       label54: {
-         if (var2 instanceof AppGateway.handleSubscribeMessage$1) {
-            $continuation = (AppGateway.handleSubscribeMessage$1)var2;
+         if ($completion instanceof AppGateway.handleSubscribeMessage$1) {
+            $continuation = (AppGateway.handleSubscribeMessage$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label54;
             }
          }
 
-         $continuation = new AppGateway.handleSubscribeMessage$1(this, var2);
+         $continuation = new AppGateway.handleSubscribeMessage$1(this, $completion);
       }
 
-      Object var11;
-      Broker var10000;
+      Object coroutineSuspended;
+      Broker gatewayBroker;
       // REKONSTRUIERT aus Bytecode: der Wert des ReadableDataPointProvider wird in einem eigenen
       // Object gehalten (Original handleSubscribeMessage: 325: invokeinterface getValue;
       // 330: dup; 331: aload 11; 333: if_acmpne 364 - kein checkcast; 368: astore 5).
-      Object var10003;
+      Object providerValue;
       label58: {
          Object $result = $continuation.result;
-         var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          DataPointProvider provider;
          switch ($continuation.label) {
             case 0:
@@ -935,14 +911,14 @@ public final class AppGateway implements Gateway {
                this.incomingRequestTracker.closed(message.getSource(), subscribeResponse.getStatusCode());
                this.log
                   .d(this.tag, "Handled " + message.toString(this.log.getLogSensitiveInformation()) + ", response is " + subscribeResponse.getStatusCode());
-               var10000 = this.broker;
-               Message var10001 = subscribeResponse;
+               gatewayBroker = this.broker;
+               Message responseMessage = subscribeResponse;
                $continuation.L$0 = this;
                $continuation.L$1 = message;
                $continuation.L$2 = provider;
                $continuation.label = 1;
-               if (var10000.handleMessageFromGateway(var10001, $continuation) == var11) {
-                  return var11;
+               if (gatewayBroker.handleMessageFromGateway(responseMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -958,10 +934,9 @@ public final class AppGateway implements Gateway {
                // REKONSTRUIERT aus Bytecode: der wiederaufgenommene Wert ist der Datenwert des
                // Providers, KEIN Broker (Original: 362: aload 9; 364: dup; 365: ifnull 481;
                // 368: astore 5 - kein checkcast).
-               var10003 = $result;
+               providerValue = $result;
                break label58;
             case 3:
-               int $i$a$$run$AppGateway$handleSubscribeMessage$2 = 0;
                ResultKt.throwOnFailure($result);
                return Unit.INSTANCE;
             default:
@@ -972,32 +947,31 @@ public final class AppGateway implements Gateway {
             return Unit.INSTANCE;
          }
 
-         ReadableDataPointProvider var14 = (ReadableDataPointProvider)provider;
+         ReadableDataPointProvider readableProvider = (ReadableDataPointProvider)provider;
          $continuation.L$0 = this;
          $continuation.L$1 = message;
          $continuation.L$2 = null;
          $continuation.label = 2;
          // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT gecastet
          // (Original: 325: invokeinterface getValue; 330: dup; 331: aload 11; 333: if_acmpne 364).
-         var10003 = var14.getValue($continuation);
-         if (var10003 == var11) {
-            return var11;
+         providerValue = readableProvider.getValue($continuation);
+         if (providerValue == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      if (var10003 != null) {
-         Object $this$handleSubscribeMessage_u24lambda_u247 = var10003;
-         int $i$a$$run$AppGateway$handleSubscribeMessage$2 = 0;
-         Address var7 = message.getDestination();
-         NotifyMessage notifyMessage = new NotifyMessage<>($this$handleSubscribeMessage_u24lambda_u247, var7);
+      if (providerValue != null) {
+         Object $this$handleSubscribeMessage_u24lambda_u247 = providerValue;
+         Address destinationAddress = message.getDestination();
+         NotifyMessage notifyMessage = new NotifyMessage<>($this$handleSubscribeMessage_u24lambda_u247, destinationAddress);
          this.log.v(this.tag, "Sending initial value with " + notifyMessage.toString(this.log.getLogSensitiveInformation()));
-         var10000 = this.broker;
-         Message var16 = notifyMessage;
+         gatewayBroker = this.broker;
+         Message notifyRequest = notifyMessage;
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 3;
-         if (var10000.handleMessageFromGateway(var16, $continuation) == var11) {
-            return var11;
+         if (gatewayBroker.handleMessageFromGateway(notifyRequest, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -1011,33 +985,33 @@ public final class AppGateway implements Gateway {
          provider != null ? ResponseMessageStatusCode.SUCCESS : ResponseMessageStatusCode.UNSUPPORTED
       );
       this.incomingRequestTracker.closed(message.getSource(), subscribeResponse.getStatusCode());
-      Object var10000 = this.broker.handleMessageFromGateway(subscribeResponse, $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object sendResult = this.broker.handleMessageFromGateway(subscribeResponse, $completion);
+      return sendResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? sendResult : Unit.INSTANCE;
    }
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   private final <A, R> Object handleRpcMessage(RpcCallMessage<A> message, Continuation<? super Unit> var2) {
+   private final <A, R> Object handleRpcMessage(RpcCallMessage<A> message, Continuation<? super Unit> $completion) {
       AppGateway.handleRpcMessage$1 $continuation;
       label65: {
-         if (var2 instanceof AppGateway.handleRpcMessage$1) {
-            $continuation = (AppGateway.handleRpcMessage$1)var2;
+         if ($completion instanceof AppGateway.handleRpcMessage$1) {
+            $continuation = (AppGateway.handleRpcMessage$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label65;
             }
          }
 
-         $continuation = new AppGateway.handleRpcMessage$1(this, var2);
+         $continuation = new AppGateway.handleRpcMessage$1(this, $completion);
       }
 
       ResponseMessageStatusCode statusCode;
       Object returnValue;
-      Object var9;
+      Object coroutineSuspended;
       label57: {
          Object $result = $continuation.result;
-         var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object invocationResult;
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -1051,12 +1025,12 @@ public final class AppGateway implements Gateway {
                }
 
                try {
-                  Object var10001 = message.getPayload();
+                  Object payload = message.getPayload();
                   $continuation.L$0 = this;
                   $continuation.L$1 = message;
                   $continuation.label = 1;
-                  var10000 = provider.onInvoke(var10001, $continuation);
-               } catch (NullPointerException var12) {
+                  invocationResult = provider.onInvoke(payload, $continuation);
+               } catch (NullPointerException nullPointerException) {
                   this.log
                      .w(
                         this.tag,
@@ -1067,7 +1041,7 @@ public final class AppGateway implements Gateway {
                   statusCode = ResponseMessageStatusCode.MALFORMED;
                   returnValue = null;
                   break label57;
-               } catch (ClassCastException var13) {
+               } catch (ClassCastException classCastException) {
                   this.log
                      .w(
                         this.tag,
@@ -1080,8 +1054,8 @@ public final class AppGateway implements Gateway {
                   break label57;
                }
 
-               if (var10000 == var9) {
-                  return var9;
+               if (invocationResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -1090,9 +1064,9 @@ public final class AppGateway implements Gateway {
 
                try {
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  invocationResult = $result;
                   break;
-               } catch (NullPointerException var14) {
+               } catch (NullPointerException resumedNullPointerException) {
                   this.log
                      .w(
                         this.tag,
@@ -1102,7 +1076,7 @@ public final class AppGateway implements Gateway {
                      );
                   statusCode = ResponseMessageStatusCode.MALFORMED;
                   returnValue = null;
-               } catch (ClassCastException var15) {
+               } catch (ClassCastException resumedClassCastException) {
                   this.log
                      .w(
                         this.tag,
@@ -1122,7 +1096,7 @@ public final class AppGateway implements Gateway {
          }
 
          try {
-            InvocationResult result = (InvocationResult)var10000;
+            InvocationResult result = (InvocationResult)invocationResult;
             if (result instanceof InvocationResult.Success) {
                statusCode = ResponseMessageStatusCode.SUCCESS;
                returnValue = ((InvocationResult.Success)result).getValue();
@@ -1134,7 +1108,7 @@ public final class AppGateway implements Gateway {
                statusCode = ((InvocationResult.Failure)result).getStatusCode();
                returnValue = null;
             }
-         } catch (NullPointerException var10) {
+         } catch (NullPointerException unwrappedNullPointerException) {
             this.log
                .w(
                   this.tag,
@@ -1144,7 +1118,7 @@ public final class AppGateway implements Gateway {
                );
             statusCode = ResponseMessageStatusCode.MALFORMED;
             returnValue = null;
-         } catch (ClassCastException var11) {
+         } catch (ClassCastException unwrappedClassCastException) {
             this.log
                .w(
                   this.tag,
@@ -1160,12 +1134,12 @@ public final class AppGateway implements Gateway {
       RpcResponseMessage rpcResponseMessage = message.createResponse(statusCode, returnValue);
       this.incomingRequestTracker.closed(message.getSource(), rpcResponseMessage.getStatusCode());
       this.log.d(this.tag, "Handled " + message.toString(this.log.getLogSensitiveInformation()) + ", response is " + rpcResponseMessage.getStatusCode());
-      Broker var18 = this.broker;
-      Message var19 = rpcResponseMessage;
+      Broker gatewayBroker = this.broker;
+      Message responseMessage = rpcResponseMessage;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      return var18.handleMessageFromGateway(var19, $continuation) == var9 ? var9 : Unit.INSTANCE;
+      return gatewayBroker.handleMessageFromGateway(responseMessage, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    public static final Logger access$getLog$p(AppGateway $this) {
@@ -1418,16 +1392,16 @@ public final class AppGateway implements Gateway {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Flow var10000 = ((SubscribableDataPointProvider)this.$provider).getValuePublisher();
-               FlowCollector var10001 = new AppGateway.registerProvider$2.$1(this.$dataPoint, this.this$0);
-               Continuation var10002 = this;
+               Flow valuePublisher = ((SubscribableDataPointProvider)this.$provider).getValuePublisher();
+               FlowCollector collector = new AppGateway.registerProvider$2.$1(this.$dataPoint, this.this$0);
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.collect(var10001, var10002) == var2) {
-                  return var2;
+               if (valuePublisher.collect(collector, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -1479,8 +1453,8 @@ public final class AppGateway implements Gateway {
                      + ": "
                      + (AppGateway.access$getLog$p(this.this$0).getLogSensitiveInformation() ? String.valueOf(value) : "*")
                );
-            Object var10000 = AppGateway.access$getBroker$p(this.this$0).handleMessageFromGateway(notifyMessage, $completion);
-            return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+            Object sendResult = AppGateway.access$getBroker$p(this.this$0).handleMessageFromGateway(notifyMessage, $completion);
+            return sendResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? sendResult : Unit.INSTANCE;
          }
       }
    }
@@ -1523,36 +1497,36 @@ public final class AppGateway implements Gateway {
          ReadResponseMessage response;
          label32: {
             ReadMessage readMessage;
-            Object var9;
-            Object var10000;
+            Object coroutineSuspended;
+            Object pendingResult;
             label31: {
-               var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               Address var4;
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Address dataPointAddress;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
                      AppGateway.access$getLog$p(this.this$0)
                         .d(AppGateway.access$getTag$p(this.this$0), "Sending read request for " + DataPointExtensionsKt.getName(this.$dataPoint));
-                     var4 = this.$dataPoint.getAddress();
-                     SequenceNumberStore var11 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-                     Address var10001 = this.$dataPoint.getAddress();
-                     Continuation var10002 = this;
-                     this.L$0 = var4;
+                     dataPointAddress = this.$dataPoint.getAddress();
+                     SequenceNumberStore sequenceStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+                     Address addressForSequenceNumber = this.$dataPoint.getAddress();
+                     Continuation sequenceNumberContinuation = this;
+                     this.L$0 = dataPointAddress;
                      this.label = 1;
-                     var10000 = var11.getFreeSequenceNumber(var10001, var10002);
-                     if (var10000 == var9) {
-                        return var9;
+                     pendingResult = sequenceStore.getFreeSequenceNumber(addressForSequenceNumber, sequenceNumberContinuation);
+                     if (pendingResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
-                     var4 = (Address)this.L$0;
+                     dataPointAddress = (Address)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break;
                   case 2:
                      readMessage = (ReadMessage)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break label31;
                   case 3:
                      response = (ReadResponseMessage)this.L$0;
@@ -1562,42 +1536,42 @@ public final class AppGateway implements Gateway {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               byte var15 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-               Address var18 = this.this$0.getAddress();
-               Object var5 = null;
-               Address var6 = var18;
-               byte var7 = var15;
-               Address var8 = var4;
-               readMessage = new ReadMessage(var8, (byte)var7, var6, (DefaultConstructorMarker)var5);
+               byte sequenceNumberUByte = KotlinBruecke.UByte_constructor$impl((byte)((Number)pendingResult).intValue());
+               Address gatewayAddress = this.this$0.getAddress();
+               Object constructorMarker = null;
+               Address sourceAddress = gatewayAddress;
+               byte sequenceNumber = sequenceNumberUByte;
+               Address destinationAddress = dataPointAddress;
+               readMessage = new ReadMessage(destinationAddress, (byte)sequenceNumber, sourceAddress, (DefaultConstructorMarker)constructorMarker);
                AppGateway.access$getOutgoingrequestTracker$p(this.this$0).opened(readMessage.getDestination());
-               RequestMessage var12 = readMessage;
-               Collection var16 = AppGateway.access$getResponseCallbacks$p(this.this$0);
-               long var10003 = this.$timeout;
-               int var10004 = this.$maxAttempts;
-               Function1 var10005 = new AppGateway.sendReadRequest$2.response$1(this.this$0);
-               Continuation var10006 = this;
+               RequestMessage requestMessage = readMessage;
+               Collection responseCallbacks = AppGateway.access$getResponseCallbacks$p(this.this$0);
+               long timeout = this.$timeout;
+               int maxAttempts = this.$maxAttempts;
+               Function1 onRequest = new AppGateway.sendReadRequest$2.response$1(this.this$0);
+               Continuation responseContinuation = this;
                this.L$0 = readMessage;
                this.label = 2;
-               var10000 = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(var12, var16, true, var10003, var10004, var10005, var10006);
-               if (var10000 == var9) {
-                  return var9;
+               pendingResult = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(requestMessage, responseCallbacks, true, timeout, maxAttempts, onRequest, responseContinuation);
+               if (pendingResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
             Intrinsics.checkNotNull(
-               var10000,
+               pendingResult,
                "null cannot be cast to non-null type com.bosch.ebike.messagebus.message.ReadResponseMessage<T of com.bosch.ebike.messagebus.gateway.AppGateway.sendReadRequest>"
             );
-            response = (ReadResponseMessage)var10000;
+            response = (ReadResponseMessage)pendingResult;
             AppGateway.access$getOutgoingrequestTracker$p(this.this$0).closed(response.getSource(), response.getStatusCode());
-            SequenceNumberStore var13 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-            Address var17 = this.$dataPoint.getAddress();
-            int var19 = readMessage.getSequenceNumber$w2LRezQ() & 255;
-            Continuation var20 = this;
+            SequenceNumberStore releaseStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+            Address addressForRelease = this.$dataPoint.getAddress();
+            int releasedSequenceNumber = readMessage.getSequenceNumber$w2LRezQ() & 255;
+            Continuation releaseContinuation = this;
             this.L$0 = response;
             this.label = 3;
-            if (var13.releaseSequenceNumber(var17, var19, var20) == var9) {
-               return var9;
+            if (releaseStore.releaseSequenceNumber(addressForRelease, releasedSequenceNumber, releaseContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -1609,19 +1583,19 @@ public final class AppGateway implements Gateway {
                   + ": "
                   + response.toString(AppGateway.access$getLog$p(this.this$0).getLogSensitiveInformation())
             );
-         Result var14;
+         Result readResult;
          if (response.getStatusCode() == ResponseMessageStatusCode.SUCCESS) {
-            var14 = new Result.Success<>(response.getPayload());
+            readResult = new Result.Success<>(response.getPayload());
          } else {
             AppGateway.access$getLog$p(this.this$0)
                .e(
                   AppGateway.access$getTag$p(this.this$0),
                   "Read request for " + DataPointExtensionsKt.getName(this.$dataPoint) + " failed: " + response.getStatusCode()
                );
-            var14 = new Result.Failure(response.getStatusCode());
+            readResult = new Result.Failure(response.getStatusCode());
          }
 
-         return var14;
+         return readResult;
       }
 
       @NotNull
@@ -1687,16 +1661,16 @@ public final class AppGateway implements Gateway {
             @Nullable
             @Override
             public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
-                     Message var10001 = this.$it;
-                     Continuation var10002 = this;
+                     Broker gatewayBroker = AppGateway.access$getBroker$p(this.this$0);
+                     Message requestMessage = this.$it;
+                     Continuation continuation = this;
                      this.label = 1;
-                     if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
-                        return var2;
+                     if (gatewayBroker.handleMessageFromGateway(requestMessage, continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -1774,11 +1748,11 @@ public final class AppGateway implements Gateway {
          RpcResponseMessage response;
          label37: {
             RpcCallMessage rpcMessage;
-            Object var6;
-            Object var10000;
+            Object coroutineSuspended;
+            Object pendingResult;
             label36: {
-               var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               Address var7;
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Address dataPointAddress;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
@@ -1790,26 +1764,26 @@ public final class AppGateway implements Gateway {
                               + " with argument: "
                               + (AppGateway.access$getLog$p(this.this$0).getLogSensitiveInformation() ? String.valueOf(this.$argument) : "*")
                         );
-                     var7 = this.$dataPoint.getAddress();
-                     SequenceNumberStore var9 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-                     Address var10001 = this.$dataPoint.getAddress();
-                     Continuation var10002 = this;
-                     this.L$0 = var7;
+                     dataPointAddress = this.$dataPoint.getAddress();
+                     SequenceNumberStore sequenceStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+                     Address addressForSequenceNumber = this.$dataPoint.getAddress();
+                     Continuation sequenceNumberContinuation = this;
+                     this.L$0 = dataPointAddress;
                      this.label = 1;
-                     var10000 = var9.getFreeSequenceNumber(var10001, var10002);
-                     if (var10000 == var6) {
-                        return var6;
+                     pendingResult = sequenceStore.getFreeSequenceNumber(addressForSequenceNumber, sequenceNumberContinuation);
+                     if (pendingResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
-                     var7 = (Address)this.L$0;
+                     dataPointAddress = (Address)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break;
                   case 2:
                      rpcMessage = (RpcCallMessage)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break label36;
                   case 3:
                      response = (RpcResponseMessage)this.L$0;
@@ -1819,39 +1793,39 @@ public final class AppGateway implements Gateway {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               byte var4 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-               Address var5 = this.this$0.getAddress();
-               rpcMessage = new RpcCallMessage(var5, var7, this.$argument, (byte)var4, null);
+               byte sequenceNumberUByte = KotlinBruecke.UByte_constructor$impl((byte)((Number)pendingResult).intValue());
+               Address gatewayAddress = this.this$0.getAddress();
+               rpcMessage = new RpcCallMessage(gatewayAddress, dataPointAddress, this.$argument, (byte)sequenceNumberUByte, null);
                AppGateway.access$getOutgoingrequestTracker$p(this.this$0).opened(rpcMessage.getDestination());
-               RequestMessage var10 = rpcMessage;
-               Collection var13 = AppGateway.access$getResponseCallbacks$p(this.this$0);
-               boolean var15 = this.$autoRetry;
-               long var10003 = this.$timeout;
-               int var10004 = this.$maxAttempts;
-               Function1 var10005 = new AppGateway.sendRpcRequest$2.response$1(this.this$0);
-               Continuation var10006 = this;
+               RequestMessage requestMessage = rpcMessage;
+               Collection responseCallbacks = AppGateway.access$getResponseCallbacks$p(this.this$0);
+               boolean autoRetry = this.$autoRetry;
+               long timeout = this.$timeout;
+               int maxAttempts = this.$maxAttempts;
+               Function1 onRequest = new AppGateway.sendRpcRequest$2.response$1(this.this$0);
+               Continuation responseContinuation = this;
                this.L$0 = rpcMessage;
                this.label = 2;
-               var10000 = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(var10, var13, var15, var10003, var10004, var10005, var10006);
-               if (var10000 == var6) {
-                  return var6;
+               pendingResult = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(requestMessage, responseCallbacks, autoRetry, timeout, maxAttempts, onRequest, responseContinuation);
+               if (pendingResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
             Intrinsics.checkNotNull(
-               var10000,
+               pendingResult,
                "null cannot be cast to non-null type com.bosch.ebike.messagebus.message.RpcResponseMessage<R of com.bosch.ebike.messagebus.gateway.AppGateway.sendRpcRequest>"
             );
-            response = (RpcResponseMessage)var10000;
+            response = (RpcResponseMessage)pendingResult;
             AppGateway.access$getOutgoingrequestTracker$p(this.this$0).closed(response.getSource(), response.getStatusCode());
-            SequenceNumberStore var11 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-            Address var14 = this.$dataPoint.getAddress();
-            int var16 = rpcMessage.getSequenceNumber$w2LRezQ() & 255;
-            Continuation var17 = this;
+            SequenceNumberStore releaseStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+            Address addressForRelease = this.$dataPoint.getAddress();
+            int releasedSequenceNumber = rpcMessage.getSequenceNumber$w2LRezQ() & 255;
+            Continuation releaseContinuation = this;
             this.L$0 = response;
             this.label = 3;
-            if (var11.releaseSequenceNumber(var14, var16, var17) == var6) {
-               return var6;
+            if (releaseStore.releaseSequenceNumber(addressForRelease, releasedSequenceNumber, releaseContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -1863,19 +1837,19 @@ public final class AppGateway implements Gateway {
                   + ": "
                   + response.toString(AppGateway.access$getLog$p(this.this$0).getLogSensitiveInformation())
             );
-         Result var12;
+         Result rpcResult;
          if (response.getStatusCode() == ResponseMessageStatusCode.SUCCESS) {
-            var12 = new Result.Success<>(response.getPayload());
+            rpcResult = new Result.Success<>(response.getPayload());
          } else {
             AppGateway.access$getLog$p(this.this$0)
                .e(
                   AppGateway.access$getTag$p(this.this$0),
                   "RPC request for " + DataPointExtensionsKt.getName(this.$dataPoint) + " failed: " + response.getStatusCode()
                );
-            var12 = new Result.Failure(response.getStatusCode());
+            rpcResult = new Result.Failure(response.getStatusCode());
          }
 
-         return var12;
+         return rpcResult;
       }
 
       @NotNull
@@ -1941,16 +1915,16 @@ public final class AppGateway implements Gateway {
             @Nullable
             @Override
             public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
-                     Message var10001 = this.$it;
-                     Continuation var10002 = this;
+                     Broker gatewayBroker = AppGateway.access$getBroker$p(this.this$0);
+                     Message requestMessage = this.$it;
+                     Continuation continuation = this;
                      this.label = 1;
-                     if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
-                        return var2;
+                     if (gatewayBroker.handleMessageFromGateway(requestMessage, continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -2018,7 +1992,7 @@ public final class AppGateway implements Gateway {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ProducerScope $this$callbackFlow;
          Function2 callback;
          switch (this.label) {
@@ -2026,14 +2000,14 @@ public final class AppGateway implements Gateway {
                ResultKt.throwOnFailure($result);
                $this$callbackFlow = (ProducerScope)this.L$0;
                callback = new AppGateway.sendSubscribeRequest$1.callback$1($this$callbackFlow, null);
-               CoroutineContext var10000 = NonCancellable.INSTANCE;
-               Function2 var10001 = new AppGateway.sendSubscribeRequest$1.$1(this.this$0, callback, this.$dataPoint, null);
-               Continuation var10002 = this;
+               CoroutineContext nonCancellableContext = NonCancellable.INSTANCE;
+               Function2 subscribeBlock = new AppGateway.sendSubscribeRequest$1.$1(this.this$0, callback, this.$dataPoint, null);
+               Continuation continuation = this;
                this.L$0 = $this$callbackFlow;
                this.L$1 = callback;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var4) {
-                  return var4;
+               if (BuildersKt.withContext(nonCancellableContext, subscribeBlock, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -2048,20 +2022,20 @@ public final class AppGateway implements Gateway {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Function0 var5 = new AppGateway.sendSubscribeRequest$1.$2(this.this$0, callback);
-         Continuation var6 = this;
+         Function0 onClose = new AppGateway.sendSubscribeRequest$1.$2(this.this$0, callback);
+         Continuation closeContinuation = this;
          this.L$0 = null;
          this.L$1 = null;
          this.label = 2;
-         return ProduceKt.awaitClose($this$callbackFlow, var5, var6) == var4 ? var4 : Unit.INSTANCE;
+         return ProduceKt.awaitClose($this$callbackFlow, onClose, closeContinuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
       }
 
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AppGateway.sendSubscribeRequest$1 var3 = new AppGateway.sendSubscribeRequest$1(this.this$0, this.$dataPoint, $completion);
-         var3.L$0 = value;
-         return var3;
+         AppGateway.sendSubscribeRequest$1 newContinuation = new AppGateway.sendSubscribeRequest$1(this.this$0, this.$dataPoint, $completion);
+         newContinuation.L$0 = value;
+         return newContinuation;
       }
 
       @Nullable
@@ -2103,38 +2077,38 @@ public final class AppGateway implements Gateway {
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
             SubscribeMessage subscribeMessage;
-            Object var12;
-            Object var13 = null;
-            Object var10000 = null;
+            Object coroutineSuspended;
+            Object awaitedResponse = null;
+            Object freeSequenceNumber = null;
             label26: {
-               var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               Address var7;
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Address dataPointAddress;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
                      AppGateway.access$getNotificationCallbacks$p(this.this$0).add(this.$callback);
                      AppGateway.access$getLog$p(this.this$0)
                         .d(AppGateway.access$getTag$p(this.this$0), "Sending subscribe request for " + DataPointExtensionsKt.getName(this.$dataPoint));
-                     var7 = this.$dataPoint.getAddress();
-                     SequenceNumberStore var10004 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-                     Address var10001 = this.$dataPoint.getAddress();
-                     Continuation var10002 = this;
-                     this.L$0 = var7;
+                     dataPointAddress = this.$dataPoint.getAddress();
+                     SequenceNumberStore sequenceStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+                     Address addressForSequenceNumber = this.$dataPoint.getAddress();
+                     Continuation sequenceNumberContinuation = this;
+                     this.L$0 = dataPointAddress;
                      this.label = 1;
-                     var10000 = var10004.getFreeSequenceNumber(var10001, var10002);
-                     if (var10000 == var12) {
-                        return var12;
+                     freeSequenceNumber = sequenceStore.getFreeSequenceNumber(addressForSequenceNumber, sequenceNumberContinuation);
+                     if (freeSequenceNumber == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
-                     var7 = (Address)this.L$0;
+                     dataPointAddress = (Address)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     freeSequenceNumber = $result;
                      break;
                   case 2:
                      subscribeMessage = (SubscribeMessage)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var13 = $result;
+                     awaitedResponse = $result;
                      break label26;
                   case 3:
                      ResultKt.throwOnFailure($result);
@@ -2143,45 +2117,44 @@ public final class AppGateway implements Gateway {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               byte var18 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-               Address var21 = this.this$0.getAddress();
-               Object var8 = null;
-               Address var9 = var21;
-               byte var10 = var18;
-               Address var11 = var7;
-               subscribeMessage = new SubscribeMessage(var11, (byte)var10, var9, (DefaultConstructorMarker)var8);
+               byte sequenceNumberUByte = KotlinBruecke.UByte_constructor$impl((byte)((Number)freeSequenceNumber).intValue());
+               Address gatewayAddress = this.this$0.getAddress();
+               Object constructorMarker = null;
+               Address sourceAddress = gatewayAddress;
+               byte sequenceNumber = sequenceNumberUByte;
+               Address destinationAddress = dataPointAddress;
+               subscribeMessage = new SubscribeMessage(destinationAddress, (byte)sequenceNumber, sourceAddress, (DefaultConstructorMarker)constructorMarker);
                AppGateway.access$getOutgoingrequestTracker$p(this.this$0).opened(subscribeMessage.getDestination());
-               RequestMessage var16 = subscribeMessage;
-               Collection var19 = AppGateway.access$getResponseCallbacks$p(this.this$0);
-               long var10003 = AppGatewayKt.getDEFAULT_TIMEOUT();
-               Function1 var10005 = new AppGateway.sendSubscribeRequest$1.$1$$1(this.this$0);
-               Continuation var10006 = this;
+               RequestMessage requestMessage = subscribeMessage;
+               Collection responseCallbacks = AppGateway.access$getResponseCallbacks$p(this.this$0);
+               long timeout = AppGatewayKt.getDEFAULT_TIMEOUT();
+               Function1 onRequest = new AppGateway.sendSubscribeRequest$1.$1$$1(this.this$0);
+               Continuation responseContinuation = this;
                this.L$0 = subscribeMessage;
                this.label = 2;
-               var13 = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE$default(
-                  var16, var19, true, var10003, 0, var10005, var10006, 8, null
+               awaitedResponse = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE$default(
+                  requestMessage, responseCallbacks, true, timeout, 0, onRequest, responseContinuation, 8, null
                );
-               if (var13 == var12) {
-                  return var12;
+               if (awaitedResponse == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            Object var3 = var13;
-            AppGateway var4 = this.this$0;
-            ResponseMessage response = (ResponseMessage)var3;
-            int $i$a$$also$AppGateway$sendSubscribeRequest$1$1$2 = 0;
-            AppGateway.access$getOutgoingrequestTracker$p(var4).closed(response.getSource(), response.getStatusCode());
+            Object responseValue = awaitedResponse;
+            AppGateway gateway = this.this$0;
+            ResponseMessage response = (ResponseMessage)responseValue;
+            AppGateway.access$getOutgoingrequestTracker$p(gateway).closed(response.getSource(), response.getStatusCode());
             AppGateway.access$getLog$p(this.this$0)
                .v(AppGateway.access$getTag$p(this.this$0), "Received subscribe response for " + DataPointExtensionsKt.getName(this.$dataPoint));
             AppGateway.access$incrementSubscriptionCount(this.this$0, this.$dataPoint);
-            SequenceNumberStore var10008 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-            Address var20 = this.$dataPoint.getAddress();
-            int var22 = subscribeMessage.getSequenceNumber$w2LRezQ() & 255;
-            Continuation var23 = this;
+            SequenceNumberStore releaseStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+            Address addressForRelease = this.$dataPoint.getAddress();
+            int releasedSequenceNumber = subscribeMessage.getSequenceNumber$w2LRezQ() & 255;
+            Continuation releaseContinuation = this;
             this.L$0 = null;
             this.label = 3;
-            Object var10009 = var10008.releaseSequenceNumber(var20, var22, var23);
-            return var10009 == var12 ? var12 : var10009;
+            Object releaseResult = releaseStore.releaseSequenceNumber(addressForRelease, releasedSequenceNumber, releaseContinuation);
+            return releaseResult == coroutineSuspended ? coroutineSuspended : releaseResult;
          }
 
          @NotNull
@@ -2249,16 +2222,16 @@ public final class AppGateway implements Gateway {
             @Nullable
             @Override
             public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
-                     Message var10001 = this.$it;
-                     Continuation var10002 = this;
+                     Broker gatewayBroker = AppGateway.access$getBroker$p(this.this$0);
+                     Message requestMessage = this.$it;
+                     Continuation continuation = this;
                      this.label = 1;
-                     if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
-                        return var2;
+                     if (gatewayBroker.handleMessageFromGateway(requestMessage, continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -2338,34 +2311,34 @@ public final class AppGateway implements Gateway {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   NotifyMessage it = (NotifyMessage)this.L$0;
 
-                  ProducerScope var8;
-                  Object var10003;
+                  ProducerScope producerScope;
+                  Object sendResult;
                   try {
-                     var8 = this.$$this$callbackFlow;
-                     Continuation var10002 = this;
+                     producerScope = this.$$this$callbackFlow;
+                     Continuation continuation = this;
                      this.label = 1;
                      // REKONSTRUIERT aus Bytecode: das Ergebnis von send wird NICHT gecastet
                      // (Original: 59: invokeinterface send; 64: dup; 65: aload 4; 67: if_acmpne 79).
-                     var10003 = var8.send(it, var10002);
-                  } catch (CancellationException var6) {
+                     sendResult = producerScope.send(it, continuation);
+                  } catch (CancellationException cancellationException) {
                      return Unit.INSTANCE;
                   }
 
-                  if (var10003 == var4) {
-                     return var4;
+                  if (sendResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
                   try {
                      ResultKt.throwOnFailure($result);
                      break;
-                  } catch (CancellationException var7) {
+                  } catch (CancellationException resumedCancellationException) {
                      return Unit.INSTANCE;
                   }
                default:
@@ -2374,7 +2347,7 @@ public final class AppGateway implements Gateway {
 
             try {
                ;
-            } catch (CancellationException var5) {
+            } catch (CancellationException unwrappedCancellationException) {
             }
 
             return Unit.INSTANCE;
@@ -2383,9 +2356,9 @@ public final class AppGateway implements Gateway {
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            AppGateway.sendSubscribeRequest$1.callback$1 var3 = new AppGateway.sendSubscribeRequest$1.callback$1(this.$$this$callbackFlow, $completion);
-            var3.L$0 = value;
-            return var3;
+            AppGateway.sendSubscribeRequest$1.callback$1 newContinuation = new AppGateway.sendSubscribeRequest$1.callback$1(this.$$this$callbackFlow, $completion);
+            newContinuation.L$0 = value;
+            return newContinuation;
          }
 
          @Nullable
@@ -2427,19 +2400,19 @@ public final class AppGateway implements Gateway {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                AppGateway.access$getLog$p(this.this$0)
                   .v(AppGateway.access$getTag$p(this.this$0), "A subscription for " + DataPointExtensionsKt.getName(this.$dataPoint) + " has been cancelled.");
                AppGateway.access$decrementSubscriptionCount(this.this$0, this.$dataPoint);
-               CoroutineContext var10000 = NonCancellable.INSTANCE;
-               Function2 var10001 = new AppGateway.sendSubscribeRequest$2.$1(this.this$0, this.$dataPoint, null);
-               Continuation var10002 = this;
+               CoroutineContext nonCancellableContext = NonCancellable.INSTANCE;
+               Function2 unsubscribeBlock = new AppGateway.sendSubscribeRequest$2.$1(this.this$0, this.$dataPoint, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var2) {
-                  return var2;
+               if (BuildersKt.withContext(nonCancellableContext, unsubscribeBlock, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -2487,16 +2460,16 @@ public final class AppGateway implements Gateway {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  AppGateway var10000 = this.this$0;
-                  DataPoint var10001 = this.$dataPoint;
-                  Continuation var10002 = this;
+                  AppGateway gateway = this.this$0;
+                  DataPoint dataPoint = this.$dataPoint;
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (AppGateway.access$sendUnsubscribeRequestIfNecessary(var10000, var10001, var10002) == var2) {
-                     return var2;
+                  if (AppGateway.access$sendUnsubscribeRequestIfNecessary(gateway, dataPoint, continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
@@ -2575,9 +2548,9 @@ public final class AppGateway implements Gateway {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AppGateway.sendSubscribeRequest$4 var3 = new AppGateway.sendSubscribeRequest$4(this.this$0, this.$dataPoint, $completion);
-         var3.L$0 = value;
-         return var3;
+         AppGateway.sendSubscribeRequest$4 newContinuation = new AppGateway.sendSubscribeRequest$4(this.this$0, this.$dataPoint, $completion);
+         newContinuation.L$0 = value;
+         return newContinuation;
       }
 
       @Nullable
@@ -2662,11 +2635,11 @@ public final class AppGateway implements Gateway {
          ResponseMessage response;
          label37: {
             WriteMessage writeMessage;
-            Object var6;
-            Object var10000;
+            Object coroutineSuspended;
+            Object pendingResult;
             label36: {
-               var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               Address var7;
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Address dataPointAddress;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
@@ -2678,26 +2651,26 @@ public final class AppGateway implements Gateway {
                               + " with value: "
                               + (AppGateway.access$getLog$p(this.this$0).getLogSensitiveInformation() ? String.valueOf(this.$value) : "*")
                         );
-                     var7 = this.$dataPoint.getAddress();
-                     SequenceNumberStore var9 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-                     Address var10001 = this.$dataPoint.getAddress();
-                     Continuation var10002 = this;
-                     this.L$0 = var7;
+                     dataPointAddress = this.$dataPoint.getAddress();
+                     SequenceNumberStore sequenceStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+                     Address addressForSequenceNumber = this.$dataPoint.getAddress();
+                     Continuation sequenceNumberContinuation = this;
+                     this.L$0 = dataPointAddress;
                      this.label = 1;
-                     var10000 = var9.getFreeSequenceNumber(var10001, var10002);
-                     if (var10000 == var6) {
-                        return var6;
+                     pendingResult = sequenceStore.getFreeSequenceNumber(addressForSequenceNumber, sequenceNumberContinuation);
+                     if (pendingResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
-                     var7 = (Address)this.L$0;
+                     dataPointAddress = (Address)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break;
                   case 2:
                      writeMessage = (WriteMessage)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     pendingResult = $result;
                      break label36;
                   case 3:
                      response = (ResponseMessage)this.L$0;
@@ -2707,35 +2680,35 @@ public final class AppGateway implements Gateway {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               byte var4 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-               Address var5 = this.this$0.getAddress();
-               writeMessage = new WriteMessage(this.$value, var7, (byte)var4, var5, null);
+               byte sequenceNumberUByte = KotlinBruecke.UByte_constructor$impl((byte)((Number)pendingResult).intValue());
+               Address gatewayAddress = this.this$0.getAddress();
+               writeMessage = new WriteMessage(this.$value, dataPointAddress, (byte)sequenceNumberUByte, gatewayAddress, null);
                AppGateway.access$getOutgoingrequestTracker$p(this.this$0).opened(writeMessage.getDestination());
-               RequestMessage var10 = writeMessage;
-               Collection var13 = AppGateway.access$getResponseCallbacks$p(this.this$0);
-               boolean var15 = this.$autoRetry;
-               long var10003 = this.$timeout;
-               int var10004 = this.$maxAttempts;
-               Function1 var10005 = new AppGateway.sendWriteRequest$2.response$1(this.this$0);
-               Continuation var10006 = this;
+               RequestMessage requestMessage = writeMessage;
+               Collection responseCallbacks = AppGateway.access$getResponseCallbacks$p(this.this$0);
+               boolean autoRetry = this.$autoRetry;
+               long timeout = this.$timeout;
+               int maxAttempts = this.$maxAttempts;
+               Function1 onRequest = new AppGateway.sendWriteRequest$2.response$1(this.this$0);
+               Continuation responseContinuation = this;
                this.L$0 = writeMessage;
                this.label = 2;
-               var10000 = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(var10, var13, var15, var10003, var10004, var10005, var10006);
-               if (var10000 == var6) {
-                  return var6;
+               pendingResult = SendAndAwaitResponseWithRetryKt.sendAndAwaitResponseWithRetry$45ZY6uE(requestMessage, responseCallbacks, autoRetry, timeout, maxAttempts, onRequest, responseContinuation);
+               if (pendingResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            response = (ResponseMessage)var10000;
+            response = (ResponseMessage)pendingResult;
             AppGateway.access$getOutgoingrequestTracker$p(this.this$0).closed(response.getSource(), response.getStatusCode());
-            SequenceNumberStore var11 = AppGateway.access$getSequenceNumberStore$p(this.this$0);
-            Address var14 = this.$dataPoint.getAddress();
-            int var16 = writeMessage.getSequenceNumber$w2LRezQ() & 255;
-            Continuation var17 = this;
+            SequenceNumberStore releaseStore = AppGateway.access$getSequenceNumberStore$p(this.this$0);
+            Address addressForRelease = this.$dataPoint.getAddress();
+            int releasedSequenceNumber = writeMessage.getSequenceNumber$w2LRezQ() & 255;
+            Continuation releaseContinuation = this;
             this.L$0 = response;
             this.label = 3;
-            if (var11.releaseSequenceNumber(var14, var16, var17) == var6) {
-               return var6;
+            if (releaseStore.releaseSequenceNumber(addressForRelease, releasedSequenceNumber, releaseContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -2744,19 +2717,19 @@ public final class AppGateway implements Gateway {
                AppGateway.access$getTag$p(this.this$0),
                "Received write response for " + DataPointExtensionsKt.getName(this.$dataPoint) + ": " + response.getStatusCode()
             );
-         Result var12;
+         Result writeResult;
          if (response.getStatusCode() == ResponseMessageStatusCode.SUCCESS) {
-            var12 = new Result.Success(this.$value);
+            writeResult = new Result.Success(this.$value);
          } else {
             AppGateway.access$getLog$p(this.this$0)
                .e(
                   AppGateway.access$getTag$p(this.this$0),
                   "Write request for " + DataPointExtensionsKt.getName(this.$dataPoint) + " failed: " + response.getStatusCode()
                );
-            var12 = new Result.Failure(response.getStatusCode());
+            writeResult = new Result.Failure(response.getStatusCode());
          }
 
-         return var12;
+         return writeResult;
       }
 
       @NotNull
@@ -2822,16 +2795,16 @@ public final class AppGateway implements Gateway {
             @Nullable
             @Override
             public final Object invokeSuspend(@NotNull Object $result) {
-               Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     Broker var10000 = AppGateway.access$getBroker$p(this.this$0);
-                     Message var10001 = this.$it;
-                     Continuation var10002 = this;
+                     Broker gatewayBroker = AppGateway.access$getBroker$p(this.this$0);
+                     Message requestMessage = this.$it;
+                     Continuation continuation = this;
                      this.label = 1;
-                     if (var10000.handleMessageFromGateway(var10001, var10002) == var2) {
-                        return var2;
+                     if (gatewayBroker.handleMessageFromGateway(requestMessage, continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:

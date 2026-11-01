@@ -178,7 +178,6 @@ public final class BikeServiceApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$deactivateComponentPostRequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$BikeServiceApi$deactivateComponentPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$deactivateComponentPostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/deactivate-component", localVariableHeaders, localVariableQuery, localVariableBody);
@@ -267,7 +266,6 @@ public final class BikeServiceApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$resetTuningDetectionPostRequestConfig_u24lambda_u2d1 = var6;
-      int $i$a$$apply$BikeServiceApi$resetTuningDetectionPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$resetTuningDetectionPostRequestConfig_u24lambda_u2d1.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/reset-tuning-detection", localVariableHeaders, localVariableQuery, localVariableBody);
@@ -356,7 +354,6 @@ public final class BikeServiceApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$updateBikeIdPostRequestConfig_u24lambda_u2d2 = var6;
-      int $i$a$$apply$BikeServiceApi$updateBikeIdPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$updateBikeIdPostRequestConfig_u24lambda_u2d2.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/update-bike-id", localVariableHeaders, localVariableQuery, localVariableBody);

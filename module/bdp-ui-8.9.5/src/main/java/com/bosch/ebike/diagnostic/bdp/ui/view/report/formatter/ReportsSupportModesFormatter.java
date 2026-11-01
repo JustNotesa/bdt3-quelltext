@@ -159,25 +159,20 @@ public final class ReportsSupportModesFormatter {
       report.setSupportModesApplicationHeader(this.supportModeTableTexts.applicationNumber().get());
       List supportModeDataList = new ArrayList();
       Iterable $this$filter$iv = data.getAssistModes();
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv$iv;
-         int $i$a$$filter$ReportsSupportModesFormatter$setSupportModesData$1 = 0;
          if (it.getActive()) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
       $this$filter$iv = CollectionsKt.sortedWith(destination$iv$iv, IbdAssistMode.Companion.getMinToMaxStrengthThenNameComparer());
-      $i$f$filter = 0;
 
       for (Object element$iv : $this$filter$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv;
-         int $i$a$$forEach$ReportsSupportModesFormatter$setSupportModesData$2 = 0;
          supportModeDataList.add(
             new SupportModeData(
                this.supportModeTableTexts.active().get(),
@@ -189,25 +184,20 @@ public final class ReportsSupportModesFormatter {
       }
 
       $this$filter$iv = data.getAssistModes();
-      $i$f$filter = 0;
       $this$filterTo$iv$iv = $this$filter$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv$iv;
-         int $i$a$$filter$ReportsSupportModesFormatter$setSupportModesData$3 = 0;
          if (!it.getActive()) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
       $this$filter$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filter = 0;
 
       for (Object element$iv : $this$filter$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv;
-         int $i$a$$forEach$ReportsSupportModesFormatter$setSupportModesData$4 = 0;
          supportModeDataList.add(
             new SupportModeData(
                this.supportModeTableTexts.inactive().get(), it.getShortName(), it.getLongName(), this.concatIdAndVersion(it.getId(), it.getVersion())
@@ -217,7 +207,6 @@ public final class ReportsSupportModesFormatter {
 
       report.setSupportModesList(supportModeDataList);
       $this$filter$iv = data.getAssistModes();
-      $i$f$filter = 0;
       boolean var10000;
       if ($this$filter$iv instanceof Collection && ((Collection)$this$filter$iv).isEmpty()) {
          var10000 = false;
@@ -232,7 +221,6 @@ public final class ReportsSupportModesFormatter {
 
             Object element$iv = var24.next();
             IbdAssistMode it = (IbdAssistMode)element$iv;
-            int $i$a$$any$ReportsSupportModesFormatter$setSupportModesData$5 = 0;
             if (it.getActive() && it.getUserAdjusted()) {
                var10000 = true;
                break;
@@ -318,7 +306,6 @@ public final class ReportsSupportModesFormatter {
             if (var13 != null) {
                StartAssistModePosition it = var13;
                DealerReportData var8 = report;
-               int $i$a$$let$ReportsSupportModesFormatter$setAssistModeValues$1 = 0;
                var14 = this.translationStartAssistModePositionEnum.translate(it.toMessageBus()).get();
                var10 = var8;
                if (var14 != null) {

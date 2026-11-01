@@ -143,7 +143,6 @@ public final class ConversionsKt {
       Intrinsics.checkNotNullParameter(uuid, "uuid");
       ByteBuffer var1 = ByteBuffer.wrap(new byte[16]);
       ByteBuffer $this$uuidToByteArray_u24lambda_u2d0 = var1;
-      int $i$a$$apply$ConversionsKt$uuidToByteArray$1 = 0;
       $this$uuidToByteArray_u24lambda_u2d0.putLong(uuid.getMostSignificantBits());
       $this$uuidToByteArray_u24lambda_u2d0.putLong(uuid.getLeastSignificantBits());
       byte[] var10000 = var1.array();
@@ -155,7 +154,6 @@ public final class ConversionsKt {
    public static final UUID byteArrayToUuid(@NotNull byte[] bytes) {
       Intrinsics.checkNotNullParameter(bytes, "bytes");
       ByteBuffer it = ByteBuffer.wrap(bytes);
-      int $i$a$$let$ConversionsKt$byteArrayToUuid$1 = 0;
       return new UUID(it.getLong(), it.getLong());
    }
 

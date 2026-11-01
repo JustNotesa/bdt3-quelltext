@@ -169,7 +169,6 @@ public final class CasesApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getIdentityCasesRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$CasesApi$getIdentityCasesRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$getIdentityCasesRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }

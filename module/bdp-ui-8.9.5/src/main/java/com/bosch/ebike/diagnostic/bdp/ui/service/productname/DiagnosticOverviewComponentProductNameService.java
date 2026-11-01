@@ -138,10 +138,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
    public void startSubscriptions() {
       this.stopSubscriptions();
       Flow $this$map$iv = this.componentFlow;
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       this.job = FlowKt.launchIn(
          FlowKt.onEach(
             new DiagnosticOverviewComponentProductNameService$startSubscriptions$$inlined$map$1($this$unsafeTransform$iv$iv),

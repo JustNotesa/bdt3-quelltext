@@ -118,15 +118,14 @@ public final class AppBrokerImpl implements Broker {
       this.log = log;
       this.gateways = new LinkedHashMap<>();
       this.subscriptions = new ConcurrentHashMap<>();
-      int $i$f$getTAG = 0;
-      String var10001 = AppBrokerImpl.class.getSimpleName();
-      Intrinsics.checkNotNullExpressionValue(var10001, "T::class.java.simpleName");
-      this.tag = var10001;
+      String simpleName = AppBrokerImpl.class.getSimpleName();
+      Intrinsics.checkNotNullExpressionValue(simpleName, "T::class.java.simpleName");
+      this.tag = simpleName;
    }
 
-   public AppBrokerImpl(Address var1, Address var2, SequenceNumberStore var3, Logger var4, int var5, DefaultConstructorMarker var6) {
+   public AppBrokerImpl(Address address, Address defaultGateway, SequenceNumberStore sequenceNumberStore, Logger log, int mask, DefaultConstructorMarker marker) {
       // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
-      this(var1, var2, ((var5 & 4) != 0 ? new SequenceNumberStore() : var3), ((var5 & 8) != 0 ? new PrintLogger() : var4));
+      this(address, defaultGateway, ((mask & 4) != 0 ? new SequenceNumberStore() : sequenceNumberStore), ((mask & 8) != 0 ? new PrintLogger() : log));
    }
 
    @NotNull
@@ -139,8 +138,8 @@ public final class AppBrokerImpl implements Broker {
    public void registerGateway(@NotNull Gateway gateway) {
       Intrinsics.checkNotNullParameter(gateway, "gateway");
       if (this.gateways.get(gateway.getAddress()) != null) {
-         String var2 = "Failed requirement.";
-         throw new IllegalArgumentException(var2.toString());
+         String failureMessage = "Failed requirement.";
+         throw new IllegalArgumentException(failureMessage.toString());
       }
 
       this.gateways.put(gateway.getAddress(), gateway);
@@ -149,73 +148,73 @@ public final class AppBrokerImpl implements Broker {
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    @Override
-   public Object handleMessageFromGateway(@NotNull Message message, @NotNull Continuation<? super Unit> var2) {
+   public Object handleMessageFromGateway(@NotNull Message message, @NotNull Continuation<? super Unit> $completion) {
       AppBrokerImpl.handleMessageFromGateway$1 $continuation;
       label110: {
-         if (var2 instanceof AppBrokerImpl.handleMessageFromGateway$1) {
-            $continuation = (AppBrokerImpl.handleMessageFromGateway$1)var2;
+         if ($completion instanceof AppBrokerImpl.handleMessageFromGateway$1) {
+            $continuation = (AppBrokerImpl.handleMessageFromGateway$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label110;
             }
          }
 
-         $continuation = new AppBrokerImpl.handleMessageFromGateway$1(this, var2);
+         $continuation = new AppBrokerImpl.handleMessageFromGateway$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Iterator var6;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Iterator iterator;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Message var3 = message;
-            if (var3 instanceof SubscribeMessage) {
-               SubscribeMessage var18 = (SubscribeMessage)message;
+            Message currentMessage = message;
+            if (currentMessage instanceof SubscribeMessage) {
+               SubscribeMessage subscribeMessage = (SubscribeMessage)message;
                $continuation.label = 1;
-               if (this.createSubscription(var18, $continuation) == var12) {
-                  return var12;
+               if (this.createSubscription(subscribeMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
             }
 
-            if (var3 instanceof SubscribeResponseMessage) {
-               SubscribeResponseMessage var17 = (SubscribeResponseMessage)message;
+            if (currentMessage instanceof SubscribeResponseMessage) {
+               SubscribeResponseMessage subscribeResponseMessage = (SubscribeResponseMessage)message;
                $continuation.label = 2;
-               if (this.handleSubscribeResponse(var17, $continuation) == var12) {
-                  return var12;
+               if (this.handleSubscribeResponse(subscribeResponseMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
             }
 
-            if (var3 instanceof UnSubscribeMessage) {
-               UnSubscribeMessage var16 = (UnSubscribeMessage)message;
+            if (currentMessage instanceof UnSubscribeMessage) {
+               UnSubscribeMessage unSubscribeMessage = (UnSubscribeMessage)message;
                $continuation.label = 3;
-               if (this.removeSubscription(var16, $continuation) == var12) {
-                  return var12;
+               if (this.removeSubscription(unSubscribeMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
             }
 
-            if (var3 instanceof UnSubscribeResponseMessage) {
-               UnSubscribeResponseMessage var15 = (UnSubscribeResponseMessage)message;
+            if (currentMessage instanceof UnSubscribeResponseMessage) {
+               UnSubscribeResponseMessage unSubscribeResponseMessage = (UnSubscribeResponseMessage)message;
                $continuation.label = 4;
-               if (this.handleUnSubscribeResponse(var15, $continuation) == var12) {
-                  return var12;
+               if (this.handleUnSubscribeResponse(unSubscribeResponseMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
             }
 
-            if (!(var3 instanceof NotifyMessage)) {
-               if (var3 instanceof Directed) {
-                  Directed var10001 = (Directed)message;
+            if (!(currentMessage instanceof NotifyMessage)) {
+               if (currentMessage instanceof Directed) {
+                  Directed directedMessage = (Directed)message;
                   $continuation.label = 6;
-                  if (this.routeMessageToDestination(var10001, $continuation) == var12) {
-                     return var12;
+                  if (this.routeMessageToDestination(directedMessage, $continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
                   return Unit.INSTANCE;
@@ -225,8 +224,7 @@ public final class AppBrokerImpl implements Broker {
             }
 
             Iterable $this$forEach$iv = this.getSubscriptionsForDataPoint(message.getSource());
-            int $i$f$forEach = 0;
-            var6 = $this$forEach$iv.iterator();
+            iterator = $this$forEach$iv.iterator();
             break;
          case 1:
             ResultKt.throwOnFailure($result);
@@ -241,9 +239,7 @@ public final class AppBrokerImpl implements Broker {
             ResultKt.throwOnFailure($result);
             return Unit.INSTANCE;
          case 5:
-            int $i$f$forEachx = 0;
-            int $i$a$$forEach$AppBrokerImpl$handleMessageFromGateway$2 = 0;
-            var6 = (Iterator)$continuation.L$2;
+            iterator = (Iterator)$continuation.L$2;
             message = (Message)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
@@ -255,18 +251,17 @@ public final class AppBrokerImpl implements Broker {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var6.hasNext()) {
-         Object element$iv = var6.next();
+      while (iterator.hasNext()) {
+         Object element$iv = iterator.next();
          Address it = (Address)element$iv;
-         int $i$a$$forEach$AppBrokerImpl$handleMessageFromGateway$2 = 0;
-         Gateway var10000 = this.gateways.get(it);
-         if (var10000 != null) {
+         Gateway gateway = this.gateways.get(it);
+         if (gateway != null) {
             $continuation.L$0 = this;
             $continuation.L$1 = message;
-            $continuation.L$2 = var6;
+            $continuation.L$2 = iterator;
             $continuation.label = 5;
-            if (var10000.handleMessageFromBroker(message, $continuation) == var12) {
-               return var12;
+            if (gateway.handleMessageFromBroker(message, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
       }
@@ -274,36 +269,36 @@ public final class AppBrokerImpl implements Broker {
       return Unit.INSTANCE;
    }
 
-   private final Object createSubscription(SubscribeMessage message, Continuation<? super Unit> var2) {
+   private final Object createSubscription(SubscribeMessage message, Continuation<? super Unit> $completion) {
       AppBrokerImpl.createSubscription$1 $continuation;
       label39: {
-         if (var2 instanceof AppBrokerImpl.createSubscription$1) {
-            $continuation = (AppBrokerImpl.createSubscription$1)var2;
+         if ($completion instanceof AppBrokerImpl.createSubscription$1) {
+            $continuation = (AppBrokerImpl.createSubscription$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label39;
             }
          }
 
-         $continuation = new AppBrokerImpl.createSubscription$1(this, var2);
+         $continuation = new AppBrokerImpl.createSubscription$1(this, $completion);
       }
 
-      Address var4;
-      Object var8;
-      Object var10000;
+      Address sourceAddress;
+      Object coroutineSuspended;
+      Object freeSequenceNumber;
       label31: {
          Object $result = $continuation.result;
-         var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                this.getSubscriptionsForDataPoint(message.getDestination()).add(message.getSource());
-               Directed var10001 = message.createResponse(ResponseMessageStatusCode.SUCCESS);
+               Directed responseMessage = message.createResponse(ResponseMessageStatusCode.SUCCESS);
                $continuation.L$0 = this;
                $continuation.L$1 = message;
                $continuation.label = 1;
-               if (this.routeMessageToDestination(var10001, $continuation) == var8) {
-                  return var8;
+               if (this.routeMessageToDestination(responseMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -312,11 +307,11 @@ public final class AppBrokerImpl implements Broker {
                ResultKt.throwOnFailure($result);
                break;
             case 2:
-               var4 = (Address)$continuation.L$2;
+               sourceAddress = (Address)$continuation.L$2;
                message = (SubscribeMessage)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               freeSequenceNumber = $result;
                break label31;
             case 3:
                ResultKt.throwOnFailure($result);
@@ -325,63 +320,63 @@ public final class AppBrokerImpl implements Broker {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         var4 = this.getAddress();
-         SequenceNumberStore var9 = this.sequenceNumberStore;
-         Address var10 = message.getDestination();
+         sourceAddress = this.getAddress();
+         SequenceNumberStore sequenceNumberStore = this.sequenceNumberStore;
+         Address destination = message.getDestination();
          $continuation.L$0 = this;
          $continuation.L$1 = message;
-         $continuation.L$2 = var4;
+         $continuation.L$2 = sourceAddress;
          $continuation.label = 2;
-         var10000 = var9.getFreeSequenceNumber(var10, $continuation);
-         if (var10000 == var8) {
-            return var8;
+         freeSequenceNumber = sequenceNumberStore.getFreeSequenceNumber(destination, $continuation);
+         if (freeSequenceNumber == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      byte var5 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-      SubscribeMessage subscribeMessage = SubscribeMessage.copy$Zo7BePA$default(message, null, (byte)var5, var4, 1, null);
-      Directed var11 = subscribeMessage;
+      byte sequenceNumber = KotlinBruecke.UByte_constructor$impl((byte)((Number)freeSequenceNumber).intValue());
+      SubscribeMessage subscribeMessage = SubscribeMessage.copy$Zo7BePA$default(message, null, (byte)sequenceNumber, sourceAddress, 1, null);
+      Directed directedMessage = subscribeMessage;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.L$2 = null;
       $continuation.label = 3;
-      return this.routeMessageToDestination(var11, $continuation) == var8 ? var8 : Unit.INSTANCE;
+      return this.routeMessageToDestination(directedMessage, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    private final Object handleSubscribeResponse(SubscribeResponseMessage message, Continuation<? super Unit> $completion) {
       return this.sequenceNumberStore.releaseSequenceNumber(message.getSource(), message.getSequenceNumber$w2LRezQ() & 255, $completion);
    }
 
-   private final Object removeSubscription(UnSubscribeMessage message, Continuation<? super Unit> var2) {
+   private final Object removeSubscription(UnSubscribeMessage message, Continuation<? super Unit> $completion) {
       AppBrokerImpl.removeSubscription$1 $continuation;
       label43: {
-         if (var2 instanceof AppBrokerImpl.removeSubscription$1) {
-            $continuation = (AppBrokerImpl.removeSubscription$1)var2;
+         if ($completion instanceof AppBrokerImpl.removeSubscription$1) {
+            $continuation = (AppBrokerImpl.removeSubscription$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label43;
             }
          }
 
-         $continuation = new AppBrokerImpl.removeSubscription$1(this, var2);
+         $continuation = new AppBrokerImpl.removeSubscription$1(this, $completion);
       }
 
-      Address var4;
-      Object var8;
-      Object var10000;
+      Address sourceAddress;
+      Object coroutineSuspended;
+      Object freeSequenceNumber;
       label46: {
          Object $result = $continuation.result;
-         var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                this.getSubscriptionsForDataPoint(message.getDestination()).remove(message.getSource());
-               Directed var10001 = message.createResponse(ResponseMessageStatusCode.SUCCESS);
+               Directed responseMessage = message.createResponse(ResponseMessageStatusCode.SUCCESS);
                $continuation.L$0 = this;
                $continuation.L$1 = message;
                $continuation.label = 1;
-               if (this.routeMessageToDestination(var10001, $continuation) == var8) {
-                  return var8;
+               if (this.routeMessageToDestination(responseMessage, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -390,11 +385,11 @@ public final class AppBrokerImpl implements Broker {
                ResultKt.throwOnFailure($result);
                break;
             case 2:
-               var4 = (Address)$continuation.L$2;
+               sourceAddress = (Address)$continuation.L$2;
                message = (UnSubscribeMessage)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               freeSequenceNumber = $result;
                break label46;
             case 3:
                ResultKt.throwOnFailure($result);
@@ -414,27 +409,27 @@ public final class AppBrokerImpl implements Broker {
             return Unit.INSTANCE;
          }
 
-         var4 = this.getAddress();
-         SequenceNumberStore var9 = this.sequenceNumberStore;
-         Address var10 = message.getDestination();
+         sourceAddress = this.getAddress();
+         SequenceNumberStore sequenceNumberStore = this.sequenceNumberStore;
+         Address destination = message.getDestination();
          $continuation.L$0 = this;
          $continuation.L$1 = message;
-         $continuation.L$2 = var4;
+         $continuation.L$2 = sourceAddress;
          $continuation.label = 2;
-         var10000 = var9.getFreeSequenceNumber(var10, $continuation);
-         if (var10000 == var8) {
-            return var8;
+         freeSequenceNumber = sequenceNumberStore.getFreeSequenceNumber(destination, $continuation);
+         if (freeSequenceNumber == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      byte var5 = KotlinBruecke.UByte_constructor$impl((byte)((Number)var10000).intValue());
-      UnSubscribeMessage unSubscribeMessage = UnSubscribeMessage.copy$Zo7BePA$default(message, null, (byte)var5, var4, 1, null);
-      Directed var11 = unSubscribeMessage;
+      byte sequenceNumber = KotlinBruecke.UByte_constructor$impl((byte)((Number)freeSequenceNumber).intValue());
+      UnSubscribeMessage unSubscribeMessage = UnSubscribeMessage.copy$Zo7BePA$default(message, null, (byte)sequenceNumber, sourceAddress, 1, null);
+      Directed directedMessage = unSubscribeMessage;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.L$2 = null;
       $continuation.label = 3;
-      return this.routeMessageToDestination(var11, $continuation) == var8 ? var8 : Unit.INSTANCE;
+      return this.routeMessageToDestination(directedMessage, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    private final Object handleUnSubscribeResponse(UnSubscribeResponseMessage message, Continuation<? super Unit> $completion) {
@@ -443,84 +438,76 @@ public final class AppBrokerImpl implements Broker {
 
    private final Set<Address> getSubscriptionsForDataPoint(Address destination) {
       Map $this$getOrPut$iv = this.subscriptions;
-      int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(destination);
-      Set<Address> var7;
+      Set<Address> subscriptionsForDataPoint;
       if (value$iv == null) {
-         int $i$a$$getOrPut$AppBrokerImpl$getSubscriptionsForDataPoint$1 = 0;
-         var7 = ConcurrentHashMap.newKeySet();
-         Intrinsics.checkNotNullExpressionValue(var7, "newKeySet()");
-         Object answer$iv = var7;
+         subscriptionsForDataPoint = ConcurrentHashMap.newKeySet();
+         Intrinsics.checkNotNullExpressionValue(subscriptionsForDataPoint, "newKeySet()");
+         Object answer$iv = subscriptionsForDataPoint;
          $this$getOrPut$iv.put(destination, answer$iv);
-         var7 = (Set)answer$iv;
+         subscriptionsForDataPoint = (Set)answer$iv;
       } else {
-         var7 = (Set)value$iv;
+         subscriptionsForDataPoint = (Set)value$iv;
       }
 
-      return var7;
+      return subscriptionsForDataPoint;
    }
 
    private final Object routeMessageToDestination(Directed message, Continuation<? super Unit> $completion) {
       Iterable $this$firstOrNull$iv = this.gateways.entrySet();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$firstOrNull$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$firstOrNull$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Entry it = (Entry)item$iv$iv;
-         Collection var13 = destination$iv$iv;
-         int $i$a$$map$AppBrokerImpl$routeMessageToDestination$nextHopAddress$1 = 0;
-         var13.add((Address)it.getKey());
+         Collection addresses = destination$iv$iv;
+         addresses.add((Address)it.getKey());
       }
 
       $this$firstOrNull$iv = (Iterable & List)destination$iv$iv;
-      $i$f$map = 0;
       $this$firstOrNull$iv = CollectionsKt.sortedWith($this$firstOrNull$iv, new AppBrokerImpl$routeMessageToDestination$$inlined$sortedByDescending$1());
-      $i$f$map = 0;
-      Iterator var18 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Address var10000;
+      Address matchingGatewayAddress;
       while (true) {
-         if (var18.hasNext()) {
-            Object element$iv = var18.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Address gatewayAddress = (Address)element$iv;
-            int $i$a$$firstOrNull$AppBrokerImpl$routeMessageToDestination$nextHopAddress$3 = 0;
             if (KotlinBruecke.UShort_constructor$impl((short)(message.getDestination().build$Mh2AYeg() & gatewayAddress.build$Mh2AYeg()))
                != gatewayAddress.build$Mh2AYeg()) {
                continue;
             }
 
-            var10000 = (Address)element$iv;
+            matchingGatewayAddress = (Address)element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingGatewayAddress = null;
          break;
       }
 
-      var10000 = var10000;
-      if (var10000 == null) {
-         var10000 = this.defaultGateway;
+      matchingGatewayAddress = matchingGatewayAddress;
+      if (matchingGatewayAddress == null) {
+         matchingGatewayAddress = this.defaultGateway;
       }
 
-      Address nextHopAddress = var10000;
+      Address nextHopAddress = matchingGatewayAddress;
       this.log.v(this.tag, "Routing " + message.toString(this.log.getLogSensitiveInformation()) + " to " + this.getGatewayName(nextHopAddress));
-      Gateway var23 = this.gateways.get(nextHopAddress);
-      if (var23 != null) {
-         Object var24 = var23.handleMessageFromBroker(message, $completion);
-         return var24 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var24 : Unit.INSTANCE;
+      Gateway gateway = this.gateways.get(nextHopAddress);
+      if (gateway != null) {
+         Object result = gateway.handleMessageFromBroker(message, $completion);
+         return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
       } else {
          return Unit.INSTANCE;
       }
    }
 
    private final String getGatewayName(Address address) {
-      Gateway var10000 = this.gateways.get(address);
-      if (var10000 != null) {
-         Class var2 = var10000.getClass();
-         if (var2 != null) {
-            return var2.getSimpleName();
+      Gateway gateway = this.gateways.get(address);
+      if (gateway != null) {
+         Class gatewayClass = gateway.getClass();
+         if (gatewayClass != null) {
+            return gatewayClass.getSimpleName();
          }
       }
 

@@ -121,7 +121,6 @@ public final class ComponentPanelModel extends BdModel {
       Flow var10000;
       if (this.diagnosable != null) {
          DiagnosticOverviewComponent it = this.diagnosable;
-         int $i$a$$let$ComponentPanelModel$diagnosableFlow$1 = 0;
          var10000 = this.overviewService.getOverviewFlow(it.getIdObj());
       } else {
          var10000 = null;

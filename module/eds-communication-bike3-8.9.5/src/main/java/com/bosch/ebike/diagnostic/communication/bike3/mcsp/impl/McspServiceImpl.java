@@ -235,9 +235,9 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    private final McspDataChannelImpl getChannel(McspChannel channel) {
       boolean isFlowControlEnabledByDefault = channel != McspChannel.CONTROL;
-      Object var10000 = this.channels.computeIfAbsent(channel, it -> McspServiceImpl.getChannel$lambda$1(channel, isFlowControlEnabledByDefault, it));
-      Intrinsics.checkNotNullExpressionValue(var10000, "channels.computeIfAbsent\u2026olEnabledByDefault)\n    }");
-      return (McspDataChannelImpl)var10000;
+      Object dataChannel = this.channels.computeIfAbsent(channel, it -> McspServiceImpl.getChannel$lambda$1(channel, isFlowControlEnabledByDefault, it));
+      Intrinsics.checkNotNullExpressionValue(dataChannel, "channels.computeIfAbsent\u2026olEnabledByDefault)\n    }");
+      return (McspDataChannelImpl)dataChannel;
    }
 
    @Override
@@ -247,11 +247,9 @@ public final class McspServiceImpl extends AbstractService implements McspServic
          List frames = McspSegmentationUtil.splitFramesByChannel(segmentationPackage);
          Intrinsics.checkNotNullExpressionValue(frames, "frames");
          Iterable $this$forEach$iv = frames;
-         int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             SegmentationFrame frame = (SegmentationFrame)element$iv;
-            int $i$a$$forEach$McspServiceImpl$processNextReceiveSegmentationPackage$1 = 0;
             McspDataChannelImpl channel = this.channels.get(frame.getChannel());
             if (channel != null) {
                channel.receiveData(frame);
@@ -329,9 +327,9 @@ public final class McspServiceImpl extends AbstractService implements McspServic
 
    private final void initUsbAndListDevices() {
       WinUsb usbInstance = this.usbControl.getUsbHardwareInterface();
-      UsbCommunicator var10001 = this.usbCommunicatorFactory.get(this, usbInstance);
-      Intrinsics.checkNotNullExpressionValue(var10001, "usbCommunicatorFactory[this, usbInstance]");
-      this.setUsbCommunicator(var10001);
+      UsbCommunicator communicator = this.usbCommunicatorFactory.get(this, usbInstance);
+      Intrinsics.checkNotNullExpressionValue(communicator, "usbCommunicatorFactory[this, usbInstance]");
+      this.setUsbCommunicator(communicator);
       this.getUsbCommunicator().init();
       FlowKt.launchIn(FlowKt.onEach(this.usbControl.getUsbEvent(), new McspServiceImpl.initUsbAndListDevices$1(this, null)), this.getScope());
       this.usbControl.getUsbDevices(DeviceType.BRC).handle(EitherUtils.log(LOGGER), devices -> McspServiceImpl.initUsbAndListDevices$lambda$8(this, devices));
@@ -340,21 +338,21 @@ public final class McspServiceImpl extends AbstractService implements McspServic
    private final void handleMcspMessage(byte[] data) {
       McspCommand command = McspCommand.decode(ByteBuffer.wrap(data));
       LOGGER.debug("Received MCSP command: {} ({})", command, System.identityHashCode(command));
-      McspCommand var3 = command;
-      if (var3 instanceof McspCommand.MaximumSegmentationPacketSize) {
+      McspCommand mcspCommand = command;
+      if (mcspCommand instanceof McspCommand.MaximumSegmentationPacketSize) {
          this.checkForInitialConnect();
          this.getState()
             .setMaxToBrcPacketSize(
                Math.min(this.getUsbCommunicator().getState().getToBrcMtuSize(), 65535 & ((McspCommand.MaximumSegmentationPacketSize)command).getSize())
             );
-      } else if (var3 instanceof McspCommand.DisableFlowControl) {
-         McspChannel var10001 = ((McspCommand.DisableFlowControl)command).getChannel();
-         Intrinsics.checkNotNullExpressionValue(var10001, "command.channel");
-         this.getChannel(var10001).setFlowControlEnabled(false);
-      } else if (var3 instanceof McspCommand.AdvanceTransmitWindow) {
-         McspChannel var5 = ((McspCommand.AdvanceTransmitWindow)command).getChannel();
-         Intrinsics.checkNotNullExpressionValue(var5, "command.channel");
-         McspDataChannelImpl channel = this.getChannel(var5);
+      } else if (mcspCommand instanceof McspCommand.DisableFlowControl) {
+         McspChannel commandChannel = ((McspCommand.DisableFlowControl)command).getChannel();
+         Intrinsics.checkNotNullExpressionValue(commandChannel, "command.channel");
+         this.getChannel(commandChannel).setFlowControlEnabled(false);
+      } else if (mcspCommand instanceof McspCommand.AdvanceTransmitWindow) {
+         McspChannel commandChannel = ((McspCommand.AdvanceTransmitWindow)command).getChannel();
+         Intrinsics.checkNotNullExpressionValue(commandChannel, "command.channel");
+         McspDataChannelImpl channel = this.getChannel(commandChannel);
          channel.setFlowControlEnabled(true);
          channel.increaseTransmitWindow(((McspCommand.AdvanceTransmitWindow)command).getAdvance());
          LOGGER.debug("Channel {} now has capacity {}", ByteUtils.lazyString(() -> McspServiceImpl.handleMcspMessage$lambda$9(channel)), channel.getTransmitWindow());
@@ -365,7 +363,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       if (!this.getState().getInitialCommandsReceived()) {
          this.getState().setInitialCommandsReceived(true);
          int receiveTransmitWindow = 32768;
-         McspCommand[] var3 = new McspCommand[]{
+         McspCommand[] initialCommands = new McspCommand[]{
             new McspCommand.Version(),
             new McspCommand.MaximumSegmentationPacketSize((short)this.getState().getMaxFromBrcPacketSize()),
             new McspCommand.AdvanceTransmitWindow(McspChannel.MESSAGE_BUS, receiveTransmitWindow),
@@ -376,7 +374,7 @@ public final class McspServiceImpl extends AbstractService implements McspServic
             new McspCommand.DisableChannel(McspChannel.CHANNEL6),
             new McspCommand.DisableChannel(McspChannel.CHANNEL7)
          };
-         List mcspConfigCommands = CollectionsKt.listOf(var3);
+         List mcspConfigCommands = CollectionsKt.listOf(initialCommands);
          this.getChannel(McspChannel.MESSAGE_BUS).increaseReceiveWindow(receiveTransmitWindow);
          this.getChannel(McspChannel.LBTP).increaseReceiveWindow(receiveTransmitWindow);
          mcspConfigCommands.stream().map(it -> McspServiceImpl.checkForInitialConnect$lambda$10((McspCommand)it)).forEach(data -> McspServiceImpl.checkForInitialConnect$lambda$11(this, (byte[])data));
@@ -399,11 +397,9 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       this._connected.setValue(false);
       this._brcUsbVersion.setValue(null);
       Iterable $this$forEach$iv = this.channels.values();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          McspDataChannelImpl it = (McspDataChannelImpl)element$iv;
-         int $i$a$$forEach$McspServiceImpl$onUsbDisconnected$1 = 0;
          it.reset();
       }
    }
@@ -426,14 +422,11 @@ public final class McspServiceImpl extends AbstractService implements McspServic
    private static final String anyChannelHasWriteRequestAndCapacity$lambda$5(McspServiceImpl this$0) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Iterable $this$filter$iv = this$0.channels.values();
-      int $i$f$filter = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          McspDataChannelImpl it = (McspDataChannelImpl)element$iv$iv;
-         int $i$a$$filter$McspServiceImpl$anyChannelHasWriteRequestAndCapacity$1$1 = 0;
          if (it.hasWriteRequestAndCapacity()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -566,9 +559,9 @@ public final class McspServiceImpl extends AbstractService implements McspServic
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         McspServiceImpl.initUsbAndListDevices$1 var3 = new McspServiceImpl.initUsbAndListDevices$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         McspServiceImpl.initUsbAndListDevices$1 continuation = new McspServiceImpl.initUsbAndListDevices$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

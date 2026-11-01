@@ -251,37 +251,27 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponents() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var17;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes3BaseBikeInformationService$getMessageBusComponents$1 = 0;
          Iterable $this$map$iv = this.allMessageBusAdapters;
-         int $i$f$filter = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter it = (Bes3ComponentAdapter)element$iv$iv;
-            int $i$a$$filter$Bes3BaseBikeInformationService$getMessageBusComponents$1$1 = 0;
             if (it.getConnectedState().getValue().getConnected() || it.getAvailableAtSomePoint().getValue()) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
 
          $this$map$iv = (Iterable & List)destination$iv$iv;
-         $i$f$filter = 0;
          $this$mapTo$iv$iv = $this$map$iv;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         $i$f$filterTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
             Collection var16 = destination$iv$iv;
-            int $i$a$$map$Bes3BaseBikeInformationService$getMessageBusComponents$1$2 = 0;
             var16.add(var28.getComponentId());
          }
 
@@ -315,37 +305,27 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnected() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var17;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes3BaseBikeInformationService$getMessageBusComponentsConnected$1 = 0;
          Iterable $this$filter$iv = this.allMessageBusAdapters;
-         int $i$f$filter = 0;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter it = (Bes3ComponentAdapter)element$iv$iv;
-            int $i$a$$filter$Bes3BaseBikeInformationService$getMessageBusComponentsConnected$1$1 = 0;
             if (it.getConnectedState().getValue().getConnected()) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
 
          $this$filter$iv = (Iterable & List)destination$iv$iv;
-         $i$f$filter = 0;
          $this$mapTo$iv$iv = $this$filter$iv;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
-         $i$f$filterTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
             Collection var16 = destination$iv$iv;
-            int $i$a$$map$Bes3BaseBikeInformationService$getMessageBusComponentsConnected$1$2 = 0;
             var16.add(var28.getComponentId());
          }
 
@@ -379,37 +359,27 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnectedInApplication() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var17;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInApplication$1 = 0;
          Iterable $this$filter$iv = this.allMessageBusAdapters;
-         int $i$f$filter = 0;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter it = (Bes3ComponentAdapter)element$iv$iv;
-            int $i$a$$filter$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInApplication$1$1 = 0;
             if (it.getConnectedState().getValue() == EConnectedState.APPLICATION) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
 
          $this$filter$iv = (Iterable & List)destination$iv$iv;
-         $i$f$filter = 0;
          $this$mapTo$iv$iv = $this$filter$iv;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
-         $i$f$filterTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
             Collection var16 = destination$iv$iv;
-            int $i$a$$map$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInApplication$1$2 = 0;
             var16.add(var28.getComponentId());
          }
 
@@ -443,37 +413,27 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnectedInBootloader() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var17;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInBootloader$1 = 0;
          Iterable $this$filter$iv = this.allMessageBusAdapters;
-         int $i$f$filter = 0;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter it = (Bes3ComponentAdapter)element$iv$iv;
-            int $i$a$$filter$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInBootloader$1$1 = 0;
             if (it.getConnectedState().getValue() == EConnectedState.BOOTLOADER) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
 
          $this$filter$iv = (Iterable & List)destination$iv$iv;
-         $i$f$filter = 0;
          $this$mapTo$iv$iv = $this$filter$iv;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
-         $i$f$filterTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
             Collection var16 = destination$iv$iv;
-            int $i$a$$map$Bes3BaseBikeInformationService$getMessageBusComponentsConnectedInBootloader$1$2 = 0;
             var16.add(var28.getComponentId());
          }
 
@@ -514,14 +474,12 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       Double var10000 = this.bdu.getMaximumGearRatio().getValue();
       if (var10000 != null) {
          Double p0 = var10000;
-         int $i$a$$let$Bes3BaseBikeInformationService$readOemConfiguration$1 = 0;
          data.setMaxGearTransmissionRatio(p0);
       }
 
       OemSpeedSourceConfiguration var56 = this.bdu.getOemSpeedSourceConfiguration().getValue();
       if (var56 != null) {
          OemSpeedSourceConfiguration it = var56;
-         int $i$a$$let$Bes3BaseBikeInformationService$readOemConfiguration$2 = 0;
          data.setSpeedSource(SpeedSourceLegacyConverter.INSTANCE.toMessageBus(it.getSpeedSource()));
          data.setSecondSpeedSource(SpeedSourceLegacyConverter.INSTANCE.toMessageBus(it.getSecondSpeedSource()));
       }
@@ -537,7 +495,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
                BikeCategoryEnum var24 = $i$f$map;
                BikeCategoryEnum var36 = var24;
                ConfigurationData var12 = data;
-               int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$3 = 0;
                data.setBikeCategoryChecksum(Bike.INSTANCE.calculateBikeCategoryChecksum(var36));
                var57 = var12;
                var10001 = var24;
@@ -552,14 +509,12 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       BduApplicationWithName var58 = this.bdu.getRegioSpeedApplicationAvailable().getValue();
       if (var58 != null) {
          BduApplicationWithName it = var58;
-         int $i$a$$let$Bes3BaseBikeInformationService$readOemConfiguration$4 = 0;
          data.setRegioSpeedId(it.getConfigId());
       }
 
       BduApplicationWithName var59 = this.bdu.getGearshiftApplicationAvailable().getValue();
       if (var59 != null) {
          BduApplicationWithName it = var59;
-         int $i$a$$let$Bes3BaseBikeInformationService$readOemConfiguration$5 = 0;
          data.setGearshiftTypeId(it.getConfigId());
       }
 
@@ -572,7 +527,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Double var15 = var67;
          double var27 = var15.doubleValue();
          ConfigurationData var48 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$6 = 0;
          data.setRearWheelCircumferenceChecksum(Bike.INSTANCE.calculateRearWheelCircumferenceChecksum(var27));
          var60 = var48;
          var68 = var15;
@@ -588,12 +542,10 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       int $i$f$map = 0;
       Iterable var28 = var14;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var14, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : var28) {
          BduAssistMode bikeAssistMode = (BduAssistMode)item$iv$iv;
          Collection var13 = destination$iv$iv;
-         int $i$a$$map$Bes3BaseBikeInformationService$readOemConfiguration$7 = 0;
          AssistModeData result = new AssistModeData();
          result.setName(bikeAssistMode.getLongName());
          result.setIdInProductionContainer(bikeAssistMode.getConfigId());
@@ -617,7 +569,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          String var17 = var70;
          String var29 = var17;
          var49 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$8 = 0;
          data.setAbsCalibrationChecksum(Bike.INSTANCE.getChecksum(var29));
          var61 = var49;
          var71 = var17;
@@ -633,7 +584,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          String var18 = var72;
          String var30 = var18;
          var49 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$9 = 0;
          data.setFrontBrakeDiscCalliperChecksum(Bike.INSTANCE.getChecksum(var30));
          var62 = var49;
          var73 = var18;
@@ -649,7 +599,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Integer var19 = var74;
          int var31 = var19.intValue();
          var49 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$10 = 0;
          data.setFrontBrakeDiscDiameterChecksum(Bike.INSTANCE.getChecksum((short)var31));
          var63 = var49;
          var75 = var19;
@@ -665,7 +614,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Double var20 = var76;
          double var32 = var20.doubleValue();
          var49 = data;
-         $i$f$mapTo = 0;
          data.setFrontWheelCircumferenceChecksum(Bike.INSTANCE.calculateFrontWheelCircumferenceChecksum(var32));
          var64 = var49;
          var77 = var20;
@@ -681,7 +629,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Integer var21 = var78;
          int var33 = var21.intValue();
          var49 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$12 = 0;
          data.setBrakeHoseLengthFromCaliperChecksum(Bike.INSTANCE.getChecksum((short)var33));
          var65 = var49;
          var79 = var21;
@@ -697,7 +644,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          Integer var22 = var80;
          int var34 = var22.intValue();
          var49 = data;
-         int $i$a$$also$Bes3BaseBikeInformationService$readOemConfiguration$13 = 0;
          data.setBrakeHoseLengthFromMasterCylinderChecksum(Bike.INSTANCE.getChecksum((short)var34));
          var66 = var49;
          var81 = var22;
@@ -731,7 +677,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       Bes3BikeLightConfigurationEnum var10000 = this.bdu.getBikeLightConfiguration().getValue();
       if (var10000 != null) {
          Bes3BikeLightConfigurationEnum it = var10000;
-         int $i$a$$let$Bes3BaseBikeInformationService$readLightConfiguration$1 = 0;
          data.setLightStatus(it.toMessageBus());
       }
 
@@ -744,7 +689,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       Double var7 = this.bdu.getBikeLightPower().getValue();
       if (var7 != null) {
          double it = var7.doubleValue();
-         int $i$a$$let$Bes3BaseBikeInformationService$readLightConfiguration$2 = 0;
          data.setLightPower(it);
       }
    }
@@ -759,7 +703,6 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          PowerPortsConfigurable var10000 = this.bdu.getPowerPortsConfigurable().getValue();
          if (var10000 != null) {
             PowerPortsConfigurable it = var10000;
-            int $i$a$$let$Bes3BaseBikeInformationService$readPortConfigurationValues$1 = 0;
             data.setLowPowerPortConfigurableIbd(it.getLppConfigurable());
             data.setHighPowerPortConfigurableIbd(it.getHppConfigurable());
          }

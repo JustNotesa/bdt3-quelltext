@@ -203,18 +203,15 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       if (acceptLanguage != null) {
          String var9 = acceptLanguage;
          String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d0 = var9;
-         int $i$a$$apply$IndividualBikeUpdateApi$bikesBikeIdUpdateSetsPostRequestConfig$1 = 0;
          localVariableHeaders.put("Accept-Language", $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d0.toString());
       }
 
       String var15 = userAgent;
       String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1 = var15;
-      int $i$a$$apply$IndividualBikeUpdateApi$bikesBikeIdUpdateSetsPostRequestConfig$2 = 0;
       localVariableHeaders.put("User-Agent", $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1.toString());
       if (xUpdateSession != null) {
          UUID var16 = xUpdateSession;
          UUID $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2 = var16;
-         $i$a$$apply$IndividualBikeUpdateApi$bikesBikeIdUpdateSetsPostRequestConfig$2 = 0;
          Map var12 = localVariableHeaders;
          String var13 = "X-Update-Session";
          String var10000 = $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2.toString();
@@ -328,12 +325,10 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var9 = userAgent;
       String $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3 = var9;
-      int $i$a$$apply$IndividualBikeUpdateApi$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3.toString());
       if (xUpdateSession != null) {
          UUID var15 = xUpdateSession;
          UUID $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4 = var15;
-         $i$a$$apply$IndividualBikeUpdateApi$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig$1 = 0;
          Map var12 = localVariableHeaders;
          String var13 = "X-Update-Session";
          String var10000 = $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4.toString();

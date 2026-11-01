@@ -327,15 +327,12 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
    private final Set<IbdAssistMode> createBdpSupportModes(List<CustomerReportSupportMode> supportModes) {
       if (supportModes != null) {
          Iterable $this$map$iv = supportModes;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportSupportMode it = (CustomerReportSupportMode)item$iv$iv;
             Collection var17 = destination$iv$iv;
-            int $i$a$$map$CustomerReportDetailsConverter$createBdpSupportModes$1 = 0;
             Boolean var10000 = it.isActive();
             boolean var11 = var10000 != null ? var10000 : false;
             String var18 = it.getId();
@@ -376,30 +373,24 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       List var30;
       if (components != null) {
          Iterable $this$map$iv = components;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportComponent it = (CustomerReportComponent)item$iv$iv;
             Collection var25 = destination$iv$iv;
-            int $i$a$$map$CustomerReportDetailsConverter$createBdpComponentData$1 = 0;
             TYPE_VARIANT var11 = this.getBdpTypeVariant(it.getTypeVariant());
             var30 = it.getIssues();
             if (var30 == null) {
                var30 = CollectionsKt.emptyList();
             } else {
                Iterable $this$map$ivx = var30;
-               int $i$f$mapx = 0;
                Iterable $this$mapTo$iv$ivx = $this$map$ivx;
                var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-               int $i$f$mapTox = 0;
 
                for (Object item$iv$ivx : $this$mapTo$iv$ivx) {
                   String id = (String)item$iv$ivx;
                   Collection var20 = destination$iv$ivx;
-                  int $i$a$$map$CustomerReportDetailsConverter$createBdpComponentData$1$1 = 0;
                   var20.add(this.issueDetailsProvider.createBikeComponentIssue(Context.IBD, new BikeComponentIssueMetaData(id, null, 0, null, null, 30, null)));
                }
 
@@ -460,7 +451,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          List var10000 = customerReportStatistics.getDatapointValues();
          if (var10000 != null) {
             Iterable $this$firstOrNull$iv = var10000;
-            int $i$f$firstOrNull = 0;
             Iterator it = $this$firstOrNull$iv.iterator();
 
             while (true) {
@@ -471,7 +461,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
                Object element$iv = it.next();
                CustomerReportDataPointValue itx = (CustomerReportDataPointValue)element$iv;
-               int $i$a$$firstOrNull$CustomerReportDetailsConverter$createBdpRideStatistics$rideStats$1 = 0;
                if (Intrinsics.areEqual(itx.getId(), "DriveUnit/RideStatistics")) {
                   var24 = element$iv;
                   break;
@@ -481,7 +470,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             CustomerReportDataPointValue var25 = (CustomerReportDataPointValue)var24;
             if ((CustomerReportDataPointValue)var24 != null) {
                CustomerReportDataPointValue itx = var25;
-               int $i$a$$let$CustomerReportDetailsConverter$createBdpRideStatistics$rideStats$2 = 0;
                StringReader var27;
                String var10002 = itx.getValue();
                if (var10002 == null) {
@@ -510,7 +498,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          List var4 = customerReportStatistics.getDatapointValues();
          if (var4 != null) {
             Iterable var14 = var4;
-            int $i$f$firstOrNull = 0;
             Iterator var19 = var14.iterator();
 
             while (true) {
@@ -521,7 +508,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
                Object element$iv = var19.next();
                CustomerReportDataPointValue it = (CustomerReportDataPointValue)element$iv;
-               int $i$a$$firstOrNull$CustomerReportDetailsConverter$createBdpRideStatistics$averageCadence$1 = 0;
                if (Intrinsics.areEqual(it.getId(), "DriveUnit/AverageRiderCadence")) {
                   var28 = element$iv;
                   break;
@@ -531,7 +517,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             CustomerReportDataPointValue var12 = (CustomerReportDataPointValue)var28;
             if (var12 != null) {
                CustomerReportDataPointValue it = var12;
-               int $i$a$$let$CustomerReportDetailsConverter$createBdpRideStatistics$averageCadence$2 = 0;
                StringReader var30;
                String var31 = it.getValue();
                if (var31 == null) {
@@ -568,15 +553,12 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       List var13;
       if (chartData != null) {
          Iterable $this$map$iv = chartData;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportSupportModeChartData it = (CustomerReportSupportModeChartData)item$iv$iv;
             Collection var11 = destination$iv$iv;
-            int $i$a$$map$CustomerReportDetailsConverter$createBdpChartData$1 = 0;
             AssistModeChartData var12;
             if (it.getDisplayName() != null) {
                ActualAssistModeChartData var10000;
@@ -621,22 +603,16 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       List var17;
       if (datapointValues != null) {
          Iterable $this$mapNotNull$iv = datapointValues;
-         int $i$f$mapNotNull = 0;
          Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$mapNotNullTo = 0;
          Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-         int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
             Object element$iv$iv = element$iv$iv$iv;
-            int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             CustomerReportDataPointValue it = (CustomerReportDataPointValue)element$iv$iv;
-            int $i$a$$mapNotNull$CustomerReportDetailsConverter$dataPointValuesToDiagnosticDetails$1 = 0;
             DiagnosticDetail var10000 = this.diagnosticDetail(it);
             if (var10000 != null) {
                Object it$iv$iv = var10000;
-               int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -661,43 +637,34 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
    private final List<CustomerReportComponent> createComponentData(List<ReportComponentData> componentDataList) {
       Iterable $this$map$iv = componentDataList;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ReportComponentData it = (ReportComponentData)item$iv$iv;
          Collection var27 = destination$iv$iv;
-         int $i$a$$map$CustomerReportDetailsConverter$createComponentData$1 = 0;
          ServiceBookTypeVariant var11 = this.toObcTypeVariant(it.getTypeVariant());
          ComponentStateWrapper var10001 = SpecialStateUtils.getWorstComponentState(it.getRuntimeStates());
          SpecialState var12 = this.toObcSpecialState(var10001 != null ? var10001.getComponentRuntimeState() : null);
          String var13 = this.createObcProductName(it.getProductName());
          boolean var14 = it.getConnected();
          Iterable $this$map$ivx = it.getIssues();
-         int $i$f$mapx = 0;
          Iterable $i$f$flatMap = $this$map$ivx;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-         int $i$f$mapTox = 0;
 
          for (Object item$iv$ivx : $i$f$flatMap) {
             Issue element$iv$iv = (Issue)item$iv$ivx;
             Collection var23 = destination$iv$ivx;
-            int $i$a$$map$CustomerReportDetailsConverter$createComponentData$1$1 = 0;
             var23.add(element$iv$iv.getIssueId());
          }
 
          List var25 = (List)destination$iv$ivx;
          Iterable $this$flatMap$iv = it.getContentList();
-         int $i$f$flatMapx = 0;
          Iterable var31 = $this$flatMap$iv;
          var destination$iv$ivxx = new ArrayList();
-         int $i$f$flatMapTo = 0;
 
          for (Object element$iv$iv : var31) {
             DiagnosticDetailsGroup group = (DiagnosticDetailsGroup)element$iv$iv;
-            int $i$a$$flatMap$CustomerReportDetailsConverter$createComponentData$1$2 = 0;
             Iterable list$iv$iv = this.createDatapointValues(group.getDetails());
             CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
          }
@@ -742,29 +709,23 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       }
 
       Iterable $this$filter$iv = supportModesData;
-      int $i$f$filter = 0;
       Iterable $this$mapTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
          AssistModeChartData it = (AssistModeChartData)element$iv$iv;
-         int $i$a$$filter$CustomerReportDetailsConverter$createObcStatistics$chartData$1 = 0;
          if (it.getEnergyValue() >= 0 && it.getDistanceValue() >= 0) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
       $this$filter$iv = (Iterable & List)destination$iv$iv;
-      $i$f$filter = 0;
       $this$mapTo$iv$iv = $this$filter$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
-      $i$f$filterTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          AssistModeChartData var27 = (AssistModeChartData)item$iv$iv;
          Collection var16 = destination$iv$iv;
-         int $i$a$$map$CustomerReportDetailsConverter$createObcStatistics$chartData$2 = 0;
          AssistModeChartData var15 = var27;
          CustomerReportSupportModeChartData var10000;
          if (var15 instanceof ActualAssistModeChartData) {
@@ -793,15 +754,12 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
    private final List<CustomerReportSupportMode> createObcSupportModes(Set<IbdAssistMode> assistModes) {
       Iterable $this$map$iv = assistModes;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdAssistMode it = (IbdAssistMode)item$iv$iv;
          Collection var11 = destination$iv$iv;
-         int $i$a$$map$CustomerReportDetailsConverter$createObcSupportModes$1 = 0;
          var11.add(
             new CustomerReportSupportMode(
                it.getActive(), it.getId(), it.getVersion(), it.getShortName(), it.getLongName(), null, it.getUserAdjusted(), 32, null
@@ -814,20 +772,14 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
    private final List<CustomerReportDataPointValue> createDatapointValues(List<? extends DiagnosticDetail<?>> details) {
       Iterable $this$mapNotNull$iv = details;
-      int $i$f$mapNotNull = 0;
       Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$mapNotNullTo = 0;
       Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-      int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
          Object element$iv$iv = element$iv$iv$iv;
-         int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          DiagnosticDetail diagnosticDetail = (DiagnosticDetail)element$iv$iv;
-         int $i$a$$mapNotNull$CustomerReportDetailsConverter$createDatapointValues$1 = 0;
          String it = this.detailToDataPointMapper.detailIdToCloudModelId(diagnosticDetail.getDetail());
-         int $i$a$$let$CustomerReportDetailsConverter$createDatapointValues$1$1 = 0;
          CustomerReportDataPointValue var10000;
          if (it == null) {
             var10000 = null;
@@ -843,7 +795,6 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
          if (var10000 != null) {
             Object it$iv$iv = var10000;
-            int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }

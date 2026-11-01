@@ -38,15 +38,15 @@ public interface Message {
          + (this instanceof Payloaded && includePayload ? ", payload: " + ((Payloaded)this).getPayload() : "");
    }
 
-   static String toString$default(Message var0, boolean var1, int var2, Object var3) {
-      if (var3 != null) {
+   static String toString$default(Message $this, boolean includePayload, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: toString");
       }
 
-      if ((var2 & 1) != 0) {
-         var1 = false;
+      if ((mask & 1) != 0) {
+         includePayload = false;
       }
 
-      return var0.toString(var1);
+      return $this.toString(includePayload);
    }
 }

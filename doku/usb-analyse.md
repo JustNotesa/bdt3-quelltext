@@ -1,6 +1,6 @@
 # USB-Verbindungsaufbau zur Bedieneinheit (BRC) – Analyse
 
-Stand 2026-10-28, aus Quelltext und Bytecode (Logik nicht verändert). Ohne echtes Gerät nicht belegt;
+Stand 2026-11-01 (Zeilen nach Bereinigung), aus Quelltext und Bytecode (Logik nicht verändert). Ohne echtes Gerät nicht belegt;
 Bestätigung braucht ein Log vom Rad (`e-Bike_BDP.log`).
 
 ## Ablauf in Kürze
@@ -16,12 +16,12 @@ filtert auf Bosch-BRC und baut die Verbindung auf → `McspServiceImpl` prüft d
    landen in `connectedBrcs`; Bootloader-PIDs (447/451/453/461, `UsbIdentifier.java:10` in eds-communication) laufen in einen leeren
    Zweig (:115-116, Offsets 152–167). Die Verbindungs-Task startet nur bei `connectedBrcs.size()==1`.
 3. **Phantom-Gerät (plausibelster Auslöser)** – `UsbControlServiceImpl.java` (eds-communication): `seenDevices`
-   (:144) wird nur im Callback gefüllt (:404-409), nicht für beim Start gefundene Geräte (`getUsbDevices`,
-   :243-292). Meldet sich so ein Gerät ab, kommt `UsbDevice(vid=0, pid=0, deviceType=null)` (:416/:426); der
+   (:144) wird nur im Callback gefüllt (:396-401), nicht für beim Start gefundene Geräte (`getUsbDevices`,
+   :239-284). Meldet sich so ein Gerät ab, kommt `UsbDevice(vid=0, pid=0, deviceType=null)` (:408/:418); der
    Filter in `UsbCommunicatorImpl.java:88` lässt es durchfallen, `connectedBrcs.remove` (:94) passiert nicht.
    Beim nächsten Einschalten ist `size()==2` → keine Verbindung.
-4. **Neuere MCSP-Version wird still verworfen** – `McspServiceImpl.java:391-394`: `usbVersionCompatible =
-   (version <= 6)`, Rückgabe immer `true`; bei Version > 6 werden Pakete ohne Log verworfen (:246, :273, :280).
+4. **Neuere MCSP-Version wird still verworfen** – `McspServiceImpl.java:389-392`: `usbVersionCompatible =
+   (version <= 6)`, Rückgabe immer `true`; bei Version > 6 werden Pakete ohne Log verworfen (:246, :271, :278).
    Nur einmaliger Hinweis in `UsbCommunicatorImpl.java:151-153`. Scheitert `GET_DEVICE_VERSION` (:143-144),
    bleibt die Version 0 und gilt als kompatibel.
 5. **Nachrichten vor dem Handshake gehen verloren** – `UsbGateway.java:274`: `sendMessageToUsb` verwirft bei

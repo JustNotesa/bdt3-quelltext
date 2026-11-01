@@ -329,11 +329,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Intrinsics.checkNotNullParameter(component, "component");
       Intrinsics.checkNotNullParameter(config, "config");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var6;
       try {
-         int $i$a$$safe$ConfigurationContainerServiceImpl$buildConfigurationContainerForBackup$1 = 0;
          Either var12 = this.createPayload(component, config)
             .mapRight(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainerForBackup$lambda$1$lambda$0(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026es\n      totalBytes\n    }");
@@ -368,11 +366,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Intrinsics.checkNotNullParameter(component, "component");
       Intrinsics.checkNotNullParameter(config, "config");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
       Either var6;
       try {
-         int $i$a$$safe$ConfigurationContainerServiceImpl$buildConfigurationContainer$1 = 0;
          Either var12 = this.createPayload(component, config).andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6(this, lp$0));
          Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026)\n        }\n      }\n    }");
          return var12;
@@ -726,7 +722,6 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       String brandIdentifier = this.bdu.getOemBrandIdentifier().getValue();
       String brandName = this.bdu.getOemBrandName().getValue();
       if (gear == null || product == null || speedRegion == null || brandIdentifier == null || brandName == null) {
-         int $i$a$$require$ConfigurationContainerServiceImpl$addDuDataPointsWithoutProductionContainer$1 = 0;
          String var18 = "DU could not be read!";
          throw new IllegalArgumentException(var18.toString());
       }
@@ -865,7 +860,6 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Product product = configData.getProduct(productionContainer).orElse(null);
       SpeedRegion speedRegion = configData.getSpeedRegion(productionContainer).orElse(null);
       if (gear == null || product == null || speedRegion == null) {
-         int $i$a$$require$ConfigurationContainerServiceImpl$addDuDataPointsWithProductionContainer$1 = 0;
          String var19 = "Invalid container!";
          throw new IllegalArgumentException(var19.toString());
       } else {
@@ -937,7 +931,6 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Either var6;
       label11: {
          if (productionContainer != null) {
-            int $i$a$$let$ConfigurationContainerServiceImpl$getTargetDuSwVersion$targetDuFirmware$1 = 0;
             ProductionContainerService.Companion var10000 = ProductionContainerService.Companion;
             Stream var10002 = productionContainer.getSoftware().getFirmware().stream();
             Intrinsics.checkNotNullExpressionValue(var10002, "productionContainer.software.firmware.stream()");
@@ -1066,7 +1059,6 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
       try {
          SecurityModuleDriver it = (SecurityModuleDriver)var4;
-         int $i$a$$use$ConfigurationContainerServiceImpl$buildConfigurationContainer$1$1$1$1 = 0;
          Intrinsics.checkNotNullExpressionValue($payloadBytes, "payloadBytes");
          Intrinsics.checkNotNullExpressionValue(driver, "driver");
          return this$0.calculateChecksum($headerBytes, $payloadBytes, driver);

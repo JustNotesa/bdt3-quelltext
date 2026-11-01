@@ -90,7 +90,6 @@ public final class ComponentTest {
 
          Object var5 = var4.next();
          ActuatorTest it = (ActuatorTest)var5;
-         int $i$a$$find$ComponentTest$getActuatorTestWithId$1 = 0;
          if (it.getId() == actuatorTestId && (deviceId == null || Intrinsics.areEqual(deviceId, it.getDeviceId()))) {
             var10000 = var5;
             break;

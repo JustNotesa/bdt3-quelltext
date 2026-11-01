@@ -104,7 +104,6 @@ public final class BctDataMiningWriter {
             if (var12 != null) {
                Throwable var5 = var12;
                Throwable exception = var5;
-               int $i$a$$onFailure$BctDataMiningWriter$writeBikeId$1 = 0;
                LOGGER.error(exception.toString());
             }
 
@@ -126,7 +125,6 @@ public final class BctDataMiningWriter {
             $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = 0;
             ObjectNode var7 = jacksonObjectMapper.createObjectNode();
             ObjectNode $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2 = var7;
-            int $i$a$$apply$BctDataMiningWriter$writeDataMining$resultWriting$1$jsonObject$1 = 0;
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BCT_SERIAL_NUMBER", jacksonObjectMapper.valueToTree(bctSerialNumber));
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BCT_DATA_MINING", jacksonObjectMapper.valueToTree(dataMiningMap));
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BBP_DATA", jacksonObjectMapper.valueToTree(batteryMap));
@@ -151,7 +149,6 @@ public final class BctDataMiningWriter {
             if (var18 != null) {
                Throwable var15 = var18;
                Throwable exception = var15;
-               int $i$a$$onFailure$BctDataMiningWriter$writeDataMining$1 = 0;
                LOGGER.error(exception.toString());
             }
 

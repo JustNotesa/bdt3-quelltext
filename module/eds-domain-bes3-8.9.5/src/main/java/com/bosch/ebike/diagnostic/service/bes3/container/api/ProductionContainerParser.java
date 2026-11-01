@@ -226,11 +226,9 @@ public final class ProductionContainerParser {
 
    private final void correctPkiValuesInProductionContainer(ProductionContainerData productionContainerData) {
       Iterable $this$forEach$iv = this.getAllArtifacts(productionContainerData);
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          HasPath p0 = (HasPath)element$iv;
-         int $i$a$$forEach$ProductionContainerParser$correctPkiValuesInProductionContainer$1 = 0;
          this.setDefaultPkiIfEmpty(p0);
       }
    }
@@ -259,7 +257,6 @@ public final class ProductionContainerParser {
       Set var10000 = mainData.getFilePaths();
       Intrinsics.checkNotNullExpressionValue(var10000, "mainData.filePaths");
       var $this$all$iv = var10000;
-      int $i$f$all = 0;
       boolean var16;
       if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
          var16 = true;
@@ -274,7 +271,6 @@ public final class ProductionContainerParser {
 
             Object element$iv = $i$f$allx.next();
             Path p0 = (Path)element$iv;
-            int $i$a$$all$ProductionContainerParser$validateProductionContainerData$filenamesValid$1 = 0;
             if (!this.fileNameIsValid(p0)) {
                var16 = false;
                break;
@@ -303,7 +299,6 @@ public final class ProductionContainerParser {
 
             Object element$iv = var13.next();
             HasVersions p0 = (HasVersions)element$iv;
-            int $i$a$$all$ProductionContainerParser$validateProductionContainerData$firmwaresValid$1 = 0;
             if (!this.hasVersionsIsValid(p0)) {
                var18 = false;
                break;
@@ -318,27 +313,21 @@ public final class ProductionContainerParser {
    private final boolean validateProductionContainerFiles(List<? extends Path> filesInZip, Set<? extends Path> filesInInfoJson) {
       if (!filesInZip.isEmpty() && !filesInInfoJson.isEmpty()) {
          Iterable $this$map$iv = filesInZip;
-         int $i$f$map = 0;
          Iterable $i$f$filter = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $i$f$filter) {
             Path element$iv$iv = (Path)item$iv$iv;
             Collection var14 = destination$iv$iv;
-            int $i$a$$map$ProductionContainerParser$validateProductionContainerFiles$fileNamesInZip$1 = 0;
             var14.add(PathsKt.getName(element$iv$iv));
          }
 
          List fileNamesInZip = CollectionsKt.toList((Iterable & List)destination$iv$iv);
          Iterable var16 = filesInInfoJson;
-         int $i$f$filterx = 0;
          var destination$iv$ivx = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : var16) {
             Path it = (Path)element$iv$iv;
-            int $i$a$$filter$ProductionContainerParser$validateProductionContainerFiles$missingFilesInZip$1 = 0;
             if (!it.endsWith(".json") && !fileNamesInZip.contains(PathsKt.getName(it))) {
                destination$iv$ivx.add(element$iv$iv);
             }

@@ -61,30 +61,21 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             List componentList = (List)it;
-            int $i$a$$flatMapLatest$ReleaseSetServiceBes3$getComponentInfos$1$1 = 0;
             Iterable $this$map$iv = componentList;
-            int $i$f$map = 0;
             Iterable $this$unsafeTransform$iv$iv = $this$map$iv;
             Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$unsafeTransform$iv$iv) {
                Component component = (Component)item$iv$iv;
                Collection var16 = destination$iv$iv;
-               int $i$a$$map$ReleaseSetServiceBes3$getComponentInfos$1$1$infos$1 = 0;
                Flow $this$map$ivx = ReleaseSetServiceBes3.access$getInfos(this.this$0, component);
-               int $i$f$mapx = 0;
                Flow $this$unsafeTransform$iv$ivx = $this$map$ivx;
-               int $i$f$unsafeTransform = 0;
-               int $i$f$unsafeFlow = 0;
                var16.add(new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$lambda$6$$inlined$map$1($this$unsafeTransform$iv$ivx, component));
             }
 
             List infos = (List)destination$iv$iv;
             ReleaseSetServiceBes3.Companion var10000 = ReleaseSetServiceBes3.Companion;
-            int $i$f$combine = 0;
             Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(infos);
-            int $i$f$toTypedArray = 0;
             destination$iv$iv = $this$toTypedArray$iv$iv;
             Object[] var10001 = destination$iv$iv.toArray(new Flow[0]);
             if (var10001 == null) {
@@ -92,14 +83,10 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
             }
 
             Flow[] flowArray$iv = (Flow[])var10001;
-            $i$f$map = 0;
             Flow $this$map$ivx = ReleaseSetServiceBes3.Companion.access$ensureAllNotNull(
                var10000, new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1(flowArray$iv)
             );
-            $i$f$map = 0;
             Flow $this$unsafeTransform$iv$ivx = $this$map$ivx;
-            int $i$f$unsafeTransform = 0;
-            $i$f$mapTo = 0;
             Flow var35 = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1($this$unsafeTransform$iv$ivx);
             Continuation var10002 = this;
             this.label = 1;

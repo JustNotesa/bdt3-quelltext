@@ -441,7 +441,6 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       Channel var1 = KotlinBruecke.ChannelKt_Channel$default(1, BufferOverflow.DROP_OLDEST, null, 4, null);
       Channel sendChannel = var1;
       ConfigurationTreeModel var4 = this;
-      int $i$a$$also$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1 = 0;
       FlowKt.launchIn(
          FlowKt.flowOn(
             FlowKt.onEach(
@@ -1008,10 +1007,8 @@ public final class ConfigurationTreeModel extends BdModuleModel {
                List var10000 = this.this$0.getRoot().stream(ConfigurationTreeItem.Order.PRE_ORDER).toList();
                Intrinsics.checkNotNullExpressionValue(var10000, "root\n            .stream\u2026ER)\n            .toList()");
                Iterable $this$filterIsInstance$iv = var10000;
-               int $i$f$filterIsInstance = 0;
                Iterable var25 = $this$filterIsInstance$iv;
                var destination$iv$ivx = new ArrayList();
-               int $i$f$filterIsInstanceTo = 0;
 
                for (Object element$iv$ivx : var25) {
                   if (element$iv$ivx instanceof FolderItem) {
@@ -1020,14 +1017,11 @@ public final class ConfigurationTreeModel extends BdModuleModel {
                }
 
                $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivx;
-               int $i$f$flatMapx = 0;
                var25 = $this$filterIsInstance$iv;
                destination$iv$ivx = new ArrayList();
-               int $i$f$flatMapTo = 0;
 
                for (Object element$iv$ivx : var25) {
                   FolderItem obj = (FolderItem)element$iv$ivx;
-                  int $i$a$$flatMap$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1$1$1 = 0;
                   var10000 = obj.getConfigurationsCopy();
                   Intrinsics.checkNotNullExpressionValue(var10000, "obj.configurationsCopy");
                   Iterable list$iv$iv = var10000;
@@ -1036,16 +1030,11 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
                $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivx;
                $i$f$flatMap = this.this$0;
-               int $i$f$map = 0;
                Iterable var29 = $this$filterIsInstance$iv;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filterIsInstance$iv, 10));
-               int $i$f$mapTo = 0;
                element$iv$iv = var29.iterator();
                break;
             case 1:
-               int $i$f$map$resume = 0;
-               int $i$f$mapTo$resume = 0;
-               int $i$a$$map$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1$1$2 = 0;
                bikeConnectedAndReadOut = this.Z$0;
                Collection var19 = (Collection)this.L$6;
                ProductionConfiguration it = (ProductionConfiguration)this.L$5;
@@ -1072,7 +1061,6 @@ public final class ConfigurationTreeModel extends BdModuleModel {
             Object item$iv$iv = element$iv$iv.next();
             ProductionConfiguration var40 = (ProductionConfiguration)item$iv$iv;
             Collection var45 = destination$iv$iv;
-            int $i$a$$map$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1$1$2 = 0;
             this.L$0 = bikeConfiguration;
             this.L$1 = bikeData;
             this.L$2 = $i$f$flatMap;
@@ -1160,16 +1148,13 @@ public final class ConfigurationTreeModel extends BdModuleModel {
                ResultKt.throwOnFailure($result);
                List it = (List)this.L$0;
                Iterable $this$forEach$iv = it;
-               int $i$f$forEach = 0;
 
                for (Object element$iv : $this$forEach$iv) {
                   ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs var7 = (ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs)element$iv;
-                  int $i$a$$forEach$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1$2$1 = 0;
                   ProductionConfiguration config = var7.component1();
                   ProductionConfiguration.ContainerCompatibility compatibility = var7.component2();
                   List issues = var7.component3();
                   synchronized (config) {
-                     int $i$a$$synchronized$ConfigurationTreeModel$initializeRecalculateCompatibilitySink$1$2$1$1 = 0;
                      config.getContainerCompatibilityIssues().clear();
                      config.setContainerCompatibility(compatibility);
                      config.getContainerCompatibilityIssues().addAll(issues);

@@ -58,10 +58,8 @@ public final class Bes2BikeInformationService$special$$inlined$map$1$$2<T> imple
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             BuiDevice it = (BuiDevice)valuex;
-            int $i$a$$map$Bes2BikeInformationService$bikeConnected$1 = 0;
             Boolean var10001 = Boxing.boxBoolean(it != BuiDevice.NONE);
             $continuation.label = 1;
             if (var9.emit(var10001, $continuation) == var5) {
@@ -70,7 +68,6 @@ public final class Bes2BikeInformationService$special$$inlined$map$1$$2<T> imple
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

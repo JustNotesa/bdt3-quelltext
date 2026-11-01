@@ -419,7 +419,6 @@ public final class ProductionModel extends BdModel {
                      String var3 = it;
                      ProductionModel var4 = this.this$0;
                      String itx = var3;
-                     int $i$a$$let$ProductionModel$startAutoCloseOnConnectNewBikeSubscription$1$2$1 = 0;
                      if (!Intrinsics.areEqual(itx, var4.getLastConnectedBrcId())) {
                         boolean var8;
                         label28: {

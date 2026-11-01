@@ -62,10 +62,8 @@ public final class BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$
                Object it = this.L$1;
                var5 = $this$transformLatest;
                Bes3BikeUpdate itx = (Bes3BikeUpdate)it;
-               int $i$a$$flatMapLatest$BikeUpdateServiceBes3$overallProgress$1 = 0;
                if (itx != null) {
                   Bes3BikeUpdate bes3BikeUpdate = itx;
-                  int $i$a$$let$BikeUpdateServiceBes3$overallProgress$1$1 = 0;
                   Flow state = FlowKt.callbackFlow(new BikeUpdateServiceBes3.overallProgress$1$1$state$1(bes3BikeUpdate, this.this$0, null));
                   Flow progress = FlowKt.callbackFlow(new BikeUpdateServiceBes3.overallProgress$1$1$progress$1(bes3BikeUpdate, this.this$0, null));
                   var10000 = FlowKt.combine(state, progress, BikeUpdateServiceBes3.overallProgress$1$1$2.INSTANCE);

@@ -155,7 +155,6 @@ public final class Bus {
          $i$a$$withLock$Bus$addParticipant$2.lock();
 
          try {
-            int $i$a$$withLock$Bus$addParticipant$1 = 0;
             boolean var5 = !this.starRouting.containsKey(starAddress);
             if (_Assertions.ENABLED && !var5) {
                String var6 = "Assertion failed";
@@ -205,7 +204,6 @@ public final class Bus {
          $i$f$forEach.lock();
 
          try {
-            int $i$a$$withLock$Bus$removeParticipant$1 = 0;
             if (!this.starRouting.containsKey(starAddress)) {
                LOGGER.warn("ignoring removal of unknown participant: {}", starAddress);
             }
@@ -221,7 +219,6 @@ public final class Bus {
          var14.lock();
 
          try {
-            int $i$a$$withLock$Bus$removeParticipant$2 = 0;
             if (!this.routing.containsKey(p.getAddress())) {
                LOGGER.warn("ignoring removal of unknown participant: {}", p.getAddress());
             }
@@ -237,7 +234,6 @@ public final class Bus {
 
       for (Object element$iv : $this$forEach$iv) {
          Event it = (Event)element$iv;
-         int $i$a$$forEach$Bus$removeParticipant$3 = 0;
          this.unsubscribe(it, p);
       }
    }
@@ -256,7 +252,6 @@ public final class Bus {
 
       Participant var20;
       try {
-         int $i$a$$withLock$Bus$getHandler$1 = 0;
          var20 = this.routing.get($this$getHandler);
       } finally {
          var2.unlock();
@@ -270,17 +265,14 @@ public final class Bus {
          var2.lock();
 
          try {
-            int $i$a$$withLock$Bus$getHandler$2 = 0;
             Sequence $this$fold$iv = SequencesKt.generateSequence($this$getHandler, Bus.getHandler$2$1.INSTANCE);
             Object initial$iv = (Participant)null;
-            int $i$f$fold = 0;
             Object accumulator$iv = initial$iv;
 
             for (java.util.Iterator element$iv$it = $this$fold$iv.iterator(); element$iv$it.hasNext(); ) {
                Object element$iv = (Object)element$iv$it.next();
                URI uri = (URI)element$iv;
                Participant acc = (Participant)accumulator$iv;
-               int $i$a$$fold$Bus$getHandler$2$2 = 0;
                Object var26 = acc;
                if (acc == null) {
                   var26 = this.starRouting.get(uri);
@@ -402,7 +394,6 @@ public final class Bus {
 
       for (Object element$iv : $this$forEach$iv) {
          Participant it = (Participant)element$iv;
-         int $i$a$$forEach$Bus$publish$1 = 0;
 
          try {
             it.receiveEvent(n, arg);
@@ -417,7 +408,6 @@ public final class Bus {
       Intrinsics.checkNotNullParameter(n, "n");
       Intrinsics.checkNotNullParameter(p, "p");
       synchronized (this.subscribers) {
-         int $i$a$$synchronized$Bus$subscribe$1 = 0;
          this.getSubscribers(n).add(p);
          p.noticeSubscription(n);
          Unit var6 = Unit.INSTANCE;
@@ -429,7 +419,6 @@ public final class Bus {
       Intrinsics.checkNotNullParameter(n, "n");
       Intrinsics.checkNotNullParameter(p, "p");
       synchronized (this.subscribers) {
-         int $i$a$$synchronized$Bus$isSubscribed$1 = 0;
          return this.getSubscribers(n).contains(p);
       }
    }
@@ -446,7 +435,6 @@ public final class Bus {
       Intrinsics.checkNotNullParameter(p, "p");
       p.noticeUnsubscription(n);
       synchronized (this.subscribers) {
-         int $i$a$$synchronized$Bus$unsubscribe$1 = 0;
          return this.getSubscribers(n).remove(p);
       }
    }
@@ -493,7 +481,6 @@ public final class Bus {
    // $VF: Extended synchronized range to monitorexit
    private final List<Participant> getSubscribers(Event<?> n) {
       synchronized (this.subscribers) {
-         int $i$a$$synchronized$Bus$getSubscribers$1 = 0;
          Object var10000 = this.subscribers.computeIfAbsent(n, Bus::getSubscribers$lambda$15$lambda$14);
          Intrinsics.checkNotNullExpressionValue(var10000, "subscribers.computeIfAbsent(n) { mutableListOf() }");
          return (List<Participant>)var10000;
@@ -503,7 +490,6 @@ public final class Bus {
    // $VF: Extended synchronized range to monitorexit
    private final List<Participant> getSubscribersSnapshot(Event<?> n) {
       synchronized (this.subscribers) {
-         int $i$a$$synchronized$Bus$getSubscribersSnapshot$1 = 0;
          return new ArrayList<>(this.getSubscribers(n));
       }
    }

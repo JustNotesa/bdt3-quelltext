@@ -279,8 +279,6 @@ public final class Bes2Uds {
          String name$iv = "manufacturingDate";
          short address$iv = 153;
          Bes2UdsDataType type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
-         int $i$f$ReadableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          manufacturingDate = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
          );
@@ -289,8 +287,6 @@ public final class Bes2Uds {
          name$iv = "partNumberKit";
          address$iv = 20498;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          partNumberKit = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
          );
@@ -299,8 +295,6 @@ public final class Bes2Uds {
          name$iv = "partNumberHydraulicUnit";
          address$iv = 20482;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          partNumberHydraulicUnit = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
          );
@@ -309,8 +303,6 @@ public final class Bes2Uds {
          name$iv = "componentType";
          short var64 = 55;
          type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          componentType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var64, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
          );
@@ -319,8 +311,6 @@ public final class Bes2Uds {
          name$iv = "serialNumber";
          var64 = 20481;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var64, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
          );
@@ -329,8 +319,6 @@ public final class Bes2Uds {
          name$iv = "hardwareVersion";
          short var66 = 49;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
@@ -339,8 +327,6 @@ public final class Bes2Uds {
          name$iv = "softwareVersion";
          var66 = (byte)53;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
@@ -349,8 +335,6 @@ public final class Bes2Uds {
          name$iv = "eventCounterSpeed";
          var66 = (byte)66;
          type$iv = Bes2UdsDataType.BasSpeedEventCounter.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          eventCounterSpeed = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
@@ -359,8 +343,6 @@ public final class Bes2Uds {
          name$iv = "silaOffOccurred";
          var66 = 4101;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          silaOffOccurred = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
@@ -369,8 +351,6 @@ public final class Bes2Uds {
          name$iv = "wssMountingTestResult";
          var66 = 4100;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          wssMountingTestResult = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
@@ -379,8 +359,6 @@ public final class Bes2Uds {
          name$iv = "numberOfSoftwareUpdates";
          var66 = 265;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          numberOfSoftwareUpdates = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
@@ -389,8 +367,6 @@ public final class Bes2Uds {
          name$iv = "absVariant";
          var66 = 8208;
          type$iv = Bes2UdsDataType.BduAbsVariant.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          absVariant = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
@@ -399,8 +375,6 @@ public final class Bes2Uds {
          name$iv = "wssTestStatus";
          var66 = 8256;
          type$iv = Bes2UdsDataType.BasWssTestStatus.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          wssTestStatus = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$13(), 0, 32, null
          );
@@ -411,7 +385,6 @@ public final class Bes2Uds {
          byte[] var75 = var74;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
          Bes2UdsDataType var116 = Bes2UdsDataType.Void.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          int $i$f$jacksonTypeRefx = 0;
          TypeReference var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
@@ -425,7 +398,6 @@ public final class Bes2Uds {
          byte[] var77 = var76;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
          Bes2UdsDataType var117 = Bes2UdsDataType.Void.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$3();
          $i$f$jacksonTypeRefx = 0;
@@ -439,7 +411,6 @@ public final class Bes2Uds {
          byte[] var79 = var78;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
          Bes2UdsDataType var118 = Bes2UdsDataType.Void.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$5();
          $i$f$jacksonTypeRefx = 0;
@@ -453,7 +424,6 @@ public final class Bes2Uds {
          byte[] var81 = var80;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
          Bes2UdsDataType var119 = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$7();
          $i$f$jacksonTypeRefx = 0;
@@ -467,7 +437,6 @@ public final class Bes2Uds {
          byte[] var83 = var82;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
          Bes2UdsDataType var120 = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$9();
          $i$f$jacksonTypeRefx = 0;
@@ -481,7 +450,6 @@ public final class Bes2Uds {
          byte[] var85 = var84;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
          Bes2UdsDataType var121 = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$11();
          $i$f$jacksonTypeRefx = 0;
@@ -643,8 +611,6 @@ public final class Bes2Uds {
          String name$iv = "componentType";
          short address$iv = 289;
          Bes2UdsDataType type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
-         int $i$f$ReadableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          this.componentType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
          );
@@ -653,8 +619,6 @@ public final class Bes2Uds {
          name$iv = "serialNumber";
          address$iv = 291;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
          );
@@ -663,8 +627,6 @@ public final class Bes2Uds {
          name$iv = "serialNumberLabel";
          address$iv = 336;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.serialNumberLabel = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
          );
@@ -673,8 +635,6 @@ public final class Bes2Uds {
          name$iv = "productCode";
          address$iv = 23420;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.productCode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
          );
@@ -683,8 +643,6 @@ public final class Bes2Uds {
          name$iv = "partNumber";
          address$iv = 290;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.partNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
          );
@@ -693,8 +651,6 @@ public final class Bes2Uds {
          name$iv = "partNumber12Digits";
          address$iv = -8574;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.partNumber12Digits = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
@@ -703,8 +659,6 @@ public final class Bes2Uds {
          name$iv = "hardwareVersion";
          address$iv = 260;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
@@ -713,8 +667,6 @@ public final class Bes2Uds {
          name$iv = "softwareVersion";
          address$iv = 259;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
@@ -723,8 +675,6 @@ public final class Bes2Uds {
          name$iv = "manufacturingDate";
          address$iv = 288;
          type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.manufacturingDate = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
@@ -733,8 +683,6 @@ public final class Bes2Uds {
          name$iv = "chargeCycleCountOff";
          address$iv = 787;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 10);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.chargeCycleCountOff = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
@@ -743,8 +691,6 @@ public final class Bes2Uds {
          name$iv = "chargeCycleCountOn";
          address$iv = 786;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 10);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.chargeCycleCountOn = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
@@ -753,8 +699,6 @@ public final class Bes2Uds {
          name$iv = "maxPackTemperatureKelvin";
          address$iv = 546;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.maxPackTemperatureKelvin = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
@@ -763,8 +707,6 @@ public final class Bes2Uds {
          name$iv = "minPackTemperatureKelvin";
          address$iv = 548;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.minPackTemperatureKelvin = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$13(), 0, 32, null
          );
@@ -773,8 +715,6 @@ public final class Bes2Uds {
          name$iv = "packThermalProtectionDuration";
          address$iv = 559;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.packThermalProtectionDuration = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$14(), 0, 32, null
          );
@@ -783,8 +723,6 @@ public final class Bes2Uds {
          name$iv = "batteryCode";
          address$iv = 637;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.batteryCode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$15(), 0, 32, null
          );
@@ -793,8 +731,6 @@ public final class Bes2Uds {
          name$iv = "providedChargeTotal";
          address$iv = 789;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 10);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.providedChargeTotal = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$16(), 0, 32, null
          );
@@ -803,8 +739,6 @@ public final class Bes2Uds {
          name$iv = "providedChargeTotalV2";
          address$iv = 793;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I32, 10);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.providedChargeTotalV2 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$17(), 0, 32, null
          );
@@ -813,8 +747,6 @@ public final class Bes2Uds {
          name$iv = "internalBatteryVoltage";
          address$iv = 1043;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U16, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.internalBatteryVoltage = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$18(), 0, 32, null
          );
@@ -823,8 +755,6 @@ public final class Bes2Uds {
          name$iv = "minCellVoltagePowerCycle";
          address$iv = 1953;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U8, 50);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.minCellVoltagePowerCycle = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$19(), 0, 32, null
          );
@@ -833,8 +763,6 @@ public final class Bes2Uds {
          name$iv = "packTemperatureKelvin";
          address$iv = 1075;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.packTemperatureKelvin = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$20(), 0, 32, null
          );
@@ -843,8 +771,6 @@ public final class Bes2Uds {
          name$iv = "stateOfCharge";
          address$iv = 1045;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.stateOfCharge = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$21(), 0, 32, null
          );
@@ -853,8 +779,6 @@ public final class Bes2Uds {
          name$iv = "externalStateOfCharge";
          address$iv = 1296;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.externalStateOfCharge = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$22(), 0, 32, null
          );
@@ -863,8 +787,6 @@ public final class Bes2Uds {
          name$iv = "batteryDeactivation";
          address$iv = 612;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.batteryDeactivation = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$23(), 0, 32, null
          );
@@ -873,8 +795,6 @@ public final class Bes2Uds {
          name$iv = "bmsCellDebalanceThresholdVoltage";
          address$iv = 528;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.bmsCellDebalanceThresholdVoltage = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$24(), 0, 32, null
          );
@@ -883,8 +803,6 @@ public final class Bes2Uds {
          name$iv = "maxChargeCurrentMarketingValue";
          address$iv = 16897;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I32, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.maxChargeCurrentMarketingValue = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$25(), 0, 32, null
          );
@@ -893,8 +811,6 @@ public final class Bes2Uds {
          name$iv = "statisticComponentCodeBlockCount";
          address$iv = 627;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          this.statisticComponentCodeBlockCount = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$26(), 0, 32, null
          );
@@ -906,10 +822,7 @@ public final class Bes2Uds {
          type$iv = Bes2UdsDataType.UdsStatisticComponentCodeArgs.INSTANCE;
          Bes2UdsDataType var173 = Bes2UdsDataType.UdsStatisticComponentCodeResult.INSTANCE;
          int $i$f$jacksonTypeRefx = 4;
-         int $i$f$CallableDp = 0;
-         int $i$f$jacksonTypeRefxx = 0;
          TypeReference var10007 = new Bes2Uds$BBP$special$$inlined$CallableDp$1();
-         $i$f$jacksonTypeRefxx = 0;
          this.statisticComponentCode = new Bes2UdsDataPoint.CallableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, var119, type$iv, var10007, var173, new Bes2Uds$BBP$special$$inlined$CallableDp$2(), $i$f$jacksonTypeRefx
          );
@@ -918,7 +831,6 @@ public final class Bes2Uds {
          name$iv = "nominalMarketingEnergyValue";
          address$iv = 672;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
          $i$f$jacksonTypeRefx = 0;
          this.nominalMarketingEnergyValue = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BBP$special$$inlined$ReadableDp$DZ5xr6s$27(), 0, 32, null
@@ -1924,8 +1836,6 @@ public final class Bes2Uds {
          String name$iv = "odometer";
          short address$iv = 359;
          Bes2UdsDataType type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         int $i$f$ReadableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          odometer = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
          );
@@ -1934,8 +1844,6 @@ public final class Bes2Uds {
          name$iv = "totalMotorOnTime";
          address$iv = 363;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          totalMotorOnTime = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
          );
@@ -1944,8 +1852,6 @@ public final class Bes2Uds {
          name$iv = "totalPowerOnTime";
          address$iv = 364;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          totalPowerOnTime = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
          );
@@ -1954,8 +1860,6 @@ public final class Bes2Uds {
          name$iv = "manipulationDetected";
          address$iv = 626;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          manipulationDetected = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
          );
@@ -1964,8 +1868,6 @@ public final class Bes2Uds {
          name$iv = "detectedManipulationsCounter";
          address$iv = 628;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          detectedManipulationsCounter = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
          );
@@ -1974,8 +1876,6 @@ public final class Bes2Uds {
          name$iv = "eMtbModeEnabled";
          address$iv = 615;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          eMtbModeEnabled = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
@@ -1984,8 +1884,6 @@ public final class Bes2Uds {
          name$iv = "distanceInTurboMode";
          address$iv = 583;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInTurboMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
@@ -1994,8 +1892,6 @@ public final class Bes2Uds {
          name$iv = "distanceInSportOrEMtbMode";
          address$iv = 552;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInSportOrEMtbMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
@@ -2004,8 +1900,6 @@ public final class Bes2Uds {
          name$iv = "distanceInTourMode";
          address$iv = 551;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInTourMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
@@ -2014,8 +1908,6 @@ public final class Bes2Uds {
          name$iv = "distanceInEcoMode";
          address$iv = 550;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInEcoMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
@@ -2024,8 +1916,6 @@ public final class Bes2Uds {
          name$iv = "distanceWithoutAssistance";
          address$iv = 554;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceWithoutAssistance = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
@@ -2034,8 +1924,6 @@ public final class Bes2Uds {
          name$iv = "distanceInUdam1";
          address$iv = 553;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInUdam1 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
@@ -2044,8 +1932,6 @@ public final class Bes2Uds {
          name$iv = "distanceInUdam2";
          address$iv = 576;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInUdam2 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$13(), 0, 32, null
          );
@@ -2054,8 +1940,6 @@ public final class Bes2Uds {
          name$iv = "distanceInUdam3";
          address$iv = 577;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInUdam3 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$14(), 0, 32, null
          );
@@ -2064,8 +1948,6 @@ public final class Bes2Uds {
          name$iv = "distanceInUdam4";
          address$iv = 578;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceInUdam4 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$15(), 0, 32, null
          );
@@ -2074,8 +1956,6 @@ public final class Bes2Uds {
          name$iv = "energyInTurboMode";
          address$iv = 582;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInTurboMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$16(), 0, 32, null
          );
@@ -2084,8 +1964,6 @@ public final class Bes2Uds {
          name$iv = "energyInSportOrEMtbMode";
          address$iv = 581;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInSportOrEMtbMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$17(), 0, 32, null
          );
@@ -2094,8 +1972,6 @@ public final class Bes2Uds {
          name$iv = "energyInTourMode";
          address$iv = 580;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInTourMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$18(), 0, 32, null
          );
@@ -2104,8 +1980,6 @@ public final class Bes2Uds {
          name$iv = "energyInEcoMode";
          address$iv = 579;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInEcoMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$19(), 0, 32, null
          );
@@ -2114,8 +1988,6 @@ public final class Bes2Uds {
          name$iv = "energyInUdam1";
          address$iv = 584;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInUdam1 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$20(), 0, 32, null
          );
@@ -2124,8 +1996,6 @@ public final class Bes2Uds {
          name$iv = "energyInUdam2";
          address$iv = 585;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInUdam2 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$21(), 0, 32, null
          );
@@ -2134,8 +2004,6 @@ public final class Bes2Uds {
          name$iv = "energyInUdam3";
          address$iv = 586;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInUdam3 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$22(), 0, 32, null
          );
@@ -2144,8 +2012,6 @@ public final class Bes2Uds {
          name$iv = "energyInUdam4";
          address$iv = 587;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U32, 36);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          energyInUdam4 = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$23(), 0, 32, null
          );
@@ -2156,7 +2022,6 @@ public final class Bes2Uds {
          byte[] var244 = var243;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
          Bes2UdsDataType var386 = Bes2UdsDataType.Void.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          int $i$f$jacksonTypeRefx = 0;
          TypeReference var10006 = new Bes2Uds$BDU$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
@@ -2177,8 +2042,6 @@ public final class Bes2Uds {
          name$iv = "manufacturingDate";
          address$iv = 332;
          type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          manufacturingDate = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$24(), 0, 32, null
          );
@@ -2187,8 +2050,6 @@ public final class Bes2Uds {
          name$iv = "partNumber";
          address$iv = 330;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          partNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$25(), 0, 32, null
          );
@@ -2197,8 +2058,6 @@ public final class Bes2Uds {
          name$iv = "partNumber_12Digits";
          address$iv = -8574;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          partNumber_12Digits = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$26(), 0, 32, null
          );
@@ -2207,8 +2066,6 @@ public final class Bes2Uds {
          name$iv = "componentType";
          address$iv = 329;
          type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          componentType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$27(), 0, 32, null
          );
@@ -2217,8 +2074,6 @@ public final class Bes2Uds {
          name$iv = "serialNumber";
          address$iv = 331;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$28(), 0, 32, null
          );
@@ -2227,8 +2082,6 @@ public final class Bes2Uds {
          name$iv = "serialNumberLabel";
          address$iv = 336;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          serialNumberLabel = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$29(), 0, 32, null
          );
@@ -2237,8 +2090,6 @@ public final class Bes2Uds {
          name$iv = "hardwareVersion";
          address$iv = 260;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$30(), 0, 32, null
          );
@@ -2247,8 +2098,6 @@ public final class Bes2Uds {
          name$iv = "softwareVersion";
          address$iv = 259;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$31(), 0, 32, null
          );
@@ -2257,8 +2106,6 @@ public final class Bes2Uds {
          name$iv = "productLine";
          address$iv = 344;
          type$iv = Bes2UdsDataType.DuProductLine.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          productLine = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$32(), 0, 32, null
          );
@@ -2267,8 +2114,6 @@ public final class Bes2Uds {
          name$iv = "disablerFunction";
          address$iv = 557;
          type$iv = Bes2UdsDataType.BduLockStatus.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          disablerFunction = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$33(), 0, 32, null
          );
@@ -2277,8 +2122,6 @@ public final class Bes2Uds {
          name$iv = "recoveryIdentifier";
          address$iv = 555;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          recoveryIdentifier = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$34(), 0, 32, null
          );
@@ -2287,8 +2130,6 @@ public final class Bes2Uds {
          name$iv = "autoGearEnable";
          address$iv = 532;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          autoGearEnable = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$35(), 0, 32, null
          );
@@ -2297,8 +2138,6 @@ public final class Bes2Uds {
          name$iv = "autoDownShiftActive";
          address$iv = 588;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          autoDownShiftActive = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$36(), 0, 32, null
          );
@@ -2307,8 +2146,6 @@ public final class Bes2Uds {
          name$iv = "defaultStartGear";
          address$iv = 549;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          defaultStartGear = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$37(), 0, 32, null
          );
@@ -2317,8 +2154,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxHardwareVersion";
          address$iv = 536;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxHardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$38(), 0, 32, null
          );
@@ -2327,8 +2162,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxProductId";
          address$iv = 537;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxProductId = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$39(), 0, 32, null
          );
@@ -2337,8 +2170,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxSerialNumber";
          address$iv = 544;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxSerialNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$40(), 0, 32, null
          );
@@ -2347,8 +2178,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxSoftwareVersion";
          address$iv = 545;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxSoftwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$41(), 0, 32, null
          );
@@ -2357,8 +2186,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxVendorId";
          address$iv = 548;
          type$iv = Bes2UdsDataType.VendorId.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxVendorId = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$42(), 0, 32, null
          );
@@ -2367,8 +2194,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxType";
          address$iv = 546;
          type$iv = Bes2UdsDataType.GearboxType.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$43(), 0, 32, null
          );
@@ -2377,8 +2202,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxNumberOfGears";
          address$iv = 547;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxNumberOfGears = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$44(), 0, 32, null
          );
@@ -2387,8 +2210,6 @@ public final class Bes2Uds {
          name$iv = "gearBoxPropertiesReceived";
          address$iv = 280;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          gearBoxPropertiesReceived = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$45(), 0, 32, null
          );
@@ -2397,8 +2218,6 @@ public final class Bes2Uds {
          name$iv = "applicationIdOem";
          address$iv = 384;
          type$iv = new Bes2UdsDataType.UdsString(11);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          applicationIdOem = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
@@ -2414,8 +2233,6 @@ public final class Bes2Uds {
          name$iv = "applicationIdIbd";
          address$iv = 395;
          type$iv = new Bes2UdsDataType.UdsString(11);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          applicationIdIbd = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
@@ -2431,8 +2248,6 @@ public final class Bes2Uds {
          name$iv = "oemManufactureDate";
          address$iv = 386;
          type$iv = Bes2UdsDataType.ManufactureDate.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          oemManufactureDate = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$46(), 0, 32, null
          );
@@ -2441,8 +2256,6 @@ public final class Bes2Uds {
          name$iv = "oemManufactureLocation";
          address$iv = 389;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          oemManufactureLocation = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$47(), 0, 32, null
          );
@@ -2451,8 +2264,6 @@ public final class Bes2Uds {
          name$iv = "oemBikeId";
          address$iv = 385;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          oemBikeId = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$48(), 0, 32, null
          );
@@ -2461,8 +2272,6 @@ public final class Bes2Uds {
          name$iv = "batteryLockNumber";
          address$iv = 535;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          batteryLockNumber = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$49(), 0, 32, null
          );
@@ -2471,8 +2280,6 @@ public final class Bes2Uds {
          name$iv = "maxGearRatio";
          address$iv = 371;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U16, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          maxGearRatio = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$50(), 0, 32, null
          );
@@ -2481,8 +2288,6 @@ public final class Bes2Uds {
          name$iv = "minGearRatio";
          address$iv = 372;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.U16, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          minGearRatio = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$51(), 0, 32, null
          );
@@ -2491,8 +2296,6 @@ public final class Bes2Uds {
          name$iv = "rearWheelCircumference";
          address$iv = 370;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          rearWheelCircumference = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$52(), 0, 32, null
          );
@@ -2501,8 +2304,6 @@ public final class Bes2Uds {
          name$iv = "rearWheelCircumferenceWithChecksum";
          address$iv = 4466;
          type$iv = Bes2UdsDataType.BduRearWheelCircumference.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          rearWheelCircumferenceWithChecksum = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$53(), 0, 32, null
          );
@@ -2511,8 +2312,6 @@ public final class Bes2Uds {
          name$iv = "rearWheelCircumferenceCorrection";
          address$iv = 368;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          rearWheelCircumferenceCorrection = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$54(), 0, 32, null
          );
@@ -2521,8 +2320,6 @@ public final class Bes2Uds {
          name$iv = "lightSupported";
          address$iv = 275;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          lightSupported = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$55(), 0, 32, null
          );
@@ -2531,8 +2328,6 @@ public final class Bes2Uds {
          name$iv = "lightOutput";
          address$iv = 769;
          type$iv = Bes2UdsDataType.BduLightPower.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          lightOutput = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$56(), 0, 32, null
          );
@@ -2541,8 +2336,6 @@ public final class Bes2Uds {
          name$iv = "lightPower";
          address$iv = 640;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 10);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          lightPower = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$57(), 0, 32, null
          );
@@ -2551,8 +2344,6 @@ public final class Bes2Uds {
          name$iv = "lightConfigurable";
          address$iv = 534;
          type$iv = Bes2UdsDataType.BduLightConfigurable.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          lightConfigurable = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$58(), 0, 32, null
          );
@@ -2561,8 +2352,6 @@ public final class Bes2Uds {
          name$iv = "lightSwitching";
          address$iv = 529;
          type$iv = Bes2UdsDataType.BduBikeLightSwitching.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          lightSwitching = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$59(), 0, 32, null
          );
@@ -2571,8 +2360,6 @@ public final class Bes2Uds {
          name$iv = "absVariant";
          address$iv = 613;
          type$iv = Bes2UdsDataType.BduAbsVariant.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          absVariant = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$60(), 0, 32, null
          );
@@ -2581,8 +2368,6 @@ public final class Bes2Uds {
          name$iv = "hppEnabled";
          address$iv = 424;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          hppEnabled = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$61(), 0, 32, null
          );
@@ -2591,8 +2376,6 @@ public final class Bes2Uds {
          name$iv = "walkAssistEnabled";
          address$iv = 293;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          walkAssistEnabled = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$62(), 0, 32, null
          );
@@ -2601,8 +2384,6 @@ public final class Bes2Uds {
          name$iv = "driveOffEnabled";
          address$iv = 335;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          driveOffEnabled = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$63(), 0, 32, null
          );
@@ -2611,8 +2392,6 @@ public final class Bes2Uds {
          name$iv = "bikeType";
          address$iv = 343;
          type$iv = Bes2UdsDataType.BduBikeType.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          bikeType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$64(), 0, 32, null
          );
@@ -2621,8 +2400,6 @@ public final class Bes2Uds {
          name$iv = "maxSpeedForAssistance";
          address$iv = 528;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          maxSpeedForAssistance = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$65(), 0, 32, null
          );
@@ -2631,8 +2408,6 @@ public final class Bes2Uds {
          name$iv = "modelYear";
          address$iv = 345;
          type$iv = Bes2UdsDataType.BduModelYear.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          modelYear = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv, address$iv, type$iv, new Bes2Uds$BDU$special$$inlined$ReadableDp$DZ5xr6s$66(), 0, 32, null
          );
@@ -2641,8 +2416,6 @@ public final class Bes2Uds {
          name$iv = "eepromProductLine";
          address$iv = 392;
          type$iv = Bes2UdsDataType.DuProductLine.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          eepromProductLine = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
@@ -2657,8 +2430,6 @@ public final class Bes2Uds {
          name$iv = "eepromApplicationId";
          address$iv = 392;
          type$iv = new Bes2UdsDataType.UdsString(null, 1, null);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          eepromApplicationId = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
@@ -2673,8 +2444,6 @@ public final class Bes2Uds {
          name$iv = "eepromBikeType";
          address$iv = 392;
          type$iv = Bes2UdsDataType.BduBikeType.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          eepromBikeType = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
@@ -2917,8 +2686,6 @@ public final class Bes2Uds {
          String name$iv = "onBoardCondition";
          short address$iv = 625;
          Bes2UdsDataType type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
-         int $i$f$ReadableDp$DZ5xr6s = 0;
-         int $i$f$jacksonTypeRef = 0;
          onBoardCondition = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$1(), 0, 32, null
          );
@@ -2929,7 +2696,6 @@ public final class Bes2Uds {
          byte[] var63 = var62;
          type$iv = Bes2UdsDataType.BaudRate.INSTANCE;
          Bes2UdsDataType var100 = Bes2UdsDataType.BaudRate.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          int $i$f$jacksonTypeRefx = 0;
          TypeReference var10006 = new Bes2Uds$BUI$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
@@ -2941,8 +2707,6 @@ public final class Bes2Uds {
          name$iv = "distanceUnit2xx";
          address$iv = 587;
          type$iv = Bes2UdsDataType.BuiDistanceUnit.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceUnit2xx = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$1(), 0, 32, null
          );
@@ -2951,8 +2715,6 @@ public final class Bes2Uds {
          name$iv = "distanceUnit3xx";
          address$iv = 595;
          type$iv = Bes2UdsDataType.BuiDistanceUnit.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          distanceUnit3xx = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$2(), 0, 32, null
          );
@@ -2961,8 +2723,6 @@ public final class Bes2Uds {
          name$iv = "language2xx";
          address$iv = 586;
          type$iv = Bes2UdsDataType.BuiLanguage.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          language2xx = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$3(), 0, 32, null
          );
@@ -2971,8 +2731,6 @@ public final class Bes2Uds {
          name$iv = "language3xx";
          address$iv = 594;
          type$iv = Bes2UdsDataType.BuiLanguage.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          language3xx = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$4(), 0, 32, null
          );
@@ -2981,8 +2739,6 @@ public final class Bes2Uds {
          name$iv = "dateTime";
          address$iv = 570;
          type$iv = Bes2UdsDataType.BuiDateTime.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          dateTime = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$2(), 0, 32, null
          );
@@ -2991,8 +2747,6 @@ public final class Bes2Uds {
          name$iv = "dateDisplayMode";
          address$iv = 580;
          type$iv = Bes2UdsDataType.BuiDateDisplayMode.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          dateDisplayMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$3(), 0, 32, null
          );
@@ -3001,8 +2755,6 @@ public final class Bes2Uds {
          name$iv = "timeDisplayMode";
          address$iv = 579;
          type$iv = Bes2UdsDataType.BuiTimeDisplayMode.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          timeDisplayMode = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
          );
@@ -3011,8 +2763,6 @@ public final class Bes2Uds {
          name$iv = "purionBatteryChargeState";
          address$iv = 632;
          type$iv = Bes2UdsDataType.BuiPurionBatteryChargeState.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          purionBatteryChargeState = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, address$iv, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
          );
@@ -3021,8 +2771,6 @@ public final class Bes2Uds {
          name$iv = "nyonBatteryChargeValue";
          short var72 = 4;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          nyonBatteryChargeValue = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
@@ -3031,8 +2779,6 @@ public final class Bes2Uds {
          name$iv = "batteryFblPingCounter";
          var72 = 624;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          batteryFblPingCounter = new Bes2UdsDataPoint.ReadableWritableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$5(), 0, 32, null
          );
@@ -3041,8 +2787,6 @@ public final class Bes2Uds {
          name$iv = "frontendSoftwareVersion";
          var72 = 1540;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          frontendSoftwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
@@ -3051,8 +2795,6 @@ public final class Bes2Uds {
          name$iv = "mapSoftwareVersion";
          var72 = 1539;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          mapSoftwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
@@ -3061,8 +2803,6 @@ public final class Bes2Uds {
          name$iv = "tripTime";
          var72 = 577;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          tripTime = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
@@ -3071,8 +2811,6 @@ public final class Bes2Uds {
          name$iv = "tripDistance";
          var72 = 582;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I32, 1000);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          tripDistance = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
@@ -3081,8 +2819,6 @@ public final class Bes2Uds {
          name$iv = "maxSpeed";
          var72 = 581;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          maxSpeed = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
@@ -3091,8 +2827,6 @@ public final class Bes2Uds {
          name$iv = "bui330FlashState";
          var72 = 1545;
          type$iv = Bes2UdsDataType.Bui330FlashState.INSTANCE;
-         $i$f$ReadableDp$DZ5xr6s = 0;
-         $i$f$jacksonTypeRef = 0;
          bui330FlashState = new Bes2UdsDataPoint.ReadableDp<>(
             name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
@@ -3103,7 +2837,6 @@ public final class Bes2Uds {
          byte[] var81 = var80;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
          Bes2UdsDataType var117 = Bes2UdsDataType.Void.INSTANCE;
-         $i$f$jacksonTypeRef = 0;
          $i$f$jacksonTypeRefx = 0;
          var10006 = new Bes2Uds$BUI$special$$inlined$CallableDp$3();
          $i$f$jacksonTypeRefx = 0;

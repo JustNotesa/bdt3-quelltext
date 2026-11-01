@@ -57,7 +57,6 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$2
                Object it = this.L$1;
                var5 = $this$transformLatest;
                SecurityModuleModule itx = (SecurityModuleModule)it;
-               int $i$a$$flatMapLatest$SecurityModuleServiceImpl$doInit$5 = 0;
                if (itx != null) {
                   var8 = itx.getSerialNumber();
                   if (var8 != null) {

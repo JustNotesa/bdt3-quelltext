@@ -57,7 +57,6 @@ public final class SystemDetailsSourceBes2$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             boolean enabled = (Boolean)it;
-            int $i$a$$flatMapLatest$SystemDetailsSourceBes2$udams$1 = 0;
             Flow var10000;
             if (enabled) {
                Flow[] flows$iv = new Flow[]{
@@ -67,8 +66,6 @@ public final class SystemDetailsSourceBes2$special$$inlined$flatMapLatest$1
                   SystemDetailsSourceBes2.access$getUdam4$p(this.this$0)
                };
                flows$iv = flows$iv;
-               int $i$f$combine = 0;
-               int $i$f$unsafeFlow = 0;
                var10000 = new SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1(flows$iv);
             } else {
                var10000 = FlowKt.flowOf(CollectionsKt.emptyList());

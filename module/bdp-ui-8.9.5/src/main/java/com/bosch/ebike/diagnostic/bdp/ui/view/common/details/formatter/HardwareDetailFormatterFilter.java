@@ -124,7 +124,6 @@ public final class HardwareDetailFormatterFilter {
          if (var5.hasNext()) {
             Object var6 = var5.next();
             DiagnosticDetail it = (DiagnosticDetail)var6;
-            int $i$a$$find$HardwareDetailFormatterFilter$applyAbsHoseFilter$absCalibrationType$1 = 0;
             if (!Intrinsics.areEqual(it.getDetail(), AbsCalibrationType.INSTANCE)) {
                continue;
             }
@@ -164,7 +163,6 @@ public final class HardwareDetailFormatterFilter {
          if (var6.hasNext()) {
             Object var7 = var6.next();
             DiagnosticDetail it = (DiagnosticDetail)var7;
-            int $i$a$$find$HardwareDetailFormatterFilter$applyBduLockFilter$featureProperties$1 = 0;
             if (!Intrinsics.areEqual(it.getDetail(), BduFeaturePropertiesRelease1.INSTANCE)) {
                continue;
             }
@@ -194,7 +192,6 @@ public final class HardwareDetailFormatterFilter {
          if (var6.hasNext()) {
             Object var7 = var6.next();
             DiagnosticDetail it = (DiagnosticDetail)var7;
-            int $i$a$$find$HardwareDetailFormatterFilter$applyBrcLockFilter$featureProperties$1 = 0;
             if (!Intrinsics.areEqual(it.getDetail(), BrcFeaturePropertiesRelease2.INSTANCE)) {
                continue;
             }
@@ -229,7 +226,6 @@ public final class HardwareDetailFormatterFilter {
          if (var6.hasNext()) {
             Object var7 = var6.next();
             DiagnosticDetail it = (DiagnosticDetail)var7;
-            int $i$a$$find$HardwareDetailFormatterFilter$applyLightAvailableFilterOld$lightAvailable$1 = 0;
             if (!Intrinsics.areEqual(it.getDetail(), BikeLightAvailable.INSTANCE)) {
                continue;
             }

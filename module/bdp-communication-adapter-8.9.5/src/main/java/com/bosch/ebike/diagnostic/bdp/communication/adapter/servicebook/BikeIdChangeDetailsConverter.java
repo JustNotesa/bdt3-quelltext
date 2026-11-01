@@ -139,7 +139,6 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
 
    private final TYPE_VARIANT fromObcTypeVariantBrc(ServiceBookTypeVariantBrc typeVariant) {
       Iterable $this$firstOrNull$iv = this.bdpTypeVariantToObcTypeVariantBrc.entrySet();
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -147,7 +146,6 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$$firstOrNull$BikeIdChangeDetailsConverter$fromObcTypeVariantBrc$1 = 0;
             if (it.getValue() != typeVariant) {
                continue;
             }

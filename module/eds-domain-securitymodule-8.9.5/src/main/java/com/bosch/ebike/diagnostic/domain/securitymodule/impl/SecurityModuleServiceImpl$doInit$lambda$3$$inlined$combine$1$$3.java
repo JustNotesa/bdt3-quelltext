@@ -54,7 +54,6 @@ public final class SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
-            int $i$a$$combine$SecurityModuleServiceImpl$doInit$1$1 = 0;
             Iterable var7 = this.$securityModuleModules$inlined;
             Iterator var8 = var7.iterator();
 
@@ -67,7 +66,6 @@ public final class SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$
 
                Object var9 = var8.next();
                SecurityModuleModule itx = (SecurityModuleModule)var9;
-               int $i$a$$find$SecurityModuleServiceImpl$doInit$1$1$1 = 0;
                if (itx.isAvailable().getValue()) {
                   var10000 = var9;
                   break;

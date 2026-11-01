@@ -60,7 +60,6 @@ public final class DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLa
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             ((Boolean)it).booleanValue();
-            int $i$a$$flatMapLatest$DiagnosticDetailsSourceBes2$getDetailsFlow$2 = 0;
             Flow var10001 = FlowKt.flowOf(DiagnosticDetailsSourceBes2.access$getDetails(this.this$0, this.$base$inlined));
             Continuation var10002 = this;
             this.label = 1;

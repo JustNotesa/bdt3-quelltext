@@ -225,15 +225,12 @@ public final class ServiceBookService {
             Map var4 = this.unsavedEntriesMap;
             UUID var5 = ((BikeIdChanged)bikeSession).getBikeId();
             Iterable $this$map$iv = unconvertedUnsavedEntries;
-            int $i$f$map = 0;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                ServiceBookEntry it = (ServiceBookEntry)item$iv$iv;
                Collection var16 = destination$iv$iv;
-               int $i$a$$map$ServiceBookService$updateBikeSession$1 = 0;
                var16.add(Companion.adaptBikeId(it, ((BikeIdChanged)bikeSession).getBikeId()));
             }
 
@@ -321,10 +318,8 @@ public final class ServiceBookService {
          Intrinsics.checkNotNullExpressionValue(var12, "entrySystemIdResult.right");
          UUID entrySystemId = (UUID)var12;
          Map $this$getOrPut$iv = this.unsavedEntriesMap;
-         int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(entrySystemId);
          if (value$iv == null) {
-            int $i$a$$getOrPut$ServiceBookService$addOrReplaceUnsavedEntry$unsavedEntries$1 = 0;
             Object answer$iv = new ArrayList();
             $this$getOrPut$iv.put(entrySystemId, answer$iv);
             var12 = answer$iv;

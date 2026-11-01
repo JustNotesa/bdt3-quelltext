@@ -342,7 +342,6 @@ public final class ExternalFileApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findExternalFileRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$ExternalFileApi$findExternalFileRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findExternalFileRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -441,7 +440,6 @@ public final class ExternalFileApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getExternalFileByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$ExternalFileApi$getExternalFileByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getExternalFileByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

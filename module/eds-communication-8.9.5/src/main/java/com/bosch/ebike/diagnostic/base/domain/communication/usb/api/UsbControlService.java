@@ -52,10 +52,10 @@ public interface UsbControlService extends IService {
    WinUsb getUsbHardwareInterface();
 
    @NotNull
-   Either<ErrorResult, Stream<String>> getUsbSerialNumbers(short var1, short var2);
+   Either<ErrorResult, Stream<String>> getUsbSerialNumbers(short vid, short pid);
 
    @NotNull
-   Either<ErrorResult, Stream<UsbDevice>> getUsbDevices(@NotNull UsbDevice.DeviceType var1);
+   Either<ErrorResult, Stream<UsbDevice>> getUsbDevices(@NotNull UsbDevice.DeviceType deviceType);
 
    @NotNull
    SharedFlow<UsbEventData> getUsbEvent();

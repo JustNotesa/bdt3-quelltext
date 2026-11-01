@@ -267,14 +267,12 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
    private final void updateConnectedAdapters(EConnectedState connectedState, Bes3ComponentAdapter adapter) {
       MutableStateFlow $this$update$iv = this._connectedMessageBusComponents;
-      int $i$f$update = 0;
 
       Object prevValue$iv;
       Object nextValue$iv;
       do {
          prevValue$iv = $this$update$iv.getValue();
          List it = (List)prevValue$iv;
-         int $i$a$$update$Bes3BikeAdapterImpl$updateConnectedAdapters$1 = 0;
          nextValue$iv = connectedState.getConnected() && !it.contains(adapter)
             ? CollectionsKt.plus(it, adapter)
             : (!connectedState.getConnected() ? CollectionsKt.minus(it, adapter) : it);
@@ -306,13 +304,10 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
             ResultKt.throwOnFailure($result);
             this.currentUseCase = useCase;
             Iterable $this$forEach$iv = this.adapters;
-            int $i$f$forEach = 0;
             var5 = $this$forEach$iv.iterator();
             break;
          }
          case 1: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$Bes3BikeAdapterImpl$setMainUseCase$2 = 0;
             var5 = (Iterator)$continuation.L$1;
             useCase = (MainUseCase)$continuation.L$0;
             ResultKt.throwOnFailure($result);
@@ -325,7 +320,6 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       while (var5.hasNext()) {
          Object element$iv = var5.next();
          Bes3ComponentAdapterImpl it = (Bes3ComponentAdapterImpl)element$iv;
-         int $i$a$$forEach$Bes3BikeAdapterImpl$setMainUseCase$2 = 0;
          $continuation.L$0 = useCase;
          $continuation.L$1 = var5;
          $continuation.label = 1;

@@ -52,53 +52,49 @@ public final class SequenceNumberStore {
    public static final int maxSequence = 15;
 
    @Nullable
-   public final Object getFreeSequenceNumber(@NotNull Address address, @NotNull Continuation<? super Integer> var2) {
+   public final Object getFreeSequenceNumber(@NotNull Address address, @NotNull Continuation<? super Integer> $completion) {
       SequenceNumberStore.getFreeSequenceNumber$1 $continuation;
       label43: {
-         if (var2 instanceof SequenceNumberStore.getFreeSequenceNumber$1) {
-            $continuation = (SequenceNumberStore.getFreeSequenceNumber$1)var2;
+         if ($completion instanceof SequenceNumberStore.getFreeSequenceNumber$1) {
+            $continuation = (SequenceNumberStore.getFreeSequenceNumber$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label43;
             }
          }
 
-         $continuation = new SequenceNumberStore.getFreeSequenceNumber$1(this, var2);
+         $continuation = new SequenceNumberStore.getFreeSequenceNumber$1(this, $completion);
       }
 
-      Object var10;
-      Object var14;
+      Object suspended;
+      Object channel;
       label46: {
          Object $result = $continuation.result;
-         var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ConcurrentMap $this$getOrPut$iv;
          switch ($continuation.label) {
             case 0: {
                ResultKt.throwOnFailure($result);
                $this$getOrPut$iv = this.store;
-               int $i$f$getOrPut = 0;
-               var14 = (Channel)$this$getOrPut$iv.get(address);
-               if (var14 != null) {
+               channel = (Channel)$this$getOrPut$iv.get(address);
+               if (channel != null) {
                   break label46;
                }
 
-               int $i$a$$getOrPut$SequenceNumberStore$getFreeSequenceNumber$2 = 0;
                $continuation.L$0 = address;
                $continuation.L$1 = $this$getOrPut$iv;
                $continuation.label = 1;
-               var14 = this.newChannel($continuation);
-               if (var14 == var10) {
-                  return var10;
+               channel = this.newChannel($continuation);
+               if (channel == suspended) {
+                  return suspended;
                }
                break;
             }
             case 1: {
-               int $i$f$getOrPut = 0;
-               int $i$a$$getOrPut$SequenceNumberStore$getFreeSequenceNumber$2 = 0;
                $this$getOrPut$iv = (ConcurrentMap)$continuation.L$1;
                address = (Address)$continuation.L$0;
                ResultKt.throwOnFailure($result);
-               var14 = $result;
+               channel = $result;
                break;
             }
             case 2:
@@ -108,74 +104,71 @@ public final class SequenceNumberStore {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Object default$iv = (Channel)var14;
-         int $i$a$$let$MapsKt__MapsJVMKt$getOrPut$1$iv = 0;
-         var14 = (Channel)$this$getOrPut$iv.putIfAbsent(address, default$iv);
-         if (var14 == null) {
-            var14 = (Channel)default$iv;
+         Object default$iv = (Channel)channel;
+         channel = (Channel)$this$getOrPut$iv.putIfAbsent(address, default$iv);
+         if (channel == null) {
+            channel = (Channel)default$iv;
          }
       }
 
-      var14 = var14;
+      channel = channel;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var10000 = ((Channel)var14).receive($continuation);
-      return var10000 == var10 ? var10 : var10000;
+      Object sequenceNumber = ((Channel)channel).receive($continuation);
+      return sequenceNumber == suspended ? suspended : sequenceNumber;
    }
 
    @Nullable
    public final Object releaseSequenceNumber(@NotNull Address address, int sequenceNumber, @NotNull Continuation<? super Unit> $completion) {
-      Channel var10000 = this.store.get(address);
-      Unit var5;
-      if (var10000 != null) {
-         Object var4 = var10000.send(Boxing.boxInt(sequenceNumber), $completion);
-         if (var4 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-            return var4;
+      Channel channel = this.store.get(address);
+      Unit result;
+      if (channel != null) {
+         Object sendResult = channel.send(Boxing.boxInt(sequenceNumber), $completion);
+         if (sendResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            return sendResult;
          }
 
-         var5 = Unit.INSTANCE;
+         result = Unit.INSTANCE;
       } else {
-         var5 = null;
+         result = null;
       }
 
-      return var5;
+      return result;
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object newChannel(Continuation<? super Channel<Integer>> var1) {
+   private final Object newChannel(Continuation<? super Channel<Integer>> $completion) {
       SequenceNumberStore.newChannel$1 $continuation;
       label33: {
-         if (var1 instanceof SequenceNumberStore.newChannel$1) {
-            $continuation = (SequenceNumberStore.newChannel$1)var1;
+         if ($completion instanceof SequenceNumberStore.newChannel$1) {
+            $continuation = (SequenceNumberStore.newChannel$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new SequenceNumberStore.newChannel$1(this, var1);
+         $continuation = new SequenceNumberStore.newChannel$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Channel var2;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Channel channel;
       Channel $this$newChannel_u24lambda_u241;
       int x;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
-            var2 = KotlinBruecke.ChannelKt_Channel$default(16, null, null, 6, null);
-            $this$newChannel_u24lambda_u241 = var2;
-            int $i$a$$apply$SequenceNumberStore$newChannel$2 = 0;
+            channel = KotlinBruecke.ChannelKt_Channel$default(16, null, null, 6, null);
+            $this$newChannel_u24lambda_u241 = channel;
             x = 0;
             break;
          }
          case 1: {
-            int $i$a$$apply$SequenceNumberStore$newChannel$2 = 0;
             x = $continuation.I$0;
             $this$newChannel_u24lambda_u241 = (Channel)$continuation.L$1;
-            var2 = (Channel)$continuation.L$0;
+            channel = (Channel)$continuation.L$0;
             ResultKt.throwOnFailure($result);
             x++;
             break;
@@ -185,19 +178,19 @@ public final class SequenceNumberStore {
       }
 
       while (x < 16) {
-         Integer var10001 = Boxing.boxInt(x);
-         $continuation.L$0 = var2;
+         Integer boxedSequenceNumber = Boxing.boxInt(x);
+         $continuation.L$0 = channel;
          $continuation.L$1 = $this$newChannel_u24lambda_u241;
          $continuation.I$0 = x;
          $continuation.label = 1;
-         if ($this$newChannel_u24lambda_u241.send(var10001, $continuation) == var8) {
-            return var8;
+         if ($this$newChannel_u24lambda_u241.send(boxedSequenceNumber, $continuation) == suspended) {
+            return suspended;
          }
 
          x++;
       }
 
-      return var2;
+      return channel;
    }
 
    public static final Object access$newChannel(SequenceNumberStore $this, Continuation $completion) {

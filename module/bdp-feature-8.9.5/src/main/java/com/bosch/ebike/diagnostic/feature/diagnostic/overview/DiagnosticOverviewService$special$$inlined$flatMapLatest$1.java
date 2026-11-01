@@ -60,7 +60,6 @@ public final class DiagnosticOverviewService$special$$inlined$flatMapLatest$1
                Object it = this.L$1;
                var5 = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               int $i$a$$flatMapLatest$DiagnosticOverviewService$configuredComponents$1 = 0;
                DiagnosticOverviewSource var10000 = DiagnosticOverviewService.access$getImpl(this.this$0, itx);
                if (var10000 != null) {
                   var8 = var10000.getConfiguredComponents();

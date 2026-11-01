@@ -247,15 +247,11 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                this.settings.get(Setting.Bes2ConnectRetryLimit).intValue()
             );
             Object initial$iv = Either.left(new ErrorResult());
-            int $i$f$fold = 0;
             accumulator$iv = initial$iv;
             var7 = $this$fold$iv.iterator();
             break;
          }
          case 1: {
-            int $i$f$fold = 0;
-            int $i$a$$fold$Bes2BikeAdapterImpl$tryConnect$3 = 0;
-            int $i$a$$let$Bes2BikeAdapterImpl$tryConnect$3$1 = 0;
             Either it = (Either)$continuation.L$2;
             var7 = (Iterator)$continuation.L$1;
 
@@ -271,9 +267,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          Object element$iv = var7.next();
          Supplier connectAction = (Supplier)element$iv;
          Either r1 = (Either)accumulator$iv;
-         int $i$a$$fold$Bes2BikeAdapterImpl$tryConnect$3 = 0;
          Either it = r1.orElseTry(connectAction);
-         int $i$a$$let$Bes2BikeAdapterImpl$tryConnect$3$1 = 0;
          if (it.isLeft()) {
             long var10000 = this.settings.get(Setting.Bes2ConnectRetryDelayMs).longValue();
             $continuation.L$0 = this;
@@ -967,27 +961,23 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                if (it.getConnected()) {
                   MutableStateFlow $this$update$iv = Bes2BikeAdapterImpl.access$get_connectedCanComponents$p(this.this$0);
                   Bes2UdsComponent var4 = this.$udsComponent;
-                  int $i$f$update = 0;
 
                   Object prevValue$iv;
                   Object nextValue$iv;
                   do {
                      prevValue$iv = $this$update$iv.getValue();
                      nextValue$iv = (Set)prevValue$iv;
-                     int $i$a$$update$Bes2BikeAdapterImpl$subscribeConnected$1$1 = 0;
                      nextValue$iv = SetsKt.plus((Set<? extends Bes2UdsComponent>)nextValue$iv, var4);
                   } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
                } else {
                   MutableStateFlow var9 = Bes2BikeAdapterImpl.access$get_connectedCanComponents$p(this.this$0);
                   Bes2UdsComponent var10 = this.$udsComponent;
-                  int $i$f$update = 0;
 
                   Object prevValue$iv;
                   Object nextValue$iv;
                   do {
                      prevValue$iv = var9.getValue();
                      nextValue$iv = (Set)prevValue$iv;
-                     int $i$a$$update$Bes2BikeAdapterImpl$subscribeConnected$1$2 = 0;
                      nextValue$iv = SetsKt.minus((Set<? extends Bes2UdsComponent>)nextValue$iv, var10);
                   } while (!var9.compareAndSet(prevValue$iv, nextValue$iv));
                }

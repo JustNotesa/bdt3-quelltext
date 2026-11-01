@@ -43,7 +43,6 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$i
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      int $i$a$$unsafeFlow$FlowKt__ZipKt$combine$6 = 0;
       Object var10000 = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,

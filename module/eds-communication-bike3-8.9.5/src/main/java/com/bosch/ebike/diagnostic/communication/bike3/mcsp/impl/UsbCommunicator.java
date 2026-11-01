@@ -12,9 +12,9 @@ public interface UsbCommunicator extends Initializable {
 
    UsbCommunicationState getState();
 
-   void usbEventHandler(UsbEventData var1);
+   void usbEventHandler(UsbEventData usbEventData);
 
    interface Factory {
-      UsbCommunicator get(McspLayer var1, WinUsb var2);
+      UsbCommunicator get(McspLayer layer, WinUsb usbInstance);
    }
 }

@@ -155,13 +155,13 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.DriveUnit.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.RemoteControl.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryOne.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryTwo.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.Mocked.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.DriveUnit.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.RemoteControl.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryOne.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.BatteryTwo.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.bike3.messagebus.api.MessageBusSchedulerComponent.Mocked.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -208,12 +208,11 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    @Inject
    private MessageBusSchedulerServiceImpl(@Named("UsbGateway") IService usbGateway) {
       super(CollectionsKt.listOf(usbGateway));
-      MessageBusSchedulerServiceImpl.Companion.ComponentState var2 = new MessageBusSchedulerServiceImpl.Companion.ComponentState();
-      MessageBusSchedulerServiceImpl.Companion.ComponentState it = var2;
-      MessageBusSchedulerServiceImpl var5 = this;
-      int $i$a$$also$MessageBusSchedulerServiceImpl$fallbackComponentState$1 = 0;
+      MessageBusSchedulerServiceImpl.Companion.ComponentState fallbackState = new MessageBusSchedulerServiceImpl.Companion.ComponentState();
+      MessageBusSchedulerServiceImpl.Companion.ComponentState it = fallbackState;
+      MessageBusSchedulerServiceImpl service = this;
       it.setRetryCount(16777215);
-      this.fallbackComponentState = var2;
+      this.fallbackComponentState = fallbackState;
       this.componentStates = new LinkedHashMap<>();
       this.maxRetriesPerComponent = Bes3CommunicationSetting.MaxRetryCountPerComponent.getDefaultValue().longValue();
       this.maxRetriesPerRequest = Bes3CommunicationSetting.MaxRetryCountPerRequest.getDefaultValue().longValue();
@@ -243,38 +242,38 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
 
    @Override
    protected void doInit() {
-      Settings var10000 = this.settings;
+      Settings settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0MaxRetryCountPerComponent = this.updateMaxRetryCountPerComponent; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$1(tmp0MaxRetryCountPerComponent, p0));
-      var10000 = this.settings;
+      settingsRef.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$1(tmp0MaxRetryCountPerComponent, p0));
+      settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0MaxRetryCountPerRequest = this.updateMaxRetryCountPerRequest; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$2(tmp0MaxRetryCountPerRequest, p0));
-      var10000 = this.settings;
+      settingsRef.readAndSubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$2(tmp0MaxRetryCountPerRequest, p0));
+      settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0BikeRpcTimeout = this.updateBikeRpcTimeout; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$3(tmp0BikeRpcTimeout, p0));
-      Settings var10001 = this.settings;
+      settingsRef.readAndSubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doInit$lambda$3(tmp0BikeRpcTimeout, p0));
+      Settings maxParallelSettingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10001 = null;
+         maxParallelSettingsRef = null;
       }
 
       this.maximumParallelRequests = KotlinBruecke.SemaphoreKt_Semaphore$default(
-         var10001.get(Bes3CommunicationSetting.MessageBusMaximumParallelRequests).intValue(), 0, 2, null
+         maxParallelSettingsRef.get(Bes3CommunicationSetting.MessageBusMaximumParallelRequests).intValue(), 0, 2, null
       );
       KotlinBruecke.BuildersKt_launch$default(this.getScope(), null, null, new MessageBusSchedulerServiceImpl.doInit$1(this, null), 3, null);
    }
@@ -282,30 +281,30 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    @Override
    public void doShutdown() {
       super.doShutdown();
-      Settings var10000 = this.settings;
+      Settings settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0MaxRetryCountPerComponent = this.updateMaxRetryCountPerComponent; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$4(tmp0MaxRetryCountPerComponent, p0));
-      var10000 = this.settings;
+      settingsRef.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerComponent, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$4(tmp0MaxRetryCountPerComponent, p0));
+      settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0MaxRetryCountPerRequest = this.updateMaxRetryCountPerRequest; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$5(tmp0MaxRetryCountPerRequest, p0));
-      var10000 = this.settings;
+      settingsRef.unsubscribe(Bes3CommunicationSetting.MaxRetryCountPerRequest, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$5(tmp0MaxRetryCountPerRequest, p0));
+      settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
       Function1 tmp0BikeRpcTimeout = this.updateBikeRpcTimeout; // im Original beim Erzeugen des Consumers eingefangen
-      var10000.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$6(tmp0BikeRpcTimeout, p0));
+      settingsRef.unsubscribe(Bes3CommunicationSetting.BikeRpcTimeout, p0 -> MessageBusSchedulerServiceImpl.doShutdown$lambda$6(tmp0BikeRpcTimeout, p0));
       KotlinBruecke.SendChannel_DefaultImpls_close$default(this.dataQueue, null, 1, null);
    }
 
@@ -318,27 +317,25 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    public Either<ErrorResult, Unit> receiveRequest(@NotNull Request<?> r) {
       Intrinsics.checkNotNullParameter(r, "r");
       AbstractService this_$iv = this;
-      int $i$f$safe = 0;
 
-      Either var5;
+      Either result;
       try {
-         int $i$a$$safe$MessageBusSchedulerServiceImpl$receiveRequest$1 = 0;
-         var5 = this.callReceiveRequest(r);
+         result = this.callReceiveRequest(r);
       } catch (InterruptedException e$iv) {
          Thread.currentThread().interrupt();
          String msg$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var10 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var5 = var10;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var5 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var5;
+      return result;
    }
 
    @NotNull
@@ -346,29 +343,25 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    public Either<ErrorResult, Unit> receiveRequest(@NotNull RequestSuspend<?> r) {
       Intrinsics.checkNotNullParameter(r, "r");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
-      Either var14;
+      Either result;
       try {
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$MessageBusSchedulerServiceImpl$receiveRequest$2 = 0;
-         var14 = this.doReceiveRequest(r);
+         result = this.doReceiveRequest(r);
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var22 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var22, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var14 = var22;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var14 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var14;
+      return result;
    }
 
    // REKONSTRUIERT aus Bytecode: Original-Exception-Tabelle
@@ -384,73 +377,68 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    //   [20,142) -> InterruptedException, [20,142) -> Throwable
    // (entspricht dem Original-Try-Body von receiveRequest(RequestSuspend))
    private Either doReceiveRequest(RequestSuspend<?> r) throws InterruptedException {
-      int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-      int $i$a$$safeWrap$MessageBusSchedulerServiceImpl$receiveRequest$2 = 0;
       if (r.getInForeground()) {
          MutableStateFlow<Integer> $this$update$iv = this._openRequests;
-         int $i$f$update = 0;
 
          Integer prevValue$iv;
          Integer nextValue$iv;
          do {
             prevValue$iv = $this$update$iv.getValue();
-            int $i$a$$update$MessageBusSchedulerServiceImpl$receiveRequest$2$1 = 0;
             nextValue$iv = ((Number)prevValue$iv).intValue() + 1;
          } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
       }
 
-      RequestSuspend var18 = r;
-      RequestSuspend var19 = var18;
-      MessageBusSchedulerServiceImpl var13 = this;
-      int $i$a$$also$MessageBusSchedulerServiceImpl$receiveRequest$2$2 = 0;
-      var19.setSequence(this.getComponentState(r.getDp()).getSequence());
-      var13.receiveInternalRequest(var18);
-      Either var23 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var23, "right(actual())");
-      return var23;
+      RequestSuspend request = r;
+      RequestSuspend sequencedRequest = request;
+      MessageBusSchedulerServiceImpl service = this;
+      sequencedRequest.setSequence(this.getComponentState(r.getDp()).getSequence());
+      service.receiveInternalRequest(request);
+      Either result = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(result, "right(actual())");
+      return result;
    }
 
-   private final <T> Object handleRequest(RequestSuspend<T> r, Continuation<? super Boolean> var2) {
+   private final <T> Object handleRequest(RequestSuspend<T> r, Continuation<? super Boolean> completion) {
       MessageBusSchedulerServiceImpl.handleRequest$1 $continuation;
       label62: {
-         if (var2 instanceof MessageBusSchedulerServiceImpl.handleRequest$1) {
-            $continuation = (MessageBusSchedulerServiceImpl.handleRequest$1)var2;
+         if (completion instanceof MessageBusSchedulerServiceImpl.handleRequest$1) {
+            $continuation = (MessageBusSchedulerServiceImpl.handleRequest$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label62;
             }
          }
 
-         $continuation = new MessageBusSchedulerServiceImpl.handleRequest$1(this, var2);
+         $continuation = new MessageBusSchedulerServiceImpl.handleRequest$1(this, completion);
       }
 
-      Object var7;
-      Object var10000;
+      Object coroutineSuspended;
+      Object dispatchResult;
       label51: {
          Object $result = $continuation.result;
-         var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                MessageBusSchedulerServiceImpl.Companion.ComponentState componentState = this.getComponentState(r.getDp());
                if (!componentState.getConnected() || r.getSequence() < componentState.getSequence()) {
-                  Function2 var11 = r.getWhenDone();
-                  Either var8 = Either.left(MessageBusSchedulerService.RetiredRequest.INSTANCE);
-                  Intrinsics.checkNotNullExpressionValue(var8, "left(MessageBusSchedulerService.RetiredRequest)");
+                  Function2 whenDone = r.getWhenDone();
+                  Either retiredResult = Either.left(MessageBusSchedulerService.RetiredRequest.INSTANCE);
+                  Intrinsics.checkNotNullExpressionValue(retiredResult, "left(MessageBusSchedulerService.RetiredRequest)");
                   $continuation.label = 4;
-                  if (var11.invoke(var8, $continuation) == var7) {
-                     return var7;
+                  if (whenDone.invoke(retiredResult, $continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
                   return Boxing.boxBoolean(true);
                }
 
-               long var9 = this.getConnectDelayMs(r);
+               long connectDelayMs = this.getConnectDelayMs(r);
                $continuation.L$0 = this;
                $continuation.L$1 = r;
                $continuation.label = 1;
-               if (DelayKt.delay(var9, $continuation) == var7) {
-                  return var7;
+               if (DelayKt.delay(connectDelayMs, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -462,7 +450,7 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                r = (RequestSuspend)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               dispatchResult = $result;
                break label51;
             case 3:
                boolean result = $continuation.Z$0;
@@ -478,14 +466,14 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          $continuation.L$0 = this;
          $continuation.L$1 = r;
          $continuation.label = 2;
-         var10000 = this.dispatch(r, $continuation);
-         if (var10000 == var7) {
-            return var7;
+         dispatchResult = this.dispatch(r, $continuation);
+         if (dispatchResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      boolean result = (Boolean)var10000;
-      long var10 = this.getRequestDelayMs(
+      boolean result = (Boolean)dispatchResult;
+      long requestDelayMs = this.getRequestDelayMs(
          MessageBusSchedulerServiceImpl.Companion.access$findMatch$WZ4Q5Ns(
             Companion, KotlinBruecke.UInt_constructor$impl(r.getDp().getAddress().build$Mh2AYeg() & 65535)
          )
@@ -494,114 +482,114 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       $continuation.L$1 = null;
       $continuation.Z$0 = result;
       $continuation.label = 3;
-      return DelayKt.delay(var10, $continuation) == var7 ? var7 : Boxing.boxBoolean(result);
+      return DelayKt.delay(requestDelayMs, $continuation) == coroutineSuspended ? coroutineSuspended : Boxing.boxBoolean(result);
    }
 
-   private final <T> Object dispatch(RequestSuspend<T> r, Continuation<? super Boolean> var2) {
+   private final <T> Object dispatch(RequestSuspend<T> r, Continuation<? super Boolean> completion) {
       MessageBusSchedulerServiceImpl.dispatch$1 $continuation;
       label75: {
-         if (var2 instanceof MessageBusSchedulerServiceImpl.dispatch$1) {
-            $continuation = (MessageBusSchedulerServiceImpl.dispatch$1)var2;
+         if (completion instanceof MessageBusSchedulerServiceImpl.dispatch$1) {
+            $continuation = (MessageBusSchedulerServiceImpl.dispatch$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label75;
             }
          }
 
-         $continuation = new MessageBusSchedulerServiceImpl.dispatch$1(this, var2);
+         $continuation = new MessageBusSchedulerServiceImpl.dispatch$1(this, completion);
       }
 
       long startTime;
-      Object var12;
-      MessageBusSchedulerServiceImpl var14;
-      RequestSuspend var16;
-      Object var23;
+      Object coroutineSuspended;
+      MessageBusSchedulerServiceImpl service;
+      RequestSuspend savedRequest;
+      Object dpNameOrResult;
       label97: {
          label98: {
             Object $result = $continuation.result;
-            var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  var23 = ByteUtils.lazyString(() -> MessageBusSchedulerServiceImpl.dispatch$lambda$11(r));
-                  Intrinsics.checkNotNullExpressionValue(var23, "lazyString {\n      try {\u2026       null\n      }\n    }");
-                  Object dpName = var23;
+                  dpNameOrResult = ByteUtils.lazyString(() -> MessageBusSchedulerServiceImpl.dispatch$lambda$11(r));
+                  Intrinsics.checkNotNullExpressionValue(dpNameOrResult, "lazyString {\n      try {\u2026       null\n      }\n    }");
+                  Object dpName = dpNameOrResult;
                   LOGGER.debug("R/W/C: {} | {}", dpName, r);
                   startTime = System.nanoTime();
-                  RequestSuspend var6 = r;
-                  if (var6 instanceof RequestSuspend.ReadRequest) {
-                     var16 = r;
-                     var14 = this;
-                     ReadableDataPoint var25dp = ((RequestSuspend.ReadRequest)r).getDp();
-                     $continuation.L$0 = var14;
-                     $continuation.L$1 = var16;
+                  RequestSuspend request = r;
+                  if (request instanceof RequestSuspend.ReadRequest) {
+                     savedRequest = r;
+                     service = this;
+                     ReadableDataPoint readableDataPoint = ((RequestSuspend.ReadRequest)r).getDp();
+                     $continuation.L$0 = service;
+                     $continuation.L$1 = savedRequest;
                      $continuation.J$0 = startTime;
                      $continuation.label = 1;
-                     var23 = (Object)ReadableDataPoint.read$KLykuaI$default(var25dp, 0L, 1, $continuation, 1, null);
-                     if (var23 == var12) {
-                        return var12;
+                     dpNameOrResult = (Object)ReadableDataPoint.read$KLykuaI$default(readableDataPoint, 0L, 1, $continuation, 1, null);
+                     if (dpNameOrResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break label97;
                   }
 
-                  if (var6 instanceof RequestSuspend.WriteRequest) {
-                     var16 = r;
-                     var14 = this;
-                     WritableDataPoint var25 = ((RequestSuspend.WriteRequest)r).getDp();
-                     Object var27 = ((RequestSuspend.WriteRequest)r).getValue();
-                     $continuation.L$0 = var14;
-                     $continuation.L$1 = var16;
+                  if (request instanceof RequestSuspend.WriteRequest) {
+                     savedRequest = r;
+                     service = this;
+                     WritableDataPoint writableDataPoint = ((RequestSuspend.WriteRequest)r).getDp();
+                     Object writeValue = ((RequestSuspend.WriteRequest)r).getValue();
+                     $continuation.L$0 = service;
+                     $continuation.L$1 = savedRequest;
                      $continuation.J$0 = startTime;
                      $continuation.label = 3;
-                     var23 = WritableDataPoint.write$WPwdCS8$default(var25, var27, 0L, 1, false, $continuation, 10, null);
-                     if (var23 == var12) {
-                        return var12;
+                     dpNameOrResult = WritableDataPoint.write$WPwdCS8$default(writableDataPoint, writeValue, 0L, 1, false, $continuation, 10, null);
+                     if (dpNameOrResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break label98;
                   }
 
-                  if (!(var6 instanceof RequestSuspend.RpcRequest)) {
+                  if (!(request instanceof RequestSuspend.RpcRequest)) {
                      throw new NoWhenBranchMatchedException();
                   }
 
-                  var16 = r;
-                  var14 = this;
-                  RequestSuspend.RpcRequest var10001 = (RequestSuspend.RpcRequest)r;
-                  $continuation.L$0 = var14;
-                  $continuation.L$1 = var16;
+                  savedRequest = r;
+                  service = this;
+                  RequestSuspend.RpcRequest rpcRequest = (RequestSuspend.RpcRequest)r;
+                  $continuation.L$0 = service;
+                  $continuation.L$1 = savedRequest;
                   $continuation.J$0 = startTime;
                   $continuation.label = 5;
-                  var23 = dispatch$callDp(this, var10001, $continuation);
-                  if (var23 == var12) {
-                     return var12;
+                  dpNameOrResult = dispatch$callDp(this, rpcRequest, $continuation);
+                  if (dpNameOrResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
                   startTime = $continuation.J$0;
-                  var16 = (RequestSuspend)$continuation.L$1;
-                  var14 = (MessageBusSchedulerServiceImpl)$continuation.L$0;
+                  savedRequest = (RequestSuspend)$continuation.L$1;
+                  service = (MessageBusSchedulerServiceImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var23 = $result;
+                  dpNameOrResult = $result;
                   break label97;
                case 2:
                   ResultKt.throwOnFailure($result);
                   return $result;
                case 3:
                   startTime = $continuation.J$0;
-                  var16 = (RequestSuspend)$continuation.L$1;
-                  var14 = (MessageBusSchedulerServiceImpl)$continuation.L$0;
+                  savedRequest = (RequestSuspend)$continuation.L$1;
+                  service = (MessageBusSchedulerServiceImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var23 = $result;
+                  dpNameOrResult = $result;
                   break label98;
                case 4:
                   ResultKt.throwOnFailure($result);
                   return $result;
                case 5:
                   startTime = $continuation.J$0;
-                  var16 = (RequestSuspend)$continuation.L$1;
-                  var14 = (MessageBusSchedulerServiceImpl)$continuation.L$0;
+                  savedRequest = (RequestSuspend)$continuation.L$1;
+                  service = (MessageBusSchedulerServiceImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var23 = $result;
+                  dpNameOrResult = $result;
                   break;
                case 6:
                   ResultKt.throwOnFailure($result);
@@ -610,39 +598,39 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Object var9 = var23;
-            Result var10002 = (Result)var9;
+            Object readResultRaw = dpNameOrResult;
+            Result readResult = (Result)readResultRaw;
             $continuation.L$0 = null;
             $continuation.L$1 = null;
             $continuation.label = 6;
-            Object var10000 = var14.processResult(var16, var10002, startTime, $continuation);
-            if (var10000 == var12) {
-               return var12;
+            Object readProcessResult = service.processResult(savedRequest, readResult, startTime, $continuation);
+            if (readProcessResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            return var10000;
+            return readProcessResult;
          }
 
-         Object var17 = var23;
-         Result var28 = (Result)var17;
+         Object writeResultRaw = dpNameOrResult;
+         Result writeResult = (Result)writeResultRaw;
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 4;
-         Object var20 = var14.processResult(var16, var28, startTime, $continuation);
-         if (var20 == var12) {
-            return var12;
+         Object writeProcessResult = service.processResult(savedRequest, writeResult, startTime, $continuation);
+         if (writeProcessResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         return var20;
+         return writeProcessResult;
       }
 
-      Object var18 = var23;
-      Result var29 = (Result)var18;
+      Object rpcResultRaw = dpNameOrResult;
+      Result rpcResult = (Result)rpcResultRaw;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var22 = var14.processResult(var16, var29, startTime, $continuation);
-      return var22 == var12 ? var12 : var22;
+      Object rpcProcessResult = service.processResult(savedRequest, rpcResult, startTime, $continuation);
+      return rpcProcessResult == coroutineSuspended ? coroutineSuspended : rpcProcessResult;
    }
 
    private final MessageBusSchedulerServiceImpl.Companion.ComponentState getComponentState(DataPoint<?> dp) {
@@ -652,19 +640,17 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       }
 
       Map $this$getOrPut$iv = this.componentStates;
-      int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(component);
-      Object var10000;
+      Object componentState;
       if (value$iv == null) {
-         int $i$a$$getOrPut$MessageBusSchedulerServiceImpl$getComponentState$1 = 0;
          Object answer$iv = new MessageBusSchedulerServiceImpl.Companion.ComponentState();
          $this$getOrPut$iv.put(component, answer$iv);
-         var10000 = answer$iv;
+         componentState = answer$iv;
       } else {
-         var10000 = value$iv;
+         componentState = value$iv;
       }
 
-      return (MessageBusSchedulerServiceImpl.Companion.ComponentState)var10000;
+      return (MessageBusSchedulerServiceImpl.Companion.ComponentState)componentState;
    }
 
    // $VF: Extended synchronized range to monitorexit
@@ -672,61 +658,58 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    public void notifyConnected(@NotNull MessageBusSchedulerComponent component, boolean connectedInApplication) {
       Intrinsics.checkNotNullParameter(component, "component");
       synchronized (this) {
-         int $i$a$$synchronized$MessageBusSchedulerServiceImpl$notifyConnected$1 = 0;
          Map $this$getOrPut$iv = this.componentStates;
-         int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(component);
-         Object var10000;
+         Object componentState;
          if (value$iv == null) {
-            int $i$a$$getOrPut$MessageBusSchedulerServiceImpl$notifyConnected$1$result$1 = 0;
             Object answer$iv = new MessageBusSchedulerServiceImpl.Companion.ComponentState();
             $this$getOrPut$iv.put(component, answer$iv);
-            var10000 = answer$iv;
+            componentState = answer$iv;
          } else {
-            var10000 = value$iv;
+            componentState = value$iv;
          }
 
-         MessageBusSchedulerServiceImpl.Companion.ComponentState result = (MessageBusSchedulerServiceImpl.Companion.ComponentState)var10000;
+         MessageBusSchedulerServiceImpl.Companion.ComponentState result = (MessageBusSchedulerServiceImpl.Companion.ComponentState)componentState;
          result.setConnected(connectedInApplication);
-         int var12 = result.getSequence();
-         result.setSequence(var12 + 1);
+         int sequence = result.getSequence();
+         result.setSequence(sequence + 1);
          LOGGER.debug("MBScheduler: {} {}connected", component.name(), connectedInApplication ? "" : "dis");
          if (connectedInApplication) {
             result.setLastConnectTime(System.currentTimeMillis());
          } else {
-            Logger var15 = LOGGER;
-            Object[] var13 = new Object[]{component.name(), result.getAvgRequestTimeNanos(), result.getTotalSuccessfulRequests()};
-            var15.info("Disconnected {}, average request time {}ns over {} requests", var13);
+            Logger logger = LOGGER;
+            Object[] logArgs = new Object[]{component.name(), result.getAvgRequestTimeNanos(), result.getTotalSuccessfulRequests()};
+            logger.info("Disconnected {}, average request time {}ns over {} requests", logArgs);
             result.setRetryCount(0);
             result.setTotalSuccessfulRequests(0);
             result.setAvgRequestTimeNanos(0L);
          }
 
-         Unit var11 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
    }
 
-   private final <T> Object processResult(RequestSuspend<T> r, Result<T> x, long startTime, Continuation<? super Boolean> var5) {
+   private final <T> Object processResult(RequestSuspend<T> r, Result<T> x, long startTime, Continuation<? super Boolean> completion) {
       MessageBusSchedulerServiceImpl.processResult$1 $continuation;
       label46: {
-         if (var5 instanceof MessageBusSchedulerServiceImpl.processResult$1) {
-            $continuation = (MessageBusSchedulerServiceImpl.processResult$1)var5;
+         if (completion instanceof MessageBusSchedulerServiceImpl.processResult$1) {
+            $continuation = (MessageBusSchedulerServiceImpl.processResult$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label46;
             }
          }
 
-         $continuation = new MessageBusSchedulerServiceImpl.processResult$1(this, var5);
+         $continuation = new MessageBusSchedulerServiceImpl.processResult$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var19 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Result var6 = x;
-            if (var6 instanceof Success) {
+            Result result = x;
+            if (result instanceof Success) {
                long endTime = System.nanoTime();
                long elapsedNanos = endTime - startTime;
                MessageBusSchedulerServiceImpl.Companion.ComponentState state = this.getComponentState(r.getDp());
@@ -734,18 +717,18 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                long oldAverage = state.getAvgRequestTimeNanos();
                long newAverage = oldAverage + (elapsedNanos - oldAverage) / state.getTotalSuccessfulRequests();
                state.setAvgRequestTimeNanos(newAverage);
-               Function2 var23 = r.getWhenDone();
-               Either var16 = Either.right(((Success)x).getValue());
-               Intrinsics.checkNotNullExpressionValue(var16, "right(x.value)");
+               Function2 successWhenDone = r.getWhenDone();
+               Either successResult = Either.right(((Success)x).getValue());
+               Intrinsics.checkNotNullExpressionValue(successResult, "right(x.value)");
                $continuation.label = 1;
-               if (var23.invoke(var16, $continuation) == var19) {
-                  return var19;
+               if (successWhenDone.invoke(successResult, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Boxing.boxBoolean(true);
             }
 
-            if (!(var6 instanceof Failure)) {
+            if (!(result instanceof Failure)) {
                throw new NoWhenBranchMatchedException();
             }
 
@@ -762,12 +745,12 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                }
             }
 
-            Function2 var10000 = r.getWhenDone();
-            Either var20 = Either.left(new MessageBusSchedulerService.MessageBusError(((Failure)x).getStatusCode()));
-            Intrinsics.checkNotNullExpressionValue(var20, "left(MessageBusScheduler\u2026geBusError(x.statusCode))");
+            Function2 errorWhenDone = r.getWhenDone();
+            Either errorResult = Either.left(new MessageBusSchedulerService.MessageBusError(((Failure)x).getStatusCode()));
+            Intrinsics.checkNotNullExpressionValue(errorResult, "left(MessageBusScheduler\u2026geBusError(x.statusCode))");
             $continuation.label = 2;
-            if (var10000.invoke(var20, $continuation) == var19) {
-               return var19;
+            if (errorWhenDone.invoke(errorResult, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -796,15 +779,14 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       }
 
       long lastConnect = this.getComponentState(r.getDp()).getLastConnectTime();
-      int $i$a$$let$MessageBusSchedulerServiceImpl$getConnectDelayMs$1 = 0;
       long diff = now - lastConnect;
-      Settings var10000 = this.settings;
+      Settings settingsRef = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsRef = null;
       }
 
-      long ownDelay = var10000.get(Bes3CommunicationSetting.BikeDelaySubscriptions).longValue();
+      long ownDelay = settingsRef.get(Bes3CommunicationSetting.BikeDelaySubscriptions).longValue();
       long delay = ownDelay - diff;
       return RangesKt.coerceIn(delay, 0L, ownDelay);
    }
@@ -812,40 +794,40 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    private final long getRequestDelayMs(MessageBusSchedulerComponent c) {
       switch (MessageBusSchedulerServiceImpl.WhenMappings.$EnumSwitchMapping$0[c.ordinal()]) {
          case 1:
-            Settings var4 = this.settings;
+            Settings bduSettings = this.settings;
             if (this.settings == null) {
                Intrinsics.throwUninitializedPropertyAccessException("settings");
-               var4 = null;
+               bduSettings = null;
             }
 
-            return var4.get(Bes3CommunicationSetting.BduDelayBetweenBulkRequests).longValue();
+            return bduSettings.get(Bes3CommunicationSetting.BduDelayBetweenBulkRequests).longValue();
          case 2:
-            Settings var3 = this.settings;
+            Settings brcSettings = this.settings;
             if (this.settings == null) {
                Intrinsics.throwUninitializedPropertyAccessException("settings");
-               var3 = null;
+               brcSettings = null;
             }
 
-            return var3.get(Bes3CommunicationSetting.BrcDelayBetweenBulkRequests).longValue();
+            return brcSettings.get(Bes3CommunicationSetting.BrcDelayBetweenBulkRequests).longValue();
          case 3:
          case 4:
-            Settings var2 = this.settings;
+            Settings bbpSettings = this.settings;
             if (this.settings == null) {
                Intrinsics.throwUninitializedPropertyAccessException("settings");
-               var2 = null;
+               bbpSettings = null;
             }
 
-            return var2.get(Bes3CommunicationSetting.BbpDelayBetweenBulkRequests).longValue();
+            return bbpSettings.get(Bes3CommunicationSetting.BbpDelayBetweenBulkRequests).longValue();
          case 5:
             return 0L;
          default:
-            Settings var10000 = this.settings;
+            Settings bikeSettings = this.settings;
             if (this.settings == null) {
                Intrinsics.throwUninitializedPropertyAccessException("settings");
-               var10000 = null;
+               bikeSettings = null;
             }
 
-            return var10000.get(Bes3CommunicationSetting.BikeDelayBetweenBulkRequests).longValue();
+            return bikeSettings.get(Bes3CommunicationSetting.BikeDelayBetweenBulkRequests).longValue();
       }
    }
 
@@ -860,9 +842,9 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                Companion, KotlinBruecke.UInt_constructor$impl(dp.getAddress().build$Mh2AYeg() & 65535)
             )
             .name();
-         Logger var10000 = LOGGER;
-         Object[] var6 = new Object[]{componentName, KotlinBruecke.UStringsKt_toString$olVBNx4(dp.getAddress().build$Mh2AYeg(), 16), retries, s};
-         var10000.warn(errorFormatString, var6);
+         Logger logger = LOGGER;
+         Object[] logArgs = new Object[]{componentName, KotlinBruecke.UStringsKt_toString$olVBNx4(dp.getAddress().build$Mh2AYeg(), 16), retries, s};
+         logger.warn(errorFormatString, logArgs);
       }
    }
 
@@ -899,23 +881,23 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    private static final <A, T> Object dispatch$callDp(
-      MessageBusSchedulerServiceImpl this$0, RequestSuspend.RpcRequest<A, T> r, Continuation<? super Result<T>> var2
+      MessageBusSchedulerServiceImpl this$0, RequestSuspend.RpcRequest<A, T> r, Continuation<? super Result<T>> completion
    ) {
       MessageBusSchedulerServiceImpl.dispatch$callDp$1 $continuation;
       label38: {
-         if (var2 instanceof MessageBusSchedulerServiceImpl.dispatch$callDp$1) {
-            $continuation = (MessageBusSchedulerServiceImpl.dispatch$callDp$1)var2;
+         if (completion instanceof MessageBusSchedulerServiceImpl.dispatch$callDp$1) {
+            $continuation = (MessageBusSchedulerServiceImpl.dispatch$callDp$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label38;
             }
          }
 
-         $continuation = new MessageBusSchedulerServiceImpl.dispatch$callDp$1(var2);
+         $continuation = new MessageBusSchedulerServiceImpl.dispatch$callDp$1(completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -923,12 +905,12 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             // REKONSTRUIERT aus Bytecode: Original-Exception-Tabelle
             //   [97,157) -> MessageBusException   (Aufruf von CallableDataPoint.invoke)
             //   [166,178) -> MessageBusException  (Wiederaufnahme, label 1)
-            Object var10000;
+            Object invokeResult;
 
             try {
-               CallableDataPoint var11 = r.getDp();
-               Object var10001 = r.getArg();
-               long var10002 = DurationKt.toDuration(
+               CallableDataPoint dataPoint = r.getDp();
+               Object argument = r.getArg();
+               long timeout = DurationKt.toDuration(
                   this$0.getRpcTimeout(
                      MessageBusSchedulerServiceImpl.Companion.access$findMatch$WZ4Q5Ns(
                         Companion, KotlinBruecke.UInt_constructor$impl(r.getDp().getAddress().build$Mh2AYeg() & 65535)
@@ -937,23 +919,23 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                   DurationUnit.MILLISECONDS
                );
                $continuation.label = 1;
-               var10000 = dispatch$callDp$invoke(var11, var10001, var10002, $continuation);
+               invokeResult = dispatch$callDp$invoke(dataPoint, argument, timeout, $continuation);
             } catch (MessageBusException e) {
                return new Failure(e.getStatusCode());
             }
 
-            if (var10000 == var7) {
-               return var7;
+            if (invokeResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             // Der Cast auf Result (Bytecode-Offset 174) faengt nur MessageBusException;
             // eine ClassCastException bleibt ungefaengt und wird weitergereicht.
-            return (Result<T>)var10000;
+            return (Result<T>)invokeResult;
          case 1:
             try {
                return dispatch$callDp$resume($result);
-            } catch (MessageBusException var10) {
-               return new Failure(var10.getStatusCode());
+            } catch (MessageBusException e) {
+               return new Failure(e.getStatusCode());
             }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -980,14 +962,14 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
    private static final String dispatch$lambda$11(RequestSuspend $r) {
       Intrinsics.checkNotNullParameter($r, "$r");
 
-      String var1;
+      String name;
       try {
-         var1 = DataPointExtensionsKt.getName($r.getDp());
+         name = DataPointExtensionsKt.getName($r.getDp());
       } catch (Exception e) {
-         var1 = (String)null;
+         name = (String)null;
       }
 
-      return var1;
+      return name;
    }
 
    public static final Channel access$getDataQueue$p(MessageBusSchedulerServiceImpl $this) {
@@ -1085,33 +1067,32 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
       }
 
       private final MessageBusSchedulerComponent findMatch$WZ4Q5Ns(int address) {
-         MessageBusSchedulerComponent[] var2 = MessageBusSchedulerComponent.values();
-         int var3 = 0;
-         int var4 = var2.length;
+         MessageBusSchedulerComponent[] components = MessageBusSchedulerComponent.values();
+         int index = 0;
+         int count = components.length;
 
-         MessageBusSchedulerComponent var10000;
+         MessageBusSchedulerComponent match;
          while (true) {
-            if (var3 >= var4) {
-               var10000 = null;
+            if (index >= count) {
+               match = null;
                break;
             }
 
-            MessageBusSchedulerComponent var5 = var2[var3];
-            MessageBusSchedulerComponent it = var5;
-            int $i$a$$find$MessageBusSchedulerServiceImpl$Companion$findMatch$1 = 0;
+            MessageBusSchedulerComponent component = components[index];
+            MessageBusSchedulerComponent it = component;
             if (it.handles$WZ4Q5Ns$eds_communication_bike3(address)) {
-               var10000 = var5;
+               match = component;
                break;
             }
 
-            var3++;
+            index++;
          }
 
-         if (var10000 == null) {
-            var10000 = MessageBusSchedulerComponent.Mocked;
+         if (match == null) {
+            match = MessageBusSchedulerComponent.Mocked;
          }
 
-         return var10000;
+         return match;
       }
 
       private final MessageBusSchedulerComponent getComponent(DataPoint<?> $this$getComponent) {
@@ -1334,123 +1315,123 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
          //                (Wiederaufnahme: throwOnFailure, Boolean-Cast, next(), launch)
          // Beide Bereiche teilen denselben Handler. Die Lücke dazwischen – die Rückgabe
          // von COROUTINE_SUSPENDED und der Wiederaufnahme-Prolog – ist ungeschützt.
-         // Die Flags var16/var17 halten fest, ob der Aufruf bei label 0 beginnt und ob
+         // Die Flags atLabel0/hasNextSuspended halten fest, ob der Aufruf bei label 0 beginnt und ob
          // hasNext() suspendiert hat; die Rückgabe von COROUTINE_SUSPENDED erfolgt daher
          // außerhalb der try-Bereiche (wie im Original).
-         Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         ReceiveChannel var2 = null;
-         MessageBusSchedulerServiceImpl var3 = null;
-         ChannelIterator var10 = null;
-         Throwable var7 = null;
-         Object var11 = null;
-         boolean var12 = false;
-         boolean var16 = false;
-         boolean var17 = false;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         ReceiveChannel channel = null;
+         MessageBusSchedulerServiceImpl service = null;
+         ChannelIterator iterator = null;
+         Throwable cause = null;
+         Object hasNextResult = null;
+         boolean hasNextResultValid = false;
+         boolean atLabel0 = false;
+         boolean hasNextSuspended = false;
 
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure(param1);
-               var2 = (ReceiveChannel)MessageBusSchedulerServiceImpl.access$getDataQueue$p(this.this$0);
-               var3 = this.this$0;
-               var7 = null;
-               var16 = true;
+               channel = (ReceiveChannel)MessageBusSchedulerServiceImpl.access$getDataQueue$p(this.this$0);
+               service = this.this$0;
+               cause = null;
+               atLabel0 = true;
                break;
             case 1:
-               var10 = (ChannelIterator)this.L$2;
-               var7 = null;
-               var2 = (ReceiveChannel)this.L$1;
-               var3 = (MessageBusSchedulerServiceImpl)this.L$0;
+               iterator = (ChannelIterator)this.L$2;
+               cause = null;
+               channel = (ReceiveChannel)this.L$1;
+               service = (MessageBusSchedulerServiceImpl)this.L$0;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         if (var16) {
+         if (atLabel0) {
             // Original-Bereich [65,112): iterator() + Feldzuweisungen + hasNext()
             try {
-               var10 = var2.iterator();
-               this.L$0 = var3;
-               this.L$1 = var2;
-               this.L$2 = var10;
+               iterator = channel.iterator();
+               this.L$0 = service;
+               this.L$1 = channel;
+               this.L$2 = iterator;
                this.label = 1;
-               Object var13 = var10.hasNext(this);
-               if (var13 == var9) {
-                  var17 = true;
+               Object hasNextOutcome = iterator.hasNext(this);
+               if (hasNextOutcome == coroutineSuspended) {
+                  hasNextSuspended = true;
                } else {
-                  var11 = var13;
-                  var12 = true;
+                  hasNextResult = hasNextOutcome;
+                  hasNextResultValid = true;
                }
-            } catch (Throwable var18) {
-               var7 = var18;
-               ChannelsKt.cancelConsumed(var2, var7);
-               throw var18;
+            } catch (Throwable error) {
+               cause = error;
+               ChannelsKt.cancelConsumed(channel, cause);
+               throw error;
             }
          } else {
             // Original-Bereich [159,230): Wiederaufnahme (throwOnFailure)
             try {
                ResultKt.throwOnFailure(param1);
-               var11 = param1;
-               var12 = true;
-            } catch (Throwable var18) {
-               var7 = var18;
-               ChannelsKt.cancelConsumed(var2, var7);
-               throw var18;
+               hasNextResult = param1;
+               hasNextResultValid = true;
+            } catch (Throwable error) {
+               cause = error;
+               ChannelsKt.cancelConsumed(channel, cause);
+               throw error;
             }
          }
 
-         if (var17) {
+         if (hasNextSuspended) {
             // hasNext() hat suspendiert: Rückgabe ausserhalb der try-Bereiche
             // (im Original liegt das "return COROUTINE_SUSPENDED" in der Lücke).
-            return var9;
+            return coroutineSuspended;
          }
 
          // Original-Bereich [159,230): Boolean-Cast, next() und launch
          try {
             while (true) {
-               if (!var12) {
-                  this.L$0 = var3;
-                  this.L$1 = var2;
-                  this.L$2 = var10;
+               if (!hasNextResultValid) {
+                  this.L$0 = service;
+                  this.L$1 = channel;
+                  this.L$2 = iterator;
                   this.label = 1;
-                  Object var13 = var10.hasNext(this);
-                  if (var13 == var9) {
-                     var17 = true;
+                  Object hasNextOutcome = iterator.hasNext(this);
+                  if (hasNextOutcome == coroutineSuspended) {
+                     hasNextSuspended = true;
                      break;
                   }
 
-                  var11 = var13;
+                  hasNextResult = hasNextOutcome;
                }
 
-               var12 = false;
-               if (!((Boolean)var11).booleanValue()) {
+               hasNextResultValid = false;
+               if (!((Boolean)hasNextResult).booleanValue()) {
                   break;
                }
 
-               Object var14 = var10.next();
-               RequestSuspend var15 = (RequestSuspend)var14;
+               Object nextItem = iterator.next();
+               RequestSuspend nextRequest = (RequestSuspend)nextItem;
                KotlinBruecke.BuildersKt_launch$default(
-                  MessageBusSchedulerServiceImpl.access$getScope(var3),
-                  MessageBusSchedulerServiceImpl.access$getIo(var3),
+                  MessageBusSchedulerServiceImpl.access$getScope(service),
+                  MessageBusSchedulerServiceImpl.access$getIo(service),
                   null,
-                  new MessageBusSchedulerServiceImpl.doInit$1.$1$1(var3, var15, null),
+                  new MessageBusSchedulerServiceImpl.doInit$1.$1$1(service, nextRequest, null),
                   2,
                   null
                );
             }
-         } catch (Throwable var18) {
-            var7 = var18;
-            ChannelsKt.cancelConsumed(var2, var7);
-            throw var18;
+         } catch (Throwable error) {
+            cause = error;
+            ChannelsKt.cancelConsumed(channel, cause);
+            throw error;
          }
 
-         if (var17) {
+         if (hasNextSuspended) {
             // hasNext() hat suspendiert: Rückgabe ausserhalb der try-Bereiche
-            return var9;
+            return coroutineSuspended;
          }
 
          // Normaler Abschluss: das Original ruft hier cancelConsumed(channel, null)
          // (Offset 230) – ausserhalb des geschuetzten Exception-Bereichs.
-         ChannelsKt.cancelConsumed(var2, var7);
+         ChannelsKt.cancelConsumed(channel, cause);
          return Unit.INSTANCE;
       }
 
@@ -1507,64 +1488,64 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             // Original-Exception-Tabelle (Typ "any"):
             //   [151,183) -> release() + Rethrow   (Aufruf handleRequest)
             //   [206,220) -> release() + Rethrow   (Wiederaufnahme label 2 inkl. Cast auf Boolean)
-            Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Semaphore var3;
-            MessageBusSchedulerServiceImpl var4;
-            RequestSuspend<?> var5;
-            Object var8 = null;
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Semaphore semaphore;
+            MessageBusSchedulerServiceImpl service;
+            RequestSuspend<?> request;
+            Object removedResult = null;
 
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure(param1);
-                  var3 = MessageBusSchedulerServiceImpl.access$getMaximumParallelRequests$p(this.this$0);
-                  if (var3 == null) {
+                  semaphore = MessageBusSchedulerServiceImpl.access$getMaximumParallelRequests$p(this.this$0);
+                  if (semaphore == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("maximumParallelRequests");
-                     var3 = null;
+                     semaphore = null;
                   }
 
-                  var4 = this.this$0;
-                  var5 = this.$r;
-                  this.L$0 = var3;
-                  this.L$1 = var4;
-                  this.L$2 = var5;
+                  service = this.this$0;
+                  request = this.$r;
+                  this.L$0 = semaphore;
+                  this.L$1 = service;
+                  this.L$2 = request;
                   this.label = 1;
-                  Object var6 = var3.acquire(this);
-                  if (var6 == var9) {
-                     return var9;
+                  Object acquireResult = semaphore.acquire(this);
+                  if (acquireResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                case 1:
                   // Fallthrough entspricht dem Bytecode: wird nicht suspendiert, laeuft der
                   // Zustandsautomat bei Offset 116 (case 1) weiter.
-                  var5 = (RequestSuspend<?>)this.L$2;
-                  var4 = (MessageBusSchedulerServiceImpl)this.L$1;
-                  var3 = (Semaphore)this.L$0;
+                  request = (RequestSuspend<?>)this.L$2;
+                  service = (MessageBusSchedulerServiceImpl)this.L$1;
+                  semaphore = (Semaphore)this.L$0;
                   ResultKt.throwOnFailure(param1);
 
                   try {
-                     this.L$0 = var3;
+                     this.L$0 = semaphore;
                      this.L$1 = null;
                      this.L$2 = null;
                      this.label = 2;
-                     Object var10 = MessageBusSchedulerServiceImpl.access$handleRequest(var4, var5, this);
-                     if (var10 == var9) {
-                        return var9;
+                     Object handleRequestResult = MessageBusSchedulerServiceImpl.access$handleRequest(service, request, this);
+                     if (handleRequestResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
-                     var8 = var10;
-                  } catch (Throwable var11) {
-                     var3.release();
-                     throw var11;
+                     removedResult = handleRequestResult;
+                  } catch (Throwable error) {
+                     semaphore.release();
+                     throw error;
                   }
                   break;
                case 2:
-                  var3 = (Semaphore)this.L$0;
+                  semaphore = (Semaphore)this.L$0;
 
                   try {
                      ResultKt.throwOnFailure(param1);
-                     var8 = param1;
-                  } catch (Throwable var12) {
-                     var3.release();
-                     throw var12;
+                     removedResult = param1;
+                  } catch (Throwable resumeError) {
+                     semaphore.release();
+                     throw resumeError;
                   }
                   break;
                default:
@@ -1574,13 +1555,13 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
             boolean removed;
 
             try {
-               removed = ((Boolean)var8).booleanValue();
-            } catch (Throwable var13) {
-               var3.release();
-               throw var13;
+               removed = ((Boolean)removedResult).booleanValue();
+            } catch (Throwable unboxError) {
+               semaphore.release();
+               throw unboxError;
             }
 
-            var3.release();
+            semaphore.release();
             KotlinBruecke.BuildersKt_launch$default(
                MessageBusSchedulerServiceImpl.access$getScope(this.this$0),
                null,
@@ -1641,13 +1622,11 @@ public final class MessageBusSchedulerServiceImpl extends AbstractService implem
                      ResultKt.throwOnFailure($result);
                      if (this.$removed && this.$r.getInForeground()) {
                         MutableStateFlow $this$update$iv = MessageBusSchedulerServiceImpl.access$get_openRequests$p(this.this$0);
-                        int $i$f$update = 0;
 
                         Object prevValue$iv;
                         Integer nextValue$iv;
                         do {
                            prevValue$iv = $this$update$iv.getValue();
-                           int $i$a$$update$MessageBusSchedulerServiceImpl$doInit$1$1$1$1$1 = 0;
                            nextValue$iv = Boxing.boxInt(((Number)prevValue$iv).intValue() - 1);
                         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
                      }

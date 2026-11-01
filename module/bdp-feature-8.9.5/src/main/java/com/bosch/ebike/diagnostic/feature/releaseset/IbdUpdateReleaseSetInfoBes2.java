@@ -153,16 +153,13 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
    public Either<ErrorResult, IbdUpdateReleaseSetInfoBes2> getWithoutSamegradesExceptComponentInBootloaderMode() {
       List filteredVersionInfos = new ArrayList();
       Iterable $this$forEach$iv = this.getReleaseSet().getComponentUpdates();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Bes2ComponentFirmware versionInfo = (Bes2ComponentFirmware)element$iv;
-         int $i$a$$forEach$IbdUpdateReleaseSetInfoBes2$getWithoutSamegradesExceptComponentInBootloaderMode$1 = 0;
          if (IbdUpdateReleaseSetInfoBes2.WhenMappings.$EnumSwitchMapping$0[versionInfo.getFirmwareType().ordinal()] == 1) {
             Bes2BikeComponent var10000 = this.getMatchingBikeComponent(versionInfo);
             if (var10000 != null) {
                Bes2BikeComponent it = var10000;
-               int $i$a$$let$IbdUpdateReleaseSetInfoBes2$getWithoutSamegradesExceptComponentInBootloaderMode$1$1 = 0;
                if (this.isFirmwareNewer(it, versionInfo) || this.isFirmwareEqual(it, versionInfo) && this.isInFbl(it)) {
                   filteredVersionInfos.add(versionInfo);
                }
@@ -192,7 +189,6 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
          if (var3.hasNext()) {
             Object var4 = var3.next();
             Bes2BikeComponent bes2BikeComponent = (Bes2BikeComponent)var4;
-            int $i$a$$find$IbdUpdateReleaseSetInfoBes2$getMatchingBikeComponent$1 = 0;
             if (bes2BikeComponent.getComponentType() != $this$getMatchingBikeComponent.getComponentType()) {
                continue;
             }
@@ -227,14 +223,11 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
 
       for (Bes2BikeComponent bikeComponent : this.bikeInfos) {
          Iterable $this$filter$iv = this.getReleaseSet().getComponentUpdates();
-         int $i$f$filter = 0;
          Iterable $i$f$filterx = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $i$f$filterx) {
             Bes2ComponentFirmware updateArtifact = (Bes2ComponentFirmware)element$iv$iv;
-            int $i$a$$filter$IbdUpdateReleaseSetInfoBes2$getComponentClassification$firmwareInfos$1 = 0;
             if (this.matchesComponentType(updateArtifact, bikeComponent) && this.isFirmwareNewerOrSamegrade(updateArtifact, bikeComponent)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -247,14 +240,11 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
             if (bikeComponent instanceof Bes2BikeComponentMotor) {
                Iterable var18 = this.getReleaseSet().getDuApplications();
                List var16 = componentVersionInfos;
-               int $i$f$filterxx = 0;
                Iterable var20 = var18;
                var destination$iv$ivx = new ArrayList();
-               int $i$f$filterTox = 0;
 
                for (Object element$iv$iv : var20) {
                   Bes2DuApplication it = (Bes2DuApplication)element$iv$iv;
-                  int $i$a$$filter$IbdUpdateReleaseSetInfoBes2$getComponentClassification$1 = 0;
                   if (Intrinsics.areEqual(it.getName(), ((Bes2BikeComponentMotor)bikeComponent).getApplicationId())) {
                      destination$iv$ivx.add(element$iv$iv);
                   }
@@ -281,7 +271,6 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
          if (var3.hasNext()) {
             Object var4 = var3.next();
             Bes2ComponentFirmware it = (Bes2ComponentFirmware)var4;
-            int $i$a$$find$IbdUpdateReleaseSetInfoBes2$containsFirmware$1 = 0;
             if (it.getFirmwareType() != Bes2SoftwareComponentType.FIRMWARE) {
                continue;
             }
@@ -321,15 +310,12 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
    @Override
    public List getConsideredComponents() {
       Iterable $this$map$iv = this.bikeInfos;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2BikeComponent it = (Bes2BikeComponent)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$IbdUpdateReleaseSetInfoBes2$consideredComponents$1 = 0;
          var10.add(new IbdUpdateComponentIdBes2(it.getBase()));
       }
 
@@ -339,15 +325,12 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
    @NotNull
    public final List<Bes2Component> getRequestedComponents() {
       Iterable $this$map$iv = this.bikeInfos;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2BikeComponent it = (Bes2BikeComponent)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$IbdUpdateReleaseSetInfoBes2$requestedComponents$1 = 0;
          var10.add(it.getBase());
       }
 

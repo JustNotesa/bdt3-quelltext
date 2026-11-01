@@ -38,7 +38,6 @@ public final class DiagnosticOverviewService$special$$inlined$map$2 implements F
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
       Object var10000 = this.$this_unsafeTransform$inlined
          .collect(new DiagnosticOverviewService$special$$inlined$map$2$$2($this$unsafeTransform_u24lambda_u2d0), $completion);
       return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;

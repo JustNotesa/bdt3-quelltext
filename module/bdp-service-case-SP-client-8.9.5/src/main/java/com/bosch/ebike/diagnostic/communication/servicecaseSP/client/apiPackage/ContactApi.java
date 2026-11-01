@@ -346,7 +346,6 @@ public final class ContactApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$findContactRequestConfig_u24lambda_u2d0 = localVariableHeaders;
-      int $i$a$$apply$ContactApi$findContactRequestConfig$localVariableQuery$1 = 0;
       if (limit != null) {
          $this$findContactRequestConfig_u24lambda_u2d0.put("limit", CollectionsKt.listOf(limit.toString()));
       }
@@ -445,7 +444,6 @@ public final class ContactApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$getContactByIdRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$ContactApi$getContactByIdRequestConfig$localVariableQuery$1 = 0;
       if (populate != null) {
          $this$getContactByIdRequestConfig_u24lambda_u2d1.put("populate", CollectionsKt.listOf(populate.toString()));
       }

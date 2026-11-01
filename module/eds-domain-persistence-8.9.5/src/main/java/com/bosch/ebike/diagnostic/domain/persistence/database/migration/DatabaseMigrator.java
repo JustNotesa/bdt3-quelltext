@@ -125,7 +125,6 @@ public final class DatabaseMigrator {
 
          try {
             Connection it = (Connection)e;
-            int $i$a$$use$DatabaseMigrator$doConnectionTest$1 = 0;
             return true;
          } catch (Throwable var9) {
             var2 = var9;
@@ -147,7 +146,6 @@ public final class DatabaseMigrator {
 
       try {
          Connection session = (Connection)var1;
-         int $i$a$$use$DatabaseMigrator$checkSchemaVersion$1 = 0;
          session.setAutoCommit(false);
 
          try {
@@ -156,7 +154,6 @@ public final class DatabaseMigrator {
 
             try {
                Statement stmt = (Statement)var5;
-               int $i$a$$use$DatabaseMigrator$checkSchemaVersion$1$1 = 0;
                stmt.execute(this.createSchemaVersionTableIfNotExists());
                Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
                Integer version = this.getCurrentSchemaVersion(stmt);
@@ -205,7 +202,6 @@ public final class DatabaseMigrator {
 
       try {
          Connection session = (Connection)var1;
-         int $i$a$$use$DatabaseMigrator$doMigrate$1 = 0;
          session.setAutoCommit(false);
          var migrationInformation = session.createStatement();
          Throwable dialect = null;
@@ -213,7 +209,6 @@ public final class DatabaseMigrator {
          Integer var52;
          try {
             Statement stmt = (Statement)migrationInformation;
-            int $i$a$$use$DatabaseMigrator$doMigrate$1$startingVersion$1 = 0;
             stmt.execute(this.createSchemaVersionTableIfNotExists());
             Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
             var52 = this.getCurrentSchemaVersion(stmt);
@@ -238,7 +233,6 @@ public final class DatabaseMigrator {
                boolean var55;
                try {
                   Statement stmt = (Statement)var54;
-                  int $i$a$$use$DatabaseMigrator$doMigrate$1$done$1 = 0;
                   Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
                   Integer var63 = this.getCurrentSchemaVersion(stmt);
                   Intrinsics.checkNotNull(var63);
@@ -247,11 +241,9 @@ public final class DatabaseMigrator {
                   MigrationAction var15 = action;
                   if (var15 instanceof MigrationAction.AutoReCreateTable) {
                      Iterable $this$forEach$iv = ((MigrationAction.AutoReCreateTable)action).getTablesToDelete();
-                     int $i$f$forEach = 0;
 
                      for (Object element$iv : $this$forEach$iv) {
                         String tableName = (String)element$iv;
-                        int $i$a$$forEach$DatabaseMigrator$doMigrate$1$done$1$1 = 0;
                         stmt.execute(dialectx.getDropTableString(tableName));
                      }
 
@@ -265,11 +257,9 @@ public final class DatabaseMigrator {
                      ((MigrationAction.InteractiveMigration)action).getAction().invoke(new DatabaseMigrator.doMigrate$1$done$1$2(session), stmt, dialectx);
                   } else if (var15 instanceof MigrationAction.SimpleMigration) {
                      Iterable $this$forEach$iv = ((MigrationAction.SimpleMigration)action).getCommands();
-                     int $i$f$forEach = 0;
 
                      for (Object element$iv : $this$forEach$iv) {
                         String it = (String)element$iv;
-                        int $i$a$$forEach$DatabaseMigrator$doMigrate$1$done$1$3 = 0;
                         stmt.execute(it);
                      }
                   } else if (var15 instanceof MigrationAction.None) {
@@ -357,7 +347,6 @@ public final class DatabaseMigrator {
 
       try {
          ResultSet objects = (ResultSet)var2;
-         int $i$a$$use$DatabaseMigrator$getCurrentSchemaVersion$1 = 0;
          if (!objects.next()) {
             stmt.executeUpdate("INSERT INTO SCHEMA_VERSIONS VALUES(0, 30)");
             return null;

@@ -117,7 +117,6 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       Continuation var4 = $completion;
       SafeContinuation var5 = new SafeContinuation(IntrinsicsKt.intercepted(var4));
       Continuation cont = var5;
-      int $i$a$$suspendCoroutine$BikeStateWriterImpl$write$2 = 0;
       Object bikeValue = this.writeTransformer.invoke((T)newValue);
       this.messageBusScheduler
          .receiveRequest(

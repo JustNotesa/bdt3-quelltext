@@ -296,7 +296,6 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      self.connectedComponents = connectedComponents;
                      self.prepareUpdate();
                      Either $this$andThenKt$iv = self.gateway.lockExclusive();
-                     int $i$f$andThenKt = 0;
                      if ($this$andThenKt$iv.isLeft()) {
                         Either var15 = $this$andThenKt$iv.coerceLeft();
                         Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
@@ -305,7 +304,6 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      }
 
                      stamp = $this$andThenKt$iv.getRight();
-                     int $i$a$$andThenKt$Bes2BikeUpdateServiceImpl$startUpdate$result$1 = 0;
                      try {
                         $continuation.L$0 = self;
                         $continuation.L$1 = stamp;
@@ -877,8 +875,6 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      var15 = $result;
                      break label95;
                   case 5:
-                     int $i$f$andThenKt = 0;
-                     int $i$a$$andThenKt$Bes2BikeUpdateServiceImpl$doBduApplicationUpdate$2 = 0;
                      ResultKt.throwOnFailure($result);
                      return (Either)$result;
                   default:
@@ -943,14 +939,12 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       }
 
       Either $this$andThenKt$iv = (Either)var15;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          Either var21 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var21, "{\n    this.coerceLeft()\n  }");
          return var21;
       } else {
          Unit var20 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BikeUpdateServiceImpl$doBduApplicationUpdate$2 = 0;
          Bes2FlashAdapter var10002 = this.bduFlashAdapter;
          $continuation.L$0 = null;
          $continuation.L$1 = null;

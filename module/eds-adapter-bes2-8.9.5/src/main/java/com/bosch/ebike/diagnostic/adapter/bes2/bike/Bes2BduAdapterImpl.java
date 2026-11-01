@@ -543,7 +543,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          Object[] var6 = var1;
          String var5 = "BDU information:\n... Component type:      {}\n... Product code:        {}\n... Hardware version:    {}\n... Software version:    {}\n... Part number:         {}\n... Serial number:       {}\n... Serial number label: {}\n... Product line: {}\n... Application id: {}";
          Logger var4 = var10000;
-         int $i$a$$let$Bes2BduAdapterImpl$logComponentInformation$1 = 0;
          String var9 = HexFormat.of().formatHex(it);
          Intrinsics.checkNotNullExpressionValue(var9, "of().formatHex(it)");
          String var10 = var9.toUpperCase(Locale.ROOT);
@@ -1048,7 +1047,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                      ResultKt.throwOnFailure($result);
                      break label75;
                   case 5:
-                     int $i$a$$let$Bes2BduAdapterImpl$doFblInitialization$2 = 0;
                      ResultKt.throwOnFailure($result);
                      return Unit.INSTANCE;
                   default:
@@ -1084,7 +1082,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       }
 
       if (this.getAccessLevelForUserState() != null) {
-         int $i$a$$let$Bes2BduAdapterImpl$doFblInitialization$2 = 0;
          AccessLevel var11 = AccessLevel.LEVEL0;
          Bes2Device var13 = this.getObcDeviceType(null);
          $continuation.L$0 = null;
@@ -1124,14 +1121,12 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                      case 0:
                         ResultKt.throwOnFailure($result);
                         MutableStateFlow $this$update$iv = this.get_openRequestCount();
-                        int $i$f$update = 0;
 
                         Object prevValue$iv;
                         Object nextValue$iv;
                         do {
                            prevValue$iv = $this$update$iv.getValue();
                            int it$iv = ((Number)prevValue$iv).intValue();
-                           int $i$a$$update$Bes2BduAdapterImpl$doFblIdentificationReading$2 = 0;
                            nextValue$iv = Boxing.boxInt(it$iv + 6);
                         } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
@@ -1317,13 +1312,10 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          case 0: {
             ResultKt.throwOnFailure($result);
             Iterable $this$forEach$iv = this.gearBoxDataPointMappings;
-            int $i$f$forEach = 0;
             var4 = $this$forEach$iv.iterator();
             break;
          }
          case 1: {
-            int $i$f$forEach = 0;
-            int $i$a$$forEach$Bes2BduAdapterImpl$readGearBoxProperties$2 = 0;
             var4 = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
@@ -1336,7 +1328,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       while (var4.hasNext()) {
          Object element$iv = var4.next();
          UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-         int $i$a$$forEach$Bes2BduAdapterImpl$readGearBoxProperties$2 = 0;
          $continuation.L$0 = this;
          $continuation.L$1 = var4;
          $continuation.label = 1;
@@ -1350,11 +1341,9 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    private final void clearGearBoxProperties() {
       Iterable $this$forEach$iv = this.gearBoxDataPointMappings;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-         int $i$a$$forEach$Bes2BduAdapterImpl$clearGearBoxProperties$1 = 0;
          it.getServiceDp().setValue(null);
       }
    }
@@ -1391,8 +1380,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       }
    }
 
-   // $VF: Could not properly define all variable types!
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final void fallbackForCorruptComponentType() {
       if (this.getComponentType().getValue() == null || this.getComponentType().getValue() == Bes2ComponentType.COMP_UNSPECIFIED) {
          LOGGER.warn("Drive unit component type could not be read, try mapping via product line");
@@ -1633,13 +1620,10 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                ResultKt.throwOnFailure($result);
                Iterable $this$forEach$iv = Bes2BduAdapterImpl.access$getStatisticsDataPointMappings$p(this.this$0);
                var3 = this.this$0;
-               int $i$f$forEach = 0;
                var5 = $this$forEach$iv.iterator();
                break;
             }
             case 1: {
-               int $i$f$forEach = 0;
-               int $i$a$$forEach$Bes2BduAdapterImpl$readRideStatistics$1$1 = 0;
                var5 = (Iterator)this.L$1;
                var3 = (Bes2BduAdapterImpl)this.L$0;
                ResultKt.throwOnFailure($result);
@@ -1652,7 +1636,6 @@ public final class Bes2BduAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          while (var5.hasNext()) {
             Object element$iv = var5.next();
             UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-            int $i$a$$forEach$Bes2BduAdapterImpl$readRideStatistics$1$1 = 0;
             this.L$0 = var3;
             this.L$1 = var5;
             this.label = 1;

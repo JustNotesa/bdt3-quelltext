@@ -250,7 +250,6 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var7 = userAgent;
       String $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0 = var7;
-      int $i$a$$apply$InstallationAssociateLicenseControllerApi$bdpAssociateLicense1RequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0.toString());
       RequestMethod var10 = RequestMethod.PUT;
       $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(

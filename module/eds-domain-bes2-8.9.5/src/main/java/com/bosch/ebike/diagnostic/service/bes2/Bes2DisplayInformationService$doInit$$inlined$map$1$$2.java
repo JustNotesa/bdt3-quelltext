@@ -62,9 +62,7 @@ public final class Bes2DisplayInformationService$doInit$$inlined$map$1$$2<T> imp
          case 0: {
             ResultKt.throwOnFailure($result);
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
-            int $i$a$$map$Bes2DisplayInformationService$doInit$9 = 0;
             UInt var10000 = this.this$0.getAdapter().getTripTime().getValue();
             Duration var12 = var10000 != null
                ? KotlinBruecke.Duration_box$impl(DurationKt.toDuration(KotlinBruecke.UInt_unbox$impl(var10000), DurationUnit.SECONDS))
@@ -76,7 +74,6 @@ public final class Bes2DisplayInformationService$doInit$$inlined$map$1$$2<T> imp
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

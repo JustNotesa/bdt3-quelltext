@@ -116,12 +116,8 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
    @NotNull
    public final Flow<List<InspectionCategory>> getConnectedComponents() {
       Flow $this$flatMapLatest$iv = this.bikeInformationService.getConnectedAndReadOutComponents();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$flatMapLatest$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       $this$flatMapLatest$iv = new ServiceInspectionSourceBes3$special$$inlined$map$1($this$unsafeTransform$iv$iv, this);
-      $i$f$map = 0;
       return FlowKt.transformLatest($this$flatMapLatest$iv, new ServiceInspectionSourceBes3$special$$inlined$flatMapLatest$1(null));
    }
 
@@ -149,12 +145,8 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
       String serialNumber = this.bus.read(comp.getDataPoints().getSerialNumber());
       Flow var15;
       if (category != null) {
-         int $i$a$$let$ServiceInspectionSourceBes3$toServiceInspectionComponent$1 = 0;
          Flow $this$map$iv = this.productNameService.latestKnownProductName(comp);
-         int $i$f$map = 0;
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-         int $i$f$unsafeTransform = 0;
-         int $i$f$unsafeFlow = 0;
          var15 = new ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1(
             $this$unsafeTransform$iv$iv, category, typeVariantx, serialNumber
          );
@@ -165,8 +157,6 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
       return var15;
    }
 
-   // $VF: Could not properly define all variable types!
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    private final InspectionCategoryType toCategory(BleDevice it) {
       TYPE_VARIANT var10000 = (TYPE_VARIANT)this.bus.read(it.getDataPoints().getTypeVariant());
       return switch (var10000 == null ? -1 : ServiceInspectionSourceBes3.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
@@ -209,10 +199,7 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
    @NotNull
    public final Flow<BikeIdentifier> getBikeIdentifier() {
       Flow $this$map$iv = this.bikeSessionService.getBikeSessionFlow();
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       return (Flow)new ServiceInspectionSourceBes3$getBikeIdentifier$$inlined$map$1($this$unsafeTransform$iv$iv);
    }
 

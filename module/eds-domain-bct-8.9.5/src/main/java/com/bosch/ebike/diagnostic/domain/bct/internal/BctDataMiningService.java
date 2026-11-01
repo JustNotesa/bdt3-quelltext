@@ -139,21 +139,17 @@ public final class BctDataMiningService extends AbstractService {
          BctDataMiningService.prepareDataAndWrite$bbpDetailsDataMiningMap$7.INSTANCE
       };
       Iterable var19 = CollectionsKt.listOf($this$associateBy$iv);
-      int $i$f$associateBy = 0;
       int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(var19, 10)), 16);
       Iterable $this$associateByTo$iv$iv = var19;
       Map destination$iv$iv = new LinkedHashMap(capacity$iv);
-      int $i$f$associateByTo = 0;
 
       for (Object element$iv$iv : $this$associateByTo$iv$iv) {
          KProperty1 it = (KProperty1)element$iv$iv;
          Map var16 = destination$iv$iv;
-         int $i$a$$associateBy$BctDataMiningService$prepareDataAndWrite$bbpDetailsDataMiningMap$8 = 0;
          String var10001 = this.propertyToName(it);
          it = (KProperty1)element$iv$iv;
          String var17 = var10001;
          var16 = var16;
-         $i$a$$associateBy$BctDataMiningService$prepareDataAndWrite$bbpDetailsDataMiningMap$8 = 0;
          Object var18 = it.get(bbpDetails);
          var16.put(var17, var18);
       }

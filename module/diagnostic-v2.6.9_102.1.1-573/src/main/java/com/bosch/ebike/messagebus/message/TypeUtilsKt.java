@@ -29,76 +29,76 @@ public final class TypeUtilsKt {
    @NotNull
    public static final MessageLite wrap(@NotNull Object value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      Object var1 = value;
-      MessageLite var2;
-      if (var1 instanceof Boolean) {
-         var2 = BooleanMessage.newBuilder().setValue((Boolean)value).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value).build()");
-         var2 = var2;
-      } else if (var1 instanceof Byte) {
-         var2 = Int8Message.newBuilder().setValue(((Number)value).byteValue()).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value.toInt()).build()");
-         var2 = var2;
-      } else if (var1 instanceof Integer) {
-         var2 = Int32Message.newBuilder().setValue(((Number)value).intValue()).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value).build()");
-         var2 = var2;
-      } else if (var1 instanceof Short) {
-         var2 = Int16Message.newBuilder().setValue(((Number)value).shortValue()).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value.toInt()).build()");
-         var2 = var2;
-      } else if (var1 instanceof UByte) {
-         var2 = Uint8Message.newBuilder().setValue(KotlinBruecke.UByte_unbox$impl((UByte)value) & 255).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value.toInt()).build()");
-         var2 = var2;
-      } else if (var1 instanceof UInt) {
-         var2 = Uint32Message.newBuilder().setValue(KotlinBruecke.UInt_unbox$impl((UInt)value)).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value.toInt()).build()");
-         var2 = var2;
-      } else if (var1 instanceof UShort) {
-         var2 = Uint16Message.newBuilder().setValue(KotlinBruecke.UShort_unbox$impl((UShort)value) & 65535).build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().setValue(value.toInt()).build()");
-         var2 = var2;
-      } else if (var1 instanceof MessageLite) {
-         var2 = (MessageLite)value;
+      Object valueToWrap = value;
+      MessageLite wrappedMessage;
+      if (valueToWrap instanceof Boolean) {
+         wrappedMessage = BooleanMessage.newBuilder().setValue((Boolean)value).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof Byte) {
+         wrappedMessage = Int8Message.newBuilder().setValue(((Number)value).byteValue()).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value.toInt()).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof Integer) {
+         wrappedMessage = Int32Message.newBuilder().setValue(((Number)value).intValue()).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof Short) {
+         wrappedMessage = Int16Message.newBuilder().setValue(((Number)value).shortValue()).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value.toInt()).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof UByte) {
+         wrappedMessage = Uint8Message.newBuilder().setValue(KotlinBruecke.UByte_unbox$impl((UByte)value) & 255).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value.toInt()).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof UInt) {
+         wrappedMessage = Uint32Message.newBuilder().setValue(KotlinBruecke.UInt_unbox$impl((UInt)value)).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value.toInt()).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof UShort) {
+         wrappedMessage = Uint16Message.newBuilder().setValue(KotlinBruecke.UShort_unbox$impl((UShort)value) & 65535).build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().setValue(value.toInt()).build()");
+         wrappedMessage = wrappedMessage;
+      } else if (valueToWrap instanceof MessageLite) {
+         wrappedMessage = (MessageLite)value;
       } else {
-         if (!(var1 instanceof Unit)) {
+         if (!(valueToWrap instanceof Unit)) {
             throw new UnsupportedOperationException("unknown type " + value);
          }
 
-         var2 = Empty.newBuilder().build();
-         Intrinsics.checkNotNullExpressionValue(var2, "newBuilder().build()");
-         var2 = var2;
+         wrappedMessage = Empty.newBuilder().build();
+         Intrinsics.checkNotNullExpressionValue(wrappedMessage, "newBuilder().build()");
+         wrappedMessage = wrappedMessage;
       }
 
-      return var2;
+      return wrappedMessage;
    }
 
    @NotNull
    public static final Object unwrap(@NotNull MessageLite $this$unwrap) {
       Intrinsics.checkNotNullParameter($this$unwrap, "<this>");
-      MessageLite var1 = $this$unwrap;
-      return var1 instanceof BooleanMessage
+      MessageLite messageToUnwrap = $this$unwrap;
+      return messageToUnwrap instanceof BooleanMessage
          ? ((BooleanMessage)$this$unwrap).getValue()
          : (
-            var1 instanceof Int16Message
+            messageToUnwrap instanceof Int16Message
                ? (short)((Int16Message)$this$unwrap).getValue()
                : (
-                  var1 instanceof Int32Message
+                  messageToUnwrap instanceof Int32Message
                      ? ((Int32Message)$this$unwrap).getValue()
                      : (
-                        var1 instanceof Int8Message
+                        messageToUnwrap instanceof Int8Message
                            ? (byte)((Int8Message)$this$unwrap).getValue()
                            : (
-                              var1 instanceof Uint16Message
+                              messageToUnwrap instanceof Uint16Message
                                  ? KotlinBruecke.UShort_box$impl(KotlinBruecke.UShort_constructor$impl((short)((Uint16Message)$this$unwrap).getValue()))
                                  : (
-                                    var1 instanceof Uint32Message
+                                    messageToUnwrap instanceof Uint32Message
                                        ? KotlinBruecke.UInt_box$impl(KotlinBruecke.UInt_constructor$impl(((Uint32Message)$this$unwrap).getValue()))
                                        : (
-                                          var1 instanceof Uint8Message
+                                          messageToUnwrap instanceof Uint8Message
                                              ? KotlinBruecke.UByte_box$impl(KotlinBruecke.UByte_constructor$impl((byte)((Uint8Message)$this$unwrap).getValue()))
-                                             : (var1 instanceof Empty ? Unit.INSTANCE : $this$unwrap)
+                                             : (messageToUnwrap instanceof Empty ? Unit.INSTANCE : $this$unwrap)
                                        )
                                  )
                            )

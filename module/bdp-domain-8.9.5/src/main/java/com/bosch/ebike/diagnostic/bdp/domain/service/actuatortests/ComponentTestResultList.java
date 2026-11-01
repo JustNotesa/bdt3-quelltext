@@ -51,15 +51,12 @@ public final class ComponentTestResultList {
    private static List<ComponentTestResult> init$args(ComponentTestResultList componentTestResultList) {
       Intrinsics.checkNotNullParameter(componentTestResultList, "componentTestResultList");
       Iterable $this$map$iv = componentTestResultList.componentTestResults;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentTestResult it = (ComponentTestResult)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$ComponentTestResultList$1 = 0;
          var12.add(new ComponentTestResult(it));
       }
 
@@ -69,15 +66,12 @@ public final class ComponentTestResultList {
    @NotNull
    public final Collection<Component> getComponents() {
       Iterable $this$map$iv = this.componentTestResults;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentTestResult it = (ComponentTestResult)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$ComponentTestResultList$getComponents$1 = 0;
          var10.add(it.getComponent());
       }
 
@@ -88,7 +82,6 @@ public final class ComponentTestResultList {
    public final ComponentTestResult getTestResult(@NotNull Component component) {
       Intrinsics.checkNotNullParameter(component, "component");
       Iterable $this$firstOrNull$iv = this.componentTestResults;
-      int $i$f$firstOrNull = 0;
       Iterator var4 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -96,7 +89,6 @@ public final class ComponentTestResultList {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             ComponentTestResult it = (ComponentTestResult)element$iv;
-            int $i$a$$firstOrNull$ComponentTestResultList$getTestResult$1 = 0;
             if (!Intrinsics.areEqual(it.getComponent(), component)) {
                continue;
             }

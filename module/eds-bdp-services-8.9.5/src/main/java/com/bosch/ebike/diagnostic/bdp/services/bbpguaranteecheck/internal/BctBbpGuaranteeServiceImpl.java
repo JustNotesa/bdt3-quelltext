@@ -208,7 +208,6 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
          LocalDate var12;
          if (var10000 != null) {
             String it = var10000;
-            int $i$a$$let$BctBbpGuaranteeServiceImpl$calculateIsInGuarantee$manufacturingDate$1 = 0;
             var12 = LocalDate.parse(it, DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.GERMAN));
          } else {
             var12 = null;

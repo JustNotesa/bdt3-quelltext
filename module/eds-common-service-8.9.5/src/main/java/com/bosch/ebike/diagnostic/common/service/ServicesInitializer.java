@@ -77,11 +77,9 @@ public abstract class ServicesInitializer extends AbstractService {
    protected void doInit() {
       KotlinBruecke.BuildersKt_launch$default(this.getScope(), null, null, new ServicesInitializer.doInit$1(this, null), 3, null);
       Iterable $this$forEach$iv = this.collectedDependencies;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Initializable p0 = (Initializable)element$iv;
-         int $i$a$$forEach$ServicesInitializer$doInit$2 = 0;
          p0.init();
       }
    }
@@ -99,11 +97,9 @@ public abstract class ServicesInitializer extends AbstractService {
    @Override
    public void doShutdown() {
       Iterable $this$forEach$iv = CollectionsKt.asReversed(this.collectedDependencies);
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Initializable p0 = (Initializable)element$iv;
-         int $i$a$$forEach$ServicesInitializer$doShutdown$1 = 0;
          p0.shutdown();
       }
    }
@@ -151,7 +147,6 @@ public abstract class ServicesInitializer extends AbstractService {
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
                Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ServicesInitializer.access$getCollectedDependencies$p(this.this$0));
-               int $i$f$filterIsInstance = 0;
                Sequence var10000 = SequencesKt.filter(
                   $this$filterIsInstance$iv, ServicesInitializer$doInit$1$invokeSuspend$$inlined$filterIsInstance$1.INSTANCE
                );
@@ -159,14 +154,11 @@ public abstract class ServicesInitializer extends AbstractService {
                   var10000, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
                );
                Collection $this$toTypedArray$iv = SequencesKt.toList(SequencesKt.map(var10000, ServicesInitializer.doInit$1.$1.INSTANCE));
-               $i$f$filterIsInstance = 0;
                Collection thisCollection$iv = $this$toTypedArray$iv;
                Object[] var21 = thisCollection$iv.toArray(new StateFlow[0]);
                Intrinsics.checkNotNull(var21, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
                Flow[] flows$iv = (StateFlow[])var21;
                flows$iv = Arrays.copyOf(flows$iv, flows$iv.length);
-               int $i$f$combine = 0;
-               $i$f$filterIsInstance = 0;
                FlowKt.launchIn(
                   FlowKt.onEach(
                      new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$1(flows$iv), new ServicesInitializer.doInit$1.$3(this.this$0, null)
@@ -182,15 +174,12 @@ public abstract class ServicesInitializer extends AbstractService {
                   )
                );
                Collection $this$toTypedArray$ivx = servicesInitialized;
-               int $i$f$toTypedArray = 0;
                Collection thisCollection$ivx = $this$toTypedArray$ivx;
                Object[] var22 = thisCollection$ivx.toArray(new StateFlow[0]);
                Intrinsics.checkNotNull(var22, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
                StateFlow[] var12 = (StateFlow[])var22;
                Flow[] var13 = Arrays.copyOf(var12, var12.length);
                ServicesInitializer var17 = this.this$0;
-               int $i$f$combinex = 0;
-               int $i$f$unsafeFlow = 0;
                FlowKt.launchIn(new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2(var13, var17, servicesInitialized), $this$launch);
                return Unit.INSTANCE;
             default:

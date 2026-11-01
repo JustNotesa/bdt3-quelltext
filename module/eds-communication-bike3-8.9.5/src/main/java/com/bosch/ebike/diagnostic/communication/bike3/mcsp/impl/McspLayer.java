@@ -5,7 +5,7 @@ import com.bosch.ebike.diagnostic.base.domain.bike.communication.mcsp.UsbCommuni
 import com.bosch.ebike.diagnostic.communication.bike3.mcsp.impl.definitions.SegmentationPacket;
 
 public interface McspLayer {
-   boolean onUsbConnected(UsbCommunicationState var1, McspState var2);
+   boolean onUsbConnected(UsbCommunicationState usbState, McspState initialState);
 
    void onUsbDisconnected();
 
@@ -15,5 +15,5 @@ public interface McspLayer {
 
    SegmentationPacket getNextPacket();
 
-   void processNextReceiveSegmentationPackage(byte[] var1);
+   void processNextReceiveSegmentationPackage(byte[] segmentationPackage);
 }

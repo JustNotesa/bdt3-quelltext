@@ -245,11 +245,9 @@ public final class SoftwareUpdateJsonReportGenerator extends JsonBikeReportGener
    private final ReportContent generateUpdateTablesForComponents(SoftwareUpdateResult updateResult) {
       ComponentContent componentUpdateContent = new ComponentContent();
       Iterable $this$forEach$iv = updateResult.getComponentUpdateDetails();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ComponentSoftwareUpdateDetails component = (ComponentSoftwareUpdateDetails)element$iv;
-         int $i$a$$forEach$SoftwareUpdateJsonReportGenerator$generateUpdateTablesForComponents$1 = 0;
          String productCode = component.getProductCode();
          TYPE_VARIANT typeVariant = ProductCodeUtils.getTypeVariantFromProductCode(productCode);
          SubheadlineComponentBlock subheadline = new SubheadlineComponentBlock(this.getComponentName(component), "continuous")
@@ -408,11 +406,9 @@ public final class SoftwareUpdateJsonReportGenerator extends JsonBikeReportGener
       };
       table.setHeader(CollectionsKt.listOf($this$forEach$iv));
       Iterable $this$forEach$ivx = updateResult.getAssistModeUpdateDetails();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$ivx) {
          AssistModeUpdateDetails assistMode = (AssistModeUpdateDetails)element$iv;
-         int $i$a$$forEach$SoftwareUpdateJsonReportGenerator$generateAssistModesAndApplicationsTableContent$1 = 0;
          this.addAppRowToTable(table, assistMode);
       }
 

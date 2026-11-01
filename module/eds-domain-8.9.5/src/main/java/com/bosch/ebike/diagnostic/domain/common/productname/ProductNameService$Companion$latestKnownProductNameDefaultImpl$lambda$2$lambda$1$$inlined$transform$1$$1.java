@@ -58,7 +58,6 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
             ResultKt.throwOnFailure($result);
             ProductName it = (ProductName)value;
             FlowCollector $this$latestKnownProductNameDefaultImpl_u24lambda_u2d2_u24lambda_u2d1_u24lambda_u2d0 = this.$$this$flow;
-            int $i$a$$transform$ProductNameService$Companion$latestKnownProductNameDefaultImpl$1$transformedFlow$1$1 = 0;
             if (it instanceof ProductName.Given) {
                this.$wasGiven$inlined.element = true;
                $continuation.label = 1;
@@ -74,12 +73,10 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
             break;
          }
          case 1: {
-            int $i$a$$transform$ProductNameService$Companion$latestKnownProductNameDefaultImpl$1$transformedFlow$1$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }
          case 2: {
-            int $i$a$$transform$ProductNameService$Companion$latestKnownProductNameDefaultImpl$1$transformedFlow$1$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

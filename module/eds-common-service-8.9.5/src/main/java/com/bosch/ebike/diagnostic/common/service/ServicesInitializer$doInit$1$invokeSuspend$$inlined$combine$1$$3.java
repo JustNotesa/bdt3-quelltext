@@ -53,10 +53,8 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$1
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             List[] itx = (List[])it;
-            int $i$a$$combine$ServicesInitializer$doInit$1$2 = 0;
             List[] $this$fold$iv = itx;
             Object initial$iv = CollectionsKt.emptyList();
-            int $i$f$fold = 0;
             Object accumulator$iv = initial$iv;
             int var12 = 0;
 
@@ -64,7 +62,6 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$1
                Object element$iv = $this$fold$iv[var12];
                Object b = element$iv;
                List a = (List)accumulator$iv;
-               int $i$a$$fold$ServicesInitializer$doInit$1$2$1 = 0;
                accumulator$iv = CollectionsKt.plus(a, (Iterable)b);
             }
 

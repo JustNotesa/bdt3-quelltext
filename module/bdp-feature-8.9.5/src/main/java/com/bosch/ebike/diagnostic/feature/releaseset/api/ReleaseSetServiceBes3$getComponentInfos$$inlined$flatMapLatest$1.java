@@ -63,24 +63,17 @@ public final class ReleaseSetServiceBes3$getComponentInfos$$inlined$flatMapLates
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             ((Boolean)it).booleanValue();
-            int $i$a$$flatMapLatest$ReleaseSetServiceBes3$getComponentInfos$1$1 = 0;
             Iterable $this$map$iv = ReleaseSetServiceBes3.UPDATABLE_COMPONENTS;
-            int $i$f$map$2 = 0;
             Iterable connectedComponentsFiltered = $this$map$iv;
             Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : connectedComponentsFiltered) {
                Component c = (Component)item$iv$iv;
                Collection var15 = destination$iv$iv;
-               int $i$a$$map$ReleaseSetServiceBes3$getComponentInfos$1$connectedComponentFlows$1$3 = 0;
                Flow $this$map$ivx = BusFlowKt.busFlow(
                   ReleaseSetServiceBes3.access$getBus$p(this.this$0), c.getDataPoints().getComponentConnectedAndFullyReadOut()
                );
-               int $i$f$mapx$4 = 0;
                Flow $this$unsafeTransform$iv$iv = $this$map$ivx;
-               int $i$f$unsafeTransform$5 = 0;
-               int $i$f$unsafeFlow$6 = 0;
                var15.add(new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$inlined$map$1($this$unsafeTransform$iv$iv, c));
             }
 
@@ -88,14 +81,9 @@ public final class ReleaseSetServiceBes3$getComponentInfos$$inlined$flatMapLates
             Flow $this$map$ivx = BusFlowKt.busFlow(
                ReleaseSetServiceBes3.access$getBus$p(this.this$0), RemoteControl.INSTANCE.getDataPoints().getRemoteControlStaticFeatureProperties()
             );
-            int $i$f$mapx$7 = 0;
             Flow $this$unsafeTransform$iv$iv = $this$map$ivx;
-            $i$f$mapTo = 0;
-            int $i$f$unsafeFlow$8 = 0;
             Flow canAskObcForSecondBattery = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$map$1($this$unsafeTransform$iv$iv);
-            int $i$f$combine$9 = 0;
             destination$iv$iv = CollectionsKt.toList(connectedComponentFlows);
-            $i$f$mapTo = 0;
             Collection thisCollection$iv$iv = destination$iv$iv;
             Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
             if (var10000 == null) {
@@ -103,13 +91,11 @@ public final class ReleaseSetServiceBes3$getComponentInfos$$inlined$flatMapLates
             }
 
             Flow[] flowArray$iv = (Flow[])var10000;
-            int $i$f$unsafeFlow$10 = 0;
             Flow connectedComponents = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$combine$1(flowArray$iv);
             Flow connectedComponentsFilteredx = FlowKt.combine(
                connectedComponents, canAskObcForSecondBattery, new ReleaseSetServiceBes3.getComponentInfos$1$connectedComponentsFiltered$1(null)
             );
             Flow $this$flatMapLatest$iv = connectedComponentsFilteredx;
-            $i$f$mapTo = 0;
             Flow var10001 = FlowKt.transformLatest(
                $this$flatMapLatest$iv, new ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1(null, this.this$0)
             );

@@ -246,7 +246,6 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       Continuation var3 = $completion;
       SafeContinuation var4 = new SafeContinuation(IntrinsicsKt.intercepted(var3));
       Continuation cont = var4;
-      int $i$a$$suspendCoroutine$BikeStateImpl$forceUpdate$2 = 0;
       $this.messageBusScheduler
          .receiveRequest(
             new ReadRequest<>(

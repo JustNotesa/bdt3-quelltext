@@ -234,7 +234,6 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
          Bes2BatteryInformationService.doInit$2.INSTANCE
       );
       Flow $this$flatMapLatest$iv = this.getAdapter().getSoftwareVersion();
-      int $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$1(null, this)),
@@ -243,7 +242,6 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
          this.getScope()
       );
       $this$flatMapLatest$iv = this.getAdapter().getSoftwareVersion();
-      $i$f$flatMapLatest = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.transformLatest($this$flatMapLatest$iv, new Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2(null, this)),
@@ -493,7 +491,6 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
          String var6;
          if (sn2 != null) {
             byte[] it = sn2;
-            int $i$a$$let$Bes2BatteryInformationService$doInit$2$1 = 0;
             Bes2SerialNumberParser var5 = Bes2SerialNumberParser.INSTANCE;
             String var10001 = Hex.encodeHexString(it);
             Intrinsics.checkNotNullExpressionValue(var10001, "encodeHexString(it)");

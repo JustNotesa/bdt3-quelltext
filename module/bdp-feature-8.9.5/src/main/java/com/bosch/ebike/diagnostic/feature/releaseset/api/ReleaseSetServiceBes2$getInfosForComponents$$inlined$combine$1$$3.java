@@ -53,7 +53,6 @@ public final class ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             Bes2BikeComponent[] itx = (Bes2BikeComponent[])it;
-            int $i$a$$combine$ReleaseSetServiceBes2$getInfosForComponents$1 = 0;
             List var10001 = ArraysKt.toList(itx);
             Continuation var10002 = this;
             this.label = 1;

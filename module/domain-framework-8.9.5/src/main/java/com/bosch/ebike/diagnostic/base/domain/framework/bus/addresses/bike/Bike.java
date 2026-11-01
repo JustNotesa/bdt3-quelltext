@@ -181,7 +181,6 @@ public final class Bike extends AddressBook {
       boolean var10000;
       if (productCode != null) {
          String it = productCode;
-         int $i$a$$let$Bike$hasMultiPurposePort$1 = 0;
          var10000 = mppDriveUnitApplicationRegex.matches(it);
       } else {
          var10000 = false;
@@ -195,7 +194,6 @@ public final class Bike extends AddressBook {
       boolean var10000;
       if (productCode != null) {
          String it = productCode;
-         int $i$a$$let$Bike$hasNoHighPowerPort$1 = 0;
          var10000 = driveUnitWithoutHppRegex.matches(it);
       } else {
          var10000 = false;
@@ -240,7 +238,6 @@ public final class Bike extends AddressBook {
       Short var10000;
       if (data != null) {
          double it = data.doubleValue();
-         int $i$a$$let$Bike$calculateRearWheelCircumferenceChecksum$1 = 0;
          var10000 = INSTANCE.getChecksum((short)(10 * it));
       } else {
          var10000 = null;
@@ -254,7 +251,6 @@ public final class Bike extends AddressBook {
       Short var10000;
       if (data != null) {
          double it = data.doubleValue();
-         int $i$a$$let$Bike$calculateFrontWheelCircumferenceChecksum$1 = 0;
          var10000 = INSTANCE.getChecksum((short)(10 * it));
       } else {
          var10000 = null;
@@ -267,7 +263,6 @@ public final class Bike extends AddressBook {
    public final Short calculateBikeCategoryChecksum(@Nullable BikeCategoryEnum data) {
       Short var10000;
       if (data != null) {
-         int $i$a$$let$Bike$calculateBikeCategoryChecksum$1 = 0;
          var10000 = INSTANCE.getChecksum(data.ordinal());
       } else {
          var10000 = null;
@@ -690,11 +685,9 @@ public final class Bike extends AddressBook {
          public final URI GetBattery(int id) {
             Map $this$getOrPut$iv = Bike.BikeMethods.access$getBatteryGetMethods$cp();
             Object key$iv = id;
-            int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             Object var8;
             if (value$iv == null) {
-               int $i$a$$getOrPut$Bike$BikeMethods$Companion$GetBattery$1 = 0;
                URI var10000 = Bike.INSTANCE.getMethods().getGetBatteries().getBaseAddress().resolve("Get/" + id + "/");
                Intrinsics.checkNotNullExpressionValue(var10000, "Methods.GetBatteries.bas\u2026dress.resolve(\"Get/$id/\")");
                Object answer$iv = var10000;

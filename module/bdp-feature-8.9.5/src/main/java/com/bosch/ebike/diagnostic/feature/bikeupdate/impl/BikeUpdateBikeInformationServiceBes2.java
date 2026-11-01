@@ -129,15 +129,12 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
    @NotNull
    public final List<IbdUpdateComponentId> getCoreComponents() {
       Iterable $this$map$iv = this.bike.getCoreComponentsNow();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2Component it = (Bes2Component)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateBikeInformationServiceBes2$getCoreComponents$1 = 0;
          var10.add(new IbdUpdateComponentIdBes2(it));
       }
 
@@ -173,15 +170,12 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
    @NotNull
    public final List<IbdUpdateComponentId> getComponentsInApplication() {
       Iterable $this$map$iv = this.bike.getConnectedComponentsInApplication();
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2Component it = (Bes2Component)item$iv$iv;
          Collection var10 = destination$iv$iv;
-         int $i$a$$map$BikeUpdateBikeInformationServiceBes2$getComponentsInApplication$1 = 0;
          var10.add(new IbdUpdateComponentIdBes2(it));
       }
 

@@ -90,13 +90,10 @@ public final class ReportsErrorCodesFormatter {
       ErrorCodeReportData errorCodeReportData = new ErrorCodeReportData();
       List errorCodeDataList = new ArrayList();
       Iterable $this$sortedBy$iv = issues;
-      int $i$f$sortedBy = 0;
       $this$sortedBy$iv = CollectionsKt.sortedWith($this$sortedBy$iv, new ReportsErrorCodesFormatter$createErrorCodeData$$inlined$sortedBy$1());
-      $i$f$sortedBy = 0;
 
       for (Object element$iv : $this$sortedBy$iv) {
          Issue issue = (Issue)element$iv;
-         int $i$a$$forEach$ReportsErrorCodesFormatter$createErrorCodeData$2 = 0;
          ErrorCodeData errorCodeData = new ErrorCodeData(issue.getIssueId(), issue.getName(), issue.getDescription(), null, 8, null);
          if (!isCustomerReport) {
             errorCodeData.setAdditionalData(this.buildAdditionalDataFromIssue(issue, context));
@@ -135,7 +132,6 @@ public final class ReportsErrorCodesFormatter {
          CharSequence var5 = ((BikeComponentIssue)issue).getMetaData().getSnapshot();
          CharSequence var8;
          if (StringsKt.isBlank(var5)) {
-            int $i$a$$ifBlank$ReportsErrorCodesFormatter$buildAdditionalDataFromIssue$snapshotDataContent$1 = 0;
             var8 = "-";
          } else {
             var8 = var5;

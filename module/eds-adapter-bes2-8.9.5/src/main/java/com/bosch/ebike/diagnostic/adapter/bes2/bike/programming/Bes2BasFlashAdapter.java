@@ -140,8 +140,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                   var14 = (Either)$result;
                   break label57;
                case 3:
-                  int $i$f$andThenKt = 0;
-                  int $i$a$$andThenKt$Bes2BasFlashAdapter$initializeComponent$4 = 0;
                   ResultKt.throwOnFailure($result);
                   return (Either)$result;
                default:
@@ -176,14 +174,12 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
       }
 
       Either $this$andThenKt$iv = var14;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          var14 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var14, "{\n    this.coerceLeft()\n  }");
          return var14;
       } else {
          Unit var15 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BasFlashAdapter$initializeComponent$4 = 0;
          AccessLevel var19 = AccessLevel.LEVEL0;
          Bes2Device var10002 = this.getObcDeviceType(Bes2ComponentType.COMP_BBA100);
          $continuation.L$0 = null;
@@ -282,8 +278,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                               break;
                            }
                            case 2: {
-                              int $i$f$andThenKt = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
                               ResultKt.throwOnFailure($result);
@@ -291,9 +285,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                               break label97;
                            }
                            case 3: {
-                              int $i$f$andThenKt = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$1 = 0;
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
                               ResultKt.throwOnFailure($result);
@@ -301,9 +292,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                               break label96;
                            }
                            case 4: {
-                              int $i$f$andThenKt = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$2 = 0;
                               fdsApp = (Bes2FlashDataSet)$continuation.L$1;
 
                               ResultKt.throwOnFailure($result);
@@ -311,8 +299,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                               break label95;
                            }
                            case 5: {
-                              int $i$f$andThenKt = 0;
-                              int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$3 = 0;
 
                               ResultKt.throwOnFailure($result);
                               var10000 = $result;
@@ -324,7 +310,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                         }
 
                         Either $this$andThenKt$iv = (Either)var10000;
-                        int $i$f$andThenKt = 0;
                         if ($this$andThenKt$iv.isLeft()) {
                            var41 = $this$andThenKt$iv.coerceLeft();
                            Intrinsics.checkNotNullExpressionValue(var41, "{\n    this.coerceLeft()\n  }");
@@ -332,7 +317,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                         }
 
                         Unit var38 = (Unit)$this$andThenKt$iv.getRight();
-                        int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2 = 0;
                         this.get_progress().setValue(Boxing.boxInt(8));
                         boolean var10001 = fdsApp.isEncrypted();
                         $continuation.L$0 = this;
@@ -345,7 +329,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                      }
 
                      Either $this$andThenKt$iv = (Either)var10000;
-                     int $i$f$andThenKt = 0;
                      if ($this$andThenKt$iv.isLeft()) {
                         var39 = $this$andThenKt$iv.coerceLeft();
                         Intrinsics.checkNotNullExpressionValue(var39, "{\n    this.coerceLeft()\n  }");
@@ -353,7 +336,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                      }
 
                      short it = KotlinBruecke.UShort_unbox$impl((UShort)$this$andThenKt$iv.getRight());
-                     int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$1 = 0;
                      byte[] var45 = fdsApp.getBlocks().get(0).getData();
                      int var10002 = it & '\uffff';
                      $continuation.L$0 = this;
@@ -369,7 +351,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                }
 
                Either $this$andThenKt$iv = var39;
-               int $i$f$andThenKt = 0;
                if ($this$andThenKt$iv.isLeft()) {
                   var41 = $this$andThenKt$iv.coerceLeft();
                   Intrinsics.checkNotNullExpressionValue(var41, "{\n    this.coerceLeft()\n  }");
@@ -377,7 +358,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                }
 
                Unit var40 = (Unit)$this$andThenKt$iv.getRight();
-               int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$2$2 = 0;
                $continuation.L$0 = this;
                $continuation.L$1 = fdsApp;
                $continuation.label = 4;
@@ -391,7 +371,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
          }
 
          Either $this$andThenKt$iv = var41;
-         int $i$f$andThenKt = 0;
          if ($this$andThenKt$iv.isLeft()) {
             Either var47 = $this$andThenKt$iv.coerceLeft();
             Intrinsics.checkNotNullExpressionValue(var47, "{\n    this.coerceLeft()\n  }");
@@ -399,7 +378,6 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
          }
 
          Unit var42 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$3 = 0;
          byte[] var46 = fdsApp.getChecksum();
          $continuation.L$0 = this;
          $continuation.L$1 = null;
@@ -411,14 +389,12 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
       }
 
       Either $this$andThenKt$iv = (Either)var10000;
-      int $i$f$andThenKt = 0;
       Either var43;
       if ($this$andThenKt$iv.isLeft()) {
          var43 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var43, "{\n    this.coerceLeft()\n  }");
       } else {
          Unit var44 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BasFlashAdapter$programApplicationSoftware$3$1 = 0;
          this.get_progress().setValue(Boxing.boxInt(99));
          var43 = Either.right(Unit.INSTANCE);
          Intrinsics.checkNotNullExpressionValue(var43, "right(Unit)");
@@ -504,13 +480,11 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
       }
 
       Either $this$andThenKt$iv = var19;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          var19 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var19, "{\n    this.coerceLeft()\n  }");
       } else {
          byte[] data = (byte[])$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BasFlashAdapter$requestDownload$2 = 0;
          byte[] var8 = data;
          byte var9 = 1;
          int var10 = data.length;

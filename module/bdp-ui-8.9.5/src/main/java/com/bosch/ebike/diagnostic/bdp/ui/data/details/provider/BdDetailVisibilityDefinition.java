@@ -318,7 +318,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var9.hasNext()) {
                   Object var10 = var9.next();
                   DiagnosticDetail it = (DiagnosticDetail)var10;
-                  int $i$a$$find$BdDetailVisibilityDefinition$ComponentLockFeatureEnabledVisibility$1$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), BduComponentLockNonce.INSTANCE)) {
                      continue;
                   }
@@ -401,7 +400,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var8.hasNext()) {
                   Object var9 = var8.next();
                   DiagnosticDetail it = (DiagnosticDetail)var9;
-                  int $i$a$$find$BdDetailVisibilityDefinition$ConnectModuleReadyVisibility$1$connectModuleReady$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), ConnectModuleReady.INSTANCE)) {
                      continue;
                   }
@@ -483,7 +481,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var8.hasNext()) {
                   Object var9 = var8.next();
                   DiagnosticDetail it = (DiagnosticDetail)var9;
-                  int $i$a$$find$BdDetailVisibilityDefinition$EBikeRecoveryIdentifierVisibility$1$recoveryIdentifier$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), EbikeRecoveryIdentifier.INSTANCE)) {
                      continue;
                   }
@@ -565,7 +562,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var9.hasNext()) {
                   Object var10 = var9.next();
                   DiagnosticDetail it = (DiagnosticDetail)var10;
-                  int $i$a$$find$BdDetailVisibilityDefinition$HighPowerPortFilterVisibility$1$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), HighPowerPortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
@@ -655,7 +651,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                label45: {
                   var9 = var8.next();
                   DiagnosticDetail it = (DiagnosticDetail)var9;
-                  int $i$a$$find$BdDetailVisibilityDefinition$LowHighPowerPortVisibilityOld$1$1 = 0;
                   if (Intrinsics.areEqual(it.getDetail(), new WrappedHardwareDetailId<>(ProductCode.INSTANCE))) {
                      Object var12 = it.getValue();
                      String var10000 = var12 instanceof String ? (String)var12 : null;
@@ -747,7 +742,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var9.hasNext()) {
                   Object var10 = var9.next();
                   DiagnosticDetail it = (DiagnosticDetail)var10;
-                  int $i$a$$find$BdDetailVisibilityDefinition$LowPowerPortFilterVisibility$1$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), LowPowerPortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
@@ -830,7 +824,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var9.hasNext()) {
                   Object var10 = var9.next();
                   DiagnosticDetail it = (DiagnosticDetail)var10;
-                  int $i$a$$find$BdDetailVisibilityDefinition$MultiPurposePortVisibility$1$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), MultiPurposePortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
@@ -920,7 +913,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                label40: {
                   var9 = var8.next();
                   DiagnosticDetail it = (DiagnosticDetail)var9;
-                  int $i$a$$find$BdDetailVisibilityDefinition$MultiPurposePortVisibilityOld$1$1 = 0;
                   if (Intrinsics.areEqual(it.getDetail(), new WrappedHardwareDetailId<>(ProductCode.INSTANCE))) {
                      Object var12 = it.getValue();
                      String var10000 = var12 instanceof String ? (String)var12 : null;
@@ -1012,7 +1004,6 @@ public abstract sealed class BdDetailVisibilityDefinition
                if (var8.hasNext()) {
                   Object var9 = var8.next();
                   DiagnosticDetail it = (DiagnosticDetail)var9;
-                  int $i$a$$find$BdDetailVisibilityDefinition$WalkAssistanceMaxSpeedVisibility$1$walkAssistEnabled$1 = 0;
                   if (!Intrinsics.areEqual(it.getDetail(), WalkAssistEnabledIbd.INSTANCE)) {
                      continue;
                   }

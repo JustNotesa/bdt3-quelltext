@@ -47,26 +47,22 @@ public final class ExtendedCapacityReportJsonGenerator extends AbstractCapacityR
       ComponentReportData var10000 = reportData.getBctInformationData();
       if (var10000 != null) {
          ComponentReportData it = var10000;
-         int $i$a$$let$ExtendedCapacityReportJsonGenerator$generateReport$1 = 0;
          report.addContent(this.generateComponentContent(it));
       }
 
       var10000 = reportData.getBbpComponentReportData();
       if (var10000 != null) {
          ComponentReportData it = var10000;
-         int $i$a$$let$ExtendedCapacityReportJsonGenerator$generateReport$2 = 0;
          report.addContent(this.generateComponentContent(it));
       }
 
       CapacityTestResultReportUiData var15 = reportData.getCapacityTestResultReportData();
       if (var15 != null) {
          CapacityTestResultReportUiData it = var15;
-         int $i$a$$let$ExtendedCapacityReportJsonGenerator$generateReport$3 = 0;
          ComponentContent capacityTestContent = this.generateCapacityTestContent(it);
          ErrorCodeReportData var16 = reportData.getCapacityTestErrorData();
          if (var16 != null) {
             ErrorCodeReportData errorData = var16;
-            int $i$a$$let$ExtendedCapacityReportJsonGenerator$generateReport$3$1 = 0;
             this.generateErrorContent(capacityTestContent, errorData);
          }
 
@@ -76,7 +72,6 @@ public final class ExtendedCapacityReportJsonGenerator extends AbstractCapacityR
       GuaranteeResultReportUiData var17 = reportData.getGuaranteeResultReportData();
       if (var17 != null) {
          GuaranteeResultReportUiData it = var17;
-         int $i$a$$let$ExtendedCapacityReportJsonGenerator$generateReport$4 = 0;
          report.addContent(this.generateGuaranteeResultContent$eds_bdp_ui_bct(it));
       }
 

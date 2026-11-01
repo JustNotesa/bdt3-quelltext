@@ -155,11 +155,9 @@ public final class Components {
    public final Components.Battery Battery(int id) {
       Map $this$getOrPut$iv = batteries;
       Object key$iv = id;
-      int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(key$iv);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$$getOrPut$Components$Battery$1 = 0;
          Object answer$iv = new Components.Battery(id, Bike.BikeMethods.Companion.GetBattery(id));
          $this$getOrPut$iv.put(key$iv, answer$iv);
          var10000 = answer$iv;

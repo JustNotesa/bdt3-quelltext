@@ -43,7 +43,6 @@ public final class ReportService$getGenericReportFlow$$inlined$map$1 implements 
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      int $i$a$$unsafeFlow$FlowKt__EmittersKt$unsafeTransform$1 = 0;
       Object var10000 = this.$this_unsafeTransform$inlined
          .collect(
             new ReportService$getGenericReportFlow$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0, this.$content$inlined), $completion

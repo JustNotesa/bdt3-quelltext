@@ -77,15 +77,12 @@ public final class ComponentTestResult {
 
    private static List init$args(ComponentTestResult componentTestResult) {
       Iterable $this$map$iv = componentTestResult.actuatorTestResults;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ActuatorTestResult it = (ActuatorTestResult)item$iv$iv;
          Collection var13 = destination$iv$iv;
-         int $i$a$$map$ComponentTestResult$1 = 0;
          var13.add(it.getDeepCopy());
       }
 
@@ -96,7 +93,6 @@ public final class ComponentTestResult {
    public final ActuatorTestResult getTestResult(@NotNull ActuatorTestStepId actuatorTestStepId, @Nullable DeviceIdentifier deviceId) {
       Intrinsics.checkNotNullParameter(actuatorTestStepId, "actuatorTestStepId");
       Iterable $this$firstOrNull$iv = this.actuatorTestResults;
-      int $i$f$firstOrNull = 0;
       Iterator var5 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -108,7 +104,6 @@ public final class ComponentTestResult {
 
          Object element$iv = var5.next();
          ActuatorTestResult it = (ActuatorTestResult)element$iv;
-         int $i$a$$firstOrNull$ComponentTestResult$getTestResult$1 = 0;
          if (it.getStepResults().get(actuatorTestStepId) != null && (deviceId == null || Intrinsics.areEqual(it.getDeviceId(), deviceId))) {
             var10000 = element$iv;
             break;
@@ -122,7 +117,6 @@ public final class ComponentTestResult {
    public final ActuatorTestResult getTestResult(@NotNull ActuatorTestId actuatorTestId, @Nullable DeviceIdentifier deviceId) {
       Intrinsics.checkNotNullParameter(actuatorTestId, "actuatorTestId");
       Iterable $this$firstOrNull$iv = this.actuatorTestResults;
-      int $i$f$firstOrNull = 0;
       Iterator var5 = $this$firstOrNull$iv.iterator();
 
       Object var10000;
@@ -134,7 +128,6 @@ public final class ComponentTestResult {
 
          Object element$iv = var5.next();
          ActuatorTestResult it = (ActuatorTestResult)element$iv;
-         int $i$a$$firstOrNull$ComponentTestResult$getTestResult$2 = 0;
          if (it.getActuatorTestId() == actuatorTestId && (deviceId == null || Intrinsics.areEqual(it.getDeviceId(), deviceId))) {
             var10000 = element$iv;
             break;

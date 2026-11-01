@@ -257,8 +257,8 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullParameter(settings, "settings");
       Intrinsics.checkNotNullParameter(brcService, "brcService");
       Intrinsics.checkNotNullParameter(mcspService, "mcspService");
-      IService[] var5 = new IService[]{brcService, mcspService};
-      return CollectionsKt.listOf(var5);
+      IService[] services = new IService[]{brcService, mcspService};
+      return CollectionsKt.listOf(services);
    }
 
    @Inject
@@ -274,9 +274,9 @@ public class LbtpStateMachine extends AbstractService {
       this.statechart = LbtpStateMachine.newStatechart("LbtpStateMachine", 1, true);
       this.statechartState = new com.github.klangfarbe.statechart.Metadata();
       this.resourcePullStatuses = new HashMap<>();
-      LocalDateTime var10001 = LocalDateTime.now();
-      Intrinsics.checkNotNullExpressionValue(var10001, "now()");
-      this.lastBrcConnect = var10001;
+      LocalDateTime now = LocalDateTime.now();
+      Intrinsics.checkNotNullExpressionValue(now, "now()");
+      this.lastBrcConnect = now;
    }
 
    // REKONSTRUIERT: Kotlin kennt keine geprüften Ausnahmen – der Statechart-Konstruktor wirft
@@ -425,18 +425,16 @@ public class LbtpStateMachine extends AbstractService {
          getAllStates.get().filter(it -> LbtpStateMachine.initStateMachine$lambda$2(this, it)).forEach(s -> LbtpStateMachine.initStateMachine$lambda$3(this, s));
          getAllStates.get().forEach(s -> LbtpStateMachine.initStateMachine$lambda$4(this, s));
          this.statechart.start(this.statechartState);
-      } catch (StatechartException var9) {
-         StatechartException e = var9;
-         LOGGER.error(var9.getMessage(), var9);
+      } catch (StatechartException statechartException) {
+         StatechartException e = statechartException;
+         LOGGER.error(statechartException.getMessage(), statechartException);
          MutableStateFlow $this$update$iv = this.get_initializationErrors();
-         int $i$f$update = 0;
 
          Object prevValue$iv;
          Object nextValue$iv;
          do {
             prevValue$iv = $this$update$iv.getValue();
             nextValue$iv = (List)prevValue$iv;
-            int $i$a$$update$LbtpStateMachine$initStateMachine$20 = 0;
             nextValue$iv = CollectionsKt.plus((Collection<? extends ExceptionThrown>)nextValue$iv, new ExceptionThrown(e));
          } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
       }
@@ -452,16 +450,16 @@ public class LbtpStateMachine extends AbstractService {
       this.publishErrorOccurred(isError, new Exception(), StatusCode.Unknown, null);
    }
 
-   public static void resetStateMachine$default(LbtpStateMachine var0, boolean var1, int var2, Object var3) {
-      if (var3 != null) {
+   public static void resetStateMachine$default(LbtpStateMachine instance, boolean isError, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: resetStateMachine");
       }
 
-      if ((var2 & 1) != 0) {
-         var1 = true;
+      if ((mask & 1) != 0) {
+         isError = true;
       }
 
-      var0.resetStateMachine(var1);
+      instance.resetStateMachine(isError);
    }
 
    @NotNull
@@ -473,9 +471,9 @@ public class LbtpStateMachine extends AbstractService {
    @NotNull
    public final MutableStateFlow<EResourcePullStatus> onResourceShouldBePulled$eds_communication_bike3(@NotNull String id) {
       Intrinsics.checkNotNullParameter(id, "id");
-      Object var10000 = this.resourcePullStatuses.computeIfAbsent(id, it -> LbtpStateMachine.onResourceShouldBePulled$lambda$6(this, it));
-      Intrinsics.checkNotNullExpressionValue(var10000, "resourcePullStatuses.com\u2026ouldBePulledCallbacks() }");
-      return (MutableStateFlow<EResourcePullStatus>)var10000;
+      Object pullStatusFlow = this.resourcePullStatuses.computeIfAbsent(id, it -> LbtpStateMachine.onResourceShouldBePulled$lambda$6(this, it));
+      Intrinsics.checkNotNullExpressionValue(pullStatusFlow, "resourcePullStatuses.com\u2026ouldBePulledCallbacks() }");
+      return (MutableStateFlow<EResourcePullStatus>)pullStatusFlow;
    }
 
    private final MutableStateFlow<EResourcePullStatus> createResourceShouldBePulledCallbacks() {
@@ -490,23 +488,22 @@ public class LbtpStateMachine extends AbstractService {
    }
 
    private final void handleUsbMessage(byte[] byteBuffer) {
-      Optional var5;
+      Optional optionalMessage;
       if (byteBuffer != null) {
          byte[] it = byteBuffer;
-         int $i$a$$let$LbtpStateMachine$handleUsbMessage$msg$1 = 0;
-         LbtpMessage.Companion var10000 = LbtpMessage.Companion;
-         ByteBuffer var10001 = ByteBuffer.wrap(it);
-         Intrinsics.checkNotNullExpressionValue(var10001, "wrap(it)");
-         var5 = var10000.deserializeOptional(var10001);
+         LbtpMessage.Companion companion = LbtpMessage.Companion;
+         ByteBuffer buffer = ByteBuffer.wrap(it);
+         Intrinsics.checkNotNullExpressionValue(buffer, "wrap(it)");
+         optionalMessage = companion.deserializeOptional(buffer);
       } else {
-         var5 = null;
+         optionalMessage = null;
       }
 
-      Optional msg = var5;
+      Optional msg = optionalMessage;
       if (msg != null ? msg.isPresent() : false) {
-         Object var6 = msg.get();
-         Intrinsics.checkNotNullExpressionValue(var6, "msg.get()");
-         this.acceptMessage((LbtpMessage)var6);
+         Object message = msg.get();
+         Intrinsics.checkNotNullExpressionValue(message, "msg.get()");
+         this.acceptMessage((LbtpMessage)message);
       } else {
          LOGGER.error("Message parsing failed! {}", byteBuffer);
       }
@@ -522,9 +519,9 @@ public class LbtpStateMachine extends AbstractService {
 
    protected void acceptMessage(@NotNull LbtpMessage msg) {
       Intrinsics.checkNotNullParameter(msg, "msg");
-      Entry var2 = LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(msg);
-      Event key = (Event)var2.getKey();
-      Parameter value = (Parameter)var2.getValue();
+      Entry eventEntry = LbtpStateMachine.LbtpEventProvider.INSTANCE.getEvent(msg);
+      Event key = (Event)eventEntry.getKey();
+      Parameter value = (Parameter)eventEntry.getValue();
       LOGGER.trace("Received msg: {} ({})", key, msg);
       this.statechart.dispatchAsynchron(this.statechartState, key, value);
    }
@@ -533,14 +530,14 @@ public class LbtpStateMachine extends AbstractService {
    protected final <T1, T extends T1> Either<StatusCode, T> cast(T1 p, @NotNull Class<T> clazz) {
       Intrinsics.checkNotNullParameter(clazz, "clazz");
       if (clazz.isInstance(p)) {
-         Either var3 = Either.right(clazz.cast(p));
-         Intrinsics.checkNotNullExpressionValue(var3, "right(clazz.cast(p))");
-         return var3;
+         Either rightResult = Either.right(clazz.cast(p));
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(clazz.cast(p))");
+         return rightResult;
       } else {
          LOGGER.error("Not a {}: {}", clazz.getSimpleName(), p);
-         Either var10000 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(StatusCode.Unknown)");
-         return var10000;
+         Either leftResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(StatusCode.Unknown)");
+         return leftResult;
       }
    }
 
@@ -583,93 +580,92 @@ public class LbtpStateMachine extends AbstractService {
    private final Either<ErrorResult, Resource> getResourceById(String id) {
       if (this.getResourceCallback != null) {
          Function1 it = this.getResourceCallback;
-         int $i$a$$let$LbtpStateMachine$getResourceById$1 = 0;
-         Either var10000 = (Either)it.invoke(id);
-         if (var10000 != null) {
-            return var10000;
+         Either callbackResult = (Either)it.invoke(id);
+         if (callbackResult != null) {
+            return callbackResult;
          }
       }
 
-      Either var4 = Either.left(new NotSupported(null));
-      Intrinsics.checkNotNullExpressionValue(var4, "left(BusErrorResult.NotSupported(null))");
-      return var4;
+      Either notSupportedResult = Either.left(new NotSupported(null));
+      Intrinsics.checkNotNullExpressionValue(notSupportedResult, "left(BusErrorResult.NotSupported(null))");
+      return notSupportedResult;
    }
 
    private final Either<StatusCode, LbtpMessage> checkPushMessage(LbtpMessage.Push msg) {
       Either eitherErrorResourcePath = this.getResourceById(msg.getResourceId()).orElseTry(LbtpStateMachine::checkPushMessage$lambda$14);
       if (eitherErrorResourcePath.isLeft()) {
-         Either var3 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var3, "left(StatusCode.Unknown)");
-         return var3;
+         Either leftResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(StatusCode.Unknown)");
+         return leftResult;
       } else {
          this.resourceForPushs = (Resource)eitherErrorResourcePath.getRight();
-         Either var10000 = Either.right(msg);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
-         return var10000;
+         Either rightResult = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+         return rightResult;
       }
    }
 
    private final Either<StatusCode, LbtpMessage> sendAcceptAfterPush(LbtpMessage.Push msg) {
       this.sendMessage(new LbtpMessage.Accept(0, (Object)null));
-      Either var10000 = Either.right(msg);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
-      return var10000;
+      Either rightResult = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+      return rightResult;
    }
 
    private final Either<StatusCode, LbtpMessage> processReceivedPayload(LbtpMessage.Payload msg) {
       if (this.resourceForPushs == null) {
-         Either var5 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var5, "left(StatusCode.Unknown)");
-         return var5;
+         Either noResourceResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(noResourceResult, "left(StatusCode.Unknown)");
+         return noResourceResult;
       } else {
-         Resource var10000 = this.resourceForPushs;
+         Resource pushResource = this.resourceForPushs;
          Intrinsics.checkNotNull(this.resourceForPushs);
-         ByteBuffer var10001 = ByteBuffer.wrap(msg.getData());
-         Intrinsics.checkNotNullExpressionValue(var10001, "wrap(msg.data)");
-         ErrorResult mbError = var10000.writeBuffer(var10001);
+         ByteBuffer dataBuffer = ByteBuffer.wrap(msg.getData());
+         Intrinsics.checkNotNullExpressionValue(dataBuffer, "wrap(msg.data)");
+         ErrorResult mbError = pushResource.writeBuffer(dataBuffer);
          this.resourceForPushs = null;
          if (mbError != null) {
             LOGGER.error("Error in push - write: {}", mbError);
-            Either var4 = Either.left(StatusCode.Unknown);
-            Intrinsics.checkNotNullExpressionValue(var4, "left(StatusCode.Unknown)");
-            return var4;
+            Either writeErrorResult = Either.left(StatusCode.Unknown);
+            Intrinsics.checkNotNullExpressionValue(writeErrorResult, "left(StatusCode.Unknown)");
+            return writeErrorResult;
          } else {
             this.pushSize = msg.getData().length;
-            Either var3 = Either.right(msg);
-            Intrinsics.checkNotNullExpressionValue(var3, "right(msg)");
-            return var3;
+            Either rightResult = Either.right(msg);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+            return rightResult;
          }
       }
    }
 
    private final Either<StatusCode, LbtpMessage> sendCompleteMessagePush(LbtpMessage.Payload msg) {
       if (this.pushSize == null) {
-         Either var2 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var2, "left(StatusCode.Unknown)");
-         return var2;
+         Either leftResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(StatusCode.Unknown)");
+         return leftResult;
       } else {
-         Integer var10003 = this.pushSize;
+         Integer pushSizeValue = this.pushSize;
          Intrinsics.checkNotNull(this.pushSize);
-         this.sendMessage(new LbtpMessage.Completed(var10003, (Object)null));
-         Either var10000 = Either.right(msg);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
-         return var10000;
+         this.sendMessage(new LbtpMessage.Completed(pushSizeValue, (Object)null));
+         Either rightResult = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+         return rightResult;
       }
    }
 
    private final Either<StatusCode, LbtpMessage> processCompleteMessagePush(LbtpMessage.Completed msg) {
-      Integer var10000 = this.pushSize;
-      int var2 = msg.getSize$pVg5ArA();
-      Either var3;
-      if (var10000 != null && var10000 == var2) {
-         var3 = Either.right(msg);
-         Intrinsics.checkNotNullExpressionValue(var3, "right(msg)");
+      Integer pushSizeValue = this.pushSize;
+      int messageSize = msg.getSize$pVg5ArA();
+      Either result;
+      if (pushSizeValue != null && pushSizeValue == messageSize) {
+         result = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(result, "right(msg)");
       } else {
-         var3 = Either.left(StatusCode.SizeMissmatch);
-         Intrinsics.checkNotNullExpressionValue(var3, "{\n      Either.left(Stat\u2026Code.SizeMissmatch)\n    }");
+         result = Either.left(StatusCode.SizeMissmatch);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Stat\u2026Code.SizeMissmatch)\n    }");
       }
 
-      return var3;
+      return result;
    }
 
    private final Either<StatusCode, LbtpMessage> checkPullMessage(LbtpMessage.Pull msg) {
@@ -682,31 +678,31 @@ public class LbtpStateMachine extends AbstractService {
       if (eitherErrorResourcePath.isLeft()) {
          LOGGER.error("Resource not found: {} ({})", msg.getResourceId(), ((ErrorResult)eitherErrorResourcePath.getLeft()).toString());
          this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
-         Either var8 = Either.left(StatusCode.UnknownResource);
-         Intrinsics.checkNotNullExpressionValue(var8, "left(StatusCode.UnknownResource)");
-         return var8;
+         Either resourceNotFoundResult = Either.left(StatusCode.UnknownResource);
+         Intrinsics.checkNotNullExpressionValue(resourceNotFoundResult, "left(StatusCode.UnknownResource)");
+         return resourceNotFoundResult;
       } else {
          Resource mbResourcePath = (Resource)eitherErrorResourcePath.getRight();
          if (mbResourcePath == null) {
             LOGGER.error("Unknown resource: {}", msg.getResourceId());
             this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
-            Either var7 = Either.left(StatusCode.UnknownResource);
-            Intrinsics.checkNotNullExpressionValue(var7, "left(StatusCode.UnknownResource)");
-            return var7;
+            Either unknownResourceResult = Either.left(StatusCode.UnknownResource);
+            Intrinsics.checkNotNullExpressionValue(unknownResourceResult, "left(StatusCode.UnknownResource)");
+            return unknownResourceResult;
          } else {
             Long size = mbResourcePath.getSize();
             if (size != null && size >= msg.getOffset$pVg5ArA()) {
                this.resourceForPull = mbResourcePath;
                LOGGER.trace("check pull OK");
-               Either var6 = Either.right(msg);
-               Intrinsics.checkNotNullExpressionValue(var6, "right(msg)");
-               return var6;
+               Either rightResult = Either.right(msg);
+               Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+               return rightResult;
             } else {
                LOGGER.error("Bad size: {}", size);
                this.cleanupResourceShouldBePulledCallbacks(msg.getResourceId(), EResourcePullStatus.ResourceNotFound);
-               Either var10000 = Either.left(StatusCode.UnknownResource);
-               Intrinsics.checkNotNullExpressionValue(var10000, "left(StatusCode.UnknownResource)");
-               return var10000;
+               Either badSizeResult = Either.left(StatusCode.UnknownResource);
+               Intrinsics.checkNotNullExpressionValue(badSizeResult, "left(StatusCode.UnknownResource)");
+               return badSizeResult;
             }
          }
       }
@@ -714,31 +710,31 @@ public class LbtpStateMachine extends AbstractService {
 
    private final Either<StatusCode, LbtpMessage> startSendingPayload(LbtpMessage.Pull msg) {
       MutableStateFlow notificationAddress = this.resourcePullStatuses.get(msg.getResourceId());
-      Resource var10000 = this.resourceForPull;
+      Resource pullResource = this.resourceForPull;
       Intrinsics.checkNotNull(this.resourceForPull);
-      Long size = var10000.getSize();
+      Long size = pullResource.getSize();
       if (size == null) {
-         Resource var10 = this.resourceForPull;
+         Resource pullResourceForCleanup = this.resourceForPull;
          Intrinsics.checkNotNull(this.resourceForPull);
-         this.cleanupResourceShouldBePulledCallbacks(var10.getId(), EResourcePullStatus.OtherError);
+         this.cleanupResourceShouldBePulledCallbacks(pullResourceForCleanup.getId(), EResourcePullStatus.OtherError);
          LOGGER.error("size null!");
-         Either var9 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var9, "left(StatusCode.Unknown)");
-         return var9;
+         Either sizeUnknownResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(sizeUnknownResult, "left(StatusCode.Unknown)");
+         return sizeUnknownResult;
       }
 
       this.pullSize = (int)size.longValue();
-      var10000 = this.resourceForPull;
+      pullResource = this.resourceForPull;
       Intrinsics.checkNotNull(this.resourceForPull);
-      Either bufferOrError = var10000.getContents(msg.getOffset$pVg5ArA());
+      Either bufferOrError = pullResource.getContents(msg.getOffset$pVg5ArA());
       if (bufferOrError.isLeft()) {
          LOGGER.error("error getting contents!");
-         Resource var10001 = this.resourceForPull;
+         Resource pullResourceForError = this.resourceForPull;
          Intrinsics.checkNotNull(this.resourceForPull);
-         this.cleanupResourceShouldBePulledCallbacks(var10001.getId(), EResourcePullStatus.ResourceNotFound);
-         Either var8 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var8, "left(StatusCode.Unknown)");
-         return var8;
+         this.cleanupResourceShouldBePulledCallbacks(pullResourceForError.getId(), EResourcePullStatus.ResourceNotFound);
+         Either contentsErrorResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(contentsErrorResult, "left(StatusCode.Unknown)");
+         return contentsErrorResult;
       }
 
       byte[] data = (byte[])bufferOrError.getRight();
@@ -755,9 +751,9 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullExpressionValue(data, "data");
       this.sendMessage(new LbtpMessage.Payload(data));
       this.debugOutputFiles(msg, data);
-      Either var7 = Either.right(msg);
-      Intrinsics.checkNotNullExpressionValue(var7, "right(msg)");
-      return var7;
+      Either rightResult = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+      return rightResult;
    }
 
    public final void debugOutputFiles(@NotNull LbtpMessage.Pull msg, @NotNull byte[] data) {
@@ -772,8 +768,8 @@ public class LbtpStateMachine extends AbstractService {
                .resolve(this.lastBrcConnect.format(DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss__SSSS")));
             Files.createDirectories(targetDir);
             Path targetFile = targetDir.resolve(KotlinBruecke.UInt_toString$impl(msg.getOffset$pVg5ArA()) + "__" + msg.getResourceId());
-            OpenOption[] var5 = new OpenOption[]{StandardOpenOption.CREATE_NEW};
-            Files.write(targetFile, data, var5);
+            OpenOption[] options = new OpenOption[]{StandardOpenOption.CREATE_NEW};
+            Files.write(targetFile, data, options);
             LOGGER.info("DEBUG_SAVE_TRANSFERRED_FILES_TO_DISK: wrote file {}", targetFile);
          } catch (InterruptedException e) {
             LOGGER.warn("DEBUG_SAVE_TRANSFERRED_FILES_TO_DISK: Interrupted saving debug output", e);
@@ -785,66 +781,65 @@ public class LbtpStateMachine extends AbstractService {
    }
 
    private final Either<StatusCode, LbtpMessage> processCompleteMessagePull(LbtpMessage.Completed msg) {
-      MutableStateFlow var10000;
+      MutableStateFlow statusFlow;
       if (this.resourceForPull != null) {
          Resource it = this.resourceForPull;
-         int $i$a$$let$LbtpStateMachine$processCompleteMessagePull$notificationAddress$1 = 0;
-         var10000 = this.resourcePullStatuses.get(it.getId());
+         statusFlow = this.resourcePullStatuses.get(it.getId());
       } else {
-         var10000 = null;
+         statusFlow = null;
       }
 
-      MutableStateFlow notificationAddress = var10000;
-      Integer var6 = this.pullSize;
-      int var3 = msg.getSize$pVg5ArA();
-      if (var6 != null && var6 == var3) {
+      MutableStateFlow notificationAddress = statusFlow;
+      Integer pullSizeValue = this.pullSize;
+      int messageSize = msg.getSize$pVg5ArA();
+      if (pullSizeValue != null && pullSizeValue == messageSize) {
          if (notificationAddress != null) {
-            Resource var9 = this.resourceForPull;
+            Resource pullResource = this.resourceForPull;
             Intrinsics.checkNotNull(this.resourceForPull);
-            this.cleanupResourceShouldBePulledCallbacks(var9.getId(), EResourcePullStatus.SendComplete);
+            this.cleanupResourceShouldBePulledCallbacks(pullResource.getId(), EResourcePullStatus.SendComplete);
          }
 
-         Either var8 = Either.right(msg);
-         Intrinsics.checkNotNullExpressionValue(var8, "right(msg)");
-         return var8;
+         Either rightResult = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+         return rightResult;
       } else {
          if (notificationAddress != null) {
-            Resource var10001 = this.resourceForPull;
+            Resource pullResourceForError = this.resourceForPull;
             Intrinsics.checkNotNull(this.resourceForPull);
-            this.cleanupResourceShouldBePulledCallbacks(var10001.getId(), EResourcePullStatus.ErrorInSend);
+            this.cleanupResourceShouldBePulledCallbacks(pullResourceForError.getId(), EResourcePullStatus.ErrorInSend);
          }
 
          LOGGER.error("Size missmatch: {} != {}", KotlinBruecke.UInt_box$impl(msg.getSize$pVg5ArA()), this.pullSize);
-         Either var7 = Either.left(StatusCode.SizeMissmatch);
-         Intrinsics.checkNotNullExpressionValue(var7, "left(StatusCode.SizeMissmatch)");
-         return var7;
+         Either sizeMissmatchResult = Either.left(StatusCode.SizeMissmatch);
+         Intrinsics.checkNotNullExpressionValue(sizeMissmatchResult, "left(StatusCode.SizeMissmatch)");
+         return sizeMissmatchResult;
       }
    }
 
    private final Either<StatusCode, LbtpMessage> sendCompleteMessagePull(LbtpMessage.Completed msg) {
       if (this.pullSize == null) {
          LOGGER.error("Unknown size!");
-         Either var2 = Either.left(StatusCode.Unknown);
-         Intrinsics.checkNotNullExpressionValue(var2, "left(StatusCode.Unknown)");
-         return var2;
+         Either leftResult = Either.left(StatusCode.Unknown);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(StatusCode.Unknown)");
+         return leftResult;
       } else {
-         Integer var10003 = this.pullSize;
+         Integer pullSizeValue = this.pullSize;
          Intrinsics.checkNotNull(this.pullSize);
-         this.sendMessage(new LbtpMessage.Completed(var10003, (Object)null));
+         this.sendMessage(new LbtpMessage.Completed(pullSizeValue, (Object)null));
          this.resourceForPull = null;
          this.pullSize = null;
-         Either var10000 = Either.right(msg);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
-         return var10000;
+         Either rightResult = Either.right(msg);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+         return rightResult;
       }
    }
 
    private final Either<StatusCode, LbtpMessage> sendErrorMessage(LbtpMessage.Interrupt msg) {
       this.sendMessage(msg);
       this.cleanupHandles();
-      Either var10000 = Either.right(msg);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(msg)");
-      return var10000;
+      Either rightResult = Either.right(msg);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(msg)");
+      return rightResult;
    }
 
    private final Transition createErrorTransition(State s) {
@@ -862,18 +857,18 @@ public class LbtpStateMachine extends AbstractService {
 
    @NotNull
    public final State getCurrentState() {
-      State var10000 = this.statechartState.getData(this.statechart).currentState;
-      Intrinsics.checkNotNullExpressionValue(var10000, "statechartState.getData(statechart).currentState");
-      return var10000;
+      State currentState = this.statechartState.getData(this.statechart).currentState;
+      Intrinsics.checkNotNullExpressionValue(currentState, "statechartState.getData(statechart).currentState");
+      return currentState;
    }
 
    private final void cleanupHandles() {
       this.resourceForPushs = null;
       this.pushSize = null;
       if (this.resourceForPull != null) {
-         Resource var10000 = this.resourceForPull;
+         Resource pullResource = this.resourceForPull;
          Intrinsics.checkNotNull(this.resourceForPull);
-         String id = var10000.getId();
+         String id = pullResource.getId();
          this.cleanupResourceShouldBePulledCallbacks(id, EResourcePullStatus.OtherError);
       }
 
@@ -902,7 +897,7 @@ public class LbtpStateMachine extends AbstractService {
       Intrinsics.checkNotNullParameter($sendCompletePush, "$sendCompletePush");
       Intrinsics.checkNotNullParameter($waitForCompletePush, "$waitForCompletePush");
       Intrinsics.checkNotNullParameter($waitForCompletePull, "$waitForCompletePull");
-      State[] var7 = new State[]{
+      State[] states = new State[]{
          this$0.idle,
          $pushReceived,
          $receivePayload,
@@ -914,7 +909,7 @@ public class LbtpStateMachine extends AbstractService {
          this$0.errorOccurred
       };
       // Stream.<State>of erzwingt die Varargs-Form (Bytecode: Stream.of([Ljava/lang/Object;)), nicht of(T t)
-      return Stream.<State>of(var7);
+      return Stream.<State>of(states);
    }
 
    private static final boolean initStateMachine$lambda$2(LbtpStateMachine this$0, State it) {
@@ -1000,8 +995,8 @@ public class LbtpStateMachine extends AbstractService {
    }
 
    private static final Either checkPushMessage$lambda$14() {
-      String var0 = "create resource here";
-      throw new NotImplementedError("An operation is not implemented: " + var0);
+      String message = "create resource here";
+      throw new NotImplementedError("An operation is not implemented: " + message);
    }
 
    // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
@@ -1074,9 +1069,9 @@ public class LbtpStateMachine extends AbstractService {
    }
 
    static {
-      ByteOrder var10000 = ByteOrder.BIG_ENDIAN;
+      ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
       Intrinsics.checkNotNullExpressionValue(ByteOrder.BIG_ENDIAN, "BIG_ENDIAN");
-      CHANNEL_BYTE_ORDER = var10000;
+      CHANNEL_BYTE_ORDER = byteOrder;
    }
 
    @Metadata(
@@ -1210,24 +1205,24 @@ public class LbtpStateMachine extends AbstractService {
       @NotNull
       public final Event getEvent(@NotNull Class<? extends LbtpMessage> forMessage) {
          Intrinsics.checkNotNullParameter(forMessage, "forMessage");
-         Object var10000 = events.computeIfAbsent(forMessage, it -> LbtpStateMachine.LbtpEventProvider.getEvent$lambda$0(forMessage, it));
-         Intrinsics.checkNotNullExpressionValue(var10000, "events.computeIfAbsent(f\u2026canonicalName) {}\n      }");
-         return (Event)var10000;
+         Object event = events.computeIfAbsent(forMessage, it -> LbtpStateMachine.LbtpEventProvider.getEvent$lambda$0(forMessage, it));
+         Intrinsics.checkNotNullExpressionValue(event, "events.computeIfAbsent(f\u2026canonicalName) {}\n      }");
+         return (Event)event;
       }
 
       @NotNull
       public final Entry<Event, Parameter> getEvent(@NotNull LbtpMessage message) {
          Intrinsics.checkNotNullParameter(message, "message");
-         Entry var10000 = Map.entry(this.getEvent((Class<? extends LbtpMessage>)message.getClass()), new LbtpStateMachine.LbtpParameter(message));
-         Intrinsics.checkNotNullExpressionValue(var10000, "entry(getEvent(message.j\u2026, LbtpParameter(message))");
-         return var10000;
+         Entry entry = Map.entry(this.getEvent((Class<? extends LbtpMessage>)message.getClass()), new LbtpStateMachine.LbtpParameter(message));
+         Intrinsics.checkNotNullExpressionValue(entry, "entry(getEvent(message.j\u2026, LbtpParameter(message))");
+         return entry;
       }
 
       private static final Event getEvent$lambda$0(Class $forMessage, Class it) {
          Intrinsics.checkNotNullParameter($forMessage, "$forMessage");
          Intrinsics.checkNotNullParameter(it, "it");
-         String var2 = $forMessage.getCanonicalName();
-         return new LbtpStateMachine.LbtpEventProvider.getEvent$1$1(var2);
+         String canonicalName = $forMessage.getCanonicalName();
+         return new LbtpStateMachine.LbtpEventProvider.getEvent$1$1(canonicalName);
       }
 
       @Metadata(
@@ -1318,7 +1313,7 @@ public class LbtpStateMachine extends AbstractService {
       public LbtpStatemachineState(@NotNull String name, @Nullable LbtpState lbtpState, Context parent) throws StatechartException {
          super(LbtpStateMachine.checkLbtpState(lbtpState, name), parent);
          this.lbtpState = lbtpState;
-         this.setEntryAction((var1, var2) -> LbtpStateMachine.LbtpStatemachineState._init_$lambda$0(this, var1, var2));
+         this.setEntryAction((metadata, parameter) -> LbtpStateMachine.LbtpStatemachineState._init_$lambda$0(this, metadata, parameter));
       }
 
       // Bytecode-Reihenfolge: checkNotNullParameter(lbtpState) (Offset 0) → lbtpState.name()
@@ -1327,7 +1322,7 @@ public class LbtpStateMachine extends AbstractService {
          this(LbtpStateMachine.lbtpStateName(lbtpState), lbtpState, parent);
       }
 
-      private static final void _init_$lambda$0(LbtpStateMachine.LbtpStatemachineState this$0, com.github.klangfarbe.statechart.Metadata var1, Parameter var2) {
+      private static final void _init_$lambda$0(LbtpStateMachine.LbtpStatemachineState this$0, com.github.klangfarbe.statechart.Metadata metadata, Parameter parameter) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
          LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Entered state: {}", this$0.lbtpState);
       }
@@ -1360,9 +1355,9 @@ public class LbtpStateMachine extends AbstractService {
          super(3);
       }
 
-      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata var1, @NotNull Parameter var2, R var3) {
-         Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
-         Intrinsics.checkNotNullParameter(var2, "<anonymous parameter 1>");
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata metadata, @NotNull Parameter parameter, R result) {
+         Intrinsics.checkNotNullParameter(metadata, "<anonymous parameter 0>");
+         Intrinsics.checkNotNullParameter(parameter, "<anonymous parameter 1>");
       }
 
       // Brücke wie im Original-Bytecode (Kotlin-Lambda mit primitiven/Unsigned-Typen)
@@ -1400,9 +1395,9 @@ public class LbtpStateMachine extends AbstractService {
       }
 
       @NotNull
-      public final Either<StatusCode, Unit> invoke(@NotNull LbtpMessage.Interrupt var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         StatusCode statusCode = var1.component1();
+      public final Either<StatusCode, Unit> invoke(@NotNull LbtpMessage.Interrupt interrupt) {
+         Intrinsics.checkNotNullParameter(interrupt, "<name for destructuring parameter 0>");
+         StatusCode statusCode = interrupt.component1();
          LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().error("Transmission interrupted! {}", statusCode.name());
          LbtpStateMachine.access$cleanupHandles(this.this$0);
          if (this.this$0.getCurrentState() == this.this$0.getSendPayload$eds_communication_bike3()) {
@@ -1410,9 +1405,9 @@ public class LbtpStateMachine extends AbstractService {
             this.this$0.getChannel().cancelCurrentTransferByTruncating();
          }
 
-         Either var10000 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
-         return var10000;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         return rightResult;
       }
    }
 
@@ -1464,9 +1459,9 @@ public class LbtpStateMachine extends AbstractService {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LbtpStateMachine.doInit$1 var3 = new LbtpStateMachine.doInit$1(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return var3;
+         LbtpStateMachine.doInit$1 continuation = new LbtpStateMachine.doInit$1(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return continuation;
       }
 
       @Nullable
@@ -1519,10 +1514,10 @@ public class LbtpStateMachine extends AbstractService {
                   LbtpStateMachine.access$getLOGGER$cp$LbtpStateMachine().info("Resetting state machine due to mcsp disconnect");
                   this.this$0.resetStateMachine(false);
                } else {
-                  LbtpStateMachine var10000 = this.this$0;
-                  LocalDateTime var10001 = LocalDateTime.now();
-                  Intrinsics.checkNotNullExpressionValue(var10001, "now()");
-                  LbtpStateMachine.access$setLastBrcConnect$p(var10000, var10001);
+                  LbtpStateMachine instance = this.this$0;
+                  LocalDateTime now = LocalDateTime.now();
+                  Intrinsics.checkNotNullExpressionValue(now, "now()");
+                  LbtpStateMachine.access$setLastBrcConnect$p(instance, now);
                }
 
                return Unit.INSTANCE;
@@ -1534,9 +1529,9 @@ public class LbtpStateMachine extends AbstractService {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LbtpStateMachine.initStateMachine$1 var3 = new LbtpStateMachine.initStateMachine$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         LbtpStateMachine.initStateMachine$1 continuation = new LbtpStateMachine.initStateMachine$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable
@@ -1608,10 +1603,10 @@ public class LbtpStateMachine extends AbstractService {
          this.this$0 = $receiver;
       }
 
-      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage msg) {
          Intrinsics.checkNotNullParameter(m, "m");
          Intrinsics.checkNotNullParameter(p, "p");
-         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         Intrinsics.checkNotNullParameter(msg, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
       }
 
@@ -1712,10 +1707,10 @@ public class LbtpStateMachine extends AbstractService {
          this.this$0 = $receiver;
       }
 
-      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage msg) {
          Intrinsics.checkNotNullParameter(m, "m");
          Intrinsics.checkNotNullParameter(p, "p");
-         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         Intrinsics.checkNotNullParameter(msg, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
       }
 
@@ -1847,10 +1842,10 @@ public class LbtpStateMachine extends AbstractService {
          this.this$0 = $receiver;
       }
 
-      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage msg) {
          Intrinsics.checkNotNullParameter(m, "m");
          Intrinsics.checkNotNullParameter(p, "p");
-         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         Intrinsics.checkNotNullParameter(msg, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
       }
 
@@ -1951,10 +1946,10 @@ public class LbtpStateMachine extends AbstractService {
          this.this$0 = $receiver;
       }
 
-      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage var3) {
+      public final void invoke(@NotNull com.github.klangfarbe.statechart.Metadata m, @NotNull Parameter p, @NotNull LbtpMessage msg) {
          Intrinsics.checkNotNullParameter(m, "m");
          Intrinsics.checkNotNullParameter(p, "p");
-         Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
+         Intrinsics.checkNotNullParameter(msg, "<anonymous parameter 2>");
          LbtpStateMachine.access$publishOk(this.this$0, m, p);
       }
 

@@ -277,7 +277,6 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
 
          try {
             BufferedInputStream inputStream = e;
-            int $i$a$$use$ProductionContainerServiceImpl$importParsedProductionContainer$1 = 0;
             ProductionContainerFile fileHolder = new ProductionContainerFile();
             fileHolder.setBackingContainer(inputStream.readAllBytes());
             return this.importProductionContainerDirect(fileHolder, data);
@@ -794,7 +793,6 @@ public class ProductionContainerServiceImpl extends AbstractService implements P
       label16: {
          if (t != null) {
             HasPath p0 = t;
-            int $i$a$$let$ProductionContainerServiceImpl$getResourcesForComponent$registerResourceNullable$1 = 0;
             var6 = getResourcesForComponent$registerResource(this$0, $id, p0);
             if (var6 != null) {
                var6 = var6.mapRight(lp$0 -> ProductionContainerServiceImpl.getResourcesForComponent$registerResourceNullable$lambda$27((com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.application.ProductionContainer.WithResource)lp$0));

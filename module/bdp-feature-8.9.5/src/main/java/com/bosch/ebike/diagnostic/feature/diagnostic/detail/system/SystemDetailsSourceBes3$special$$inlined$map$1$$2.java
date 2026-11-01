@@ -61,19 +61,14 @@ public final class SystemDetailsSourceBes3$special$$inlined$map$1$$2<T> implemen
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             Set it = (Set)valuex;
-            int $i$a$$map$SystemDetailsSourceBes3$activeAssistModes$1 = 0;
             Iterable $this$filter$iv = it;
-            int $i$f$filter = 0;
             Iterable $this$filterTo$iv$iv = $this$filter$iv;
             var destination$iv$iv = new ArrayList();
-            int $i$f$filterTo = 0;
 
             for (Object element$iv$iv : $this$filterTo$iv$iv) {
                IbdAssistMode assistMode = (IbdAssistMode)element$iv$iv;
-               int $i$a$$filter$SystemDetailsSourceBes3$activeAssistModes$1$1 = 0;
                if (assistMode.getActive()) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -87,7 +82,6 @@ public final class SystemDetailsSourceBes3$special$$inlined$map$1$$2<T> implemen
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

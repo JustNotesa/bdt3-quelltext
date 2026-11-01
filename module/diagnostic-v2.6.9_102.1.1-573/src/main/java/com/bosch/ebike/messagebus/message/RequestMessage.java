@@ -22,5 +22,5 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface RequestMessage extends Sequential, Directed {
    @NotNull
-   ResponseMessage createResponse(@NotNull ResponseMessageStatusCode var1);
+   ResponseMessage createResponse(@NotNull ResponseMessageStatusCode statusCode);
 }

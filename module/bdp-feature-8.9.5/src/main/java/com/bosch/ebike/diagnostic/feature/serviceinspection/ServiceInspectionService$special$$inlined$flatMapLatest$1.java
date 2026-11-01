@@ -59,7 +59,6 @@ public final class ServiceInspectionService$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             BikeGeneration var10001 = (BikeGeneration)it;
-            int $i$a$$flatMapLatest$ServiceInspectionService$connectedComponents$1 = 0;
 
             Flow var10000 = switch (ServiceInspectionService.WhenMappings.$EnumSwitchMapping$0[var10001.ordinal()]) {
                case 1 -> this.this$0.getBes2Source().getConnectedComponents();

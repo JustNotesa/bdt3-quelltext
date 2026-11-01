@@ -107,15 +107,12 @@ public final class ComponentTestResultHelper {
          Intrinsics.checkNotNullParameter(componentTestList, "componentTestList");
          Intrinsics.checkNotNullParameter(createComponentTestResult, "createComponentTestResult");
          Iterable $this$map$iv = componentTestList.getAllComponentTests();
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTest it = (ComponentTest)item$iv$iv;
             Collection var13 = destination$iv$iv;
-            int $i$a$$map$ComponentTestResultHelper$Companion$createComponentTestResultList$resultList$1 = 0;
             var13.add((ComponentTestResult)createComponentTestResult.invoke(it));
          }
 
@@ -138,15 +135,12 @@ public final class ComponentTestResultHelper {
       public final ComponentTestResult createComponentTestResult(@NotNull ComponentTest componentTest) {
          Intrinsics.checkNotNullParameter(componentTest, "componentTest");
          Iterable $this$map$iv = componentTest.getActuatorTests();
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ActuatorTest it = (ActuatorTest)item$iv$iv;
             Collection var12 = destination$iv$iv;
-            int $i$a$$map$ComponentTestResultHelper$Companion$createComponentTestResult$testResults$1 = 0;
             var12.add(ComponentTestResultHelper.Companion.createActuatorTestResult(it));
          }
 
@@ -156,16 +150,13 @@ public final class ComponentTestResultHelper {
 
       private final ActuatorTestResult createActuatorTestResult(ActuatorTest actuatorTest) {
          Iterable $this$associate$iv = actuatorTest.getSteps();
-         int $i$f$associate = 0;
          int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associate$iv, 10)), 16);
          Iterable $this$associateTo$iv$iv = $this$associate$iv;
          Map destination$iv$iv = new LinkedHashMap(capacity$iv);
-         int $i$f$associateTo = 0;
 
          for (Object element$iv$iv : $this$associateTo$iv$iv) {
             Map var11 = destination$iv$iv;
             ActuatorTestStep it = (ActuatorTestStep)element$iv$iv;
-            int $i$a$$associate$ComponentTestResultHelper$Companion$createActuatorTestResult$stepResults$1 = 0;
             Pair var14 = new Pair<>(it.getId(), ActuatorTestStepResult.NOT_TESTED);
             var11.put(var14.getFirst(), var14.getSecond());
          }
@@ -183,39 +174,31 @@ public final class ComponentTestResultHelper {
          Intrinsics.checkNotNullParameter(testResultsToAdd, "testResultsToAdd");
          ArrayList newList = new ArrayList();
          Iterable $this$map$iv = testResultsToAdd;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTestResult newTestResults = (ComponentTestResult)item$iv$iv;
             Collection var19 = destination$iv$iv;
-            int $i$a$$map$ComponentTestResultHelper$Companion$addResultsToList$newComponents$1 = 0;
             var19.add(newTestResults.getComponent());
          }
 
          List newComponents = (List)destination$iv$iv;
          $this$map$iv = componentTestResultList.getAllResults();
-         $i$f$map = 0;
 
          for (Object element$iv : $this$map$iv) {
             ComponentTestResult previousTestResults = (ComponentTestResult)element$iv;
-            int $i$a$$forEach$ComponentTestResultHelper$Companion$addResultsToList$1 = 0;
             if (!newComponents.contains(previousTestResults.getComponent())) {
                newList.add(previousTestResults);
             }
          }
 
          $this$map$iv = testResultsToAdd;
-         $i$f$map = 0;
 
          for (Object element$iv : $this$map$iv) {
             ComponentTestResult resultToAdd = (ComponentTestResult)element$iv;
-            int $i$a$$forEach$ComponentTestResultHelper$Companion$addResultsToList$2 = 0;
             Component component = resultToAdd.getComponent();
             List newTestResults = componentTestResultList.getAllResults();
-            int $i$f$firstOrNull = 0;
             Iterator var14 = newTestResults.iterator();
 
             Object var10000;
@@ -227,7 +210,6 @@ public final class ComponentTestResultHelper {
 
                Object element$ivx = var14.next();
                ComponentTestResult it = (ComponentTestResult)element$ivx;
-               int $i$a$$firstOrNull$ComponentTestResultHelper$Companion$addResultsToList$2$matchingOldComponentTestResult$1 = 0;
                if (Intrinsics.areEqual(it.getComponent(), resultToAdd.getComponent())) {
                   var10000 = element$ivx;
                   break;
@@ -251,16 +233,12 @@ public final class ComponentTestResultHelper {
          List oldTestResults = oldTestResult.getActuatorTestResults();
          List newTestResults = newTestResult.getActuatorTestResults();
          Iterable $this$filter$iv = newTestResults;
-         int $i$f$filter = 0;
          Iterable $this$filterTo$iv$iv = $this$filter$iv;
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
 
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             ActuatorTestResult newResult = (ActuatorTestResult)element$iv$iv;
-            int $i$a$$filter$ComponentTestResultHelper$Companion$mergeActuatorTestResultsOfComponentTestResult$newTestResultsToTake$1 = 0;
             var $this$none$iv = oldTestResults;
-            int $i$f$none = 0;
             boolean var10000;
             if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                var10000 = true;
@@ -275,7 +253,6 @@ public final class ComponentTestResultHelper {
 
                   Object element$iv = var18.next();
                   ActuatorTestResult oldResult = (ActuatorTestResult)element$iv;
-                  int $i$a$$none$ComponentTestResultHelper$Companion$mergeActuatorTestResultsOfComponentTestResult$newTestResultsToTake$1$1 = 0;
                   if (newResult.getActuatorTestId() == oldResult.getActuatorTestId() && Intrinsics.areEqual(newResult.getDeviceId(), oldResult.getDeviceId())) {
                      var10000 = false;
                      break;

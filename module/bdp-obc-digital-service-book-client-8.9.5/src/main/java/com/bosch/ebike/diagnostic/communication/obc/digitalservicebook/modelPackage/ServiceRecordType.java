@@ -102,12 +102,10 @@ public enum ServiceRecordType {
          Object var13;
          if (data != null) {
             Object it = data;
-            int $i$a$$let$ServiceRecordType$Companion$decode$1 = 0;
             String var10000 = String.valueOf(it).toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
             String normalizedData = var10000;
             Object[] $this$firstOrNull$iv = ServiceRecordType.values();
-            int $i$f$firstOrNull = 0;
             int var7 = 0;
             int var8 = $this$firstOrNull$iv.length;
 
@@ -122,7 +120,6 @@ public enum ServiceRecordType {
                label26: {
                   element$iv = $this$firstOrNull$iv[var7];
                   ServiceRecordType value = (ServiceRecordType)element$iv;
-                  int $i$a$$firstOrNull$ServiceRecordType$Companion$decode$1$1 = 0;
                   if (it != value) {
                      String var10001 = String.valueOf(value).toLowerCase(Locale.ROOT);
                      Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).toLowerCase(Locale.ROOT)");

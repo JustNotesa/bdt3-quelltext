@@ -87,27 +87,22 @@ public final class RequestRepeater {
          }
 
          Iterable $this$map$iv = new IntRange(0, numberOfRetries);
-         int $i$f$map = 0;
          Iterable accumulator$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
          Iterator a = accumulator$iv.iterator();
 
          while (a.hasNext()) {
             int item$iv$iv = ((IntIterator)a).nextInt();
             Collection var14 = destination$iv$iv;
-            int $i$a$$map$RequestRepeater$Companion$retryTimes$1 = 0;
             var14.add(supplier);
          }
 
          $this$map$iv = (Iterable & List)destination$iv$iv;
-         $i$f$map = 0;
          Object accumulator$ivx = resultingEither;
 
          for (Object element$iv : $this$map$iv) {
             Supplier var20 = (Supplier)element$iv;
             Either acc = (Either)accumulator$ivx;
-            int $i$a$$fold$RequestRepeater$Companion$retryTimes$2 = 0;
             Either var22 = acc.orElseTry(() -> RequestRepeater.Companion.retryTimes$lambda$2$lambda$1(fixExceptionCause, var20));
             Intrinsics.checkNotNullExpressionValue(var22, "acc.orElseTry { fixExcep\u2026Cause.get().sequence(a) }");
             accumulator$ivx = var22;

@@ -62,15 +62,12 @@ public final class UpdatePlanFactoryBes3 {
       Intrinsics.checkNotNullParameter(blacklistedComponents, "blacklistedComponents");
       Iterable $this$map$iv = componentsAtStart;
       Factory var14 = Factory.INSTANCE;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
          Collection var15 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructIbdBes3$1 = 0;
          var15.add(new IbdUpdateComponentIdBes3(p0));
       }
 
@@ -78,15 +75,12 @@ public final class UpdatePlanFactoryBes3 {
       $this$map$iv = componentsAtStartInApplication;
       Set var49 = var10001;
       var14 = var14;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var40 = (Bes3Component)item$iv$iv;
          Collection var16 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructIbdBes3$2 = 0;
          var16.add(new IbdUpdateComponentIdBes3(var40));
       }
 
@@ -96,15 +90,12 @@ public final class UpdatePlanFactoryBes3 {
       Set var53 = var10002;
       var49 = var49;
       var14 = var14;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var41 = (Bes3Component)item$iv$iv;
          Collection var17 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructIbdBes3$3 = 0;
          var17.add(new IbdUpdateComponentIdBes3(var41));
       }
 
@@ -114,15 +105,12 @@ public final class UpdatePlanFactoryBes3 {
       Set var54 = var53;
       var49 = var49;
       var14 = var14;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var42 = (Bes3Component)item$iv$iv;
          Collection var18 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructIbdBes3$4 = 0;
          var18.add(new IbdUpdateComponentIdBes3(var42));
       }
 
@@ -144,30 +132,24 @@ public final class UpdatePlanFactoryBes3 {
       Intrinsics.checkNotNullParameter(blacklistedComponents, "blacklistedComponents");
       Intrinsics.checkNotNullParameter(firmwares, "firmwares");
       Iterable $this$map$iv = componentsAtStart;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component it = (Bes3Component)item$iv$iv;
          Collection var15 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructOemBes3$1 = 0;
          var15.add(new IbdUpdateComponentIdBes3(it));
       }
 
       Set var10000 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
       $this$map$iv = componentsAtStartInApplication;
       Set var61 = var10000;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var53 = (Bes3Component)item$iv$iv;
          Collection var16 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructOemBes3$2 = 0;
          var16.add(new IbdUpdateComponentIdBes3(var53));
       }
 
@@ -175,15 +157,12 @@ public final class UpdatePlanFactoryBes3 {
       $this$map$iv = coreComponents;
       Set var65 = var10001;
       var61 = var61;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var54 = (Bes3Component)item$iv$iv;
          Collection var17 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructOemBes3$3 = 0;
          var17.add(new IbdUpdateComponentIdBes3(var54));
       }
 
@@ -192,15 +171,12 @@ public final class UpdatePlanFactoryBes3 {
       var68 = var68;
       var65 = var65;
       var61 = var61;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component var55 = (Bes3Component)item$iv$iv;
          Collection var18 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructOemBes3$4 = 0;
          var18.add(new IbdUpdateComponentIdBes3(var55));
       }
 
@@ -210,15 +186,12 @@ public final class UpdatePlanFactoryBes3 {
       var68 = var68;
       var65 = var65;
       var61 = var61;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Firmware var56 = (Firmware)item$iv$iv;
          Collection var19 = destination$iv$iv;
-         int $i$a$$map$UpdatePlanFactoryBes3$constructOemBes3$5 = 0;
          var19.add(
             new UpdatePlanEntryBes3(
                new Semver(var56.getMinimumRequiredOemSoftwareVersion()),

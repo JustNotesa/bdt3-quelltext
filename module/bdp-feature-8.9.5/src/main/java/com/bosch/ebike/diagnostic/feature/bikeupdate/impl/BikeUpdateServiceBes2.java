@@ -288,7 +288,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       IbdUpdateComponentId component = this.toIbdUpdateComponentId(updateStep);
       Map componentProgresses = MapsKt.toMutableMap(this.progress.getValue().getComponentProgresses());
       if (component != null) {
-         int $i$a$$let$BikeUpdateServiceBes2$mapBikeUpdateProgressToIbdUpdateProgress$1 = 0;
          BikeUpdateComponentStatus componentStatus = updateState == Bes2UpdateState.FAILED
             ? BikeUpdateComponentStatus.FINISHED_ERROR
             : (
@@ -390,7 +389,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Either var10000;
       if (firmwareArtifact != null) {
          Bes2UpdateDownloadArtifact it = firmwareArtifact;
-         int $i$a$$let$BikeUpdateServiceBes2$getFirmwareUpdateStepData$firmware$1 = 0;
          var10000 = this.getFlashDataSet(it, encrypted);
       } else {
          var10000 = null;
@@ -422,7 +420,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Either var10000;
       if (applicationArtifact != null) {
          Bes2UpdateDownloadArtifact it = applicationArtifact;
-         int $i$a$$let$BikeUpdateServiceBes2$getApplicationUpdateStepData$application$1 = 0;
          var10000 = this.getFlashDataSet(it, true);
       } else {
          var10000 = null;
@@ -454,7 +451,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
          Bes2UpdateDownloadArtifact var10000 = this.getFlashDriverArtifact(artifacts, step);
          if (var10000 != null) {
             Bes2UpdateDownloadArtifact it = var10000;
-            int $i$a$$let$BikeUpdateServiceBes2$getFlashDriver$driver$1 = 0;
             var7 = this.getFlashDataSet(it, false);
          } else {
             var7 = null;
@@ -715,7 +711,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (it != null) {
          Bes2UpdatePackage itx = it;
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$1$1 = 0;
          $updatePackages.add(itx);
       }
 
@@ -730,7 +725,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (it != null) {
          Bes2UpdatePackage itx = it;
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$2$1 = 0;
          $updatePackages.add(itx);
       }
 
@@ -745,7 +739,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (it != null) {
          Bes2UpdatePackage itx = it;
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$3$1 = 0;
          $updatePackages.add(itx);
       }
 
@@ -760,7 +753,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (it != null) {
          Bes2UpdatePackage itx = it;
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$4$1 = 0;
          $updatePackages.add(itx);
       }
 
@@ -770,7 +762,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    private static final Either getUpdatePackages$lambda$13$lambda$12(List $updatePackages, Bes2UpdatePackage application) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (application != null) {
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$5$2$1 = 0;
          $updatePackages.add(application);
       }
 
@@ -783,7 +774,6 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       if (it != null) {
          Bes2UpdatePackage itx = it;
-         int $i$a$$let$BikeUpdateServiceBes2$getUpdatePackages$5$1 = 0;
          $updatePackages.add(itx);
       }
 
@@ -934,15 +924,12 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
                Iterable $this$map$iv = this.$components;
                List var12 = var10001;
                Bes2BikeUpdateService var11 = var10000;
-               int $i$f$map = 0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   IbdUpdateComponentIdBes2 it = (IbdUpdateComponentIdBes2)item$iv$iv;
                   Collection var13 = destination$iv$iv;
-                  int $i$a$$map$BikeUpdateServiceBes2$startTransfer$1$1$1 = 0;
                   var13.add(it.getBase());
                }
 

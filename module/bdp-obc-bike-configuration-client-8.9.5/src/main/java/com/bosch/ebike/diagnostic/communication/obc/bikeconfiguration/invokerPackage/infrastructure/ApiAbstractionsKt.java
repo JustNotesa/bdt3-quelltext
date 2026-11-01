@@ -95,10 +95,8 @@ public final class ApiAbstractionsKt {
       List var10000;
       if (Intrinsics.areEqual(collectionFormat, "multi")) {
          Iterable $this$map$iv = items;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             destination$iv$iv.add(((Function1)map).invoke(item$iv$iv));

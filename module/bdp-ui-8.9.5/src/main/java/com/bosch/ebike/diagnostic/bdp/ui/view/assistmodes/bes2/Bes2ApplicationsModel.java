@@ -192,21 +192,17 @@ public final class Bes2ApplicationsModel extends BdModel {
       Bes2DuApplication var10000 = this.getInstalledApplication(releaseSetResponse);
       if (var10000 != null) {
          Bes2DuApplication it = var10000;
-         int $i$a$$let$Bes2ApplicationsModel$updateApplications$1 = 0;
          ObservableList var15 = this.installedApplications;
          Bes2DuApplication[] destination$iv$iv = new Bes2DuApplication[]{it};
          var15.setAll(destination$iv$iv);
       }
 
       Iterable $this$filter$iv = this.getAvailableApplications(releaseSetResponse);
-      int $i$f$filter = 0;
       Iterable var13 = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : var13) {
          Bes2DuApplication it = (Bes2DuApplication)element$iv$iv;
-         int $i$a$$filter$Bes2ApplicationsModel$updateApplications$applications$1 = 0;
          if (!this.isInstalledOnBike(it) && this.matchesBike(it)) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -227,7 +223,6 @@ public final class Bes2ApplicationsModel extends BdModel {
       boolean var4;
       if (var10000 != null) {
          String it = var10000;
-         int $i$a$$let$Bes2ApplicationsModel$isInstalledOnBike$1 = 0;
          var4 = Intrinsics.areEqual(it, $this$isInstalledOnBike.getName());
       } else {
          var4 = false;
@@ -245,7 +240,6 @@ public final class Bes2ApplicationsModel extends BdModel {
       application.element = (String)this.duInfoService.getApplicationId().getValue();
       Bes2DuApplication var5;
       if ((String)application.element != null) {
-         int $i$a$$let$Bes2ApplicationsModel$getInstalledApplication$1 = 0;
          Optional var10000 = this.getAvailableApplications(releaseSetResponse)
             .stream()
             .filter((Bes2DuApplication it) -> Bes2ApplicationsModel.getInstalledApplication$lambda$9$lambda$8(application, it))
@@ -286,15 +280,12 @@ public final class Bes2ApplicationsModel extends BdModel {
       List<DownloadArtifact> artifacts = CollectionsKt.emptyList();
       if (var10000 != null) {
          Iterable $this$map$iv = var10000;
-         int $i$f$map = 0;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          List<DownloadArtifact> destination$iv$iv = new ArrayList<>(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             DownloadProgress it = (DownloadProgress)item$iv$iv;
             Collection<DownloadArtifact> var17 = destination$iv$iv;
-            int $i$a$$map$Bes2ApplicationsModel$downloadApplication$artifacts$1 = 0;
             var17.add(it.getArtifact());
          }
 
@@ -333,23 +324,18 @@ public final class Bes2ApplicationsModel extends BdModel {
    private static final Bes2ComponentFirmware updateBduFlashDriver$lambda$2(List it) {
       Intrinsics.checkNotNullExpressionValue(it, "it");
       Iterable $this$filter$iv = it;
-      int $i$f$flatMap = 0;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          IbdUpdateReleaseSetInfoBes2 itx = (IbdUpdateReleaseSetInfoBes2)element$iv$iv;
-         int $i$a$$flatMap$Bes2ApplicationsModel$updateBduFlashDriver$1$1 = 0;
          Iterable list$iv$iv = itx.getArtifacts();
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
       $this$filter$iv = (Iterable & List)destination$iv$iv;
-      $i$f$flatMap = 0;
       $this$filterTo$iv$iv = $this$filter$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          if (element$iv$iv instanceof Bes2ComponentFirmware) {
@@ -358,14 +344,11 @@ public final class Bes2ApplicationsModel extends BdModel {
       }
 
       $this$filter$iv = (Iterable & List)destination$iv$iv;
-      $i$f$flatMap = 0;
       $this$filterTo$iv$iv = $this$filter$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Bes2ComponentFirmware itx = (Bes2ComponentFirmware)element$iv$iv;
-         int $i$a$$filter$Bes2ApplicationsModel$updateBduFlashDriver$1$2 = 0;
          if (itx.getFirmwareType() == Bes2SoftwareComponentType.FLASH_DRIVER && itx.getComponentType().isBdu()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -377,23 +360,18 @@ public final class Bes2ApplicationsModel extends BdModel {
    private static final List getAvailableApplications$lambda$6(List it) {
       Intrinsics.checkNotNullExpressionValue(it, "it");
       Iterable $this$flatMap$iv = it;
-      int $i$f$flatMap = 0;
       Iterable $this$filterIsInstanceTo$iv$iv = $this$flatMap$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterIsInstanceTo$iv$iv) {
          IbdUpdateReleaseSetInfoBes2 itx = (IbdUpdateReleaseSetInfoBes2)element$iv$iv;
-         int $i$a$$flatMap$Bes2ApplicationsModel$getAvailableApplications$1$1 = 0;
          Iterable list$iv$iv = itx.getArtifacts();
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
       $this$flatMap$iv = (Iterable & List)destination$iv$iv;
-      $i$f$flatMap = 0;
       $this$filterIsInstanceTo$iv$iv = $this$flatMap$iv;
       destination$iv$iv = new ArrayList();
-      $i$f$flatMapTo = 0;
 
       for (Object element$iv$iv : $this$filterIsInstanceTo$iv$iv) {
          if (element$iv$iv instanceof Bes2DuApplication) {
@@ -537,7 +515,6 @@ public final class Bes2ApplicationsModel extends BdModel {
                   BikeUpdateResult var3 = var10000;
                   SubscribableProgress var4 = this.$updateProgress;
                   BikeUpdateResult result = var3;
-                  int $i$a$$let$Bes2ApplicationsModel$subscribeUpdateProgress$1$1 = 0;
                   if (result.getReason() == BikeUpdateFinishedReason.ALL_OK) {
                      var4.setCompleted(true);
                   } else {

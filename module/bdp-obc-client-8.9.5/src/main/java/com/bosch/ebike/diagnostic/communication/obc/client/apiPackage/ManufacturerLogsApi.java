@@ -154,7 +154,6 @@ public final class ManufacturerLogsApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/json");
       String var6 = userAgent;
       String $this$oemManufacturerLogsPostRequestConfig_u24lambda_u2d0 = var6;
-      int $i$a$$apply$ManufacturerLogsApi$oemManufacturerLogsPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$oemManufacturerLogsPostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var9 = RequestMethod.POST;
       return new RequestConfig<>(var9, "/oem/manufacturer-logs", localVariableHeaders, localVariableQuery, localVariableBody);

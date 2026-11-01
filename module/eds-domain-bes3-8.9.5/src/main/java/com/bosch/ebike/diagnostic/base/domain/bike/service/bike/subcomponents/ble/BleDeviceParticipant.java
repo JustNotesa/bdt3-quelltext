@@ -357,7 +357,6 @@ public class BleDeviceParticipant extends AbstractParticipant {
 
    private final void setSampleHwRuntimeState(String modelNumber) {
       if (modelNumber != null) {
-         int $i$a$$let$BleDeviceParticipant$setSampleHwRuntimeState$1 = 0;
          if (this.isPartNumberOfSampleHw(modelNumber)) {
             Set var10000 = this.readOwn(this.getBase().getDataPoints().getRuntimeStates());
             if (var10000 == null) {
@@ -441,7 +440,6 @@ public class BleDeviceParticipant extends AbstractParticipant {
    protected final void addDataPointToBulkReadQueue(@NotNull Object it) {
       Intrinsics.checkNotNullParameter(it, "it");
       synchronized (this.dataPointsInBulkReadQueue) {
-         int $i$a$$synchronized$BleDeviceParticipant$addDataPointToBulkReadQueue$1 = 0;
          this.dataPointsInBulkReadQueue.add(it);
          this.update(this.getBase().getDataPoints().getReadingDataFromDevice(), true);
          Unit var5 = Unit.INSTANCE;
@@ -452,7 +450,6 @@ public class BleDeviceParticipant extends AbstractParticipant {
    protected final void removeDataPointFromBulkReadQueue(@NotNull Object it) {
       Intrinsics.checkNotNullParameter(it, "it");
       synchronized (this.dataPointsInBulkReadQueue) {
-         int $i$a$$synchronized$BleDeviceParticipant$removeDataPointFromBulkReadQueue$1 = 0;
          this.dataPointsInBulkReadQueue.remove(it);
          if (this.dataPointsInBulkReadQueue.isEmpty()) {
             this.update(this.getBase().getDataPoints().getReadingDataFromDevice(), false);

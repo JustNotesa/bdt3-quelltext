@@ -79,13 +79,11 @@ public final class SecurityModuleRegistryImpl implements SecurityModuleRegistry,
    public Either<ErrorResult, SecurityModuleDriver> get() {
       Iterable $this$fold$iv = this.implementationsOrdered;
       Either initial$iv = Either.left(new ErrorMessage("No security modules known"));
-      int $i$f$fold = 0;
       Object accumulator$iv = initial$iv;
 
       for (Object element$iv : $this$fold$iv) {
          SecurityModuleModule nextProvider = (SecurityModuleModule)element$iv;
          Either result = (Either)accumulator$iv;
-         int $i$a$$fold$SecurityModuleRegistryImpl$get$1 = 0;
          accumulator$iv = result.orElseTry(() -> SecurityModuleRegistryImpl.get$lambda$2$lambda$1(nextProvider));
       }
 

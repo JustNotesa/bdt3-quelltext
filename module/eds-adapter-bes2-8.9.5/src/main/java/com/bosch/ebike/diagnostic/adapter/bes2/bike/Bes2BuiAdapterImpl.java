@@ -413,7 +413,6 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
    // $VF: Extended synchronized range to monitorexit
    private final void onConnectedInApplication() {
       synchronized (this.getCurrentReadContextMutex()) {
-         int $i$a$$synchronized$Bes2BuiAdapterImpl$onConnectedInApplication$1 = 0;
          Job var4 = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(), this.getCurrentReadContext().plus(this.getIo()), null, new Bes2BuiAdapterImpl.onConnectedInApplication$1$1(this, null), 2, null
          );
@@ -444,7 +443,6 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
             BuiDevice var9;
             if (var8 != null) {
                short it = var8.shortValue();
-               int $i$a$$let$Bes2BuiAdapterImpl$doBaudrateCheck$device$1 = 0;
                var9 = BuiDevice.fromPid((short)it);
             } else {
                var9 = null;
@@ -571,14 +569,12 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
                   case 0:
                      ResultKt.throwOnFailure($result);
                      MutableStateFlow $this$update$iv = this.get_openRequestCount();
-                     int $i$f$update = 0;
 
                      Object prevValue$iv;
                      Object nextValue$iv;
                      do {
                         prevValue$iv = $this$update$iv.getValue();
                         int it$iv = ((Number)prevValue$iv).intValue();
-                        int $i$a$$update$Bes2BuiAdapterImpl$onBui21xConnectedInBootloader$2 = 0;
                         nextValue$iv = Boxing.boxInt(it$iv + 5);
                      } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
@@ -667,14 +663,12 @@ public final class Bes2BuiAdapterImpl extends AbstractBes2ComponentAdapter<Bes2U
                   case 0:
                      ResultKt.throwOnFailure($result);
                      MutableStateFlow $this$update$iv = this.get_openRequestCount();
-                     int $i$f$update = 0;
 
                      Object prevValue$iv;
                      Object nextValue$iv;
                      do {
                         prevValue$iv = $this$update$iv.getValue();
                         int it$iv = ((Number)prevValue$iv).intValue();
-                        int $i$a$$update$Bes2BuiAdapterImpl$onBui25xConnectedInBootloader$2 = 0;
                         nextValue$iv = Boxing.boxInt(it$iv + 4);
                      } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 

@@ -45,20 +45,20 @@ public interface ArgumentLessCallableDataPoint<T> extends CallableDataPoint<Unit
       return CallableDataPoint.invoke$WPwdCS8$default($this, Unit.INSTANCE, timeout, maxAttempts, false, $completion, 8, null);
    }
 
-   static Object invoke$KLykuaI$default(ArgumentLessCallableDataPoint var0, long var1, int var3, Continuation var4, int var5, Object var6) {
-      if (var6 != null) {
+   static Object invoke$KLykuaI$default(ArgumentLessCallableDataPoint $this, long timeout, int maxAttempts, Continuation $completion, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: invoke-KLykuaI");
       }
 
-      if ((var5 & 1) != 0) {
-         var1 = AppGatewayKt.getDEFAULT_TIMEOUT();
+      if ((mask & 1) != 0) {
+         timeout = AppGatewayKt.getDEFAULT_TIMEOUT();
       }
 
-      if ((var5 & 2) != 0) {
-         var3 = 3;
+      if ((mask & 2) != 0) {
+         maxAttempts = 3;
       }
 
-      return var0.invoke$KLykuaI(var1, var3, var4);
+      return $this.invoke$KLykuaI(timeout, maxAttempts, $completion);
    }
 
    @NotNull

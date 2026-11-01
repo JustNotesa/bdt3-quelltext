@@ -225,11 +225,9 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
 
    private final void notifyBctCountSubscribers(int bctCount) {
       Iterable $this$forEach$iv = this.bctCountSubscribers;
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Function1 it = (Function1)element$iv;
-         int $i$a$$forEach$BctServiceImpl$notifyBctCountSubscribers$1 = 0;
          it.invoke(bctCount);
       }
    }

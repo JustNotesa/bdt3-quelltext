@@ -343,14 +343,10 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @Override
    public Either<ErrorResult, ValidationResult> validateCertificate() {
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var7;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$HsmServiceImpl$validateCertificate$1 = 0;
          Either var12 = Either.right(this.validateCurrentCertificateChain());
          Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
          var7 = var12;
@@ -392,14 +388,10 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       Intrinsics.checkNotNullParameter(sn, "sn");
       Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var9;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$HsmServiceImpl$replaceDongleCacheEntry$1 = 0;
          this.serialToDongleCache.replace(sn, certificateChain);
          this.updateDataPoints();
          Either var14 = Either.right(Unit.INSTANCE);
@@ -727,7 +719,6 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
       try {
          HsmDriver.WithSession it = var4;
-         int $i$a$$use$HsmServiceImpl$validateCurrentCertificateChain$validationResult$3$1 = 0;
          return this$0.certificateVerifier.validateCertificateAgainstDevice(certificate, session);
       } catch (Throwable var11) {
          var5 = var11;
@@ -921,7 +912,6 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
          try {
             HsmDriver it = var2;
-            int $i$a$$use$HsmServiceImpl$getCertificateChain$liveResult$1$1 = 0;
             return driver.withBaseSession().<byte[]>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getCertificateChain$liveResult$1.$1$1.INSTANCE));
          } catch (Throwable var8) {
             var3 = var8;
@@ -998,7 +988,6 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
          try {
             HsmDriver it = var2;
-            int $i$a$$use$HsmServiceImpl$getSerialNumber1$1$1 = 0;
             return d.getDeviceInfoSerial();
          } catch (Throwable var9) {
             var3 = var9;

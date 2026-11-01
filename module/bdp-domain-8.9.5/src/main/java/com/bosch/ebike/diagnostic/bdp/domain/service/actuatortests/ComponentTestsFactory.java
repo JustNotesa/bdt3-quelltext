@@ -72,18 +72,13 @@ public final class ComponentTestsFactory {
    public final List<ComponentTest> getComponentTests(@NotNull List<? extends Component> components) {
       Intrinsics.checkNotNullParameter(components, "components");
       Iterable $this$mapNotNull$iv = components;
-      int $i$f$mapNotNull = 0;
       Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
       var destination$iv$iv = new ArrayList();
-      int $i$f$mapNotNullTo = 0;
       Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
-      int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
          Object element$iv$iv = element$iv$iv$iv;
-         int $i$a$$forEach$CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          Component component = (Component)element$iv$iv;
-         int $i$a$$mapNotNull$ComponentTestsFactory$getComponentTests$result$1 = 0;
          Component var16 = component;
          ComponentTest var10000 = Intrinsics.areEqual(var16, RemoteControl.INSTANCE)
             ? this.brcFactory.createComponentTest()
@@ -98,7 +93,6 @@ public final class ComponentTestsFactory {
             );
          if (var10000 != null) {
             Object it$iv$iv = var10000;
-            int $i$a$$let$CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }

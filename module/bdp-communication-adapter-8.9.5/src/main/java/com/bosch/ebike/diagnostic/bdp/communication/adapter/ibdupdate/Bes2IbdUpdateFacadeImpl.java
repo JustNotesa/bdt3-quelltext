@@ -186,24 +186,17 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
    ) {
       Intrinsics.checkNotNullParameter(components, "components");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var22;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes2IbdUpdateFacadeImpl$getReleaseSets$1 = 0;
          Iterable $this$map$iv = components;
-         int $i$f$map = 0;
          Iterable $i$f$mapx = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $i$f$mapx) {
             Bes2BikeComponent item$iv$ivx = (Bes2BikeComponent)item$iv$iv;
             Collection var18 = destination$iv$iv;
-            int $i$a$$map$Bes2IbdUpdateFacadeImpl$getReleaseSets$1$request$1 = 0;
             var18.add(this.toObcComponent(item$iv$ivx));
          }
 
@@ -219,15 +212,12 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
          }
 
          Iterable $this$map$ivx = var39.updateSetsPost(this.getUserAgent(), request, locale).getData();
-         int $i$f$mapxx = 0;
          Iterable var31 = $this$map$ivx;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-         int $i$f$mapTox = 0;
 
          for (Object item$iv$iv : var31) {
             JsonApiResourceUpdateSetRestModel var36 = (JsonApiResourceUpdateSetRestModel)item$iv$iv;
             Collection var10 = destination$iv$ivx;
-            int $i$a$$map$Bes2IbdUpdateFacadeImpl$getReleaseSets$1$1 = 0;
             var10.add(this.fromObcComponent(var36));
          }
 
@@ -264,26 +254,19 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       Intrinsics.checkNotNullParameter(bikeBeforeUpdate, "bikeBeforeUpdate");
       Intrinsics.checkNotNullParameter(status, "status");
       AbstractService this_$iv = this;
-      int $i$f$safeWrap = 0;
-      int $i$f$safe = 0;
 
       Either var33;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         int $i$a$$safe$AbstractService$safeWrap$1$iv = 0;
-         int $i$a$$safeWrap$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1 = 0;
          Status var54 = this.toObcStatus$bdp_communication_adapter(status);
          Iterable $this$map$iv = bikeBeforeUpdate;
          Status var16 = var54;
-         int $i$f$map = 0;
          Iterable $i$a$$let$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2 = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-         int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $i$a$$let$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2) {
             Bes2BikeComponent $this$mapTo$iv$iv = (Bes2BikeComponent)item$iv$iv;
             Collection var24 = destination$iv$iv;
-            int $i$a$$map$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$1 = 0;
             var24.add(this.toObcComponent($this$mapTo$iv$iv));
          }
 
@@ -298,17 +281,14 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
          } else {
             UpdateSetJsonApiRequest var15 = var59;
             var16 = var16;
-            int $i$a$$let$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2x = 0;
             Iterable $this$map$ivx = bikeAfterUpdate;
             int $i$f$mapx = 0;
             Iterable var51 = $this$map$ivx;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
-            int $i$f$mapTox = 0;
 
             for (Object item$iv$iv : var51) {
                Bes2BikeComponent p0 = (Bes2BikeComponent)item$iv$iv;
                Collection var30 = destination$iv$ivx;
-               int $i$a$$map$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2$1 = 0;
                var30.add(this.toObcComponent(p0));
             }
 
@@ -366,15 +346,12 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       Semver var13 = var10002;
       String var12 = var10001;
       UUID var11 = var10000;
-      int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          SoftwareRestModel it = (SoftwareRestModel)item$iv$iv;
          Collection var14 = destination$iv$iv;
-         int $i$a$$map$Bes2IbdUpdateFacadeImpl$fromObcComponent$1 = 0;
          var14.add(this.fromObcComponentFirmware(it));
       }
 
@@ -384,15 +361,12 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       var13 = var13;
       var12 = var12;
       var11 = var11;
-      $i$f$map = 0;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ApplicationRestModel1 var28 = (ApplicationRestModel1)item$iv$iv;
          Collection var15 = destination$iv$iv;
-         int $i$a$$map$Bes2IbdUpdateFacadeImpl$fromObcComponent$2 = 0;
          var15.add(this.fromObcApplication(var28));
       }
 
@@ -424,7 +398,6 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
          Bes2SoftwareComponentType var6 = var10002;
          Semver var5 = var10001;
          Bes2ComponentType var4 = var10000;
-         int $i$a$$let$Bes2IbdUpdateFacadeImpl$fromObcComponentFirmware$1 = 0;
          byte[] var11 = Base64.decodeBase64(it);
          var10000 = var4;
          var10001 = var5;

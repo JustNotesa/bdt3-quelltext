@@ -60,24 +60,18 @@ public final class ServiceInspectionSourceBes2$special$$inlined$flatMapLatest$1
             Object it = this.L$1;
             FlowCollector var5 = $this$transformLatest;
             List bes2Components = (List)it;
-            int $i$a$$flatMapLatest$ServiceInspectionSourceBes2$connectedComponents$1 = 0;
             Iterable $this$map$iv = bes2Components;
-            int $i$f$map = 0;
             Iterable $this$toTypedArray$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$toTypedArray$iv$iv) {
                Bes2Component p0 = (Bes2Component)item$iv$iv;
                Collection var16 = destination$iv$iv;
-               int $i$a$$map$ServiceInspectionSourceBes2$connectedComponents$1$1 = 0;
                var16.add(ServiceInspectionSourceBes2.access$toServiceInspectionComponent(this.this$0, p0));
             }
 
             $this$map$iv = (Iterable & List)destination$iv$iv;
-            $i$f$map = 0;
             $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
-            int $i$f$toTypedArray = 0;
             Collection thisCollection$iv$iv = (Collection)$this$toTypedArray$iv$iv;
             Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
             if (var10000 == null) {
@@ -85,7 +79,6 @@ public final class ServiceInspectionSourceBes2$special$$inlined$flatMapLatest$1
             }
 
             Flow[] flowArray$iv = (Flow[])var10000;
-            int $i$f$unsafeFlow = 0;
             Flow var10001 = new ServiceInspectionSourceBes2$_get_connectedComponents_$lambda$1$$inlined$combine$1(flowArray$iv);
             Continuation var10002 = this;
             this.label = 1;

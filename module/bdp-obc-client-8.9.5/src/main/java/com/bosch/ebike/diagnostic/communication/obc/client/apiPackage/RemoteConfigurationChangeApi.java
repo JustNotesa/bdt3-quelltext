@@ -201,7 +201,6 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
       String var7 = userAgent;
       String $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0 = var7;
-      int $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesCaseIdChallengeResponsePostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0.toString());
       RequestMethod var10 = RequestMethod.POST;
       $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
@@ -292,7 +291,6 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableHeaders = new LinkedHashMap();
       Map $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d1 = localVariableHeaders;
-      int $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesCaseIdGetRequestConfig$localVariableQuery$1 = 0;
       if (fieldsConfigurationChangeCase != null) {
          $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d1.put(
             "fields[configuration-change-case]", CollectionsKt.listOf(fieldsConfigurationChangeCase.toString())
@@ -304,7 +302,6 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/vnd.api+json;charset=UTF-8");
       String var11 = userAgent;
       String $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d2 = var11;
-      int $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesCaseIdGetRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d2.toString());
       RequestMethod var12 = RequestMethod.GET;
       String var14 = KotlinBruecke.StringsKt_replace$default("/configuration/cases/{caseId}", "{caseId}", String.valueOf(caseId), false, 4, null);
@@ -387,7 +384,6 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
       String var7 = userAgent;
       String $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3 = var7;
-      int $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesCaseIdPatchRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3.toString());
       RequestMethod var10 = RequestMethod.PATCH;
       $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3 = KotlinBruecke.StringsKt_replace$default(
@@ -482,12 +478,10 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
       String var7 = userAgent;
       String $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = var7;
-      int $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesPostRequestConfig$1 = 0;
       localVariableHeaders.put("User-Agent", $this$configurationCasesPostRequestConfig_u24lambda_u2d4.toString());
       if (acceptLanguage != null) {
          var7 = acceptLanguage;
          $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = var7;
-         $i$a$$apply$RemoteConfigurationChangeApi$configurationCasesPostRequestConfig$1 = 0;
          localVariableHeaders.put("Accept-Language", $this$configurationCasesPostRequestConfig_u24lambda_u2d4.toString());
       }
 

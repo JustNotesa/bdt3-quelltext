@@ -294,10 +294,7 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
       Flow $this$map$iv = FlowKt.distinctUntilChanged(
          FlowKt.conflate(this.service.getConfiguredComponents()), DiagnosticOverviewModel.startSubscriptions$2.INSTANCE
       );
-      int $i$f$map = 0;
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      int $i$f$unsafeTransform = 0;
-      int $i$f$unsafeFlow = 0;
       FlowKt.launchIn(
          FlowKt.onEach(
             FlowKt.debounce(
@@ -1462,7 +1459,6 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
          }
 
          var $this$all$iv = CollectionsKt.zip(oldList, newList);
-         int $i$f$all = 0;
          boolean var10000;
          if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
             var10000 = true;
@@ -1477,7 +1473,6 @@ public final class DiagnosticOverviewModel extends BdModuleModel {
 
                Object element$iv = var5.next();
                Pair var7 = (Pair)element$iv;
-               int $i$a$$all$DiagnosticOverviewModel$startSubscriptions$2$1 = 0;
                DiagnosticOverviewComponent comp1 = (DiagnosticOverviewComponent)var7.component1();
                DiagnosticOverviewComponent comp2 = (DiagnosticOverviewComponent)var7.component2();
                if (!comp1.equalsIgnoringProductName(comp2)) {

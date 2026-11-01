@@ -69,16 +69,13 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             FlowCollector var9 = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            int $i$a$$map$ButtonTestModel$startPolling$2 = 0;
             Button var22;
             if (it == null) {
                var22 = null;
             } else {
                Iterable $this$firstOrNull$iv = it;
-               int $i$f$firstOrNull = 0;
                Iterator var14 = $this$firstOrNull$iv.iterator();
 
                while (true) {
@@ -89,7 +86,6 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
 
                   Object element$iv = var14.next();
                   Button button = (Button)element$iv;
-                  int $i$a$$firstOrNull$ButtonTestModel$startPolling$2$1 = 0;
                   boolean var10000;
                   if (this.$isBle$inlined && button.getDevice() != ButtonDevice.REMOTE_CONTROL) {
                      Integer var20 = ButtonTestModel$startPolling$$inlined$map$1$$2.cacheGet(this.this$0.getBrcButtonDeviceToDeviceIdCache(), button.getDevice());
@@ -115,7 +111,6 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
             break;
          }
          case 1: {
-            int $i$a$$unsafeTransform$FlowKt__TransformKt$map$1 = 0;
             ResultKt.throwOnFailure($result);
             break;
          }

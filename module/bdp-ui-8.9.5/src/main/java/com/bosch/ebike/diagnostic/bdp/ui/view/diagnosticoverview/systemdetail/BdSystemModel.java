@@ -1075,7 +1075,6 @@ public final class BdSystemModel extends BdModel {
                      if (var4.hasNext()) {
                         Object var5 = var4.next();
                         DiagnosticDetail it = (DiagnosticDetail)var5;
-                        int $i$a$$find$BdSystemModel$startSubscriptions$7$1$1 = 0;
                         if (!Intrinsics.areEqual(it.getDetail(), BrcFeaturePropertiesRelease2.INSTANCE)) {
                            continue;
                         }
@@ -1218,7 +1217,6 @@ public final class BdSystemModel extends BdModel {
                      if (var4.hasNext()) {
                         Object var5 = var4.next();
                         DiagnosticDetail it = (DiagnosticDetail)var5;
-                        int $i$a$$find$BdSystemModel$startSubscriptions$8$1$1 = 0;
                         if (!Intrinsics.areEqual(it.getDetail(), SystemLocked.INSTANCE)) {
                            continue;
                         }

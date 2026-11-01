@@ -290,12 +290,10 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       int $i$f$map = 0;
       Iterable requestClient = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : requestClient) {
          IdentificationData p0 = (IdentificationData)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$Bes3IbdUpdateFacadeImpl$getUpdateSetIbdRequestBody$obcComponents$1 = 0;
          var12.add(this.toIbdBodyComponents(p0));
       }
 
@@ -342,29 +340,23 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       Set activeAssistModeIds = var10000;
       Iterable $this$map$iv = $this$toApplications.getAssistModes();
       Bes3IbdUpdateFacadeImpl.Companion $i$f$map = Companion;
-      int $i$f$filterNot = 0;
       Iterable destination$iv$iv = $this$map$iv;
       var destination$iv$ivx = new ArrayList();
-      int $i$f$filterNotTo = 0;
 
       for (Object element$iv$iv : destination$iv$iv) {
          BduApplication p0 = (BduApplication)element$iv$iv;
-         int $i$a$$filterNot$Bes3IbdUpdateFacadeImpl$toApplications$am$1 = 0;
          if (!Bes3IbdUpdateFacadeImpl.Companion.access$isKnownBadAssistModeEntry($i$f$map, p0)) {
             destination$iv$ivx.add(element$iv$iv);
          }
       }
 
       $this$map$iv = (Iterable & List)destination$iv$ivx;
-      int $i$f$mapx = 0;
       Iterable var21 = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : var21) {
          BduApplication var26 = (BduApplication)item$iv$iv;
          Collection var18 = (Collection)destination$iv$iv;
-         int $i$a$$map$Bes3IbdUpdateFacadeImpl$toApplications$am$2 = 0;
          String configId = var26.component1();
          int configVersion = var26.component2();
          var18.add(new UpdateSetIbdRequestApplicationsAssistModes(configId, configVersion, activeAssistModeIds.contains(configId)));
@@ -423,7 +415,6 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
    private final synchronized UUID createNewSession() {
       UUID var1 = UUID.randomUUID();
       UUID it = var1;
-      int $i$a$$also$Bes3IbdUpdateFacadeImpl$createNewSession$1 = 0;
       this.updateSessionId = it;
       Intrinsics.checkNotNullExpressionValue(var1, "randomUUID().also {\n    \u2026pdateSessionId = it\n    }");
       return var1;
@@ -447,12 +438,10 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          UpdateSetsResponseAttributesSoftwareFirmware it = (UpdateSetsResponseAttributesSoftwareFirmware)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$Bes3IbdUpdateFacadeImpl$transformFirmware$1 = 0;
          var12.add(
             new IbdVersionInfoBes3(
                updateSetId,
@@ -483,12 +472,10 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          UpdateSetsResponseAttributesSoftwareBootloader it = (UpdateSetsResponseAttributesSoftwareBootloader)item$iv$iv;
          Collection var12 = destination$iv$iv;
-         int $i$a$$map$Bes3IbdUpdateFacadeImpl$transformBootloader$1 = 0;
          var12.add(
             new IbdVersionInfoBes3(
                updateSetId,
@@ -642,7 +629,6 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       int $i$f$map = 0;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-      int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Collection var12;
@@ -659,7 +645,6 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
          label20: {
             UpdateSetsResponseAttributesApplicationsAssistModes it = (UpdateSetsResponseAttributesApplicationsAssistModes)item$iv$iv;
             var12 = destination$iv$iv;
-            int $i$a$$map$Bes3IbdUpdateFacadeImpl$transformAssistModes$1 = 0;
 
             var10003 = it.getId();
             var10004 = it.getShortName();

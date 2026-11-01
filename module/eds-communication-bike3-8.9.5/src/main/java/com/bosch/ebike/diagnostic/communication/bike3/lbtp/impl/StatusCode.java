@@ -71,18 +71,15 @@ public enum StatusCode {
 
    static {
       Object[] $this$map$iv = values();
-      int $i$f$map = 0;
       Object[] $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList($this$map$iv.length);
-      int $i$f$mapTo = 0;
-      int var5 = 0;
+      int index = 0;
 
-      for (int var6 = $this$mapTo$iv$iv.length; var5 < var6; var5++) {
-         Object item$iv$iv = $this$mapTo$iv$iv[var5];
+      for (int size = $this$mapTo$iv$iv.length; index < size; index++) {
+         Object item$iv$iv = $this$mapTo$iv$iv[index];
          Object it = item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         int $i$a$$map$StatusCode$Companion$reverse$1 = 0;
-         var10.add(TuplesKt.to(KotlinBruecke.UByte_box$impl(((StatusCode)it).repr), it));
+         Collection destinationEntries = destination$iv$iv;
+         destinationEntries.add(TuplesKt.to(KotlinBruecke.UByte_box$impl(((StatusCode)it).repr), it));
       }
 
       reverse = MapsKt.toMap(destination$iv$iv);

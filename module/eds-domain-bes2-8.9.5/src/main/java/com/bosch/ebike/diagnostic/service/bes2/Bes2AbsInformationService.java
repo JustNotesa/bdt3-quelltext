@@ -261,7 +261,6 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
                if (it != null) {
                   byte[] itx = it;
                   MutableStateFlow var5 = var10000;
-                  int $i$a$$let$Bes2AbsInformationService$doInit$1$1 = 0;
                   var10001 = new String(itx, Charsets.US_ASCII);
                   var10000 = var5;
                } else {

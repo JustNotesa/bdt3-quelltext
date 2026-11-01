@@ -144,14 +144,12 @@ public final class ReportsValuesFormatter {
       List result = new ArrayList();
       ComponentStateTextWrapper componentStateTextWrapper = new ComponentStateTextWrapper(this.componentTileTexts);
       Iterable $this$forEach$iv = reportData.getComponentDataList();
-      int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ReportComponentData it;
          String var22;
          label41: {
             it = (ReportComponentData)element$iv;
-            int $i$a$$forEach$ReportsValuesFormatter$getComponentReportData$1 = 0;
             ProductName componentName = it.getProductName();
             Given var10000 = componentName instanceof Given ? (Given)componentName : null;
             if ((componentName instanceof Given ? (Given)componentName : null) != null) {

@@ -119,8 +119,6 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
             var11 = $result;
             break;
          case 2:
-            int $i$f$andThenKt = 0;
-            int $i$a$$andThenKt$Bes2BduFlashAdapter$writeApplicationId$2 = 0;
             ResultKt.throwOnFailure($result);
             return (Either)$result;
          default:
@@ -128,14 +126,12 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
       }
 
       Either $this$andThenKt$iv = (Either)var11;
-      int $i$f$andThenKt = 0;
       if ($this$andThenKt$iv.isLeft()) {
          Either var14 = $this$andThenKt$iv.coerceLeft();
          Intrinsics.checkNotNullExpressionValue(var14, "{\n    this.coerceLeft()\n  }");
          return var14;
       } else {
          Unit var12 = (Unit)$this$andThenKt$iv.getRight();
-         int $i$a$$andThenKt$Bes2BduFlashAdapter$writeApplicationId$2 = 0;
          Bes2GatewayPriorityView var13 = this.getGateway();
          Bes2UdsDataPoint.IWritable var15 = this.getBase().getApplicationIdIbd();
          $continuation.L$0 = null;

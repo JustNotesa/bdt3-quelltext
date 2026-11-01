@@ -407,7 +407,6 @@ public final class ComponentUpdateStepModel extends BdModel {
                   boolean var7 = this.$samegradeAllowed;
                   IbdUpdateReleaseSetInfo var8 = this.$updateSet;
                   BikeUpdateResult overallState = var4;
-                  int $i$a$$also$ComponentUpdateStepModel$reportUpdateWhenComplete$1$softwareUpdateDone$1 = 0;
                   ComponentUpdateStepModel.access$createSoftwareUpdateResult(var5, var6, var7, var8, overallState);
                   var10000 = var4;
                } else {

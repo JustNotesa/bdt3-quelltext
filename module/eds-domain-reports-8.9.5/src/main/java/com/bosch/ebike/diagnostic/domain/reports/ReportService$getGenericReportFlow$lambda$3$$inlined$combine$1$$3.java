@@ -52,7 +52,6 @@ public final class ReportService$getGenericReportFlow$lambda$3$$inlined$combine$
             Object[] it = (Object[])this.L$1;
             FlowCollector var5 = $this$combineInternal;
             ReportComponentData[] components = (ReportComponentData[])it;
-            int $i$a$$combine$ReportService$getGenericReportFlow$filteredComponentsFlow$2$1 = 0;
             List var10001 = ArraysKt.asList(components);
             Continuation var10002 = this;
             this.label = 1;

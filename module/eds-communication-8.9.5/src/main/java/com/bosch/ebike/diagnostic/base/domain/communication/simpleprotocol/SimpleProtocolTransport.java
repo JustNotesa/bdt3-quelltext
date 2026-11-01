@@ -14,5 +14,5 @@ import org.jetbrains.annotations.NotNull;
 public interface SimpleProtocolTransport {
    @ExperimentalStdlibApi
    @NotNull
-   byte[] send(@NotNull byte[] var1);
+   byte[] send(@NotNull byte[] byteArray);
 }
