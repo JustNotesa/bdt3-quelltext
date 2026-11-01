@@ -2,7 +2,8 @@
 """Vergleicht bau/klassen mit bau/referenz-klassen über normalisiertes `javap -c -p`.
 Normalisiert: Zeilennummern, LocalVariableTable, #NN, Offsets (-> Befehlsindex), tote Marker-Stores
 (iconst_0 + istore, deren Slot nie gelesen wird) und Slot-Nummern (entfallen ganz: nur Lade-/Speicherart bleibt).
-Aufruf: [ERLAUBT=<regex>] bytecode-vergleich.py [--diff N] [klassenname-teil …]"""
+NEU=<ordner> vergleicht statt bau/klassen diesen Ordner (z. B. bau/einzeln/<modul>), nur mit dessen Klassen.
+Aufruf: [ERLAUBT=<regex>] [NEU=<ordner>] bytecode-vergleich.py [--diff N] [klassenname-teil …]"""
 import os, re, subprocess, sys, hashlib, difflib
 from multiprocessing import Pool
 ERLAUBT = os.environ.get('ERLAUBT', '')
@@ -151,11 +152,13 @@ def kanon(part):
 if __name__ == '__main__':
     args = sys.argv[1:]; nd = 3
     if args and args[0] == '--diff': nd = int(args[1]); args = args[2:]
-    a = klassen(os.path.join(P, 'bau/referenz-klassen')); b = klassen(os.path.join(P, 'bau/klassen'))
+    neu = os.path.join(P, os.environ.get('NEU', 'bau/klassen'))
+    a = klassen(os.path.join(P, 'bau/referenz-klassen')); b = klassen(neu)
+    if 'NEU' in os.environ: a = [x for x in a if x in set(b)]
     if args:
         a = [x for x in a if any(t in x for t in args)]; b = [x for x in b if any(t in x for t in args)]
     print(f'Klassen: Referenz {len(a)}, neu {len(b)}; nur ref: {len(set(a)-set(b))}, nur neu: {len(set(b)-set(a))}')
-    ra = alle(os.path.join(P, 'bau/referenz-klassen'), a); rb = alle(os.path.join(P, 'bau/klassen'), b)
+    ra = alle(os.path.join(P, 'bau/referenz-klassen'), a); rb = alle(neu, b)
     bad = []
     for k in sorted(set(ra) | set(rb)):
         if k not in ra or k not in rb: bad.append((k, None)); continue
