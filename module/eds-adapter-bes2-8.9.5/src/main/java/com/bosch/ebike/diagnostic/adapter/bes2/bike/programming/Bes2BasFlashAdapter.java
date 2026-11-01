@@ -118,10 +118,15 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                   $continuation.L$0 = this;
                   $continuation.L$1 = var5;
                   $continuation.label = 1;
-                  var14 = (Either)var13.readPriority(var10001, $continuation);
-                  if (var14 == var8) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 139: invokeinterface readPriority; 144: dup;
+                  // 145: aload 8; 147: if_acmpne 179; 182: checkcast Either) - erst nach dem Vergleich
+                  // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10003 = var13.readPriority(var10001, $continuation);
+                  if (var10003 == var8) {
                      return var8;
                   }
+                  var14 = (Either)var10003;
                   break;
                case 1:
                   var5 = (Bes2BasFlashAdapter)$continuation.L$1;
@@ -156,10 +161,15 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
             $continuation.L$0 = this;
             $continuation.L$1 = null;
             $continuation.label = 2;
-            var14 = (Either)this.startSessionWithRetry(var18, $continuation);
-            if (var14 == var8) {
+            // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+            // gecastet (Original-Bytecode 247: invokevirtual startSessionWithRetry; 250: dup;
+            // 251: aload 8; 253: if_acmpne 275; 275: checkcast Either) - erst nach dem Vergleich
+            // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+            Object var10004 = this.startSessionWithRetry(var18, $continuation);
+            if (var10004 == var8) {
                return var8;
             }
+            var14 = (Either)var10004;
          }
 
          var14 = var14;
@@ -179,8 +189,16 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 3;
-         var14 = (Either)this.securityAccess(var19, var10002, $continuation);
-         return var14 == var8 ? var8 : var14;
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+         // gecastet (Original-Bytecode 358: invokevirtual securityAccess; 361: dup; 362: aload 8;
+         // 364: if_acmpne 382; 382: checkcast Either) - erst nach dem Vergleich mit
+         // COROUTINE_SUSPENDED wird auf Either gecastet.
+         Object var10005 = this.securityAccess(var19, var10002, $continuation);
+         if (var10005 == var8) {
+            return var8;
+         }
+         var14 = (Either)var10005;
+         return var14;
       }
    }
 
@@ -441,20 +459,30 @@ public final class Bes2BasFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BAS> 
                      Bes2GatewayPriorityView var20 = this.getGateway();
                      Bes2UdsDataPoint.ICallable var22 = this.getBase().getRequestDownloadEncrypted();
                      $continuation.label = 1;
-                     var19 = (Either)var20.callPriority(var22, memorySize, $continuation);
-                     if (var19 == var14) {
+                     // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                     // gecastet (Original-Bytecode 153: invokeinterface callPriority; 158: dup;
+                     // 159: aload 14; 161: if_acmpne 174; 174: checkcast Either) - erst nach dem
+                     // Vergleich mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                     Object var10002 = var20.callPriority(var22, memorySize, $continuation);
+                     if (var10002 == var14) {
                         return var14;
                      }
+                     var19 = (Either)var10002;
                      break label35;
                   }
 
                   Bes2GatewayPriorityView var18 = this.getGateway();
                   Bes2UdsDataPoint.ICallable var10001 = this.getBase().getRequestDownload();
                   $continuation.label = 2;
-                  var19 = (Either)var18.callPriority(var10001, memorySize, $continuation);
-                  if (var19 == var14) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 203: invokeinterface callPriority; 208: dup;
+                  // 209: aload 14; 211: if_acmpne 224; 224: checkcast Either) - erst nach dem
+                  // Vergleich mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10003 = var18.callPriority(var10001, memorySize, $continuation);
+                  if (var10003 == var14) {
                      return var14;
                   }
+                  var19 = (Either)var10003;
                   break;
                case 1:
                   ResultKt.throwOnFailure($result);

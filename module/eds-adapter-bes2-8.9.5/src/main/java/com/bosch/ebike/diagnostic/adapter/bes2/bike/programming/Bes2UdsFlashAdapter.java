@@ -159,12 +159,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                $continuation.L$2 = data;
                $continuation.I$0 = retry;
                $continuation.label = 2;
-               var10000 = (Either)$this.programComponent(var10001, data, $continuation);
-               if (var10000 == var14) {
+               // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original NACH dem
+               // Vergleich mit COROUTINE_SUSPENDED (394: invokespecial programComponent; 397: dup;
+               // 398: aload 14; 400: if_acmpne 459; ... 459: checkcast Either). Der Cast darf
+               // deshalb erst nach der Suspend-Pruefung erfolgen.
+               Object var10002 = $this.programComponent(var10001, data, $continuation);
+               if (var10002 == var14) {
                   return var14;
                }
 
-               var10000 = var10000;
+               var10000 = (Either)var10002;
             }
 
             result = var10000;
@@ -217,12 +221,15 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             $continuation.L$2 = data;
             $continuation.I$0 = retry;
             $continuation.label = 2;
-            var31 = (Either)$this.programComponent(var35, data, $continuation);
-            if (var31 == var14) {
+            // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original NACH dem
+            // Vergleich mit COROUTINE_SUSPENDED (394: invokespecial programComponent; 397: dup;
+            // 398: aload 14; 400: if_acmpne 459; ... 459: checkcast Either).
+            Object var10003 = $this.programComponent(var35, data, $continuation);
+            if (var10003 == var14) {
                return var14;
             }
 
-            var31 = var31;
+            var31 = (Either)var10003;
          }
 
          result = var31;
@@ -277,10 +284,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                                  $continuation.L$1 = type;
                                  $continuation.L$2 = data;
                                  $continuation.label = 1;
-                                 var31 = (Either)this.prepareProgramming($continuation);
-                                 if (var31 == var10) {
+                                 // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                                 // NACH dem Vergleich mit COROUTINE_SUSPENDED (174: invokevirtual
+                                 // prepareProgramming; 177: dup; 178: aload 10; 180: if_acmpne 220;
+                                 // ... 220: checkcast Either).
+                                 Object var10002 = this.prepareProgramming($continuation);
+                                 if (var10002 == var10) {
                                     return var10;
                                  }
+
+                                 var31 = (Either)var10002;
                                  break;
                               case 1:
                                  data = (Bes2FlashData)$continuation.L$2;
@@ -342,10 +355,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                            $continuation.L$1 = type;
                            $continuation.L$2 = data;
                            $continuation.label = 2;
-                           var31 = (Either)this.startSessionWithRetry(var10001, $continuation);
-                           if (var31 == var10) {
+                           // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                           // NACH dem Vergleich mit COROUTINE_SUSPENDED (331: invokevirtual
+                           // startSessionWithRetry; 334: dup; 335: aload 10; 337: if_acmpne 383;
+                           // ... 383: checkcast Either).
+                           Object var10003 = this.startSessionWithRetry(var10001, $continuation);
+                           if (var10003 == var10) {
                               return var10;
                            }
+
+                           var31 = (Either)var10003;
                         }
 
                         var31 = var31;
@@ -368,10 +387,17 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                      $continuation.L$1 = data;
                      $continuation.L$2 = null;
                      $continuation.label = 3;
-                     var31 = (Either)this.securityAccessWithRetry(var33, type, $continuation);
-                     if (var31 == var10) {
+                     // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                     // NACH dem Vergleich mit COROUTINE_SUSPENDED (496: invokevirtual
+                     // securityAccessWithRetry; 499: dup; 500: aload 10; 502: if_acmpne 539;
+                     // ... 539: checkcast Either). Der Cast darf erst nach der
+                     // Suspend-Pruefung erfolgen.
+                     Object var10100 = this.securityAccessWithRetry(var33, type, $continuation);
+                     if (var10100 == var10) {
                         return var10;
                      }
+
+                     var31 = (Either)var10100;
                   }
 
                   var31 = var31;
@@ -393,10 +419,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                $continuation.L$1 = null;
                $continuation.L$2 = null;
                $continuation.label = 4;
-               var31 = (Either)this.updateComponent(data, $continuation);
-               if (var31 == var10) {
+               // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+               // NACH dem Vergleich mit COROUTINE_SUSPENDED (649: invokevirtual
+               // updateComponent; 652: dup; 653: aload 10; 655: if_acmpne 683;
+               // ... 683: checkcast Either).
+               Object var10101 = this.updateComponent(data, $continuation);
+               if (var10101 == var10) {
                   return var10;
                }
+
+               var31 = (Either)var10101;
             }
 
             var31 = var31;
@@ -526,10 +558,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                               $continuation.L$0 = $this;
                               $continuation.L$1 = data;
                               $continuation.label = 1;
-                              var31 = (Either)$this.writeFingerprint($continuation);
-                              if (var31 == var10) {
+                              // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                              // Original NACH dem Vergleich mit COROUTINE_SUSPENDED
+                              // (137: invokevirtual writeFingerprint; 140: dup; 141: aload 10;
+                              // 143: if_acmpne 174; ... 174: checkcast Either).
+                              Object var10102 = $this.writeFingerprint($continuation);
+                              if (var10102 == var10) {
                                  return var10;
                               }
+
+                              var31 = (Either)var10102;
                               break;
                            case 1:
                               data = (Bes2FlashData)$continuation.L$1;
@@ -588,10 +626,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                         $continuation.L$0 = $this;
                         $continuation.L$1 = data;
                         $continuation.label = 2;
-                        var31 = (Either)$this.loadFlashDriver(var10001, $continuation);
-                        if (var31 == var10) {
+                        // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                        // Original NACH dem Vergleich mit COROUTINE_SUSPENDED
+                        // (265: invokespecial loadFlashDriver; 268: dup; 271: aload 10;
+                        // 273: if_acmpne 308; ... 308: checkcast Either).
+                        Object var10103 = $this.loadFlashDriver(var10001, $continuation);
+                        if (var10103 == var10) {
                            return var10;
                         }
+
+                        var31 = (Either)var10103;
                      }
 
                      var31 = var31;
@@ -611,10 +655,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                   $continuation.L$0 = $this;
                   $continuation.L$1 = null;
                   $continuation.label = 3;
-                  var31 = (Either)$this.programApplicationSoftware(var32, $continuation);
-                  if (var31 == var10) {
+                  // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                  // NACH dem Vergleich mit COROUTINE_SUSPENDED (393: invokevirtual
+                  // programApplicationSoftware; 396: dup; 397: aload 10; 399: if_acmpne 427;
+                  // ... 427: checkcast Either).
+                  Object var10104 = $this.programApplicationSoftware(var32, $continuation);
+                  if (var10104 == var10) {
                      return var10;
                   }
+
+                  var31 = (Either)var10104;
                }
 
                var31 = var31;
@@ -633,10 +683,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             $continuation.L$0 = $this;
             $continuation.L$1 = null;
             $continuation.label = 4;
-            var31 = (Either)$this.checkProgrammingDependencies($continuation);
-            if (var31 == var10) {
+            // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+            // NACH dem Vergleich mit COROUTINE_SUSPENDED (491: invokevirtual
+            // checkProgrammingDependencies; 494: dup; 495: aload 10; 497: if_acmpne 525;
+            // ... 525: checkcast Either).
+            Object var10105 = $this.checkProgrammingDependencies($continuation);
+            if (var10105 == var10) {
                return var10;
             }
+
+            var31 = (Either)var10105;
          }
 
          Either result = var31;
@@ -972,10 +1028,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
                   $continuation.D$0 = stepStart;
                   $continuation.D$1 = stepSize;
                   $continuation.label = 1;
-                  var26 = (Either)this.requestDownload(address, size, encrypted, $continuation);
-                  if (var26 == var16) {
+                  // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                  // NACH dem Vergleich mit COROUTINE_SUSPENDED (152: invokevirtual
+                  // requestDownload; 155: dup; 156: aload 16; 158: if_acmpne 203;
+                  // ... 203: checkcast Either).
+                  Object var10106 = this.requestDownload(address, size, encrypted, $continuation);
+                  if (var10106 == var16) {
                      return var16;
                   }
+
+                  var26 = (Either)var10106;
                   break;
                case 1:
                   stepSize = $continuation.D$1;
@@ -1017,10 +1079,15 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
             $continuation.L$0 = this;
             $continuation.L$1 = null;
             $continuation.label = 2;
-            var26 = (Either)this.transferData(data, var10002, 0, stepStart, stepSize, true, $continuation);
-            if (var26 == var16) {
+            // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+            // NACH dem Vergleich mit COROUTINE_SUSPENDED (283: invokevirtual transferData;
+            // 286: dup; 287: aload 16; 289: if_acmpne 317; ... 317: checkcast Either).
+            Object var10107 = this.transferData(data, var10002, 0, stepStart, stepSize, true, $continuation);
+            if (var10107 == var16) {
                return var16;
             }
+
+            var26 = (Either)var10107;
          }
 
          var26 = var26;
@@ -1038,8 +1105,16 @@ public abstract class Bes2UdsFlashAdapter<T extends Bes2ComponentAddresses> exte
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 3;
-         var26 = (Either)this.transferExit($continuation);
-         return var26 == var16 ? var16 : var26;
+         // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+         // NACH dem Vergleich mit COROUTINE_SUSPENDED (381: invokevirtual transferExit;
+         // 384: dup; 385: aload 16; 387: if_acmpne 406; ... 406: checkcast Either).
+         Object var10108 = this.transferExit($continuation);
+         if (var10108 == var16) {
+            return var16;
+         }
+
+         var26 = (Either)var10108;
+         return var26;
       }
    }
 

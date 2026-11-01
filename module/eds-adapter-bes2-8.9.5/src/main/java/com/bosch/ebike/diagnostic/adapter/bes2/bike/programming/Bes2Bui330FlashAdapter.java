@@ -264,12 +264,19 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             $continuation.L$2 = autoplay;
                                                                                                             $continuation.L$3 = var11;
                                                                                                             $continuation.label = 1;
-                                                                                                            var146 = (Either)this.waitForEndOfInternalRoutine(
+                                                                                                            // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                                            // Either steht im Original NACH dem Vergleich mit
+                                                                                                            // COROUTINE_SUSPENDED (329: invokespecial
+                                                                                                            // waitForEndOfInternalRoutine; 332: dup; 333: aload 14;
+                                                                                                            // 335: if_acmpne 386; ... 389: checkcast Either).
+                                                                                                            Object var10100 = this.waitForEndOfInternalRoutine(
                                                                                                                8, $continuation
                                                                                                             );
-                                                                                                            if (var146 == var14) {
+                                                                                                            if (var10100 == var14) {
                                                                                                                return var14;
                                                                                                             }
+
+                                                                                                            var146 = (Either)var10100;
                                                                                                             break;
                                                                                                          case 1:
                                                                                                             var11 = (Bes2Bui330FlashAdapter)$continuation.L$3;
@@ -505,12 +512,19 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                       $continuation.L$2 = autoplay;
                                                                                                       $continuation.L$3 = null;
                                                                                                       $continuation.label = 2;
-                                                                                                      var146 = (Either)var11.handleUnitStepResult(
+                                                                                                      // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                                      // Either steht im Original NACH dem Vergleich mit
+                                                                                                      // COROUTINE_SUSPENDED (428: invokespecial
+                                                                                                      // handleUnitStepResult; 431: dup; 432: aload 14;
+                                                                                                      // 434: if_acmpne 475; ... 475: checkcast Either).
+                                                                                                      Object var10101 = var11.handleUnitStepResult(
                                                                                                          var10001, var10002, $continuation
                                                                                                       );
-                                                                                                      if (var146 == var14) {
+                                                                                                      if (var10101 == var14) {
                                                                                                          return var14;
                                                                                                       }
+
+                                                                                                      var146 = (Either)var10101;
                                                                                                    }
 
                                                                                                    Either $this$andThenKt$iv = var146;
@@ -531,12 +545,20 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                    $continuation.L$2 = autoplay;
                                                                                                    $continuation.L$3 = var10;
                                                                                                    $continuation.label = 3;
-                                                                                                   var146 = (Either)this.prepareProgrammingAndCheckPreconditions(
+                                                                                                   // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                                   // Either steht im Original NACH dem Vergleich mit
+                                                                                                   // COROUTINE_SUSPENDED (556: invokespecial
+                                                                                                   // prepareProgrammingAndCheckPreconditions; 559: dup;
+                                                                                                   // 560: aload 14; 562: if_acmpne 619;
+                                                                                                   // ... 622: checkcast Either).
+                                                                                                   Object var10102 = this.prepareProgrammingAndCheckPreconditions(
                                                                                                       $continuation
                                                                                                    );
-                                                                                                   if (var146 == var14) {
+                                                                                                   if (var10102 == var14) {
                                                                                                       return var14;
                                                                                                    }
+
+                                                                                                   var146 = (Either)var10102;
                                                                                                 }
 
                                                                                                 Either var148 = var146;
@@ -546,12 +568,19 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                 $continuation.L$2 = autoplay;
                                                                                                 $continuation.L$3 = null;
                                                                                                 $continuation.label = 4;
-                                                                                                var146 = (Either)var10.handleUnitStepResult(
+                                                                                                // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                                // Either steht im Original NACH dem Vergleich mit
+                                                                                                // COROUTINE_SUSPENDED (661: invokespecial
+                                                                                                // handleUnitStepResult; 664: dup; 665: aload 14;
+                                                                                                // 667: if_acmpne 714; ... 714: checkcast Either).
+                                                                                                Object var10103 = var10.handleUnitStepResult(
                                                                                                    var148, var159, $continuation
                                                                                                 );
-                                                                                                if (var146 == var14) {
+                                                                                                if (var10103 == var14) {
                                                                                                    return var14;
                                                                                                 }
+
+                                                                                                var146 = (Either)var10103;
                                                                                              }
 
                                                                                              var146 = var146;
@@ -575,10 +604,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                           $continuation.L$2 = autoplay;
                                                                                           $continuation.L$3 = var10;
                                                                                           $continuation.label = 5;
-                                                                                          var146 = (Either)this.startProgrammingSession($continuation);
-                                                                                          if (var146 == var14) {
+                                                                                          // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                          // Either steht im Original NACH dem Vergleich mit
+                                                                                          // COROUTINE_SUSPENDED (796: invokespecial
+                                                                                          // startProgrammingSession; 799: dup; 800: aload 14;
+                                                                                          // 802: if_acmpne 862; ... 862: checkcast Either).
+                                                                                          Object var10104 = this.startProgrammingSession($continuation);
+                                                                                          if (var10104 == var14) {
                                                                                              return var14;
                                                                                           }
+
+                                                                                          var146 = (Either)var10104;
                                                                                        }
 
                                                                                        Either var149 = var146;
@@ -588,12 +624,19 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                        $continuation.L$2 = autoplay;
                                                                                        $continuation.L$3 = null;
                                                                                        $continuation.label = 6;
-                                                                                       var146 = (Either)var10.handleUnitStepResult(
+                                                                                       // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                       // Either steht im Original NACH dem Vergleich mit
+                                                                                       // COROUTINE_SUSPENDED (902: invokespecial
+                                                                                       // handleUnitStepResult; 905: dup; 906: aload 14;
+                                                                                       // 908: if_acmpne 955; ... 955: checkcast Either).
+                                                                                       Object var10105 = var10.handleUnitStepResult(
                                                                                           var149, var160, $continuation
                                                                                        );
-                                                                                       if (var146 == var14) {
+                                                                                       if (var10105 == var14) {
                                                                                           return var14;
                                                                                        }
+
+                                                                                       var146 = (Either)var10105;
                                                                                     }
 
                                                                                     var146 = var146;
@@ -617,10 +660,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                  $continuation.L$2 = autoplay;
                                                                                  $continuation.L$3 = var10;
                                                                                  $continuation.label = 7;
-                                                                                 var146 = (Either)this.waitForBootloaderMode($continuation);
-                                                                                 if (var146 == var14) {
+                                                                                 // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                                 // Either steht im Original NACH dem Vergleich mit
+                                                                                 // COROUTINE_SUSPENDED (1038: invokespecial
+                                                                                 // waitForBootloaderMode; 1041: dup; 1042: aload 14;
+                                                                                 // 1044: if_acmpne 1104; ... 1104: checkcast Either).
+                                                                                 Object var10106 = this.waitForBootloaderMode($continuation);
+                                                                                 if (var10106 == var14) {
                                                                                     return var14;
                                                                                  }
+
+                                                                                 var146 = (Either)var10106;
                                                                               }
 
                                                                               Either var150 = var146;
@@ -630,10 +680,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                               $continuation.L$2 = autoplay;
                                                                               $continuation.L$3 = null;
                                                                               $continuation.label = 8;
-                                                                              var146 = (Either)var10.handleUnitStepResult(var150, var161, $continuation);
-                                                                              if (var146 == var14) {
+                                                                              // REKONSTRUIERT aus Bytecode: der checkcast auf
+                                                                              // Either steht im Original NACH dem Vergleich mit
+                                                                              // COROUTINE_SUSPENDED (1144: invokespecial
+                                                                              // handleUnitStepResult; 1147: dup; 1148: aload 14;
+                                                                              // 1150: if_acmpne 1197; ... 1197: checkcast Either).
+                                                                              Object var10107 = var10.handleUnitStepResult(var150, var161, $continuation);
+                                                                              if (var10107 == var14) {
                                                                                  return var14;
                                                                               }
+
+                                                                              var146 = (Either)var10107;
                                                                            }
 
                                                                            var146 = var146;
@@ -655,10 +712,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                         $continuation.L$2 = autoplay;
                                                                         $continuation.L$3 = var10;
                                                                         $continuation.label = 9;
-                                                                        var146 = (Either)this.enterMassStorageMode($continuation);
-                                                                        if (var146 == var14) {
+                                                                        // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                                        // steht im Original NACH dem Vergleich mit
+                                                                        // COROUTINE_SUSPENDED (1280: invokespecial
+                                                                        // enterMassStorageMode; 1283: dup; 1284: aload 14;
+                                                                        // 1286: if_acmpne 1343; ... 1346: checkcast Either).
+                                                                        Object var10108 = this.enterMassStorageMode($continuation);
+                                                                        if (var10108 == var14) {
                                                                            return var14;
                                                                         }
+
+                                                                        var146 = (Either)var10108;
                                                                      }
 
                                                                      var146 = var10.handleDriveStepResult(
@@ -709,10 +773,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                   $continuation.L$2 = autoplay;
                                                                   $continuation.L$3 = null;
                                                                   $continuation.label = 10;
-                                                                  var146 = (Either)this.handleUnitStepResult(var151, var162, $continuation);
-                                                                  if (var146 == var14) {
+                                                                  // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                                  // steht im Original NACH dem Vergleich mit
+                                                                  // COROUTINE_SUSPENDED (1552: invokespecial
+                                                                  // handleUnitStepResult; 1555: dup; 1556: aload 14;
+                                                                  // 1558: if_acmpne 1605; ... 1605: checkcast Either).
+                                                                  Object var10109 = this.handleUnitStepResult(var151, var162, $continuation);
+                                                                  if (var10109 == var14) {
                                                                      return var14;
                                                                   }
+
+                                                                  var146 = (Either)var10109;
                                                                }
 
                                                                var146 = var146;
@@ -734,10 +805,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                             $continuation.L$2 = autoplay;
                                                             $continuation.L$3 = var10;
                                                             $continuation.label = 11;
-                                                            var146 = (Either)this.waitForBootloaderMode($continuation);
-                                                            if (var146 == var14) {
+                                                            // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                            // steht im Original NACH dem Vergleich mit
+                                                            // COROUTINE_SUSPENDED (1688: invokespecial
+                                                            // waitForBootloaderMode; 1691: dup; 1692: aload 14;
+                                                            // 1694: if_acmpne 1754; ... 1754: checkcast Either).
+                                                            Object var10110 = this.waitForBootloaderMode($continuation);
+                                                            if (var10110 == var14) {
                                                                return var14;
                                                             }
+
+                                                            var146 = (Either)var10110;
                                                          }
 
                                                          Either var152 = var146;
@@ -747,10 +825,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                          $continuation.L$2 = autoplay;
                                                          $continuation.L$3 = null;
                                                          $continuation.label = 12;
-                                                         var146 = (Either)var10.handleUnitStepResult(var152, var163, $continuation);
-                                                         if (var146 == var14) {
+                                                         // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                         // steht im Original NACH dem Vergleich mit
+                                                         // COROUTINE_SUSPENDED (1794: invokespecial
+                                                         // handleUnitStepResult; 1797: dup; 1798: aload 14;
+                                                         // 1800: if_acmpne 1847; ... 1847: checkcast Either).
+                                                         Object var10111 = var10.handleUnitStepResult(var152, var163, $continuation);
+                                                         if (var10111 == var14) {
                                                             return var14;
                                                          }
+
+                                                         var146 = (Either)var10111;
                                                       }
 
                                                       var146 = var146;
@@ -772,10 +857,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                    $continuation.L$2 = autoplay;
                                                    $continuation.L$3 = var10;
                                                    $continuation.label = 13;
-                                                   var146 = (Either)this.waitForStartOfInternalRoutine($continuation);
-                                                   if (var146 == var14) {
+                                                   // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                   // steht im Original NACH dem Vergleich mit
+                                                   // COROUTINE_SUSPENDED (1930: invokespecial
+                                                   // waitForStartOfInternalRoutine; 1933: dup; 1934: aload 14;
+                                                   // 1936: if_acmpne 1993; ... 1996: checkcast Either).
+                                                   Object var10112 = this.waitForStartOfInternalRoutine($continuation);
+                                                   if (var10112 == var14) {
                                                       return var14;
                                                    }
+
+                                                   var146 = (Either)var10112;
                                                 }
 
                                                 Either var153 = var146;
@@ -785,10 +877,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                 $continuation.L$2 = autoplay;
                                                 $continuation.L$3 = null;
                                                 $continuation.label = 14;
-                                                var146 = (Either)var10.handleUnitStepResult(var153, var164, $continuation);
-                                                if (var146 == var14) {
+                                                // REKONSTRUIERT aus Bytecode: der checkcast auf Either
+                                                // steht im Original NACH dem Vergleich mit
+                                                // COROUTINE_SUSPENDED (2036: invokespecial
+                                                // handleUnitStepResult; 2039: dup; 2040: aload 14;
+                                                // 2042: if_acmpne 2089; ... 2089: checkcast Either).
+                                                Object var10113 = var10.handleUnitStepResult(var153, var164, $continuation);
+                                                if (var10113 == var14) {
                                                    return var14;
                                                 }
+
+                                                var146 = (Either)var10113;
                                              }
 
                                              var146 = var146;
@@ -810,10 +909,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                           $continuation.L$2 = autoplay;
                                           $continuation.L$3 = var10;
                                           $continuation.label = 15;
-                                          var146 = (Either)this.waitForEndOfInternalRoutine(40, $continuation);
-                                          if (var146 == var14) {
+                                          // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht
+                                          // im Original NACH dem Vergleich mit COROUTINE_SUSPENDED
+                                          // (2174: invokespecial waitForEndOfInternalRoutine; 2177: dup;
+                                          // 2178: aload 14; 2180: if_acmpne 2237; ... 2240: checkcast Either).
+                                          Object var10114 = this.waitForEndOfInternalRoutine(40, $continuation);
+                                          if (var10114 == var14) {
                                              return var14;
                                           }
+
+                                          var146 = (Either)var10114;
                                        }
 
                                        Either var154 = var146;
@@ -823,10 +928,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                        $continuation.L$2 = autoplay;
                                        $continuation.L$3 = null;
                                        $continuation.label = 16;
-                                       var146 = (Either)var10.handleUnitStepResult(var154, var165, $continuation);
-                                       if (var146 == var14) {
+                                       // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht
+                                       // im Original NACH dem Vergleich mit COROUTINE_SUSPENDED
+                                       // (2280: invokespecial handleUnitStepResult; 2283: dup;
+                                       // 2284: aload 14; 2286: if_acmpne 2333; ... 2333: checkcast Either).
+                                       Object var10115 = var10.handleUnitStepResult(var154, var165, $continuation);
+                                       if (var10115 == var14) {
                                           return var14;
                                        }
+
+                                       var146 = (Either)var10115;
                                     }
 
                                     var146 = var146;
@@ -848,10 +959,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                  $continuation.L$2 = autoplay;
                                  $continuation.L$3 = var10;
                                  $continuation.label = 17;
-                                 var146 = (Either)this.waitForApplicationMode($continuation);
-                                 if (var146 == var14) {
+                                 // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                                 // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2416:
+                                 // invokespecial waitForApplicationMode; 2419: dup; 2420: aload 14;
+                                 // 2422: if_acmpne 2479; ... 2482: checkcast Either).
+                                 Object var10116 = this.waitForApplicationMode($continuation);
+                                 if (var10116 == var14) {
                                     return var14;
                                  }
+
+                                 var146 = (Either)var10116;
                               }
 
                               Either var155 = var146;
@@ -861,10 +978,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                               $continuation.L$2 = autoplay;
                               $continuation.L$3 = null;
                               $continuation.label = 18;
-                              var146 = (Either)var10.handleUnitStepResult(var155, var166, $continuation);
-                              if (var146 == var14) {
+                              // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                              // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2522:
+                              // invokespecial handleUnitStepResult; 2525: dup; 2526: aload 14;
+                              // 2528: if_acmpne 2575; ... 2575: checkcast Either).
+                              Object var10117 = var10.handleUnitStepResult(var155, var166, $continuation);
+                              if (var10117 == var14) {
                                  return var14;
                               }
+
+                              var146 = (Either)var10117;
                            }
 
                            var146 = var146;
@@ -886,10 +1009,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                         $continuation.L$2 = autoplay;
                         $continuation.L$3 = var10;
                         $continuation.label = 19;
-                        var146 = (Either)this.startExtendedSession($continuation);
-                        if (var146 == var14) {
+                        // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                        // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2658:
+                        // invokespecial startExtendedSession; 2661: dup; 2662: aload 14;
+                        // 2664: if_acmpne 2721; ... 2724: checkcast Either).
+                        Object var10118 = this.startExtendedSession($continuation);
+                        if (var10118 == var14) {
                            return var14;
                         }
+
+                        var146 = (Either)var10118;
                      }
 
                      Either var156 = var146;
@@ -899,10 +1028,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                      $continuation.L$2 = autoplay;
                      $continuation.L$3 = null;
                      $continuation.label = 20;
-                     var146 = (Either)var10.handleUnitStepResult(var156, var167, $continuation);
-                     if (var146 == var14) {
+                     // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original
+                     // NACH dem Vergleich mit COROUTINE_SUSPENDED (2764: invokespecial
+                     // handleUnitStepResult; 2767: dup; 2768: aload 14; 2770: if_acmpne 2817;
+                     // ... 2817: checkcast Either).
+                     Object var10119 = var10.handleUnitStepResult(var156, var167, $continuation);
+                     if (var10119 == var14) {
                         return var14;
                      }
+
+                     var146 = (Either)var10119;
                   }
 
                   var146 = var146;
@@ -925,10 +1060,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                $continuation.L$2 = null;
                $continuation.L$3 = null;
                $continuation.label = 21;
-               var146 = (Either)this.checkFirmwareVersion(var157, $continuation);
-               if (var146 == var14) {
+               // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original NACH
+               // dem Vergleich mit COROUTINE_SUSPENDED (2907: invokespecial
+               // checkFirmwareVersion; 2910: dup; 2911: aload 14; 2913: if_acmpne 2955;
+               // ... 2955: checkcast Either).
+               Object var10120 = this.checkFirmwareVersion(var157, $continuation);
+               if (var10120 == var14) {
                   return var14;
                }
+
+               var146 = (Either)var10120;
             }
 
             Either var158 = var146;
@@ -936,10 +1077,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             $continuation.L$0 = autoplay;
             $continuation.L$1 = null;
             $continuation.label = 22;
-            var146 = (Either)var10.handleUnitStepResult(var158, var168, $continuation);
-            if (var146 == var14) {
+            // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im Original NACH
+            // dem Vergleich mit COROUTINE_SUSPENDED (2983: invokespecial
+            // handleUnitStepResult; 2986: dup; 2987: aload 14; 2989: if_acmpne 3018;
+            // ... 3018: checkcast Either).
+            Object var10121 = var10.handleUnitStepResult(var158, var168, $continuation);
+            if (var10121 == var14) {
                return var14;
             }
+
+            var146 = (Either)var10121;
          }
 
          var146 = var146;
@@ -1836,10 +1983,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                   $continuation.L$0 = this;
                   $continuation.L$1 = step;
                   $continuation.label = 1;
-                  var8 = (Either)this.handleMassStorageExitFailure($continuation);
-                  if (var8 == var7) {
+                  // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
+                  // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (128:
+                  // invokespecial handleMassStorageExitFailure; 131: dup; 132: aload 7;
+                  // 134: if_acmpne 165; ... 165: checkcast Either).
+                  Object var10122 = this.handleMassStorageExitFailure($continuation);
+                  if (var10122 == var7) {
                      return var7;
                   }
+
+                  var8 = (Either)var10122;
                   break;
                }
 

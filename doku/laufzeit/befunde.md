@@ -31,8 +31,16 @@ Vergleich mit denselben Einstellungen und den Original-Jars.
 
 ## Offen
 - Erwartet/umgebungsbedingt (auch im Original): H2 CONFIGURATIONDATA$CONFIGURATIONDELETION, fehlende Libs BdWinUsb/yubihsm.
-- Latente checkcast-vor-COROUTINE_SUSPENDED-Stellen (Wave 4 abgebrochen, MiniMax-Kontingent voll am 2026-10-31): AppGateway.java:970/2340,
-  IbdBikeUpdateServiceBes2.java:267/310/348/390/423/456, IbdBikeUpdateService.java:417, eds-adapter-bes2 (AbstractBes2ComponentAdapter,
-  AbstractBes2FlashAdapter, Bes2BasFlashAdapter, Bes2BuiFlashAdapter, Bes2Bui330FlashAdapter, Bes2UdsFlashAdapter), Bes2BikeUpdateServiceImpl.java:506-566,
-  BikeFlashServiceImpl.java:1011/1073/1106. Teilweise angefangen (Bes2UdsFlashAdapter, Bes2BikeUpdateServiceImpl, BikeFlashServiceImpl wurden berührt,
-  bauen aber mit 0 Fehlern) – vor Weiterarbeit per Diff prüfen. Greift nur, wenn der Suspend-Aufruf wirklich suspendiert (BES2-Flash/Update, nicht im Login-Pfad).
+- (Latente checkcast-vor-COROUTINE_SUSPENDED-Stellen: erledigt, siehe „Behoben (2026-11-01)“.)
+
+## Behoben (2026-11-01, latentes Muster: Cast auf Suspend-Ergebnis vor COROUTINE_SUSPENDED-Vergleich)
+Gegen Bytecode (javap) geprüft, Gesamtbau 0 Fehler, Start-Test 70 s: loginView erreicht, nur bekannte H2-CONFIGURATIONDELETION-Meldung.
+- AppGateway.java: ~716, ~958, ~980 (handleReadMessage/handleSubscribeMessage), ~2348 (sendSubscribeRequest$1.callback$1).
+- IbdBikeUpdateServiceBes2.java: ~272/315/353 (waitForBikeData-Aufrufe), Resume-Zweige ~395/428/461, ~838 (waitForBikeData$result$1).
+- IbdBikeUpdateService.java: ~422/452/476 (reportInstallationResult).
+- eds-adapter-bes2: AbstractBes2ComponentAdapter (authenticate, 2), AbstractBes2FlashAdapter (9), Bes2BasFlashAdapter (5),
+  Bes2BuiFlashAdapter (5), Bes2Bui330FlashAdapter (23), Bes2UdsFlashAdapter (9 neu + 5 aus altem Auftrag bestätigt).
+- Bes2BikeUpdateServiceImpl.java:512-577 (alte Teiländerung bestätigt), BikeFlashServiceImpl.java:~1019/1083/1118 (bestätigt)
+  und neu ~2930 (optionallyDeleteIssuesAction$2$1, awaitAll).
+- Sweep über alle Module (Quelltext + Bytecode-Scan der gebauten Jars: checkcast→dup→if_acmpne): keine weiteren Stellen.
+  Nicht zur Laufzeit getestet (kein Gerät).

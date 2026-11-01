@@ -1168,10 +1168,15 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   $continuation.L$1 = level;
                   $continuation.L$2 = obcDeviceType;
                   $continuation.label = 1;
-                  var17 = (Either)var14.call(var10001, level, $continuation);
-                  if (var17 == var10) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 142: invokeinterface call; 147: dup; 148: aload 10;
+                  // 150: if_acmpne 190; 190: checkcast Either) - erst nach dem Vergleich mit
+                  // COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10003 = var14.call(var10001, level, $continuation);
+                  if (var10003 == var10) {
                      return var10;
                   }
+                  var17 = (Either)var10003;
                   break;
                case 1:
                   obcDeviceType = (Bes2Device)$continuation.L$2;
@@ -1214,10 +1219,15 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             $continuation.L$1 = null;
             $continuation.L$2 = null;
             $continuation.label = 2;
-            var17 = (Either)var16.call(var18, var10002, $continuation);
-            if (var17 == var10) {
+            // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+            // gecastet (Original-Bytecode 1836: invokeinterface call; 1837: dup; 1838: aload 10;
+            // 1839: if_acmpne 363; 363: checkcast Either) - erst nach dem Vergleich mit
+            // COROUTINE_SUSPENDED wird auf Either gecastet.
+            Object var10004 = var16.call(var18, var10002, $continuation);
+            if (var10004 == var10) {
                return var10;
             }
+            var17 = (Either)var10004;
          }
 
          var17 = var17;

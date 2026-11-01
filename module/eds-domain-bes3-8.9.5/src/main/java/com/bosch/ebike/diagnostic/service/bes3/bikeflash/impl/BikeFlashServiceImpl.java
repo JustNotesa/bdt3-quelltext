@@ -987,6 +987,14 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       }
 
       Either var41;
+      // REKONSTRUIERT aus Bytecode: das Ergebnis eines Suspend-Aufrufs wird erst NACH dem Vergleich
+      // mit COROUTINE_SUSPENDED auf Either gecastet. Original:
+      // invokestatic/invokespecial ...; dup; aload 25; if_acmpne <offset>; aload 25; areturn;
+      // <offset>: checkcast Either (248/387/613). Ein Cast vor dem Vergleich wuerde beim echten
+      // Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
+      Object var10005;
+      Object var10006;
+      Object var10007;
       label85: {
          label75: {
             Collection destination$iv$iv;
@@ -1008,10 +1016,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                      $continuation.I$1 = offset;
                      $continuation.I$2 = slotCounter;
                      $continuation.label = 1;
-                     var41 = (Either)Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var36, slot, bytes, false, $continuation, 4, null);
-                     if (var41 == var25) {
+                     var10005 = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var36, slot, bytes, false, $continuation, 4, null);
+                     if (var10005 == var25) {
                         return var25;
                      }
+
+                     var41 = (Either)var10005;
                      break;
                   case 1:
                      slotCounter = $continuation.I$2;
@@ -1070,10 +1080,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                   $continuation.L$0 = null;
                   $continuation.L$1 = null;
                   $continuation.label = 2;
-                  var41 = (Either)this.partitionAndBackupCcf(maxSlots, ccf, var10003, nextSlot, $continuation);
-                  if (var41 == var25) {
+                  var10006 = this.partitionAndBackupCcf(maxSlots, ccf, var10003, nextSlot, $continuation);
+                  if (var10006 == var25) {
                      return var25;
                   }
+
+                  var41 = (Either)var10006;
                   break label75;
                }
 
@@ -1103,11 +1115,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                $continuation.L$3 = var33;
                $continuation.I$0 = (int)var32;
                $continuation.label = 3;
-               var41 = (Either)Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var39, (int)var32, var10002, false, $continuation, 4, null);
-               if (var41 == var25) {
+               var10007 = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var39, (int)var32, var10002, false, $continuation, 4, null);
+               if (var10007 == var25) {
                   return var25;
                }
 
+               var41 = (Either)var10007;
                var33.add(var41.observeRight(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$32$lambda$31$lambda$30((int) var32, (Boolean)lp$0)).discard());
             }
 
@@ -2914,14 +2927,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                var10000 = this.$futures;
                Continuation var10001 = this;
                this.label = 1;
-               var10000 = (Collection)AwaitKt.awaitAll((Collection)var10000, var10001);
+               // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird erst NACH dem
+               // Vergleich mit COROUTINE_SUSPENDED gecastet. Original:
+               // 52: invokestatic AwaitKt.awaitAll; 55: dup; 56: aload 8; 58: if_acmpne 69;
+               // 61: aload 8; 63: areturn; 64: (Resume) aload 1; 68: aload 1;
+               // 69: checkcast Iterable - der Cast liegt also NACH dem Vergleich. Ein Cast vor dem
+               // Vergleich wuerde beim echten Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
+               var10000 = AwaitKt.awaitAll((Collection)var10000, var10001);
                if (var10000 == var8) {
                   return var8;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Collection)$result;
+               var10000 = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

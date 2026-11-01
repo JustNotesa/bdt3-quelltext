@@ -713,7 +713,10 @@ public final class AppGateway implements Gateway {
             message = (ReadMessage)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = (ReadableDataPointProvider)$result;
+            // REKONSTRUIERT aus Bytecode: der wiederaufgenommene Wert ist der Datenwert des
+            // Providers, KEIN ReadableDataPointProvider (Original handleReadMessage:
+            // 202: aload 7; 209: goto 214; 214: astore 4 - kein checkcast).
+            var10000 = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -913,6 +916,10 @@ public final class AppGateway implements Gateway {
 
       Object var11;
       Broker var10000;
+      // REKONSTRUIERT aus Bytecode: der Wert des ReadableDataPointProvider wird in einem eigenen
+      // Object gehalten (Original handleSubscribeMessage: 325: invokeinterface getValue;
+      // 330: dup; 331: aload 11; 333: if_acmpne 364 - kein checkcast; 368: astore 5).
+      Object var10003;
       label58: {
          Object $result = $continuation.result;
          var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -948,7 +955,10 @@ public final class AppGateway implements Gateway {
                message = (SubscribeMessage)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var10000 = (Broker)$result;
+               // REKONSTRUIERT aus Bytecode: der wiederaufgenommene Wert ist der Datenwert des
+               // Providers, KEIN Broker (Original: 362: aload 9; 364: dup; 365: ifnull 481;
+               // 368: astore 5 - kein checkcast).
+               var10003 = $result;
                break label58;
             case 3:
                int $i$a$$run$AppGateway$handleSubscribeMessage$2 = 0;
@@ -967,14 +977,16 @@ public final class AppGateway implements Gateway {
          $continuation.L$1 = message;
          $continuation.L$2 = null;
          $continuation.label = 2;
-         var10000 = (Broker)var14.getValue($continuation);
-         if (var10000 == var11) {
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT gecastet
+         // (Original: 325: invokeinterface getValue; 330: dup; 331: aload 11; 333: if_acmpne 364).
+         var10003 = var14.getValue($continuation);
+         if (var10003 == var11) {
             return var11;
          }
       }
 
-      if (var10000 != null) {
-         Object $this$handleSubscribeMessage_u24lambda_u247 = var10000;
+      if (var10003 != null) {
+         Object $this$handleSubscribeMessage_u24lambda_u247 = var10003;
          int $i$a$$run$AppGateway$handleSubscribeMessage$2 = 0;
          Address var7 = message.getDestination();
          NotifyMessage notifyMessage = new NotifyMessage<>($this$handleSubscribeMessage_u24lambda_u247, var7);
@@ -2333,16 +2345,19 @@ public final class AppGateway implements Gateway {
                   NotifyMessage it = (NotifyMessage)this.L$0;
 
                   ProducerScope var8;
+                  Object var10003;
                   try {
                      var8 = this.$$this$callbackFlow;
                      Continuation var10002 = this;
                      this.label = 1;
-                     var8 = (ProducerScope)var8.send(it, var10002);
+                     // REKONSTRUIERT aus Bytecode: das Ergebnis von send wird NICHT gecastet
+                     // (Original: 59: invokeinterface send; 64: dup; 65: aload 4; 67: if_acmpne 79).
+                     var10003 = var8.send(it, var10002);
                   } catch (CancellationException var6) {
                      return Unit.INSTANCE;
                   }
 
-                  if (var8 == var4) {
+                  if (var10003 == var4) {
                      return var4;
                   }
                   break;

@@ -394,6 +394,11 @@ public final class IbdBikeUpdateService extends AbstractService {
       }
 
       Either var37;
+      // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT sofort auf Either
+      // gecastet, sondern zuerst mit COROUTINE_SUSPENDED verglichen (Original-Bytecode:
+      // 142 invokevirtual reportInstallationResult; 145: dup; 146: aload 13; 148: if_acmpne 168 -
+      // kein checkcast). Der Cast auf Either erfolgt erst danach (Original-Bytecode 168).
+      Object var10010;
       label60: {
          IbdUpdateReleaseSetInfo var7;
          label59: {
@@ -414,7 +419,7 @@ public final class IbdBikeUpdateService extends AbstractService {
                      IbdBikeUpdateServiceBes2 var34 = this.ibdBikeUpdateServiceBes2;
                      IbdUpdateReleaseSetInfoBes2 var10001 = (IbdUpdateReleaseSetInfoBes2)updateSet;
                      $continuation.label = 1;
-                     var37 = (Either)var34.reportInstallationResult(var10001, softwareUpdateStatus, overallState, $continuation);
+                     var10010 = var34.reportInstallationResult(var10001, softwareUpdateStatus, overallState, $continuation);
                   } catch (Throwable e$iv) {
                      if (e$iv instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
@@ -433,7 +438,7 @@ public final class IbdBikeUpdateService extends AbstractService {
                      return var42;
                   }
 
-                  if (var37 == var13) {
+                  if (var10010 == var13) {
                      return var13;
                   }
                   break;
@@ -444,7 +449,7 @@ public final class IbdBikeUpdateService extends AbstractService {
                   Either var8;
                   try {
                      ResultKt.throwOnFailure($result);
-                     var37 = (Either)$result;
+                     var10010 = $result;
                      break;
                   } catch (Throwable var21) {
                      if (var21 instanceof InterruptedException) {
@@ -468,7 +473,7 @@ public final class IbdBikeUpdateService extends AbstractService {
             }
 
             try {
-               var37 = var37;
+               var37 = (Either)var10010;
                break label60;
             } catch (Throwable var19) {
                if (var19 instanceof InterruptedException) {

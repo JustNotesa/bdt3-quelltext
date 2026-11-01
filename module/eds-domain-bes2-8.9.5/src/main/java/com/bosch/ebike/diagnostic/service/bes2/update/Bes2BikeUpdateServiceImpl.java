@@ -497,78 +497,84 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       while (var4.hasNext()) {
          Bes2UpdatePackage updatePackage = (Bes2UpdatePackage)var4.next();
          Either var9;
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird erst NACH dem Vergleich
+         // mit COROUTINE_SUSPENDED auf Either gecastet. Original je Zweig:
+         // invokespecial doXxxFirmwareUpdate; dup; aload 8; if_acmpne <offset>; aload 8; areturn;
+         // <offset>: checkcast Either (294/374/454/534/623/704). Ein Cast vor dem Vergleich
+         // wuerde beim echten Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
+         Object var10004;
          switch (Bes2BikeUpdateServiceImpl.WhenMappings.$EnumSwitchMapping$0[updatePackage.getStep().ordinal()]) {
             case 1:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 1;
-               var9 = (Either)this.doBuiFirmwareUpdate(updatePackage, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBuiFirmwareUpdate(updatePackage, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 2:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 2;
-               var9 = (Either)this.doBbpOneFirmwareUpdate(updatePackage, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBbpOneFirmwareUpdate(updatePackage, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 3:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 3;
-               var9 = (Either)this.doBbpTwoFirmwareUpdate(updatePackage, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBbpTwoFirmwareUpdate(updatePackage, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 4:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 4;
-               var9 = (Either)this.doBduFirmwareUpdate(updatePackage, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBduFirmwareUpdate(updatePackage, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 5:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 5;
-               var9 = (Either)this.doBduApplicationUpdate(updatePackage, allowApplicationChange, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBduApplicationUpdate(updatePackage, allowApplicationChange, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 6:
                $continuation.L$0 = this;
                $continuation.L$1 = var4;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 6;
-               var9 = (Either)this.doBasFirmwareUpdate(updatePackage, $continuation);
-               if (var9 == var8) {
+               var10004 = this.doBasFirmwareUpdate(updatePackage, $continuation);
+               if (var10004 == var8) {
                   return var8;
                }
 
-               var9 = var9;
+               var9 = (Either)var10004;
                break;
             case 7:
                var9 = Either.right(Unit.INSTANCE);

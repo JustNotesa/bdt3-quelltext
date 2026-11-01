@@ -231,6 +231,11 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       }
 
       BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport var109;
+      // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs (waitForBikeData) wird NICHT
+      // sofort gecastet, sondern zuerst mit COROUTINE_SUSPENDED verglichen (Original-Bytecode:
+      // 231/435/656 invokespecial waitForBikeData; danach dup; aload 39; if_acmpne - kein checkcast).
+      // Der Cast auf List erfolgt erst danach (Original-Bytecode 312/526/747 checkcast java/util/List).
+      Object var10010;
       label107: {
          label106: {
             BikeUpdateProgress var10;
@@ -264,7 +269,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                                        $continuation.L$2 = var11;
                                        $continuation.L$3 = var12;
                                        $continuation.label = 1;
-                                       var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)this.waitForBikeData(var120, $continuation);
+                                       var10010 = this.waitForBikeData(var120, $continuation);
                                        break label118;
                                     case 2:
                                     case 3:
@@ -307,7 +312,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                                  $continuation.L$3 = var12;
                                  $continuation.L$4 = msg;
                                  $continuation.label = 2;
-                                 var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)this.waitForBikeData(var119, $continuation);
+                                 var10010 = this.waitForBikeData(var119, $continuation);
                               } catch (Throwable var53) {
                                  if (var53 instanceof InterruptedException) {
                                     Thread.currentThread().interrupt();
@@ -326,7 +331,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                                  return var135;
                               }
 
-                              if (var109 == var39) {
+                              if (var10010 == var39) {
                                  return var39;
                               }
                               break label104;
@@ -345,7 +350,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                               $continuation.L$3 = var12;
                               $continuation.L$4 = msg;
                               $continuation.label = 3;
-                              var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)this.waitForBikeData(var10001, $continuation);
+                              var10010 = this.waitForBikeData(var10001, $continuation);
                            } catch (Throwable var47) {
                               if (var47 instanceof InterruptedException) {
                                  Thread.currentThread().interrupt();
@@ -364,13 +369,13 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                               return var131;
                            }
 
-                           if (var109 == var39) {
+                           if (var10010 == var39) {
                               return var39;
                            }
                            break label105;
                         }
 
-                        if (var109 == var39) {
+                        if (var10010 == var39) {
                            return var39;
                         }
                         break;
@@ -387,7 +392,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                         Either var126;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)$result;
+                           var10010 = $result;
                            break;
                         } catch (Throwable var59) {
                            if (var59 instanceof InterruptedException) {
@@ -420,7 +425,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                         Either var125;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)$result;
+                           var10010 = $result;
                            break label104;
                         } catch (Throwable var55) {
                            if (var55 instanceof InterruptedException) {
@@ -453,7 +458,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                         Either var17;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var109 = (BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)$result;
+                           var10010 = $result;
                            break label105;
                         } catch (Throwable var49) {
                            if (var49 instanceof InterruptedException) {
@@ -477,7 +482,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                   }
 
                   try {
-                     Object var81 = var109;
+                     Object var81 = var10010;
                      List var122 = (List)var81;
                      String var124 = this.getMotor().getApplicationId().getValue();
                      Object var21 = null;
@@ -508,7 +513,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                }
 
                try {
-                  Object var80 = var109;
+                  Object var80 = var10010;
                   List var121 = (List)var80;
                   String var123 = this.getMotor().getApplicationId().getValue();
                   String var27 = msg;
@@ -539,7 +544,7 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
             }
 
             try {
-               Object var13 = var109;
+               Object var13 = var10010;
                List var10003 = (List)var13;
                String var10004 = this.getMotor().getApplicationId().getValue();
                String var33 = msg;
@@ -833,7 +838,9 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Flow)$result;
+               // REKONSTRUIERT aus Bytecode: das Resume-Ergebnis von firstOrNull wird NICHT
+               // gecastet (Original-Bytecode 72: aload_1; 76: aload_1; 77: areturn - kein checkcast).
+               var10000 = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

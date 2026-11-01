@@ -334,10 +334,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
                   UdsSession var10001 = UdsSession.EXTENDED_SESSION;
                   $continuation.L$0 = $this;
                   $continuation.label = 1;
-                  var18 = (Either)$this.startSessionWithRetry(var10001, $continuation);
-                  if (var18 == var7) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 123: invokevirtual startSessionWithRetry; 126: dup;
+                  // 127: aload 7; 129: if_acmpne 151; 151: checkcast Either) - erst nach dem Vergleich
+                  // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10002 = $this.startSessionWithRetry(var10001, $continuation);
+                  if (var10002 == var7) {
                      return var7;
                   }
+                  var18 = (Either)var10002;
                   break;
                case 1:
                   $this = (AbstractBes2FlashAdapter)$continuation.L$0;
@@ -374,10 +379,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             int $i$a$$andThenKt$AbstractBes2FlashAdapter$startExtendedSessionAndSilenceComponent$2 = 0;
             $continuation.L$0 = $this;
             $continuation.label = 2;
-            var18 = (Either)$this.enableDtcSettings(false, $continuation);
-            if (var18 == var7) {
+            // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+            // gecastet (Original-Bytecode 205: invokespecial enableDtcSettings; 208: dup;
+            // 209: aload 7; 211: if_acmpne 238; 238: checkcast Either) - erst nach dem Vergleich
+            // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+            Object var10003 = $this.enableDtcSettings(false, $continuation);
+            if (var10003 == var7) {
                return var7;
             }
+            var18 = (Either)var10003;
          }
 
          var18 = var18;
@@ -394,8 +404,16 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
          int $i$a$$andThenKt$AbstractBes2FlashAdapter$startExtendedSessionAndSilenceComponent$3 = 0;
          $continuation.L$0 = null;
          $continuation.label = 3;
-         var18 = (Either)$this.enableRxAndTx(false, $continuation);
-         return var18 == var7 ? var7 : var18;
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+         // gecastet (Original-Bytecode 293: invokespecial enableRxAndTx; 296: dup; 297: aload 7;
+         // 299: if_acmpne 317; 317: checkcast Either; 321: areturn) - erst nach dem Vergleich mit
+         // COROUTINE_SUSPENDED wird auf Either gecastet.
+         Object var10004 = $this.enableRxAndTx(false, $continuation);
+         if (var10004 == var7) {
+            return var7;
+         }
+         var18 = (Either)var10004;
+         return var18;
       }
    }
 
@@ -431,10 +449,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
                   UdsSession var10001 = UdsSession.EXTENDED_SESSION;
                   $continuation.L$0 = $this;
                   $continuation.label = 1;
-                  var18 = (Either)$this.startSessionWithRetry(var10001, $continuation);
-                  if (var18 == var7) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 123: invokevirtual startSessionWithRetry; 126: dup;
+                  // 127: aload 7; 129: if_acmpne 151; 151: checkcast Either) - erst nach dem Vergleich
+                  // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10002 = $this.startSessionWithRetry(var10001, $continuation);
+                  if (var10002 == var7) {
                      return var7;
                   }
+                  var18 = (Either)var10002;
                   break;
                case 1:
                   $this = (AbstractBes2FlashAdapter)$continuation.L$0;
@@ -471,10 +494,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
             int $i$a$$andThenKt$AbstractBes2FlashAdapter$startExtendedSessionAndActivateComponent$2 = 0;
             $continuation.L$0 = $this;
             $continuation.label = 2;
-            var18 = (Either)$this.enableDtcSettings(true, $continuation);
-            if (var18 == var7) {
+            // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+            // gecastet (Original-Bytecode 205: invokespecial enableDtcSettings; 208: dup;
+            // 209: aload 7; 211: if_acmpne 238; 238: checkcast Either) - erst nach dem Vergleich
+            // mit COROUTINE_SUSPENDED wird auf Either gecastet.
+            Object var10003 = $this.enableDtcSettings(true, $continuation);
+            if (var10003 == var7) {
                return var7;
             }
+            var18 = (Either)var10003;
          }
 
          var18 = var18;
@@ -491,8 +519,16 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
          int $i$a$$andThenKt$AbstractBes2FlashAdapter$startExtendedSessionAndActivateComponent$3 = 0;
          $continuation.L$0 = null;
          $continuation.label = 3;
-         var18 = (Either)$this.enableRxAndTx(true, $continuation);
-         return var18 == var7 ? var7 : var18;
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+         // gecastet (Original-Bytecode 293: invokespecial enableRxAndTx; 296: dup; 297: aload 7;
+         // 299: if_acmpne 317; 317: checkcast Either; 321: areturn) - erst nach dem Vergleich mit
+         // COROUTINE_SUSPENDED wird auf Either gecastet.
+         Object var10004 = $this.enableRxAndTx(true, $continuation);
+         if (var10004 == var7) {
+            return var7;
+         }
+         var18 = (Either)var10004;
+         return var18;
       }
    }
 
@@ -549,10 +585,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
                      byte[] var24 = ArraysKt.plus(address, memorySize);
                      $continuation.L$0 = this;
                      $continuation.label = 1;
-                     var20 = (Either)var21.callPriority(var23, var24, $continuation);
-                     if (var20 == var16) {
+                     // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                     // gecastet (Original-Bytecode 164: invokeinterface callPriority; 169: dup;
+                     // 170: aload 16; 172: if_acmpne 194; 194: checkcast Either) - erst nach dem
+                     // Vergleich mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                     Object var10003 = var21.callPriority(var23, var24, $continuation);
+                     if (var10003 == var16) {
                         return var16;
                      }
+                     var20 = (Either)var10003;
                      break label40;
                   }
 
@@ -562,10 +603,15 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
                   byte[] var10002 = ArraysKt.plus(address, memorySize);
                   $continuation.L$0 = this;
                   $continuation.label = 2;
-                  var20 = (Either)var19.callPriority(var10001, var10002, $continuation);
-                  if (var20 == var16) {
+                  // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+                  // gecastet (Original-Bytecode 242: invokeinterface callPriority; 247: dup;
+                  // 248: aload 16; 250: if_acmpne 272; 272: checkcast Either) - erst nach dem
+                  // Vergleich mit COROUTINE_SUSPENDED wird auf Either gecastet.
+                  Object var10004 = var19.callPriority(var10001, var10002, $continuation);
+                  if (var10004 == var16) {
                      return var16;
                   }
+                  var20 = (Either)var10004;
                   break;
                case 1:
 
@@ -1522,8 +1568,16 @@ public abstract class AbstractBes2FlashAdapter<T extends Bes2ComponentAddresses>
          $continuation.L$1 = null;
          $continuation.L$2 = null;
          $continuation.label = 2;
-         var19 = (Either)var20.callPriority(var22, var10002, $continuation);
-         return var19 == var10 ? var10 : var19;
+         // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT vorher
+         // gecastet (Original-Bytecode 342: invokeinterface callPriority; 347: dup; 348: aload 10;
+         // 350: if_acmpne 369; 369: checkcast Either) - erst nach dem Vergleich mit
+         // COROUTINE_SUSPENDED wird auf Either gecastet.
+         Object var10003 = var20.callPriority(var22, var10002, $continuation);
+         if (var10003 == var10) {
+            return var10;
+         }
+         var19 = (Either)var10003;
+         return var19;
       }
    }
 
