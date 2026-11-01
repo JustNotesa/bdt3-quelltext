@@ -13,7 +13,7 @@ filtert auf Bosch-BRC und baut die Verbindung auf → `McspServiceImpl` prüft d
    MTU-Kommando; das Ergebnis von `checkRetcode` wird verworfen, nur `LOGGER.error` (:515-522). Gleiches bei
    SET_MTU und ENABLE_CHANNEL (:170-175). Das Gerät ist beim Folgekommando womöglich noch nicht bereit.
 2. **Bootloader wird ignoriert** – `UsbCommunicatorImpl.java:88-116`: Nur Application-PIDs (448/452/454/462)
-   landen in `connectedBrcs`; Bootloader-PIDs (447/451/453/461, `UsbIdentifier.java:10`) laufen in einen leeren
+   landen in `connectedBrcs`; Bootloader-PIDs (447/451/453/461, `UsbIdentifier.java:10` in eds-communication) laufen in einen leeren
    Zweig (:115-116, Offsets 152–167). Die Verbindungs-Task startet nur bei `connectedBrcs.size()==1`.
 3. **Phantom-Gerät (plausibelster Auslöser)** – `UsbControlServiceImpl.java` (eds-communication): `seenDevices`
    (:144) wird nur im Callback gefüllt (:404-409), nicht für beim Start gefundene Geräte (`getUsbDevices`,
