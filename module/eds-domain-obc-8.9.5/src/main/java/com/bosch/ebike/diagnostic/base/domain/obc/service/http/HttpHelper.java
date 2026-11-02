@@ -109,6 +109,17 @@ public class HttpHelper {
       builder.networkInterceptors().add(new UserAgentInterceptor(this.getDetermineBdpVersionSupplier()));
       builder.networkInterceptors().addAll(customInterceptors);
       builder.authenticator(this.createAuthenticator());
+      // MAC-PORT TEST-STUB (nicht Bosch-Original): Im Stub-Modus laeuft die lokale
+      // Keycloak-Attrappe ueber http (localhost), nicht https. OkHttp blockt sonst
+      // mit "CLEARTEXT communication not enabled". Daher hier Cleartext zusaetzlich
+      // erlauben - nur wenn BDT_AUTH_STUB gesetzt ist. Produktiv bleibt es bei TLS.
+      if (System.getenv("BDT_AUTH_STUB") != null) {
+         builder.connectionSpecs(java.util.Arrays.asList(
+            okhttp3.ConnectionSpec.CLEARTEXT,
+            okhttp3.ConnectionSpec.MODERN_TLS,
+            okhttp3.ConnectionSpec.COMPATIBLE_TLS));
+      }
+
       return builder.build();
    }
 

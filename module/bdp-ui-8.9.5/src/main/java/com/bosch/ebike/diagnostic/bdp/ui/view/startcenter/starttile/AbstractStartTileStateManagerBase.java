@@ -1,5 +1,6 @@
 package com.bosch.ebike.diagnostic.bdp.ui.view.startcenter.starttile;
 
+import bdttest.TestModus;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.session.Events;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.session.States;
 import com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.session.StateMachineAddress.DataPoints.CurrentState;
@@ -192,16 +193,26 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
          ),
          this.getScope()
       );
-      ListenerHandle.createReadableFor(this.isVisible(), (var1) -> AbstractStartTileStateManagerBase.doInit$lambda$1(this, var1)).readAndSubscribe();
+      ListenerHandle.createReadableFor(this.isVisible(), (unused) -> AbstractStartTileStateManagerBase.doInit$lambda$1(this, unused)).readAndSubscribe();
+      // MAC-PORT TEST-MODUS (nicht Bosch-Original): Beim Umschalten des Schalters die Kacheln neu berechnen
+      // (gleicher Weg wie bei Sichtbarkeitsaenderung: aktueller CurrentState -> doUpdateTileState).
+      TestModus.beobachten((erweitert) -> AbstractStartTileStateManagerBase.doInit$lambda$1(this, erweitert));
    }
 
    @Nullable
-   protected abstract Object doUpdateTileState(@Nullable States var1, @NotNull Continuation<? super Unit> var2);
+   protected abstract Object doUpdateTileState(@Nullable States state, @NotNull Continuation<? super Unit> $completion);
 
    @Nullable
    public final Object updateTileState(@NotNull TileState tileState, @NotNull Continuation<? super Unit> $completion) {
-      Object var10000 = BuildersKt.withContext(this.getJavaFx(), new AbstractStartTileStateManagerBase.updateTileState$2(this, tileState, null), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      // MAC-PORT TEST-MODUS (nicht Bosch-Original): Nur wenn der Schalter "Test-Modus erweitert" an ist, werden
+      // gesperrte Start-Kacheln zum UI-Testen freigeschaltet (VISIBLE). INVISIBLE bleibt unberuehrt, damit keine
+      // rollenfremden Kacheln auftauchen. Schalter aus: gesperrt wie im Bosch-Original.
+      if (TestModus.erweitert() && tileState != TileState.INVISIBLE) {
+         tileState = TileState.VISIBLE;
+      }
+
+      Object result = BuildersKt.withContext(this.getJavaFx(), new AbstractStartTileStateManagerBase.updateTileState$2(this, tileState, null), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    @NotNull
@@ -210,7 +221,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
    @NotNull
    public abstract StringBinding getTileDescription();
 
-   protected abstract void updateTileContent(@Nullable TileState var1);
+   protected abstract void updateTileContent(@Nullable TileState tileState);
 
    private final Object handleLogin(ActionEvent event, Continuation<? super Unit> $completion) {
       LOGGER.info("Login clicked on start center tile");
@@ -222,78 +233,78 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
          case 1:
          case 2:
          case 3:
-            StringBinding var15 = this.startTileTextProperties.disabledActionLogin();
-            Intrinsics.checkNotNullExpressionValue(var15, "startTileTextProperties.disabledActionLogin()");
-            Object var9 = this.doUpdateDisabledButton(
-               var15,
+            StringBinding loginButtonLabelText = this.startTileTextProperties.disabledActionLogin();
+            Intrinsics.checkNotNullExpressionValue(loginButtonLabelText, "startTileTextProperties.disabledActionLogin()");
+            Object loginUpdateResult = this.doUpdateDisabledButton(
+               loginButtonLabelText,
                BdIcon.MY_BRAND_FRAME,
                TileState.LOGIN_BES2_DISABLED == tileState,
                (event) -> AbstractStartTileStateManagerBase.updateDisabledButton$lambda$2(this, event),
                $completion
             );
-            if (var9 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var9;
+            if (loginUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return loginUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 4:
-            StringBinding var14 = this.startTileTextProperties.disabledActionAnalyzeConnectionProblem();
-            Intrinsics.checkNotNullExpressionValue(var14, "startTileTextProperties.\u2026nalyzeConnectionProblem()");
-            Object var8 = this.doUpdateDisabledButton(var14, BdIcon.CONNECTION_OFF, true, null, $completion);
-            if (var8 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var8;
+            StringBinding analyzeConnectionProblemLabelText = this.startTileTextProperties.disabledActionAnalyzeConnectionProblem();
+            Intrinsics.checkNotNullExpressionValue(analyzeConnectionProblemLabelText, "startTileTextProperties.\u2026nalyzeConnectionProblem()");
+            Object analyzeConnectionUpdateResult = this.doUpdateDisabledButton(analyzeConnectionProblemLabelText, BdIcon.CONNECTION_OFF, true, null, $completion);
+            if (analyzeConnectionUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return analyzeConnectionUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 5:
-            StringBinding var13 = this.startTileTextProperties.disabledActionCheckConnection();
-            Intrinsics.checkNotNullExpressionValue(var13, "startTileTextProperties.\u2026edActionCheckConnection()");
-            Object var7 = this.doUpdateDisabledButton(var13, BdIcon.KEYS, false, null, $completion);
-            if (var7 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var7;
+            StringBinding checkConnectionLabelText = this.startTileTextProperties.disabledActionCheckConnection();
+            Intrinsics.checkNotNullExpressionValue(checkConnectionLabelText, "startTileTextProperties.\u2026edActionCheckConnection()");
+            Object checkConnectionUpdateResult = this.doUpdateDisabledButton(checkConnectionLabelText, BdIcon.KEYS, false, null, $completion);
+            if (checkConnectionUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return checkConnectionUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 6:
-            StringBinding var12 = this.startTileTextProperties.disabledActionPleaseWait();
-            Intrinsics.checkNotNullExpressionValue(var12, "startTileTextProperties.disabledActionPleaseWait()");
-            Object var6 = this.doUpdateDisabledButton(var12, BdIcon.INFO_I, true, null, $completion);
-            if (var6 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var6;
+            StringBinding pleaseWaitLabelText = this.startTileTextProperties.disabledActionPleaseWait();
+            Intrinsics.checkNotNullExpressionValue(pleaseWaitLabelText, "startTileTextProperties.disabledActionPleaseWait()");
+            Object pleaseWaitUpdateResult = this.doUpdateDisabledButton(pleaseWaitLabelText, BdIcon.INFO_I, true, null, $completion);
+            if (pleaseWaitUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return pleaseWaitUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 7:
          case 8:
-            StringBinding var11 = this.startTileTextProperties.disabledActionDatabaseProblem();
-            Intrinsics.checkNotNullExpressionValue(var11, "startTileTextProperties.\u2026edActionDatabaseProblem()");
-            Object var5 = this.doUpdateDisabledButton(var11, BdIcon.ALERT_WARNING, true, null, $completion);
-            if (var5 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var5;
+            StringBinding databaseProblemLabelText = this.startTileTextProperties.disabledActionDatabaseProblem();
+            Intrinsics.checkNotNullExpressionValue(databaseProblemLabelText, "startTileTextProperties.\u2026edActionDatabaseProblem()");
+            Object databaseProblemUpdateResult = this.doUpdateDisabledButton(databaseProblemLabelText, BdIcon.ALERT_WARNING, true, null, $completion);
+            if (databaseProblemUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return databaseProblemUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 9:
-            StringBinding var10 = this.startTileTextProperties.disabledActionAnalyzeBctConnectionProblem();
-            Intrinsics.checkNotNullExpressionValue(var10, "startTileTextProperties.\u2026yzeBctConnectionProblem()");
-            Object var4 = this.doUpdateDisabledButton(var10, BdIcon.CONNECTION_OFF, true, null, $completion);
-            if (var4 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var4;
+            StringBinding analyzeBctConnectionProblemLabelText = this.startTileTextProperties.disabledActionAnalyzeBctConnectionProblem();
+            Intrinsics.checkNotNullExpressionValue(analyzeBctConnectionProblemLabelText, "startTileTextProperties.\u2026yzeBctConnectionProblem()");
+            Object analyzeBctConnectionUpdateResult = this.doUpdateDisabledButton(analyzeBctConnectionProblemLabelText, BdIcon.CONNECTION_OFF, true, null, $completion);
+            if (analyzeBctConnectionUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return analyzeBctConnectionUpdateResult;
             }
 
             return Unit.INSTANCE;
          case 10:
-            StringBinding var10001 = this.startTileTextProperties.disabledReasonProductionNoDongleConnected();
-            Intrinsics.checkNotNullExpressionValue(var10001, "startTileTextProperties.\u2026uctionNoDongleConnected()");
-            Object var3 = this.doUpdateDisabledButton(var10001, BdIcon.LOCK_CLOSED, true, null, $completion);
-            if (var3 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-               return var3;
+            StringBinding missingDongleLabelText = this.startTileTextProperties.disabledReasonProductionNoDongleConnected();
+            Intrinsics.checkNotNullExpressionValue(missingDongleLabelText, "startTileTextProperties.\u2026uctionNoDongleConnected()");
+            Object missingDongleUpdateResult = this.doUpdateDisabledButton(missingDongleLabelText, BdIcon.LOCK_CLOSED, true, null, $completion);
+            if (missingDongleUpdateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+               return missingDongleUpdateResult;
             }
 
             return Unit.INSTANCE;
          default:
-            Object var10000 = BuildersKt.withContext(this.getJavaFx(), new AbstractStartTileStateManagerBase.updateDisabledButton$3(this, null), $completion);
-            return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+            Object result = BuildersKt.withContext(this.getJavaFx(), new AbstractStartTileStateManagerBase.updateDisabledButton$3(this, null), $completion);
+            return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
       }
    }
 
@@ -304,14 +315,14 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       EventHandler<ActionEvent> disabledActionButtonEvent,
       Continuation<? super Unit> $completion
    ) {
-      Object var10000 = BuildersKt.withContext(
+      Object result = BuildersKt.withContext(
          this.getJavaFx(),
          new AbstractStartTileStateManagerBase.doUpdateDisabledButton$2(
             this, buttonLabelText, disabledButtonIcon, isButtonDisabled, disabledActionButtonEvent, null
          ),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    private static final void _init_$lambda$0(AbstractStartTileStateManagerBase this$0, Boolean isDeactivated) {
@@ -325,7 +336,7 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       }
    }
 
-   private static final void doInit$lambda$1(AbstractStartTileStateManagerBase this$0, Boolean var1) {
+   private static final void doInit$lambda$1(AbstractStartTileStateManagerBase this$0, Boolean unused) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       States state = this$0.uiParticipantMixin.getBus().read(CurrentState.INSTANCE);
       KotlinBruecke.BuildersKt_launch$default(this$0.getScope(), null, null, new AbstractStartTileStateManagerBase.doInit$3$1(this$0, state, null), 3, null);
@@ -414,19 +425,19 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          TileState newTileState;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                newTileState = (TileState)this.L$0;
                this.this$0.getStartTileProperty().setTileState(newTileState);
-               AbstractStartTileStateManagerBase var10000 = this.this$0;
-               Continuation var10002 = this;
+               AbstractStartTileStateManagerBase service = this.this$0;
+               Continuation continuation = this;
                this.L$0 = newTileState;
                this.label = 1;
-               if (AbstractStartTileStateManagerBase.access$updateDisabledButton(var10000, newTileState, var10002) == var3) {
-                  return var3;
+               if (AbstractStartTileStateManagerBase.access$updateDisabledButton(service, newTileState, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -449,9 +460,9 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractStartTileStateManagerBase.doInit$1 var3 = new AbstractStartTileStateManagerBase.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         AbstractStartTileStateManagerBase.doInit$1 continuation = new AbstractStartTileStateManagerBase.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -489,17 +500,17 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                States it = (States)this.L$0;
                if (it != States.LOGGED_IN) {
-                  AbstractStartTileStateManagerBase var10000 = this.this$0;
-                  Continuation var10002 = this;
+                  AbstractStartTileStateManagerBase service = this.this$0;
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (var10000.doUpdateTileState(it, var10002) == var3) {
-                     return var3;
+                  if (service.doUpdateTileState(it, continuation) == suspended) {
+                     return suspended;
                   }
                }
                break;
@@ -516,9 +527,9 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractStartTileStateManagerBase.doInit$2 var3 = new AbstractStartTileStateManagerBase.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         AbstractStartTileStateManagerBase.doInit$2 continuation = new AbstractStartTileStateManagerBase.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -557,16 +568,16 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractStartTileStateManagerBase var10000 = this.this$0;
-               States var10001 = this.$state;
-               Continuation var10002 = this;
+               AbstractStartTileStateManagerBase service = this.this$0;
+               States state = this.$state;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.doUpdateTileState(var10001, var10002) == var2) {
-                  return var2;
+               if (service.doUpdateTileState(state, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -699,15 +710,15 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
             case 0:
                ResultKt.throwOnFailure($result);
                this.this$0.getUiParticipantMixin().getBus().rpcSync(DispatchEvent.INSTANCE, Events.TRIGGER);
-               Unit var10000;
+               Unit result;
                if (this.$event != null) {
                   this.$event.consume();
-                  var10000 = Unit.INSTANCE;
+                  result = Unit.INSTANCE;
                } else {
-                  var10000 = null;
+                  result = null;
                }
 
-               return var10000;
+               return result;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -755,16 +766,16 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractStartTileStateManagerBase var10000 = this.this$0;
-               ActionEvent var10001 = this.$event;
-               Continuation var10002 = this;
+               AbstractStartTileStateManagerBase service = this.this$0;
+               ActionEvent event = this.$event;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractStartTileStateManagerBase.access$handleLogin(var10000, var10001, var10002) == var2) {
-                  return var2;
+               if (AbstractStartTileStateManagerBase.access$handleLogin(service, event, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -900,18 +911,18 @@ public abstract class AbstractStartTileStateManagerBase extends AbstractUiServic
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[TileState.values().length];
-         var0[TileState.LOGIN.ordinal()] = 1;
-         var0[TileState.LOGIN_BES2.ordinal()] = 2;
-         var0[TileState.LOGIN_BES2_DISABLED.ordinal()] = 3;
-         var0[TileState.ANALYZE_CONNECTION_PROBLEM.ordinal()] = 4;
-         var0[TileState.INTERNET_CONNECTION_PROBLEM.ordinal()] = 5;
-         var0[TileState.DATABASE_INITIALIZING.ordinal()] = 6;
-         var0[TileState.DATABASE_GENERAL_INITIALIZATION_ERROR.ordinal()] = 7;
-         var0[TileState.DATABASE_MIGRATION_NEEDED.ordinal()] = 8;
-         var0[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 9;
-         var0[TileState.MISSING_HSM.ordinal()] = 10;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[TileState.values().length];
+         enumSwitchMapping[TileState.LOGIN.ordinal()] = 1;
+         enumSwitchMapping[TileState.LOGIN_BES2.ordinal()] = 2;
+         enumSwitchMapping[TileState.LOGIN_BES2_DISABLED.ordinal()] = 3;
+         enumSwitchMapping[TileState.ANALYZE_CONNECTION_PROBLEM.ordinal()] = 4;
+         enumSwitchMapping[TileState.INTERNET_CONNECTION_PROBLEM.ordinal()] = 5;
+         enumSwitchMapping[TileState.DATABASE_INITIALIZING.ordinal()] = 6;
+         enumSwitchMapping[TileState.DATABASE_GENERAL_INITIALIZATION_ERROR.ordinal()] = 7;
+         enumSwitchMapping[TileState.DATABASE_MIGRATION_NEEDED.ordinal()] = 8;
+         enumSwitchMapping[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 9;
+         enumSwitchMapping[TileState.MISSING_HSM.ordinal()] = 10;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

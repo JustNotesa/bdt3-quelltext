@@ -3,9 +3,14 @@ package com.bosch.ebike.diagnostic.bdp.ui.browser.desktop;
 import com.bosch.ebike.diagnostic.bdp.ui.browser.BrowserStarter;
 import java.awt.Desktop;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URI;
+import java.net.URL;
 import kotlin.Metadata;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Metadata(
    mv = {1, 7, 1},
@@ -24,12 +29,56 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public final class DesktopBrowserStarter implements BrowserStarter {
+   private static final Logger LOGGER = LoggerFactory.getLogger(DesktopBrowserStarter.class);
+
    @Override
    public void browseTo(@Nullable URI uri) throws IOException {
+      // MAC-PORT TEST-STUB (nicht Bosch-Original): Wenn BDT_AUTH_STUB gesetzt ist
+      // und das Ziel auf localhost zeigt (lokale Keycloak-Attrappe), wird KEIN echter
+      // Browser geoeffnet. Grund: ein echter Browser (z.B. Firefox) feuert aus seiner
+      // Historie phantom-Anfragen ohne Query an den Callback-Server und loest damit
+      // "Callback did not contain required query parameters" aus. Stattdessen ruft das
+      // Tool die Auth-URL selbst per HTTP ab; die Attrappe liefert den Code dann direkt
+      // an den Callback-Server. Die echten Login-Pruefungen (PKCE, Token-Signatur,
+      // iss/aud/exp) bleiben unveraendert. Siehe mac-port/keycloak-stub/README.md.
+      if (uri != null && System.getenv("BDT_AUTH_STUB") != null && isLocalhost(uri)) {
+         fetchViaHttpInBackground(uri);
+         return;
+      }
+
       if (uri != null && Desktop.isDesktopSupported()) {
          Desktop.getDesktop().browse(uri);
       } else {
          throw new IOException("Could not open browser at " + uri);
       }
+   }
+
+   private static boolean isLocalhost(URI uri) {
+      String host = uri.getHost();
+      return "localhost".equals(host) || "127.0.0.1".equals(host);
+   }
+
+   private static void fetchViaHttpInBackground(URI uri) {
+      Thread t = new Thread(() -> {
+         try {
+            LOGGER.info("[AUTH-STUB] Rufe Auth-URL direkt per HTTP ab (kein Browser): {}", uri);
+            HttpURLConnection conn = (HttpURLConnection)new URL(uri.toString()).openConnection();
+            conn.setRequestMethod("GET");
+            conn.setInstanceFollowRedirects(true);
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(10000);
+            int code = conn.getResponseCode();
+            try (InputStream in = conn.getInputStream()) {
+               in.readAllBytes();
+            } catch (IOException ignored) {
+               // Antwortkoerper ist fuer den Stub-Ablauf nicht noetig
+            }
+            LOGGER.info("[AUTH-STUB] Auth-URL beantwortet mit HTTP {}", code);
+         } catch (Exception e) {
+            LOGGER.error("[AUTH-STUB] Konnte Auth-URL nicht abrufen: {}", e.getMessage());
+         }
+      }, "auth-stub-browser");
+      t.setDaemon(true);
+      t.start();
    }
 }

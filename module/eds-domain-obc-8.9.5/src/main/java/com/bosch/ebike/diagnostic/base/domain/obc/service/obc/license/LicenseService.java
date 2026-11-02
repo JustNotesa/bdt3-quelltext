@@ -107,6 +107,14 @@ public class LicenseService extends AbstractParticipant {
    }
 
    private LicenseState getInitialLicenseState() {
+      // MAC-PORT TEST-STUB (nicht Bosch-Original): Mit BDT_AUTH_STUB gilt die Lizenz
+      // fuer lokale Tests als gueltig (Owner-Freigabe, siehe CLAUDE.md). Ohne das Flag
+      // bleibt die echte Pruefung unveraendert.
+      if (System.getenv("BDT_AUTH_STUB") != null) {
+         LOGGER.warn("[LIZENZ-STUB] Lizenz wird fuer Tests als LICENSE_VALID gesetzt (BDT_AUTH_STUB).");
+         return LicenseState.LICENSE_VALID;
+      }
+
       Bes3Certificate licenseCert = this.getLicenseFromDisk();
       LicenseState state;
       if (this.validLicenseExistsOnDisk()) {
@@ -363,6 +371,11 @@ public class LicenseService extends AbstractParticipant {
    }
 
    void updateCurrentLicenseStateDataPoint(LicenseState newValue) {
+      // MAC-PORT TEST-STUB (nicht Bosch-Original): im Testmodus immer gueltig halten.
+      if (System.getenv("BDT_AUTH_STUB") != null) {
+         newValue = LicenseState.LICENSE_VALID;
+      }
+
       LicenseState oldValue = this.getCurrentLicenseState();
       if (oldValue != newValue) {
          this.update(CurrentLicenseState.INSTANCE, newValue);

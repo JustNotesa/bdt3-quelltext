@@ -31,10 +31,10 @@ FREMD=${FREMD#:}
 
 bruecke() {
   quelle="$PROJEKT/module/kotlin-bruecke/src/main/java/kotlinbruecke/KotlinBruecke.java"
-  [ "$PROJEKT/bau/bruecke/kotlinbruecke/KotlinBruecke.class" -nt "$quelle" ] && return 0  # aktuell
+  [ "$PROJEKT/bau/bruecke/kotlinbruecke/KotlinBruecke.class" -nt "$quelle" ] && [ -f "$PROJEKT/bau/bruecke/bdttest/TestModus.class" ] && return 0  # aktuell
   mkdir -p "$PROJEKT/bau/bruecke"
   $JDK/javac "${JAVAC_OPT[@]}" -cp "$FREMD" -d "$PROJEKT/bau/bruecke" \
-    $(find "$PROJEKT/module/kotlin-bruecke/src/main/java" -name '*.java')
+    $(find "$PROJEKT/module/kotlin-bruecke/src/main/java" "$PROJEKT/module/bdt-test/src/main/java" -name '*.java')
 }
 
 if [ "$1" = "--einzeln" ]; then
@@ -88,10 +88,14 @@ $JDK/java -cp "$LIB/byte-buddy-1.12.18.jar" "$HIER/AnnotationNachtragen.java" \
   'Lcom/google/inject/ImplementedBy;' 'LUsbControlServiceImpl;'
 
 # Je Modul ein Jar: Klassen laut Klassenliste des vorbereiteten Jars, dazu die Ressourcen
-for m in $(cat "$HIER/module.txt") kotlin-bruecke; do
+for m in $(cat "$HIER/module.txt") kotlin-bruecke bdt-mcp bdt-test; do
   liste="$PROJEKT/bau/jars/$m.klassen"
   if [ "$m" = kotlin-bruecke ]; then
     (cd "$PROJEKT/bau/klassen" && find kotlinbruecke -name '*.class') > "$liste"
+  elif [ "$m" = bdt-mcp ]; then   # eigenes Modul (KI-Schnittstelle), kein Bosch-Original
+    (cd "$PROJEKT/bau/klassen" && find bdtmcp -name '*.class') > "$liste"
+  elif [ "$m" = bdt-test ]; then  # eigenes Modul (Test-Modus-Schalter), kein Bosch-Original
+    (cd "$PROJEKT/bau/klassen" && find bdttest -name '*.class') > "$liste"
   else
     # Alle übersetzten Klassen, deren äußere Klasse im Original-Jar liegt (javac benennt Hilfsklassen
     # wie $WhenMappings/$SwitchMap anders als kotlinc)

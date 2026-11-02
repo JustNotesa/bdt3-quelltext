@@ -548,6 +548,20 @@ public final class UrlProviderService extends AbstractService {
 
          String host = var10000;
 
+         // MAC-PORT TEST-STUB (nicht Bosch-Original): Mit BDT_AUTH_STUB gilt die lokale Keycloak-Attrappe
+         // (localhost/127.0.0.1, mit oder ohne Port) als erlaubter Host. Ohne das Flag unverändert.
+         if (System.getenv("BDT_AUTH_STUB") != null) {
+            String hostOnly = host;
+            int colonIndex = hostOnly.indexOf(':');
+            if (colonIndex >= 0) {
+               hostOnly = hostOnly.substring(0, colonIndex);
+            }
+
+            if ("localhost".equals(hostOnly) || "127.0.0.1".equals(hostOnly)) {
+               return true;
+            }
+         }
+
          for (String whitelistedHost : UrlProviderService.access$getWhitelistedHosts$cp()) {
             if (KotlinBruecke.StringsKt_endsWith$default(host, whitelistedHost, false, 2, null)) {
                return true;

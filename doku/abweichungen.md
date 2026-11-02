@@ -119,3 +119,27 @@ Siehe `doku/laufzeit/befunde.md`.
   des Originals (siehe Punkt 5). Signaturen/`Class-Path`-Einträge des Originals fehlen.
 - Reine Ressourcen-Module (`*-resources`) werden direkt aus `src/main/resources` gepackt.
 - Effekt: **nur Reflection / Paketinfos** (`Package.getImplementationVersion()` liefert `null`, abgefangen in Punkt 5).
+
+## 14. KI-Schnittstelle (MCP) – eigene Ergänzung
+`MainLauncher.main` (bdp-ui) ruft vor dem Start per Reflection `bdtmcp.McpStart.startWennAktiv()` auf (Modul
+`bdt-mcp`, kein Bosch-Original). Ohne die Umgebungsvariable `BDT_MCP` passiert nichts; fehlt das Modul im
+Klassenpfad, wird der Aufruf übersprungen. Effekt: **keiner** ohne `BDT_MCP`. Mit `BDT_MCP` lauscht ein HTTP-Server
+auf 127.0.0.1, über den KI-Agenten die Oberfläche bedienen können. Details: `doku/mcp.md`.
+
+## 15. Menüleiste bei 1280 px (Unterleiste über zwei Spalten)
+In `ApplicationMenuView.fxml` (bdp-ui) reicht `subNavigationMenu` jetzt über die mittlere und die rechte Spalte
+(`GridPane.columnSpan="2"`); die rechte Spalte ist in dieser Zeile leer. Im Original lag die Unterleiste nur in der
+mittleren Spalte: Bei fünf Unterpunkten („Service and reports“) braucht sie 902 px, zusammen mit Logo (260) und
+Symbolen rechts (216) also 1378 px. Ein Fenster mit 1280 px (Startgröße) schnitt dann rechts ab und zeigte einen
+waagerechten Rollbalken. Jetzt braucht die Leiste nur noch ≈1162 px.
+- Effekt: **nur Darstellung**; Aufnahmen vorher/nachher in `mac-port/screenshots/menue-ueberlauf/`.
+
+## 15. Test-Modus-Schalter „erweitert“ – eigene Ergänzung
+Modul `bdt-test` (`bdttest.TestModus`, kein Bosch-Original). Nur aktiv mit `BDT_AUTH_STUB` (Keycloak-Attrappe).
+- Oben im Fenster erscheint ein gelber Streifen „TESTMODUS“ mit Schalter (`ApplicationMenuView`, ids
+  `testModusStreifen`, `testModusSchalter`). Startwert mit `BDT_TEST_ERWEITERT=1`.
+- **Aus:** Start-Kacheln, Reiter und Ansichten sind gesperrt wie im Original (z. B. „No eBike connected“).
+- **An:** `GenerationServiceImpl.getGeneration()` meldet BES3, solange kein echtes Rad verbunden ist; die echte
+  Erkennung läuft weiter. Alle Start-Kacheln werden freigeschaltet (`AbstractStartTileStateManagerBase.updateTileState`).
+  Es werden keine Rad-Daten erfunden: Ansichten zeigen leere Werte, Befehle an das Rad laufen ins Leere.
+Effekt ohne `BDT_AUTH_STUB`: **keiner**.

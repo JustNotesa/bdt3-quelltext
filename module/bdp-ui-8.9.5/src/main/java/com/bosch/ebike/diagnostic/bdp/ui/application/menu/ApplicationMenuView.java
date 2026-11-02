@@ -1,15 +1,22 @@
 package com.bosch.ebike.diagnostic.bdp.ui.application.menu;
 
+import bdttest.TestModus;
+import com.bosch.ebike.diagnostic.base.ui.control.bdswitch.BdSwitch;
 import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdView;
 import com.bosch.ebike.diagnostic.base.ui.listener.ListenerHandle;
 import com.bosch.ebike.diagnostic.bdp.ui.application.menu.menubutton.BdMenuButton;
 import java.util.List;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 public class ApplicationMenuView extends BdView<ApplicationMenuViewModel> {
    public static final String NAVIGATION_AREA = "navigationArea";
@@ -58,10 +65,46 @@ public class ApplicationMenuView extends BdView<ApplicationMenuViewModel> {
 
    @Override
    protected void doInitialize() {
+      this.configureTestModusStripe();
       this.configureHomeNavigationMenu();
       this.configureMainNavigationMenu();
       this.configureSubNavigationMenu();
       this.configureMetaNavigationMenu();
+   }
+
+   // MAC-PORT TEST-MODUS (nicht Bosch-Original): Streifen mit Schalter „Test-Modus erweitert“ über der Menüleiste
+   private void configureTestModusStripe() {
+      if (!TestModus.aktiv()) {
+         return;
+      }
+
+      Label title = new Label("TESTMODUS");
+      title.setStyle("-fx-font-weight: bold;");
+      BdSwitch testSwitch = new BdSwitch(TestModus.erweitert());
+      testSwitch.setId("testModusSchalter");
+      Label hint = new Label("Erweitert: alles freigeschaltet, als wäre ein eBike (BES3) verbunden");
+
+      HBox stripe = new HBox(10.0, title, testSwitch, hint);
+      stripe.setId("testModusStreifen");
+      stripe.setAlignment(Pos.CENTER_LEFT);
+      stripe.setPadding(new Insets(0.0, 12.0, 0.0, 12.0));
+      stripe.setMinHeight(30.0);
+      stripe.setPrefHeight(30.0);
+      stripe.setMaxHeight(30.0);
+      stripe.setStyle("-fx-background-color: #FFF3C4; -fx-border-color: transparent transparent #D9B93B transparent; -fx-border-width: 0 0 1 0;");
+
+      // Schalter -> TestModus (setErweitert ignoriert gleiche Werte, so entsteht keine Endlosschleife)
+      testSwitch.selectedProperty().addListener((obs, oldValue, newValue) -> TestModus.setErweitert(newValue));
+      // TestModus -> Schalter (beliebiger Thread)
+      TestModus.beobachten(value -> Platform.runLater(() -> {
+         if (testSwitch.isSelected() != value) {
+            testSwitch.setSelected(value);
+         }
+      }));
+
+      // navigationArea unter den Streifen setzen; panApplicationMenu behält seine Breite
+      this.panApplicationMenu.getChildren().remove(this.navigationArea);
+      this.panApplicationMenu.getChildren().add(new VBox(stripe, this.navigationArea));
    }
 
    void configureHomeNavigationMenu() {

@@ -2,6 +2,7 @@ package com.bosch.ebike.diagnostic.service;
 
 import com.bosch.ebike.diagnostic.base.domain.bike.service.bike.BikeInformationService;
 import com.bosch.ebike.diagnostic.common.common.data.BikeGeneration;
+import bdttest.TestModus;
 import com.bosch.ebike.diagnostic.common.service.AbstractService;
 import com.google.inject.name.Named;
 import javax.inject.Inject;
@@ -58,6 +59,9 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
    private final BikeInformationService bes3Bike;
    @NotNull
    private final MutableStateFlow<BikeGeneration> _generation;
+   // MAC-PORT TEST-MODUS (nicht Bosch-Original): nach außen gemeldete Generation. Gleich _generation, außer im
+   // erweiterten Test-Modus ohne echtes Rad: dann BES3 (siehe bdttest.TestModus).
+   private final MutableStateFlow<BikeGeneration> _gemeldet;
 
    @Inject
    public GenerationServiceImpl(@Named("Bes2") @NotNull BikeInformationService bes2Bike, @Named("Bes3") @NotNull BikeInformationService bes3Bike) {
@@ -65,20 +69,28 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
       this.bes2Bike = bes2Bike;
       this.bes3Bike = bes3Bike;
       this._generation = AbstractService.Companion.state(BikeGeneration.NONE);
+      this._gemeldet = AbstractService.Companion.state(BikeGeneration.NONE);
+      TestModus.beobachten(erweitert -> this.meldungAktualisieren());
+      this.meldungAktualisieren();
+   }
+
+   private void meldungAktualisieren() {
+      BikeGeneration echt = this._generation.getValue();
+      this._gemeldet.setValue(TestModus.erweitert() && echt == BikeGeneration.NONE ? BikeGeneration.BES3 : echt);
    }
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(BikeInformationService bes2Bike, BikeInformationService bes3Bike) {
       Intrinsics.checkNotNullParameter(bes2Bike, "bes2Bike");
       Intrinsics.checkNotNullParameter(bes3Bike, "bes3Bike");
-      BikeInformationService[] var3 = new BikeInformationService[]{bes2Bike, bes3Bike};
-      return (T)(CollectionsKt.listOf(var3));
+      BikeInformationService[] bikeServices = new BikeInformationService[]{bes2Bike, bes3Bike};
+      return (T)(CollectionsKt.listOf(bikeServices));
    }
 
    @NotNull
    @Override
    public StateFlow<BikeGeneration> getGeneration() {
-      return FlowKt.asStateFlow(this._generation);
+      return FlowKt.asStateFlow(this._gemeldet);
    }
 
    @Override
@@ -152,9 +164,9 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         GenerationServiceImpl.doInit$1 var3 = new GenerationServiceImpl.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         GenerationServiceImpl.doInit$1 continuation = new GenerationServiceImpl.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -204,10 +216,10 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
 
          @Nullable
          public final Object invoke(boolean p1, boolean p2, @Nullable Continuation<? super BikeGeneration> p3) {
-            GenerationServiceImpl.doInit$1.$1 var4 = new GenerationServiceImpl.doInit$1.$1(p3);
-            var4.Z$0 = p1;
-            var4.Z$1 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            GenerationServiceImpl.doInit$1.$1 continuation = new GenerationServiceImpl.doInit$1.$1(p3);
+            continuation.Z$0 = p1;
+            continuation.Z$1 = p2;
+            return continuation.invokeSuspend(Unit.INSTANCE);
          }
 
          // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
@@ -251,6 +263,7 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
                   ResultKt.throwOnFailure($result);
                   BikeGeneration it = (BikeGeneration)this.L$0;
                   GenerationServiceImpl.access$get_generation$p(this.this$0).setValue(it);
+                  this.this$0.meldungAktualisieren();
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -260,9 +273,9 @@ public final class GenerationServiceImpl extends AbstractService implements Gene
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            GenerationServiceImpl.doInit$1.$2 var3 = new GenerationServiceImpl.doInit$1.$2(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation)var3;
+            GenerationServiceImpl.doInit$1.$2 continuation = new GenerationServiceImpl.doInit$1.$2(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation)continuation;
          }
 
          @Nullable
